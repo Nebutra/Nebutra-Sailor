@@ -1,0 +1,227 @@
+{
+  "id": "ch_wzry_yao",
+  "work_id": "wk_wangzherongyao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFP": 1,
+      "ISFP": 1,
+      "ENFP": 1,
+      "ESFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 2,
+      "6": 1,
+      "9": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独处栖居且仅依赖少数亲密之人",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "梦境出身，以好奇目光打量未知可能性",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "治愈优先、将他人安危置于自身之上",
+          "facts": [
+            "f7",
+            "f6",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "倾向信任跟随而非独自判断，保持开放探索",
+          "facts": [
+            "f5",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心动机为信任跟随与依附安全对象",
+        "facts": [
+          "f5",
+          "f2",
+          "f6",
+          "f3"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "栖居林间、深度依赖少数人、不主动对抗",
+          "facts": [
+            "f1",
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "渴望亲身感受真实世界，以感官打量未知",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "治愈辅助、将他人安危置于自身之上",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "好奇开放、体验导向、不主导判断",
+          "facts": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 9,
+        "why": "全心付出依赖、将他人置于自身之上、以治愈维系关系",
+        "facts": [
+          "f6",
+          "f7",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "渴望亲身感受世界、好奇打量万物，能量指向外部",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "梦与真实的存在思辨、对未知的直觉式好奇",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "全心依赖、将他人安危置己之上、以治愈为先",
+          "facts": [
+            "f6",
+            "f7",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "信任跟随而非主动判断，好奇开放、随遇而安",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "回避冲突、依附他人、以治愈守护而非对抗",
+        "facts": [
+          "f5",
+          "f7",
+          "f8",
+          "f1"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "对万物好奇，渴望亲身感受真实世界，倾向从外部获取能量",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "明确表示渴望亲身感受真实世界，重视具体体验",
+          "facts": [
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以治愈守护生灵，将他人安危置于自身之上，情感主导",
+          "facts": [
+            "f1",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "选择时跟随而非独自判断，保持开放好奇，随性适应",
+          "facts": [
+            "f5",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": null,
+        "why": "全心依赖伙伴，将他人安危置于自身之上，以治愈辅助为优先",
+        "facts": [
+          "f2",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

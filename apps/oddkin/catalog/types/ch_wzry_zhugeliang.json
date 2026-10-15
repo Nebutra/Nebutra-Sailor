@@ -1,0 +1,231 @@
+{
+  "id": "ch_wzry_zhugeliang",
+  "work_id": "wk_wangzherongyao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "IXTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 3,
+      "5": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "观星推演独处思考，学术暗中较劲而非公开社交",
+          "facts": [
+            "f4",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "观星推演大势、制定战略、以攻代守皆宏观模式思维",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静进言不情绪化，私怨让位于大局，据逻辑判断出山",
+          "facts": [
+            "f8",
+            "f6",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "制定战略、坚持既定路线、亲理军务，高度计划与尽责",
+          "facts": [
+            "f5",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "冷静自律不越权，明知不可为仍坚持使命，私怨让位于大局",
+        "facts": [
+          "f8",
+          "f9",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "暗中较劲、观星推演、冷静克制，能量向内",
+          "facts": [
+            "f2",
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "观星象推演大势、战略构想、超越当下看潜力",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静进言不情绪化、私怨让位于大局、逻辑推演",
+          "facts": [
+            "f8",
+            "f6",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "据推演决断出山、制定战略、坚持既定计划至死",
+          "facts": [
+            "f4",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 5,
+        "why": "以使命压倒个人生死，不越权、不情绪化，原则至上",
+        "facts": [
+          "f9",
+          "f10",
+          "f8"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "暗中较劲、独观星象、冷静进言皆内敛克制",
+          "facts": [
+            "f2",
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "推演大势、制定宏观战略，强抽象模式识别",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静进言不情绪化，战略决策基于理性推演",
+          "facts": [
+            "f8",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "推演何时出山、坚持北伐、亲理军务至终",
+          "facts": [
+            "f4",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 1,
+        "why": "以洞察推演为核，使命感与原则性强烈",
+        "facts": [
+          "f4",
+          "f9",
+          "f10",
+          "f3"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无直接内外向行为证据；耀眼存在可能被动吸引关注而非主动社交。",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "观星象推演大势，着眼长远战略而非眼前细节。",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静进言、私怨让位于大局，决策基于理性分析而非个人情感。",
+          "facts": [
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "制定明确战略并按计划推行，坚持北伐以延续国运。",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": null,
+        "why": "坚持原则选择弱者，以使命驱动至生命终点，体现完美主义与责任感。",
+        "facts": [
+          "f3",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

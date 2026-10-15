@@ -1,0 +1,230 @@
+{
+  "id": "ch_nzmtnh_taiyi_zhenren",
+  "work_id": "wk_nezha_zhi_motong_naohai",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFP",
+    "distribution": {
+      "ESFP": 3,
+      "XXFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 2,
+      "7": 1,
+      "9": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "贪酒、亲自带路、当众表态，主动社交型",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "活在当下享乐，务实解决问题而非抽象规划",
+          "facts": [
+            "f1",
+            "f7",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "牺牲修为护徒、包容不弃，情感驱动明显",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "贪酒误事缺计划，灵活应变而非 rigid 结构",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 8,
+        "why": "包容随性、贪酒误事、护徒对抗偏见",
+        "facts": [
+          "f1",
+          "f9",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "贪酒社交、亲自带徒出行、主动对抗偏见",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以具体法宝与当下行动解决问题，非抽象谋划",
+          "facts": [
+            "f3",
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以情感关怀驱动：牺牲修为、包容不弃、坚定站在弟子一边",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "贪酒误事计划性差，随性教学灵活应对",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "贪酒享乐、慷慨赠宝、灵活包容，但深层忠诚护徒有6翼特征",
+        "facts": [
+          "f1",
+          "f4",
+          "f9",
+          "f10",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "贪酒社交、主动互动、情感外溢表达",
+          "facts": [
+            "f1",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "沉溺感官享乐，关注具象法宝与实物",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "不惜损修为护徒，以关系忠诚为决策核心",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "贪酒误事缺乏自律，随性包容不苛求规则",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "以牺牲自我满足他人需要，热情社交型助人",
+        "facts": [
+          "f6",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XXFP",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "事实未明确反映内外向偏好，无法判断。",
+          "facts": []
+        },
+        "SN": {
+          "pick": "X",
+          "why": "教学方式偏具体操作，但缺乏抽象思维证据。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "屡次为哪吒牺牲、包容并对抗偏见。",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "贪酒误事、包容哪吒闯祸，体现随性灵活。",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": null,
+        "why": "无私援助哪吒并自我牺牲，符合助人型特征。",
+        "facts": [
+          "f4",
+          "f6",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.6
+    }
+  ],
+  "seed_weight_votes": 3
+}

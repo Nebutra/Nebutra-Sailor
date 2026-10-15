@@ -1,0 +1,229 @@
+{
+  "id": "ch_mztkn_mao_li_xiao_wu_lang",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFP",
+    "distribution": {
+      "ESFP": 4
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "6": 1,
+      "7": 2,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪直接外放，通过外部刺激（美女、赌马）获取能量",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注感官体验与现场，身体性强，对抽象不敏感",
+          "facts": [
+            "f2",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策基于情感忠诚：保护家人与委托人",
+          "facts": [
+            "f4",
+            "f10",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "冲动接案、毫无自觉、缺乏规划，随性应对",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "不愿示弱（嘴硬）、直接对抗、保护弱者、享乐冲动",
+        "facts": [
+          "f9",
+          "f6",
+          "f4",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "嗜酒赌马、冲动接案、对外界刺激即时反应",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "感官驱动、现场经验判断、活在当下不反思",
+          "facts": [
+            "f2",
+            "f8",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策由情感与忠诚驱动而非逻辑分析",
+          "facts": [
+            "f4",
+            "f9",
+            "f10",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "冲动接案、被动接受走红、缺乏计划性",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心忠诚保护家人，压力下以享乐逃避焦虑",
+        "facts": [
+          "f4",
+          "f10",
+          "f9",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "外向刺激寻求，被动卷入公共角色，反应式人际互动",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "活在当下、感官享乐驱动、实战型现场判断力",
+          "facts": [
+            "f2",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为家人情感驱动行动，嘴硬心软压抑真实感受",
+          "facts": [
+            "f4",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "冲动接案、无自觉规划、被动随环境反应",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "享乐逃避为核心，8翼赋予果断行动与身体攻击性",
+        "facts": [
+          "f2",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "冲动接案、好酒嗜赌、情绪外露",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重感官享受、身体技能",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为家人不顾安危、在意英理",
+          "facts": [
+            "f4",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随性冲动接案、生活无计划",
+          "facts": [
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "追求享乐、冲动、保护家人",
+        "facts": [
+          "f2",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,231 @@
+{
+  "id": "ch_mztkn_chi_jing_xiu_yi",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "5": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期潜伏假身份、独自监视、暗中保护，极度隐蔽",
+          "facts": [
+            "f1",
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "全局指挥作战、策划假死布局长远，关注未来可能性",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静周旋、理性计算牺牲自身存在、逻辑主导决策",
+          "facts": [
+            "f4",
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主导整体作战、精心策划假死、有纪律地长期潜伏",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "掌控全局、主动出击、保护弱者、不惧正面冲突",
+        "facts": [
+          "f4",
+          "f5",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期潜伏、暗中监视、独处行动为能量来源",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "全局指挥、策划假死、长期布局皆抽象战略思维",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静判断、理性周旋、决策过程始终逻辑优先",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主导作战、预策划假死、持续保护皆为长期计划驱动",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "追求能力卓越、保持距离冷静掌控，忠诚于使命",
+        "facts": [
+          "f3",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期潜伏独处、暗中保护，社交仅为任务伪装",
+          "facts": [
+            "f3",
+            "f7",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "全局作战指挥、长远假死布局，战略前瞻突出",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "将感情关系工具化渗透、冷静周旋揭露真相",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主导整体作战、主动策划假死，高度计划性",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "掌控全局、主动攻击性兼具冷静隐忍",
+        "facts": [
+          "f5",
+          "f10",
+          "f8"
+        ]
+      },
+      "confidence": 0.8
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期单独潜伏、暗中保护，行动独立隐蔽。",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "主导全局作战、策划假死，展现长远布局。",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静决策，利用关系为任务，理性压倒一切。",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "周密策划假死，主动掌控关键局面。",
+          "facts": [
+            "f5",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "兼具冷静判断与主动攻击性，保护欲与策略性并重。",
+        "facts": [
+          "f4",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

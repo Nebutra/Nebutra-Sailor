@@ -1,0 +1,241 @@
+{
+  "id": "ch_lyb_xiao_jing_yan",
+  "work_id": "wk_langya_bang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFJ": 2,
+      "INFP": 1,
+      "INFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪直接外放，朝堂公开主张，不压抑感受",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体人事与行为准则，不善抽象谋略",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "宁断前程也要救人，情感驱动决策",
+          "facts": [
+            "f4",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "十余年立场不改，目标明确坚持到底",
+          "facts": [
+            "f1",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "执着于正义与正当性，同时情感丰沛重人伦",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f8",
+          "f7"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "情感仅对少数人开放，长期独处坚守，内省自责",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "坚守抽象正义信念而非现实利害，为理想断送前程",
+          "facts": [
+            "f2",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "所有决策由内在道德标准与情感驱动，非逻辑计算",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "原则明确不动摇，十余年方向一致，果断行动",
+          "facts": [
+            "f1",
+            "f2",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "强烈对错标准、为正义不惜代价、自责愧疚",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开对抗、冲动外化情绪，能量指向外部行动",
+          "facts": [
+            "f4",
+            "f5",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦具体旧案、特定故人与可兑现承诺",
+          "facts": [
+            "f1",
+            "f3",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策由情义与愧疚驱动，非利害计算",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "十余年立场坚定，一旦决定即果断执行",
+          "facts": [
+            "f1",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "以正当性为铁律，同时重情义、护弱者",
+        "facts": [
+          "f2",
+          "f6",
+          "f4"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "被冷落十余年，情感依靠仅限静妃",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "坚守抽象原则和正义，不为现实利益妥协",
+          "facts": [
+            "f1",
+            "f2",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "基于情义和价值观决策，情感深沉",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标坚定，执着兑现承诺，拒绝阴谋",
+          "facts": [
+            "f1",
+            "f6",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "坚守道德原则，追求正义，对错分明",
+        "facts": [
+          "f1",
+          "f2",
+          "f8"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

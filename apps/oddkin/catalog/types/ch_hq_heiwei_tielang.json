@@ -1,0 +1,232 @@
+{
+  "id": "ch_hq_heiwei_tielang",
+  "work_id": "wk_haikyuu",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFJ": 2,
+      "ENTJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 2,
+      "3": 1,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近研磨、跨校社交、推广排球",
+          "facts": [
+            "f1",
+            "f3",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以「接球即连接」抽象理念凝聚团队",
+          "facts": [
+            "f2",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "关心孤僻者、信任研磨、肯定对手成长",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持防守哲学、冷静指挥、职业方向明确",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "主动建立连接、助人成长、社交魅力驱动",
+        "facts": [
+          "f1",
+          "f3",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交、营造氛围、对他人施加影响",
+          "facts": [
+            "f1",
+            "f3",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象理念驱动行为，关注长期愿景",
+          "facts": [
+            "f2",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重视连接、尊重对手、以价值观选职业",
+          "facts": [
+            "f1",
+            "f2",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确原则体系，冷静指挥，果断收束",
+          "facts": [
+            "f6",
+            "f7",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "核心动机是建立连接与影响他人，兼具成就导向",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近孤僻者、营造开放氛围、言语挑衅，能量外倾",
+          "facts": [
+            "f1",
+            "f3",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "「接球即连接」抽象理念、以防守消耗耐心的长线战略思维",
+          "facts": [
+            "f2",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静指挥、策略性挑衅瓦解对手，决策以逻辑效率为导向",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "系统化防守体系、赛前部署挑衅计划，偏好控制与规划",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "主动构建关系网络与战略形象，兼顾成就驱动与个人理念表达",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近孤僻的研磨并擅于营造开放的社交氛围",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以「接球即连接」的抽象理念说服研磨",
+          "facts": [
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "运用挑衅瓦解对手心理与冷静的战术指挥",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "冷静指挥全队执行计划并拥有明确的职业长期规划",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "竞争性的挑衅行为与坚韧的消耗防守信念",
+        "facts": [
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

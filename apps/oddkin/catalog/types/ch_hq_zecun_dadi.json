@@ -1,0 +1,230 @@
+{
+  "id": "ch_hq_zecun_dadi",
+  "work_id": "wk_haikyuu",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISFJ": 2,
+      "ESFJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "1": 1,
+      "2": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "留守坚持、压抑自身、冷静内敛均指向内向",
+          "facts": [
+            "f1",
+            "f4",
+            "f7",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "观察具体状态、稳定接球、关注当下节奏",
+          "facts": [
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "压抑己憾先安慰后辈、凝聚士气、托付关怀",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持训练、指挥调度、完成交接，秩序感强",
+          "facts": [
+            "f1",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "坚守职责、以责任凝聚队伍、关怀后辈成长",
+        "facts": [
+          "f1",
+          "f8",
+          "f10",
+          "f3"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自留守坚持训练，压抑自我优先他人，内敛沉稳",
+          "facts": [
+            "f1",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注具体一传任务与日常训练，务实 grounded",
+          "facts": [
+            "f5",
+            "f1",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "压抑自身遗憾优先安慰后辈，主动凝聚士气作精神支柱",
+          "facts": [
+            "f4",
+            "f8",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持日常训练，完成职责交接，结构稳定有始有终",
+          "facts": [
+            "f1",
+            "f10",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "压抑自我需求充当队伍情感支柱，承担重负支持他人",
+        "facts": [
+          "f4",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动凝聚士气、场上指挥、优先回应他人情绪",
+          "facts": [
+            "f8",
+            "f9",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注当下具体事务，细心观察后辈状态",
+          "facts": [
+            "f5",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "压抑自身遗憾优先安慰他人，以情感凝聚团队",
+          "facts": [
+            "f4",
+            "f8",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持日常训练、完成职责交接，结构感强",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "自我牺牲式支持他人，兼具责任感与秩序感",
+        "facts": [
+          "f4",
+          "f8",
+          "f1"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动凝聚士气、指挥调度，展现外向领导力。",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重实际观察后辈状态，承担具体一传任务。",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "压抑自身遗憾优先安慰队友，情感优先。",
+          "facts": [
+            "f4",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持日常训练，稳定承担任务，有计划可靠。",
+          "facts": [
+            "f1",
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "优先安慰哭泣后辈，凝聚士气，助人倾向显著。",
+        "facts": [
+          "f4",
+          "f8"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

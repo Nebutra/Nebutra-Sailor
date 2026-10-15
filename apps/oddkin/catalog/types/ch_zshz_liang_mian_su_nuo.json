@@ -1,0 +1,230 @@
+{
+  "id": "ch_zshz_liang_mian_su_nuo",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENTJ": 2,
+      "ISTJ": 1,
+      "INTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动对外施压、以征服外部对象定义自身存在",
+          "facts": [
+            "f2",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "极早识别术式潜力，执着于抽象的'强者'概念",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "将他人工具化，无差别攻击时毫无情感波动",
+          "facts": [
+            "f4",
+            "f10",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期锁定伏黑为目标，行动始终服务明确策略",
+          "facts": [
+            "f3",
+            "f6",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "核心动机为支配环境、拒绝被控制、以力量定义价值",
+        "facts": [
+          "f5",
+          "f10",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动定义一切关系，主导攻击与评价",
+          "facts": [
+            "f4",
+            "f10",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "极早锁定术式潜力，执念指向未来可能性",
+          "facts": [
+            "f3",
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "将人视为工具，以自身逻辑为唯一标准",
+          "facts": [
+            "f4",
+            "f10",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期锁定目标，策略性利用束缚达成控制",
+          "facts": [
+            "f6",
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "唯我独尊、底线不可侵犯、视他人为臣属",
+        "facts": [
+          "f4",
+          "f5",
+          "f10",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "世界完全围绕自身，不寻求外部验证",
+          "facts": [
+            "f10",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "核心驱动是当下力量体验与感官敏锐",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "彻底工具化他人，无视情感",
+          "facts": [
+            "f10",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终围绕明确目标长期行动",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "追求控制、底线不可侵犯、对强者认可",
+        "facts": [
+          "f4",
+          "f5",
+          "f2",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独来独往，无视外界评价，以自我欲望为中心。",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "重视伏黑术式的长远潜力，关注抽象可能性。",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷酷决断，视虎杖为工具，无差别攻击无犹豫。",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期执着伏黑目标，按计划转生，坚决执行。",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "追求力量与掌控，有明确领地意识，享受强者对决。",
+        "facts": [
+          "f5",
+          "f4",
+          "f10",
+          "f9"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

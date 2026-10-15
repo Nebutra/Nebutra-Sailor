@@ -1,0 +1,239 @@
+{
+  "id": "ch_mztkn_hui_yuan_ai",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 2,
+      "INTJ": 1,
+      "IXFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "4": 1,
+      "5": 1,
+      "6": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "冷淡疏离、暗中观察、柔软仅对极少数人流露",
+          "facts": [
+            "f2",
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "自研复杂药物、凭气息感知危险、关注底层模式",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心动机为保护他人与自我牺牲，情感驱动决策",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有计划地逃离、预设独自赴死方案、果断选择留下",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "核心为'我不该存在'的自我否定与深层情感孤独",
+        "facts": [
+          "f4",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "冷淡疏离、暗中观察、默默关心不主动表达",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "推演后果、感知潜在危险气息、战略性选择",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以逻辑计算最优解（独自赴死），情感深藏不露",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "做出明确决定（留在身边/独自赴死），非持续探索",
+          "facts": [
+            "f1",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "核心是退缩保存自我、恐惧被消耗而想消失，6翼表现为忠诚与对组织的恐惧",
+        "facts": [
+          "f10",
+          "f2",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自赴死、暗中观察、退缩回避社交",
+          "facts": [
+            "f2",
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "预判后果、创造药物、抽象自我认知",
+          "facts": [
+            "f1",
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "自我牺牲保护他人、流露柔软与依恋",
+          "facts": [
+            "f4",
+            "f6",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有计划地行动、果断选择、努力保持冷静",
+          "facts": [
+            "f2",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "本能恐惧驱动、忠诚于安全基地、自我怀疑",
+        "facts": [
+          "f5",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "冷淡疏离暗中观察，独自行动决策",
+          "facts": [
+            "f2",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无明确事实支撑直觉或感觉偏好",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "外冷内热，为保护他人甘愿自我牺牲",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断决策，多次制定并执行赴死计划",
+          "facts": [
+            "f1",
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "恐惧组织但为保护信任者牺牲，常自我怀疑",
+        "facts": [
+          "f5",
+          "f4",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

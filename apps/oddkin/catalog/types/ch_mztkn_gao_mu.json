@@ -1,0 +1,227 @@
+{
+  "id": "ch_mztkn_gao_mu",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISFJ",
+    "distribution": {
+      "ISFJ": 3,
+      "ENFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期暗恋胆怯退缩，表白需克服内向，社交笨拙",
+          "facts": [
+            "f2",
+            "f6",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实执行跑腿、一线行动、冷静留线索，关注具体事务",
+          "facts": [
+            "f1",
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动暗恋与表白，利他优先保护他人安危",
+          "facts": [
+            "f2",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "职责为先毫无怨言，主动请缨从不推辞，有条理应对危机",
+          "facts": [
+            "f7",
+            "f10",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚尽职、不安全感、依赖团队、顺从回避冲突",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "情感表达长期压抑，表白多次临阵退缩",
+          "facts": [
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实执行型，推理平庸但捕捉具体细节",
+          "facts": [
+            "f8",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为保护他人与情感关怀",
+          "facts": [
+            "f9",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "冷静留线索、职责为先、态度认真有序",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚尽责、依赖团队、胆怯怕拒、危机中求安全",
+        "facts": [
+          "f2",
+          "f4",
+          "f7",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "表白需反复鼓起勇气仍临阵退缩，社交中常显笨拙",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "推理平庸，务实关注具体细节与线索，行动导向",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "利他优先，关注他人情感心结，以职责维护和谐",
+          "facts": [
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动承担辅助工作，冷静留线索，坚守职责有序执行",
+          "facts": [
+            "f1",
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心为焦虑犹豫与忠诚尽责，危机中冷静等待而非独闯",
+        "facts": [
+          "f2",
+          "f4",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "多次主动承担任务和请缨一线行动，体现外向倾向。",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "推理平庸但凭直觉察觉关键细节，符合直觉型特征。",
+          "facts": [
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "长期暗恋胆怯退缩，危机时优先保护他人，情感导向明显。",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "约会屡被打断仍坚持以职责为先且无怨言，体现判断型责任感。",
+          "facts": [
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "胆怯退缩但关键时刻冷静可靠，帮助面对心结，尽忠职守保护他人。",
+        "facts": [
+          "f2",
+          "f4",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

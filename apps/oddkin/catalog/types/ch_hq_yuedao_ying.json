@@ -1,0 +1,226 @@
+{
+  "id": "ch_hq_yuedao_ying",
+  "work_id": "wk_haikyuu",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "IXTJ": 1,
+      "ISTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 5,
+    "distribution": {
+      "5": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "刻意保持距离，仅一位密友，旁观者姿态",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从具体事件抽象出普遍结论，讽刺中暗示未来模式",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "优先理性分析而非情绪驱动，嘲讽他人热情为无意义",
+          "facts": [
+            "f10",
+            "f3",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "形成结论后固守（努力无回报），立场一贯明确",
+          "facts": [
+            "f2",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "抽离自保、知识优越感、稀有情感爆发",
+        "facts": [
+          "f1",
+          "f2",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "IXTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "刻意疏离群体，仅保留山口一人",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "f6即时观察偏S，f2抽象归纳偏N，证据矛盾",
+          "facts": [
+            "f6",
+            "f2",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以理性分析优先、嘲讽基于逻辑判断、情绪爆发属例外",
+          "facts": [
+            "f3",
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "持有固定信念框架并据此行动，决策依赖系统分析",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 5,
+        "why": "以知识为盾保持距离，情绪极少外露，核心恐惧是无能与被吞噬",
+        "facts": [
+          "f1",
+          "f2",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "仅山口一位挚友，主动与群体保持距离",
+          "facts": [
+            "f8",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从单一事件抽象出关于努力的普遍结论",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "明确以理性分析优先于情绪驱动",
+          "facts": [
+            "f10",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "提前形成固定判断并制定针对性策略",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "以抽离和智识为铠甲，压抑后爆发独特情感",
+        "facts": [
+          "f1",
+          "f2",
+          "f10",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "刻意与排球保持距离，仅亲近儿时同伴",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "观察扣球线路细节，分析对手具体习惯",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "频繁以讽刺回应，理性分析优先于情绪",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "观察后针对性拦网，体现计划性执行",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "因兄不再信努力，以理性保持距离而隔离情感",
+        "facts": [
+          "f2",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

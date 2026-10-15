@@ -1,0 +1,231 @@
+{
+  "id": "ch_lyb_xiao_jing_rui",
+  "work_id": "wk_langya_bang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISFJ": 1,
+      "INFJ": 1,
+      "ISFP": 1,
+      "ISFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 9,
+    "distribution": {
+      "2": 1,
+      "9": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉稳内敛，主动远离权力漩涡，不参与党争",
+          "facts": [
+            "f2",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "坦诚相交不加试探，就事论事，关注当下真实关系",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以真诚信任待客，念养育之恩，宽恕不怨恨",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终持守原则立场，主动做出离京决断",
+          "facts": [
+            "f7",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以真诚待人不计回报，念恩宽恕，克制自律",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f6",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉稳内敛、不攀附权贵、主动远离漩涡",
+          "facts": [
+            "f2",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "不以身份量人，超越表象看本质",
+          "facts": [
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "真诚待客、不怨恨、念养育之恩",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "处处克制、正视真相、主动抉择",
+          "facts": [
+            "f2",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "避冲突、不迁怒、守原则远离党争",
+        "facts": [
+          "f4",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "明确描述沉稳内敛，回避权力社交场域",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "立足当下现实，正视身世而非抽象构想",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以恩情、信任、真诚驱动一切决策",
+          "facts": [
+            "f1",
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "不加试探、不预设立场，随遇而安",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 2,
+        "why": "核心回避冲突、接纳他人、维系内在和谐",
+        "facts": [
+          "f3",
+          "f4",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFX",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "性格沉稳内敛，处处比友人克制，不主动攀附",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重现实人际细节，如真诚待客、送别养父，无抽象倾向描述",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "亲口表示不怨恨设局者，念及养育之恩，情感驱动抉择",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "事实只表明主动离京、不参与党争，但未体现计划性或随性",
+          "facts": [
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "不怨恨、避免冲突，主动远离权力，同时恪守真诚原则",
+        "facts": [
+          "f5",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

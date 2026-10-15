@@ -1,0 +1,236 @@
+{
+  "id": "ch_qyn_yan_bing_yun",
+  "work_id": "wk_qing_yu_nian",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "ISTJ": 1,
+      "IXTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 3,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独处潜伏、谨慎内敛、与所有人保持距离",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象的庆国利益愿景统摄一切决策",
+          "facts": [
+            "f10",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "极度理性克制，感情与私交一律让位于原则",
+          "facts": [
+            "f2",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期规划潜伏、尊重体制秩序、行事谨慎有条理",
+          "facts": [
+            "f1",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 5,
+        "why": "以最高准则为唯一标尺，极度自律克制、情感压抑",
+        "facts": [
+          "f2",
+          "f3",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.88
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期潜伏独处经营，回庆后愈发谨慎内敛",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实经营情报网，遵循现有体制而非抽象理念",
+          "facts": [
+            "f1",
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "一切决策以理性原则压过个人感情与私交",
+          "facts": [
+            "f2",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期有计划潜伏，行事谨慎，依固定准则决策",
+          "facts": [
+            "f1",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "以绝对原则驱动，极度克制压抑情感，冷静服从义务",
+        "facts": [
+          "f2",
+          "f3",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期潜伏独处、保持距离、愈发内敛",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "行为由抽象原则（庆国利益/体制）驱动",
+          "facts": [
+            "f10",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "任务/国家利益始终压倒个人感情与私交",
+          "facts": [
+            "f2",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有最高准则框架，决策坚定、行事谨慎有序",
+          "facts": [
+            "f1",
+            "f10",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 5,
+        "why": "以不可动摇的内在准则统御一切，理性克制近乎冷酷",
+        "facts": [
+          "f10",
+          "f3",
+          "f8",
+          "f2"
+        ]
+      },
+      "confidence": 0.88
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期潜伏、与人保持距离、内敛。",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无事实支撑抽象或具体偏好。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "T",
+          "why": "始终任务至上，极度理性克制。",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "计划周密，谨慎决断，维护体制稳定。",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚体制国家，理性克制，担忧稳定。",
+        "facts": [
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,224 @@
+{
+  "id": "ch_hq_rixiang_xiangyang",
+  "work_id": "wk_haikyuu",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFP",
+    "distribution": {
+      "ENFP": 4
+    }
+  },
+  "enneagram": {
+    "seed": 7,
+    "distribution": {
+      "7": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动凑人、主动找搭档、主动要球、主动喊话",
+          "facts": [
+            "f1",
+            "f2",
+            "f7",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "闭眼信任可能性、为远大愿景从零出发",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "不记恨、不抵触角色、以情驱动行动",
+          "facts": [
+            "f2",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "即兴组队、抗拒结束、开放探索新路径",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "追求持续体验、抗拒结束、遇挫不退反迎",
+        "facts": [
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动发起联结，入学即找影山，落后时主动要球",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "闭眼托付、选巴西从零重建，着眼抽象愿景与长期可能",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "惨败不记恨、甘当诱饵不抵触，优先关系与团队和谐",
+          "facts": [
+            "f2",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "临时凑队即兴作战，面对嘲讽不预设计划而以行动回应",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "拒绝比赛结束、奔赴巴西求新体验，核心是恐惧受限",
+        "facts": [
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动找人搭档、要球、喊话，能量向外释放",
+          "facts": [
+            "f2",
+            "f7",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "闭眼信任全局、选择从零学沙排的长远视野",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "不记恨而主动求和，以'想一直打'的情感驱动",
+          "facts": [
+            "f2",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "临时凑队、不抵触当诱饵、随机应变",
+          "facts": [
+            "f1",
+            "f10",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "拒绝困守、拥抱体验、'想一直打下去'的典型7号热情",
+        "facts": [
+          "f8",
+          "f9",
+          "f2",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动搭档影山，主动要球，大声表达感受",
+          "facts": [
+            "f2",
+            "f7",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "闭眼托付直觉配合，去巴西追求长远成长",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "不记恨对手，重视伙伴与团队和谐",
+          "facts": [
+            "f2",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "享受过程不愿结束，灵活应变角色",
+          "facts": [
+            "f8",
+            "f10",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "渴望一直打下去，享受挑战，冲劲十足",
+        "facts": [
+          "f8",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

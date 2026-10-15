@@ -1,0 +1,230 @@
+{
+  "id": "ch_wzry_zhouyu",
+  "work_id": "wk_wangzherongyao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENTJ",
+    "distribution": {
+      "ENTJ": 3,
+      "EXTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "3": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "力排众议、独撑大局、主动出击，始终在公共场域行动",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "火攻定三分格局，志在守护江东，具宏观战略视野",
+          "facts": [
+            "f4",
+            "f1",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以攻代守、果断决策，小乔为'唯一柔软'，主体理性",
+          "facts": [
+            "f9",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "承诺守护一生未负，目标明确，立场坚定不退让",
+          "facts": [
+            "f2",
+            "f10",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "不容落于下风、以攻代守、不甘居人下，掌控型领袖",
+        "facts": [
+          "f7",
+          "f9",
+          "f6"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "群臣面前力排众议、以攻代守，主动掌控局面",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "火攻奠定三分格局，宏观战略视野而非当下细节",
+          "facts": [
+            "f4",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策以战略判断为主，情感被描述为'唯一的柔软'",
+          "facts": [
+            "f5",
+            "f9",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一生守托孤之诺，目标明确、果断不犹豫",
+          "facts": [
+            "f10",
+            "f2",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "不甘居下、不容许落于人后，以成就定义自我价值",
+        "facts": [
+          "f7",
+          "f6",
+          "f3"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "力排众议、独撑大局、以攻代守，主动主导公共场域",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "火攻定三分格局、抗曹远见，战略洞察超越眼前",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "铁血决策、不甘居下、绝境果断，情感仅留一人",
+          "facts": [
+            "f5",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "承诺到底、信念坚定、果断不摇摆",
+          "facts": [
+            "f2",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "以攻代守、不容落于下风、掌控全局、保护江东",
+        "facts": [
+          "f6",
+          "f7",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "EXTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "少年结交挚友，力排众议直言主张，主动以攻代守",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无明确事实表明更关注抽象全局还是具体实务",
+          "facts": []
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策基于竞争与胜负，高傲自信，不甘人下",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断坚持抗曹，独撑大局，一生未负承诺，有始有终",
+          "facts": [
+            "f3",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "越绝境越果断，强敌前力排众议，以攻代守，具主导与挑战特质",
+        "facts": [
+          "f3",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

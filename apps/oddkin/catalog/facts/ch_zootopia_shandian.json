@@ -1,0 +1,67 @@
+{
+  "id": "ch_zootopia_shandian",
+  "work_id": "wk_zootopia",
+  "name": "闪电",
+  "summary": "DMV树懒办事员，动作语速极慢，性格温和不急不躁，结尾却驾驶跑车超速，名字与本性形成极致反差。",
+  "facts": [
+    {
+      "id": "f1",
+      "stage": "DMV查车牌",
+      "behavior": "在车辆管理局担任窗口办事员，负责查询业务"
+    },
+    {
+      "id": "f2",
+      "stage": "DMV查车牌",
+      "behavior": "说话与动作极其缓慢，每个字都拉长数秒"
+    },
+    {
+      "id": "f3",
+      "stage": "DMV查车牌",
+      "behavior": "朱迪焦急催促时，他始终保持自己的节奏不变"
+    },
+    {
+      "id": "f4",
+      "stage": "DMV查车牌",
+      "behavior": "尼克讲笑话逗他，他虽慢但最终真诚大笑"
+    },
+    {
+      "id": "f6",
+      "stage": "DMV查车牌",
+      "behavior": "尽管耗时极长，最终仍完成了车牌信息查询"
+    },
+    {
+      "id": "f7",
+      "stage": "DMV查车牌",
+      "behavior": "全程未因外界压力而改变工作方式或情绪"
+    },
+    {
+      "id": "f8",
+      "stage": "片尾彩蛋",
+      "behavior": "驾驶红色跑车在公路上严重超速行驶"
+    },
+    {
+      "id": "f9",
+      "stage": "片尾彩蛋",
+      "behavior": "被朱迪拦下后仍以极慢语速回应质问"
+    },
+    {
+      "id": "f10",
+      "stage": "片尾彩蛋",
+      "behavior": "超速行为与其极慢日常形成强烈性格反差"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "f5",
+      "stage": "DMV查车牌",
+      "behavior": "面对尼克的恶作剧毫无恼意，态度始终温和",
+      "check": {
+        "id": "f5",
+        "verdict": "wrong",
+        "reason": "尼克只是讲笑话，并非恶作剧，事实有误。"
+      }
+    }
+  ],
+  "writer": "qwen3.8-max",
+  "judge": "deepseek-v4-pro"
+}

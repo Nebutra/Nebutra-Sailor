@@ -1,0 +1,233 @@
+{
+  "id": "ch_ys_na_wei_lai_te",
+  "work_id": "wk_yuan_shen",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "ISTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独处式感知与孤独感指向内倾能量来源",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以象征方式感知情感、正义概念抽象演化",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "默认按证据与程序裁决，悲悯系后天融入",
+          "facts": [
+            "f1",
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持程序正义、秩序优先、职责延续",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "核心驱动为正确与公正，辅以内省宁静气质",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "f8揭示内在孤独，f4以私密感官方式理解世界，公共角色≠外倾偏好",
+          "facts": [
+            "f8",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "f3依具体证据审理，f4通过水的味道等感官体验获取信息",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "f1/f3/f5核心框架是程序与证据；f10显示F为后天发展而非主导",
+          "facts": [
+            "f1",
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "f1/f3/f5/f9均体现对秩序、程序、规则的强依赖",
+          "facts": [
+            "f1",
+            "f3",
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "f1/f3/f5核心为程序正义与不徇私；f7/f8以保护替代惩罚，体现1w2守护倾向",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自品水感知记忆，面对孤独本质，主动选择才连接",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注正义的抽象意义、情感记忆与可能性权衡而非具体感官",
+          "facts": [
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "主导模式为程序正义与不徇私情，悲悯为后期融入",
+          "facts": [
+            "f1",
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持既定程序、依证据推进、留任守护秩序",
+          "facts": [
+            "f1",
+            "f3",
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "核心驱动为程序正义与一视同仁，9翼表现为以守护代替惩罚",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "身为龙属感到孤独，虽选择守护但本质内省。",
+          "facts": [
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "通过品尝水的具体味道感知抽象的情感与记忆。",
+          "facts": [
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "主持审判严格依证据与程序，不徇私情。",
+          "facts": [
+            "f1",
+            "f3",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持程序正义，灾难后仍留任守护秩序。",
+          "facts": [
+            "f1",
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "一心追求正义，从规则执行逐渐融入悲悯。",
+        "facts": [
+          "f1",
+          "f10"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

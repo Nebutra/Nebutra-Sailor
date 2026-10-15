@@ -1,0 +1,238 @@
+{
+  "id": "ch_zhz_jianqiu",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFJ": 1,
+      "ISFJ": 1,
+      "ISTJ": 1,
+      "XSFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "统管各宫、监视传递均需大量外部人际接触",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "工作全为具体执行：监视、传递、联络、管理",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动力为对主子的绝对忠诚，忠心至死",
+          "facts": [
+            "f9",
+            "f10",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期稳定执行、有序管理、立场坚定不变",
+          "facts": [
+            "f1",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "忠诚于权威、监视他人、依附皇后至死不改",
+        "facts": [
+          "f9",
+          "f10",
+          "f2",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "仅围绕皇后一人建立社交，无自主拓展人际",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注具体事务：监视、传物、统管日常",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "忠心至死不改，核心驱动为情感纽带",
+          "facts": [
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "行为高度稳定有序，服从结构无弹性变化",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "依附权威、忠诚至死，以服从换取安全感",
+        "facts": [
+          "f9",
+          "f10",
+          "f3"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "被动执行指令而非主动社交，能量源于秩序与忠诚",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体细节、监视动向、传递实物与口信",
+          "facts": [
+            "f2",
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "对下位者不假辞色，冷静执行任务不感情用事",
+          "facts": [
+            "f4",
+            "f2",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "统管事务、按指令行事、忠心至死方向不变",
+          "facts": [
+            "f1",
+            "f3",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "绝对忠诚于权威、依附等级秩序、不背叛至死",
+        "facts": [
+          "f3",
+          "f4",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "事实仅显示职务要求的外部互动，无个人偏好证据",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "处理具体日常事务、监视具体人员、传递实物口信",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "忠于皇后至死不背叛，基于情感忠诚而非利害权衡",
+          "facts": [
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "统管日常事务，执行指令不加变通，坚守忠诚",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "极度忠诚、依附权威、对下倨傲，不背叛主人",
+        "facts": [
+          "f4",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    }
+  ],
+  "seed_weight_votes": 3
+}

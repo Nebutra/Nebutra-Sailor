@@ -1,0 +1,230 @@
+{
+  "id": "ch_zshz_dong_tang_kui",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENTJ": 1,
+      "ENFJ": 2,
+      "ESFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "2": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "初遇即主动测试并当场认定兄弟，战斗中不断言语激励他人",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象择偶标准定义灵魂兄弟，凭信念超越现实计划行动",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "轻蔑未通过测试者毫不留情，致命压力下冷静分析不动摇",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "初遇当场决断认定兄弟，认定后立即执行不拖延",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "自信果断、保护认定的兄弟、不惧冲突、即兴战术掌控局面",
+        "facts": [
+          "f3",
+          "f6",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动发起社交、持续言语激励、即时建立关系",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象契合标准判断灵魂，凭直觉瞬间定阵营",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以个人价值观驱动决策，为兄弟牺牲自身安全",
+          "facts": [
+            "f1",
+            "f2",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一旦认定即坚定执行，战术冷静有明确判断",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "面对致命威胁不退缩，保护兄弟并掌控战场节奏",
+        "facts": [
+          "f7",
+          "f9",
+          "f10",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动测试、言语激励、即时建立关系，能量向外投放",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以价值观契合筛选兄弟、引导找回意志，关注抽象意义",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "背弃计划、让出决胜均由兄弟情义驱动，非纯逻辑最优解",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "战术判断力极高、压力下保持冷静分析，目标导向明确",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "以灵魂契合为锚点全力投入并激励伙伴，行为具表演性与社交张力",
+        "facts": [
+          "f1",
+          "f2",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动互动并当场认定灵魂兄弟，迅速融入合作",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "择偶偏好测试具体务实，战术基于即时环境感知",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以兄弟情谊为行动核心，优先考虑人际情感",
+          "facts": [
+            "f2",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "灵活改变原计划，战斗中即兴调整术式用法",
+          "facts": [
+            "f2",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "保护引导兄弟，面对绝境不退让，好斗且果断",
+        "facts": [
+          "f2",
+          "f4",
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,233 @@
+{
+  "id": "ch_lyb_yu_wang",
+  "work_id": "wk_langya_bang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFJ": 2,
+      "ESTJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 3,
+    "distribution": {
+      "3": 3,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动经营人脉、亲自登门招揽、公开起兵",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "被眼前胜利蒙蔽，无法洞察深层布局",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策由情绪驱动：怒极、丧失信任、孤注一掷",
+          "facts": [
+            "f2",
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "经营多年、逐步推进、有明确目标预期",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 2,
+        "why": "核心驱动为成就与父权认可，手段是广结人缘",
+        "facts": [
+          "f1",
+          "f2",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动登门招揽、广纳门客，精力指向外部人际网络",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体步骤与即时成果，无法洞察全局布局",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策由情绪与关系驱动，怒极则玉石俱焚",
+          "facts": [
+            "f7",
+            "f8",
+            "f9",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "经营多年有明确目标，逐步执行夺嫡计划",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "以储位为成就目标，重视形象与认可，失败时身份崩塌",
+        "facts": [
+          "f1",
+          "f5",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "广纳门客、亲自登门招揽，主动经营外部人脉",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体权力格局，骄矜与孤注一掷皆受眼前局势驱动",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "借刀削太子、礼遇人才皆为功利手段，决策以利益为导向",
+          "facts": [
+            "f4",
+            "f2",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "经营多年形成格局，逐步铲除对手，有明确规划与结构",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 2,
+        "why": "核心动机为权力成就与形象，成功后骄矜、失败后极端",
+        "facts": [
+          "f1",
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "积极经营势力，多次亲自登门礼遇招揽人才",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重实际权力经营，被利用而缺乏对全局的洞察",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以利益算计行事，借刀削敌羽翼，功利导向",
+          "facts": [
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局夺嫡，有计划铲除对手，决断逼宫",
+          "facts": [
+            "f1",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "权欲强，不容背叛，孤注一掷逼宫抗争",
+        "facts": [
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

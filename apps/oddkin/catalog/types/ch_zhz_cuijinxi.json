@@ -1,0 +1,235 @@
+{
+  "id": "ch_zhz_cuijinxi",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "INFJ": 1,
+      "XSTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "始终幕后静默陪伴，不主动张扬，以安静服侍为主",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察局势关联，谋长远布局，核心角色是出谋划策",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "自愿对食换助力，理性权衡利弊，决策冷静务实",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动铺路、多次提醒、持续规划，目标导向明确",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "主动择主效忠、不离不弃、理性谨慎、以策略守护所信之人",
+        "facts": [
+          "f1",
+          "f2",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "以内在信念驱动，安静陪伴多于外向表达",
+          "facts": [
+            "f2",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "善分析局势、布局关系网，具战略前瞻性",
+          "facts": [
+            "f3",
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策框架为利害权衡，f4以自身换取助力属工具理性",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动规划、提前布局、目标明确地铺路",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心动机为忠诚与信念坚守，兼具警惕与谋略",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "安静陪伴、幕后谋划，非外向社交型",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察局势、预见风险、制定长远策略",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "忠诚为底层驱动，甘愿自我牺牲护主",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动规划、预判风险、系统性铺路",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心动机为忠诚与预判风险，兼具策略分析",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "事实中未见社交偏好证据",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "分析局势、提出实际策略，关注现实细节",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "出谋划策、理性分析，以逻辑权衡利害",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动建议、提前铺路，展现计划与决断",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚牺牲，警惕分析，为所信之人承担一切",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

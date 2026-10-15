@@ -1,0 +1,237 @@
+{
+  "id": "ch_wzry_change",
+  "work_id": "wk_wangzherongyao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 2,
+      "INTJ": 1,
+      "IXFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 3,
+      "2": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自承受孤独，以距离保护，清冷疏离",
+          "facts": [
+            "f5",
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注意义与未来，将守护内化为抽象意志",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策由价值观与情感驱动，不转嫁代价",
+          "facts": [
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断决绝，承担使命，不犹豫不后悔",
+          "facts": [
+            "f1",
+            "f4",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "将守护内化为自身意志，道德自律，默默承受",
+        "facts": [
+          "f1",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自承受、清冷疏离、以距离代替靠近",
+          "facts": [
+            "f5",
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将守护升华为抽象意志，选择象征性保护",
+          "facts": [
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动是爱与关怀，不转嫁代价于人",
+          "facts": [
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "自幼定角色，果断抉择，践行既定意志",
+          "facts": [
+            "f1",
+            "f4",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "将外在职责内化为自我意志，高标准自我牺牲，沉默承受",
+        "facts": [
+          "f1",
+          "f6",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自承受分离、默默承受孤独、清冷疏离",
+          "facts": [
+            "f5",
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以飞升化解灾厄、赋予守护以意志意义",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "责任优先于情感，理性决策压抑告别",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "自幼承担职责，果断服毒不犹豫",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "将守护内化为自身意志，原则驱动自我牺牲",
+        "facts": [
+          "f9",
+          "f10",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "未向后羿告别，独自承受分离，外表清冷疏离。",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "实事中无足够信息区分注重具体细节还是抽象大局。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策基于对后羿的爱与保护，关注他人安全与感受。",
+          "facts": [
+            "f2",
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "自幼肩负职责，主动做出牺牲决断并坚定承受结局。",
+          "facts": [
+            "f1",
+            "f4",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以自我牺牲达成守护之爱，秉持内在责任与原则。",
+        "facts": [
+          "f4",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

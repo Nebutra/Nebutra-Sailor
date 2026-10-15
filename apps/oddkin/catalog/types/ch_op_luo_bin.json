@@ -1,0 +1,243 @@
+{
+  "id": "ch_op_luo_bin",
+  "work_id": "wk_hai_zei_wang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFP": 1,
+      "INTP": 1,
+      "INFJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 5,
+    "distribution": {
+      "5": 3,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期独处躲避、观察他人、独自承担",
+          "facts": [
+            "f1",
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追寻抽象历史真相、解读线索符号",
+          "facts": [
+            "f4",
+            "f8",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为保护伙伴牺牲自我、同情被实验儿童",
+          "facts": [
+            "f3",
+            "f5",
+            "f9",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "保留行动空间、灵活应变、隐瞒意图",
+          "facts": [
+            "f2",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 4,
+        "why": "长期恐惧逃避、对信任群体极度忠诚、独特被排斥身份",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期独处躲避、观察而非参与、独立研究",
+          "facts": [
+            "f1",
+            "f2",
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追寻历史真相与抽象意义，非感官体验",
+          "facts": [
+            "f4",
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "策略性隐瞒、冷静分析、理性执行情报工作",
+          "facts": [
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "保留行动空间、灵活适应、持续探索",
+          "facts": [
+            "f2",
+            "f10",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "观察者型持续收集知识，6翼体现忠诚与归属需求",
+        "facts": [
+          "f2",
+          "f4",
+          "f8",
+          "f10",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期独处、观察为主、独立行动",
+          "facts": [
+            "f1",
+            "f2",
+            "f4",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "核心驱动力为历史真相与抽象意义",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为保护伙伴隐瞒意图、救助孩子",
+          "facts": [
+            "f5",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期目标明确，行动有计划性",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "以知识为安全基地，情感隔离后爆发",
+        "facts": [
+          "f1",
+          "f4",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期躲避追捕、观察草帽团、潜入搜集情报，行为内向。",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "一生追寻历史正文，关注象征意义与真相。",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为保护伙伴自我牺牲，救孩子，情感驱动决策。",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有计划的潜入、情报搜集和秘密行动，倾向判断。",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "求知若渴追寻历史正文，为保护伙伴自我牺牲，典型5w6。",
+        "facts": [
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

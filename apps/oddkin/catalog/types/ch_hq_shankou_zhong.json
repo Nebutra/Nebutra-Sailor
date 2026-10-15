@@ -1,0 +1,238 @@
+{
+  "id": "ch_hq_shankou_zhong",
+  "work_id": "wk_haikyuu",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFP": 1,
+      "ISFP": 2,
+      "XFXJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 3,
+      "9": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期沉默跟随月岛，内省式自我怀疑",
+          "facts": [
+            "f1",
+            "f3",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "核心冲突围绕排球意义与信念而非技术细节",
+          "facts": [
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以情感联结与个人价值为决策依据",
+          "facts": [
+            "f1",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "三年未决的焦虑与反复自我怀疑体现开放未闭合",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "长期回避冲突、沉默跟随，后期才整合自身主张",
+        "facts": [
+          "f1",
+          "f2",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自行动、沉默跟随为常态，主动表达仅在信任的一对一情境中",
+          "facts": [
+            "f1",
+            "f4",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦具体技术(跳飘球)与当下身体感受，无抽象规划描述",
+          "facts": [
+            "f4",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以月岛为锚点做决策，行动由忠诚与情感驱动",
+          "facts": [
+            "f1",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "长期无法制定有效应对策略，突破多为情境触发而非提前规划",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "依附单一保护者、持续焦虑与自我怀疑、在安全基地下才敢行动",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f8"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "深度一对一关系，独自行动，沉默跟随",
+          "facts": [
+            "f1",
+            "f4",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "高度关注身体紧张与具体失误体验",
+          "facts": [
+            "f2",
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以情感纽带为核心动力，为同伴主动承担",
+          "facts": [
+            "f1",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "成长呈渐进适应式，非预设规划",
+          "facts": [
+            "f2",
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "依附权威、反复自我怀疑后通过行动自证",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f7"
+        ]
+      },
+      "confidence": 0.65
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XFXJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "主动联系岛田和教练是任务导向，无明确社交能量倾向",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "关注具体发球技术，也表达抽象信念，无明确偏好",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重视与月岛的情感联结，基于信念反驳，情绪驱动成长",
+          "facts": [
+            "f1",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动制定提升计划并果断请求上场，目标明确有决断力",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "依赖保护者月岛，长期自我怀疑，后成长为勇敢者，符合6号特征",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

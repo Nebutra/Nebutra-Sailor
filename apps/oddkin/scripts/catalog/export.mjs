@@ -5,6 +5,10 @@ import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "../../catalog");
 const read = (f) => JSON.parse(readFileSync(f, "utf8"));
+const lean = (dist) => {
+  const top = Object.entries(dist ?? {}).filter(([k]) => /^[EI][NS][TF][JP]$/.test(k)).sort((a, b) => b[1] - a[1])[0];
+  return top && top[1] >= 2 ? top[0] : null;
+};
 const works = readdirSync(path.join(ROOT, "works")).map((f) => read(path.join(ROOT, "works", f)));
 
 const out = { generated_at: new Date().toISOString(), works: [], characters: [], pairs: [] };
@@ -24,6 +28,9 @@ for (const w of works) {
       summary: facts?.summary ?? null,
       evidence: facts?.facts?.length ?? 0,
       mbti: t?.mbti?.seed ?? null,
+      // Contested characters still get a lean (plurality of the 4 judgements) so they can
+      // take part in matching; the UI labels them 争议中 and community votes settle them.
+      mbti_lean: t?.mbti?.seed ?? lean(t?.mbti?.distribution),
       mbti_votes: t?.mbti?.distribution ?? null,
       enneagram: t?.enneagram?.seed ?? null,
       status: t?.status ?? "pending",

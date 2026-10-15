@@ -1,0 +1,236 @@
+{
+  "id": "ch_ys_a_lei_qi_nuo",
+  "work_id": "wk_yuan_shen",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "XXTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "所有社交均为策略性主动出击，非能量驱动",
+          "facts": [
+            "f3",
+            "f4",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察权力本质、设计制度、看到人的多重可能性",
+          "facts": [
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策以利益与秩序为轴，情感仅作工具使用",
+          "facts": [
+            "f1",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "建立规则、废除旧制、有明确目标与执行路径",
+          "facts": [
+            "f2",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 6,
+        "why": "以恐惧建立秩序并保护所属群体，控制即忠诚",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.88
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "信息操控与主动对峙均为策略而非社交能量驱动",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "重构身份体系、废除淘汰制，始终在抽象系统层面运作",
+          "facts": [
+            "f2",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以恐惧为工具、棋子与庇护并行，决策逻辑压倒情感",
+          "facts": [
+            "f1",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "夺位后立即立规、改革、谈判，高度结构化与决断",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "核心为掌控与庇护（8），对峙中留有余地、偏好谈判（9翼）",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "主动出击属策略性Te外显，非社交能量驱动",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以棋子、恐惧、利益交换等抽象框架运作",
+          "facts": [
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "杀前任、施压、废除制度均为理性决断",
+          "facts": [
+            "f1",
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "建立规则、废除旧制、掌控局面，偏好结构",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "渴望控制与权威，施压但不毁灭，策略性克制",
+        "facts": [
+          "f2",
+          "f4",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.88
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XXTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无充分事实显示内外向偏好",
+          "facts": []
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无确凿事实指向实感或直觉",
+          "facts": []
+        },
+        "TF": {
+          "pick": "T",
+          "why": "多次依据理性利益而非情感做决策",
+          "facts": [
+            "f1",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "偏好控制、计划与决断，制定规则",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "夺取权力，以恐惧统治，保护下属",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.75
+    }
+  ],
+  "seed_weight_votes": 3
+}

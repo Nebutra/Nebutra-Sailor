@@ -1,0 +1,232 @@
+{
+  "id": "ch_qyn_er_huang_zi_li_cheng_ze",
+  "work_id": "wk_qing_yu_nian",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENTJ": 2,
+      "INTJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "3": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "f2多次主动接近示好，社交为其核心策略手段",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "f4/f6/f8均体现长远布局与抽象战略目标",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "f7利益判断即翻脸，f10对敌不留余地，纯功利决策",
+          "facts": [
+            "f7",
+            "f10",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "f6长期经营夺嫡势力，f8最终执行计划，目标明确有序",
+          "facts": [
+            "f6",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 8,
+        "why": "f6恭顺隐忍+f2表面亲切为形象管理，f10狠辣+f9宁死不屈为8翼",
+        "facts": [
+          "f2",
+          "f6",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "大量暗中、私下、内藏行为，外在为策略面具",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "布局经营夺嫡、长远战略思维贯穿始终",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "工具化用人、果断敌对切换、不留余地",
+          "facts": [
+            "f5",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "豢养、经营、兵变均为有计划的长期布局",
+          "facts": [
+            "f5",
+            "f6",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "宁死不低头、夺权掌控、赤足反叛洒脱",
+        "facts": [
+          "f1",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.73
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "核心模式为隐忍暗中经营，社交皆策略性拉拢",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长期布局夺嫡，着眼权力格局而非当下",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "拉拢失败即转敌对，对敌从不留余地",
+          "facts": [
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "系统性经营势力，最终执行兵变计划",
+          "facts": [
+            "f5",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "宁死不屈、暗中掌控、对敌不留余地",
+        "facts": [
+          "f9",
+          "f10",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近范闲示好拉拢，表现外向社交策略。",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "暗中联手、豢养死士等长远布局，重未来可能。",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "对敌人不留余地，以利益和权力为决策基础。",
+          "facts": [
+            "f10",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "经营夺嫡计划周密，最终果断发动兵变。",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "表面恭顺隐忍，实则掌控夺嫡，宁死不屈求自主。",
+        "facts": [
+          "f6",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

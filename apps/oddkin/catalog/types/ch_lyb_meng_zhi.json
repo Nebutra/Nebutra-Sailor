@@ -1,0 +1,229 @@
+{
+  "id": "ch_lyb_meng_zhi",
+  "work_id": "wk_langya_bang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFJ",
+    "distribution": {
+      "ESFJ": 3,
+      "XSFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 3,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "统五万禁军、凭交情认人、身先士卒，行动导向且重人际联结",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "凭细节认人、不善抽象权谋、以武力直接解决问题",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为情义与不平，忠义两全为其最高价值",
+          "facts": [
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "军人秩序感强、忠诚执行、死守职责；虽不善谋但行事有原则框架",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 8,
+        "why": "忠诚与正义为核心，刚直不阿、身先士卒属6w8的守护者特质",
+        "facts": [
+          "f4",
+          "f5",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "身先士卒、率军死守，行动外放型领导",
+          "facts": [
+            "f8",
+            "f9",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "凭细节认出旧友，不善抽象权谋推演",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "忠义为驱动核心，基于信任而非证据判断",
+          "facts": [
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "军事纪律性强，原则明确且坚守",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心为忠义与坚守，对信念对象极度忠诚",
+        "facts": [
+          "f4",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "刚直直接行动，不善隐藏，需被提醒谨言慎行",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "凭细节认人，身先士卒务实行动，不善抽象权谋",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "始终不信基于信念情感，忠义两全为核心价值观",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一旦认定便坚定执行，死守不退，不善灵活变通",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "刚直身先士卒以武护人，忠诚于自己人且求稳",
+        "facts": [
+          "f5",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无足够信息显示社交倾向或精力来源",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "凭细节认出旧人，不善权谋，重实务武力",
+          "facts": [
+            "f3",
+            "f5",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重旧交情、忠义情感，为冤案不平",
+          "facts": [
+            "f3",
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严守禁军职责，危局中果断死守执行",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "忠勇守职，护主不移，秉持忠义",
+        "facts": [
+          "f4",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

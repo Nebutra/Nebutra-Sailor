@@ -1,0 +1,228 @@
+{
+  "id": "ch_nzmtnh_aobing",
+  "work_id": "wk_nezha_zhi_motong_naohai",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFJ",
+    "distribution": {
+      "INFJ": 3,
+      "IXFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 2,
+      "6": 1,
+      "9": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "社交圈极窄，仅一位挚友，性情内敛克制",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "围绕使命、象征、可能性展开，无感官细节",
+          "facts": [
+            "f1",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以情感与关系为决策核心，无法伤害无辜",
+          "facts": [
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一生被使命与计划定义，接受责任框架",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "温润克制、回避冲突、承压后为关系打破惯性",
+        "facts": [
+          "f4",
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "温润克制、仅一挚友、内省挣扎，典型内倾",
+          "facts": [
+            "f3",
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "由使命、意义、抽象价值冲突驱动而非感官体验",
+          "facts": [
+            "f1",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "无法伤无辜、为友情抗命、以情义护人",
+          "facts": [
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "被规划为执行使命的工具，目标明确、责任驱动",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "强道德标准拒伤无辜，温润克制不主动攻击",
+        "facts": [
+          "f4",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "克制内敛，社交圈极小，不主动发起",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "由象征使命与抽象价值驱动，非感官细节",
+          "facts": [
+            "f1",
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "无法伤害无辜，依内心情感与价值观抉择",
+          "facts": [
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "自我约束、承担使命、关键决断果断",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "对权威的服从与质疑反复挣扎，压力下忠于内心",
+        "facts": [
+          "f2",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "性情温润克制，交友圈限于哪吒一人，注重内在情义而非外向交际。",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无事实明确指向感觉或直觉偏好。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因同情无辜百姓而拒绝屠城，为挚友违背使命，体现情感驱动。",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "接受使命与万龙甲，承袭家族责任，展现判断型的计划与承责倾向。",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "强烈内在道德标准，无法伤害无辜，为正义牺牲，温润避免冲突",
+        "facts": [
+          "f6",
+          "f7",
+          "f4"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

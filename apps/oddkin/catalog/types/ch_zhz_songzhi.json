@@ -1,0 +1,229 @@
+{
+  "id": "ch_zhz_songzhi",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFJ",
+    "distribution": {
+      "ESFJ": 3,
+      "XSFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "2": 1,
+      "6": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "对外颐指气使、主动监视各宫、直接表达敌意",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体事务：看守、传递消息、维护日常用度",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "不离不弃的忠诚驱动，敌意基于情感而非利害计算",
+          "facts": [
+            "f5",
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "执行明确指令、坚守既定职责，逆境中仍维持秩序",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "依附权威、绝对忠诚、警觉监视、对外敌意",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.65
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "仗势对外颐指气使，主动充当耳目介入人际网络",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体动向、日常用度，务实执行而非抽象谋划",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "忠诚驱动追随与敌意，立场由情感依附而非理性判断",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "按指令执行看守、维护秩序与体面，服从既定角色",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "对权威极度忠诚、失势不离、敌我分明，外放执行",
+        "facts": [
+          "f5",
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动对外互动、颐指气使、充当耳目活跃于人际网络",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体事务、日常用度、当下执行，无抽象规划",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以情感忠诚为核心驱动，逆境不离不弃",
+          "facts": [
+            "f5",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "执行既定任务、维护秩序、坚守关系不变",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心动机为忠诚依附，逆境不离；外显攻击性与活跃",
+        "facts": [
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "仗势颐指气使可能出于地位而非本性，无法判断内外向倾向。",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "监视各宫动向、维护日常用度，关注具体实感细节。",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "失势后不离不弃、始终怀有敌意，决策受情感和忠诚驱动。",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严格执行看守任务，维护体面与日常秩序，循规蹈矩。",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": null,
+        "why": "失势后仍忠心伺候，全力维护华妃生活，典型助人者奉献特质。",
+        "facts": [
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

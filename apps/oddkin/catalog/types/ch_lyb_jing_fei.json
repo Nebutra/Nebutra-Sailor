@@ -1,0 +1,248 @@
+{
+  "id": "ch_lyb_jing_fei",
+  "work_id": "wk_langya_bang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 2,
+      "ISFJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 9,
+    "distribution": {
+      "2": 1,
+      "9": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍低调、独自守秘、克制不外露，典型内倾",
+          "facts": [
+            "f2",
+            "f3",
+            "f5",
+            "f6",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "由细节推知身份、以退为进的战略视野",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "关怀不越界、守护秘密、重视正直品格",
+          "facts": [
+            "f5",
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "克制自律、边界清晰、有计划地配合",
+          "facts": [
+            "f6",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 2,
+        "why": "隐忍避冲突、克制己欲、默默关怀他人",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍低调、独自守密、不主动社交",
+          "facts": [
+            "f2",
+            "f3",
+            "f5",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "观察细节识人、精通具体医术、念旧",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "药膳关怀、以正直教导靖王、重情克制",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以退为进有策略、守秘有计划、配合有序",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "隐忍避冲突、默默守护、以正直为内在原则",
+        "facts": [
+          "f2",
+          "f5",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.79
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍安分、低调立足、克制不外露，能量始终内收",
+          "facts": [
+            "f2",
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从生活细节推断身份、以退为进的策略思维、关注长远品格",
+          "facts": [
+            "f4",
+            "f7",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "守护秘密、药膳关怀、教导正直，核心动机为情感与价值观",
+          "facts": [
+            "f5",
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "隐忍有度、以退为进有策略、低调配合有规划",
+          "facts": [
+            "f2",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以关怀守护为核心动机，压抑自我；正直教导与不示弱显1翼",
+        "facts": [
+          "f5",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "始终隐忍安分，暗中行动，独自守秘",
+          "facts": [
+            "f2",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "通过观察生活细节认出林殊，精通实践医术",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对林家旧情不忘，关怀梅长苏，教导正直",
+          "facts": [
+            "f10",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以退为进克制情绪，低调配合计划",
+          "facts": [
+            "f8",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "隐忍以避冲突，有原则地守护和谐",
+        "facts": [
+          "f2",
+          "f8",
+          "f7"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

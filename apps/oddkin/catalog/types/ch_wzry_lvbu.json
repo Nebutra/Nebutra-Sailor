@@ -1,0 +1,237 @@
+{
+  "id": "ch_wzry_lvbu",
+  "work_id": "wk_wangzherongyao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFP": 2,
+      "EFJX": 1,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "4": 2,
+      "8": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "反复向外强调自身，视对手为证明对象",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦肉体武勇与即时战斗，无抽象规划",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "关键抉择皆由情感与怜惜驱动",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "辗转无立足之地，困守被动，缺乏长远布局",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 8,
+        "why": "以「无双」标榜独特，内心深情与外在狂傲形成鲜明反差",
+        "facts": [
+          "f1",
+          "f4",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "EFJX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动挑战、高调宣示、以外部对抗确认自我",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "凭本能即时行动，无长远规划或抽象愿景",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心抉择皆由情感驱动，宁弃利益不弃所爱",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "决断果断、执着身份标签、依附或决裂结构",
+          "facts": [
+            "f1",
+            "f2",
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 2,
+        "why": "以力量自居、绝不示弱、誓死保护所爱之人",
+        "facts": [
+          "f1",
+          "f5",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "自号无双、以对手为观众证明自身，外向表现欲极强",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以武勇立身、困守孤城皆为即时具身应对，无抽象远期规划",
+          "facts": [
+            "f1",
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为怜惜貂蝉决裂旧主、赴死只叹其安危，皆情感价值驱动",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "辗转无立足之地、临阵抉择随情而发，无系统计划与闭合倾向",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "「天下无双」为独特性宣言，以对手为镜证我之不可替代",
+        "facts": [
+          "f1",
+          "f9",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "展现武力冠绝天下，战斗强调无双，寻求外在认可。",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦具体战斗技艺与眼前保护貂蝉，无抽象思维迹象。",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因对貂蝉的怜惜而背叛废主，临死只念其安危。",
+          "facts": [
+            "f4",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "毅然决断背叛与拒弃城，行事果断不善变通。",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "自号无双，护弱抗强，为信念叛主，八型挑战者特质。",
+        "facts": [
+          "f1",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

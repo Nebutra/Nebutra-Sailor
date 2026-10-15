@@ -1,0 +1,243 @@
+{
+  "id": "ch_mztkn_ling_mu_yuan_zi",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFP": 1,
+      "ESFP": 2,
+      "E S F P": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 2,
+      "7": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动搭讪、公开表达、频繁邀请众人聚会",
+          "facts": [
+            "f2",
+            "f3",
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "对基德浪漫幻想、以剪发作象征性表达",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "友情先于自保、为爱人剪发、坚定等待",
+          "facts": [
+            "f5",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "口无遮拦、冲动搭讪、即兴剪发，缺乏规划性",
+          "facts": [
+            "f2",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "追求刺激与浪漫、社交活跃、遇险时爆发行动力",
+        "facts": [
+          "f2",
+          "f3",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "搭讪、公开表白、频繁组织聚会，社交能量外放",
+          "facts": [
+            "f2",
+            "f3",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "追帅哥、去具体场所、口无遮拦说出眼前线索，感官驱动",
+          "facts": [
+            "f2",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为友情不顾安危、为爱人剪发，情感优先于理性",
+          "facts": [
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随性搭讪入险境、口无遮拦，行为即兴少计划",
+          "facts": [
+            "f2",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "友情先于自保、为对方牺牲改变，渴望被需要且外在热情",
+        "facts": [
+          "f1",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "E S F P",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交、邀请同伴、大声表达、外向追人",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以貌取人、剪发等具象行动、关注当下体验",
+          "facts": [
+            "f2",
+            "f9",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动决策、友情先于自保、为爱改变外形",
+          "facts": [
+            "f5",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "花痴式随性、口无遮拦不预设计划、即兴行动",
+          "facts": [
+            "f2",
+            "f8",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "渴望被爱、为朋友冒险、用付出来维系关系",
+        "facts": [
+          "f5",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "性格外向，热衷社交，常主动与人互动。",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体感官体验，如对外貌的痴迷与行动表达。",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策由情感驱动，重友情、爱情，不顾自身安危。",
+          "facts": [
+            "f1",
+            "f5",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随性冲动，不拘计划，直率发言且易卷入意外。",
+          "facts": [
+            "f2",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "追求快乐与新奇，痴迷帅哥、常办聚会；对亲友忠心不渝。",
+        "facts": [
+          "f2",
+          "f6",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

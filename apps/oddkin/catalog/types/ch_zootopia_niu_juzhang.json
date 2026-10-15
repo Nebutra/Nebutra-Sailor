@@ -1,0 +1,230 @@
+{
+  "id": "ch_zootopia_niu_juzhang",
+  "work_id": "wk_zootopia",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "XSTJ": 2,
+      "ESTJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "1": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "f2直接对抗偏E，f7旁观不干预偏I，证据矛盾",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "始终聚焦具体职责、证据与可操作任务",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以层级和逻辑决策，非情感驱动",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "设定截止期限、强调角色边界、正式认可仪式",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "以权威划定边界，尊重实力后给予认可",
+        "facts": [
+          "f2",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "当面直接拒绝、公开肯定、正式认可，表达外显",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "强调职级、具体任务、可量化时限，务实导向",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "按规则分配、基于结果认可，不迁就情感",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "职责边界清晰、设定时限、事后正式总结",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "掌控权威、直接果断；被施压才让步，未主动纠正下属",
+        "facts": [
+          "f2",
+          "f3",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开下达指令、当众认可下属，管理风格外向",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦具体职责分配与48小时明确期限，务实导向",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以角色层级和规则拒绝个人热情，重逻辑轻情感",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "强调岗位职责、设定截止期限、流程化认可",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "强势控制局面，以权威界定边界，重视实力与服从",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "缺乏社交偏好相关事实，不足以判断内外向。",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重具体职责与规则，坚持交警不应涉足侦探工作。",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "依据规章制度与任务结果做决定，公开肯定基于破案贡献。",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严格按岗位规范执行，决策迅速，即使施压后也明确期限。",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "严守规章与秩序，强调岗位本分，最终公正认可表现。",
+        "facts": [
+          "f2",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    }
+  ],
+  "seed_weight_votes": 3
+}

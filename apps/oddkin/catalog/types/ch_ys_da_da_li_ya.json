@@ -1,0 +1,225 @@
+{
+  "id": "ch_ys_da_da_li_ya",
+  "work_id": "wk_yuan_shen",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESTP",
+    "distribution": {
+      "ESTP": 3,
+      "ENTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "7": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交、开朗待人，从外部互动获取能量",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "享受即时交锋体验，重感官刺激胜过抽象规划",
+          "facts": [
+            "f9",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "执行任务冷酷果断，战略意图压倒情感考量",
+          "facts": [
+            "f2",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "灵活应变寻找出路，随和开放而非刚性计划",
+          "facts": [
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "正面迎敌不示弱，掌控环境，享受力量交锋",
+        "facts": [
+          "f3",
+          "f7",
+          "f9",
+          "f2"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近、开朗随和，从外部互动获取能量",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "享受当下交锋、适应环境、极端身体锤炼，Se密集",
+          "facts": [
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷酷果断、不推诿、正面迎战，决策以效率为导向",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随和开放、灵活适应环境、享受过程而非执着结果",
+          "facts": [
+            "f7",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "正面迎战、享受对抗、掌控试探，8w7兼具力量与享乐",
+        "facts": [
+          "f3",
+          "f9",
+          "f2",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近、享受交锋、待人开朗",
+          "facts": [
+            "f1",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "沉浸当下战斗体验、随机应变适应环境",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "执行任务冷酷果断、战略计算唤醒奥赛尔",
+          "facts": [
+            "f2",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "身陷囹圄仍灵活寻找出路、享受过程",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "正面迎敌不退、享受战斗强度、拒绝被控制",
+        "facts": [
+          "f3",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动搭话旅行者，待人开朗，狱中保持斗志。",
+          "facts": [
+            "f1",
+            "f10",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "暗中策划解封奥赛尔，谋定而后动。",
+          "facts": [
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "谋划冷静、任务冷酷，失败不推诿。",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "享受战斗过程，适应狱中环境灵活求存。",
+          "facts": [
+            "f9",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "渴求刺激，享受交锋，逆境中保持斗志，挑战强敌。",
+        "facts": [
+          "f9",
+          "f7",
+          "f3"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

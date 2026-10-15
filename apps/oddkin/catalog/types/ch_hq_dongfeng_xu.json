@@ -1,0 +1,233 @@
+{
+  "id": "ch_hq_dongfeng_xu",
+  "work_id": "wk_haikyuu",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISFJ",
+    "distribution": {
+      "ISFJ": 3,
+      "IFSP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "性格胆小温和，内心焦虑依赖他人信任而非主动社交",
+          "facts": [
+            "f6",
+            "f4",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注现实表现与当下责任，务实应对拦网等具体情境",
+          "facts": [
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以他人信任为精神支柱，性格温和，重视情感连接",
+          "facts": [
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "稳定可靠，关键时刻果断承担，有序托付后辈离队",
+          "facts": [
+            "f9",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心恐惧驱动，依赖可靠盟友，压力下反恐惧式挺身而出",
+        "facts": [
+          "f3",
+          "f4",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "IFSP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "胆小温和，依赖少数人信任而非广泛社交",
+          "facts": [
+            "f6",
+            "f4",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "受具体失败记忆驱动，行动以身体直接对抗为主",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "精神支柱是他人信任，动力源于情感联结",
+          "facts": [
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "需外部劝说才归队，初期犹豫不决，适应性强",
+          "facts": [
+            "f2",
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 9,
+        "why": "核心恐惧失败与不安，依赖忠诚对象获得安全感",
+        "facts": [
+          "f3",
+          "f4",
+          "f2",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "胆小温和，依赖少数深层关系而非广泛社交",
+          "facts": [
+            "f6",
+            "f4",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体身体感受与当下经验，无明显抽象愿景",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以情感连接和他人认可为行动核心动力",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "关键时刻主动担责，有始有终稳定可靠",
+          "facts": [
+            "f7",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "极度依赖信任获取安全感，胆小但忠诚担当",
+        "facts": [
+          "f3",
+          "f4",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "需他人劝说才归队，性格胆小温和，依赖同伴信任。",
+          "facts": [
+            "f2",
+            "f6",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "因过去被拦死经历而犹豫，关注日向的具体跳跃力。",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因队伍需要而回归，依赖西谷的情感支持。",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "归队后稳定发挥，最终有计划地托付后辈毕业。",
+          "facts": [
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "胆小温和需支持，关键时刻却敢承担王牌责任。",
+        "facts": [
+          "f6",
+          "f4",
+          "f7"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

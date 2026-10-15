@@ -1,0 +1,231 @@
+{
+  "id": "ch_zshz_jia_ru_xiao_zi",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISFJ": 1,
+      "ISTJ": 2,
+      "ISTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 5,
+    "distribution": {
+      "5": 3,
+      "9": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "旁观者姿态，不过度表露情感，独自承担工作",
+          "facts": [
+            "f4",
+            "f10",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注当下具体任务，冷静处理实际事务",
+          "facts": [
+            "f5",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "专业克制、不过度表露情感、冷静应对突发",
+          "facts": [
+            "f4",
+            "f6",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚守岗位未曾退缩，始终选择自己的路",
+          "facts": [
+            "f8",
+            "f10",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "不卷入冲突却坚守原则，旁观中保持自我稳定",
+        "facts": [
+          "f2",
+          "f10",
+          "f8",
+          "f4"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "旁观者姿态，独自承担，不依附群体行动",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注当下具体医疗任务，务实处理伤员",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静理性，不过度表露情感，不情绪化决策",
+          "facts": [
+            "f4",
+            "f6",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚守固定职责，始终选择自己的路，决断稳定",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "旁观者保持距离，独自承担，忠诚坚守职责不退缩",
+        "facts": [
+          "f3",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "旁观者姿态、不主动表露情感、独处承担工作",
+          "facts": [
+            "f4",
+            "f10",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注具体医疗实务，处理当下伤员而非抽象愿景",
+          "facts": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静善后、不过度表露情感、理性克制",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "不主动规划路径，随遇而安接受现实变化",
+          "facts": [
+            "f2",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "旁观者距离感、情感克制、独立选择自己的路",
+        "facts": [
+          "f10",
+          "f4",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "以旁观者姿态独立选择道路，未追随他人",
+          "facts": [
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注具体医疗任务，实际处理大量伤员",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "态度专业，情感内敛，冷静应对危机",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期坚守岗位，有计划地履行职责",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "旁观者姿态独立观察，冷静理性且责任感强",
+        "facts": [
+          "f10",
+          "f4",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

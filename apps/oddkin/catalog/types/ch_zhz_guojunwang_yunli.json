@@ -1,0 +1,240 @@
+{
+  "id": "ch_zhz_guojunwang_yunli",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFP",
+    "distribution": {
+      "INFP": 4
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "4": 2,
+      "9": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "寄情独处、暗中探望、隐忍不辩，能量向内",
+          "facts": [
+            "f1",
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以乐声相知、超越规则私定终身、从容赴死，追求精神意义",
+          "facts": [
+            "f2",
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "欣赏不占有、不求回报、宽厚不苛待，以情感和谐为驱动",
+          "facts": [
+            "f2",
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "无目标规划，随遇而安接受赐婚，不被外在框架约束",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 4,
+        "why": "隐忍不辩、宽厚包容、不抗拒命运安排；兼有艺术气质与浪漫牺牲",
+        "facts": [
+          "f5",
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "寄情诗画独处、克制守护代替纠缠，明显内倾",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以乐声意境相知、为理想超越现实，强直觉倾向",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策皆以情感关怀为轴，欣赏不占有、宽厚不苛待",
+          "facts": [
+            "f2",
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "被动接受赐婚、隐忍不辩，无掌控规划倾向",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 4,
+        "why": "一生回避冲突、被动顺从，兼有理想化殉情，典型9w4",
+        "facts": [
+          "f1",
+          "f5",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.88
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "寄情音律诗画、独处内省、主动保持距离",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以精神共鸣相知，超越现实身份追求理想之爱",
+          "facts": [
+            "f2",
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为由情感与价值观驱动，宽厚、成全、牺牲",
+          "facts": [
+            "f3",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "不争不谋、被动接受、随遇而安、不强求规划",
+          "facts": [
+            "f1",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "浪漫理想主义，以死成全深情，隐忍不争，寄情艺术",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不争皇权，寄情文艺，暗中守护，隐忍克制",
+          "facts": [
+            "f1",
+            "f3",
+            "f7",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "醉心音律诗画，因乐声精神相知",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "无私付出、宽厚待人、以死守护所爱",
+          "facts": [
+            "f2",
+            "f3",
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随缘不争、接受赐婚、克制守护而非操控",
+          "facts": [
+            "f1",
+            "f5",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "艺术气质、深情浪漫、为爱牺牲的悲剧感",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

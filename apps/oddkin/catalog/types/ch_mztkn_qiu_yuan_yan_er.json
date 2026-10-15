@@ -1,0 +1,223 @@
+{
+  "id": "ch_mztkn_qiu_yuan_yan_er",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFP": 1,
+      "ESFP": 2,
+      "ENFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近孤僻者、充当社交润滑剂、化解气氛",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "拆弹中明确选择相信直觉而非纯理性分析",
+          "facts": [
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "温和回应挑衅、优先保护同伴、调解人际和谐",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "灵活即兴化解紧张、信任直觉、乐观随性",
+          "facts": [
+            "f3",
+            "f6",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 7,
+        "why": "主动关怀孤僻者、保护同伴、以轻松方式维系关系",
+        "facts": [
+          "f1",
+          "f4",
+          "f5",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近他人、充当社交润滑剂、化解紧张",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "拆弹中依赖当下直觉判断，务实保护同伴",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "温和不放弃、优先同伴安全、调解人际",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "乐观轻松、信任直觉、灵活应变",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "核心动机是主动连接并帮助他人，社交魅力强",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近孤僻者，充当社交润滑剂，轻松化解气氛",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注同伴安全等具体现实，拆弹中凭经验而非抽象推理",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "面对挑衅仍温和，不放弃对方，优先保护同伴感受",
+          "facts": [
+            "f4",
+            "f5",
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "以轻松态度化解紧张，相信直觉而非预设方案",
+          "facts": [
+            "f6",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "主动关怀孤僻者并坚持不放弃，兼具社交魅力",
+        "facts": [
+          "f1",
+          "f4",
+          "f2"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近孤僻者并成为社交润滑剂，显外向倾向",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "在拆弹训练中依靠直觉判断",
+          "facts": [
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "温和回应挑衅，优先保护同伴安全",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "缺乏组织计划性或随性应变的确切事实",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": null,
+        "why": "主动关怀孤僻者，积极调解关系，助人倾向显著",
+        "facts": [
+          "f1",
+          "f4",
+          "f5",
+          "f2"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

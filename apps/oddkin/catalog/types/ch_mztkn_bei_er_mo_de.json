@@ -1,0 +1,226 @@
+{
+  "id": "ch_mztkn_bei_er_mo_de",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 1,
+      "INTJ": 2,
+      "XXFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "4": 2,
+      "5": 1,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自保有秘密行动，选择独自离去",
+          "facts": [
+            "f8",
+            "f10",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长期布局伪装，洞察身份却隐瞒，谋略超越表象",
+          "facts": [
+            "f3",
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因情感纽带违背组织指令，称Angel并放走",
+          "facts": [
+            "f1",
+            "f3",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "计划周密不留余地，以母女双身份长期维持结构",
+          "facts": [
+            "f6",
+            "f9",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "冷血掌控局面，独立于组织权威，保护所爱之人",
+        "facts": [
+          "f2",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "所有行动均独自隐秘完成，从不公开真实自我",
+          "facts": [
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长期战略伪装、多重身份构建、周密布局",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷血执行、计划不留余地，情感仅限个人执念",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期潜伏监视、周密设计炸死计划，框架性强",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "核心为隐藏与知识控制，兼具个人执念的浪漫底色",
+        "facts": [
+          "f9",
+          "f3",
+          "f8",
+          "f1"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "一切行动暗中独立，从不暴露真实自我",
+          "facts": [
+            "f4",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注秘密、可能性与宏大叙事而非当下感官",
+          "facts": [
+            "f3",
+            "f9",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "日常决策框架为冷血计算与周密布局",
+          "facts": [
+            "f2",
+            "f6",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期伪装、设局、预案撤退均体现强计划性",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "真实身份与动机始终成谜，对Angel理想化，最终独自离去",
+        "facts": [
+          "f9",
+          "f1",
+          "f10",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XXFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明确内外向偏好事实支撑。",
+          "facts": []
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无明确感知方式事实支撑。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因被救报恩称兰为Angel，违背组织达成个人情感抉择。",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以新出医生身份长期监视、设计车厢灭口均呈现周密计划性。",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "以神秘身份独立行动，将个人法则与独特情感投射于天使符号。",
+        "facts": [
+          "f9",
+          "f8",
+          "f1"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

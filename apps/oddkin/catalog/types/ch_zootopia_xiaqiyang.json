@@ -1,0 +1,216 @@
+{
+  "id": "ch_zootopia_xiaqiyang",
+  "work_id": "wk_zootopia",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFJ": 1,
+      "ENFX": 1,
+      "ENF X": 1,
+      "EXFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 9,
+    "distribution": {
+      "2": 1,
+      "9": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开登台、大型演唱会、户外广告均面向公众",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注和平共处的抽象理念与象征性行动",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心诉求是和谐、团结、消除对立恐惧",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有规划地用行动和大型活动传达理念",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 8,
+        "why": "主动发声促和谐，以行动而非沉默推动团结",
+        "facts": [
+          "f4",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开登台演讲、举办大型演唱会、巨幅户外广告",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "倡导抽象理念'和平共处'，用行动象征意义",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以和谐与包容为价值核心，呼吁消除恐惧对立",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "无事实体现计划性或即兴性偏好",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "以自身影响力助人团结，表演性强烈",
+        "facts": [
+          "f4",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.65
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENF X",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开登台发言、举办大型演唱会，面向群体行动",
+          "facts": [
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "用象征性行动传递抽象理念，关注物种共存的深层意义",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以情感呼吁消除对立，用欢庆联结众人",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "无事实体现长期规划或即兴偏好",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "核心动机是消除对立、促进和谐，并带理想主义原则",
+        "facts": [
+          "f4",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.6
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "EXFX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开登台发言并举办大型演唱会，与大量观众互动",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "缺乏体现信息接收偏好的事实",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "呼吁停止对立，强调和平共处，基于情感与价值观",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "缺乏判断与感知偏好的事实",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "专注调和物种矛盾，追求团结和谐，呈现和平者与理想主义倾向",
+        "facts": [
+          "f4",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

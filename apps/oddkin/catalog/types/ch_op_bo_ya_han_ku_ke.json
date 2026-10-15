@@ -1,0 +1,240 @@
+{
+  "id": "ch_op_bo_ya_han_ku_ke",
+  "work_id": "wk_hai_zei_wang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFJ": 1,
+      "ESFJ": 2,
+      "INFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "3": 1,
+      "4": 1,
+      "8": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "号令全国、混战主动出击、情感强烈外放",
+          "facts": [
+            "f4",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以美貌为身份核心、对路飞深层意义直觉反应、非理性全局厌恶",
+          "facts": [
+            "f2",
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "几乎所有重大决策由情感驱动，立场倒向路飞压倒职责",
+          "facts": [
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "控制局面、坚守不退让、有明确秩序感",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "因被看见真实自我而感动，以美貌确立独特性，隐藏不完美过去",
+        "facts": [
+          "f2",
+          "f3",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "号令全国、主动出击、外放情绪",
+          "facts": [
+            "f4",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "即时应对威胁、利用当下情境、注重感官形象",
+          "facts": [
+            "f1",
+            "f6",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因一举动动心、为感情颠覆立场",
+          "facts": [
+            "f2",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "控制欲强、有策略计划、坚守不退让",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 3,
+        "why": "以力量掩盖脆弱、掌控一切、保护所爱",
+        "facts": [
+          "f1",
+          "f4",
+          "f5",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "自我感高度依赖外部认可与观众反应",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体美貌、权力、威胁等现实要素",
+          "facts": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对路飞的情感压倒一切理性与立场判断",
+          "facts": [
+            "f2",
+            "f6",
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "控制信息、坚守立场、有明确计划性",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "以美貌构建形象、维护自尊，深层恐惧暴露奴隶过去",
+        "facts": [
+          "f3",
+          "f5",
+          "f4"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "极力隐藏过去，对多数人冷漠，内心情感驱动。",
+          "facts": [
+            "f5",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以主观美感理解世界，凭直觉和信念行事。",
+          "facts": [
+            "f3",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为均由个人情感驱动，为爱不顾一切。",
+          "facts": [
+            "f2",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "专断号令全国，极力控制秘密，坚守岛屿。",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "支配性强，以攻为守，任性自恋，恐惧被控制。",
+        "facts": [
+          "f3",
+          "f5",
+          "f4",
+          "f1"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

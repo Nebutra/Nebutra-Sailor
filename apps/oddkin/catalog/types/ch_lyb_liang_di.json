@@ -1,0 +1,233 @@
+{
+  "id": "ch_lyb_liang_di",
+  "work_id": "wk_langya_bang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "XSTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "6": 2,
+      "8": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "偏好幕后操控、居中制衡，不直接面对冲突",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以长远权力格局为棋盘，纵容互耗、权衡利用",
+          "facts": [
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "为固权可杀子、陷友、屠军，决策纯以利害为轴",
+          "facts": [
+            "f1",
+            "f3",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局维持控制秩序，拒绝打破自身框架认错",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心恐惧失去权威，以猜忌操控应对不安全感",
+        "facts": [
+          "f2",
+          "f3",
+          "f4",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "惯于暗中算计操控，不信任他人，f4居中幕后",
+          "facts": [
+            "f2",
+            "f3",
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从声望预判威胁，构建抽象制衡模型",
+          "facts": [
+            "f2",
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "赐亲子、陷挚友均基于权力逻辑无情感让步",
+          "facts": [
+            "f1",
+            "f3",
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期预设操控计划，精密管控信息输出",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 8,
+        "why": "核心恐惧被威胁取代，以制衡保安全，偏8攻击性清除",
+        "facts": [
+          "f2",
+          "f3",
+          "f4",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "居中操控、幕后布局，非外向型领袖",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察权力格局与潜在威胁，抽象推演",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以权谋逻辑决断，杀子弃友均出于利害计算",
+          "facts": [
+            "f1",
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期控局、措辞含糊皆显计划与闭合需求",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "核心恐惧为失控，以操控与清除威胁维持权力",
+        "facts": [
+          "f2",
+          "f4",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "事实中无明确内外倾向表现。",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体威胁与实力，务实操控。",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策冷酷，为权牺牲亲子挚友。",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期操控党争，固执维护权威。",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "核心恐惧失控，用权力打压威胁。",
+        "facts": [
+          "f2",
+          "f4"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

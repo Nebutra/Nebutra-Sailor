@@ -1,0 +1,224 @@
+{
+  "id": "ch_zshz_fu_hei_hui",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INxJ": 1,
+      "INTJ": 1,
+      "INFJ": 1,
+      "XNFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 2,
+      "2": 1,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INxJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "脱离家族独立行动，独处战斗不随群撤退",
+          "facts": [
+            "f5",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "f2抽象理念偏N，f4冷静战术偏S，方向不一",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心动力为亲情，决策由价值观驱动而非纯逻辑",
+          "facts": [
+            "f6",
+            "f3",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "持明确排斥立场，有确定信念与优先级规划",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "坚守'不平等救人'原则，对违背信念者持排斥",
+        "facts": [
+          "f1",
+          "f2",
+          "f8"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "内省独立，脱离家族自主行动，信念深藏不外露",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象理念驱动行为，关注内在精神世界",
+          "facts": [
+            "f2",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静战术判断，原则性排斥而非情绪化反应",
+          "facts": [
+            "f4",
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确（救姐姐），行动有方向感与计划性",
+          "facts": [
+            "f6",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "以忠诚与责任感驱动，保护同伴与平民，信念坚定",
+        "facts": [
+          "f3",
+          "f8",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独立行动、脱离家族、冷静克制，无外向社交行为",
+          "facts": [
+            "f5",
+            "f4",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注本质与信念，领域展开体现抽象深层理解",
+          "facts": [
+            "f4",
+            "f7",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为保护同伴与姐姐，价值判断优先于效率",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "信念坚定、有明确是非标准、目标导向",
+          "facts": [
+            "f2",
+            "f1",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "强烈的内在正确性标准，冷静自持，对不公正有明确判断",
+        "facts": [
+          "f2",
+          "f1",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明确社交或独处偏好事实",
+          "facts": []
+        },
+        "SN": {
+          "pick": "N",
+          "why": "坚守'不平等地救人'抽象信念",
+          "facts": [
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "基于感情坚持救同伴、保护平民",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "面对危机果断决定留下或救同伴",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "因姐姐昏迷成为咒术师，保护同伴和平民，体现助人动机",
+        "facts": [
+          "f6",
+          "f3",
+          "f8"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

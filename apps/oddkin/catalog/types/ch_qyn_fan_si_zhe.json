@@ -1,0 +1,229 @@
+{
+  "id": "ch_qyn_fan_si_zhe",
+  "work_id": "wk_qing_yu_nian",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESTJ",
+    "distribution": {
+      "ESTJ": 3,
+      "XSTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "3": 1,
+      "5": 1,
+      "6": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "日常言行外显，主动经营商业网络，非内隐型",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体数字、账目盈亏、实际成本，无抽象愿景",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以利益计算为决策核心，敌友判断基于利害而非情感",
+          "facts": [
+            "f1",
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "暗中布局有计划性，接手经营后系统管控成本",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "偏执积累金钱求安全感，对信任者忠诚依赖",
+        "facts": [
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "日常言行外显、经营社交活跃",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦具体账目数字与实利，非抽象思辨",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策核心为利益计算，非情感优先",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "系统性成本控制与商业网络经营",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "对金钱资源近乎偏执的囤积，辅以忠诚依赖",
+        "facts": [
+          "f6",
+          "f4",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "言行外显、主动经营商业网络，非暗中退缩型",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦具体账目、成本、利润，无抽象概念偏好",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "核心驱动为利益计算与成本控制，情感为辅助",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "偏执于固定模式，主动规划经营，非随性知觉型",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "对潜在威胁警觉、需时间建立信任、最终忠诚站队",
+        "facts": [
+          "f1",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "未体现内外向偏好",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "心算账目、成本控制、逐利，关注具体现实利益",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "极度利益计算，偏执金钱，决策基于盈亏",
+          "facts": [
+            "f2",
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "成本控制与经营网络显示计划性和目标导向",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": null,
+        "why": "逐利本色，贪财成性，心算天赋追求成功与价值",
+        "facts": [
+          "f2",
+          "f4",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

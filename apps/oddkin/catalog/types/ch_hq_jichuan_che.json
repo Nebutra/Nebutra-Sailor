@@ -1,0 +1,230 @@
+{
+  "id": "ch_hq_jichuan_che",
+  "work_id": "wk_haikyuu",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFJ": 2,
+      "ENTP": 1,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 3,
+    "distribution": {
+      "3": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "场上核心组织者，情绪外露需刹车，主动关注每位攻手",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "读懂对手意图并即时调整，偏模式洞察而非纯经验",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "赛后落泪、不甘、需情绪刹车，情感驱动明显",
+          "facts": [
+            "f2",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确信条体系，靠反复练习系统弥补，目标坚定",
+          "facts": [
+            "f3",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "核心驱动是证明自己、不甘落后，情感深度指向3w4",
+        "facts": [
+          "f5",
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "二传核心需广泛互动，领导全队战术沟通",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察模式与可能性，读懂意图即时调整",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策核心为功能性优化，理性自评弥补不足",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "比赛风格为观察-即时调整，灵活应变优先",
+          "facts": [
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "核心驱动为证明自我价值，失败后情感痛苦深",
+        "facts": [
+          "f5",
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪外露需外部刹车，以他人为中心，核心展示位",
+          "facts": [
+            "f2",
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "读懂意图属抽象模式识别，非感官细节",
+          "facts": [
+            "f9",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "赛后落泪、情绪需刹车、关注每位攻手感受",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确信条、系统练习、规划性远赴阿根廷",
+          "facts": [
+            "f3",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "自认无天赋而用成就证明价值，情感表达强烈",
+        "facts": [
+          "f5",
+          "f6",
+          "f3",
+          "f4",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "善于沟通调动队友，关注外部环境",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依靠反复练习和观察，注重具体细节",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感丰富，重视人际关系，情绪影响大",
+          "facts": [
+            "f2",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确目标和计划，自律练习",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 2,
+        "why": "追求成功，不服输，依赖密友情感支持",
+        "facts": [
+          "f5",
+          "f6",
+          "f2"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

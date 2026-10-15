@@ -1,0 +1,211 @@
+{
+  "id": "ch_lyb_tai_zi_xiao_jing_xuan",
+  "work_id": "wk_langya_bang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISFX": 1,
+      "XS?J": 1,
+      "ESFJ": 1,
+      "ESXJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFX",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "被动居位、依赖幕僚，无法明确内外倾偏好",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体人事安排，缺乏宏观战略视野",
+          "facts": [
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "急躁多疑、缺乏冷静分析，情绪主导反应",
+          "facts": [
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "安插亲信掌控要职，倾向建立秩序控制",
+          "facts": [
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "高度依赖权威人物，多疑焦虑，缺乏自信",
+        "facts": [
+          "f2",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.55
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "XS?J",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "f3主动招揽偏E，但f10高度依赖他人动机不明，证据矛盾",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "f4具体安插亲信，f7缺乏冷静远见，f10无宏观判断",
+          "facts": [
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "X",
+          "why": "f4冷酷布局偏T，f7急躁多疑偏F，证据相互矛盾",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "f4有意识地安插亲信掌控六部，体现组织性布局",
+          "facts": [
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "f2凡事倚重谢玉、f10决策高度依赖幕僚，典型恐惧驱动型依附",
+        "facts": [
+          "f2",
+          "f10",
+          "f7"
+        ]
+      },
+      "confidence": 0.55
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动招揽人才、经营人际网络，处于政治前台",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体人脉与职位，缺乏战略远见与独立判断",
+          "facts": [
+            "f10",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "急躁多疑、情感驱动，无冷静理性决策能力",
+          "facts": [
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "试图安插亲信掌控局面，偏好结构化控制",
+          "facts": [
+            "f4",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "依赖权威、多疑、缺乏独立判断，核心恐惧为失去安全位置",
+        "facts": [
+          "f2",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.55
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESXJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动试图招揽梅长苏，展现外向行动取向",
+          "facts": [
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "着重经营具体势力、安插亲信掌控实权部门",
+          "facts": [
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "X",
+          "why": "缺乏足够体现决策逻辑或情感优先的事实",
+          "facts": []
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有意识地布局朝中势力，体现计划性",
+          "facts": [
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "凡事倚重谢玉谋断，缺乏独立判断，体现寻求权威支持的特质",
+        "facts": [
+          "f2",
+          "f10"
+        ]
+      },
+      "confidence": 0.65
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,222 @@
+{
+  "id": "ch_op_suo_long",
+  "work_id": "wk_hai_zei_wang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 1,
+      "ISTJ": 2,
+      "XSXJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "3": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自承受痛苦并隐瞒代价，内在驱动而非社交驱动",
+          "facts": [
+            "f7",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "战斗中直觉跳跃领悟斩铁，关注宏大愿景而非细节",
+          "facts": [
+            "f5",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "坚持原则先道歉再归队，理性目标驱动决策",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "立誓明确目标、制定两年修行计划、纪律严明",
+          "facts": [
+            "f1",
+            "f9",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "正面应战强敌不退、保护同伴、不示弱、控制局面",
+        "facts": [
+          "f10",
+          "f7",
+          "f3",
+          "f4"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "f7替人受痛却隐瞒代价，f9独自修行，情感内敛不外露",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "f5身体层面领悟斩铁，f10正面硬刚，行动依赖感官与当下",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "f4以规则原则优先于人情，f2以目标逻辑决定行动",
+          "facts": [
+            "f4",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "f1目标明确，f4坚持标准不退让，f9有计划地长期修行",
+          "facts": [
+            "f1",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "f3惨败不退、f10正面应战体现掌控欲；f7隐瞒体现8号不愿示弱",
+        "facts": [
+          "f3",
+          "f10",
+          "f7"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自承受伤痛并隐瞒代价，无主动社交行为",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "从实战中领悟斩铁，以具体训练达成目标",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "团队危机中坚持原则优先，冷静决断",
+          "facts": [
+            "f4",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期目标明确，严守承诺与纪律",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "追求世界第一、不容失败、请人见证，情感内敛",
+        "facts": [
+          "f1",
+          "f3",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSXJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无事实直接反映内向或外向偏好。",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "倾向通过实战经验领悟切合现实的技巧。",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "X",
+          "why": "f4体现原则性思考，f7体现深厚情感，两者矛盾。",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一贯为目标制定计划并坚持原则。",
+          "facts": [
+            "f9",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "直面强敌不退，追求力量，隐忍代价并自我牺牲。",
+        "facts": [
+          "f3",
+          "f10",
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.5
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,234 @@
+{
+  "id": "ch_op_wu_suo_pu",
+  "work_id": "wk_hai_zei_wang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFJ": 1,
+      "ESFP": 1,
+      "ENFP": 1,
+      "XSFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "决斗、公开宣战、合力对抗均指向群体中活跃表达",
+          "facts": [
+            "f4",
+            "f5",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体事物（船、弹弓、盐）与感官细节察觉",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "所有关键抉择均由情感与价值观驱动而非逻辑权衡",
+          "facts": [
+            "f1",
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚定立场、有计划修行、对承诺的执着体现判断型",
+          "facts": [
+            "f4",
+            "f8",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心恐惧与忠诚驱动：极度恐惧仍为同伴克服之",
+        "facts": [
+          "f7",
+          "f10",
+          "f5"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开宣战、主动出击保护他人，行动外向",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "察觉细节阴谋、实操弹弓技法，偏重具体经验",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因情感牵挂决斗、为同伴与孩童行动，价值观驱动",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "临场化装、即兴用盐净化、情绪化决斗，灵活随性",
+          "facts": [
+            "f5",
+            "f7",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心恐惧却仍忠诚护友，冒险精神显7翼",
+        "facts": [
+          "f1",
+          "f7",
+          "f10",
+          "f4"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "当众宣战、化身角色表演、协同作战，能量向外",
+          "facts": [
+            "f5",
+            "f10",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "即兴创造角色、创新战法、察觉隐藏阴谋，重可能性",
+          "facts": [
+            "f5",
+            "f8",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "冒死护人、为伙伴决斗、救孩童，决策由情感驱动",
+          "facts": [
+            "f1",
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "冲动决斗、临场退缩、即兴表演，随性应变非计划型",
+          "facts": [
+            "f4",
+            "f7",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心恐惧被弃/无力，忠诚护同伴，以角色扮演获取勇气",
+        "facts": [
+          "f1",
+          "f4",
+          "f5",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSFX",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明确内外向偏好证据",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "察觉阴谋基于细节(f1)，强化弹弓(f8)，精准狙击(f10)",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "冒死保护(f1)，为同伴与旗帜而战(f3,f5)",
+          "facts": [
+            "f1",
+            "f3",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "虽有决定出海(f2)，但无充分JP依据",
+          "facts": [
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "克服恐惧(f7,f10)，忠于同伴与船(f3,f4,f5)",
+        "facts": [
+          "f7",
+          "f10",
+          "f3",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,238 @@
+{
+  "id": "ch_zootopia_benjieming_bao_jingguan",
+  "work_id": "wk_zootopia",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFP",
+    "distribution": {
+      "ESFP": 4
+    }
+  },
+  "enneagram": {
+    "seed": 7,
+    "distribution": {
+      "2": 1,
+      "7": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动迎接、兴奋分享、与同事欢庆，社交能量外放",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注感官享乐（零食、追星），无抽象模式偏好证据",
+          "facts": [
+            "f3",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "热情迎人、平等友善、主动协助，以人际和谐为优先",
+          "facts": [
+            "f1",
+            "f4",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "桌上摆零食随性、贬职后无怨随遇而安，非计划型",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 7,
+        "why": "核心动机是被需要与被喜爱（先迎人、平等助人），7翼解释享乐随性",
+        "facts": [
+          "f1",
+          "f4",
+          "f7",
+          "f8",
+          "f3"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动迎接、主动分享、群体庆祝，社交能量外放",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "反复聚焦感官享乐：零食、追星、演唱会等当下体验",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "热情友善、无偏见接纳、主动帮助朋友，和谐导向",
+          "facts": [
+            "f1",
+            "f4",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "被贬仍开朗、恢复岗位即开心，随遇而安适应性强",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "追求快乐避免痛苦、享乐乐观、友善忠诚乐于助人",
+        "facts": [
+          "f2",
+          "f3",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动热情社交，分享兴奋，群体庆祝",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注当下零食、偶像、欢乐体验",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "热情迎人、平等友善、无偏见",
+          "facts": [
+            "f1",
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随性享乐，被贬仍开朗，灵活助人",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "享乐追星、乐观避怨、群体归属",
+        "facts": [
+          "f2",
+          "f3",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动热情欢迎朱迪、分享追星、与同事庆祝，明显外向",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体感官享受如甜甜圈、夏奇羊APP和实际协助",
+          "facts": [
+            "f3",
+            "f2",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以友善平等态度待人，不怨怼且积极协助，重视人际和谐",
+          "facts": [
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随遇而安，被贬无怨言，恢复岗位开心，灵活适应变化",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "追求快乐享受，零食追星开朗，积极乐观且忠诚协助他人",
+        "facts": [
+          "f2",
+          "f3",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

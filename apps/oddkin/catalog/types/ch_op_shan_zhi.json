@@ -1,0 +1,239 @@
+{
+  "id": "ch_op_shan_zhi",
+  "work_id": "wk_hai_zei_wang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFJ": 2,
+      "ESFP": 1,
+      "XSFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 3,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动介入他人处境，关注外部需求",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "行为锚定于具体事件与感官经验",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感原则压倒实用判断，多次为他者牺牲",
+          "facts": [
+            "f5",
+            "f8",
+            "f9",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "尊重规则与身份承诺，行动有明确目的",
+          "facts": [
+            "f3",
+            "f1",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "核心动机为他者牺牲与报恩，辅以骑士道原则",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动离开餐厅、主动介入救援，行为外向驱动",
+          "facts": [
+            "f1",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "厨师身份、务实权衡、关注当下情境而非抽象理念",
+          "facts": [
+            "f7",
+            "f10",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "几乎每个行为均由情义、忠诚、价值观驱动而非冷静计算",
+          "facts": [
+            "f1",
+            "f5",
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "听到求救立刻弃战、随情境灵活改变计划，典型P反应",
+          "facts": [
+            "f9",
+            "f1",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "忠诚于团队与恩人，以保护所属群体为核心动机",
+        "facts": [
+          "f1",
+          "f2",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "行动始终指向他人：出海、掩护、救人、赴死",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以具体身份（厨师）与当下现实决策，不抽象化",
+          "facts": [
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为保护他人牺牲自由、自愿赴死、闻声即救",
+          "facts": [
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚守原则与身份认同，尊重既有秩序结构",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "持续为他人牺牲自我；辅以严格道德准则",
+        "facts": [
+          "f5",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSFX",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明确内外向事实",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "坚守具体原则、注重当下战斗职责",
+          "facts": [
+            "f2",
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为由价值观和对他人的关怀驱动",
+          "facts": [
+            "f1",
+            "f5",
+            "f6",
+            "f7",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "无明确判断或知觉偏好事实",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "自我牺牲、骑士道、保护他人体现助人型原则",
+        "facts": [
+          "f5",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

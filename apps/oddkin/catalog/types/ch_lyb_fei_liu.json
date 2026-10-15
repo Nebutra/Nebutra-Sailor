@@ -1,0 +1,230 @@
+{
+  "id": "ch_lyb_fei_liu",
+  "work_id": "wk_langya_bang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISFJ": 2,
+      "ISFX": 2
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "仅绑定一人，对他人回避或攻击",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "基于身体经验与即时感知行动",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为全由情感纽带驱动，无逻辑权衡",
+          "facts": [
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "模式极度固定，拒绝任何变化与偏离",
+          "facts": [
+            "f1",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "以单一依恋对象为安全锚点，恐惧分离",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFX",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "社交圈仅一人，对一切靠近者本能排斥",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "心智幼童，行为由直接身体经验驱动",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "全部行为由依恋情感驱动，无理性权衡",
+          "facts": [
+            "f6",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "行为固定但系本能依恋而非主动规划",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心恐惧为失去安全依附，对外高度警惕排斥",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFX",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "仅依附一人，对靠近者本能警惕，社交圈极窄",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "由具体感官记忆驱动判断，心智停留当下感知层",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "所有重大抉择均由情感忠诚驱动，无利弊权衡",
+          "facts": [
+            "f6",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "跟随坚定似J，但缺乏自主规划，证据不足以判定",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "核心恐惧为失去安全源，极度忠诚且对外界高度警觉",
+        "facts": [
+          "f1",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "寸步不离梅长苏，对外人警惕，仅依赖单一对象",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注当下具体行动与直接感知，无明显抽象思维",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为由情感驱动，如拼死保护与焦急分担",
+          "facts": [
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一旦决定便坚持到底，如拒绝独逃、毫不犹豫随行",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "高度忠诚且依赖，对外警惕，拼死保护，显出焦虑型依恋",
+        "facts": [
+          "f2",
+          "f6",
+          "f1"
+        ]
+      },
+      "confidence": 0.75
+    }
+  ],
+  "seed_weight_votes": 3
+}

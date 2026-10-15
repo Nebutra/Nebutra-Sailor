@@ -1,0 +1,232 @@
+{
+  "id": "ch_qyn_hai_tang_duo_duo",
+  "work_id": "wk_qing_yu_nian",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFP",
+    "distribution": {
+      "INTJ": 1,
+      "INFP": 3
+    }
+  },
+  "enneagram": {
+    "seed": 9,
+    "distribution": {
+      "5": 1,
+      "9": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "甘居乡野、归隐田园，偏好独处自足",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长谈天下大势人心，见识远超武者范畴",
+          "facts": [
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "立场毫不含糊，有情却克制，以原则行事",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持己选道路，维护利益毫不含糊",
+          "facts": [
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "退居乡野求自在，洞察人心却克制情感",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "甘居乡野独处，厌倦尊号，最终归隐田园",
+          "facts": [
+            "f1",
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长谈天下大势与人心，见识远超武者范畴",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "不顾立场出手相助，以个人情感与价值驱动决策",
+          "facts": [
+            "f4",
+            "f9",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "向往无拘无束，厌弃圣女尊号与 imposed 秩序",
+          "facts": [
+            "f5",
+            "f2",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "求自在避冲突，却坚守立场与道路，隐而不争",
+        "facts": [
+          "f2",
+          "f5",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "甘居乡野独处，最终归隐田园，社交仅限知己",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长谈天下大势与人心，见识远超武者范畴",
+          "facts": [
+            "f6",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "不顾自身立场出手相助，有情却克制",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "厌倦尊号向往无拘无束，不拘礼法",
+          "facts": [
+            "f5",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "追求内心平静与自由，但坚守原则立场不含糊",
+        "facts": [
+          "f5",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "享受独处乡野，厌倦尊号，向往无拘无束",
+          "facts": [
+            "f1",
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长谈天下大势与人心，向往抽象的自由生活",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重情仗义，不拘礼法，以情谊为上",
+          "facts": [
+            "f3",
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "行事随性，不拘礼法，最终选择顺其自然的田园生活",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 8,
+        "why": "淡泊名利，甘居乡野，追求平和自由，亦有仗义援手的独立一面",
+        "facts": [
+          "f2",
+          "f4",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

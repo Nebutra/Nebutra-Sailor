@@ -1,0 +1,231 @@
+{
+  "id": "ch_op_shen_ping",
+  "work_id": "wk_hai_zei_wang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFJ",
+    "distribution": {
+      "ENFJ": 3,
+      "ISFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 9,
+    "distribution": {
+      "2": 1,
+      "9": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "领导群体、主动介入他人、社交行动导向",
+          "facts": [
+            "f2",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注共存愿景与仇恨连锁的长远后果",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "牺牲自我保护他人、主动关怀情感需求",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终持明确原则立场，自律且规划性强",
+          "facts": [
+            "f2",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "核心为利他牺牲与引导他人，辅以强正义原则",
+        "facts": [
+          "f6",
+          "f7",
+          "f9",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "多次公开表态、领导团队、主动介入行动",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注仇恨连锁模式与共存远景，非仅眼前事实",
+          "facts": [
+            "f1",
+            "f8",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以价值观和同理心驱动抉择，牺牲自我保护他人",
+          "facts": [
+            "f6",
+            "f7",
+            "f8",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "原则明确、果断干预、长期规划共存路线",
+          "facts": [
+            "f1",
+            "f3",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "抑制仇恨、求和平共存、主动制止连锁报复",
+        "facts": [
+          "f1",
+          "f2",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动结盟、带人脱险、向大妈表态，行动面向群体",
+          "facts": [
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注共存愿景与仇恨连锁等抽象长远后果",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "牺牲自我保护伙伴、以关怀化解仇恨为核心驱动",
+          "facts": [
+            "f6",
+            "f7",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确原则框架，果断决策脱离与拒绝征召",
+          "facts": [
+            "f4",
+            "f9",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 2,
+        "why": "核心驱动为抑制仇恨、追求共存和平，辅以主动关怀保护",
+        "facts": [
+          "f1",
+          "f2",
+          "f8",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉稳抑制情绪，不向外发泄",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重现实安全，接受七武海保护鱼人岛",
+          "facts": [
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "提醒路飞仍有伙伴，舍身保护",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动提出脱离大妈，决断加入草帽",
+          "facts": [
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "倡导共存、抑制仇恨，有原则不妥协",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f8"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

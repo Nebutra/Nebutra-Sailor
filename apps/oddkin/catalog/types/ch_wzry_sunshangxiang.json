@@ -1,0 +1,234 @@
+{
+  "id": "ch_wzry_sunshangxiang",
+  "work_id": "wk_wangzherongyao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESTJ",
+    "distribution": {
+      "ESTJ": 3,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "活泼好动，正面迎击困境而非逃避，主动展现担当",
+          "facts": [
+            "f1",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "战斗务实果断不拖泥带水，以具体行动应对现实",
+          "facts": [
+            "f9",
+            "f10",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "戒备疏离、果断决策、不轻易妥协，行动理性主导",
+          "facts": [
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "风格凌厉果断，面对困境直接决断而非犹豫回避",
+          "facts": [
+            "f9",
+            "f10",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "不服输、抗拒被控制、正面迎击、活泼较劲",
+        "facts": [
+          "f1",
+          "f4",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "活泼好武、正面迎击、主动守护，能量向外",
+          "facts": [
+            "f1",
+            "f10",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "行动果断务实，战斗不拖泥带水，重当下应对",
+          "facts": [
+            "f9",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "拒绝哭泣、不肯轻易交心、果断决断为主导模式",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "带武器出嫁有准备，迎击而非逃避，掌控感强",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "抗拒束缚、正面迎击、担当守护、不服输较劲",
+        "facts": [
+          "f1",
+          "f10",
+          "f7",
+          "f8",
+          "f6"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "活泼、正面迎击、展现气概，能量外放",
+          "facts": [
+            "f1",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "好武务实、战斗果断不拖泥带水，行动导向",
+          "facts": [
+            "f1",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "携武器出嫁而非哭泣，决断优先于情感宣泄",
+          "facts": [
+            "f4",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断不拖泥带水，面对困境立即行动迎击",
+          "facts": [
+            "f4",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "抗拒控制、以力量回应困境、被真诚打动后转为守护",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.74
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "活泼主动，正面迎击困境，不被动顺从",
+          "facts": [
+            "f1",
+            "f4",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "自幼好武重实际，战斗果断着眼于当下",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "被真诚打动，转为守护，重视情感联结",
+          "facts": [
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "面对命运果断选择带武器出嫁，正面迎战不屈",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "不甘被控，带武器反抗，正面迎战，凌厉果断",
+        "facts": [
+          "f4",
+          "f10",
+          "f9",
+          "f1"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

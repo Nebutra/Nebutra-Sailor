@@ -1,0 +1,232 @@
+{
+  "id": "ch_zhz_anlingrong",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISFJ",
+    "distribution": {
+      "ISFJ": 3,
+      "ISFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "3": 1,
+      "6": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "怯懦退缩、自卑多疑、社交圈极小",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依赖具体感官手段（香料、冰嬉、息肌丸）达成目标",
+          "facts": [
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为自卑情感与归属需求，非客观逻辑",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确，有计划地执行阴谋与上位策略",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心恐惧驱动：怯懦、多疑、依附权威、压力下攻击性增强",
+        "facts": [
+          "f2",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "怯懦退缩、不主动社交，仅在极小圈层中互动",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注位分、香料、身体等具体现实细节，手段务实",
+          "facts": [
+            "f1",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为核心由自卑、嫉妒、恐惧等情感驱动而非逻辑",
+          "facts": [
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "依附皇后有明确策略，冰嬉计划目标导向、步骤清晰",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 4,
+        "why": "核心为恐惧驱动、多疑、寻求权威依附以获安全感",
+        "facts": [
+          "f2",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "怯懦退缩，不主动社交，内心活动丰富",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体身体感官与务实手段，非抽象洞察",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "自卑敏感、嫉妒怨恨驱动一切行为",
+          "facts": [
+            "f1",
+            "f2",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确，有计划地依附强者、苦练争宠",
+          "facts": [
+            "f5",
+            "f6",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "极度自卑多疑，寻求权威庇护以获安全感",
+        "facts": [
+          "f2",
+          "f4",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "初期怯懦不敢反抗，遇事需人解围，内向退缩。",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体技能与身体细节，如练冰嬉、服息肌丸。",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "多疑自卑，以情感手段刺激眉庄致其血崩。",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "被动受欺凌，失宠后灵活转练冰嬉适应环境。",
+          "facts": [
+            "f2",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "为争宠上位不惜自损身体，强烈成就导向。",
+        "facts": [
+          "f5",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

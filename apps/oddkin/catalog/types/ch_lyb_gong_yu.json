@@ -1,0 +1,223 @@
+{
+  "id": "ch_lyb_gong_yu",
+  "work_id": "wk_langya_bang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 1,
+      "INTJ": 1,
+      "ISFJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐于幕后执行暗桩任务，克制不主动暴露自我",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以全局视角定位自身角色，关注朝堂动向与大业",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情愫与主动关心构成核心动机，忠诚源于情感",
+          "facts": [
+            "f4",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "隐忍克制、忠于使命不叛离，纪律性强",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚不叛离、隐忍克制、以可靠支撑换取归属",
+        "facts": [
+          "f6",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "社交为任务驱动，私情隐忍克制，内在能量指向自我",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "暗桩需洞察表象下全局信息，关注局势动态与长远使命",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "虽有情愫但始终以理性压制情感、以任务判断优先",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "角色定位明确、持续执行使命、高度自律有计划性",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 2,
+        "why": "忠于使命不叛离、压力下不退缩，主动关心体现2翼",
+        "facts": [
+          "f8",
+          "f9",
+          "f7"
+        ]
+      },
+      "confidence": 0.7
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "暗桩身份隐藏自我，隐忍克制不张扬",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "凭具体琴艺操作、打探具体情报，偏现实细节",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "怀情愫、主动关心、重情，情感为内在驱动",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "忠于使命不叛离，持续有规律地支撑，自律克制",
+          "facts": [
+            "f8",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚坚守、感情无望仍不叛离、压力不退缩",
+        "facts": [
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "潜伏身份需内敛，私情克制不外露",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "凭精湛琴艺具体技艺执行任务",
+          "facts": [
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对梅长苏流露关切，重情",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终隐忍克制，按计划配合使命",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠于组织使命，隐忍克制执行任务",
+        "facts": [
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

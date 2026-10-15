@@ -1,0 +1,232 @@
+{
+  "id": "ch_op_xiang_ke_si",
+  "work_id": "wk_hai_zei_wang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFP": 2,
+      "INFJ": 1,
+      "ENFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 9,
+    "distribution": {
+      "7": 1,
+      "9": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动赴宴、当众宣告停战，社交能量外放",
+          "facts": [
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "一眼洞察黑胡子本质，关注意志传承而非当下",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为救孩童断臂、保护弱者、尊重他人情感",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "被拒即放手、受辱一笑置之，随性不执着",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 8,
+        "why": "核心求和平、息战，但有8翼的威慑力与果断",
+        "facts": [
+          "f1",
+          "f8",
+          "f6"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "被辱一笑置之、独自赴会，不追求社交而以内敛存在感行事",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察黑胡子本质、托付草帽传承意志，关注表象之下与未来",
+          "facts": [
+            "f5",
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为救人断臂、保护克比、主动终止战争，以情感驱动抉择",
+          "facts": [
+            "f3",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断宣告终战、亲赴劝谕、主动安排会面，决策明确不犹豫",
+          "facts": [
+            "f8",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 8,
+        "why": "表面超然不冲突，但一旦介入即以压倒性力量终结纷争",
+        "facts": [
+          "f1",
+          "f8",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "以自身存在平息战争、亲赴敌船交涉",
+          "facts": [
+            "f8",
+            "f6",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "早期识破黑胡子本质，关注未来与意志传承",
+          "facts": [
+            "f5",
+            "f6",
+            "f10",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为救路飞断臂、尊重对方决定、以悲悯止战",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "遇辱一笑置之、临场跳海救人，随性而发",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 9,
+        "why": "自由随性、回避冲突、以乐观化解羞辱",
+        "facts": [
+          "f1",
+          "f3",
+          "f4"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动与白胡子、五老星会谈，公开宣告结束战争",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察黑胡子本质，相信路飞未来，继承意志",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "舍臂救人，尊重他人决定，保护克比",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断结束战争，提前预判并采取行动",
+          "facts": [
+            "f5",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 8,
+        "why": "追求和平，制止战争，包容羞辱，保护弱小",
+        "facts": [
+          "f1",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

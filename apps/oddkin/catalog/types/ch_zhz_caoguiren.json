@@ -1,0 +1,229 @@
+{
+  "id": "ch_zhz_caoguiren",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "ISXJ": 1,
+      "ISTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期幕后策划、隐忍不发，行动多为策略性而非社交驱动",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "善于从事件中推导长远局势，布局精密因果链",
+          "facts": [
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "为利益牺牲亲情，情感被理性压制或工具化",
+          "facts": [
+            "f2",
+            "f3",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "行动高度计划化，有明确目的与投诚筹码意识",
+          "facts": [
+            "f1",
+            "f3",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心动机为安全依附，权威不可靠时立即寻找新靠山",
+        "facts": [
+          "f2",
+          "f4",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISXJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期幕后策划、隐忍不发，非主动社交型",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "f3体现预见因果(N)，f7罗列具体事件(S)，证据矛盾",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "虽心疼女儿却以策略计算行事，投诚用筹码逻辑",
+          "facts": [
+            "f2",
+            "f3",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期充当智囊、预先设计计策、系统性布局",
+          "facts": [
+            "f1",
+            "f3",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "依附权威、恐惧驱动、危机后反水求安全",
+        "facts": [
+          "f2",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍幕后、暗中转向，非台前活跃型",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "善于洞察人心、预见连锁、设计连环计",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "牺牲亲女嫁祸、以弱点作筹码，功利计算",
+          "facts": [
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局、步步为营、目标导向明确",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "依附强者求安全，一旦失护即转向新庇护",
+        "facts": [
+          "f2",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "充当幕后智囊，暗中盘算与试探，行为偏内敛审慎。",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "计策具体可操作，如利用木薯粉嫁祸，注重现实细节。",
+          "facts": [
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "虽心疼女儿，仍以利弊计算主导行动，理性择利。",
+          "facts": [
+            "f2",
+            "f3",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局，适时决断，反水与揭发均体现目标导向和计划性。",
+          "facts": [
+            "f1",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "因安全恐惧暗中转向、以筹码投诚，属恐惧驱动型忠诚与反叛。",
+        "facts": [
+          "f2",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,226 @@
+{
+  "id": "ch_zshz_qi_hai_jian_ren",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 1,
+      "ISTJ": 2,
+      "XNFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "态度冷淡、独立决策、严格维护个人边界",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象信念与系统性批判驱动行动而非纯务实",
+          "facts": [
+            "f1",
+            "f3",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "从资质认可后辈、理性判断撤退优先级",
+          "facts": [
+            "f4",
+            "f5",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严格时间界限、信念贯彻至死、拒绝后退",
+          "facts": [
+            "f2",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 6,
+        "why": "强烈义务感与对不公正的批判，同时忠诚留守体制内",
+        "facts": [
+          "f3",
+          "f10",
+          "f7",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "初遇冷淡、不主动社交，内敛而克制",
+          "facts": [
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实、关注具体边界与现实观察",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以效率和能力为判断标准，理性批判",
+          "facts": [
+            "f2",
+            "f3",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严格界限、主动规划、立场坚定果断",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "强烈义务感与原则性，冷静内敛不妥协",
+        "facts": [
+          "f2",
+          "f3",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "冷淡内敛、独立断后、不主动社交",
+          "facts": [
+            "f5",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实、关注具体界限与现实判断",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静理性、原则导向、克制情感表达",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严格界限、果断决策、有计划地行动",
+          "facts": [
+            "f2",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "因无意义感而回归、坚守原则至死、冷静务实",
+        "facts": [
+          "f1",
+          "f2",
+          "f10",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "缺乏明显的社交内外向行为证据",
+          "facts": []
+        },
+        "SN": {
+          "pick": "N",
+          "why": "因工作无意义而追寻有意义的咒术师生涯",
+          "facts": [
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以保护孩子为信念，舍身断后，信任托付",
+          "facts": [
+            "f10",
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严格时间界限，果断决策断后并坚持托付",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "追求有意义的工作，批判不公，保护弱小",
+        "facts": [
+          "f1",
+          "f3",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

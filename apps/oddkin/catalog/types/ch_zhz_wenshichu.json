@@ -1,0 +1,233 @@
+{
+  "id": "ch_zhz_wenshichu",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISFJ",
+    "distribution": {
+      "ISFJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "守护均为私下、不求回报，无外界表现需求",
+          "facts": [
+            "f1",
+            "f4",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "行为聚焦具体操作：配药、救治、照料",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感价值优先于自保，压抑自身需求",
+          "facts": [
+            "f5",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以长期承诺为纲，持续、有目的的行动模式",
+          "facts": [
+            "f1",
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "不求回报地给予守护，压抑自我情感，有道德克制",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "守护内敛不张扬，情感深沉却极少外露",
+          "facts": [
+            "f5",
+            "f10",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "行为皆具体照料实操，非抽象谋划",
+          "facts": [
+            "f3",
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "明知无果仍守护，甘冒欺君险，情感驱动",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期坚守单一承诺，有原则有边界",
+          "facts": [
+            "f1",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "不求回报守护他人、压抑自我需求，原则性强",
+        "facts": [
+          "f5",
+          "f6",
+          "f1",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "所有守护行为均私下进行，不主动表达情感，内敛沉默",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体医疗实务与现实困境，非抽象规划",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为情感甘冒欺君之险，不顾自身安危，纯情感驱动",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以守护为持久使命，行为有持续计划性与责任感",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "无私守护、压抑自身需求、以他人福祉为价值来源",
+        "facts": [
+          "f5",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "默默守护，不求关注，内敛情感",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "重实际行动，配药、探望等具体事务",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动，为情冒险，悲痛深切",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期坚持守护，行事有恒，尽责守序",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": null,
+        "why": "不求回报的付出，自我牺牲的爱",
+        "facts": [
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,231 @@
+{
+  "id": "ch_ys_zhong_li",
+  "work_id": "wk_yuan_shen",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "ISTJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "甘以旁观者自居，语气平淡深沉，不急于自辩",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以契约、自治等抽象原则驱动千年谋划与放手",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "为璃月安危亲手封印挚友，理性权衡优先于情感",
+          "facts": [
+            "f5",
+            "f2",
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "策划假死考验、礼制一丝不苟、坚持最高规格",
+          "facts": [
+            "f1",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 5,
+        "why": "以规则与秩序为最高标准，一丝不苟且旁观克制",
+        "facts": [
+          "f8",
+          "f3",
+          "f1",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "甘居幕后旁观，不急于自辩，低调隐藏神格",
+          "facts": [
+            "f1",
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象愿景布局千年，重意义甚于感官细节",
+          "facts": [
+            "f1",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "为大局封印挚友、让渡神之心，理性权衡优先",
+          "facts": [
+            "f2",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "预设考验方案、坚持礼制规范、果断决策",
+          "facts": [
+            "f1",
+            "f3",
+            "f8",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": null,
+        "why": "以最高标准自守，对秩序与责任近乎苛刻",
+        "facts": [
+          "f3",
+          "f8",
+          "f5"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "甘以旁观者自居，不急于自辩，情感内敛",
+          "facts": [
+            "f6",
+            "f10",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "千年往事记忆精确，坚持传统礼制与仪式规范",
+          "facts": [
+            "f10",
+            "f3",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "封印挚友、交出神之心均以理性权衡优先于情感",
+          "facts": [
+            "f5",
+            "f2",
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有计划地策划考验，对仪式规范一丝不苟",
+          "facts": [
+            "f1",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "坚守契约与礼制标准，从容克制，追求秩序完备",
+        "facts": [
+          "f8",
+          "f3",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "以凡人身份低调行事，面对质疑不急于自辩。",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "执着于送仙典仪规格与丧葬传统细节。",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以神之心换取安宁，封印挚友护全大局。",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "策划假死考验，坚持仪式规范与秩序。",
+          "facts": [
+            "f1",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "严守礼制追求完美，同时以安宁换取平和。",
+        "facts": [
+          "f8",
+          "f2"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

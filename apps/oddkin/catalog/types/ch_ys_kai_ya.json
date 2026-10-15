@@ -1,0 +1,230 @@
+{
+  "id": "ch_ys_kai_ya",
+  "work_id": "wk_yuan_shen",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTP": 1,
+      "INTJ": 1,
+      "INFP": 1,
+      "EXFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "4": 1,
+      "6": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "社交面具为伪装，从不求助，内心挣扎独处",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "情报串联、战略预判，非就事论事",
+          "facts": [
+            "f5",
+            "f10",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以非正式手段排查渗透，策略优先于情感",
+          "facts": [
+            "f10",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "长期维持模糊平衡，手段非正式、灵活",
+          "facts": [
+            "f9",
+            "f10",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚冲突、身份焦虑、暗中排查威胁、不求助",
+        "facts": [
+          "f4",
+          "f9",
+          "f10",
+          "f6"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "社交面具为伪装，从不向人求助，内心独扛",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "围绕身份认同与归属做长线战略抉择",
+          "facts": [
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "接受关系破裂维持表面和平，务实优先",
+          "facts": [
+            "f3",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期维持双重身份平衡，掌控全局节奏",
+          "facts": [
+            "f2",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚与背叛间挣扎，暗中排查威胁，不信任不求助",
+        "facts": [
+          "f3",
+          "f4",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "社交是面具，从不求助，内心挣扎隐藏",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "暗中排查渗透、看穿身份与使命的深层矛盾",
+          "facts": [
+            "f10",
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "坦白与背叛使命皆由忠诚与价值观驱动",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "以非正式手段行事，玩世不恭的弹性面具",
+          "facts": [
+            "f10",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "深感身份异类，以伪装隐藏真实自我与挣扎",
+        "facts": [
+          "f1",
+          "f6",
+          "f9",
+          "f3"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "EXFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接触旅行者释放善意并常以社交面具示人，展现外向倾向。",
+          "facts": [
+            "f8",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无明确事实指向关注抽象可能或具体细节。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "坦白间谍身份引发决裂、选择蒙德及主动助人均基于情感与关系。",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "以非正式手段行动、长期维持伪装适应环境，倾向灵活应变。",
+          "facts": [
+            "f10",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "在忠诚与伪装间警觉平衡、从不求助并独自暗中守护，展现怀疑论者特质。",
+        "facts": [
+          "f9",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

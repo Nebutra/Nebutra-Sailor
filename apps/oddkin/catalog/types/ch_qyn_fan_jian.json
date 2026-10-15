@@ -1,0 +1,237 @@
+{
+  "id": "ch_qyn_fan_jian",
+  "work_id": "wk_qing_yu_nian",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISTJ": 1,
+      "ISFJ": 1,
+      "INTJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "低调行事、隐忍深沉、暗中化解，从不公开暴露意图",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "掌管财政实务、铺路均基于现实权力结构的具体操作",
+          "facts": [
+            "f4",
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策以策略和利益稳固为先，隐忍克制情绪外露",
+          "facts": [
+            "f3",
+            "f4",
+            "f10",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "提前铺路、暗中布局、一切行动皆有预先规划",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚于关键之人，以隐忍策略应对权力威胁，最终站队",
+        "facts": [
+          "f5",
+          "f9",
+          "f1",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍深沉不暴露意图，朝堂低调，暗中行事",
+          "facts": [
+            "f10",
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实掌管财政，善用实际人脉资源，关注现实布局",
+          "facts": [
+            "f4",
+            "f2",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为情感忠诚，终极抉择以爱凌驾于君权",
+          "facts": [
+            "f9",
+            "f5",
+            "f1",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "提前铺路、有序规划、长期隐忍有章法",
+          "facts": [
+            "f2",
+            "f10",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚于关系纽带，谨慎隐忍不露意图，对权威最终选择性背离",
+        "facts": [
+          "f5",
+          "f10",
+          "f9",
+          "f8"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "低调行事、暗中化解、从不暴露意图",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "提前铺路、长远布局、洞察全局暗线",
+          "facts": [
+            "f2",
+            "f5",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以资源人脉务实解题，战略优先于情感",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "事先铺路、主动推动定亲、掌控财政",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "以隐忍求安全，忠诚于核心关系却绝不轻信暴露",
+        "facts": [
+          "f1",
+          "f5",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "朝堂低调，一生隐忍，暗中行事不暴露意图",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "提前为范闲入京铺路，体现长远谋划",
+          "facts": [
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "理性推动联姻稳固地位，以策略为先",
+          "facts": [
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "周密铺路、暗中化解，凡事有备而谋",
+          "facts": [
+            "f2",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "隐忍谋划，忠诚保护家人，时刻防范风险",
+        "facts": [
+          "f1",
+          "f2",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

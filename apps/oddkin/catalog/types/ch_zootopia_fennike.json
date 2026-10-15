@@ -1,0 +1,230 @@
+{
+  "id": "ch_zootopia_fennike",
+  "work_id": "wk_zootopia",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISTJ": 1,
+      "ESTJ": 2,
+      "XSTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "6": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "对搭档角色明显不耐烦，下班即卸伪装，社交是消耗非滋养",
+          "facts": [
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "全程处理具体任务：运输、融化冰棍、开车，无抽象规划",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "嘲笑尼克被制服、不煽情不表忠心，以行动而非情感维系关系",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "骗局有明确分工与流程，上下班切换界限清晰",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "粗犷暴躁外壳、幸灾乐祸式幽默、忠诚仅以行动体现不诉诸情感",
+        "facts": [
+          "f3",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪外放、活跃于社交互动中",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注具体操作与实物任务，无抽象思考",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "幸灾乐祸、拒绝煽情、以行动代替情感",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有计划经营骗局、改装车辆、伪装切换",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "强硬暴躁、拒绝示弱、用行动保护圈内人",
+        "facts": [
+          "f3",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "放声大笑、嘲笑搭档，真实自我即外显暴躁",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注具体执行：运输、改装车、融化冰棍，无抽象规划",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "幸灾乐祸、不煽情，以行动而非情感表达忠诚",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "骗局结构明确，伪装按'下班'切换，有备用车与固定分工",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "以暴躁强势补偿体型劣势，攻击性外显且享乐式嘲讽",
+        "facts": [
+          "f3",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSTP",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明确内外向行为证据",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "参与具体操作如融化冰棍、改装货车",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "性情暴躁、行动多于情感，幸灾乐祸却行动忠诚",
+          "facts": [
+            "f3",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "骗局行动灵活，随时应召帮忙，无固定计划",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "不耐烦但配合，损友式支持，矛盾中的忠诚",
+        "facts": [
+          "f9",
+          "f10",
+          "f6"
+        ]
+      },
+      "confidence": 0.6
+    }
+  ],
+  "seed_weight_votes": 3
+}

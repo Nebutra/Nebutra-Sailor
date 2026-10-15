@@ -1,0 +1,233 @@
+{
+  "id": "ch_nzmtnh_nezha",
+  "work_id": "wk_nezha_zhi_motong_naohai",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFP": 2,
+      "ENFJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "4": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "恶作剧博关注、外显呐喊、主动社交，能量指向外部",
+          "facts": [
+            "f2",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "极高悟性、超越现实框架的抽象信念、拒绝消亡",
+          "facts": [
+            "f3",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "被父爱驱动决策、珍视友情、为保护百姓而战",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "暴怒失控、情绪化反应、随性应变而非系统规划",
+          "facts": [
+            "f5",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "异类感、渴望被看见、自暴自弃后以独特信念重生",
+        "facts": [
+          "f1",
+          "f2",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动求关注、主动交友、主动抗争，能量向外",
+          "facts": [
+            "f2",
+            "f4",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "悟性极高、被抽象命运信念驱动而非感官现实",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "渴望陪伴、珍视情谊、为父亲之爱改变抉择",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "信念明确、目标导向、果断反抗不妥协",
+          "facts": [
+            "f7",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "核心驱动是拒绝被定义、正面反抗压迫、暴怒失控后仍保护弱者",
+        "facts": [
+          "f5",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "恶作剧博关注、主动寻求重塑、正面反抗均向外释放",
+          "facts": [
+            "f2",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "由抽象信念驱动，悟性极高，面向可能性而非当下感官",
+          "facts": [
+            "f3",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "渴望陪伴、珍视唯一友谊、因父爱而抉择，情感为核心驱动",
+          "facts": [
+            "f2",
+            "f4",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "恶作剧随性、得知真相后暴怒失控、临时决定扛天劫",
+          "facts": [
+            "f2",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "不认命、正面反抗压迫、拒绝消亡，核心是对失控的恐惧",
+        "facts": [
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "被禁足时以恶作剧博关注，渴望外界反应",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "修炼悟性高，信奉不认命反抗既定命运",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "珍视友情，被父爱感动决定扛天劫，守护百姓",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "面对关键抉择时果断决策，目标明确执行坚决",
+          "facts": [
+            "f6",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "反抗命运压迫，保护弱者，掌控自己人生",
+        "facts": [
+          "f7",
+          "f10",
+          "f8"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

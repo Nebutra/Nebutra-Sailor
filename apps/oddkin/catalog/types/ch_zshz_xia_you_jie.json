@@ -1,0 +1,226 @@
+{
+  "id": "ch_zshz_xia_you_jie",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 2,
+      "ENFJ": 1,
+      "XNFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 3,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自内化咒灵球痛苦，理念从内在信念构建",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从具体事件推导出抽象理想世界愿景",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为始终由价值观驱动，收养弱者、信条崩塌",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "构建系统性理念并策划百鬼夜行大规模行动",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "强烈信条驱动，现实摧毁理想后极端重建",
+        "facts": [
+          "f1",
+          "f2",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "f5极端决断源于内在价值崩塌，非社交驱动",
+          "facts": [
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从具体事件抽象出'术师世界'宏大理念",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "保护信条与收养弱者均由情感信念驱动",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "提出明确世界观并付诸有组织行动",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "始终围绕'应然秩序'行动，现实不符时极端纠正",
+        "facts": [
+          "f1",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.65
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "领导信徒、凝聚群体、主动表达理念",
+          "facts": [
+            "f1",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从具体事件抽象出宏大世界观与未来愿景",
+          "facts": [
+            "f1",
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重大决策均由道德情感驱动，非冷静计算",
+          "facts": [
+            "f2",
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有固定信条、明确愿景、果断执行计划",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "强烈道德框架，理想被现实击碎后转为义愤",
+        "facts": [
+          "f1",
+          "f2",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "社交倾向不明显，搭档与独行均有",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从具体迫害事件提炼出抽象理念",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因情感冲击杀戮村民并收养孩童",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "策划百鬼夜行，目标明确有计划",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "愤怒于非术师迫害并保护术师弱者",
+        "facts": [
+          "f5",
+          "f6"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

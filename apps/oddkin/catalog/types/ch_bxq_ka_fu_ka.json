@@ -1,0 +1,235 @@
+{
+  "id": "ch_bxq_ka_fu_ka",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENTJ",
+    "distribution": {
+      "ENTJ": 3,
+      "ENFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动联系、引导、对众人发言，社交中不回避",
+          "facts": [
+            "f3",
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "着眼既定计划、预警未来威胁、按计划撤离",
+          "facts": [
+            "f7",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以计划和理性评估为导向，约束他人维护目标",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "多次强调既定计划并严格执行，不容偏离",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "掌控局面、面对拘押从容、约束他人护计划",
+        "facts": [
+          "f6",
+          "f8",
+          "f5"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动联系、引导、交涉，持续掌控社交局面",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注未来威胁与整体计划，非就事论事",
+          "facts": [
+            "f7",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以计划目标为导向，冷静判断而非共情优先",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有既定计划并严格执行，果断撤离不恋战",
+          "facts": [
+            "f8",
+            "f10",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "掌控局面、不示弱、约束他人维护计划，从容安抚",
+        "facts": [
+          "f6",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动发起互动、面向群体发声、社交中从容",
+          "facts": [
+            "f3",
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注未来威胁与既定计划，非眼前细节",
+          "facts": [
+            "f7",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以倾听、安抚、尊重选择作为核心互动方式",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "多次提及'既定计划'，按计划撤离不恋战",
+          "facts": [
+            "f2",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "掌控局面、不惧拘押从容交涉、主动推动他人行动",
+        "facts": [
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动联系他人、与他人交涉并引导群体行动，关注外部世界。",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "提前预警潜在威胁，着眼于整体计划与未来可能性。",
+          "facts": [
+            "f7",
+            "f2",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "通过分析判断他人可信度，交涉冷静，以计划为先控制情绪。",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严格执行既定计划，按计划撤离且约束同伴避免偏离。",
+          "facts": [
+            "f2",
+            "f10",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "主动推动他人正视危机，从容控制局面并约束同伴，展现保护与控制欲。",
+        "facts": [
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

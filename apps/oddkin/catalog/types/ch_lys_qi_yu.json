@@ -1,0 +1,226 @@
+{
+  "id": "ch_lys_qi_yu",
+  "work_id": "wk_lian_yu_shen_kong",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "IFXJ": 1,
+      "ISFJ": 2,
+      "IXFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "IFXJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默回避、含蓄表达、不轻易展露内心",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无事实涉及抽象vs具象的信息处理偏好",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以关系和情感为决策核心，对抗制度选择守护",
+          "facts": [
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断出手、立场明确、价值判断坚定不摇摆",
+          "facts": [
+            "f4",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚担当、恐惧驱动、沉默内敛、不邀功",
+        "facts": [
+          "f4",
+          "f5",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不善言辞、沉默回避、别扭含蓄，能量向内收敛",
+          "facts": [
+            "f3",
+            "f5",
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以行动守护、第一时间出手，务实当下导向",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感优先于规则利益，为守护对象对抗组织",
+          "facts": [
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "关键时刻果断抉择、立场坚定不退缩",
+          "facts": [
+            "f4",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚守护特定对象，沉默回避，危机中揽责",
+        "facts": [
+          "f4",
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "IXFX",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不善言辞、沉默转移话题、表达别扭含蓄，均指向内倾",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "事实未直接展示感知偏好，仅f10涉及抽象命运概念",
+          "facts": [
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行动守护、揽风险于己、对抗组织利益选女主，价值驱动明显",
+          "facts": [
+            "f3",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "事实未体现计划性或即兴性偏好",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚守护、自我牺牲、隐藏恐惧、对抗权威选信任之人",
+        "facts": [
+          "f7",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不善言辞，行动守护，沉默转移话题",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注日常状态，以具体行动守护",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "选择女主安危，展露脆弱与恐惧",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "危机中果断抉择，主动揽风险",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚守护与恐惧失去，讳莫如深",
+        "facts": [
+          "f5",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

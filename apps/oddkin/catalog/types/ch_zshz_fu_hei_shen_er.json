@@ -1,0 +1,228 @@
+{
+  "id": "ch_zshz_fu_hei_shen_er",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISTP",
+    "distribution": {
+      "ISTP": 3,
+      "ESTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "脱离家族独立谋生，不依赖任何群体归属",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注即时金钱与实际战术，无抽象理念追求",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "无道德底线，将亲子换取金钱，纯粹任务执行",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "接受任何委托不受约束，凭本能即兴行动",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "以绝对力量回应被轻视，拒绝一切控制与软弱",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独行谋生，不维系家族或社交纽带",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "纯粹务实导向，关注金钱与当下执行",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "卖子换钱、无道德底线、无个人恩怨",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "无固定原则，接受任何委托，机会主义",
+          "facts": [
+            "f3",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "追求绝对自主与力量，不受规则束缚",
+        "facts": [
+          "f2",
+          "f3",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "能量向外：主动出击、利用环境、即时行动",
+          "facts": [
+            "f6",
+            "f7",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "极度务实，关注身体能力与具体工具，无抽象追求",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "将亲情量化为金钱，无道德判断，纯粹逻辑执行",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "灵活应变无长期规划，即时利用机会，无固定结构",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "以力量与金钱为唯一原则，拒绝被支配，追求即时满足",
+        "facts": [
+          "f3",
+          "f4",
+          "f2",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "脱离家族后独自以暗杀为业，独来独往。",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "行动聚焦于金钱与实战，运用体术和咒具解决目标。",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "用儿子换钱，无恩怨执行任务，全无道德考量。",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "为钱随性接受任何委托，生活与战斗方式灵活。",
+          "facts": [
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "反抗家族歧视与控制，自主脱离并凭力量生存，冷酷务实。",
+        "facts": [
+          "f1",
+          "f2",
+          "f3"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

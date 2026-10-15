@@ -1,0 +1,233 @@
+{
+  "id": "ch_zootopia_nike_wang_er_de",
+  "work_id": "wk_zootopia",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESTP",
+    "distribution": {
+      "ESTP": 3,
+      "SFPX": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "6": 1,
+      "7": 2,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "社交从容、主动套取信息，以人际互动为工具",
+          "facts": [
+            "f4",
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "善用眼前资源即兴应对，熟稔具体灰色规则",
+          "facts": [
+            "f9",
+            "f5",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策务实：要挟下配合、骗术牟利、调包反杀",
+          "facts": [
+            "f3",
+            "f2",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随势应变而非预先规划，临场调包即兴反杀",
+          "facts": [
+            "f9",
+            "f3",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "童年背叛致不信任世界，以骗术自保；6w7幽默机变",
+        "facts": [
+          "f1",
+          "f3",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "从容社交套线索、主动带路、情绪外露决裂",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "化整为零实操、灰色规则熟稔、即兴调包应变",
+          "facts": [
+            "f2",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "务实配合优先、精密算计反杀、利益导向决策",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "骗术即兴、从容套话、蓝莓调包临场应变",
+          "facts": [
+            "f2",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "逃避痛苦保持自由，信任议题贯穿始终",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "SFPX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "从容社交、主动套取线索，街头生活需持续与人互动",
+          "facts": [
+            "f4",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "策略全基于具体环境、实物操作与即兴应变，无抽象理论",
+          "facts": [
+            "f2",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "f7因一句话即情感爆发决裂，f8宽恕，核心驱动是感受",
+          "facts": [
+            "f7",
+            "f8",
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "街头骗术即兴谋生，遇变则调包应变，无长期计划性",
+          "facts": [
+            "f2",
+            "f9",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "核心恐惧被控制/示弱，以策略掌控环境并拒绝被否定",
+        "facts": [
+          "f1",
+          "f7",
+          "f10",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "在俱乐部从容社交套线索，主动与人互动，偏好外部世界。",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无明显事实区分抽象直觉或具体感觉，行为偏重当下实操但无充分证据。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以务实配合、利用规则和策略计谋应对困境，决策依赖逻辑分析。",
+          "facts": [
+            "f2",
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "灵活适应外界，行骗、随机应变，计划开放，不执着固定结构。",
+          "facts": [
+            "f2",
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "以行骗追求享乐自由，逃避童年伤痛，用冒险计谋反杀挑战权威。",
+        "facts": [
+          "f2",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

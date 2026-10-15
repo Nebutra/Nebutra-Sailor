@@ -1,0 +1,213 @@
+{
+  "id": "ch_lys_xia_yizhou",
+  "work_id": "wk_lian_yu_shen_kong",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "IXFX": 1,
+      "I?FJ": 1,
+      "INFJ": 1,
+      "EXFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 3,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "IXFX",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "开朗系刻意伪装，独处承担、靠近时退缩均指向内倾",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "事实未涉及感知方式偏好，无法判断",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策核心是保护他人感受与安全，自我牺牲式关怀",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "有原则性但犹豫退缩并存，证据不足以判定",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 9,
+        "why": "压抑自身需求、以保护他人为核心动机、回避亲密以'不成为负担'",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "I?FJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "开朗系刻意伪装，独自承担、退缩均指向内倾",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "f3有动机建构(N味)，f1为具体执行(S味)，证据矛盾",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策始终围绕保护他人情感安全",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确人生动机与方向感，行动具结构",
+          "facts": [
+            "f3",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以他人为中心、隐藏自我需求、牺牲式保护，典型2w1守护者",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "社交表现为刻意面具，压力下独自承担、主动退缩",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将过往失去抽象为核心动机，意义驱动行为",
+          "facts": [
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "始终将他人感受与安全置于自身之上，隐藏自我需求",
+          "facts": [
+            "f1",
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确优先级体系与核心动机，行为一贯坚定",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以付出为自我价值，压抑需求、怕成为负担而退缩",
+        "facts": [
+          "f2",
+          "f4",
+          "f5",
+          "f1"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "EXFX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "对外展现开朗笑容，主动与人互动。",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "缺乏感知或直觉偏向的确凿事实。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策优先考虑女主的安危与情感。",
+          "facts": [
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "无明确行事风格或生活态度信息。",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "因害怕牵连而退缩，并倾向独自承担风险。",
+        "facts": [
+          "f5"
+        ]
+      },
+      "confidence": 0.6
+    }
+  ],
+  "seed_weight_votes": 3
+}

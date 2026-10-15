@@ -1,0 +1,212 @@
+{
+  "id": "ch_mztkn_fu_te_jia",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISTP": 1,
+      "XSXX": 1,
+      "XSTJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "始终充当辅助角色，无独立行动，依赖他人指令",
+          "facts": [
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "反复被同一手法欺骗，无法识别抽象模式与深层布局",
+          "facts": [
+            "f3",
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "执行处决毫不犹豫，以命令规则而非情感驱动",
+          "facts": [
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "无自主规划能力，面对突发状况完全依赖外部指令",
+          "facts": [
+            "f7",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "绝对依赖权威、从不质疑、无指令则无法行动",
+        "facts": [
+          "f9",
+          "f7",
+          "f4"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "XSXX",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "被动服从无法区分能量来源",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "多次被同一手法欺骗，无法抽象出模式",
+          "facts": [
+            "f3",
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "X",
+          "why": "服从行为可由6号解释，无法判定决策偏好",
+          "facts": [
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "依赖外部结构暗示J，但缺乏预案又似P",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "依附权威、从不质疑、遇突发即慌乱",
+        "facts": [
+          "f4",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.55
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "事实仅描述服从行为，未体现能量来源偏好",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "反复忽视模式与隐藏线索，停留表面信息",
+          "facts": [
+            "f3",
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "X",
+          "why": "服从命令不等于T，慌张不等于F，无决策偏好证据",
+          "facts": []
+        },
+        "JP": {
+          "pick": "J",
+          "why": "突发状况慌张需指令，从不调整既有行为模式",
+          "facts": [
+            "f7",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 6,
+        "why": "完全依赖权威指引，无指令则瘫痪，从不质疑上级",
+        "facts": [
+          "f4",
+          "f6",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.55
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无足够信息判断内外向",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重表面信息，多次被变声欺骗未警觉",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "执行命令冷酷无情如处决宫野明美",
+          "facts": [
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "依赖指令，突发情况慌张需指导",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "绝对服从琴酒权威，无自主判断",
+        "facts": [
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

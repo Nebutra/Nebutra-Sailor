@@ -1,0 +1,235 @@
+{
+  "id": "ch_mztkn_jing_ji_zhen",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISFJ",
+    "distribution": {
+      "ISFJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 1,
+      "6": 1,
+      "8": 1,
+      "9": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "害羞寡言、温和不炫耀、独处修行",
+          "facts": [
+            "f8",
+            "f10",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以身体行动直接应敌，无抽象构想",
+          "facts": [
+            "f1",
+            "f4",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "被小举动感动、以守护为人生核心",
+          "facts": [
+            "f2",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "四百战无败需极强纪律与目标规划",
+          "facts": [
+            "f3",
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心驱动为忠诚守护，反恐惧型直面威胁",
+        "facts": [
+          "f5",
+          "f4",
+          "f9",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "害羞寡言、温和不炫耀，仅对园子偶有主动",
+          "facts": [
+            "f10",
+            "f8",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注身体修行与当下行动，无抽象规划证据",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因小举动深受感动，以守护之心动机行事",
+          "facts": [
+            "f5",
+            "f2",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期规律修行、高度自律，生活围绕训练计划",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "正义感驱动、自律求完美、谦逊不炫耀",
+        "facts": [
+          "f1",
+          "f3",
+          "f4",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "害羞寡言，从不炫耀，温和内敛",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "身体感知突出，即时应战，专注具体技能",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "被细节触动，默默付出，情感驱动守护",
+          "facts": [
+            "f2",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "四百战无败需高度纪律，有原则不犹豫",
+          "facts": [
+            "f3",
+            "f6",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "温和低调、默默守护他人，兼具原则纪律",
+        "facts": [
+          "f8",
+          "f9",
+          "f1",
+          "f3"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "经常害羞寡言，平时温和不张扬",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依靠实战反应和具体训练取得成绩",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "容易因园子的小举动感动并重情守护",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "为修行目标坚定执行分离计划",
+          "facts": [
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "以绝对武力守护他人，温和内敛但遇战果决",
+        "facts": [
+          "f4",
+          "f9",
+          "f8"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

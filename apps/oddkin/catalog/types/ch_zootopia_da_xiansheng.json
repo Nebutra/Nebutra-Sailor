@@ -1,0 +1,242 @@
+{
+  "id": "ch_zootopia_da_xiansheng",
+  "work_id": "wk_zootopia",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFJ",
+    "distribution": {
+      "ESFJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "需排场与外界确认地位，表演型权威",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依赖具体旧账与感官仪式，无抽象推演",
+          "facts": [
+            "f2",
+            "f9",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "亲情覆盖一切判断，报恩驱动决策",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断不留余地，固定仪式与等级结构",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "以威严补偿弱小、不容冒犯、忠诚圈保护家人",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "需外部舞台与排场确认自身权威地位",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "翻旧账记细节，决策基于眼前具体事实",
+          "facts": [
+            "f2",
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "亲情可覆盖一切判断，报恩驱动决策",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "决策果断不留余地，要求绝对服从秩序",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 2,
+        "why": "以控制与威严弥补劣势，不容背叛；对家人施恩回报",
+        "facts": [
+          "f2",
+          "f3",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "排场十足、表演性威严、以社交中心建立权力",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "翻具体旧账、基于即时事实决策、提供具体线索",
+          "facts": [
+            "f2",
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "亲情可覆盖一切判断，报恩驱动行为转变",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "等级分明、决策果断不留余地、有固定人设",
+          "facts": [
+            "f1",
+            "f3",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "掌控保护圈、对背叛零容忍、威严表演型权力",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "统率众北极熊，排场足，仿教父语调展现威严，行为呈外向控制倾向。",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "翻旧账基于被骗具体经历，提供线索时叙述实在细节，关注事实。",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "恩仇分明，女儿一言即可推翻判决，家人恩情压倒一切判断。",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "决策果断不留余地，命令迅速转变，秩序严明，节奏由己掌控。",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "掌控生死报恩复仇，家人即绝对领域，威严下求稳固，符合保护者8w9。",
+        "facts": [
+          "f2",
+          "f3",
+          "f10"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

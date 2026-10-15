@@ -1,0 +1,235 @@
+{
+  "id": "ch_lyb_xia_jiang",
+  "work_id": "wk_langya_bang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "ENTJ": 1,
+      "XNTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "6": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "密探、暗中布局、合谋构陷，核心运作模式为隐蔽独处",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "察觉意图后设局、借帝王之手清除威胁，体现模式预判与杠杆思维",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "灭口、构陷、无视亲情，决策完全基于利害计算",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "先发制人设局、预谋伪造证据、果断追杀，高度计划性",
+          "facts": [
+            "f2",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "恐惧驱动自保，伪装依附权威，反恐惧型先发制人消除威胁",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "幕后操控、设局而非正面社交",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "预判翻案意图、先发制人设局",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷血构陷灭口，纯工具理性",
+          "facts": [
+            "f2",
+            "f3",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期预谋、系统性清除威胁",
+          "facts": [
+            "f2",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 3,
+        "why": "核心驱动为掌控与消除威胁，辅以伪装形象",
+        "facts": [
+          "f5",
+          "f6",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动设局、进言、伪装周旋，外向策略性互动",
+          "facts": [
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "预判对手意图、借刀杀人、长期布局，未来导向",
+          "facts": [
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "构陷灭口、借帝王之手，纯粹理性冷酷计算",
+          "facts": [
+            "f2",
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一切行动有计划有步骤，长期伪装需持续控制",
+          "facts": [
+            "f2",
+            "f5",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "先发制人、追杀灭口、借刀杀人，核心是权力掌控",
+        "facts": [
+          "f3",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明确内外向行为证据",
+          "facts": []
+        },
+        "SN": {
+          "pick": "N",
+          "why": "善于长远谋划、预判和设局",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "为达目冷酷决断，利用构陷",
+          "facts": [
+            "f2",
+            "f3",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确，主动布局果断行动",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "控制欲强，为保权势不择手段",
+        "facts": [
+          "f2",
+          "f5",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

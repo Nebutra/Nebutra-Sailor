@@ -1,0 +1,226 @@
+{
+  "id": "ch_wzry_diaochan",
+  "work_id": "wk_wangzherongyao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFJ",
+    "distribution": {
+      "INFJ": 3,
+      "XXFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 4,
+    "distribution": {
+      "4": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "外柔内刚，核心驱动力为内在情感而非社交",
+          "facts": [
+            "f5",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将舞蹈升华为象征力量，预见爱情代价",
+          "facts": [
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "战火中追随内心情感，甘愿为爱承受代价",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终未放弃、有坚持与主见、不依附他人",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "以自身方式争取存在，深情坚守不依附他人",
+        "facts": [
+          "f7",
+          "f9",
+          "f5",
+          "f4"
+        ]
+      },
+      "confidence": 0.7
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "外表柔美但核心是内在坚持，不依附他人",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将舞蹈抽象化为力量，洞察情感代价",
+          "facts": [
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "追随内心情感，甘愿为爱承受代价",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终坚守感情与主见，方向明确不漂移",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "以独特舞姿定义自我，不依附、不甘为棋子",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "外柔内刚，核心动力来自内在坚持而非外部",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "超越当下处境，追随内心情感与理想",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以情感为最高价值，甘愿为爱承受代价",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终坚守、有主见，意志稳定不摇摆",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "以独特方式定义自我，不依附他人，浪漫而独立",
+        "facts": [
+          "f1",
+          "f5",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XXFX",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明确内外向行为描述",
+          "facts": []
+        },
+        "SN": {
+          "pick": "X",
+          "why": "舞蹈为具体技能，但无抽象倾向事实",
+          "facts": [
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "追随内心情感，坚守爱情",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "有主见和坚持，但无计划性证据",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "通过舞蹈表达独特性，为爱牺牲的浪漫者",
+        "facts": [
+          "f1",
+          "f3",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

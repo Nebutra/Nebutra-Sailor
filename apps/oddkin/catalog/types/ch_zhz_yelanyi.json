@@ -1,0 +1,220 @@
+{
+  "id": "ch_zhz_yelanyi",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 2,
+      "INFP": 1,
+      "ISFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 4,
+    "distribution": {
+      "4": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独来独往不攀附，冷淡疏离不迎合",
+          "facts": [
+            "f3",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "一次援手升华为至死不渝信念，理想驱动",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "爱恨、悲愤、殉情均为情感驱动核心决策",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期慢性毒害计划，目标达成后决然赴死",
+          "facts": [
+            "f6",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "孤傲自处、至死不渝、以死殉理想，典型4w5",
+        "facts": [
+          "f3",
+          "f4",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独来独往不结交，冷淡疏离不逢迎",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "一次善举升华为至死不渝的永恒信念",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "悲愤复仇、从不掩饰爱憎，以情为判断轴",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期蓄谋慢性毒害，信念一旦确立至死不变",
+          "facts": [
+            "f7",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "忠于内心情感、宁死不屈、孤傲自处不求认同",
+        "facts": [
+          "f10",
+          "f3",
+          "f5"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独来独往，不结交攀附，不曲意逢迎",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "一次援手即升华至死不渝，高度理想化象征性",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "一切重大决策由爱与恨驱动，从不掩饰情感",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随性孤傲、爱憎分明不伪装，复仇是价值爆发非日常计划",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "孤傲自处、宁死不屈从、以独特方式殉情，极端个人主义",
+        "facts": [
+          "f3",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独来独往，不与嫔妃结交，孤傲自处。",
+          "facts": [
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "出身驯马女，复仇采用具体下毒方式。",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重情复仇，为恩情至死不渝，不掩饰爱憎。",
+          "facts": [
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "制定并长期执行慢性毒害计划，目标明确。",
+          "facts": [
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "孤傲爱憎分明，因失去所爱而毁灭，忠实个人悲情。",
+        "facts": [
+          "f3",
+          "f4",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    }
+  ],
+  "seed_weight_votes": 3
+}

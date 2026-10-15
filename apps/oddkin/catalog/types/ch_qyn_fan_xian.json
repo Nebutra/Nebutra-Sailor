@@ -1,0 +1,240 @@
+{
+  "id": "ch_qyn_fan_xian",
+  "work_id": "wk_qing_yu_nian",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "INFJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "6": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐藏实力、独立判断、不盲从，能量向内收敛",
+          "facts": [
+            "f1",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "借诗成名、隐忍布局、前瞻自保，重全局与可能性",
+          "facts": [
+            "f2",
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策以策略理性为主轴，情感是底线而非决策工具",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动积累护身符、暗中布局、果断脱身，强计划性",
+          "facts": [
+            "f2",
+            "f5",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心驱动是安全与忠诚，对权威既依赖又警惕，底线即信任",
+        "facts": [
+          "f4",
+          "f6",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐藏实力、隐忍、独立判断，外向行为均为策略",
+          "facts": [
+            "f1",
+            "f4",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "布局自保、洞察局势、前瞻性规划，重全局非细节",
+          "facts": [
+            "f2",
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重情记仇、底线驱动、恩仇分明，决策核心是价值",
+          "facts": [
+            "f3",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确目标布局，果断脱身，不妥协不逃避",
+          "facts": [
+            "f2",
+            "f5",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "核心是掌控命运不受摆布，隐忍蓄力后果断出击",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐藏实力、独立判断、不盲从，能量向内",
+          "facts": [
+            "f1",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "战略布局、前瞻自保、模式识别局势",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "隐忍换主动、果断脱身、以策略驱动行动",
+          "facts": [
+            "f2",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动积累护身符、暗中布局、计划先行",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 5,
+        "why": "底线不可触碰、对敌狠辣、掌控局面、重情护己",
+        "facts": [
+          "f5",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐藏实力，独立判断，不盲从",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "借前世诗词造势，长远布局自保",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重情记仇，为情义冲破底线",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "隐忍换取主动，决裂时果断不妥协",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "挑战权威，护短恩仇分明，隐忍决断",
+        "facts": [
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

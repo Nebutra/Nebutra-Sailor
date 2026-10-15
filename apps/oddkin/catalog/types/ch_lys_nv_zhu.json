@@ -1,0 +1,237 @@
+{
+  "id": "ch_lys_nv_zhu",
+  "work_id": "wk_lian_yu_shen_kong",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFJ": 2,
+      "XNFJ": 1,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 3,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动沟通、协作信任、毫不犹豫行动",
+          "facts": [
+            "f2",
+            "f4",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "直面深空真相、独立求证身世线索",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "保护平民、尊重边界、信任搭档、救援同伴",
+          "facts": [
+            "f3",
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标坚定不后退、果断选择直面真相",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "核心驱动为保护他人与利他行动，兼有原则感",
+        "facts": [
+          "f3",
+          "f5",
+          "f10",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "XNFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "f2/f4主动协作沟通偏E，f5/f9独立内省偏I，证据矛盾",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "f5察觉隐藏心事、f6识别自身与深空抽象关联，模式感知强",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "f3护平民、f5尊重边界、f10舍身救人，价值驱动明显",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "f6直面真相不逃避、f7极限坚持完成目标、f9独立求证有结构",
+          "facts": [
+            "f6",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "f3/f10优先保护他人，f4/f5主动关怀他人需求，符合助人型核心动机",
+        "facts": [
+          "f3",
+          "f5",
+          "f10",
+          "f4"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动沟通、信任配合搭档、为同伴行动",
+          "facts": [
+            "f4",
+            "f2",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "发现抽象关联并直面、独立求证深层真相",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "保护平民、尊重他人边界、为同伴冒险",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持完成不后退、果断直面真相",
+          "facts": [
+            "f7",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "信任搭档但独立求证、危机中果断行动",
+        "facts": [
+          "f8",
+          "f9",
+          "f2",
+          "f7"
+        ]
+      },
+      "confidence": 0.58
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动沟通、保护平民、救援同伴，关注外部世界",
+          "facts": [
+            "f4",
+            "f3",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "具体战斗任务、现实救援、坚持实际操作",
+          "facts": [
+            "f1",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "利他救援、保护平民、尊重他人感受",
+          "facts": [
+            "f10",
+            "f3",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持完成任务、果断直面真相、不逃避",
+          "facts": [
+            "f7",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "利他救援、主动沟通、坚守职责",
+        "facts": [
+          "f10",
+          "f4",
+          "f7"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

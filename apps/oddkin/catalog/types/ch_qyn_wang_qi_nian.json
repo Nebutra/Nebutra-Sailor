@@ -1,0 +1,232 @@
+{
+  "id": "ch_qyn_wang_qi_nian",
+  "work_id": "wk_qing_yu_nian",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFP",
+    "distribution": {
+      "ESFP": 4
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动周旋各方、打探消息，社交驱动明显",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体规则、现实利益与可操作信息",
+          "facts": [
+            "f2",
+            "f7",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "家人为底层动机，忠诚基于情感而非利益计算",
+          "facts": [
+            "f3",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "善于伪装变换身份，灵活应变而非刚性规划",
+          "facts": [
+            "f5",
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "恐惧退缩却忠诚不离，贪财求安全，圆滑外向偏7翼",
+        "facts": [
+          "f6",
+          "f2",
+          "f8",
+          "f3",
+          "f4"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动周旋各方、表达家人、攀谈索银，外向社交驱动",
+          "facts": [
+            "f2",
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体情报、现实规则、操作手段，非抽象构想",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "家人与忠诚为底层动机，从利益到真心追随",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "圆滑应变、随机伪装、随性索银，灵活适应型",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "恐惧退缩却忠诚不离，贪财求安全，社交享乐",
+        "facts": [
+          "f2",
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "周旋各方、主动社交、常将家人挂在嘴边",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实关注具体规则、细节与即时情境",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "家人与忠诚为底层动机，非纯利益计算",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "圆滑应变、善于伪装、灵活周旋",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "畏惧退缩却忠诚不离，社交圆滑灵活",
+        "facts": [
+          "f6",
+          "f8",
+          "f9",
+          "f10",
+          "f4"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动打探消息、周旋各方势力，善于社交伪装，展现出外向倾向。",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "深谙具体人情网络与细节规则，关注实际金钱与养家。",
+          "facts": [
+            "f7",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "一切行为底层动机为家人，忠于情感选择，真心追随。",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "善于伪装适应环境，以圆滑灵活手段应对变化。",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "面对强敌畏惧却从未背叛，历经生死忠诚不渝，兼具社交灵活。",
+        "facts": [
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

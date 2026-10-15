@@ -1,0 +1,225 @@
+{
+  "id": "ch_zhz_supeisheng",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESTJ": 1,
+      "ISTJ": 2,
+      "ISTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动示好、积极传话、适时进言，社交驱动明显",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "察言观色、精准捕捉受宠/失势信号，关注现实细节",
+          "facts": [
+            "f2",
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "趋利避害、谨慎自保、利益导向的站队决策",
+          "facts": [
+            "f3",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期有章法地布局，关键时刻果断执行权力交接",
+          "facts": [
+            "f1",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心动机为安全与自保，审慎观察后选择可靠盟友",
+        "facts": [
+          "f3",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "核心模式是谨慎自保、不轻易表态",
+          "facts": [
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实关注当下利益，基于现实形势判断",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "行为本质是利益计算与理性权衡",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有策略性计划，配合权力交接有条不紊",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心驱力是趋利避害、谨慎自保、依附权威求安全",
+        "facts": [
+          "f1",
+          "f3",
+          "f8"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "谨慎自保、不轻易表态，核心模式为内敛观察",
+          "facts": [
+            "f8",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注现实局势与具体利益，务实操作而非抽象谋划",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "关键抉择由感恩与情感纽带驱动而非纯利益计算",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期稳定侍奉、适时进言、按步骤配合交接",
+          "facts": [
+            "f1",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "依附权威寻求安全，谨慎观察、趋利避害、关键时刻才表态",
+        "facts": [
+          "f3",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.65
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "始终谨慎自保、不轻易表态，偏内向观察",
+          "facts": [
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依赖实际利益与经验，务实趋利避害",
+          "facts": [
+            "f1",
+            "f3",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "行为根据利益权衡，而非情感驱动",
+          "facts": [
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "适应局势变化，适时调整不预先计划",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "趋利避害、谨慎自保，寻求安全依附",
+        "facts": [
+          "f3",
+          "f8"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

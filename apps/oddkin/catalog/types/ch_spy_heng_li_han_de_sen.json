@@ -1,0 +1,237 @@
+{
+  "id": "ch_spy_heng_li_han_de_sen",
+  "work_id": "wk_spy_x_family",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "ENTJ": 1,
+      "ESTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "端庄自持、仪态考究，能量内收而非外放",
+          "facts": [
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "强调优雅源于内心品格而非外表，抽象原则导向",
+          "facts": [
+            "f8",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "依规赏罚、一视同仁，决策基于公正标准",
+          "facts": [
+            "f2",
+            "f3",
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "系统化标准、当场纠正、反复强调核心理念",
+          "facts": [
+            "f1",
+            "f5",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "以优雅为道德理想，公正纠正并正面肯定成长",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动审视、当场纠正、反复强调，持续介入外部环境",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "超越表面礼仪，主张优雅源于内心品格这一抽象本质",
+          "facts": [
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "不因身份偏袒，严格依据客观标准公正裁决",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以明确规则体系（雷/星）管理学生，当场执行纠正",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "以优雅为绝对标准，公正无私，主动教导纠正他人",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f5",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "内敛自持，以内在标准审视世界而非向外索取能量",
+          "facts": [
+            "f9",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "超越表象礼仪，强调优雅源于内心品格的抽象本质",
+          "facts": [
+            "f8",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "一视同仁依规则裁决，不因身份或关系偏袒",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确标准并严格执行，当场纠正失礼，秩序导向",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "以「优雅」为完美标准反复强调，公正严厉却愿肯定他人成长",
+        "facts": [
+          "f1",
+          "f5",
+          "f8",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.88
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动面试、强调理念、当场纠正学生，倾向主动互动。",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重具体行为规范、礼仪细节，以可观察的优雅为标准。",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "赏罚基于客观规则，一视同仁，不因身份偏袒。",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严格依规行事，反复强调标准，及时纠正偏差。",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "坚守优雅原则，公正严明，亦肯定学生成长，具改良关怀。",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

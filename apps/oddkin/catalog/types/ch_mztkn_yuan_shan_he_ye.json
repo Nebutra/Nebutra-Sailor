@@ -1,0 +1,227 @@
+{
+  "id": "ch_mztkn_yuan_shan_he_ye",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFJ",
+    "distribution": {
+      "ESFJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动道歉交友、正面表达不满、直接互动",
+          "facts": [
+            "f1",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "身体力行对抗、专注当下行动而非抽象推演",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策核心是关系忠诚，为平次冒生命危险",
+          "facts": [
+            "f3",
+            "f8",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断行动不被动等待，有纪律和竞技目标",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "对关系极度忠诚，压力下反而更坚定不退缩",
+        "facts": [
+          "f3",
+          "f8",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动道歉、主动协助、主动配合，行动外倾",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实行动、关注当下线索，非抽象推理型",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动决策，关系优先于理性计算",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断行动、有明确决心、不被动等待",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心忠诚与承诺，辅以勇敢不服输的行动力",
+        "facts": [
+          "f3",
+          "f4",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动道歉、正面表达不满、不回避人际互动",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重具体行动与当下应对，非抽象推演",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动决策，重视关系与承诺",
+          "facts": [
+            "f3",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断主动、不服输、不被动等待",
+          "facts": [
+            "f6",
+            "f9",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "忠诚承诺驱动行为，有原则地正面表达",
+        "facts": [
+          "f3",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动与误以为情敌的人交好，展现外向社交倾向",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注竞技歌牌，体现对具体感官细节的投入",
+          "facts": [
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因误会而情绪化敌视，后又基于情感建立友情",
+          "facts": [
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "在推理遇险时主动提供线索，展现计划性与决断力",
+          "facts": [
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "忠诚陪伴且主动协助，遇险冷静应对，行动坚定",
+        "facts": [
+          "f3",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

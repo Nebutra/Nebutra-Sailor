@@ -1,0 +1,239 @@
+{
+  "id": "ch_zhz_huangdi",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "ISTJ": 1,
+      "XSTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 3,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "一生多疑算计，决策源于内在图式而非外部互动",
+          "facts": [
+            "f10",
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "执念于纯元抽象理想，视后宫为棋局，非就事论事",
+          "facts": [
+            "f1",
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以制衡、赐死、逼毒等冷酷计算处置关系，工具化他人",
+          "facts": [
+            "f2",
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局纵容后即刻赐死，滴血验亲果断定论，一生算计",
+          "facts": [
+            "f2",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心模式为猜忌与忠诚测试，宁信其有、逼毒验心皆属反恐惧六",
+        "facts": [
+          "f8",
+          "f9",
+          "f10",
+          "f6"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "一生多疑算计，独处谋局，不向外倾泻情感",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "对纯元执念是抽象理想符号，决策基于长远格局",
+          "facts": [
+            "f1",
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "视人为棋子工具化，薄情寡义，冷酷计算利弊",
+          "facts": [
+            "f2",
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "布局制衡、追求确定性控制，滴血验亲逼杀证清白",
+          "facts": [
+            "f2",
+            "f6",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 6,
+        "why": "核心恐惧失控与被背叛，以算计和控制回应一切威胁",
+        "facts": [
+          "f6",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期隐忍不露真意，暗中制衡而非直接对抗",
+          "facts": [
+            "f2",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以纯元旧像为锚定，反复将当下投射于过去经验",
+          "facts": [
+            "f1",
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策以政治利益与权力逻辑为纲，视人为工具",
+          "facts": [
+            "f2",
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一生经营棋局、追求确定性与掌控，不容失控",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心驱动为多疑与忠诚测试，以策略性制衡求安全",
+        "facts": [
+          "f6",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "没有明确事实表明内倾或外倾偏好",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重具体细节，如容貌和衣物，依赖过去经验",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策基于权力制衡，冷酷牺牲他人自证清白",
+          "facts": [
+            "f2",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "决断迅速，坚持按己意验证，寻求控制结局",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "多疑猜忌，为防背叛极端自清，终被反噬",
+        "facts": [
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

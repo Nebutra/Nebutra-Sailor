@@ -1,0 +1,217 @@
+{
+  "id": "ch_spy_fu_lan_ji",
+  "work_id": "wk_spy_x_family",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESTJ",
+    "distribution": {
+      "ESTJ": 3,
+      "ESTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "3": 2,
+      "7": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动经营社交据点、从顾客处获取信息，外向社交导向",
+          "facts": [
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "伪造证件、变装道具等均为具体可操作的实务技能",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以功能性视角对待人际与任务，抱怨但仍按逻辑执行",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "虽不情愿但始终可靠完成委托，结构化的尽责模式",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "自恋式自我中心、嫌麻烦却仍行动、以魅力获取资源",
+        "facts": [
+          "f2",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "以社交据点打探消息，自我魅力展示明显",
+          "facts": [
+            "f9",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "伪造证件、变装道具等务实技术型工作",
+          "facts": [
+            "f5",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "合作关系以利益为基础，务实完成任务",
+          "facts": [
+            "f10",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "抱怨但尽责完成，技术输出稳定可靠",
+          "facts": [
+            "f4",
+            "f8",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 2,
+        "why": "自恋且强调自身魅力，社交中经营形象与关系",
+        "facts": [
+          "f2",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动经营社交据点，从人际中获取情报",
+          "facts": [
+            "f9",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "伪造技术、变装道具等具体实务操作为主",
+          "facts": [
+            "f5",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "利益与信任并存的合作模式，务实理性",
+          "facts": [
+            "f10",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "提前准备材料、技术可靠、有条理的系统运作",
+          "facts": [
+            "f7",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "自恋享乐、逃避麻烦(7)，但危机中忠诚配合(6翼)",
+        "facts": [
+          "f2",
+          "f4",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "经营情报点，善于社交打探消息",
+          "facts": [
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "伪造证件注重细节，关注现实麻烦",
+          "facts": [
+            "f5",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "基于利益合作，尽责但非情感驱动",
+          "facts": [
+            "f10",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "抱怨任务但灵活完成，适应性强",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 2,
+        "why": "自恋渴望认可，同时协助他人",
+        "facts": [
+          "f2",
+          "f8"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

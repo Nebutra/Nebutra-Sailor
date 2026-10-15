@@ -1,0 +1,245 @@
+{
+  "id": "ch_lys_shen_xinghui",
+  "work_id": "wk_lian_yu_shen_kong",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "I?FJ": 1,
+      "INFJ": 2,
+      "IXFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 1,
+      "4": 2,
+      "5": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "I?FJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "温和内敛、维持距离、独自承受、沉默回避，多重证据指向内向",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "行动导向偏S，内在记忆叙事偏N，证据不足以判定",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "体贴入微、保护优先于任务、独自承担避免对方担忧",
+          "facts": [
+            "f2",
+            "f4",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "执行任务目标明确，战斗中果决凌厉，决策有清晰优先级",
+          "facts": [
+            "f1",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 9,
+        "why": "体贴但隐藏需求、独自承受、拒绝让他人知晓自己的付出",
+        "facts": [
+          "f2",
+          "f3",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "温和内敛、维持距离、独自承受、沉默回避",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注隐藏关联与命运意义，非就事论事",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "体贴入微、以情感价值优先于任务逻辑",
+          "facts": [
+            "f2",
+            "f4",
+            "f7",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断决策、明确优先级、有意识地控制行为",
+          "facts": [
+            "f6",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "内在情感丰富却刻意隐藏，独自承受，不袒露真实自我",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "温和内敛、刻意保持距离、独自承受、选择沉默",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "隐藏过往记忆、抽象牺牲抉择，暗示深层意义导向",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "体贴入微、优先保护他人、以情感价值压倒任务逻辑",
+          "facts": [
+            "f2",
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "刻意控制情感边界、战斗中果决、策略性独自承担",
+          "facts": [
+            "f2",
+            "f5",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "核心：独特身份秘密+深层情感不轻易示人+独自承受牺牲",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "内敛寡言，刻意维持距离，独自承受",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无事实指向具体或抽象偏好",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以保护主角为先，基于情感做决定",
+          "facts": [
+            "f2",
+            "f4",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断决策并执行，如优先保护、独自承担",
+          "facts": [
+            "f6",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": null,
+        "why": "刻意保持距离，独自承受记忆与牺牲，回避追问",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

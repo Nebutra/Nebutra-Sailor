@@ -1,0 +1,237 @@
+{
+  "id": "ch_wzry_libai",
+  "work_id": "wk_wangzherongyao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENTP": 1,
+      "INFP": 2,
+      "XNTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "4": 1,
+      "7": 2,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动出击、公然挑战、以剑会友，能量指向外部世界",
+          "facts": [
+            "f5",
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象理念（剑道、自由）为毕生追求，非务实导向",
+          "facts": [
+            "f10",
+            "f4",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以实力与品格评判他人，立场相左仍可惺惺相惜",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "行踪飘忽、不隶属阵营、冲突后主动离去不滞留",
+          "facts": [
+            "f4",
+            "f9",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "以攻代守、公然挑战权威、绝不为权位停留，核心驱力是自主与不被控制",
+        "facts": [
+          "f6",
+          "f8",
+          "f9",
+          "f10",
+          "f3"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "旁若无人、行踪飘忽、主动离去不恋群",
+          "facts": [
+            "f2",
+            "f4",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象理念（道、自由）为毕生所求",
+          "facts": [
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以内在价值观驱动，重惺惺相惜而非逻辑",
+          "facts": [
+            "f5",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "不隶属阵营、不为权位停留、随性自由",
+          "facts": [
+            "f4",
+            "f9",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "追求自由体验、不受束缚，兼有挑战权威的对抗性",
+        "facts": [
+          "f4",
+          "f8",
+          "f9",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "旁若无人、不隶属阵营、主动离去均示独立内倾",
+          "facts": [
+            "f2",
+            "f4",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以剑道与自由等抽象理念为毕生所求",
+          "facts": [
+            "f10",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以个人价值与惺惺相惜驱动，非逻辑效率",
+          "facts": [
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "行踪飘忽、醉中即兴舞剑、不为权位停留",
+          "facts": [
+            "f4",
+            "f2",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "傲岸不折腰、追求独特剑道与精神自由、旁若无人",
+        "facts": [
+          "f3",
+          "f8",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNTP",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "醉中舞剑旁若无人、行踪飘忽，无明显内外向偏好",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追求剑道与自由等抽象理念，挑战权威出于理念",
+          "facts": [
+            "f10",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "重视实力与原则，理性欣赏对手，不为权势折腰",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "行踪飘忽，随性醉剑，不为权位停留，崇尚自由",
+          "facts": [
+            "f4",
+            "f9",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "追求自由体验，嗜酒享乐，挑战权威但回避控制",
+        "facts": [
+          "f2",
+          "f3",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,228 @@
+{
+  "id": "ch_wzry_houyi",
+  "work_id": "wk_wangzherongyao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISFJ": 2,
+      "INFJ": 1,
+      "ISFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 2,
+      "2": 1,
+      "9": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默寡言、默默承受孤独、不追求被铭记",
+          "facts": [
+            "f8",
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实行动、关注具体后果而非抽象身份",
+          "facts": [
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以苍生福祉为判断标准，温柔深情贯穿始终",
+          "facts": [
+            "f2",
+            "f7",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确原则标准，果断决断行动",
+          "facts": [
+            "f1",
+            "f7",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "拯救苍生、不居功、默默承受，有原则感",
+        "facts": [
+          "f1",
+          "f3",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默寡言、以行动代言辞，默默承受孤独",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察天地秩序关联，依原则而非表象判断",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策标准始终为苍生福祉，情感深沉坚定",
+          "facts": [
+            "f2",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "判断标准明确果断，行动前已有清晰决断",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "以苍生为先的原则驱动，射日后隐忍不居功",
+        "facts": [
+          "f2",
+          "f3",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默寡言、默默承受、不居功自傲",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "判断标准是具体后果而非抽象身份",
+          "facts": [
+            "f7",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "深情守候、以苍生为价值驱动",
+          "facts": [
+            "f4",
+            "f5",
+            "f10",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断抉择、行胜于言、价值优先级明确",
+          "facts": [
+            "f2",
+            "f8",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "不争功、默默承受、仰望守候，兼有道德准则",
+        "facts": [
+          "f3",
+          "f5",
+          "f9",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFX",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默寡言，以行动代替言辞",
+          "facts": [
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "判断基于实际危害而非抽象神性",
+          "facts": [
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以苍生为先，深情守候不怨恨",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "无足够事实表明计划性或随性",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "原则性强，纠正十日之灾，默默承受不居功",
+        "facts": [
+          "f2",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,218 @@
+{
+  "id": "ch_hq_mutu_guangtailang",
+  "work_id": "wk_haikyuu",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFP",
+    "distribution": {
+      "ESFP": 4
+    }
+  },
+  "enneagram": {
+    "seed": 7,
+    "distribution": {
+      "7": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪外显、团队围绕其状态运转、对后辈无架子",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "核心动力是扣球的当下体感，用最熟悉的动作正面突破",
+          "facts": [
+            "f9",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以快乐为根本动力，建议基于情感体验而非逻辑",
+          "facts": [
+            "f9",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "情绪大幅波动，随兴趣驱动，无固定框架",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "追求快乐、回避低落，深度依赖赤苇获取安全感",
+        "facts": [
+          "f9",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪外放影响全队，依赖人际互动维持状态",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以当下感官体验（快乐）为驱动，用具体方式应对",
+          "facts": [
+            "f9",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以快乐为根本动力而非胜负，关注感受与关系",
+          "facts": [
+            "f9",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "状态随性波动，即兴突破，不执着规划结果",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "快乐为根本动力，需群体能量支撑，低落时依赖安全网",
+        "facts": [
+          "f9",
+          "f1",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪外溢影响全队，对后辈直率无架子",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以扣球当下身体快乐为核心动力，直接行动",
+          "facts": [
+            "f9",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "快乐为根本动机，情绪主导状态与决策",
+          "facts": [
+            "f1",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随性自发，依赖他人管理节奏，不主动规划",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": null,
+        "why": "核心驱动为快乐体验，回避低落情绪",
+        "facts": [
+          "f5",
+          "f9",
+          "f1"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪外显且全队围绕其状态运转，对后辈毫无架子",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注扣球的当下快乐与实际突破，而非抽象胜负",
+          "facts": [
+            "f9",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以快乐为根本动力，完全依赖赤苇的情绪管理",
+          "facts": [
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "状态波动大，低落时判若两人，全队灵活适应",
+          "facts": [
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": null,
+        "why": "始终将‘扣球很快乐’作为动力，教导他人找快乐，情绪起伏典型",
+        "facts": [
+          "f9",
+          "f5",
+          "f1"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

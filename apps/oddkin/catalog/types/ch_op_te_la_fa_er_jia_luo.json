@@ -1,0 +1,227 @@
+{
+  "id": "ch_op_te_la_fa_er_jia_luo",
+  "work_id": "wk_hai_zei_wang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "XNFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "5": 1,
+      "6": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "情绪内敛，社交为策略工具而非能量来源",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长线战略思维，以抽象价值和未来图景驱动",
+          "facts": [
+            "f5",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策模式冷静计算，情感为深层暗流而非表层方式",
+          "facts": [
+            "f5",
+            "f8",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、计划周密，放弃地位亦属战略步骤",
+          "facts": [
+            "f5",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "以忠诚锚点驱动终生行动，策略性警惕且深层恐惧同伴受威胁",
+        "facts": [
+          "f2",
+          "f6",
+          "f10",
+          "f4"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "平时压抑情感、内在框架驱动，f10才暴露深层在意",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长线战略蓝图、跨篇章布局拉凯多下马",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策方式高度理性规划，情感为隐藏动机而非主导功能",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "精密计划为核心，被打破时明确抱怨",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "终生忠于柯拉松之恩、坚守盟友承诺、理性战略为外壳",
+        "facts": [
+          "f2",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.76
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "情绪内敛，f10称'罕见地'失控，行动由内化信念驱动",
+          "facts": [
+            "f2",
+            "f10",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长线战略思维，以抽象恩义为终身行动原点",
+          "facts": [
+            "f5",
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "计划被打乱仍理性配合，情绪突破用'罕见'修饰",
+          "facts": [
+            "f8",
+            "f10",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "精密长线计划，随性打乱时明确抱怨，控制欲强",
+          "facts": [
+            "f5",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "以能力掌控命运、不求回报，4翼赋予个人意义驱动",
+        "facts": [
+          "f4",
+          "f2",
+          "f5",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "缺乏主被动社交偏好证据",
+          "facts": []
+        },
+        "SN": {
+          "pick": "N",
+          "why": "展现长线战略思维",
+          "facts": [
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行动多源于恩情、复仇和对同伴的深层在意",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有计划达成目标和复仇，偏好结构",
+          "facts": [
+            "f5",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "以恩情和复仇为行动原点，忠诚且具战略思维",
+        "facts": [
+          "f2",
+          "f5",
+          "f6"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

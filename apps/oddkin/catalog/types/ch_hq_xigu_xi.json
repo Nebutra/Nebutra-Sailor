@@ -1,0 +1,239 @@
+{
+  "id": "ch_hq_xigu_xi",
+  "work_id": "wk_haikyuu",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFP",
+    "distribution": {
+      "ESFJ": 1,
+      "ESFP": 3
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "3": 1,
+      "6": 2,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交、共同行动、向外表达能量",
+          "facts": [
+            "f7",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实的角色定义、基于具体经验的共鸣",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "赌气退部、被热情打动归队、情感认同驱动",
+          "facts": [
+            "f2",
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "清晰的价值框架、坚定不动摇、主动选择",
+          "facts": [
+            "f1",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心为归属与忠诚：被否定后寻求同类、守护群体",
+        "facts": [
+          "f2",
+          "f3",
+          "f4",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动选位、外向对抗、与田中高频互动打气",
+          "facts": [
+            "f1",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦身体现实与当下动作，认同基于具体身高劣势",
+          "facts": [
+            "f1",
+            "f5",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "赌气退部、因共鸣归队、以守护他人为核心身份",
+          "facts": [
+            "f2",
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "决策冲动随性，失误后灵活调整而非 rigid 规划",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "被嘲笑即赌气退部、面对强敌毫不退缩、以守护弱者对抗强权为核心身份",
+        "facts": [
+          "f2",
+          "f4",
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪外放、行动驱动、社交活跃、共同行动",
+          "facts": [
+            "f2",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注当下身体感受与具体行动，务实应对",
+          "facts": [
+            "f1",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "被热情打动归队、身份自豪、共情共鸣",
+          "facts": [
+            "f3",
+            "f4",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "冲动退部、随性归队、灵活应变无预设规划",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 2,
+        "why": "核心动机为证明价值、渴望认可，辅以守护型助人表达",
+        "facts": [
+          "f2",
+          "f4",
+          "f5",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.8
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "与田中常互相打气共同行动，表现外向社交性",
+          "facts": [
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "多次关键救球，侧重当下具体触球与反应",
+          "facts": [
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "自豪于守护角色，强烈认同克服身高劣势者",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "失误后能迅速调整心态，灵活应变不僵化",
+          "facts": [
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "因嘲笑赌气退出，后回归守护队友，越挫越勇",
+        "facts": [
+          "f2",
+          "f6"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

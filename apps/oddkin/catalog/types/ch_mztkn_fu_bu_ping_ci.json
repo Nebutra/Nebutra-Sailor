@@ -1,0 +1,225 @@
+{
+  "id": "ch_mztkn_fu_bu_ping_ci",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFP": 2,
+      "ESTP": 1,
+      "ENFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "7": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动赴东京挑战、主动制造掩护，能量外向",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "实地验证假设、武力行动并用，Se驱动明显",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "宁同坠不松手、反复告白，Fi忠诚驱动",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "冲动抢先行动打草惊蛇，缺乏预先规划",
+          "facts": [
+            "f9",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "好胜挑战、保护弱者、冲动掌控局面",
+        "facts": [
+          "f1",
+          "f3",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动赴外挑战、替人制造掩护，能量指向外部行动",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "亲自深入现场验证假设、以武力制服犯人，依赖具身经验",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以推理比试定胜负、行动优先于情绪表达",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "冲动抢先行动致打草惊蛇，灵活应变而非预先规划",
+          "facts": [
+            "f9",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "好胜争强、以武力保护所爱、不愿示弱但反复告白暴露脆弱",
+        "facts": [
+          "f1",
+          "f3",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动赴东京挑战、冲动抢先行动，能量外放",
+          "facts": [
+            "f1",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "推理比试为核心能力，'验证假设'暗示先有直觉假设",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "宁同坠不松手、反复告白、主动护友，情感驱动显著",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "冲动抢先行动致打草惊蛇，缺乏预先计划",
+          "facts": [
+            "f9",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "好胜冒险、冲动抢先、宁同坠不退缩，兼具享乐与对抗",
+        "facts": [
+          "f1",
+          "f3",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动赴东京挑战新一，并多次为柯南掩护，体现外部能量取向",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "亲自深入现场验证假设，注重具体事实和行动",
+          "facts": [
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "拼命救和叶且告白多次犹豫，重视人际关系与情感",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "冲动抢先行动导致问题，告白常因变故或犹豫失败",
+          "facts": [
+            "f9",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "好胜挑战、以武力保护他人，冲动行动，具挑战者特质",
+        "facts": [
+          "f1",
+          "f3",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

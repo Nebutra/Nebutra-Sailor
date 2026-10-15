@@ -1,0 +1,229 @@
+{
+  "id": "ch_ys_lei_dian_jiang_jun",
+  "work_id": "wk_yuan_shen",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 2,
+      "INTJ": 1,
+      "ISFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "退居一心净土冥想，拒绝新羁绊",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以永恒、愿望等抽象理念驱动决策",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心动机是恐惧失去与珍视回忆",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "颁布法令、建立人偶系统以控制秩序",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "恐惧失去驱动一切，退居冥想寻求确定",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "退居一心净土冥想、拒绝新羁绊，能量向内",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象概念「永恒」统御全局，追求超越性理解",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为恐惧失去与珍视回忆，非逻辑优先",
+          "facts": [
+            "f1",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "颁布法令、构建人偶体系，决断封闭不容质疑",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "恐惧失去驱动一切，构建安全体系并退隐独处",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "退居净土冥想、拒绝新羁绊、仅保留一位旧友",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象理念（永恒/变化/愿望）驱动决策而非具体经验",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "消除变量维持系统的逻辑决策，不容质疑体系正当性",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "确立永恒为治国核心、颁布法令、制造人偶代行——系统化封闭",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心恐惧为失去，以控制变量和退居冥想应对不确定性",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f8"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "退居一心净土冥想，拒绝建立新羁绊",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "基于亲身失去的过去经验行事，珍视具体回忆",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心动机为害怕失去所爱之人，决策由情感恐惧驱动",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "颁布法令、制造人偶系统，追求不变与可控",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "因恐惧失去而控制环境，退居冥想寻求安全",
+        "facts": [
+          "f1",
+          "f3"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

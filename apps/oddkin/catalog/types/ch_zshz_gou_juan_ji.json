@@ -1,0 +1,212 @@
+{
+  "id": "ch_zshz_gou_juan_ji",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISFJ",
+    "distribution": {
+      "ISFJ": 3,
+      "IXFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "极度克制言语表达，主动压缩自我输出",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "沟通具体务实，角色定位明确，关注当下职责",
+          "facts": [
+            "f1",
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策核心是保护同伴感受与福祉",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "自律克制、目标明确、逆境中仍坚守职责",
+          "facts": [
+            "f1",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚于团队职责，压力下仍迎击守护同伴",
+        "facts": [
+          "f5",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.65
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "极度克制表达，主动沉默以避免误伤他人",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "用具体词汇交流，务实承担支援角色",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "优先保护同伴而非个人战果",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动自律克制，残躯仍坚守职责",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "忠诚保护同伴，面对恐惧仍主动迎击",
+        "facts": [
+          "f5",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "极度克制表达、仅用最小词汇交流，偏好内收",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "用具体饭团词汇交流，关注当下残存力量而非抽象",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "优先保护同伴、克制自身以免误伤他人",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "承担固定支援角色、失臂后仍按职责行动",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "面对特级恐惧仍迎击、失臂后务实履行职责，忠诚与责任感为核心",
+        "facts": [
+          "f6",
+          "f9",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "日常仅用饭团馅料词汇交流，主动克制咒言，避免言语伤害，倾向内倾。",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "事实未体现对细节或抽象的偏好。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "优先保护同伴且克制能力避免误伤，体现情感导向。",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "承担团队控制支援角色，失去肢体后仍履行职责，倾向判断。",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "优先保护同伴，迎击强敌，残损后仍尽责，体现忠诚与责任感。",
+        "facts": [
+          "f5",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.75
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,233 @@
+{
+  "id": "ch_lyb_ni_huang_jun_zhu",
+  "work_id": "wk_langya_bang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFJ",
+    "distribution": {
+      "INFJ": 3,
+      "ESTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 1,
+      "4": 1,
+      "6": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "多年独守、隐忍不拆穿，内在处理情感而非外放",
+          "facts": [
+            "f1",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从言行细节察觉真相，以全局战略配合布局",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "明知将死仍选择陪伴，深情驱动核心决策",
+          "facts": [
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚守婚约、配合计划、镇守大局，高度自律有结构",
+          "facts": [
+            "f1",
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "深情隐忍、忠于自我内在感受，以独特方式守护而不外求",
+        "facts": [
+          "f1",
+          "f5",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍深情、不主动表达、内敛坚守",
+          "facts": [
+            "f1",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察身份、配合大局、战略布局思维",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "坚守婚约、选择陪伴、以深情为核心驱动",
+          "facts": [
+            "f1",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "冷静应对、不轻易妥协、以大局为重决断",
+          "facts": [
+            "f2",
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚坚守、隐忍配合、以大局为重",
+        "facts": [
+          "f1",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍不拆穿、以细节察觉、从不以情挟人",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "布局战略、以大局为重、配合翻案",
+          "facts": [
+            "f5",
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "坚守婚约、明知时日无多仍陪伴",
+          "facts": [
+            "f1",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "配合计划、暗中布局、以大局为重",
+          "facts": [
+            "f5",
+            "f6",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 8,
+        "why": "对承诺极度忠诚，刚烈果决为后盾",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主持比武招亲，主动试探，以兵权为后盾行事。",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "从言行细节察觉身份，注重实际兵权。",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以大局为重理性支持，不作挽留。",
+          "facts": [
+            "f9",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "设计谋划比武招亲，配合长远大局。",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "坚守婚约有原则，隐忍深情支持林殊。",
+        "facts": [
+          "f1",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

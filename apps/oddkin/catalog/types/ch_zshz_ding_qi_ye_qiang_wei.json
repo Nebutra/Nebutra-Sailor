@@ -1,0 +1,231 @@
+{
+  "id": "ch_zshz_ding_qi_ye_qiang_wei",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ETXP": 1,
+      "ESFJ": 2,
+      "ESFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ETXP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动进入新环境、即时与陌生人强势互动",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依赖具象媒介作战，向往可感知的都市生活",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "承认恐惧仍按战术决策，反击以效果为导向",
+          "facts": [
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "事实中缺乏规划性或即兴性的明确对比",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "拒绝被保护、强势平等、正面迎敌不退缩",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动来东京、初遇不怯场、享受都市社交生活",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依赖具体媒介（钉子稻草人）、向往感官化的都市体验",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为自我价值与情感诚实，承认恐惧仍坚持",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动选定职业、果断迎战不退缩、坚持战斗意志",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "强势不示弱、对抗权威、正面迎战、反击同伤",
+        "facts": [
+          "f2",
+          "f5",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "独自赴东京、初遇不怯场、主动进攻，外向能量明显",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "向往都市感官体验、依赖实物媒介战斗、即时正面应对",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以平等自主为核心价值观，承认恐惧仍依意志行动",
+          "facts": [
+            "f1",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "追求自由体验、临场反应式战斗，非计划驱动",
+          "facts": [
+            "f4",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "强势平等、主动迎敌、拒绝被保护，核心为自主与力量",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "独自前往东京、初次见面毫不怯场、向往都市生活，外向主动。",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依赖实物媒介战斗，享受具体的都市体验，关注现实细节。",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "平等对待伙伴、重视人际关系，战斗中承认恐惧体现出情感面向。",
+          "facts": [
+            "f2",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动选择目标、果断进攻、不回避危险，行为计划性和决断力强。",
+          "facts": [
+            "f1",
+            "f5",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "直面恐惧、反击对手、享受自由且强势，符合8w7的攻击性与冒险精神。",
+        "facts": [
+          "f4",
+          "f5",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

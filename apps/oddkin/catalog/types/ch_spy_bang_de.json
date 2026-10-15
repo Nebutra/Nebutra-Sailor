@@ -1,0 +1,245 @@
+{
+  "id": "ch_spy_bang_de",
+  "work_id": "wk_spy_x_family",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 1,
+      "ENFJ": 2,
+      "ENFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "性情温顺安静，以依附忠诚而非社交活跃表达",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "核心认知方式为预知未来画面，非当下感官",
+          "facts": [
+            "f3",
+            "f4",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "忠诚、依恋、为家人冒险，情感驱动一切行为",
+          "facts": [
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "预见危险后主动行动改变结果，非被动等待",
+          "facts": [
+            "f3",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心焦虑寻求安全归属，忠诚依附并主动预警危险",
+        "facts": [
+          "f2",
+          "f5",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动跟随依偎、选择归属而非独逃，外向依赖型",
+          "facts": [
+            "f8",
+            "f10",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "核心能力为预见未来，对可能性而非当下作出反应",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行动由忠诚、关怀与恐惧驱动，非冷静分析",
+          "facts": [
+            "f5",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "预见危险后目标明确地引导、阻止、改变结果",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "被当作道具的创伤→极度依赖忠诚，预见危险时焦虑仍行动",
+        "facts": [
+          "f2",
+          "f5",
+          "f9",
+          "f10",
+          "f3"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动跟随依偎、引导他人，能量外向投射",
+          "facts": [
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "核心能力为预知未来模糊画面，感知非当下信息",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为由忠诚、依赖与保护家人的情感驱动",
+          "facts": [
+            "f5",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "预知不可控且性情温顺适应，被动接收为主",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心为焦虑忠诚、寻求归属与权威保护者",
+        "facts": [
+          "f5",
+          "f9",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动引导救援和阻止危险，依赖跟随主人，体现外向倾向",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "拥有预知未来能力，主要内容是直觉感知未来片段",
+          "facts": [
+            "f1",
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对家人温顺依赖忠诚，情感驱动保护行为",
+          "facts": [
+            "f5",
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "预知后立即采取行动改变结果，有目的性干预",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "焦虑恐惧但行动，强烈归属与忠诚，渴望安全",
+        "facts": [
+          "f9",
+          "f10",
+          "f5"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

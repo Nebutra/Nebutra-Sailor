@@ -1,0 +1,232 @@
+{
+  "id": "ch_wzry_zhaoyun",
+  "work_id": "wk_wangzherongyao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 2,
+      "ISFJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 2,
+      "6": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默寡言，只以行动表态，不主动争取关注",
+          "facts": [
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象信条'义'贯穿一生，有明确内在理念框架",
+          "facts": [
+            "f1",
+            "f10",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策核心为守护与义，将他人安危置于自身存亡之上",
+          "facts": [
+            "f5",
+            "f8",
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "少年立准则一生不改，有明确信条与固定行为标准",
+          "facts": [
+            "f1",
+            "f10",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "以'义'为不可动摇的内在准则，一生践行；1w9兼具原则性与低调不争",
+        "facts": [
+          "f1",
+          "f10",
+          "f3",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默寡言，不争功不邀赏，只以行动表态",
+          "facts": [
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象信条'义''龙胆''守护'驱动一生行为",
+          "facts": [
+            "f1",
+            "f9",
+            "f10",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策基于'义'与将士同苦的价值判断，非纯逻辑",
+          "facts": [
+            "f1",
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "少年立准则、一生未改初衷，高度一致与决断",
+          "facts": [
+            "f1",
+            "f9",
+            "f10",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚于义与主、反恐惧式迎险、重职责不邀赏",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默寡言，只以行动表态，单骑独战",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "身先士卒、七进七出，行动具体务实",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以义为准则，守护高于存亡，同苦不独享",
+          "facts": [
+            "f1",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一生未改初衷，一往无前，方向坚定",
+          "facts": [
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 9,
+        "why": "忠诚践行'义'、身先士卒护主、不争功低调",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默寡言，不争功不邀赏，以行动而非社交表态。",
+          "facts": [
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "单骑冲阵、身先士卒等行为聚焦于具体、现实行动。",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以义为准则，将守护置于存亡之上，重将士同甘共苦。",
+          "facts": [
+            "f1",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以义为终身准则，信念坚定一往无前，始终未改初衷。",
+          "facts": [
+            "f1",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "一生坚守义字，自我约束、公正辞让，以原则引领行动。",
+        "facts": [
+          "f1",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

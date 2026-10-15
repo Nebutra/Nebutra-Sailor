@@ -1,0 +1,228 @@
+{
+  "id": "ch_qyn_lin_wan_er",
+  "work_id": "wk_qing_yu_nian",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFJ",
+    "distribution": {
+      "INFJ": 3,
+      "IXFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 9,
+    "distribution": {
+      "9": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独处吃鸡腿、默默等待，情感内敛不外露",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以缘分与纯粹心动定义关系，超越现实算计",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "抉择基于个人价值观而非制度逻辑，Fi坚定",
+          "facts": [
+            "f9",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "立场明确、清醒不动摇，有清晰价值判断",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "不争不闹以大局为重，价值观被触动时坚定",
+        "facts": [
+          "f6",
+          "f5",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自活动、默默等待、内敛表达情感",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "纯粹心动、理想化、超越现实规则做选择",
+          "facts": [
+            "f10",
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感忠诚驱动决策，以关系和谐为重",
+          "facts": [
+            "f4",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "压力下保持清醒，关键抉择果断不动摇",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "不争不闹、默默等待，核心关系受威胁时坚定表达",
+        "facts": [
+          "f6",
+          "f5",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独处吃鸡腿、默默等待、内敛情感处理",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "超越权谋看本质，凭信念抉择而非现实计算",
+          "facts": [
+            "f9",
+            "f10",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动一切决策，拒绝政治大义让位于内心",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "内在立场坚定，压力下保持清醒果断抉择",
+          "facts": [
+            "f8",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "不争不闹以大局为重，内在有清醒原则底线",
+        "facts": [
+          "f6",
+          "f7",
+          "f8",
+          "f4"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自吃鸡腿、默默等待，更关注内心",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "并无明显抽象或具体偏好证据",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "基于感情选择范闲，不受权谋影响",
+          "facts": [
+            "f3",
+            "f4",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随遇而安，接受赐婚，不争不闹",
+          "facts": [
+            "f3",
+            "f6",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 8,
+        "why": "宽容温和，避免冲突，内心坚定不被动摇",
+        "facts": [
+          "f6",
+          "f7",
+          "f8",
+          "f5"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

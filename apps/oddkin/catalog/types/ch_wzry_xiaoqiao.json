@@ -1,0 +1,241 @@
+{
+  "id": "ch_wzry_xiaoqiao",
+  "work_id": "wk_wangzherongyao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "E_XFJ": 1,
+      "ENFP": 1,
+      "ENFJ": 1,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "E_XFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "活泼无忧、毫不掩饰、黏人、率真敢言，均指向外倾",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "f4/f6偏务实行动，f7有理想主义色彩，证据方向矛盾",
+          "facts": [
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动决策与行为，重关系体验而非逻辑分析",
+          "facts": [
+            "f2",
+            "f3",
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "刻苦修炼不偷懒、认定目标便坚持等待，显判断型承诺",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "核心动机为获得周瑜之爱并证明自身价值，热情付出型",
+        "facts": [
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "活泼无忧、毫不掩饰、率真敢言，能量外放",
+          "facts": [
+            "f1",
+            "f2",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "初见即倾慕、明知聚少离多仍信未来，理想化直觉",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "全部行为由情感驱动：倾慕、黏人、等待、笑脸相迎",
+          "facts": [
+            "f2",
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "底色活泼随性、率真敢言，修炼与等待皆情感驱动非系统规划",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "核心渴望被爱而黏人，为配得上对方修炼，2w3的活泼表现力明显",
+        "facts": [
+          "f3",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "活泼无忧、毫不掩饰喜欢、率真敢言",
+          "facts": [
+            "f1",
+            "f2",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "初见即倾慕、为未来愿景而修炼等待",
+          "facts": [
+            "f2",
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "黏人、笑脸迎冷语、情感驱动选择等待",
+          "facts": [
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "刻苦修炼不肯偷懒、长期坚守承诺",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "黏附、为被爱而修炼、冷语不馁仍笑脸相迎",
+        "facts": [
+          "f3",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "性格活泼、率真敢言，主动黏着周瑜并笑脸相迎。",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重实际相处与具体修炼，关注眼前人与事。",
+          "facts": [
+            "f3",
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感外露，为爱付出，不因冷遇而气馁。",
+          "facts": [
+            "f2",
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "为配上周瑜刻苦修炼，坚持等待，目标明确。",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "主动表达爱意、乐于付出，为爱努力修炼。",
+        "facts": [
+          "f2",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

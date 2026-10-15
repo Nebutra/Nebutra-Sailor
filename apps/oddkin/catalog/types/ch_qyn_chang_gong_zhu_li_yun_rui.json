@@ -1,0 +1,231 @@
+{
+  "id": "ch_qyn_chang_gong_zhu_li_yun_rui",
+  "work_id": "wk_qing_yu_nian",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENTJ": 2,
+      "INTJ": 1,
+      "XNTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动编织操控网络，通过人际博弈获取资源",
+          "facts": [
+            "f1",
+            "f3",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将人抽象为棋子，布局长远互斗格局",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "至亲皆为筹码，人伦完全让位于目标",
+          "facts": [
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "系统性掌权、刻意布局、果断转敌",
+          "facts": [
+            "f1",
+            "f3",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "核心驱动为绝对掌控，手段隐蔽而策略化",
+        "facts": [
+          "f1",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "所有操控均为'暗中'进行，偏好幕后间接影响而非台前直接参与",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长线多线布局、制造互斗、视人为棋子，属抽象战略思维",
+          "facts": [
+            "f5",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "至亲皆工具化，为权力可牺牲一切人伦，极端理性计算",
+          "facts": [
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "行为高度计划化：精心策划刺杀、长期布局两面下注",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "核心驱力为掌控，但偏好幕后操控与自保而非正面冲突",
+        "facts": [
+          "f1",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "同时维持多条权力关系线，主动出击拉拢与操控",
+          "facts": [
+            "f1",
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将人抽象为棋子，布局多重可能性与长远博弈",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "一切人伦关系皆为工具，纯粹功利计算无情感权重",
+          "facts": [
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "刻意制造互斗以控制局面，遭拒后果断转为死敌",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 3,
+        "why": "权力即目的本身，为控制不惜牺牲一切人伦与名节",
+        "facts": [
+          "f1",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "幕后操纵行为未明确显示内外向偏好",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "善于长远战略布局，操控全局而非拘泥细节",
+          "facts": [
+            "f1",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "为权力冷酷牺牲人伦亲情，纯理性计算",
+          "facts": [
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确，周密策划并严密控制各方势力",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "核心是权力欲与绝对控制，不惜践踏一切人伦",
+        "facts": [
+          "f4",
+          "f10",
+          "f5"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,235 @@
+{
+  "id": "ch_ys_lv_xing_zhe",
+  "work_id": "wk_yuan_shen",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 1,
+      "INFP": 1,
+      "ENFJ": 1,
+      "ENFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 1,
+      "2": 2,
+      "9": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "f9先倾听各方再判断，典型内向信息处理",
+          "facts": [
+            "f9",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "f2感化、f10执念皆由抽象价值与深层意义驱动",
+          "facts": [
+            "f2",
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "f2不杀、f5为友怒、f8重关系，价值观与情感主导决策",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "f3坚持调查、f5直冲据点、f10目标贯穿，果断行动导向",
+          "facts": [
+            "f3",
+            "f4",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 9,
+        "why": "f2感化、f8重旅伴、f6助神夺权，助人者核心动机",
+        "facts": [
+          "f2",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "先倾听再判断，重视少数深度关系而非广泛社交",
+          "facts": [
+            "f9",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "选择感化之路看到改变可能，对抗体制追求更大图景",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "被情感驱动行动，不以牺牲无辜为代价，重视旅伴",
+          "facts": [
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "全程保持开放先倾听各方，被卷入后适应而非预设计划",
+          "facts": [
+            "f9",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 4,
+        "why": "倾向调和与倾听，但内在有深层执念与情感强度",
+        "facts": [
+          "f9",
+          "f2",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "重视旅伴关系，主动倾听各方立场",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "选择感化而非消灭，关注深层意义与可能性",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动行动，不以牺牲无辜为代价",
+          "facts": [
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标坚定贯穿始终，果断正面行动",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "利他感化、珍视关系，兼有正义原则性",
+        "facts": [
+          "f2",
+          "f8",
+          "f10",
+          "f3"
+        ]
+      },
+      "confidence": 0.7
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "始终与派蒙为伴，加入反抗军、助纳西妲等行为彰显外向互动倾向。",
+          "facts": [
+            "f8",
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "倾向选择感化、夺回神权等追求可能性的方式，关注全局变革。",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因情谊净化特瓦林，为哲平之死愤怒，重视旅伴感受。",
+          "facts": [
+            "f2",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "缺乏对计划性或灵活性的直接事实支撑。",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "追求净化、正义与真相，对不公愤怒，同时深怀对派蒙的关爱。",
+        "facts": [
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.75
+    }
+  ],
+  "seed_weight_votes": 3
+}

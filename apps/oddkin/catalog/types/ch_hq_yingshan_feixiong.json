@@ -1,0 +1,221 @@
+{
+  "id": "ch_hq_yingshan_feixiong",
+  "work_id": "wk_haikyuu",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "ISTP": 1,
+      "IXTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 3,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "排球以外极度笨拙，不善社交，表达情感困难",
+          "facts": [
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从比赛中抽象出团队理念，主动探索新战术可能性",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "独裁式指挥不考虑队友感受，被挑衅仍冷静聚焦目标",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期锁定超越及川的目标，控制欲强，目标导向明确",
+          "facts": [
+            "f10",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 8,
+        "why": "追求传球完美，败后深刻自我批判，独裁式控制",
+        "facts": [
+          "f1",
+          "f4",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "排球外极度笨拙、不善社交、表达情感困难",
+          "facts": [
+            "f9",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "极度关注当下球场感知，通过身体即兴创造战术",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策核心为'怎样赢'的效率逻辑，非情感驱动",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "极强自律与控制欲，反复练习系统化构建",
+          "facts": [
+            "f1",
+            "f3",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "内在标准驱动'必须正确执行'，成长方向是信任他人",
+        "facts": [
+          "f1",
+          "f4",
+          "f10",
+          "f5"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "排球外社交笨拙、情感表达困难，能量内收",
+          "facts": [
+            "f9",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "开发新战术、抽象反思、对未来持开放探索",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以效率与正确性为决策核心，情感表达困难",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "独裁式结构、系统反复训练、高度专注有序",
+          "facts": [
+            "f1",
+            "f3",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "对'正确传球'有偏执标准，后期学会接受多元",
+        "facts": [
+          "f1",
+          "f4",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "排球以外极度笨拙、不善社交，日常内向。",
+          "facts": [
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无明确事实指向感觉或直觉偏好。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "T",
+          "why": "早期独裁忽视队友感受，表达情感困难。",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "独裁式指挥追求控制，与人互不相让。",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "独裁好胜、渴望控制，后期学会倾听他人。",
+        "facts": [
+          "f1",
+          "f2",
+          "f10",
+          "f8"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

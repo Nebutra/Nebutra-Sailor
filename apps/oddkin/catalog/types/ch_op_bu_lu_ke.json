@@ -1,0 +1,240 @@
+{
+  "id": "ch_op_bu_lu_ke",
+  "work_id": "wk_hai_zei_wang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFJ",
+    "distribution": {
+      "ENFJ": 3,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "以音乐家身份表演、社交场景主动活跃",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "执着于未来承诺与灵魂等抽象概念",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "多次为同伴情感驱动冒险，关怀弱者",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "50年守约、目标明确、有计划地修炼",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "同伴全灭仍独守承诺五十年，忠诚为第一驱动力",
+        "facts": [
+          "f1",
+          "f2",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "音乐家身份主动社交，频繁参与群体行动",
+          "facts": [
+            "f3",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以承诺与未来愿景驱动，超越当下现实",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行动核心为情感纽带与忠诚，非逻辑权衡",
+          "facts": [
+            "f1",
+            "f2",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "守约、系统性修炼、明确目标导向",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "同伴全灭仍守约独候，忠诚为核心动机",
+        "facts": [
+          "f1",
+          "f2",
+          "f6"
+        ]
+      },
+      "confidence": 0.74
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "以音乐家身份主动入伙，多次随伙伴集体行动",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "行为由约定、信念、意义驱动而非感官细节",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为救同伴冒险、守约等待，价值观与情感主导",
+          "facts": [
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "立约→坚守→修炼→赴约，目标导向且守承诺",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心动机是对承诺与关系的绝对忠诚坚守",
+        "facts": [
+          "f1",
+          "f2",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动入伙并积极参与集体行动",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体承诺、技能修炼与实际手段",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重视情义，为同伴冒险，以音乐家身份为豪",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期守信，坚持赴约，服从留守安排",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "极度忠诚于约定和伙伴，孤绝中仍守诺",
+        "facts": [
+          "f2",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

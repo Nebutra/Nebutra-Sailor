@@ -1,0 +1,232 @@
+{
+  "id": "ch_mztkn_an_shi_tou",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 2,
+      "6": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "三重身份隐忍、冷静对峙、滴水不漏，核心为自控内敛",
+          "facts": [
+            "f1",
+            "f4",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "极端大局观、抽象使命驱动、长期战略布局",
+          "facts": [
+            "f6",
+            "f7",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "将人当棋子、指令简明不解释、冷静对峙不卑不亢",
+          "facts": [
+            "f6",
+            "f10",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "精密布局、缜密计划力、滴水不漏的高度控制",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "使命至上牺牲个人、对赤井的'错误'执念、完美标准",
+        "facts": [
+          "f7",
+          "f5",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "三重身份长期潜伏，社交为策略性伪装而非自然倾向",
+          "facts": [
+            "f1",
+            "f2",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "极端大局观与抽象使命感驱动，关注系统而非当下感官",
+          "facts": [
+            "f6",
+            "f7",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "个人情感完全让位于逻辑使命，决策以效率和原则为先",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "精密布局、滴水不漏、指令简明，高度计划与控制导向",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "以国家使命为最高原则，自我要求极严，内在情感深沉压抑",
+        "facts": [
+          "f7",
+          "f5",
+          "f10",
+          "f6"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "亲和系伪装策略，核心为隐忍独立运作",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "极端大局观、抽象使命驱动、前瞻性布局",
+          "facts": [
+            "f6",
+            "f7",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "将人当棋子、情感让位使命、指令不解释",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "精密布局、长期潜伏规划、滴水不漏的控制",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心忠诚于国家使命，高度警惕、伪装潜伏、对权威复杂对抗",
+        "facts": [
+          "f1",
+          "f7",
+          "f9",
+          "f5"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "以三重身份隐忍潜伏，更需内敛独处而非社交充能",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以国家为恋人等抽象理念驱动，展现极端大局观",
+          "facts": [
+            "f7",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "布局果断，将人作棋子，下达指令不解释，重逻辑效率",
+          "facts": [
+            "f3",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "精密布局、滴水不漏的警戒，倾向于计划与决断",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "对使命忠诚，因同伴之死执念，对组织成员警戒多疑",
+        "facts": [
+          "f7",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

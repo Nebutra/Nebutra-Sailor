@@ -1,0 +1,232 @@
+{
+  "id": "ch_spy_you_li",
+  "work_id": "wk_spy_x_family",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISFJ": 1,
+      "INFJ": 2,
+      "XFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 3,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "深度一对一依恋而非广泛社交，能长期维持伪装",
+          "facts": [
+            "f4",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "调查找破绽、审讯、收集证据，关注具体实际细节",
+          "facts": [
+            "f2",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为对姐姐的情感，为姐姐感情压抑自身厌恶",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "秘密警察职业纪律性强，行为有计划有控制力",
+          "facts": [
+            "f1",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以付出维系关系，压抑自我需求，对唯一对象极度依恋与保护",
+        "facts": [
+          "f4",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "维持双重身份、仅对一人开放情感，内在世界高度私密",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追查隐藏真相、构想'永远在一起'的抽象理想",
+          "facts": [
+            "f7",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为姐姐感受隐忍厌恶、以礼物和情绪表达驱动行为",
+          "facts": [
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "系统性调查、长期规划隐忍，行为目标明确有条理",
+          "facts": [
+            "f2",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "以付出维系关系、压抑自我需求、被威胁时暴怒护短",
+        "facts": [
+          "f4",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍克制、情感仅对姐姐外露，社交面向有选择",
+          "facts": [
+            "f1",
+            "f5",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "透过表象怀疑间谍身份、追求永恒联结",
+          "facts": [
+            "f7",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策由情感驱动，为姐姐隐忍个人厌恶",
+          "facts": [
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期维持伪装、系统性调查、目标导向行动",
+          "facts": [
+            "f1",
+            "f7",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 4,
+        "why": "对姐姐忠诚依附，对外界高度警惕怀疑，寻求安全锚点",
+        "facts": [
+          "f4",
+          "f2",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XFX",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "工作冷酷与对姐姐撒娇反差大，无稳定内外向证据",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "事实仅表现实际调查，未涉及抽象偏好",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对姐姐强烈依恋、嫉妒与保护欲主导行为",
+          "facts": [
+            "f3",
+            "f4",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "有计划性但非突出，无明确判断或知觉倾向",
+          "facts": [
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": null,
+        "why": "对姐姐超越常理的依恋与占有欲，恐惧失去爱",
+        "facts": [
+          "f3",
+          "f4"
+        ]
+      },
+      "confidence": 0.6
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,230 @@
+{
+  "id": "ch_op_ai_si",
+  "work_id": "wk_hai_zei_wang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFP",
+    "distribution": {
+      "ESFP": 3,
+      "EXFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 1,
+      "6": 2,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪外化、行动即时，直接冲入情境而非内省",
+          "facts": [
+            "f2",
+            "f3",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "回应具体情境与当下事件，非抽象可能性",
+          "facts": [
+            "f4",
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "一切决策围绕情感羁绊，为保护所爱之人牺牲",
+          "facts": [
+            "f1",
+            "f2",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "无预设长期计划，经历后灵活调整立场与策略",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "极度重视忠诚与归属，对背叛零容忍，愿为'自己人'赴死",
+        "facts": [
+          "f1",
+          "f4",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "珍视兄弟羁绊，遇险即刻外冲行动",
+          "facts": [
+            "f1",
+            "f3",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "由具体事件驱动行动，关注当下现实",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策源于忠诚与情感，非逻辑权衡",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "冲动反应，无视劝阻即时出海",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "以守护至亲为存在意义，舍身成全羁绊",
+        "facts": [
+          "f2",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪外放、主动社交、行动冲动",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体事件与当下行动，无抽象规划",
+          "facts": [
+            "f4",
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为几乎全由情感与忠诚驱动",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "不服从计划，按内心节奏即刻行动",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "极度忠诚、保护兄弟、对背叛零容忍",
+        "facts": [
+          "f4",
+          "f5",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "EXFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动结义并珍视羁绊，倾向外倾情感。",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "缺乏感知偏好明确证据。",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以情感驱动重视忠诚与保护同伴。",
+          "facts": [
+            "f1",
+            "f2",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "决意追责且不顾劝阻，体现决断力。",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "保护兄弟、愤怒复仇，同时认父求归属。",
+        "facts": [
+          "f3",
+          "f4",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

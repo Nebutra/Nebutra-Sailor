@@ -1,0 +1,235 @@
+{
+  "id": "ch_zhz_shenmeizhuang",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISFJ",
+    "distribution": {
+      "ISFJ": 3,
+      "INFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 2,
+      "2": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "端庄内敛，不主动争宠，偏好深度关系",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "守规矩务实，重当下现实与传统教养",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "宽厚待下、真诚待友、情感驱动抉择",
+          "facts": [
+            "f2",
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "原则明确果断，不随波逐流，有清晰决定",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以关系为中心宽厚真诚，同时坚守原则不低头",
+        "facts": [
+          "f2",
+          "f5",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "端庄内敛，不主动逢迎，关系深而不广",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实守序，关注具体人际，宽厚待人",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动决策，真诚无私，宁受罚不违心",
+          "facts": [
+            "f2",
+            "f5",
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "原则坚定，一旦决断即坚持到底",
+          "facts": [
+            "f4",
+            "f6",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "宽厚真诚待友(2)＋宁折不弯有原则(1侧翼)",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f4"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "端庄温婉，不逢迎，深交少数人",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "看透本质后决绝转变，突破礼教求深层意义",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "宽厚待下、真诚待友、以情驱动抉择",
+          "facts": [
+            "f2",
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一旦决定便果断坚定，不摇摆不回头",
+          "facts": [
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "重原则宁折不弯，同时宽厚待下真诚待人",
+        "facts": [
+          "f2",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "遭冤禁足后心冷不再争宠，转向内在坚持",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "恪守闺秀教养，重视具体生命与情感联结",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "待下宽厚，珍视友情，以情感驱动重大抉择",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "决绝弃宠、宁折不弯、孕期明知风险仍坚定选择",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "坚守原则宁受罚，对下宽和有度，心死后平和避世",
+        "facts": [
+          "f6",
+          "f2",
+          "f4"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

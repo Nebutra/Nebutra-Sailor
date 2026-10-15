@@ -1,0 +1,229 @@
+{
+  "id": "ch_wzry_sunce",
+  "work_id": "wk_wangzherongyao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFJ",
+    "distribution": {
+      "ESFJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "身先士卒鼓舞士气、待人豪爽大方，能量向外释放",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "将谋略交予周瑜，自己负责冲锋决断，偏好直接行动",
+          "facts": [
+            "f8",
+            "f10",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以赤诚结义、守护百姓寸土不让，核心驱动为情感与责任",
+          "facts": [
+            "f2",
+            "f9",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "年少扛起重担、正面迎战不退让、坚守信念有明确立场",
+          "facts": [
+            "f1",
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "身先士卒、正面迎战不退让、豪爽大方，典型领袖保护者",
+        "facts": [
+          "f6",
+          "f5",
+          "f9",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "身先士卒鼓舞士气，待人豪爽大方",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "厌恶阴谋倾向正面解决，自己负责冲锋而非谋略",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "赤诚相待生死至交，信念与价值观驱动决策",
+          "facts": [
+            "f2",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚守信念寸土不让，扛起江东重担有明确使命",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "正面迎战不退让，身先士卒以力量守护领地",
+        "facts": [
+          "f5",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "身先士卒鼓舞士气，待人豪爽大方，外倾明显",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "厌恶阴谋诡计、偏好正面直接行动，重当下实操",
+          "facts": [
+            "f10",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以信念和赤诚为行动核心，守护江东寸土不让",
+          "facts": [
+            "f9",
+            "f2",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚守信念寸土不让，正面迎战不妥协，决断果断",
+          "facts": [
+            "f9",
+            "f5",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "身先士卒、正面迎战、豪爽不拘、寸土不让，典型8号",
+        "facts": [
+          "f6",
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "身先士卒鼓舞士气，待人豪爽大方",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "亲自冲锋决断，倾向正面直接解决",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "赤诚结义，豪爽重情，厌恶阴谋诡计",
+          "facts": [
+            "f2",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "早担重任，果断迎战，坚守信念不退让",
+          "facts": [
+            "f1",
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "保护者姿态，正面迎战，坚守寸土不让",
+        "facts": [
+          "f5",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,220 @@
+{
+  "id": "ch_zootopia_shandian",
+  "work_id": "wk_zootopia",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISFJ": 2,
+      "ISFP": 1,
+      "XSFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 9,
+    "distribution": {
+      "9": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不受外界催促改变节奏，内在稳定",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "处理具体查询业务，逐字缓慢无抽象",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对笑话真诚大笑，情绪温和稳定",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持按自身节奏完成既定任务",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "不随外界压力动摇，保持内在平静节奏",
+        "facts": [
+          "f3",
+          "f7",
+          "f6"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "始终维持内在节奏，不受外界催促或压力扰动",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "从事窗口查询实务，逐字完成具体任务，关注当下",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对笑话真诚大笑，情绪稳定温和而非机械冷漠",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "不随外界时间线调整节奏，按自身方式缓慢推进",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 8,
+        "why": "核心为自持节奏不被扰动；超速彩蛋显9w8隐性能量",
+        "facts": [
+          "f3",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不受外界催促干扰，始终维持内在节奏",
+          "facts": [
+            "f3",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注具体查询操作，追求感官享乐（超速）",
+          "facts": [
+            "f1",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对笑话真诚大笑，情绪平和而非冷漠分析",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持按固定方式完成查询，不因压力改变流程",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "核心为自足、不焦虑、坚持节奏完成责任",
+        "facts": [
+          "f3",
+          "f6",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.65
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "缺乏社交倾向的明确信息",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注实际查询任务并最终完成",
+          "facts": [
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对笑话真诚大笑显示情感反应",
+          "facts": [
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终保持自身节奏，不受外界压力影响",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": null,
+        "why": "始终慢节奏且不受外界影响，体现九型的平和与怠惰",
+        "facts": [
+          "f2",
+          "f3",
+          "f7"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

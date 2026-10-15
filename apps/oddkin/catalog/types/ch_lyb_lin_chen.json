@@ -1,0 +1,216 @@
+{
+  "id": "ch_lyb_lin_chen",
+  "work_id": "wk_langya_bang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENTP": 1,
+      "ENFP": 1,
+      "ENTJ": 1,
+      "XXTX": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 1,
+      "5": 1,
+      "7": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "言谈诙谐洒脱，与飞流亲近信赖，社交表达活跃",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "构建全局情报网，筹谋铺路着眼未来可能性",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "直言劝阻、尊重决断、以玩笑掩饰关切，理性优先",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "洒脱随性不守常规，劝阻未果即灵活转向筹谋",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "核心为信息与能力掌控(5)，深情内敛以玩笑掩饰(4翼)",
+        "facts": [
+          "f1",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "言谈诙谐洒脱，与飞流互动亲近，社交活跃外放",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "筹谋铺路、看全局后果，非就事论事的S型",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "痛心却尊重对方选择，核心驱动是关怀而非逻辑",
+          "facts": [
+            "f7",
+            "f9",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "劝阻未果即转而适应，洒脱不拘，非控制型",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "以玩笑掩饰深情，洒脱自由，痛而不执、尊重他人选择",
+        "facts": [
+          "f6",
+          "f9",
+          "f4"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "言谈诙谐、主动以玩笑化解气氛，社交能量外显",
+          "facts": [
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "提供遍布天下情报需全局模式识别，筹谋铺路重前瞻",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "劝阻未果即理性转向行动，尊重决断而非情绪阻拦",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期调配汤药、系统性筹谋铺路，持续且有规划",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "诙谐洒脱掩饰关切，行动力强且尊重他人自主性",
+        "facts": [
+          "f6",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.6
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XXTX",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "事实未体现内向或外向的明显偏好",
+          "facts": []
+        },
+        "SN": {
+          "pick": "X",
+          "why": "提供情报和医术偏实用，但无足够对比",
+          "facts": []
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以理性分析劝阻，尊重选择而非情感干涉",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "劝阻无效后灵活转为辅助，尊重他人节奏",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "全心全意为挚友提供资源与照护而不求回报",
+        "facts": [
+          "f1",
+          "f2",
+          "f8"
+        ]
+      },
+      "confidence": 0.6
+    }
+  ],
+  "seed_weight_votes": 3
+}

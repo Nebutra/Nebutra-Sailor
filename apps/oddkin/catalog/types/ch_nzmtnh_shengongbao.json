@@ -1,0 +1,232 @@
+{
+  "id": "ch_nzmtnh_shengongbao",
+  "work_id": "wk_nezha_zhi_motong_naohai",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFJ",
+    "distribution": {
+      "INFJ": 3,
+      "INTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 4,
+    "distribution": {
+      "1": 1,
+      "4": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期隐忍积怨，核心动力为内在不甘而非社交互动",
+          "facts": [
+            "f1",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以隐喻概括人性、批判抽象系统秩序，关注象征意义",
+          "facts": [
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策由嫉妒、不甘等价值感受驱动，核心是'不公平'",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有预谋布局、长期规划收徒，败露仍执着既定路线",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "核心为'出身决定命运'的不甘与独特受难者认同",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期隐忍积怨、暗中勾连，非社交外向型",
+          "facts": [
+            "f1",
+            "f2",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注成见、秩序等抽象结构，有长远战略",
+          "facts": [
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "嫉妒、怨恨、受害者归因为核心驱动",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "步步为营的长远计划，拒绝回头",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "以独特受害者自居，深感被偏见否定，冷峻悲观",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "核心驱动力为内在怨恨与执念，非社交能量",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以隐喻概括本质，具长远布局思维",
+          "facts": [
+            "f5",
+            "f3",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "为达目的工具化他人，冷酷理性优先",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终有明确计划且执着执行不回头",
+          "facts": [
+            "f3",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 8,
+        "why": "执着于'我是对的，偏见亏欠了我'，兼具对抗权威",
+        "facts": [
+          "f5",
+          "f6",
+          "f10",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "暗中盗珠并与势力勾连，行为内敛隐蔽",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "断言成见是无法搬动的大山，关注抽象模式",
+          "facts": [
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为受嫉妒与怨恨驱动，以受害者自居",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "周密计划盗珠与复仇，拒绝回头坚持目标",
+          "facts": [
+            "f3",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "因出身感到缺失与嫉妒，将未竟之志寄托弟子",
+        "facts": [
+          "f1",
+          "f2",
+          "f4"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

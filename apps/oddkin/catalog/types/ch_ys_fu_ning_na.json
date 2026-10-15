@@ -1,0 +1,223 @@
+{
+  "id": "ch_ys_fu_ning_na",
+  "work_id": "wk_yuan_shen",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFJ",
+    "distribution": {
+      "INFJ": 3,
+      "ISFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 1,
+      "4": 1,
+      "6": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "五百年独自承受孤独，从未向任何人透露真相",
+          "facts": [
+            "f3",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以凡人之身维系五百年抽象象征性神职",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "真相揭露时痛哭，暴露积压的恐惧与委屈",
+          "facts": [
+            "f6",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "五百年坚守承诺不松口，维持秩序至最后",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "为拯救他人甘愿自我牺牲，压抑需求守护承诺",
+        "facts": [
+          "f1",
+          "f3",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "五百年独自承受、从不倾诉，核心模式向内",
+          "facts": [
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "卸下重担后热爱甜点与当下生活，务实选择平凡",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为拯救他人牺牲五百年，情感驱动而非逻辑计算",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "五百年坚守既定计划，审判时仍维护策略不松口",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "恐惧驱动、极度忠诚、独自承受不倾诉",
+        "facts": [
+          "f2",
+          "f3",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "五百年独自承受、从不向任何人透露真相",
+          "facts": [
+            "f3",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以象征性角色服务抽象的拯救计划，重意义而非细节",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以守护民众的价值观为驱动，情感积压至崩溃",
+          "facts": [
+            "f1",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "五百年坚守同一角色计划，极度自律、拒绝偏离",
+          "facts": [
+            "f3",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "核心是隐藏真实自我、独自承受独特痛苦与委屈",
+        "facts": [
+          "f2",
+          "f3",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独处时暴露恐惧崩溃，五百年独自承受孤独，能量向内",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "着眼于长远拯救计划的抽象使命，严守秘密",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "抉择基于责任与情感，崩溃时暴露深层的恐惧与委屈",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "五百年严格执行扮演计划，强撑姿态维护谎言",
+          "facts": [
+            "f2",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "为使命压抑自我，核心驱动是恐惧与忠诚，独处崩溃",
+        "facts": [
+          "f2",
+          "f6"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

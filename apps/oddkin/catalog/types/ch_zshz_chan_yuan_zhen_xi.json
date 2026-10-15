@@ -1,0 +1,234 @@
+{
+  "id": "ch_zshz_chan_yuan_zhen_xi",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESTJ",
+    "distribution": {
+      "ESTJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动迎战、协同作战、直接 confront 对手，行动外倾",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以咒具弥补劣势，聚焦物理实战，务实具象",
+          "facts": [
+            "f2",
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "击杀父亲毫无犹疑，拒绝情感恳求，冷酷决断",
+          "facts": [
+            "f3",
+            "f9",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持既定道路不随外界动摇，目标明确执行果断",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "被否定后以力量反击，直面压迫者绝不退缩，掌控自身命运",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动迎战外部世界，行动先于内省",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以身体、咒具等具体手段解决当下问题",
+          "facts": [
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "面对亲情与劝告仍理性决断，不受情感左右",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、果断执行，不犹豫不随性",
+          "facts": [
+            "f2",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "拒绝被定义、直接反击压迫者、力量至上",
+        "facts": [
+          "f1",
+          "f2",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动迎战、协同作战，能量向外释放",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实利用咒具，关注身体与当下现实",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "不被恳求左右，果断击杀至亲，意志驱动",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确，拒绝放弃，行动果断不犹豫",
+          "facts": [
+            "f2",
+            "f3",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "核心动机为拒绝被贬低、掌控自身力量",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动参战、与同伴协同作战，倾向外向。",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依靠咒具、物理作战，注重实际战斗。",
+          "facts": [
+            "f2",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "屠杀全族、击杀父亲时理性冷酷，不留情。",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确，坚持己路，有计划地复仇。",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "反抗家族压迫，追求力量，实施屠杀复仇，典型8型挑战者。",
+        "facts": [
+          "f1",
+          "f8"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,233 @@
+{
+  "id": "ch_hq_gong_you",
+  "work_id": "wk_haikyuu",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESTP",
+    "distribution": {
+      "ESTP": 3,
+      "ESTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "挑衅、自信外显、攻击性表达均为外向能量",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "临场实时判断、根据局势灵活切换节奏，典型Se",
+          "facts": [
+            "f4",
+            "f1",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "竞争导向、拒绝保守求稳、以实力自证，结果优先",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "临场灵活切换节奏、即时判断而非预设计划",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "毫不掩饰自信、拒绝示弱、挑衅攻击性为典型8号",
+        "facts": [
+          "f3",
+          "f5",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动挑衅、毫不掩饰自信、外向攻击性表达",
+          "facts": [
+            "f3",
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "核心行为是依据当下局势即时调整，非内在模型预判",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以能力对比为核心，客观承认对手实力",
+          "facts": [
+            "f3",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标确定、自信明确、战术体系固定，灵活仅为执行手段",
+          "facts": [
+            "f2",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 3,
+        "why": "攻击性、掌控欲、拒绝示弱、尊重强者、成就导向",
+        "facts": [
+          "f5",
+          "f8",
+          "f10",
+          "f3",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动挑衅、毫不掩饰自信、日常拌嘴均指向外倾表达",
+          "facts": [
+            "f3",
+            "f5",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "临场判断、灵活切换节奏体现Se式当下感知",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "客观承认对手实力、竞争导向、目标明确",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "拒绝保守、随局势灵活切换，偏好即时应变",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "攻击性强、拒绝示弱、挑衅对手、尊重实力",
+        "facts": [
+          "f3",
+          "f5",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动挑衅对手、公开自信宣言、与兄弟频繁互动",
+          "facts": [
+            "f3",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依靠精准分配和临场具体操作解决问题",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "保持攻击性竞争，落败后理性承认结果",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "比赛中灵活切换节奏，拒绝保守战术",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "掌控欲强、自信挑战、攻击性鲜明",
+        "facts": [
+          "f3",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,223 @@
+{
+  "id": "ch_zootopia_shi_shizhang",
+  "work_id": "wk_zootopia",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENTJ": 2,
+      "ESTJ": 1,
+      "EXTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "说话强势、发号施令、掌控局面，典型外倾权威型",
+          "facts": [
+            "f7",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注宏观种族对立等潜在后果，而非仅眼前个案",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "管控优先于关怀，隔离而非救治，功利性决策",
+          "facts": [
+            "f6",
+            "f3",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有计划地关押、封锁消息、雇佣研究，掌控全局",
+          "facts": [
+            "f3",
+            "f5",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "以权威控制局面、拒绝示弱、合理化自身行为",
+        "facts": [
+          "f7",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "以权威姿态发号施令，面向公众经营政治形象",
+          "facts": [
+            "f7",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "决策基于预见系统性种族对立后果，非就事论事",
+          "facts": [
+            "f4",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "管控优先于关怀，隐瞒与隔离均为逻辑效率选择",
+          "facts": [
+            "f6",
+            "f4",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "掌控局面、果断下令、封锁消息、拒绝认错",
+          "facts": [
+            "f7",
+            "f3",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "核心动机为控制局面与维护权威，拒绝示弱",
+        "facts": [
+          "f7",
+          "f3",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "说话强势、习惯以权威姿态掌控局面",
+          "facts": [
+            "f7",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实应对具体威胁，隔离管控优先于抽象救治",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "管控优先于关怀，以政治后果为决策依据",
+          "facts": [
+            "f4",
+            "f6",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "发号施令、封锁消息、果断封闭信息流",
+          "facts": [
+            "f7",
+            "f5",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "掌控权威、拒绝示弱、以保护之名行使权力",
+        "facts": [
+          "f7",
+          "f10",
+          "f2",
+          "f3"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "EXTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "发号施令、利用他人巩固选票，关注外部形象",
+          "facts": [
+            "f7",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无事实支持抽象或细节偏好",
+          "facts": []
+        },
+        "TF": {
+          "pick": "T",
+          "why": "隔离优先于救治，决策以逻辑和管控为目的",
+          "facts": [
+            "f6",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "习惯权威姿态决断，封锁消息管控全局",
+          "facts": [
+            "f7",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "强势控制，自认保护者并拒绝认错",
+        "facts": [
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

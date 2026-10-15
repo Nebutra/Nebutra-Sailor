@@ -1,0 +1,234 @@
+{
+  "id": "ch_zootopia_zhudi_huopusi",
+  "work_id": "wk_zootopia",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFJ",
+    "distribution": {
+      "ENFJ": 3,
+      "ESTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 1,
+      "3": 2,
+      "7": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动出击说服他人、社交中推进目标",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "抽象归因与模式推理贯穿调查全程",
+          "facts": [
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为信念、愧疚与关系修复",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标导向、超额完成任务、计划性追踪",
+          "facts": [
+            "f1",
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 2,
+        "why": "渴望证明自我价值，急于用成就回应质疑",
+        "facts": [
+          "f1",
+          "f3",
+          "f7"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动出击、社交施压、外向行动导向",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从碎片线索拼合全局图景、跨域联想",
+          "facts": [
+            "f6",
+            "f9",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因伤害他人而辞职、真诚修复关系",
+          "facts": [
+            "f8",
+            "f10",
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期目标驱动、超额完成、系统化追踪",
+          "facts": [
+            "f1",
+            "f3",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "童年创伤后以行动逃避恐惧、高能量多线并进",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动出击争取合作、公开发言、积极修复关系",
+          "facts": [
+            "f5",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从监控到俱乐部逐步串联线索，跨场景发现关联",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心动机为正义与共情，犯错后因伤害他人而辞职道歉",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "童年即锁定目标，超额完成，系统性追踪，有明确计划",
+          "facts": [
+            "f1",
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "对正义有强烈内在标准，犯错后自责修正并主动修复关系",
+        "facts": [
+          "f1",
+          "f3",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动与尼克合作并追查真相，外倾主动性",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "观察大型动物技巧，追踪具体线索，关注细节",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以逃税逻辑迫使帮助，归因生物本能，侧重逻辑分析",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持梦想，超额完成任务，目标导向且计划性",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 2,
+        "why": "追求成就并超额实现，同时重视关系与道歉和解",
+        "facts": [
+          "f3",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

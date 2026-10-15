@@ -1,0 +1,238 @@
+{
+  "id": "ch_ys_pai_meng",
+  "work_id": "wk_yuan_shen",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFP": 2,
+      "ESFJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 3,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动搭话、引导社交、频繁发声抗议与吐槽",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "惦记美食等感官体验，反应即时具体而非抽象 theorize",
+          "facts": [
+            "f8",
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以共情与价值判断回应世界：同情、愤怒、安慰陪伴",
+          "facts": [
+            "f5",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随遇而安、即时反应、无计划性，享受当下体验",
+          "facts": [
+            "f8",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 9,
+        "why": "核心动机是陪伴与报恩，以情感联结确认自身价值",
+        "facts": [
+          "f1",
+          "f2",
+          "f9",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交、大声抗议、频繁吐槽，外倾表达明显",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "惦记美食、关注摩拉等具体感官与实务细节",
+          "facts": [
+            "f8",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对他人遭遇产生共情愤怒，始终陪伴安慰旅行者",
+          "facts": [
+            "f5",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随性反应、每至新地即开放体验，无计划性",
+          "facts": [
+            "f8",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "忠诚不离(6核心)、惧威压仍坚守，美食热情属7翼",
+        "facts": [
+          "f6",
+          "f9",
+          "f10",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动报恩、引导社交、频繁抗议，外倾表达明显",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注美食、摩拉等感官现实细节，反应基于直接体验",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "陪伴安慰、同情愤慨，决策由价值观与情感驱动",
+          "facts": [
+            "f1",
+            "f5",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动规划向导角色、对他人失序行为频繁吐槽",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "核心助人陪伴，兼有对不公的道德义愤",
+        "facts": [
+          "f1",
+          "f2",
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交、引导他人，如提出当向导",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注美食等具体事物，吐槽具体行为",
+          "facts": [
+            "f8",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "频繁表达情感、同情与愤怒",
+          "facts": [
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动引导计划，面对威胁坚持不离开",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "主动报恩、陪伴安慰，且具强烈是非感",
+        "facts": [
+          "f1",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

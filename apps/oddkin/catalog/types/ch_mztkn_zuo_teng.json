@@ -1,0 +1,215 @@
+{
+  "id": "ch_mztkn_zuo_teng",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFJ",
+    "distribution": {
+      "ESFJ": 3,
+      "XXXX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "职场活跃果断，团队中受认可，行动导向",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实办案、冷静应对具体危险，未见抽象联想",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策由情感驱动：悲痛封闭、因恐惧拒绝、最终因爱开放",
+          "facts": [
+            "f2",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确人生方向，不因恋爱改变职业态度，坚定不缩",
+          "facts": [
+            "f8",
+            "f10",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心恐惧为失去与背叛，在恐惧中仍坚守忠诚与正义",
+        "facts": [
+          "f2",
+          "f5",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "团队中活跃、果断、主动与人合作办案",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "实务导向，冷静应对现场危机，无抽象偏好证据",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策由情感驱动：丧父→从警，恐惧失去→拒爱",
+          "facts": [
+            "f8",
+            "f2",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断坚定，职业结构清晰，不因恋爱动摇身份",
+          "facts": [
+            "f1",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心恐惧是失去重要之人，以封闭与独立自保",
+        "facts": [
+          "f2",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "刚强果断、活跃于团队办案，无独处内省证据",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "刑警实务导向，关注现场与具体判断",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "悲痛封闭、恐惧驱动决策，情感权重极高",
+          "facts": [
+            "f2",
+            "f5",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、职业态度稳定不因恋爱动摇",
+          "facts": [
+            "f8",
+            "f10",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心恐惧为失去重要之人，忠诚驱动职业选择",
+        "facts": [
+          "f2",
+          "f5",
+          "f8",
+          "f3"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XXXX",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明确内外向倾向描述",
+          "facts": []
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无感知方式信息",
+          "facts": []
+        },
+        "TF": {
+          "pick": "X",
+          "why": "兼具冷静判断与情感封闭",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "无明确判断或知觉偏好",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "恐惧失去重要之人，表现出忠诚与焦虑",
+        "facts": [
+          "f2",
+          "f5"
+        ]
+      },
+      "confidence": 0.3
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,233 @@
+{
+  "id": "ch_zshz_yi_gu_you_tai",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFJ",
+    "distribution": {
+      "INFJ": 3,
+      "XNFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 3,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "初始封闭、被动社交，能量源于内心情感世界",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以爱化解诅咒、非常规方案，超越表象看本质",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "动机始终是守护与爱意，价值观驱动行动",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断决策、目标坚定、有计划地推进行动",
+          "facts": [
+            "f1",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心驱动为恐惧与忠诚，保护所爱之人至自我牺牲",
+        "facts": [
+          "f1",
+          "f3",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.83
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "力量源于内在情感而非外部社交，被动融入同伴",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以爱化解诅咒、非常规脑移植，关注深层意义",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策核心为情感承诺与守护，非逻辑效率",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动请求处刑、果断移植大脑，执行意志坚定",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "核心动机为守护重要之人并自我牺牲，兼具强烈道德义务感",
+        "facts": [
+          "f1",
+          "f3",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "内省型，社交被动，能量源于内在信念",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察诅咒本质为爱，以抽象方式解决问题",
+          "facts": [
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策由情感与价值观驱动，非逻辑计算",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确，行动果断，善于制定计划执行",
+          "facts": [
+            "f1",
+            "f6",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以守护他人为核心动机，恐惧自身成为伤害源",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "缺乏社交能量来源的明确描述，仅逐步接纳同伴，无法判断内外倾。",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以爱意理解诅咒本质、采取移植大脑等超常手段，倾向直觉。",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策基于保护他人、情感回应和守护动机，典型情感偏好。",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动决断、目标明确、执行计划，呈现判断型特征。",
+          "facts": [
+            "f1",
+            "f3",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "核心动机为守护同伴而自我牺牲，以爱为回应，符合助人者。",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,234 @@
+{
+  "id": "ch_zshz_pang_da",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFJ",
+    "distribution": {
+      "ENFJ": 3,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "2": 1,
+      "6": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "经常与同伴一起行动，优先关注他人",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "分析克制方式、思考存在本质、超越外形判断",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "同伴优先、对创造者深切悲伤、价值观驱动行动",
+          "facts": [
+            "f5",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动切换策略、明确优先级、目标坚定不退缩",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "核心动机是守护同伴与证明自身价值，兼具助人和行动力",
+        "facts": [
+          "f5",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "始终与同伴同行、优先关注他人安危",
+          "facts": [
+            "f2",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "冷静分析术式克制、超越外形判断局势",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对创造者处刑深切悲伤，同伴安危优先",
+          "facts": [
+            "f5",
+            "f8",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确不退缩，以行动证明自我价值",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "存在性焦虑下忠诚于群体，以积极行动对抗恐惧",
+        "facts": [
+          "f1",
+          "f5",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动融入小团体，以同伴为行动重心",
+          "facts": [
+            "f2",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "超越外形做判断，直面抽象身份命题",
+          "facts": [
+            "f4",
+            "f10",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "优先同伴安危，对创造者怀深切情感",
+          "facts": [
+            "f5",
+            "f8",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动制定策略，坚定持续行动不退缩",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠于同伴、直面威胁、哀悼权威创造者",
+        "facts": [
+          "f2",
+          "f5",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "与同伴紧密行动，优先关心他人安危",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "冷静分析对手术式，利用具体核心力量作战",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "优先关注同伴安危，对夜蛾处刑表现深切悲伤",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断切换核心，力量丧失后仍持续行动不退缩",
+          "facts": [
+            "f3",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚守护同伴，危难中坚韧，分析寻找克制",
+        "facts": [
+          "f5",
+          "f7",
+          "f8",
+          "f10",
+          "f3"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

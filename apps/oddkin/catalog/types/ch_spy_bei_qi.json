@@ -1,0 +1,230 @@
+{
+  "id": "ch_spy_bei_qi",
+  "work_id": "wk_spy_x_family",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFJ",
+    "distribution": {
+      "ENFJ": 3,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 3,
+      "3": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近陌生人建立友谊，社交外放",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "幻想自己是女主角，理想化他人，策略性谋划",
+          "facts": [
+            "f5",
+            "f7",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为由情感忠诚驱动，重视友情纯粹性",
+          "facts": [
+            "f2",
+            "f10",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "为目标努力学习，积极出谋划策有规划性",
+          "facts": [
+            "f9",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 2,
+        "why": "追求星星成就、理想化形象、用物质表达友情",
+        "facts": [
+          "f9",
+          "f7",
+          "f3",
+          "f5"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近、积极策划，社交能量外显",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "幻想自己是女主角、理想化崇拜对象",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "友情驱动、情感忠诚、占有欲强烈",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "出谋划策有目标感，为星星努力学习",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "主动给予、忠诚占有、崇拜理想对象、上进心强",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交、外放情感、积极介入他人生活",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "幻想自己是女主角、理想化崇拜他人",
+          "facts": [
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为全由情感忠诚与价值观驱动",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标导向、有计划性、立场坚定、自我控制",
+          "facts": [
+            "f9",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "主动建立关系、送礼表达、忠诚占有、成就上进心",
+        "facts": [
+          "f1",
+          "f3",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接近阿尼亚成为第一个朋友，展现外向主动",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "用送昂贵礼物等具体方式表达友情，关注实际细节",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "坚定维护友情，吃醋且崇拜理想女性，情感导向明显",
+          "facts": [
+            "f2",
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "为获得星星有计划地努力学习，危机中保持冷静自控",
+          "facts": [
+            "f9",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "主动建立并守卫友情，伴有占有欲和通过成就获取认可的倾向",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

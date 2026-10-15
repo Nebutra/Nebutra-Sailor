@@ -1,0 +1,231 @@
+{
+  "id": "ch_zhz_huanghou_yixiu",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "XSTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "6": 1,
+      "8": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "以贤良示人、暗中操控，偏好隐蔽间接方式达成目的",
+          "facts": [
+            "f3",
+            "f6",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长远布局、预判威胁、利用象征物制造连锁反应",
+          "facts": [
+            "f6",
+            "f7",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "纯粹工具理性，为权力可杀无辜、弃棋子毫无怜悯",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、系统操控格局与人事，偏好控制安排",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "核心恐惧被取代，以绝对控制权力回应创伤",
+        "facts": [
+          "f1",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "所有行动均为幕后操控、间接设计，回避正面交锋",
+          "facts": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注长远格局与象征操控，非具体感官细节",
+          "facts": [
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "将人视为工具，冷酷计算权力得失，无情感犹豫",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期系统性布局，目标明确，确保后位不受威胁",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 8,
+        "why": "庶出创伤驱动深层不安全感，主动清除一切潜在威胁",
+        "facts": [
+          "f1",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "暗中操控、隐于幕后，不依赖外部能量",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "操控格局、长线布局、利用符号化陷阱",
+          "facts": [
+            "f3",
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以人为棋子、冷逻辑决策、无情感犹豫",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "系统性控制人事、多步预谋、追求秩序",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 3,
+        "why": "核心驱动为掌控与消除威胁，辅以形象经营",
+        "facts": [
+          "f3",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无充足事实表明内外向偏好",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "计策如利用旧衣、操控妃嫔，关注具体现实细节而非抽象概念",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策基于权力计算，利用棋子、下手冷酷，鲜有情感考量",
+          "facts": [
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局操控后宫，有计划地打压对手、巩固权势",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "渴望控制环境，不择手段维护地位，表面温和、内在刚硬，典型8w9",
+        "facts": [
+          "f2",
+          "f3",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,234 @@
+{
+  "id": "ch_zshz_zhen_ren",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENTP",
+    "distribution": {
+      "ENTP": 3,
+      "ESTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 7,
+    "distribution": {
+      "7": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "需通过玩弄他人、对话、战斗等外部互动定义自身",
+          "facts": [
+            "f2",
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "持续关注灵魂本质、存在意义等抽象概念",
+          "facts": [
+            "f1",
+            "f2",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "对他人痛苦完全漠视，将人视为游戏对象",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随性即兴、战斗中快速适应、面对消亡顺其自然",
+          "facts": [
+            "f2",
+            "f7",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "核心动机为体验与刺激，以玩弄他人为乐，兼具对抗性",
+        "facts": [
+          "f2",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动设伏截杀、以玩弄他人为乐，需互动确认存在",
+          "facts": [
+            "f2",
+            "f3",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "聚焦灵魂形态、存在本质等抽象概念，临场领悟新术式",
+          "facts": [
+            "f1",
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "将杀人视为游戏，无同理心，冷酷执行",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "即兴游戏心态，战斗中临场适应领悟，平和接受消亡",
+          "facts": [
+            "f2",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "将一切视为游戏追求刺激体验，主动出击不退缩",
+        "facts": [
+          "f2",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.74
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "以玩弄他人为乐、战斗中主动对话动摇对手",
+          "facts": [
+            "f2",
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以灵魂、恐惧等抽象概念定义存在与行动",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "视杀人为游戏，对他人痛苦完全情感抽离",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "战斗中临场领悟新术式，以即兴游戏心态行动",
+          "facts": [
+            "f7",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "将操纵灵魂视为游戏以逃避无聊，兼具攻击性",
+        "facts": [
+          "f2",
+          "f4",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "通过玩弄他人、合作设伏等外部互动获取能量。",
+          "facts": [
+            "f2",
+            "f3",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注于具体改变灵魂的游戏，战斗中通过实践瞬间领悟。",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "视杀人如游戏，毫无共情，心理攻击冷静残酷。",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "战斗灵活适应，以游戏心态随性行事，平和接受消亡。",
+          "facts": [
+            "f2",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "将改变灵魂视为游戏，追求刺激与享乐，好战而随性。",
+        "facts": [
+          "f2"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

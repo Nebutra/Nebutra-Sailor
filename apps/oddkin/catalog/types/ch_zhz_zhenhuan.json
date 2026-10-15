@@ -1,0 +1,233 @@
+{
+  "id": "ch_zhz_zhenhuan",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFJ",
+    "distribution": {
+      "INFJ": 3,
+      "INTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 4,
+    "distribution": {
+      "4": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "主动退隐、闭门不出、偏好深度小范围关系",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察替身本质、借势布局、看穿模式与深层含义",
+          "facts": [
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "宁出家不做替身、渴望真情、以价值观驱动决策",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "步步为营、设计回宫、手段缜密偏好计划与闭环",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "核心驱动为真实自我与独特性，拒做替身、追求真情",
+        "facts": [
+          "f1",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "称病闭门、远离是非、不主动争宠，典型内倾回避",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "借势反击、设计回宫、步步为营，善见全局与模式",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策由真情驱动：拒做替身、为知己离宫、为爱人复仇",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "设计回宫、联合众人、手段缜密，强计划性与控制欲",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "拒做替身、渴望知己真情，核心动机是真实与独特性",
+        "facts": [
+          "f4",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "主动闭门不出、素净不争，偏好内在世界",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察替身本质、布局未来、追求深层意义",
+          "facts": [
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以真情为核驱动，宁出家不做替身",
+          "facts": [
+            "f6",
+            "f7",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "步步为营、设计布局，强计划性",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "拒绝做替身、渴望真实独特身份",
+        "facts": [
+          "f6",
+          "f7",
+          "f4"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "前期主动闭门不出、远离是非，能量向内。",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追求知己与真情，理想化情感，后期全局布局。",
+          "facts": [
+            "f4",
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重情义，以情感驱动决策，因情感受伤而决绝。",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "关键时刻果断决策，有计划性，离宫与回宫均主动决断。",
+          "facts": [
+            "f2",
+            "f6",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "渴望真我，拒做替身，追求独特与深度情感，后期谋略体现5翼。",
+        "facts": [
+          "f4",
+          "f6",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

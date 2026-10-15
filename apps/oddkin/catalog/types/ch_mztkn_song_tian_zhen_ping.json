@@ -1,0 +1,229 @@
+{
+  "id": "ch_mztkn_song_tian_zhen_ping",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENTP": 1,
+      "ESTP": 1,
+      "ESTJ": 1,
+      "ISTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "能量向外投射：对抗权威、对同事傲慢、冲突式社交",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "f8中放弃当下物理安全而追逐抽象线索（犯人信息），意义优先于现实",
+          "facts": [
+            "f8",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "核心驱动为任务与正义目标，情感压抑不表达（f6未表白）",
+          "facts": [
+            "f4",
+            "f8",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "反结构、即兴决策、不按流程撤离，日常随性散漫",
+          "facts": [
+            "f1",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "对抗权威、掌控命运、不惧死亡、随性享乐（墨镜口香糖）",
+        "facts": [
+          "f1",
+          "f4",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动对抗权威、高频外部冲突，非回避型",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注即时具体信息（位置），行动导向而非抽象",
+          "facts": [
+            "f8",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "对同事傲慢粗鲁，不维护人际和谐优先于效率",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "不服管教、随性不羁、即兴应对危机",
+          "facts": [
+            "f1",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "暴烈反权威、保护至交、以行动回应不公",
+        "facts": [
+          "f1",
+          "f2",
+          "f4"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动对抗权威、外显粗鲁，能量指向外部",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "目标具体、行动导向，无抽象推理证据",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "理性判断优先于安全，情感长期内敛未表达",
+          "facts": [
+            "f5",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "誓抓犯人、坚持等情报，目标决断明确",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "暴烈不服、掌控局面、重忠诚、无畏死亡",
+        "facts": [
+          "f1",
+          "f2",
+          "f4",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "日常对同事傲慢粗鲁，仅有极少数深交，偏好独处。",
+          "facts": [
+            "f5",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "精通爆炸物处理，执着于犯人发来的具体位置信息，注重实际细节。",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "未直接告白并压抑情感，对同事态度傲慢粗鲁，任务优先于人际和谐。",
+          "facts": [
+            "f6",
+            "f9",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "性格不羁、不服管教，日常随性嚼口香糖，基于当下抉择而非既定计划。",
+          "facts": [
+            "f1",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "挑战权威、为友复仇的强烈执着，外表强硬内心柔软，固执且不畏死亡。",
+        "facts": [
+          "f1",
+          "f4",
+          "f5",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

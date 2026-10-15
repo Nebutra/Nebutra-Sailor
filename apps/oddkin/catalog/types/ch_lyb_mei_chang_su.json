@@ -1,0 +1,243 @@
+{
+  "id": "ch_lyb_mei_chang_su",
+  "work_id": "wk_langya_bang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "始终隐藏真实自我，选择性坦诚，情感极度内敛克制",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "着眼全局博弈与长远意义，超越当下感官现实",
+          "facts": [
+            "f2",
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策以理性目标压倒情感，策略性施恩与冷峻克制",
+          "facts": [
+            "f4",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "步步为营、预先布局、目标明确执行到底",
+          "facts": [
+            "f2",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 4,
+        "why": "以正义为使命，对自身极度苛刻克制，追求理想与真实",
+        "facts": [
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "深藏身份、克制情感、选择性分享计划，能量向内。",
+          "facts": [
+            "f3",
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "多层博弈、长远布局、以棋局思维运作全局。",
+          "facts": [
+            "f2",
+            "f7",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以大局压私情，精准施恩与诱敌自毁皆冷峻计算。",
+          "facts": [
+            "f4",
+            "f10",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "步步为营、目标明确、人生以计划贯穿至终。",
+          "facts": [
+            "f8",
+            "f7",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "以正义为绝对驱动，克己牺牲，隐忍至死方休。",
+        "facts": [
+          "f7",
+          "f9",
+          "f4",
+          "f3"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "始终压抑真实身份与情感，内在驱动而非外显",
+          "facts": [
+            "f1",
+            "f3",
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "着眼全局模式与未来愿景，符号化隐喻思维",
+          "facts": [
+            "f2",
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "理性压倒情感，冷峻克制，策略性施恩",
+          "facts": [
+            "f3",
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确，步步为营，系统化布局控制",
+          "facts": [
+            "f1",
+            "f2",
+            "f7",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "核心驱动为纠正不义、恢复秩序，压抑自我为使命服务",
+        "facts": [
+          "f3",
+          "f7",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐瞒身份情感，独立冷静应对险境",
+          "facts": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "着眼于长远布局与翻案大业",
+          "facts": [
+            "f1",
+            "f2",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以大局为重，克制情感，冷静算计",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确，步步为营推进计划",
+          "facts": [
+            "f2",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "坚持正义翻案，以身为棋，克己奉献",
+        "facts": [
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

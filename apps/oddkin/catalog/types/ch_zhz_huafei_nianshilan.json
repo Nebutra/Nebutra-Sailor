@@ -1,0 +1,241 @@
+{
+  "id": "ch_zhz_huafei_nianshilan",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFJ": 2,
+      "ESFP": 2
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "情绪与攻击性全部外显，飞扬跋扈、打骂、对抗皆即时外放",
+          "facts": [
+            "f1",
+            "f5",
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体感官享乐与眼前事务，手段直接、报复即时",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为痴情与嫉妒，赏罚凭喜怒，以死殉情",
+          "facts": [
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "强烈控制欲与决断力，借刀有谋、赴死果断、不肯低头",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 4,
+        "why": "核心为控制与不屈，辅以情感强度与殉情式决绝",
+        "facts": [
+          "f1",
+          "f3",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "张扬外放，以当众施压、对峙立威为能量来源",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注当下感官享乐与具象惩罚，谋略外包于曹琴默",
+          "facts": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为由痴情、嫉妒、骄傲等强烈情感驱动而非冷静权衡",
+          "facts": [
+            "f2",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "不守宫规，赏罚凭一时喜怒，无自主长期规划",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "以掌控和威慑确立自我价值，享乐奢靡且不容被轻视",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "飞扬跋扈、动辄打骂，情绪与攻击全部外放",
+          "facts": [
+            "f1",
+            "f3",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "凭喜怒即时反应、贪感官奢靡，策略依赖曹琴默",
+          "facts": [
+            "f5",
+            "f6",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "痴情驱动、赏罚凭个人好恶、以死殉情",
+          "facts": [
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "逾制奢靡、不守宫规、全凭一时喜怒行事",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "以力量威慑、宁折不弯、享乐外放、绝不受控",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "行为外显，主动影响外部环境，如飞扬跋扈、赏罚由己。",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体享乐与现实事物，因具体事件醋意大发。",
+          "facts": [
+            "f2",
+            "f5",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动，深爱皇帝而嫉妒，赏罚凭个人喜怒。",
+          "facts": [
+            "f2",
+            "f5",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "行事决断，惩罚毫不留情，拒绝低头，刚烈决绝。",
+          "facts": [
+            "f3",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "强势支配，骄纵逾制，刚烈不屈，享乐奢靡，具8w7特征。",
+        "facts": [
+          "f1",
+          "f5",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

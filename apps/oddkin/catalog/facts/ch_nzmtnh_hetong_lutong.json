@@ -1,0 +1,77 @@
+{
+  "id": "ch_nzmtnh_hetong_lutong",
+  "work_id": "wk_nezha_zhi_motong_naohai",
+  "name": "鹤童 / 鹿童",
+  "summary": "太乙真人的仙鹤、仙鹿坐骑，忠诚随主但能力有限，关键时刻仍不退缩，兼具喜感与担当。",
+  "facts": [
+    {
+      "id": "f7",
+      "stage": "魔童闹海·战斗",
+      "behavior": "在太乙真人指挥下参与对敌战斗，充当辅助力量"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "f1",
+      "stage": "魔童降世·开篇赴陈塘关",
+      "behavior": "以仙鹤、仙鹿形态驮太乙真人前往陈塘关执行任务",
+      "check": {
+        "id": "f1",
+        "verdict": "wrong",
+        "reason": "前作太乙坐骑为飞猪，非仙鹤仙鹿形态驮行。"
+      }
+    },
+    {
+      "id": "f2",
+      "stage": "魔童降世·灵珠调包",
+      "behavior": "太乙真人醉酒误事时未能阻止申公豹调包灵珠",
+      "check": {
+        "id": "f2",
+        "verdict": "unsure",
+        "reason": "片中未展现二童在场，无法判断是否未能阻止。"
+      }
+    },
+    {
+      "id": "f3",
+      "stage": "魔童降世·日常",
+      "behavior": "可变化为小童子人形，常以滑稽形态跟随太乙真人",
+      "check": {
+        "id": "f3",
+        "verdict": "wrong",
+        "reason": "前作中仅为普通仙童，未设定仙禽变化成人形。"
+      }
+    },
+    {
+      "id": "f4",
+      "stage": "魔童降世·天劫降临",
+      "behavior": "天劫到来时随太乙真人一同冲上前线协助对抗天雷",
+      "check": {
+        "id": "f4",
+        "verdict": "wrong",
+        "reason": "天劫时只有太乙冲上云端，二童未登场。"
+      }
+    },
+    {
+      "id": "f5",
+      "stage": "魔童降世·天劫降临",
+      "behavior": "面对远超自身实力的天劫仍选择留下而非逃离",
+      "check": {
+        "id": "f5",
+        "verdict": "wrong",
+        "reason": "二童未在天劫场景出现，无选择去留的情节。"
+      }
+    },
+    {
+      "id": "f6",
+      "stage": "魔童闹海·主线",
+      "behavior": "继续以坐骑身份跟随太乙真人应对龙族危机",
+      "check": {
+        "id": "f6",
+        "verdict": "wrong",
+        "reason": "二童是元始弟子非坐骑，太乙自有飞猪坐骑。"
+      }
+    }
+  ],
+  "writer": "qwen3.8-max",
+  "judge": "deepseek-v4-pro"
+}

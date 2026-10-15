@@ -1,0 +1,234 @@
+{
+  "id": "ch_spy_da_mi_an",
+  "work_id": "wk_spy_x_family",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INXJ": 1,
+      "INFJ": 2,
+      "INTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 3,
+    "distribution": {
+      "3": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INXJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "反复内在自我说服，独处流露不安，情绪内化",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以学业为'证明价值'的象征途径，动机抽象指向未来认可",
+          "facts": [
+            "f2",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以逻辑框架（成绩→认可）驱动行为，用理性否定压制情感",
+          "facts": [
+            "f2",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "高度自律复习、目标明确争取星辰、结构化自我要求",
+          "facts": [
+            "f2",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "核心动机为'被父亲认可'，以成就证明价值；w4体现情感渴望与孤独",
+        "facts": [
+          "f2",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "内心反复自我说服，独处时流露真实情感",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将学业视为抽象价值证明，关注深层意义",
+          "facts": [
+            "f2",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心动机为渴望认可，情感反应强烈且主导",
+          "facts": [
+            "f1",
+            "f2",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "高度自律、目标明确、有计划性",
+          "facts": [
+            "f1",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "以成就换取父爱认可，内心孤独感如4翼",
+        "facts": [
+          "f2",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "反复内省自我说服，独处流露不安，态度渐变不自知",
+          "facts": [
+            "f3",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "核心驱动为抽象概念：自我价值、父亲形象、意义赋予",
+          "facts": [
+            "f2",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "用逻辑否定情感，以竞争和自律替代感性表达",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "高度自律规划学业，目标明确争星辰，控制欲强",
+          "facts": [
+            "f1",
+            "f2",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "以成就换取父亲认可，深层渴望被看见真实自我",
+        "facts": [
+          "f2",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "经常内心矛盾，独处流露真实情感，社交中被动反应",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追求星辰、价值证明等抽象概念，轻视具体情感",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策受情感驱动，却试图用理性压制真实感受",
+          "facts": [
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "高度自律复习，目标导向，行为遵循规则",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "为获父亲认可拼命争取成就，以证明价值，压抑脆弱",
+        "facts": [
+          "f2",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

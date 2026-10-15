@@ -1,0 +1,239 @@
+{
+  "id": "ch_qyn_wu_zhu",
+  "work_id": "wk_qing_yu_nian",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISTP": 1,
+      "ISTX": 1,
+      "ISTJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "5": 2,
+      "6": 1,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "极少开口、沉默守护、以行动代替表达",
+          "facts": [
+            "f1",
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "锚定具体人与事件，务实行动，无抽象思辨",
+          "facts": [
+            "f1",
+            "f4",
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "不流露温情、一击致命、以沉默拒绝一切",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "从不解释动机，以即时行动回应情境，无计划性",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "对叶轻眉/范闲绝对忠诚，沉默守护，以行动践行承诺",
+        "facts": [
+          "f1",
+          "f3",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTX",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自行动、极少言语、沉默守护，能量向内",
+          "facts": [
+            "f1",
+            "f3",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以当下具体行动回应威胁，无抽象规划或远景想象",
+          "facts": [
+            "f2",
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "一击致命不犹豫、不流露温情、以行动替代情感表达",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "无充分事实区分判断/知觉偏好",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": null,
+        "why": "极度退缩、沉默、以最小暴露守护核心执念",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默守护、极少现身、以行动代替表达",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体任务执行，不抽象推理，直接回应现实",
+          "facts": [
+            "f2",
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "不流露温情，绝不犹豫，不为情感操纵所动",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、立场坚定、行动果断不摇摆",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 8,
+        "why": "极度withdrawn沉默，但出手一击致命、对抗权威",
+        "facts": [
+          "f3",
+          "f4",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "极少说话，暗中行动，从不主动现身。",
+          "facts": [
+            "f1",
+            "f3",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注具体训练与事实，无抽象思辨。",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "严苛无情，出手果断，不为情感所动。",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "行事果断，按计划训练，一击致命不犹豫。",
+          "facts": [
+            "f2",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "沉默守护、强势反击、执念深重，具备保护者特质。",
+        "facts": [
+          "f3",
+          "f4",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

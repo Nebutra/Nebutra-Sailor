@@ -1,0 +1,218 @@
+{
+  "id": "ch_nzmtnh_aoguang",
+  "work_id": "wk_nezha_zhi_motong_naohai",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "INFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 3,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍等待时机而非正面对抗，内敛克制",
+          "facts": [
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "寄托于转世、着眼长远可能性与宏大叙事",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策以族群安危为第一优先，理性权衡",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、要求严格、隐忍有规划",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "严格标准、隐忍克制、族群责任驱动",
+        "facts": [
+          "f4",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍等待时机而非正面对抗，内敛克制",
+          "facts": [
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "寄托于灵珠转世、审视执念，抽象未来导向",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "严格标准、族群利益优先、理性取舍荣辱",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "唯一希望寄托明确对象，决策有清晰优先级",
+          "facts": [
+            "f2",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "高标准使命感驱动，以隐忍而非对抗践行责任",
+        "facts": [
+          "f4",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍等待、内省执念，非外显对抗型",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "寄望灵珠转世象征、审视抽象执念，重未来叙事",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "族群安危为价值优先级，牺牲个人荣辱保全族人",
+          "facts": [
+            "f8",
+            "f10",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "单一寄托、严格规划、清晰价值层级",
+          "facts": [
+            "f2",
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "以族群使命为纲、自我压抑求公正，兼有奉献式关怀",
+        "facts": [
+          "f5",
+          "f8",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "被囚海底深渊，长期与外界隔绝，且面对不公选择隐忍而非外显。",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将全族希望寄托于灵珠转世这一抽象长远计划。",
+          "facts": [
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "面临天庭压力时，始终以族群安危为理性决策第一优先。",
+          "facts": [
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "通过等待时机、严格要求的计划性方式谋求种族脱困。",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "以族群安危优先，隐忍策划脱困，体现忠诚型与观察者翼。",
+        "facts": [
+          "f8",
+          "f2",
+          "f5"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

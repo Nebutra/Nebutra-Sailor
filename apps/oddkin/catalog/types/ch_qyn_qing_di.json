@@ -1,0 +1,245 @@
+{
+  "id": "ch_qyn_qing_di",
+  "work_id": "wk_qing_yu_nian",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "从不显露实力，幕后操控，隐忍不发",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长远布局，将人视为棋子，着眼全局战略",
+          "facts": [
+            "f2",
+            "f3",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "杀叶轻眉、凌迟陈萍萍、以亲子为棋子，极度理性无情",
+          "facts": [
+            "f1",
+            "f2",
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "系统性规划，逐步收紧，留作筹码，目标明确",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "绝对控制欲，不容威胁即动杀心，表面沉稳内敛",
+        "facts": [
+          "f3",
+          "f4",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.92
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐藏大宗师修为、隐忍不发、居中静观，典型内倾",
+          "facts": [
+            "f4",
+            "f6",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "视人为棋子、构建制衡体系、谋划未来筹码，抽象系统思维",
+          "facts": [
+            "f2",
+            "f3",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "杀叶轻眉、凌迟陈萍萍、对亲子动杀心，纯粹战略计算",
+          "facts": [
+            "f1",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局夺位、设计皇子相争、逐步收紧控制，高度计划性",
+          "facts": [
+            "f1",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 5,
+        "why": "核心是绝对掌控与消除威胁，辅以隐藏实力与情报囤积",
+        "facts": [
+          "f1",
+          "f4",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐藏武功、幕后操控、隐忍不发，极度内收",
+          "facts": [
+            "f4",
+            "f6",
+            "f3",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长远布局棋子、留作筹码、系统性操控全局",
+          "facts": [
+            "f2",
+            "f3",
+            "f6",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "杀恩人、凌迟旧臣、以亲子为棋子，纯利益逻辑",
+          "facts": [
+            "f1",
+            "f7",
+            "f2",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "每一步皆有预设目标与计划，主动设计并执行",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 5,
+        "why": "绝对掌控权力，不容任何威胁，隐藏实力冷静清除",
+        "facts": [
+          "f1",
+          "f3",
+          "f4",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.88
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "深藏不露，幕后操控",
+          "facts": [
+            "f4",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长于布局制衡，谋划未来",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷酷无情，将亲子忠臣视为棋子",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "计划周密，隐忍不发留后手",
+          "facts": [
+            "f6",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "权力至上，冷酷绝情，隐忍控局",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

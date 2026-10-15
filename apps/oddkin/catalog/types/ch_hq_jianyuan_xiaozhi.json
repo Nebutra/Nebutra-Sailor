@@ -1,0 +1,240 @@
+{
+  "id": "ch_hq_jianyuan_xiaozhi",
+  "work_id": "wk_haikyuu",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFJ",
+    "distribution": {
+      "ESFJ": 3,
+      "ESFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 2,
+      "9": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动交流、居中调解、鼓舞士气，能量指向他人",
+          "facts": [
+            "f4",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体情绪与场上细节，未见抽象愿景表达",
+          "facts": [
+            "f7",
+            "f10",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以和谐与情绪支持为首要考量，调解冲突",
+          "facts": [
+            "f6",
+            "f7",
+            "f1",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "持续自律训练、承担领导职责、目标明确",
+          "facts": [
+            "f2",
+            "f9",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "核心动机为关注他人、主动支持，兼有竞争不甘",
+        "facts": [
+          "f7",
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动交流调解、鼓舞士气，通过人际互动发挥能量",
+          "facts": [
+            "f4",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注当下具体的人与事，观察对手实际传球细节",
+          "facts": [
+            "f10",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以稳定情绪和维系和谐为首要目标，非效率导向",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "持续全力训练、承担结构化领导角色，自律坚定",
+          "facts": [
+            "f2",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 8,
+        "why": "坦然接纳挫折、居中调解避冲突，兼有9w8的坚定竞争心",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动沟通、居中调解、鼓舞士气，精力投向人际",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注每位攻手当下状态，观察具体传球细节",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "稳定情绪、调解冲突、主动鼓励，以人际和谐为导向",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坦然接受后仍全力训练，有明确方向与自律",
+          "facts": [
+            "f1",
+            "f2",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "助人者核心：主动关注情绪、调解冲突；1翼：自律不消极",
+        "facts": [
+          "f6",
+          "f7",
+          "f9",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动与每位攻手交流，主动搭话鼓励队友，积极沟通",
+          "facts": [
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以沟通型传球稳定攻手情绪，观察及川传球细节提醒队友",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "调解冲突，关注队友情绪变化并鼓励，队伍润滑剂",
+          "facts": [
+            "f2",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "既适应替补角色，又坚持训练并承担领导责任，无明显偏好",
+          "facts": [
+            "f1",
+            "f2",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "追求团队和谐，适应性强，调解冲突，积极支持他人",
+        "facts": [
+          "f1",
+          "f6",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

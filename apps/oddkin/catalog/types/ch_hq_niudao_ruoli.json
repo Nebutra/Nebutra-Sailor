@@ -1,0 +1,230 @@
+{
+  "id": "ch_hq_niudao_ruoli",
+  "work_id": "wk_haikyuu",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESTJ",
+    "distribution": {
+      "ESTJ": 3,
+      "XSTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动邀请、直接评价、提醒队友，不回避社交",
+          "facts": [
+            "f1",
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体角度、即时观察调整、信赖身体实力",
+          "facts": [
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "措辞不客套、冷静分析对策、输球无情绪崩溃",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断邀请、正面强攻有明确策略、冷静接受结果",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "正面强攻、毫不客套、冷静接受，力量自信且不情绪化",
+        "facts": [
+          "f4",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "f1f6主动行为可归Te而非E，无独处/社交需求证据",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "f5f8关注当下具体情境，无抽象可能性思维",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "f4坦率不客套，f10冷静不情绪化",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "f6保持节奏，f8果断强攻，f10沉稳接受",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "f2f8绝对实力统治与信任自身，f4坦率不修饰",
+        "facts": [
+          "f2",
+          "f8",
+          "f4"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动邀请、直接评价、主动指挥队友",
+          "facts": [
+            "f1",
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "冷静观察当下并即时调整，信任身体实力",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "措辞直接不客套，输球冷静接受不情绪化",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、决断果断、主动维护节奏与秩序",
+          "facts": [
+            "f2",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "以绝对力量统治、不讨好、冷静接受失败",
+        "facts": [
+          "f2",
+          "f4",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "直接邀请影山、坦率评价对手、主动提醒队友，表现主动外向。",
+          "facts": [
+            "f1",
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "观察具体表现调整拦网，依赖实际实力，注重当下现实。",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "措辞直接客观，冷静调整策略，输球理性接受。",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "决策果断，保持节奏控制，信任自身选择，结果接受不纠结。",
+          "facts": [
+            "f1",
+            "f6",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "以绝对实力统治，说话直接，信任力量，冷静接受失败。",
+        "facts": [
+          "f2",
+          "f4",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

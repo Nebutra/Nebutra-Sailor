@@ -1,0 +1,235 @@
+{
+  "id": "ch_zshz_li_xiang",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFJ": 1,
+      "EXFJ": 1,
+      "EXFX": 1,
+      "ISFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 2,
+      "4": 1,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "能量始终朝向乙骨及外部刺激，主动出击而非内省",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "对具体接近者做直接暴力反应，非抽象预判",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行为全由依恋、嫉妒、忠诚等情感驱动",
+          "facts": [
+            "f1",
+            "f3",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确目标与边界（独占乙骨），行动坚定不摇摆",
+          "facts": [
+            "f1",
+            "f3",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以爱为名行占有之实，不健康2号：嫉妒、控制、排他",
+        "facts": [
+          "f3",
+          "f4",
+          "f5",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "EXFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动对外界威胁做出攻击反应，能量指向外部",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "对具体刺激即时反应，但怨灵形态缺乏足够证据区分",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "一切行为由对乙骨的情感与忠诚驱动",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "守护目标坚定不变，行为模式高度一致",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心恐惧失去，表现为忠诚与排他性警觉",
+        "facts": [
+          "f3",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.6
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "EXFX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动攻击、外放表达，非内省退缩模式",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无事实体现抽象/具象认知偏好差异",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感驱动一切行为：爱、忠诚、占有、报复",
+          "facts": [
+            "f1",
+            "f3",
+            "f4",
+            "f5",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "行为偏本能反应，无规划/决断性证据",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "以爱为名的占有与排他，不健康2号典型",
+        "facts": [
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.55
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "怨灵状态只围绕乙骨，排斥他人，不主动与外界交流。",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "行为基于具体事件，直接施加暴力报复，未见抽象构想。",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "所有行动由对乙骨的强烈依恋与占有欲驱动。",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随情况即时反应攻击或保护，无明显计划性。",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "极度浪漫与独占，怕被抛弃，情感戏剧化且渴求特殊联结。",
+        "facts": [
+          "f1",
+          "f6"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

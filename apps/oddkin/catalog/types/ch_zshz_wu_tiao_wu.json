@@ -1,0 +1,226 @@
+{
+  "id": "ch_zshz_wu_tiao_wu",
+  "work_id": "wk_zhou_shu_hui_zhan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFP",
+    "distribution": {
+      "ENFP": 3,
+      "XNFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 7,
+    "distribution": {
+      "7": 3,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开蔑视高层、直面宿傩享受战斗，能量向外表达",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "培养下一代改变体制、非常规方案消灭宿傩，着眼抽象系统",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "不追杀挚友、力保虎杖、受托抚养伏黑惠，决策以个人羁绊为先",
+          "facts": [
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "明知陷阱仍独行、追求极限一击，临场即兴而非预设控制",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "追求极致体验与自由，自信孤独为翼8特质，蔑视体制束缚",
+        "facts": [
+          "f9",
+          "f10",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开蔑视、主动介入他人命运，能量向外投射",
+          "facts": [
+            "f7",
+            "f5",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以培养下一代改变体系，着眼于抽象未来愿景",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因挚友之情不追杀夏油，因承诺收养伏黑惠",
+          "facts": [
+            "f3",
+            "f8",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "明知陷阱仍深入、享受战斗本身，灵活而非刻板",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "追求极致体验与自由，蔑视束缚，自信中藏孤独",
+        "facts": [
+          "f9",
+          "f10",
+          "f7",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开蔑视高层、享受外部战斗、主动培养他人，能量外向投射",
+          "facts": [
+            "f7",
+            "f9",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以教育改变体制的抽象愿景、非常规方案、追求超越极限的概念",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因挚友羁绊不追杀夏油、因承诺收伏黑惠、因信念保虎杖，决策锚定关系与价值",
+          "facts": [
+            "f3",
+            "f8",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "明知陷阱仍独行、毫不掩饰厌恶、享受当下极致战斗，倾向即兴而非预设",
+          "facts": [
+            "f6",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "追求极致体验与自由（f9）、蔑视权威（f7）、以享乐回避痛苦与孤独（f10）",
+        "facts": [
+          "f9",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明显证据表明能量来源内外向",
+          "facts": []
+        },
+        "SN": {
+          "pick": "N",
+          "why": "培养下一代变革咒术界的长远规划",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重视挚友、保护平民、守诺托付",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有计划地教育下一代而非暴力推翻",
+          "facts": [
+            "f4",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "自信最强、挑战权威、享受战斗、保护他人",
+        "facts": [
+          "f10",
+          "f7",
+          "f9",
+          "f6"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

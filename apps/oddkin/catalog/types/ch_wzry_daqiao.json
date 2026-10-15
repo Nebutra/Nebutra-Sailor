@@ -1,0 +1,236 @@
+{
+  "id": "ch_wzry_daqiao",
+  "work_id": "wk_wangzherongyao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFJ",
+    "distribution": {
+      "INFJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 3,
+      "9": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "温柔内敛、独处海边守望、不善争斗",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "聆听海语、以灯笼引魂、以柔克刚的信念",
+          "facts": [
+            "f1",
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "悲伤转化为守护、不以仇恨回应失去",
+          "facts": [
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚定承担巫女之责、日复一日守望履行",
+          "facts": [
+            "f4",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "以柔克刚、不争斗、坚守内在和谐与信念",
+        "facts": [
+          "f2",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.84
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "温柔内敛、不善争斗，独守海边日复一日",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "聆听海语、以灯笼引魂，具象征与灵性感知",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以柔克刚、化悲为守护，从不以仇恨回应",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚守巫女职责，日复一日履行承诺不辍",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "将个人悲伤转化为守护他人的责任，以柔克刚的信念驱动",
+        "facts": [
+          "f5",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "温柔内敛，不善争斗，独处海边",
+          "facts": [
+            "f2",
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "聆听海语、灵魂归途、以柔克刚信念，象征性强",
+          "facts": [
+            "f1",
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "温柔、不以仇恨回应、将悲伤化为守护",
+          "facts": [
+            "f2",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以责任为锚、日复一日、始终如一地守护",
+          "facts": [
+            "f4",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "核心动机为守护他人，坚定内敛，责任感驱动",
+        "facts": [
+          "f4",
+          "f8",
+          "f2",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "性格温柔内敛，不善争斗，且多次选择留守、独处守候。",
+          "facts": [
+            "f2",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "身为巫女能聆听海的低语并借助其力量，超越具体感知。",
+          "facts": [
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "始终以爱、温柔和守护应对失去，以情感为行动核心。",
+          "facts": [
+            "f2",
+            "f3",
+            "f5",
+            "f6",
+            "f7",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以职责为重，日复一日守望，坚定履行巫女之责。",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "将悲伤转化为守护子民的大爱，默默付出且重视责任。",
+        "facts": [
+          "f5",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

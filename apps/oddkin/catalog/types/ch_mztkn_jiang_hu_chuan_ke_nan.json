@@ -1,0 +1,228 @@
+{
+  "id": "ch_mztkn_jiang_hu_chuan_ke_nan",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 3,
+      "5": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期隐藏身份、保持秘密，行动服务于内在目标而非社交",
+          "facts": [
+            "f1",
+            "f3",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "制定对抗组织的大局策略，形成抽象道德原则",
+          "facts": [
+            "f6",
+            "f2",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "坚持真相不因同情歪曲，理性决策优先于情感",
+          "facts": [
+            "f8",
+            "f1",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "确立不可动摇的原则，系统化规划与策略制定",
+          "facts": [
+            "f2",
+            "f6",
+            "f8",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 5,
+        "why": "月光事件后确立'不让任何人死'的道德律令，以真相为不可妥协标准",
+        "facts": [
+          "f2",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "长期隐藏身份独自运作，不依赖外部社交获取能量",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "从单次失败提炼普遍原则，制定对抗组织的大局战略",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "坚持真相不因同情歪曲事实，冷静规划优先于情感宣泄",
+          "facts": [
+            "f8",
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动制定策略、坚持追查到底、信念形成后高度自律执行",
+          "facts": [
+            "f6",
+            "f8",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "道德失败后确立'不让人死'铁律，兼具助人保护倾向",
+        "facts": [
+          "f2",
+          "f8",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自承担秘密、策略性隐藏，社交为工具性",
+          "facts": [
+            "f1",
+            "f3",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "制定大局策略、构建抽象信念体系",
+          "facts": [
+            "f2",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "不因同情歪曲事实，感情表达笨拙",
+          "facts": [
+            "f8",
+            "f5",
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "原则坚定、目标导向、有明确计划性",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "因一次'未能正确'建立道德准则，驱策保护他人",
+        "facts": [
+          "f2",
+          "f8",
+          "f4",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "冷静隐藏身份，依靠个人推理，偏向内倾。",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "注重抽象原则和全局策略，如对抗组织和挽救犯人。",
+          "facts": [
+            "f2",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "坚持真相基于逻辑，兼顾他人感受，决策偏理性。",
+          "facts": [
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "制定对抗策略，有计划隐藏身份，目标明确。",
+          "facts": [
+            "f6",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "追求知识真相，有合作与责任感，如引导团队和联手FBI。",
+        "facts": [
+          "f2",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

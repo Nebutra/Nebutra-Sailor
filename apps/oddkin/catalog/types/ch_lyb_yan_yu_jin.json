@@ -1,0 +1,231 @@
+{
+  "id": "ch_lyb_yan_yu_jin",
+  "work_id": "wk_langya_bang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFP",
+    "distribution": {
+      "ENFP": 4
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "6": 2,
+      "7": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动亲近、结伴游乐，社交驱动明显",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "透过表象洞察局势与布局苦心",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "忠诚超越利弊，体谅而非怨怼",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "纨绔不羁、洒脱随性为主导风格",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 2,
+        "why": "核心忠诚+警觉判断，以友善亲近为翼",
+        "facts": [
+          "f3",
+          "f4",
+          "f6",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交、结伴游乐、亲近他人，行为模式外向",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察局势深层逻辑，理解布局苦心，超越表象",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重情义不离不弃，体谅父亲，挂念友人安危",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "纨绔不羁、嬉笑洒脱，随性应对而非计划驱动",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "以洒脱快乐掩饰敏锐，重关系忠诚，清醒判断局势",
+        "facts": [
+          "f6",
+          "f10",
+          "f3",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动结伴游乐、亲近梅长苏，社交能量外显",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "透过表象洞察局势与布局苦心，重深层理解",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以忠诚、体谅、挂念驱动行为，重关系和谐",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "纨绔不羁、灵活应变，以随性为外在姿态",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "嬉笑洒脱掩饰敏锐，忠诚于友、临危不退",
+        "facts": [
+          "f10",
+          "f3",
+          "f4",
+          "f7"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动结伴游乐，主动亲近梅长苏",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "清醒判断局势，看透布局，内心敏锐",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "真诚友善，对友不离不弃，体谅父亲",
+          "facts": [
+            "f2",
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "纨绔随性游乐，表面不涉党争",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "对友忠诚不离不弃，坚守，表面享乐",
+        "facts": [
+          "f3",
+          "f7",
+          "f1",
+          "f2"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

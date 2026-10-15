@@ -1,0 +1,237 @@
+{
+  "id": "ch_ys_ba_chong_shen_zi",
+  "work_id": "wk_yuan_shen",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 1,
+      "ENTJ": 2,
+      "ENFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "5": 2,
+      "8": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "偏好幕后操控与旁观，不公开对抗，享受观察而非参与",
+          "facts": [
+            "f7",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "揭示永恒本质、理解抽象孤独，以隐喻与模式运作",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以策略和博弈推动局面，关键决策冷静果断，调侃非情感驱动",
+          "facts": [
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局暗中周旋，托付方法有明确计划，承担职责持续稳定",
+          "facts": [
+            "f3",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 8,
+        "why": "以知识与洞察为根基，幕后掌控全局，关键时刻果断如8",
+        "facts": [
+          "f2",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动介入社交、以游戏和赌约掌控对话节奏",
+          "facts": [
+            "f1",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "穿透表象揭示本质，关注抽象命题与深层动机",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "策略性权衡为主，共情服务于理性判断",
+          "facts": [
+            "f1",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局、关键决策果断、暗中推进预设目标",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "掌控全局、保护弱者、以游戏化方式行使权力",
+        "facts": [
+          "f7",
+          "f8",
+          "f9",
+          "f10",
+          "f6"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交、推动他人、享受掌控局面",
+          "facts": [
+            "f1",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "洞察本质、理解深层动机与模式",
+          "facts": [
+            "f2",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "策略性决策、关键时果断不犹豫",
+          "facts": [
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局、暗中周旋、有计划托付",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "核心掌控与保护，策略沉稳间接",
+        "facts": [
+          "f7",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "社交中试探并引导他人，乐于捉弄和以赌约推动互动。",
+          "facts": [
+            "f1",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "揭示将军与影的本质区别，洞察永恒概念的深层真相。",
+          "facts": [
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "理解影的孤独并以陪伴化解心结，注重情感引导。",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "惯用赌约掌控局面，关键决策果断，目标导向明确。",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "点破本质、享受旁观掌控与暗中谋划，兼具守护职责的忠诚。",
+        "facts": [
+          "f2",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

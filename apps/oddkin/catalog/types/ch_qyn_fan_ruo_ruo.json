@@ -1,0 +1,218 @@
+{
+  "id": "ch_qyn_fan_ruo_ruo",
+  "work_id": "wk_qing_yu_nian",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "INFJ": 1,
+      "IXFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 3,
+      "5": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "暗中布局、私下行动，不主动寻求社交曝光",
+          "facts": [
+            "f5",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "诗才、布局、透过表象守住底线，偏抽象前瞻",
+          "facts": [
+            "f5",
+            "f2",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "清醒理智主导决策，策略性布局多于情感冲动",
+          "facts": [
+            "f10",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动学医有目标，布局有计划，守底线有原则结构",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "追求知识能力、独立暗中运作、对兄长坚定忠诚",
+        "facts": [
+          "f3",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "f5暗中协助、不张扬，偏好幕后行动",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "f5布局需全局前瞻，f2诗才偏抽象意象",
+          "facts": [
+            "f5",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "f4内心抗拒、f9毫不犹豫均基于情感与价值观抉择",
+          "facts": [
+            "f4",
+            "f9",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "f3主动拜师有目标，f5布局有计划，f10始终如一",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "f10始终守底线、f4内心抗拒不合原则之事，外柔内刚",
+        "facts": [
+          "f10",
+          "f4",
+          "f5"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "暗中传递消息、幕后布局，偏好独立安静行事",
+          "facts": [
+            "f5",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "诗才与布局均需全局观和前瞻性，非拘泥具体细节",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "始终以清醒理智守住底线，决策风格理性主导",
+          "facts": [
+            "f10",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动拜师有目标，暗中布局有规划，原则性强",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "守底线、求精进、拒不合理联姻，安静克制不攻击",
+        "facts": [
+          "f10",
+          "f3",
+          "f4",
+          "f2"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "暗中传递消息，喜幕后协助而非直接出面",
+          "facts": [
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "诗才和医术分别指向直觉与实感，无足够信息确定",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "注重情感纽带，出于亲情支持兄长，内心抗拒违心婚约",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动规划学医，目标明确且最终成为名医",
+          "facts": [
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": null,
+        "why": "始终以清醒理智坚守原则与底线",
+        "facts": [
+          "f10"
+        ]
+      },
+      "confidence": 0.6
+    }
+  ],
+  "seed_weight_votes": 3
+}

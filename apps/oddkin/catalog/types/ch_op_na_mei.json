@@ -1,0 +1,245 @@
+{
+  "id": "ch_op_na_mei",
+  "work_id": "wk_hai_zei_wang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFJ",
+    "distribution": {
+      "ESFJ": 3,
+      "ENFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "2": 1,
+      "6": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动求助、公开表态、带领团队行动",
+          "facts": [
+            "f2",
+            "f3",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "核心能力为具体观察与实用数据（海图/气象）",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行动驱动力为对同伴与家乡的情感忠诚",
+          "facts": [
+            "f1",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期规划攒钱、明确目标导向",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "为所爱之人牺牲付出，同时以专业能力展示价值",
+        "facts": [
+          "f1",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动求助、随队行动、对外表达立场",
+          "facts": [
+            "f2",
+            "f7",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以具体技能（航海、气象）解决实际问题",
+          "facts": [
+            "f1",
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为同伴情感与忠诚而非纯逻辑",
+          "facts": [
+            "f2",
+            "f3",
+            "f7",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期规划明确目标，行动有条理有准备",
+          "facts": [
+            "f1",
+            "f4",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "长期处于恐惧中但忠诚行动，追求自由",
+        "facts": [
+          "f1",
+          "f6",
+          "f7",
+          "f10",
+          "f3"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动求助、公开决裂、当众维护信念",
+          "facts": [
+            "f2",
+            "f3",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "识破模式、周旋寻机、以世界图为宏大愿景",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为村子、伙伴、信念行动，情感驱动一切",
+          "facts": [
+            "f1",
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期攒钱、明确目标、参与行动计划",
+          "facts": [
+            "f1",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 2,
+        "why": "为安全感长期隐忍，忠于伙伴并主动寻求信任",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动向路飞求助，参与团体行动",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "绘制海图注重细节，运用气象知识",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为村庄和同伴情感驱动，忠诚保护",
+          "facts": [
+            "f1",
+            "f7",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期攒钱有计划，目标导向绘制世界地图",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "忠诚保护同伴，遇威吓周旋求安全",
+        "facts": [
+          "f6",
+          "f10",
+          "f7"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

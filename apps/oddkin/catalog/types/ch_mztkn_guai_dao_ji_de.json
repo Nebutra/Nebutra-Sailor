@@ -1,0 +1,231 @@
+{
+  "id": "ch_mztkn_guai_dao_ji_de",
+  "work_id": "wk_ming_zhen_tan_ke_nan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENTP",
+    "distribution": {
+      "ENTP": 3,
+      "ENFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "3": 2,
+      "7": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开宣告目标、混入人群、魔术式逃脱均指向外向表演",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追求抽象目标(宝石含义)、创意脱身、超越物质占有",
+          "facts": [
+            "f3",
+            "f4",
+            "f7",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静设计脱身、逻辑确认目标、认可推理能力",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "以游戏本身为乐、临场创意应对、享受挑战过程",
+          "facts": [
+            "f1",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "追求完美表演与认可，兼具艺术鉴赏与规则感",
+        "facts": [
+          "f6",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开宣告目标、魔术式表演、社交渗透力强",
+          "facts": [
+            "f1",
+            "f2",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "即兴设计脱身、看到布控中的隐藏可能性",
+          "facts": [
+            "f4",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以逻辑规则（是否目标）决定行为，冷静计算",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "临时合作、即兴应变、框架虽定但执行灵活",
+          "facts": [
+            "f5",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "享受智识游戏本身，不据为己有，从容面对武力",
+        "facts": [
+          "f1",
+          "f8",
+          "f4",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "公开预告、魔术式逃脱、制造混乱，主动寻求观众与互动",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "反复易容操控认知、设计抽象脱身方案、重视对手智力",
+          "facts": [
+            "f2",
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "基于内在价值行事：尊重艺术、不伤无辜、敬重对手",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "提前预告目标、从容设计脱身、执行高度计划化",
+          "facts": [
+            "f1",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "追求公开认可与卓越表现，兼具独特审美身份感",
+        "facts": [
+          "f1",
+          "f7",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENTP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "高调发布预告函，在公众与警方前表演式犯罪，需外部关注。",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "精心设计复杂魔术诡计与易容剧本，依赖长远布局而非当下细节。",
+          "facts": [
+            "f2",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以达成目标为优先，归还宝物、临时合作皆基于逻辑而非情感。",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "行动模式灵活多变，能根据对手和局势即时调整策略。",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "追求刺激与新奇体验，以智谋回避痛苦，同时具备领导气质。",
+        "facts": [
+          "f1",
+          "f4",
+          "f7"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

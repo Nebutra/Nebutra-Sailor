@@ -1,0 +1,219 @@
+{
+  "id": "ch_hq_guzhua_yanmo",
+  "work_id": "wk_haikyuu",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTP": 2,
+      "INFP": 1,
+      "IXTX": 1
+    }
+  },
+  "enneagram": {
+    "seed": 9,
+    "distribution": {
+      "5": 1,
+      "9": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "回避社交、主动搭话被描述为'罕见'、依赖少数人",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以观察力和头脑弥补体能，读取弱点选最优解",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静分析对手弱点后选最优解，从不正面硬刚",
+          "facts": [
+            "f6",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "前期无目标被动参与，沉浸游戏，灵活应变式决策",
+          "facts": [
+            "f2",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 5,
+        "why": "核心是缺乏自主动机、依赖他人提供方向，后期才觉醒",
+        "facts": [
+          "f5",
+          "f10",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "回避眼神、主动搭话为罕见例外",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以头脑/观察力代替感官体验，重视模式",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心动机为关系与内在感受，非逻辑体系",
+          "facts": [
+            "f4",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随性低头玩手机，无主动规划倾向",
+          "facts": [
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "旁观退缩、以头脑弥补、内在价值觉醒",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "回避眼神、主动搭话仅'罕见'一次、社交圈极窄",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "靠观察与抽象分析取胜，读取模式选最优解",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静客观选最优解，关注'有趣'而非情感共鸣",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "前期无自主目标，随黑尾而动，缺乏规划性",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 8,
+        "why": "长期被动依附他人，觉醒后爆发真正斗志",
+        "facts": [
+          "f5",
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "IXTX",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "与人交谈低头看手机回避眼神接触，表明内向",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "没有事实能明确区分感觉与直觉",
+          "facts": []
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静读取对手弱点选最优解，理性决策",
+          "facts": [
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "没有事实能明确判断判断或感知偏好",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": null,
+        "why": "因他人而行动到自我动机觉醒，符合9号成长弧",
+        "facts": [
+          "f5",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

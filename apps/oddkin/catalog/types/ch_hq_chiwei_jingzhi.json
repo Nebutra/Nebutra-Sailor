@@ -1,0 +1,233 @@
+{
+  "id": "ch_hq_chiwei_jingzhi",
+  "work_id": "wk_haikyuu",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "ISTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 5,
+    "distribution": {
+      "5": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "旁观者定位，不主动卷入情绪，以冷静距离立足",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "总结模式切换规律，以理性抽象框架理解搭档",
+          "facts": [
+            "f1",
+            "f6",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "果断止损、客观评估全队、直言指出弱点",
+          "facts": [
+            "f2",
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "决策果断有明确切换标准，偏好总结规律",
+          "facts": [
+            "f1",
+            "f3",
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "保持旁观距离、以分析能力立足、不焦虑不盲从",
+        "facts": [
+          "f1",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "始终扮演旁观者角色，冷静观察而非主动表达",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "总结模式切换规律、止损预判，偏抽象战略思维",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "直言弱点、果断分散、止损而非赌，全程理性主导",
+          "facts": [
+            "f2",
+            "f3",
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断决策、提前制定应对策略，非即兴反应",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "旁观者式清醒、理性分析、对团队忠诚的务实承诺",
+        "facts": [
+          "f1",
+          "f6",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "始终作为冷静旁观者内部加工，自认普通人",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "归纳模式、全局评估、战略止损，重可能性非实感",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "直言弱点、理性相处、止损决策，客观优先",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断执行既定策略，条件变即恢复核心方案",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "旁观式分析、情感疏离、以能力立足，忠诚于团队",
+        "facts": [
+          "f1",
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "旁观者清醒，以理性保持距离",
+          "facts": [
+            "f9",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "观察总结具体行为规律，务实",
+          "facts": [
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静客观决策，理性止损与分配",
+          "facts": [
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断调整策略，目标清晰有计划",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "冷静观察者，理性分析并保持距离",
+        "facts": [
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

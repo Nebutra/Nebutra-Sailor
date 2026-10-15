@@ -1,0 +1,224 @@
+{
+  "id": "ch_wzry_hanxin",
+  "work_id": "wk_wangzherongyao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "INFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "3": 2,
+      "6": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "忍受屈辱沉默不语，内在信念不依赖外界认可",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以超凡兵法出奇制胜，超越常规看到全局可能",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "对敌果断冷酷，决策以战略结果为导向",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "从不犹豫、目标明确，一生以战场为结构归宿",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "身份系于成就证明，受辱仍信才能，离位即迷失",
+        "facts": [
+          "f2",
+          "f4",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "隐忍不发、内在信念驱动、情感选择性表达",
+          "facts": [
+            "f1",
+            "f2",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "超凡兵法、出奇制胜，战略直觉超越经验",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "对敌果断冷酷，隐忍出于理性计算非情感",
+          "facts": [
+            "f1",
+            "f9",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "系统性兵法规划，依赖体制结构定义自我",
+          "facts": [
+            "f4",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚于知遇之人，明知危险仍守体制，依赖外部结构",
+        "facts": [
+          "f7",
+          "f9",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "内在信念驱动，仅对少数人深情，不主动社交",
+          "facts": [
+            "f1",
+            "f2",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "超凡兵法、出奇制胜，体现战略远见与抽象模式思维",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "对敌果断冷酷、忍辱克制，理性主导决策",
+          "facts": [
+            "f1",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、百战百胜，一生锚定单一方向",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 2,
+        "why": "核心信念是证明自己才能，侧翼表现为重情知遇之恩",
+        "facts": [
+          "f2",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "忍受胯下之辱而不拔剑，等待萧何举荐而非主动争取。",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "用超凡兵法、出奇制胜，依赖抽象战略思维。",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "明知危险仍选择留在体制内，对知遇之人重情重义。",
+          "facts": [
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "为实现长远目标忍辱，留在体制内且离开战场无所适从。",
+          "facts": [
+            "f1",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "对知遇之人忠诚，身处猜忌仍不叛逃，体现六号忠诚。",
+        "facts": [
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

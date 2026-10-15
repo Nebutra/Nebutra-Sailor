@@ -1,0 +1,239 @@
+{
+  "id": "ch_hq_yanquan_yi",
+  "work_id": "wk_haikyuu",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESTJ",
+    "distribution": {
+      "ESTJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "直接施压、主动管理、不回避冲突，能量外放",
+          "facts": [
+            "f1",
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "即时身体反应、具体行动、务实应对当下局面",
+          "facts": [
+            "f1",
+            "f3",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "直言点醒、客观评价实力、理性接受败北",
+          "facts": [
+            "f4",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "管理职务、严格规范后辈、果断决策不犹豫",
+          "facts": [
+            "f2",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "不回避冲突、以力量保护同伴、败北后稳定自持",
+        "facts": [
+          "f1",
+          "f4",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "直接施压、当面点醒、对后辈严格，外向主导互动",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦 concrete 强攻得分、务实管理、坦然接受结果",
+          "facts": [
+            "f3",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以实力与努力评价人，直言不回避，重逻辑判断",
+          "facts": [
+            "f4",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "副队长管理事务、对后辈设严格标准、坚持既定策略",
+          "facts": [
+            "f2",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "以力量直接维护秩序、保护及川、败北坦然不纠结",
+        "facts": [
+          "f1",
+          "f4",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "直接施暴、公开点醒、管理球队，外向表达明显",
+          "facts": [
+            "f1",
+            "f2",
+            "f4",
+            "f5",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "强攻突破、直面拦网不回避，身体性与具体行动导向",
+          "facts": [
+            "f3",
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "直言点醒、坦然接受败北不沉溺情绪，理性决策",
+          "facts": [
+            "f4",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "副队长管理事务、对后辈严格立规、坚持既定强攻策略",
+          "facts": [
+            "f2",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "直接对抗、保护同伴、坦然接受现实不自我消耗，符合8w9",
+        "facts": [
+          "f1",
+          "f4",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "积极介入团队管理、直接与人互动，无内向征兆",
+          "facts": [
+            "f1",
+            "f2",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注当下强攻突破、接受具体败北事实",
+          "facts": [
+            "f3",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "用直言和暴力解决问题，按逻辑效率行动",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有序协管球队，比赛执行坚决无随性表现",
+          "facts": [
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "强势直接保护同伴，同时稳定可靠不滥施压力",
+        "facts": [
+          "f1",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

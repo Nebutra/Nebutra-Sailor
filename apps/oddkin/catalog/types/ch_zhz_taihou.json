@@ -1,0 +1,230 @@
+{
+  "id": "ch_zhz_taihou",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISTJ",
+    "distribution": {
+      "ISTJ": 3,
+      "INTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 1,
+      "6": 1,
+      "8": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "暗中观察、未出面阻止，偏好幕后操控",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以纯元旧事对照当下，重传统规则与既有秩序",
+          "facts": [
+            "f1",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以家族利益为决策核心，默许包庇而非情感驱动",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "临终遗诏明确规划，至死以大局秩序为纲",
+          "facts": [
+            "f9",
+            "f10",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心动机为家族安全与体系稳定，策略性忠诚",
+        "facts": [
+          "f3",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "警觉未出面、暗中留意，偏好幕后掌控",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体权力平衡与家族实际利益",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以家族利益压倒道德判断，冷静功利",
+          "facts": [
+            "f3",
+            "f4",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "遗诏预设秩序，始终如一维护既定策略",
+          "facts": [
+            "f9",
+            "f10",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "核心动机为掌控权力格局，以大局自居",
+        "facts": [
+          "f5",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "偏好幕后操控，不直接出面，暗中观察",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "始终以大局、平衡、长远格局为决策核心",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "一切决策基于权力逻辑与家族利益，非情感",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "预设规则、遗诏锁定未来、节奏性控制",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 1,
+        "why": "核心驱动为掌控大局与家族权力，遗诏强制延续控制",
+        "facts": [
+          "f3",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "多幕后观察与默许，不出面直接干预，警惕而内敛。",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体容貌细节、现实势力和传统规矩，无抽象远见。",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策基于家族利益与皇权稳固，压抑个人情感与母子亲情。",
+          "facts": [
+            "f3",
+            "f4",
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以计划和控制维持平衡，遗诏预先安排后事。",
+          "facts": [
+            "f5",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "以大局和家族原则为最高准绳，隐忍自控，追求稳定秩序。",
+        "facts": [
+          "f3",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

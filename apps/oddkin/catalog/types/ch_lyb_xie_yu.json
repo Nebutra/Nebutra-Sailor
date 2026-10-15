@@ -1,0 +1,222 @@
+{
+  "id": "ch_lyb_xie_yu",
+  "work_id": "wk_langya_bang",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INTJ": 2,
+      "ENTJ": 1,
+      "XNTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "暗中操盘、不追求台前曝光",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "布局笼络、着眼权力格局与可能性",
+          "facts": [
+            "f1",
+            "f3",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "构陷暗杀毫无悔意，纯理性计算",
+          "facts": [
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期布局、系统性行动、主动试探",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "核心动机为控制权力，不认错只恨输",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.74
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "广泛笼络朝臣江湖、指使他人执行，依赖外部网络运作",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "十二年长线布局、洞察对手深层意图、关注策略胜负",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "构陷不留余地、毫无悔意只恨计不如人，决策纯理性",
+          "facts": [
+            "f3",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期操盘布局、主动试探、果断出手，结构感极强",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "核心驱动为权力控制，手段果决冒险，失败只恨计不如人",
+        "facts": [
+          "f1",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "以侯爵之尊暗中操盘，核心策略是幕后控制而非台前表现",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "较早洞察梅长苏真实目的，善于从表象推演深层格局",
+          "facts": [
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "构陷赤焰、暗杀不留余地、毫无悔意只恨计不如人",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "系统性笼络势力、预谋构陷、主动布局消除威胁",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "追求绝对控制权，手段果决不留余地，核心恐惧是受制于人",
+        "facts": [
+          "f1",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无事实明确显示能量来源偏外向或内向。",
+          "facts": []
+        },
+        "SN": {
+          "pick": "N",
+          "why": "善于暗中布局与长远策划，较早洞察威胁。",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "行为果决冷酷，毫无悔意，纯理性利害考量。",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一生算计、布局严密，行动果断不留余地。",
+          "facts": [
+            "f1",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "控制欲极强，为达目的不择手段，被揭后只恨计谋失败。",
+        "facts": [
+          "f1",
+          "f5",
+          "f8",
+          "f6"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

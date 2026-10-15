@@ -1,0 +1,244 @@
+{
+  "id": "ch_spy_a_ni_ya",
+  "work_id": "wk_spy_x_family",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFP": 1,
+      "ENFP": 2,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动选择、亲近、想交朋友，社交驱动明显",
+          "facts": [
+            "f2",
+            "f3",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注当下具体信息，对即时刺激反应强烈",
+          "facts": [
+            "f4",
+            "f5",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "共情驱动、情感反应、讨好关系而非逻辑分析",
+          "facts": [
+            "f7",
+            "f8",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "即兴反应、灵活适应，非系统规划型",
+          "facts": [
+            "f9",
+            "f10",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心恐惧被抛弃、忠诚守护家人、兴奋热情为7翼",
+        "facts": [
+          "f8",
+          "f1",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动选择、主动亲近、渴望社交，能量向外释放",
+          "facts": [
+            "f2",
+            "f3",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "对隐藏意义产生兴奋，看到内在联系而非表面细节",
+          "facts": [
+            "f2",
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "共情驱动收养、恐惧驱动讨好，决策以情感为核心",
+          "facts": [
+            "f7",
+            "f8",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "面试失误、社交弄巧成拙，执行方式即兴而非计划",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心恐惧为被抛弃，忠诚讨好；兴奋主动倾向7翼",
+        "facts": [
+          "f8",
+          "f1",
+          "f2",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动选择、亲近、交友，外向行动模式",
+          "facts": [
+            "f2",
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注间谍/杀手概念本身，抽象共情同类",
+          "facts": [
+            "f2",
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "兴奋、共情、恐惧驱动决策，非逻辑分析",
+          "facts": [
+            "f2",
+            "f3",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "反应式即兴行动，面试失误、社交弄巧成拙",
+          "facts": [
+            "f4",
+            "f9",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心恐惧被抛弃，讨好父母，忠诚冒险并存",
+        "facts": [
+          "f8",
+          "f1",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动选择黄昏与约尔，主动交友，行为外向",
+          "facts": [
+            "f2",
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体危险、考官期望等即时信息，缺乏抽象偏好",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策基于兴奋、共情、恐惧被抛弃等情感",
+          "facts": [
+            "f2",
+            "f3",
+            "f7",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "因怕被抛弃而有目标地学习、隐瞒能力，结构导向",
+          "facts": [
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "核心恐惧被抛弃，为安全感讨好并忠诚于家庭，又显活跃好奇",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

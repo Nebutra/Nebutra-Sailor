@@ -1,0 +1,231 @@
+{
+  "id": "ch_lys_li_shen",
+  "work_id": "wk_lian_yu_shen_kong",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISTJ",
+    "distribution": {
+      "ISTJ": 3,
+      "ISFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "保持距离感，不袒露内心，独自承受痛苦",
+          "facts": [
+            "f2",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "手术严谨、耐心细致、当下果断，务实导向",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "极度冷静、判断果断、言辞克制，理性主导",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有不可退让的底线，严谨果断，原则性强",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "极度严谨、不可退让的底线、克制、责任感驱动",
+        "facts": [
+          "f1",
+          "f3",
+          "f4",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "保持距离、言辞克制、独自承受，不向外倾诉",
+          "facts": [
+            "f2",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "手术严谨务实，高压下冷静果断应对当下",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "核心决策冷静果断、极度严谨；情感以克制行动表达",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "极度严谨、有不可退让的底线、判断果断",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "不可退让的底线与极度严谨为1号核心；克制疏离指向9翼",
+        "facts": [
+          "f1",
+          "f3",
+          "f2",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "克制言辞、保持距离、独自承受不倾诉",
+          "facts": [
+            "f2",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦手术细节与当下急救，务实果断",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以生命底线与守护为价值驱动行为",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "极度严谨、判断果断、结构化的责任承担",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "以救治为不可退让的底线，温和守护他人",
+        "facts": [
+          "f1",
+          "f3",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "待人保持距离，独自承受痛苦，不轻易袒露内心。",
+          "facts": [
+            "f2",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "作为外科医生对手术极度严谨，关注具体细节。",
+          "facts": [
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "高压下冷静果断，以行动代替言辞表达关心。",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "将救治生命视为不可退让的底线，行事有原则。",
+          "facts": [
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "极度严谨、原则性强，克制内敛，独自承受痛苦。",
+        "facts": [
+          "f1",
+          "f3",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

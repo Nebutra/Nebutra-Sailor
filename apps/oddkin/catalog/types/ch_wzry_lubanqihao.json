@@ -1,0 +1,228 @@
+{
+  "id": "ch_wzry_lubanqihao",
+  "work_id": "wk_wangzherongyao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "EFPX": 1,
+      "ESFP": 2,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 3,
+      "7": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "EFPX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动探索、外向表达、正面迎敌不退缩",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注周围具体事物，决策单纯无抽象思辨",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "崇拜、信赖、服从驱动行为，非逻辑分析",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "好奇探索、随性直觉决策，无规划倾向",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "对权威极度崇拜与服从是核心关系模式",
+        "facts": [
+          "f4",
+          "f10",
+          "f3"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "外向表达崇拜、正面迎敌、对周围好奇而非内省",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注周围具体事物、实用火力输出、决策单纯直接",
+          "facts": [
+            "f3",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情感外露崇拜、信赖服从、缺乏心机算计",
+          "facts": [
+            "f4",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "天真好奇、直觉化决策、无系统性规划表现",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 9,
+        "why": "对权威极度忠诚信赖，正面迎敌属反恐惧6；天真单纯近9翼",
+        "facts": [
+          "f4",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "好奇外显、常挂嘴边称赞、正面开火不退缩",
+          "facts": [
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "孩童般对具体事物好奇，战斗风格务实直接",
+          "facts": [
+            "f3",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "崇拜外显、服从信赖由情感纽带驱动",
+          "facts": [
+            "f4",
+            "f10",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "天真随性、决策直觉化，缺乏规划结构",
+          "facts": [
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "对权威高度服从信赖(6核心)，兼有孩童般好奇(7翼)",
+        "facts": [
+          "f4",
+          "f10",
+          "f3"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "天真烂漫，对周围事物好奇，正面开火不退缩，外显活跃。",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依赖火力压制，直接正面行动，决策直觉化、单纯，注重具体情境。",
+          "facts": [
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对创造者极度崇拜，高度服从信赖，情感驱动行为。",
+          "facts": [
+            "f3",
+            "f4",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "服从指令，面对威胁正面开火不迂回，行动模式明确果断。",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "孩童般好奇天真，享受反差乐趣，对创造者忠诚依赖。",
+        "facts": [
+          "f3",
+          "f5",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    }
+  ],
+  "seed_weight_votes": 3
+}

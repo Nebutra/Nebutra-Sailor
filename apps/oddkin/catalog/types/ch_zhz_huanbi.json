@@ -1,0 +1,229 @@
+{
+  "id": "ch_zhz_huanbi",
+  "work_id": "wk_zhenhuan_zhuan",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISFJ",
+    "distribution": {
+      "ISFJ": 3,
+      "XSFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 4,
+    "distribution": {
+      "4": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "内心不甘、隐秘爱慕、忠诚皆源于内在情感驱动",
+          "facts": [
+            "f1",
+            "f5",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "始终聚焦具体身份、名分、地位等现实处境",
+          "facts": [
+            "f1",
+            "f10",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "嫉妒、爱慕、殉情、被亲情打动，皆由情感主导",
+          "facts": [
+            "f2",
+            "f3",
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "爱一人贯穿后半生、殉情以死明志，决断性强",
+          "facts": [
+            "f5",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 6,
+        "why": "核心痛苦是'我不配'的身份缺失，以死证明爱的唯一性",
+        "facts": [
+          "f1",
+          "f10",
+          "f9",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "情感内敛，暗中操作而非公开表达，爱慕长期内化",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注现实身份、具体名分与具体之人，无抽象理想化",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "嫉妒、忠诚、殉情均情感驱动，亲情感化即归附",
+          "facts": [
+            "f2",
+            "f3",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终渴望名分，目标坚定；殉情决绝，贯彻到底",
+          "facts": [
+            "f10",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "私生女身份不甘、理想化爱情、殉情；渴望对等名分",
+        "facts": [
+          "f1",
+          "f5",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不甘、嫉妒、爱慕均内敛压抑，暗中行动而非外显",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注现实身份、名分、具体对象，无抽象理想化思维",
+          "facts": [
+            "f1",
+            "f10",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "嫉妒、爱慕、殉情均由情感驱动，非理性权衡",
+          "facts": [
+            "f2",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一生目标明确（名分、果郡王），行为有方向性",
+          "facts": [
+            "f5",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "核心为身份缺失的不甘与对名分认可的渴望",
+        "facts": [
+          "f1",
+          "f10",
+          "f2",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "没有足够信息判断内外向倾向",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体身份、实际照料，缺乏抽象表征",
+          "facts": [
+            "f10",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "嫉妒、占有欲、殉情等行为均受情感主导",
+          "facts": [
+            "f2",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确的身份目标，做出殉情等决断行为",
+          "facts": [
+            "f10",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "渴望独特身份认可，强烈嫉妒与积极争取",
+        "facts": [
+          "f1",
+          "f10",
+          "f8"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

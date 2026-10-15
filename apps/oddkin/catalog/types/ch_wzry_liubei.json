@@ -1,0 +1,235 @@
+{
+  "id": "ch_wzry_liubei",
+  "work_id": "wk_wangzherongyao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFJ",
+    "distribution": {
+      "ENFJ": 3,
+      "INFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 2,
+    "distribution": {
+      "2": 3,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动结义、三顾请贤、感召人心，以关系驱动行动",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "志在天下、超越现实利害，活在信念与愿景中",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情义高于利害，仁德治民，决策核心是人际情感",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "立志成业、屡败不改初心、决断抗争到底",
+          "facts": [
+            "f1",
+            "f3",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以仁义给予凝聚人心，兼具理想主义道德原则",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动缔结关系、三顾茅庐、收拢人心，精力指向外部人际",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "卑微出身却立匡扶天下之志，超越眼前现实锚定愿景",
+          "facts": [
+            "f1",
+            "f3",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情义始终高于利害，以诚意与仁德为决策核心",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标坚定、屡败不改初心、执意伐吴果断决断",
+          "facts": [
+            "f3",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以情义为毕生信条，主动付出维系关系，仁德治民带理想色彩",
+        "facts": [
+          "f2",
+          "f4",
+          "f6",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.83
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动结义、亲访、面向众人建立联结",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "被天下之志与抽象情义驱动，超越现实利害",
+          "facts": [
+            "f1",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "情义高于战略理性，以诚意与仁德为本",
+          "facts": [
+            "f4",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "立志成业、果断决策、坚持既定方向",
+          "facts": [
+            "f1",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以付出与情义为生命核心，兼有仁德道德理想",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "立下匡扶之志，不因卑微自弃，内在驱动力强",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追求匡扶天下的抽象理想与非功利诚意",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "以兄弟情义为信条，宁失天下不负手足",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "屡败屡战灵活坚持，长期求索应对外界变化",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "极度忠诚于兄弟和汉室，为义不惜一切",
+        "facts": [
+          "f2",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

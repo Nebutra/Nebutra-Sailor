@@ -1,0 +1,234 @@
+{
+  "id": "ch_nzmtnh_wuliang_xianweng",
+  "work_id": "wk_nezha_zhi_motong_naohai",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENTJ",
+    "distribution": {
+      "ENTJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 2,
+      "8": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动介入、公开调度、以权威压制，外向主导",
+          "facts": [
+            "f2",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以抽象大义为框架，重长期布局而非具体感知",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "利益冲突时果断弃人，视他人为工具与管控对象",
+          "facts": [
+            "f4",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主导流程、预设布局、计划失败仍固守自我正当化",
+          "facts": [
+            "f3",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "权威压制、永不认错、以控制维系自我正当化",
+        "facts": [
+          "f9",
+          "f10",
+          "f8",
+          "f4"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交操控、以权威对外施压、发号施令",
+          "facts": [
+            "f2",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注长远布局与系统性计划，非眼前细节",
+          "facts": [
+            "f6",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "利益冲突时冷酷取舍，工具化看待他人",
+          "facts": [
+            "f5",
+            "f8",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主导安排流程、有明确计划、维护既定秩序",
+          "facts": [
+            "f3",
+            "f6",
+            "f8",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 1,
+        "why": "核心为控制与权威压制，以正道包装，拒绝认错",
+        "facts": [
+          "f8",
+          "f9",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动介入、以权威社交性施压、从容应对公开质疑",
+          "facts": [
+            "f2",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长远布局、抽象正道框架、系统性管控思维",
+          "facts": [
+            "f6",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "利益冲突时弃情保计划，将他人视为工具与管控对象",
+          "facts": [
+            "f8",
+            "f5",
+            "f4"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主导安排、目标明确、计划优先于一切",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "以'正道'自我正当化，主动介入他人事务包装为帮助",
+        "facts": [
+          "f6",
+          "f7",
+          "f10",
+          "f2"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动关怀、指派任务、以权威压制，倾向对外互动",
+          "facts": [
+            "f2",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以正道大义包装自身布局，体现长远谋划",
+          "facts": [
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "自身利益优先于哪吒安危，理性决策",
+          "facts": [
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主导安排重塑肉身，有计划地指派任务",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "根深蒂固的自我正当化，不认错，以正道自居",
+        "facts": [
+          "f10",
+          "f9",
+          "f7"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

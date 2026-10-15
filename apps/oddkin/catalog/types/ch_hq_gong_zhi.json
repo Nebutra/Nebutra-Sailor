@@ -1,0 +1,235 @@
+{
+  "id": "ch_hq_gong_zhi",
+  "work_id": "wk_haikyuu",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISTJ",
+    "distribution": {
+      "ISTJ": 3,
+      "ISTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 9,
+    "distribution": {
+      "5": 1,
+      "9": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "保持距离、冷淡回应、用行动代替言语维系关系",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "冷静务实判断，不追求华丽，看重实际与平衡",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "沉着不急躁，基于事实认可实力，重实用",
+          "facts": [
+            "f4",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确原则与选择，追求秩序与平衡",
+          "facts": [
+            "f4",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "回避冲突、保持内心平衡、以冷静原则行事",
+        "facts": [
+          "f3",
+          "f6",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "保持距离而非对抗，用行动而非言语维系关系",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "看重实际与平衡，不盲目追求华丽打法",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静判断、务实取舍、冷淡回应不随波逐流",
+          "facts": [
+            "f4",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "灵活务实，压力下沉着适应而非固守计划",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "保持距离、冷淡独立、不随波逐流、观察式回应",
+        "facts": [
+          "f3",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "冷淡回应、行动维系、保持距离均指向内倾",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "看重实际与平衡，不追求华丽，务实判断",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静判断、沉着应对、客观认可实力",
+          "facts": [
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断选择距离、用行动坚持方向、追求平衡",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "核心追求平衡与不极端，回避对抗，冷静务实",
+        "facts": [
+          "f3",
+          "f4",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "冷淡回应张扬言行，选择保持距离而非对抗",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "不盲目追求华丽，看重实际与平衡",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静判断，用行动维系关系而非情感表达",
+          "facts": [
+            "f3",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "沉着不躁，选择保持距离体现有控制",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "避免对抗追求平衡，冷淡中对和谐的需求",
+        "facts": [
+          "f2",
+          "f3",
+          "f9"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}
