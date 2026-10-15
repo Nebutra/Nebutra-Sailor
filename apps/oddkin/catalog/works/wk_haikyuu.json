@@ -1,0 +1,218 @@
+{
+  "id": "wk_haikyuu",
+  "title": "排球少年",
+  "media_type": "anime_jp",
+  "notes": [
+    "全员高中生",
+    "只做非恋爱向",
+    "可补宫侑 / 宫治"
+  ],
+  "characters": [
+    {
+      "id": "ch_hq_rixiang_xiangyang",
+      "name": "日向翔阳",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_yingshan_feixiong",
+      "name": "影山飞雄",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_yuedao_ying",
+      "name": "月岛萤",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_shankou_zhong",
+      "name": "山口忠",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_xigu_xi",
+      "name": "西谷夕",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_dongfeng_xu",
+      "name": "东峰旭",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_zecun_dadi",
+      "name": "泽村大地",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_jianyuan_xiaozhi",
+      "name": "菅原孝支",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_jichuan_che",
+      "name": "及川彻",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_yanquan_yi",
+      "name": "岩泉一",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_guzhua_yanmo",
+      "name": "孤爪研磨",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_heiwei_tielang",
+      "name": "黑尾铁朗",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_mutu_guangtailang",
+      "name": "木兔光太郎",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_chiwei_jingzhi",
+      "name": "赤苇京治",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_niudao_ruoli",
+      "name": "牛岛若利",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_gong_you",
+      "name": "宫侑",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_hq_gong_zhi",
+      "name": "宫治",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_hq_rixiang_xiangyang",
+      "b": "ch_hq_yingshan_feixiong",
+      "relation": [
+        "partners",
+        "rivals"
+      ],
+      "canonicity": "canon",
+      "note": "怪人快攻"
+    },
+    {
+      "a": "ch_hq_jichuan_che",
+      "b": "ch_hq_yanquan_yi",
+      "relation": [
+        "childhood"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_hq_heiwei_tielang",
+      "b": "ch_hq_guzhua_yanmo",
+      "relation": [
+        "childhood"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_hq_mutu_guangtailang",
+      "b": "ch_hq_chiwei_jingzhi",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "王牌与二传"
+    },
+    {
+      "a": "ch_hq_yuedao_ying",
+      "b": "ch_hq_shankou_zhong",
+      "relation": [
+        "childhood"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_hq_gong_you",
+      "b": "ch_hq_gong_zhi",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "双子"
+    },
+    {
+      "a": "ch_hq_rixiang_xiangyang",
+      "b": "ch_hq_guzhua_yanmo",
+      "relation": [
+        "frenemies"
+      ],
+      "canonicity": "canon",
+      "note": "宿敌好友"
+    },
+    {
+      "a": "ch_hq_zecun_dadi",
+      "b": "ch_hq_jianyuan_xiaozhi",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_hq_yingshan_feixiong",
+      "b": "ch_hq_jichuan_che",
+      "relation": [
+        "mentor",
+        "rivals"
+      ],
+      "canonicity": "canon",
+      "note": "学长与学弟"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

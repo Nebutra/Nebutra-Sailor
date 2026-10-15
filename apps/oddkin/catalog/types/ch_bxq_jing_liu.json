@@ -1,0 +1,235 @@
+{
+  "id": "ch_bxq_jing_liu",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "XSTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 3,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "f4接受幽囚、f5内抗魔阴身，独处中自我博弈",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "f9以抽象目标凌驾即时痛苦，f10托付未来图景",
+          "facts": [
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "f6不因旧情退让，f8斩除不留余地，f9不让痛苦左右判断",
+          "facts": [
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "f1统率剑首、f3系统授业、f4接受预设方案，结构感强",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 1,
+        "why": "f8果断斩除、f6不退让、f7明知风险仍出手，核心是掌控与力量；f4自律、f9目标为先，翼向1的原则纪律",
+        "facts": [
+          "f8",
+          "f6",
+          "f7",
+          "f4",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "幽囚中独自抗魔阴身，接受隔离而非依赖群体",
+          "facts": [
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "预判魔阴身失控、以目标为先、托付未来",
+          "facts": [
+            "f4",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "不因羁绊退让、不让痛苦左右判断、不留余地",
+          "facts": [
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "以目标为先、果断决断、主动安排身后事",
+          "facts": [
+            "f9",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 8,
+        "why": "极度自律守原则，面对威胁果断出击不留余地",
+        "facts": [
+          "f4",
+          "f5",
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "核心为独自抗争与内在信念驱动，非外部社交",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以目标和大局为先，预见后果并规划未来",
+          "facts": [
+            "f7",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "不因羁绊退让，不让痛苦左右判断，原则高于情感",
+          "facts": [
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断决断、目标明确、主动承担秩序与责任",
+          "facts": [
+            "f1",
+            "f4",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 8,
+        "why": "以正确性自律，对己对人标准极高，不妥协",
+        "facts": [
+          "f3",
+          "f4",
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明确社交或独处偏好事实",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注具体威胁和实战目标",
+          "facts": [
+            "f1",
+            "f7",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策基于逻辑与目标，不因羁绊或痛苦动摇",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标导向，果断行动，坚持对抗与控制",
+          "facts": [
+            "f5",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "强烈责任感、原则分明、冷静自我约束",
+        "facts": [
+          "f4",
+          "f5",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

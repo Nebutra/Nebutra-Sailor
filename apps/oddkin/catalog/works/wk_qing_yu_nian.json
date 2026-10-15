@@ -1,0 +1,219 @@
+{
+  "id": "wk_qing_yu_nian",
+  "title": "庆余年",
+  "media_type": "novel",
+  "notes": [
+    "叶轻眉为背景人物"
+  ],
+  "characters": [
+    {
+      "id": "ch_qyn_fan_xian",
+      "name": "范闲",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_qyn_qing_di",
+      "name": "庆帝",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_qyn_chen_ping_ping",
+      "name": "陈萍萍",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_qyn_wu_zhu",
+      "name": "五竹",
+      "aliases": [],
+      "forms": [],
+      "age_band": "ageless_nonhuman"
+    },
+    {
+      "id": "ch_qyn_lin_wan_er",
+      "name": "林婉儿",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_qyn_fan_ruo_ruo",
+      "name": "范若若",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_qyn_fan_si_zhe",
+      "name": "范思辙",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_qyn_er_huang_zi_li_cheng_ze",
+      "name": "二皇子李承泽",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_qyn_tai_zi_li_cheng_qian",
+      "name": "太子李承乾",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_qyn_chang_gong_zhu_li_yun_rui",
+      "name": "长公主李云睿",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_qyn_hai_tang_duo_duo",
+      "name": "海棠朵朵",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_qyn_wang_qi_nian",
+      "name": "王启年",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_qyn_yan_bing_yun",
+      "name": "言冰云",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_qyn_fan_jian",
+      "name": "范建",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_qyn_ye_qing_mei",
+      "name": "叶轻眉",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_qyn_fan_xian",
+      "b": "ch_qyn_lin_wan_er",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_qyn_fan_xian",
+      "b": "ch_qyn_wang_qi_nian",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "「老王」上下级搭档（官）"
+    },
+    {
+      "a": "ch_qyn_fan_xian",
+      "b": "ch_qyn_wu_zhu",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "守护（官）"
+    },
+    {
+      "a": "ch_qyn_fan_xian",
+      "b": "ch_qyn_er_huang_zi_li_cheng_ze",
+      "relation": [
+        "frenemies"
+      ],
+      "canonicity": "canon_fandom",
+      "note": "宿敌兼知音（官 + 同，很热）"
+    },
+    {
+      "a": "ch_qyn_fan_xian",
+      "b": "ch_qyn_hai_tang_duo_duo",
+      "relation": [
+        "frenemies"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_qyn_qing_di",
+      "b": "ch_qyn_chen_ping_ping",
+      "relation": [
+        "master_servant",
+        "frenemies"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_qyn_fan_xian",
+      "b": "ch_qyn_fan_ruo_ruo",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "兄妹（官）"
+    },
+    {
+      "a": "ch_qyn_fan_xian",
+      "b": "ch_qyn_fan_si_zhe",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "兄弟（官）"
+    },
+    {
+      "a": "ch_qyn_fan_xian",
+      "b": "ch_qyn_yan_bing_yun",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_qyn_er_huang_zi_li_cheng_ze",
+      "b": "ch_qyn_tai_zi_li_cheng_qian",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_qyn_fan_xian",
+      "b": "ch_qyn_qing_di",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": "父子（官）"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

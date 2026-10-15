@@ -1,0 +1,4 @@
+catalog/*.log
+catalog/usage.jsonl
+.next
+tsconfig.tsbuildinfo

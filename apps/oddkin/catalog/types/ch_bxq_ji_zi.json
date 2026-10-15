@@ -1,0 +1,240 @@
+{
+  "id": "ch_bxq_ji_zi",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFJ": 1,
+      "INTJ": 1,
+      "ENTJ": 1,
+      "ESFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 1,
+      "2": 1,
+      "6": 1,
+      "9": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动沟通、照顾群体、提供咖啡关怀",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注使命与深层危险，洞察潜在威胁",
+          "facts": [
+            "f1",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "尊重他人自主、关怀同伴、保护民众",
+          "facts": [
+            "f3",
+            "f5",
+            "f7",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "先调查再行动，坚守原则框架",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "以关怀与保护他人为核心，兼具原则性冷静",
+        "facts": [
+          "f2",
+          "f3",
+          "f7",
+          "f10",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "退居幕后支持他人自主行动，非主导型社交",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注深层真相与模式，追查而非停留表象",
+          "facts": [
+            "f4",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策框架基于原则与冷静判断，关怀属日常附加",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "先调查再行动，立场明确，有结构化的计划性",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚使命、谨慎求证、保持警惕、原则性边界",
+        "facts": [
+          "f1",
+          "f4",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动沟通说明、协助撤离、照顾同伴，行为发起频率高",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "聚焦星核使命、梦境真相等抽象概念而非感官细节",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静撤离、先调查再行动、以原则界定不干涉立场",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主张调查先行、立场明确、警惕并提议系统调查",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "以原则界定行为边界，冷静有序，辅以咖啡关怀照顾同伴",
+        "facts": [
+          "f2",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动向开拓者说明使命，日常照顾同伴，展现外向沟通与关怀。",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "面对异常先调查再行动，注重具体事实与当下信息。",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "危机中优先保护民众，日常用咖啡照顾同伴，尊重个人选择。",
+          "facts": [
+            "f7",
+            "f10",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "把决定权交给他人，支持队友独立行动，保持开放态度。",
+          "facts": [
+            "f3",
+            "f5",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 9,
+        "wing": 1,
+        "why": "尊重他人界限、不干涉内政，同时冷静协助他人，追求和谐。",
+        "facts": [
+          "f2",
+          "f3",
+          "f6"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

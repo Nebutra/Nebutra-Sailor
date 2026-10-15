@@ -1,0 +1,232 @@
+{
+  "id": "ch_dmj_a_ning",
+  "work_id": "wk_dao_mu_bi_ji",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISTJ": 2,
+      "ESTJ": 1,
+      "ETXJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "3": 1,
+      "6": 1,
+      "8": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "保持防备、有限合作，不轻易分享信息",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体威胁与脱身路径，务实执行",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "明确以理性判断主导，不以私人情感决策",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "按指令组织推进，坚持既定任务不撤退",
+          "facts": [
+            "f4",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠于组织指令，高度警惕，理性克制",
+        "facts": [
+          "f2",
+          "f4",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动带队、组织人手、果断行动，功能性外向明显",
+          "facts": [
+            "f1",
+            "f4",
+            "f7",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注脱身机会与现实威胁，务实执行而非抽象推演",
+          "facts": [
+            "f3",
+            "f7",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "明确不以私人情感主导，理性判断，目标优先于人情",
+          "facts": [
+            "f6",
+            "f9",
+            "f5"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "组织性强、按指令推进、维持队伍行动、目标结构化",
+          "facts": [
+            "f1",
+            "f3",
+            "f4",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "控制欲强、不轻易信任、理性冷静、目标凌驾安危",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.7
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ETXJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "带队、组织人手推进搜索，主动领导行动",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "X",
+          "why": "事实未涉及抽象模式或直觉洞察，无法判断",
+          "facts": []
+        },
+        "TF": {
+          "pick": "T",
+          "why": "明确理性判断、不以情感主导、目标优先于安危",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "按任务推进、选择继续前进、维持行动结构",
+          "facts": [
+            "f7",
+            "f8",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 3,
+        "wing": 4,
+        "why": "结果与任务驱动压倒安危，理性距离感强",
+        "facts": [
+          "f7",
+          "f9",
+          "f10",
+          "f6"
+        ]
+      },
+      "confidence": 0.7
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "防备不分享情报，有限合作，无明显社交热情。",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注具体任务执行和即刻脱险，无抽象思维表现。",
+          "facts": [
+            "f1",
+            "f3",
+            "f4",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "处理危机依据理性判断，不以私人情感主导。",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "任务目标明确，制定计划并坚持执行至终结。",
+          "facts": [
+            "f4",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "挑战危险，任务优先，不退缩直至死亡。",
+        "facts": [
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

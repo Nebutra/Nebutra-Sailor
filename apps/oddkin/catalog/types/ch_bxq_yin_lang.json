@@ -1,0 +1,231 @@
+{
+  "id": "ch_bxq_yin_lang",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "INTP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 5,
+    "distribution": {
+      "5": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "警报中仍独立专注，偏好幕后技术而非正面交涉",
+          "facts": [
+            "f1",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将现实抽象为游戏框架，关注系统结构与可能性",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "将他人视为计划载体，以目标逻辑优先于情感",
+          "facts": [
+            "f3",
+            "f8",
+            "f10",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "按外部剧本框架行动，目标锚定明确",
+          "facts": [
+            "f4",
+            "f10",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "追求技术掌控，偏好间接迂回，依赖同伴补足短板",
+        "facts": [
+          "f1",
+          "f6",
+          "f9",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉浸数据世界取胜，外界警报不扰专注",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将现实抽象为游戏框架，洞察系统结构",
+          "facts": [
+            "f5",
+            "f6",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "视开拓者为计划载体，工具理性优先",
+          "facts": [
+            "f8",
+            "f6",
+            "f1"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严格遵循剧本，目标导向有计划执行",
+          "facts": [
+            "f4",
+            "f10",
+            "f2"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "精通系统、冷眼旁观，忠诚于剧本团队",
+        "facts": [
+          "f6",
+          "f9",
+          "f4",
+          "f7"
+        ]
+      },
+      "confidence": 0.8
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTP",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "警报中仍独处专注，偏好数据世界",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "将危机抽象为关卡目标，看模式找漏洞",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "将人视为载体，目标导向冷静决策",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "即兴找漏洞、按局势灵活调整合作",
+          "facts": [
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "以能力掌控为核心，保持疏离，朋克独特感",
+        "facts": [
+          "f1",
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "专注入侵操作，用技术支援而非正面交涉，喜网络取胜。",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以玩家视角理解现实，将危机转化为抽象关卡目标。",
+          "facts": [
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静寻找系统漏洞，将人视为计划载体，逻辑导向。",
+          "facts": [
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "严格遵循剧本行动，为达成目标潜入并步骤化执行。",
+          "facts": [
+            "f4",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "抽离地以智取胜，将现实游戏化分析，技术型配合者。",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

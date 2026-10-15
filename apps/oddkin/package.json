@@ -1,0 +1,50 @@
+{
+  "name": "@nebutra/oddkin",
+  "version": "0.0.1",
+  "private": true,
+  "nebutra": {
+    "status": "wip",
+    "graph": "labs",
+    "productionReady": false
+  },
+  "description": "Oddkin 奇偶 — pair self-exploration: answer alone, invite TA, get a pair card. Prototype on the Nebutra stack.",
+  "scripts": {
+    "dev": "next dev --port 3130",
+    "build": "next build",
+    "start": "next start --port 3130",
+    "lint": "biome check .",
+    "typecheck": "node ../../scripts/next-typegen-guard.mjs && tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf .next"
+  },
+  "dependencies": {
+    "@heroui/react": "3.2.6",
+    "@heroui/styles": "3.2.6",
+    "@internationalized/date": "3.12.0",
+    "@nebutra/brand": "workspace:*",
+    "@nebutra/fonts": "workspace:*",
+    "@nebutra/icons": "workspace:*",
+    "@nebutra/tokens": "workspace:*",
+    "@nebutra/ui": "workspace:*",
+    "@react-aria/ssr": "^3.10.1",
+    "@react-aria/utils": "^3.34.1",
+    "class-variance-authority": "catalog:",
+    "modern-screenshot": "4.7.0",
+    "motion": "14.2.0",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-aria": "^3.53.1",
+    "react-aria-components": "^1.22.1",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "license": "FSL-1.1-ALv2"
+}

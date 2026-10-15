@@ -1,0 +1,228 @@
+{
+  "id": "ch_dmj_wu_xie",
+  "work_id": "wk_dao_mu_bi_ji",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "INFJ": 2,
+      "ENFJ": 1,
+      "XSFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 1,
+      "4": 2,
+      "6": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "动力源于内在情感与特定关系，非广泛社交需求",
+          "facts": [
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "执着于隐藏真相与模式，超越表象寻求深层意义",
+          "facts": [
+            "f4",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为对特定人的忠诚与情感承诺",
+          "facts": [
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "一旦决定则坚持到底，主动设局承担长期约定",
+          "facts": [
+            "f6",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "追求独特真相，为重要之人甘愿承受命运重负",
+        "facts": [
+          "f4",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动设局引导他人参与，与同伴共同行动",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "察觉异常即追查真相，后期设局为系统性规划",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为营救同伴明知凶险仍入楼，承担约定",
+          "facts": [
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "伤亡加剧仍坚持推进线索，主动设局规划",
+          "facts": [
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "核心动机为守护他人，后期展现策略性主导",
+        "facts": [
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.65
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "前期独处整理资料，后期设局亦为深度规划而非社交驱动",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追查幻象真相、设局规划未来、寻找生机，均指向抽象模式与可能性",
+          "facts": [
+            "f4",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为张起灵冒险、承担十年约定，核心驱动为情感承诺与关系",
+          "facts": [
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持推进线索、设局引导计划，目标明确且行动有序",
+          "facts": [
+            "f4",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "以深层情感承诺为核心动力，兼具对真相与意义的执着追寻",
+        "facts": [
+          "f7",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无事实直接表明能量偏好方向",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体线索、实体目标与当下问题解决",
+          "facts": [
+            "f1",
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "多次为救人冒险，情感与忠诚驱动",
+          "facts": [
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动决策并坚持推进目标",
+          "facts": [
+            "f6",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚同伴、为救人冒险、坚守约定",
+        "facts": [
+          "f5",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,210 @@
+{
+  "id": "wk_langya_bang",
+  "title": "琅琊榜",
+  "media_type": "tv_cn",
+  "notes": [],
+  "characters": [
+    {
+      "id": "ch_lyb_mei_chang_su",
+      "name": "梅长苏",
+      "aliases": [
+        "林殊"
+      ],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_xiao_jing_yan",
+      "name": "萧景琰",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_ni_huang_jun_zhu",
+      "name": "霓凰郡主",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_meng_zhi",
+      "name": "蒙挚",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_fei_liu",
+      "name": "飞流",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_lyb_lin_chen",
+      "name": "蔺晨",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_yu_wang",
+      "name": "誉王",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_tai_zi_xiao_jing_xuan",
+      "name": "太子萧景宣",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_liang_di",
+      "name": "梁帝",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_xia_jiang",
+      "name": "夏江",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_xie_yu",
+      "name": "谢玉",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_xiao_jing_rui",
+      "name": "萧景睿",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_yan_yu_jin",
+      "name": "言豫津",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_jing_fei",
+      "name": "静妃",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lyb_gong_yu",
+      "name": "宫羽",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_lyb_mei_chang_su",
+      "b": "ch_lyb_xiao_jing_yan",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "少年挚友与谋主"
+    },
+    {
+      "a": "ch_lyb_mei_chang_su",
+      "b": "ch_lyb_ni_huang_jun_zhu",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_lyb_mei_chang_su",
+      "b": "ch_lyb_lin_chen",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "知己"
+    },
+    {
+      "a": "ch_lyb_mei_chang_su",
+      "b": "ch_lyb_fei_liu",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "守护"
+    },
+    {
+      "a": "ch_lyb_mei_chang_su",
+      "b": "ch_lyb_yu_wang",
+      "relation": [
+        "frenemies"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_lyb_yu_wang",
+      "b": "ch_lyb_tai_zi_xiao_jing_xuan",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_lyb_mei_chang_su",
+      "b": "ch_lyb_xia_jiang",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_lyb_xiao_jing_rui",
+      "b": "ch_lyb_yan_yu_jin",
+      "relation": [
+        "besties",
+        "childhood"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_lyb_meng_zhi",
+      "b": "ch_lyb_mei_chang_su",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_lyb_jing_fei",
+      "b": "ch_lyb_xiao_jing_yan",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

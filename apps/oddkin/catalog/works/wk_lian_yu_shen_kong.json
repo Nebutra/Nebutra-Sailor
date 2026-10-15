@@ -1,0 +1,106 @@
+{
+  "id": "wk_lian_yu_shen_kong",
+  "title": "恋与深空",
+  "media_type": "game",
+  "notes": [
+    "女主为玩家角色，设为可选模板",
+    "双人匹配需要适配：两位用户不能同时是女主，改为比较两人类型的互补结构，输出你们的相处模式像女主和谁",
+    "配角按版本补充，配角名单以官方为准，待核",
+    "男主之间的对手关系按剧情补充，未列具体关系对"
+  ],
+  "characters": [
+    {
+      "id": "ch_lys_nv_zhu",
+      "name": "女主",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_lys_shen_xinghui",
+      "name": "沈星回",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lys_li_shen",
+      "name": "黎深",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lys_qi_yu",
+      "name": "祁煜",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lys_qin_che",
+      "name": "秦彻",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_lys_xia_yizhou",
+      "name": "夏以昼",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_lys_nv_zhu",
+      "b": "ch_lys_shen_xinghui",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "女主×沈星回 [恋]"
+    },
+    {
+      "a": "ch_lys_nv_zhu",
+      "b": "ch_lys_li_shen",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "女主×黎深 [恋]"
+    },
+    {
+      "a": "ch_lys_nv_zhu",
+      "b": "ch_lys_qi_yu",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "女主×祁煜 [恋]"
+    },
+    {
+      "a": "ch_lys_nv_zhu",
+      "b": "ch_lys_qin_che",
+      "relation": [
+        "lovers",
+        "frenemies"
+      ],
+      "canonicity": "canon",
+      "note": "女主×秦彻 [恋][亦]"
+    },
+    {
+      "a": "ch_lys_nv_zhu",
+      "b": "ch_lys_xia_yizhou",
+      "relation": [
+        "family",
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "女主×夏以昼 [家]→[恋]（「哥哥」设定）"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

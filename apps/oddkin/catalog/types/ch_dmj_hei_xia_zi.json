@@ -1,0 +1,238 @@
+{
+  "id": "ch_dmj_hei_xia_zi",
+  "work_id": "wk_dao_mu_bi_ji",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISTJ": 1,
+      "ESTJ": 2,
+      "XSFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 3,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "受雇执行任务，独处断后掩护，非主动社交",
+          "facts": [
+            "f1",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "撤退、开路、预留退路，全是即时战术实操",
+          "facts": [
+            "f3",
+            "f5",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "遇袭撤退不硬拼，决策以生存效率为先",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "受雇即履约，失控仍坚持，预留退路体现计划性",
+          "facts": [
+            "f1",
+            "f7",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "主动断后开路，以力量保护弱者，不逃避责任",
+        "facts": [
+          "f5",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.55
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动介入、领导团队、外向掌控局面",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注实际地形与当下环境，务实应变",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "撤退判断与任务逻辑优先，非情感驱动",
+          "facts": [
+            "f3",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "预留退路、安排撤离，高度结构化规划",
+          "facts": [
+            "f9",
+            "f10",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "局势失控仍忠于职责，保护即承诺兑现",
+        "facts": [
+          "f7",
+          "f8",
+          "f6"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动带领群体、安排众人行动，介入社交角色",
+          "facts": [
+            "f1",
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实撤退、具体开路、预留退路，无抽象思辨",
+          "facts": [
+            "f3",
+            "f5",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "受雇契约驱动，撤退与断后均为理性战术判断",
+          "facts": [
+            "f1",
+            "f3",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确目标、提前规划退路、有序安排撤离",
+          "facts": [
+            "f2",
+            "f5",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 8,
+        "why": "忠于契约与保护职责，局势失控仍履行，断后掩护体现6w8的忠诚与担当",
+        "facts": [
+          "f1",
+          "f6",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "事实仅体现受雇保护，无内外倾社交倾向信息。",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "专注当下危险应对与具体保护动作，注重现实。",
+          "facts": [
+            "f3",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "多次优先确保同伴安全，把他人生命置于秘密之上。",
+          "facts": [
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "提前为黎簇预留退路，任务执行有计划且贯彻到底。",
+          "facts": [
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": null,
+        "why": "始终以保护同伴安全为首位，忠诚履行护卫职责。",
+        "facts": [
+          "f1",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

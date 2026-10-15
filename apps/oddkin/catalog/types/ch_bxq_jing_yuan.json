@@ -1,0 +1,221 @@
+{
+  "id": "ch_bxq_jing_yuan",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "XNTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 2,
+      "6": 1,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "闲散听书下棋为日常，独处中仍掌控全局",
+          "facts": [
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "借势布局、以仪典磨心性，皆着眼全局与长远",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "未徇私情镇压旧友，以罗浮大局压倒私情",
+          "facts": [
+            "f3",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "借势布局、主持善后恢复秩序，始终有规划",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "表面闲散实则掌控全局，必要时亲自出击护同伴",
+        "facts": [
+          "f4",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "f4闲散独处内省，社交多为职责驱动",
+          "facts": [
+            "f4",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "f6借势布局、f7着眼长远磨练，大局思维",
+          "facts": [
+            "f6",
+            "f7",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "f3未徇私情、f6策略布局，原则优先于情感",
+          "facts": [
+            "f3",
+            "f6",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "表面闲散实则f10主持善后恢复秩序，强计划性",
+          "facts": [
+            "f10",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "f3未徇私情、f10恢复秩序为1号核心，f4外显松弛近9翼",
+        "facts": [
+          "f3",
+          "f2",
+          "f10",
+          "f4"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "偏好听书下棋等安静独处活动",
+          "facts": [
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "借势布局、磨练心性，着眼全局与长远",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以大局为重、未徇私情，决策核心为理性",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动布局、主持善后恢复秩序",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心驱动为对罗浮体系的忠诚与责任，闲散策略性偏5翼",
+        "facts": [
+          "f2",
+          "f3",
+          "f4",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XNTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无明确社交倾向事实支撑",
+          "facts": []
+        },
+        "SN": {
+          "pick": "N",
+          "why": "借势布局、磨练后辈，着眼长远可能",
+          "facts": [
+            "f6",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "镇压旧友、不徇私情，决策以集体为重",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "统筹布局、主持善后，显有计划与组织性",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "坚守职责、维护秩序、不徇私情，兼具闲定表象",
+        "facts": [
+          "f2",
+          "f3",
+          "f4",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

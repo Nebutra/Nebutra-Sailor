@@ -1,0 +1,241 @@
+{
+  "id": "ch_bxq_fu_xuan",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "ENTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 1,
+    "distribution": {
+      "1": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "初见戒备、按规矩评估、选择有限合作，倾向内倾",
+          "facts": [
+            "f3",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "核心工作为星象推演与灾厄预演，抽象模式识别",
+          "facts": [
+            "f1",
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "决策路径为评估→判断→合作，以逻辑规矩为准",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动追查、督促完成、暂平后仍排查，追求闭合",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "坚守原则不退避、督促他人、追求隐患彻底排查",
+        "facts": [
+          "f2",
+          "f7",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独立推演、有限合作、按规矩评估，社交有边界",
+          "facts": [
+            "f3",
+            "f4",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "穷观阵推演多重未来可能性，关注征兆与隐患",
+          "facts": [
+            "f1",
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "按规矩评估、理性判断合作、督促任务完成",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持预警不退避、主动规划排查、督促执行",
+          "facts": [
+            "f7",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "按规矩、不退让、对标准零容忍、独立承担",
+        "facts": [
+          "f3",
+          "f7",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "戒备陌生人、有限合作，偏好独处推演",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以穷观阵推演多重未来可能性，关注隐患",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "按规矩评估、以效用判断合作，承受代价不诉情",
+          "facts": [
+            "f3",
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "督促事务、坚持排查至闭环，结构化行事",
+          "facts": [
+            "f8",
+            "f10",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "以职责为最高准则，强撑反噬不退避，冷静守正",
+        "facts": [
+          "f2",
+          "f5",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动提出追查、不避讳反对意见、常督促下属",
+          "facts": [
+            "f1",
+            "f2",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "观测星象推演灾厄，穷观阵搜寻多重可能性",
+          "facts": [
+            "f1",
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "按规矩评估、基于判断决定合作、督促任务完成",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "坚持预警不退缩、事后排查隐患、督促日常杂务",
+          "facts": [
+            "f7",
+            "f10",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": null,
+        "why": "极度尽责，常为职责承受反噬，对正确程序严格要求",
+        "facts": [
+          "f2",
+          "f3",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

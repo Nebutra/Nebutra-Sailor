@@ -1,0 +1,150 @@
+{
+  "id": "wk_nezha_zhi_motong_naohai",
+  "title": "哪吒之魔童闹海（含前作）",
+  "media_type": "donghua",
+  "notes": [
+    "鹤童 / 鹿童：二代配角名以片方资料为准（待核）"
+  ],
+  "characters": [
+    {
+      "id": "ch_nzmtnh_nezha",
+      "name": "哪吒",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_nzmtnh_aobing",
+      "name": "敖丙",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_nzmtnh_taiyi_zhenren",
+      "name": "太乙真人",
+      "aliases": [],
+      "forms": [],
+      "age_band": "ageless_nonhuman"
+    },
+    {
+      "id": "ch_nzmtnh_lijing",
+      "name": "李靖",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_nzmtnh_yin_furen",
+      "name": "殷夫人",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_nzmtnh_shengongbao",
+      "name": "申公豹",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_nzmtnh_aoguang",
+      "name": "敖光",
+      "aliases": [],
+      "forms": [],
+      "age_band": "ageless_nonhuman"
+    },
+    {
+      "id": "ch_nzmtnh_wuliang_xianweng",
+      "name": "无量仙翁",
+      "aliases": [],
+      "forms": [],
+      "age_band": "ageless_nonhuman"
+    },
+    {
+      "id": "ch_nzmtnh_tuboshu",
+      "name": "土拨鼠",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_nzmtnh_hetong_lutong",
+      "name": "鹤童 / 鹿童",
+      "aliases": [
+        "鹤童",
+        "鹿童"
+      ],
+      "forms": [],
+      "age_band": "unknown"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_nzmtnh_nezha",
+      "b": "ch_nzmtnh_aobing",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "宿命知己（官，国漫第一关系对）"
+    },
+    {
+      "a": "ch_nzmtnh_nezha",
+      "b": "ch_nzmtnh_taiyi_zhenren",
+      "relation": [
+        "mentor"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_nzmtnh_nezha",
+      "b": "ch_nzmtnh_yin_furen",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_nzmtnh_nezha",
+      "b": "ch_nzmtnh_lijing",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_nzmtnh_aobing",
+      "b": "ch_nzmtnh_aoguang",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_nzmtnh_shengongbao",
+      "b": "ch_nzmtnh_aobing",
+      "relation": [
+        "mentor"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_nzmtnh_shengongbao",
+      "b": "ch_nzmtnh_wuliang_xianweng",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

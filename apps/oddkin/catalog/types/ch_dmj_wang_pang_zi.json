@@ -1,0 +1,238 @@
+{
+  "id": "ch_dmj_wang_pang_zi",
+  "work_id": "wk_dao_mu_bi_ji",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFP",
+    "distribution": {
+      "ESFP": 3,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 1,
+      "6": 1,
+      "8": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动社交、嘴硬表达、与多人协作",
+          "facts": [
+            "f2",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "惦记明器等具体利益，务实应变",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动是情义，为重情舍身",
+          "facts": [
+            "f5",
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "灵活跟随、无固定计划、随队应变",
+          "facts": [
+            "f4",
+            "f6",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "嘴硬不退、粗暴护人、主动承担保护者角色",
+        "facts": [
+          "f4",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "嘴硬、随队、直接表达，社交活跃",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "惦记明器、关注实物与当下应对",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策基于情义，为朋友赴汤蹈火",
+          "facts": [
+            "f6",
+            "f10",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随队行动、即兴应对，无主导计划迹象",
+          "facts": [
+            "f4",
+            "f6",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 7,
+        "why": "嘴硬不退、粗暴护人、享乐务实，典型8w7",
+        "facts": [
+          "f4",
+          "f5",
+          "f9",
+          "f1"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "始终在群体中行动，嘴硬外显，社交驱动决策",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注明器、出路、蛇群等具体实物，务实应对",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策为义气与陪伴，护同伴、陪到底",
+          "facts": [
+            "f5",
+            "f6",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确价值底线：不抛同伴、追查到底、求到底",
+          "facts": [
+            "f1",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "以陪伴守护为核心动机，表面惦记明器有3翼享乐面",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "多次主动陪伴同伴、共同行动，表现出外部世界的关注。",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "惦记明器、关注具体出路，注重实际事物和当下细节。",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重情义，危急时优先护同伴，基于情感做决定。",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随队灵活应对，无强计划性，即兴行动不退。",
+          "facts": [
+            "f2",
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "对信任者极度忠诚，同时带有冒险和贪财的七号特质。",
+        "facts": [
+          "f6",
+          "f1",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

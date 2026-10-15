@@ -1,0 +1,236 @@
+{
+  "id": "ch_bxq_wa_er_te",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ENFJ": 1,
+      "INFJ": 2,
+      "XSFP": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "1": 1,
+      "6": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动接纳、陪同、配合，始终介入他人事务",
+          "facts": [
+            "f2",
+            "f6",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "基于本质洞察决策，非表面信息",
+          "facts": [
+            "f2",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "掩护、接纳、信任他人，关怀驱动为主",
+          "facts": [
+            "f1",
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "立场明确果断，拒绝虚假坚持真实",
+          "facts": [
+            "f5",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "明知风险仍忠诚接纳，警惕幻象坚持真相",
+        "facts": [
+          "f2",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.6
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "多场景扮演掩护、配合、协助、支持角色，不主动主导",
+          "facts": [
+            "f1",
+            "f6",
+            "f7",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "f9对比虚幻美梦与现实，f2超越眼前危险看到可能性",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心决策基于保护、接纳、尊重自主等价值观而非纯逻辑",
+          "facts": [
+            "f1",
+            "f2",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "行动有明确目的，决策果断，有清晰价值框架不拖延",
+          "facts": [
+            "f1",
+            "f5",
+            "f6",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "保护同伴、配合集体、警惕虚假，沉稳内敛不越权",
+        "facts": [
+          "f1",
+          "f2",
+          "f5",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "多处退居幕后、配合他人主导而非占据中心",
+          "facts": [
+            "f5",
+            "f6",
+            "f7",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "穿透表象看本质，超越眼前风险接纳可能性",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "基于价值信念做决定，掩护、接纳、支持他人",
+          "facts": [
+            "f1",
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "立场坚定不随波逐流，有明确价值排序",
+          "facts": [
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 2,
+        "why": "拒绝虚假安宁坚持正确，同时以利他方式践行原则",
+        "facts": [
+          "f9",
+          "f1",
+          "f2"
+        ]
+      },
+      "confidence": 0.7
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSFP",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无事实显示其精力来源于内/外向",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "拒绝永恒美梦选择面对现实，倾向实感",
+          "facts": [
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "接纳危险乘客、尊重当地人自主、支持同伴，倾向情感",
+          "facts": [
+            "f2",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "不强行干预重建、配合与支持他人判断，倾向感知",
+          "facts": [
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚协助同伴，警惕面对现实，倾向6w5",
+        "facts": [
+          "f2",
+          "f7",
+          "f9"
+        ]
+      },
+      "confidence": 0.6
+    }
+  ],
+  "seed_weight_votes": 3
+}

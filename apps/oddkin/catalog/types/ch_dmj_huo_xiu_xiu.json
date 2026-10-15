@@ -1,0 +1,223 @@
+{
+  "id": "ch_dmj_huo_xiu_xiu",
+  "work_id": "wk_dao_mu_bi_ji",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INFJ",
+    "distribution": {
+      "INFJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 1,
+      "6": 2,
+      "8": 1
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "倾向独自面对问题，不愿依附家族",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "明确凭直觉做决定",
+          "facts": [
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "凭情感决策，为在意之人冒险相助",
+          "facts": [
+            "f9",
+            "f10",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断不犹豫，冷静有序，不轻言放弃",
+          "facts": [
+            "f10",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚重义、独立冷静、坚韧果断，符合6w5",
+        "facts": [
+          "f4",
+          "f7",
+          "f9",
+          "f8",
+          "f1"
+        ]
+      },
+      "confidence": 0.6
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不依附家族、独自面对问题，强烈独立倾向",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "明确'凭直觉做决定'，非依赖感官细节",
+          "facts": [
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重情义不惜冒险、凭情感决策，利他导向",
+          "facts": [
+            "f9",
+            "f10",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断不犹豫，关键选择迅速而非拖延",
+          "facts": [
+            "f10",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "自主坚韧、保护弱者、冷静果断，忠诚重情",
+        "facts": [
+          "f1",
+          "f4",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "倾向独自面对问题，不依附家族",
+          "facts": [
+            "f4",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "原文明确'凭直觉做决定'",
+          "facts": [
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "凭情感决策，重情义冒险相助",
+          "facts": [
+            "f10",
+            "f9",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断不犹豫，不轻言放弃",
+          "facts": [
+            "f10",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "冷静忠诚、独立不依附、为在意之人冒险",
+        "facts": [
+          "f3",
+          "f6",
+          "f7",
+          "f9",
+          "f1"
+        ]
+      },
+      "confidence": 0.7
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不愿依附家族，倾向独自面对问题，独立不依赖他人",
+          "facts": [
+            "f1",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关键时刻凭直觉做决定，依赖整体感知而非具体细节",
+          "facts": [
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "重情义，凭情感做决定，冒险帮助在意之人",
+          "facts": [
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断不犹豫，面临选择迅速决定并行动",
+          "facts": [
+            "f10",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": null,
+        "why": "重情义，对在意之人冒险相助，符合助人者核心动机",
+        "facts": [
+          "f9",
+          "f7"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

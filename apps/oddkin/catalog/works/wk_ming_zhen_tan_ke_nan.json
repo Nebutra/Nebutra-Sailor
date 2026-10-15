@@ -1,0 +1,250 @@
+{
+  "id": "wk_ming_zhen_tan_ke_nan",
+  "title": "名侦探柯南",
+  "media_type": "anime_jp",
+  "notes": [
+    "含未成年配对，见 §5"
+  ],
+  "characters": [
+    {
+      "id": "ch_mztkn_jiang_hu_chuan_ke_nan",
+      "name": "江户川柯南 / 工藤新一",
+      "aliases": [],
+      "forms": [
+        "江户川柯南",
+        "工藤新一"
+      ],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_mztkn_mao_li_lan",
+      "name": "毛利兰",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_mztkn_hui_yuan_ai",
+      "name": "灰原哀",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_mztkn_mao_li_xiao_wu_lang",
+      "name": "毛利小五郎",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_mztkn_fu_bu_ping_ci",
+      "name": "服部平次",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_mztkn_yuan_shan_he_ye",
+      "name": "远山和叶",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_mztkn_guai_dao_ji_de",
+      "name": "怪盗基德",
+      "aliases": [
+        "黑羽快斗"
+      ],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_mztkn_an_shi_tou",
+      "name": "安室透",
+      "aliases": [
+        "降谷零"
+      ],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_mztkn_chi_jing_xiu_yi",
+      "name": "赤井秀一",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_mztkn_qin_jiu",
+      "name": "琴酒",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_mztkn_bei_er_mo_de",
+      "name": "贝尔摩德",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_mztkn_ling_mu_yuan_zi",
+      "name": "铃木园子",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_mztkn_jing_ji_zhen",
+      "name": "京极真",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_mztkn_song_tian_zhen_ping",
+      "name": "松田阵平",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_mztkn_qiu_yuan_yan_er",
+      "name": "萩原研二",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_mztkn_fu_te_jia",
+      "name": "伏特加",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_mztkn_gao_mu",
+      "name": "高木",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_mztkn_zuo_teng",
+      "name": "佐藤",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_mztkn_jiang_hu_chuan_ke_nan",
+      "b": "ch_mztkn_mao_li_lan",
+      "relation": [
+        "lovers",
+        "childhood"
+      ],
+      "canonicity": "canon",
+      "note": "青梅竹马（官；未成年，见 §5）"
+    },
+    {
+      "a": "ch_mztkn_fu_bu_ping_ci",
+      "b": "ch_mztkn_yuan_shan_he_ye",
+      "relation": [
+        "lovers",
+        "childhood"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_mztkn_jiang_hu_chuan_ke_nan",
+      "b": "ch_mztkn_hui_yuan_ai",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_mztkn_jiang_hu_chuan_ke_nan",
+      "b": "ch_mztkn_fu_bu_ping_ci",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "东西名侦探（官）"
+    },
+    {
+      "a": "ch_mztkn_jiang_hu_chuan_ke_nan",
+      "b": "ch_mztkn_guai_dao_ji_de",
+      "relation": [
+        "frenemies",
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": "宿敌（官）"
+    },
+    {
+      "a": "ch_mztkn_chi_jing_xiu_yi",
+      "b": "ch_mztkn_an_shi_tou",
+      "relation": [
+        "nemesis",
+        "frenemies"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_mztkn_qin_jiu",
+      "b": "ch_mztkn_fu_te_jia",
+      "relation": [
+        "master_servant"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_mztkn_ling_mu_yuan_zi",
+      "b": "ch_mztkn_jing_ji_zhen",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_mztkn_song_tian_zhen_ping",
+      "b": "ch_mztkn_qiu_yuan_yan_er",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_mztkn_gao_mu",
+      "b": "ch_mztkn_zuo_teng",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_mztkn_mao_li_lan",
+      "b": "ch_mztkn_ling_mu_yuan_zi",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

@@ -1,0 +1,233 @@
+{
+  "id": "ch_bxq_huang_quan",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "INTJ",
+    "distribution": {
+      "INTJ": 3,
+      "XXTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "5": 2,
+      "8": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不辩解、戒备、有限合作，倾向独处行动",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注幻梦本质、虚无、深层异常等抽象概念",
+          "facts": [
+            "f5",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "目标导向、不被情绪牵动、实用主义合作",
+          "facts": [
+            "f2",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、有计划追查、坚持核心不退缩",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 8,
+        "why": "核心驱动为揭开真相与本质，行动果断有力",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f9",
+          "f4"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不辩解、有限合作、不被外物牵动，能量内收",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追查异常本质、关注幻梦核心与虚无等抽象概念",
+          "facts": [
+            "f5",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "目标优先于情绪，与立场不同者务实合作",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "始终围绕明确目标行动，不退缩、不犹豫",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "以刀破局不退缩，保护众人，同时平静不纠缠",
+        "facts": [
+          "f1",
+          "f4",
+          "f7",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不辩解、保持戒备、独立行动，不依赖社交",
+          "facts": [
+            "f2",
+            "f3",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注梦境深层异常与虚无本质等抽象议题",
+          "facts": [
+            "f5",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "不被情绪牵动，冷静以目标导向决策",
+          "facts": [
+            "f2",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、有计划地调查与阻止，不退缩",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 4,
+        "why": "独立不辩解、戒备有限合作、执着深层真相与虚无议题",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XXTJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无充分事实显示社交偏好",
+          "facts": []
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无明确关注具体或抽象信息的事实",
+          "facts": []
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静决策，不辩解，目标优先合作",
+          "facts": [
+            "f2",
+            "f4",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断行动，主动出击，坚持目标",
+          "facts": [
+            "f1",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "目标明确，果断行动，面对压力不退缩，冷静务实",
+        "facts": [
+          "f2",
+          "f4",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

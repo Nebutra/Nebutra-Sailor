@@ -1,0 +1,154 @@
+{
+  "id": "wk_spy_x_family",
+  "title": "间谍过家家",
+  "media_type": "anime_jp",
+  "notes": [
+    "阿尼亚×达米安为儿童关系，只做「冤家同学」，不做恋爱向",
+    "劳埃德×约尔为假夫妻，最适合双人匹配"
+  ],
+  "characters": [
+    {
+      "id": "ch_spy_lao_ai_de_fu_jie",
+      "name": "劳埃德·福杰",
+      "aliases": [
+        "黄昏"
+      ],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_spy_yue_er_fu_jie",
+      "name": "约尔·福杰",
+      "aliases": [
+        "荆棘公主"
+      ],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_spy_a_ni_ya",
+      "name": "阿尼亚",
+      "aliases": [],
+      "forms": [],
+      "age_band": "child"
+    },
+    {
+      "id": "ch_spy_da_mi_an",
+      "name": "达米安",
+      "aliases": [],
+      "forms": [],
+      "age_band": "child"
+    },
+    {
+      "id": "ch_spy_bang_de",
+      "name": "邦德",
+      "aliases": [],
+      "forms": [],
+      "age_band": "ageless_nonhuman"
+    },
+    {
+      "id": "ch_spy_you_li",
+      "name": "尤里",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_spy_fu_lan_ji",
+      "name": "弗兰基",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_spy_bei_qi",
+      "name": "贝琪",
+      "aliases": [],
+      "forms": [],
+      "age_band": "child"
+    },
+    {
+      "id": "ch_spy_heng_li_han_de_sen",
+      "name": "亨利·韩德森",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_spy_fei_ou_na",
+      "name": "菲奥娜",
+      "aliases": [
+        "夜帷"
+      ],
+      "forms": [],
+      "age_band": "adult"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_spy_lao_ai_de_fu_jie",
+      "b": "ch_spy_yue_er_fu_jie",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "假夫妻（官，最适合双人匹配）"
+    },
+    {
+      "a": "ch_spy_lao_ai_de_fu_jie",
+      "b": "ch_spy_a_ni_ya",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_spy_yue_er_fu_jie",
+      "b": "ch_spy_you_li",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "姐弟（官）"
+    },
+    {
+      "a": "ch_spy_a_ni_ya",
+      "b": "ch_spy_da_mi_an",
+      "relation": [
+        "frenemies"
+      ],
+      "canonicity": "canon",
+      "note": "儿童，只做「冤家同学」，不做恋爱向"
+    },
+    {
+      "a": "ch_spy_a_ni_ya",
+      "b": "ch_spy_bei_qi",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_spy_lao_ai_de_fu_jie",
+      "b": "ch_spy_fu_lan_ji",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_spy_lao_ai_de_fu_jie",
+      "b": "ch_spy_fei_ou_na",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "单恋（官）"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

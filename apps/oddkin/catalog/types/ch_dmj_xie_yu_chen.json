@@ -1,0 +1,235 @@
+{
+  "id": "ch_dmj_xie_yu_chen",
+  "work_id": "wk_dao_mu_bi_ji",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISTJ",
+    "distribution": {
+      "ISFJ": 1,
+      "ISTJ": 3
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不透露目的、保持距离、不强求",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实处理具体事务与技艺",
+          "facts": [
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "温和有距离、不强求、照顾同伴",
+          "facts": [
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动担责、有序安排、善后不推诿",
+          "facts": [
+            "f1",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚担责、谨慎自保、保护同伴",
+        "facts": [
+          "f1",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "保持距离、不透露目的、独自善后",
+          "facts": [
+            "f3",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实处理线索、安排撤离、善后事务",
+          "facts": [
+            "f4",
+            "f5",
+            "f6",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "策略性隐藏目的，冷静安排断后",
+          "facts": [
+            "f3",
+            "f6",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有始有终，主动承担不推诿",
+          "facts": [
+            "f1",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚于家族与师承，保护同伴，保持距离",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不透露目的、保持距离、独自承担",
+          "facts": [
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "学具体技艺、处理实际事务与线索",
+          "facts": [
+            "f2",
+            "f4",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "策略性隐藏、理性处理离散与善后",
+          "facts": [
+            "f3",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标导向、持续管理、安排撤离有序",
+          "facts": [
+            "f1",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚担当、策略隐藏、温和有距离",
+        "facts": [
+          "f1",
+          "f3",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "不轻易透露目的，与人保持温和距离",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "聚焦具体线索与务实行动，处理当下险情",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "遇险理性安排撤离，承担善后而非情感宣泄",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "主动承担当家责任，善后处理有条不紊",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "谨慎担责，明知危险仍守护同伴，独当一面",
+        "facts": [
+          "f3",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

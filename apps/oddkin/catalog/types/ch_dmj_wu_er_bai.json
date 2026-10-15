@@ -1,0 +1,233 @@
+{
+  "id": "ch_dmj_wu_er_bai",
+  "work_id": "wk_dao_mu_bi_ji",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISTJ": 1,
+      "ENTJ": 2,
+      "INTJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 8,
+    "distribution": {
+      "8": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "留守后方主持大局，幕后操盘而非前台驱动",
+          "facts": [
+            "f3",
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实处理旧账，只给当前必需线索，当下导向",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "逼吴邪接触秘密、控制信息、押注策略，理性决策",
+          "facts": [
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期主持、坚持推进计划不撤退、控制节奏",
+          "facts": [
+            "f2",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "掌控家族大局，亲自冒险不推给手下，沉稳强势推进",
+        "facts": [
+          "f1",
+          "f7",
+          "f8"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动带队、主持大局、亲自入楼、与人合作",
+          "facts": [
+            "f1",
+            "f4",
+            "f6",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长远布局、阶段性释放信息、押注未来",
+          "facts": [
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "任务导向、效率优先、策略性合作与逼入",
+          "facts": [
+            "f5",
+            "f6",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期主持、坚持计划、控制信息流",
+          "facts": [
+            "f2",
+            "f3",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "亲自掌控、不退缩、保护家族、沉稳内敛",
+        "facts": [
+          "f1",
+          "f7",
+          "f8",
+          "f3",
+          "f9"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENTJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主持大局、对外协调、带队行动，需持续掌控外部",
+          "facts": [
+            "f2",
+            "f3",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长远布局、策略性控制信息、押注未来传承",
+          "facts": [
+            "f9",
+            "f10",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "逼吴邪接触秘密、坚持推进不撤、只给必需线索",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "长期主持、计划性强、有步骤地释放信息",
+          "facts": [
+            "f2",
+            "f3",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "亲自入楼不退、掌控全局、留守沉稳借力",
+        "facts": [
+          "f1",
+          "f7",
+          "f8",
+          "f3",
+          "f6"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "留守后方主持大局，不常亲临一线。",
+          "facts": [
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "长远布局，只给当前必需的线索引导吴邪。",
+          "facts": [
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "遇险仍坚持推进计划，不为情绪所动。",
+          "facts": [
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "计划性强，不轻易撤退，精准控制信息。",
+          "facts": [
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "掌控吴家大局，保护手下亲自涉险。",
+        "facts": [
+          "f1",
+          "f7"
+        ]
+      },
+      "confidence": 0.75
+    }
+  ],
+  "seed_weight_votes": 3
+}

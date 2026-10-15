@@ -1,0 +1,162 @@
+{
+  "id": "wk_dao_mu_bi_ji",
+  "title": "盗墓笔记",
+  "media_type": "novel",
+  "notes": [
+    "条目含三人关系「铁三角」；因输出结构为二元关系对，已拆分为两两关系，并在相关 note 中保留原三人关系说明。",
+    "吴邪×张起灵同人中为「瓶邪」，入库按挚友展示；解雨臣×黑瞎子同人中为「黑花」。"
+  ],
+  "characters": [
+    {
+      "id": "ch_dmj_wu_xie",
+      "name": "吴邪",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_dmj_zhang_qi_ling",
+      "name": "张起灵",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_dmj_wang_pang_zi",
+      "name": "王胖子",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_dmj_xie_yu_chen",
+      "name": "解雨臣",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_dmj_hei_xia_zi",
+      "name": "黑瞎子",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_dmj_wu_san_xing",
+      "name": "吴三省",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_dmj_wu_er_bai",
+      "name": "吴二白",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_dmj_huo_xiu_xiu",
+      "name": "霍秀秀",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_dmj_a_ning",
+      "name": "阿宁",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_dmj_pan_zi",
+      "name": "潘子",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_dmj_zhang_hai_ke",
+      "name": "张海客",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_dmj_chen_wen_jin",
+      "name": "陈文锦",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_dmj_zhang_qi_ling",
+      "b": "ch_dmj_wang_pang_zi",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "吴邪×张起灵×王胖子「铁三角」（官）；因二元结构拆分为两两关系对，本条为三人关系中未单列的张起灵×王胖子"
+    },
+    {
+      "a": "ch_dmj_wu_xie",
+      "b": "ch_dmj_zhang_qi_ling",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon_fandom",
+      "note": "生死之交（官；同人中为「瓶邪」，入库按挚友展示）；同属「铁三角」"
+    },
+    {
+      "a": "ch_dmj_wu_xie",
+      "b": "ch_dmj_wang_pang_zi",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "损友（官）；同属「铁三角」"
+    },
+    {
+      "a": "ch_dmj_xie_yu_chen",
+      "b": "ch_dmj_hei_xia_zi",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon_fandom",
+      "note": "搭档（官）；同人「黑花」"
+    },
+    {
+      "a": "ch_dmj_wu_xie",
+      "b": "ch_dmj_xie_yu_chen",
+      "relation": [
+        "childhood"
+      ],
+      "canonicity": "canon",
+      "note": "发小（官）"
+    },
+    {
+      "a": "ch_dmj_wu_xie",
+      "b": "ch_dmj_wu_san_xing",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "叔侄（官）"
+    },
+    {
+      "a": "ch_dmj_pan_zi",
+      "b": "ch_dmj_wu_san_xing",
+      "relation": [
+        "master_servant"
+      ],
+      "canonicity": "canon",
+      "note": "主仆/上下级（官）"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

@@ -1,0 +1,227 @@
+{
+  "id": "wk_hai_zei_wang",
+  "title": "海贼王",
+  "media_type": "anime_jp",
+  "notes": [
+    "条目含三人关系路飞×艾斯×萨博，已拆分为两两 family 关系",
+    "条目末行弱同人关系（路飞×汉库克/娜美）标注可不收，未收录",
+    "巴基因关系对被补入角色列表"
+  ],
+  "characters": [
+    {
+      "id": "ch_op_lu_fei",
+      "name": "路飞",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_suo_long",
+      "name": "索隆",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_na_mei",
+      "name": "娜美",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_wu_suo_pu",
+      "name": "乌索普",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_shan_zhi",
+      "name": "山治",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_qiao_ba",
+      "name": "乔巴",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_op_luo_bin",
+      "name": "罗宾",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_fu_lan_qi",
+      "name": "弗兰奇",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_bu_lu_ke",
+      "name": "布鲁克",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_shen_ping",
+      "name": "甚平",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_ai_si",
+      "name": "艾斯",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_sa_bo",
+      "name": "萨博",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_te_la_fa_er_jia_luo",
+      "name": "特拉法尔加·罗",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_xiang_ke_si",
+      "name": "香克斯",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_bo_ya_han_ku_ke",
+      "name": "波雅·汉库克",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_op_ba_ji",
+      "name": "巴基",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_op_lu_fei",
+      "b": "ch_op_suo_long",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "船长与副手（官）"
+    },
+    {
+      "a": "ch_op_suo_long",
+      "b": "ch_op_shan_zhi",
+      "relation": [
+        "frenemies"
+      ],
+      "canonicity": "canon",
+      "note": "冤家（官）"
+    },
+    {
+      "a": "ch_op_lu_fei",
+      "b": "ch_op_ai_si",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "结义兄弟（路飞×艾斯×萨博）"
+    },
+    {
+      "a": "ch_op_lu_fei",
+      "b": "ch_op_sa_bo",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "结义兄弟（路飞×艾斯×萨博）"
+    },
+    {
+      "a": "ch_op_ai_si",
+      "b": "ch_op_sa_bo",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "结义兄弟（路飞×艾斯×萨博）"
+    },
+    {
+      "a": "ch_op_lu_fei",
+      "b": "ch_op_xiang_ke_si",
+      "relation": [
+        "mentor"
+      ],
+      "canonicity": "canon",
+      "note": "传承（官）"
+    },
+    {
+      "a": "ch_op_lu_fei",
+      "b": "ch_op_te_la_fa_er_jia_luo",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "同盟（官）"
+    },
+    {
+      "a": "ch_op_na_mei",
+      "b": "ch_op_luo_bin",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "闺蜜（官）"
+    },
+    {
+      "a": "ch_op_lu_fei",
+      "b": "ch_op_wu_suo_pu",
+      "relation": [
+        "soulmates"
+      ],
+      "canonicity": "canon",
+      "note": "挚友（官）"
+    },
+    {
+      "a": "ch_op_xiang_ke_si",
+      "b": "ch_op_ba_ji",
+      "relation": [
+        "frenemies"
+      ],
+      "canonicity": "canon",
+      "note": "冤家（官）"
+    },
+    {
+      "a": "ch_op_bo_ya_han_ku_ke",
+      "b": "ch_op_lu_fei",
+      "relation": [
+        "betrayal"
+      ],
+      "canonicity": "canon",
+      "note": "单恋（官）"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

@@ -1,0 +1,224 @@
+{
+  "id": "wk_wangzherongyao",
+  "title": "王者荣耀",
+  "media_type": "game",
+  "notes": [
+    "部分组合以最新版本的皮肤与英雄故事为准。",
+    "角色列表随版本可补澜、镜、曜等。"
+  ],
+  "characters": [
+    {
+      "id": "ch_wzry_libai",
+      "name": "李白",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_hanxin",
+      "name": "韩信",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_zhugeliang",
+      "name": "诸葛亮",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_zhaoyun",
+      "name": "赵云",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_diaochan",
+      "name": "貂蝉",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_lvbu",
+      "name": "吕布",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_sunce",
+      "name": "孙策",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_daqiao",
+      "name": "大乔",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_zhouyu",
+      "name": "周瑜",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_xiaoqiao",
+      "name": "小乔",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_houyi",
+      "name": "后羿",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_change",
+      "name": "嫦娥",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_yao",
+      "name": "瑶",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_yunzhongjun",
+      "name": "云中君",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_lubanqihao",
+      "name": "鲁班七号",
+      "aliases": [],
+      "forms": [],
+      "age_band": "ageless_nonhuman"
+    },
+    {
+      "id": "ch_wzry_liubei",
+      "name": "刘备",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_wzry_sunshangxiang",
+      "name": "孙尚香",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_wzry_sunce",
+      "b": "ch_wzry_daqiao",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_wzry_zhouyu",
+      "b": "ch_wzry_xiaoqiao",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_wzry_houyi",
+      "b": "ch_wzry_change",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_wzry_lvbu",
+      "b": "ch_wzry_diaochan",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_wzry_yunzhongjun",
+      "b": "ch_wzry_yao",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "[恋] / 守护（官）"
+    },
+    {
+      "a": "ch_wzry_liubei",
+      "b": "ch_wzry_sunshangxiang",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_wzry_libai",
+      "b": "ch_wzry_hanxin",
+      "relation": [
+        "frenemies"
+      ],
+      "canonicity": "fandom",
+      "note": "同"
+    },
+    {
+      "a": "ch_wzry_zhugeliang",
+      "b": "ch_wzry_zhouyu",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": "官，三国梗"
+    },
+    {
+      "a": "ch_wzry_sunce",
+      "b": "ch_wzry_zhouyu",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "官"
+    },
+    {
+      "a": "ch_wzry_daqiao",
+      "b": "ch_wzry_xiaoqiao",
+      "relation": [
+        "family"
+      ],
+      "canonicity": "canon",
+      "note": "姐妹（官）"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

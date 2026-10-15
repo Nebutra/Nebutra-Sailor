@@ -1,0 +1,225 @@
+{
+  "id": "ch_bxq_dan_heng",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ISTJ",
+    "distribution": {
+      "ISTJ": 4
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "5": 1,
+      "6": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "少言寡语，偏好警戒观察而非社交主导",
+          "facts": [
+            "f2",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实评估具体风险，关注当下情境再行动",
+          "facts": [
+            "f2",
+            "f3",
+            "f1"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "克制情绪，以风险评估和危机处理优先",
+          "facts": [
+            "f8",
+            "f3",
+            "f2"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "先评估后行动，有序规划，优先级明确",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "警惕先行、忠诚护伴、从回避到直面恐惧",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "少言、克制情绪、独处观察为常态",
+          "facts": [
+            "f2",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "反复先评估当下具体风险再行动",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静、克制情绪、以风险评估驱动决策",
+          "facts": [
+            "f1",
+            "f2",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "先评估→再行动，流程明确、有序",
+          "facts": [
+            "f2",
+            "f3",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "警觉观察、忠诚护友、面对恐惧仍承担",
+        "facts": [
+          "f2",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "平时少言、警戒观察，抗拒重回旧地",
+          "facts": [
+            "f2",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "反复先评估具体风险再行动，重视旧日因果",
+          "facts": [
+            "f2",
+            "f3",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静克制情绪，先处理危机再顾及感受",
+          "facts": [
+            "f1",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "遇事先确认风险再行动，强调评估与推进",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心动机为安全与责任，先评估风险、保护同伴、直面旧债",
+        "facts": [
+          "f2",
+          "f4",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "平时少言，常负责警戒与观察。",
+          "facts": [
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "遇事先确认风险、评估具体现实再行动。",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "克制情绪，优先处理危机而非个人感受。",
+          "facts": [
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "先评估风险再按计划行动，目标导向。",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "常警戒观察并确认风险，冷静克制，面对过去最终承担责任。",
+        "facts": [
+          "f2",
+          "f5",
+          "f6"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

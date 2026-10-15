@@ -1,0 +1,239 @@
+{
+  "id": "ch_dmj_pan_zi",
+  "work_id": "wk_dao_mu_bi_ji",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ESFJ": 2,
+      "ISFJ": 1,
+      "XSXJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "6": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "频繁主动互动、提醒、照顾他人，团队参与度高",
+          "facts": [
+            "f2",
+            "f4",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "务实身体导向，关注具体器物与当下威胁",
+          "facts": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "超出任务的照顾、宁死不弃、掩护牺牲，忠诚驱动",
+          "facts": [
+            "f2",
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、果断决策、服从组织安排",
+          "facts": [
+            "f1",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚服从权威、保护同伴、愿为群体牺牲",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默执行者，一对一深度关系，非社交发起者",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注具体威胁，以身体行动即时应对当下情境",
+          "facts": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "所有核心决策围绕护住吴邪的关系性动机",
+          "facts": [
+            "f2",
+            "f5",
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有预案预判，果断决策，组织结构中固定角色",
+          "facts": [
+            "f1",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "对三叔与吴邪的双重忠诚，遇险不抛弃，冷静自断",
+        "facts": [
+          "f6",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.75
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动承担团队角色，优先行动保护他人",
+          "facts": [
+            "f5",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "关注当下具体危险，以身体行动应对",
+          "facts": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "多次超越任务本身保护吴邪，愿自我牺牲",
+          "facts": [
+            "f2",
+            "f6",
+            "f8",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "果断决策、制定规则、执行命令",
+          "facts": [
+            "f1",
+            "f3",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 7,
+        "why": "对三叔忠诚、对吴邪尽责，以行动守护，愿牺牲",
+        "facts": [
+          "f2",
+          "f6",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.73
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XSXJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "事实未体现明显的内外向偏好。",
+          "facts": []
+        },
+        "SN": {
+          "pick": "S",
+          "why": "倾向用武器格斗，提醒注意具体器物，关注实际细节。",
+          "facts": [
+            "f3",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "对吴邪有超出任务的照顾，多次舍身保护。",
+          "facts": [
+            "f2",
+            "f5",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "忠实执行任务，目标明确地随队行动。",
+          "facts": [
+            "f1",
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠于三叔和吴邪，谨慎提醒危险，自我牺牲保护他人。",
+        "facts": [
+          "f2",
+          "f4",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

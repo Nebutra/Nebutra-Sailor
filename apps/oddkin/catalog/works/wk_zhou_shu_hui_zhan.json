@@ -1,0 +1,260 @@
+{
+  "id": "wk_zhou_shu_hui_zhan",
+  "title": "咒术回战",
+  "media_type": "anime_jp",
+  "notes": [
+    "三人组条目按题意拆成两两关系对；关系对提到但未列入角色表的灰原、里香已补入。"
+  ],
+  "characters": [
+    {
+      "id": "ch_zshz_hu_zhang_you_ren",
+      "name": "虎杖悠仁",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_zshz_fu_hei_hui",
+      "name": "伏黑惠",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_zshz_ding_qi_ye_qiang_wei",
+      "name": "钉崎野蔷薇",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_zshz_wu_tiao_wu",
+      "name": "五条悟",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zshz_xia_you_jie",
+      "name": "夏油杰",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zshz_liang_mian_su_nuo",
+      "name": "两面宿傩",
+      "aliases": [],
+      "forms": [],
+      "age_band": "ageless_nonhuman"
+    },
+    {
+      "id": "ch_zshz_qi_hai_jian_ren",
+      "name": "七海建人",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zshz_yi_gu_you_tai",
+      "name": "乙骨忧太",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_zshz_chan_yuan_zhen_xi",
+      "name": "禅院真希",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_zshz_gou_juan_ji",
+      "name": "狗卷棘",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_zshz_pang_da",
+      "name": "胖达",
+      "aliases": [],
+      "forms": [],
+      "age_band": "ageless_nonhuman"
+    },
+    {
+      "id": "ch_zshz_dong_tang_kui",
+      "name": "东堂葵",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_zshz_fu_hei_shen_er",
+      "name": "伏黑甚尔",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zshz_zhen_ren",
+      "name": "真人",
+      "aliases": [],
+      "forms": [],
+      "age_band": "ageless_nonhuman"
+    },
+    {
+      "id": "ch_zshz_jia_ru_xiao_zi",
+      "name": "家入硝子",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zshz_hui_yuan",
+      "name": "灰原",
+      "aliases": [],
+      "forms": [],
+      "age_band": "minor"
+    },
+    {
+      "id": "ch_zshz_li_xiang",
+      "name": "里香",
+      "aliases": [],
+      "forms": [],
+      "age_band": "ageless_nonhuman"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_zshz_wu_tiao_wu",
+      "b": "ch_zshz_xia_you_jie",
+      "relation": [
+        "besties",
+        "betrayal"
+      ],
+      "canonicity": "canon",
+      "note": "五条悟×夏油杰 [友][裂] 挚友到宿敌（官，最热）；五条×家入×夏油 同期三人（官）"
+    },
+    {
+      "a": "ch_zshz_hu_zhang_you_ren",
+      "b": "ch_zshz_fu_hei_hui",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "虎杖×伏黑 [搭]（官）；虎杖×伏黑×钉崎 一年级三人组（三人组可拆成三对）"
+    },
+    {
+      "a": "ch_zshz_hu_zhang_you_ren",
+      "b": "ch_zshz_ding_qi_ye_qiang_wei",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "虎杖×伏黑×钉崎 一年级三人组（三人组可拆成三对）"
+    },
+    {
+      "a": "ch_zshz_fu_hei_hui",
+      "b": "ch_zshz_ding_qi_ye_qiang_wei",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "虎杖×伏黑×钉崎 一年级三人组（三人组可拆成三对）"
+    },
+    {
+      "a": "ch_zshz_wu_tiao_wu",
+      "b": "ch_zshz_hu_zhang_you_ren",
+      "relation": [
+        "mentor"
+      ],
+      "canonicity": "canon",
+      "note": "五条×虎杖 [师]（官）"
+    },
+    {
+      "a": "ch_zshz_qi_hai_jian_ren",
+      "b": "ch_zshz_hu_zhang_you_ren",
+      "relation": [
+        "mentor"
+      ],
+      "canonicity": "canon",
+      "note": "七海×虎杖 [师]（官）"
+    },
+    {
+      "a": "ch_zshz_hu_zhang_you_ren",
+      "b": "ch_zshz_dong_tang_kui",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "虎杖×东堂 [友]「挚友」梗（官）"
+    },
+    {
+      "a": "ch_zshz_hu_zhang_you_ren",
+      "b": "ch_zshz_liang_mian_su_nuo",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": "虎杖×宿傩 [敌] 容器与诅咒（官）"
+    },
+    {
+      "a": "ch_zshz_hu_zhang_you_ren",
+      "b": "ch_zshz_zhen_ren",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": "虎杖×真人 [敌]（官）"
+    },
+    {
+      "a": "ch_zshz_qi_hai_jian_ren",
+      "b": "ch_zshz_hui_yuan",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "七海×灰原 [友]（官）"
+    },
+    {
+      "a": "ch_zshz_yi_gu_you_tai",
+      "b": "ch_zshz_li_xiang",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "乙骨×里香 [恋]（官）"
+    },
+    {
+      "a": "ch_zshz_wu_tiao_wu",
+      "b": "ch_zshz_jia_ru_xiao_zi",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "五条×家入×夏油 同期三人（官）"
+    },
+    {
+      "a": "ch_zshz_xia_you_jie",
+      "b": "ch_zshz_jia_ru_xiao_zi",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "五条×家入×夏油 同期三人（官）"
+    },
+    {
+      "a": "ch_zshz_fu_hei_shen_er",
+      "b": "ch_zshz_wu_tiao_wu",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": "伏黑甚尔×五条 [敌]（官）"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

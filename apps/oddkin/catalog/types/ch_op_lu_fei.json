@@ -1,0 +1,241 @@
+{
+  "id": "ch_op_lu_fei",
+  "work_id": "wk_hai_zei_wang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFP",
+    "distribution": {
+      "ENFP": 4
+    }
+  },
+  "enneagram": {
+    "seed": 7,
+    "distribution": {
+      "7": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "所有行动均为主动出击、拉拢伙伴、领导团队",
+          "facts": [
+            "f2",
+            "f3",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "凭直觉设定宏大愿景，无视现实约束与常规路径",
+          "facts": [
+            "f1",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "几乎全部行动由为伙伴/弱者的情感驱动",
+          "facts": [
+            "f3",
+            "f5",
+            "f6",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "有目标但无计划，即兴行动，灵活结盟",
+          "facts": [
+            "f1",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "核心动机为自由与冒险，不受束缚，冲动对抗权威",
+        "facts": [
+          "f1",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动邀约、集结伙伴、公开对抗权威",
+          "facts": [
+            "f2",
+            "f5",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以自由与梦想等抽象理想驱动，非逐条计划",
+          "facts": [
+            "f1",
+            "f4",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为朋友冒死、因求助而动，价值观优先",
+          "facts": [
+            "f3",
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "即兴结盟、临时起意，路径开放灵活",
+          "facts": [
+            "f2",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "核心驱力为自由不可被囚，兼具正面硬刚权威",
+        "facts": [
+          "f1",
+          "f6",
+          "f7",
+          "f8",
+          "f9"
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动邀请、联合、出击，能量向外投放",
+          "facts": [
+            "f2",
+            "f9",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "由宏大愿景与可能性驱动，不顾现实约束",
+          "facts": [
+            "f1",
+            "f5",
+            "f7"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "行动核心为同伴情感与价值观，非逻辑权衡",
+          "facts": [
+            "f3",
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "即兴结盟、冲动出手，灵活随性无计划性",
+          "facts": [
+            "f6",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "核心驱动为自由与体验，不受权威约束",
+        "facts": [
+          "f1",
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.8
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动结交索隆，联合罗与基德作战",
+          "facts": [
+            "f2",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "立志抽象梦想，击落旗帜象征宣战",
+          "facts": [
+            "f1",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "因娜美哭泣和罗宾求救，冲动捍卫伙伴",
+          "facts": [
+            "f3",
+            "f5",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "无计划强闯推进城，即兴行动",
+          "facts": [
+            "f7"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 8,
+        "why": "追求自由冒险，挑战天龙人与强敌救友",
+        "facts": [
+          "f1",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

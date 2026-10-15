@@ -1,0 +1,244 @@
+{
+  "id": "ch_op_qiao_ba",
+  "work_id": "wk_hai_zei_wang",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFJ",
+    "distribution": {
+      "ENFJ": 3,
+      "ISFX": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 2,
+      "6": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "持续以同伴为中心行动，需要外部认可才释怀",
+          "facts": [
+            "f2",
+            "f4",
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "以希鲁鲁克之梦为驱动，研修与研发均面向未来可能性",
+          "facts": [
+            "f1",
+            "f3",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "每条行为皆由情感动机驱动：报恩、守护、自责、共情",
+          "facts": [
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+            "f6",
+            "f7",
+            "f8",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确遗志目标，果断决断加入一伙，系统研修而非随性",
+          "facts": [
+            "f1",
+            "f2",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "核心驱动为被需要与守护他人，辅以对自我不足的强烈自责",
+        "facts": [
+          "f3",
+          "f4",
+          "f5",
+          "f7",
+          "f8",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动加入群体、闯入作战、从人际连接中获取确认",
+          "facts": [
+            "f2",
+            "f4",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "由抽象理想驱动：继承遗志、追求治百病的可能性",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "所有行动由情感与同理心驱动，需他人认可才释怀",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "持续设定目标并坚持执行：学医、研修、研究治疗",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心恐惧是被排斥无归属，靠忠诚与群体确认安全感",
+        "facts": [
+          "f1",
+          "f2",
+          "f7",
+          "f5"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "核心动力是被认可与融入群体",
+          "facts": [
+            "f2",
+            "f5",
+            "f7"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注理想可能性而非当下细节",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策核心是关怀同伴与情感回应",
+          "facts": [
+            "f3",
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "学医-研修-研究呈系统规划路径",
+          "facts": [
+            "f1",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 1,
+        "why": "渴望被需要、为同伴牺牲、追求正义",
+        "facts": [
+          "f2",
+          "f3",
+          "f5",
+          "f9"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFX",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "害羞内向，被排斥后独自学医，非主动社交",
+          "facts": [
+            "f1"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "注重具体药学研究和治疗细节",
+          "facts": [
+            "f8",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "为保护同伴牺牲，因自责和道谢强烈释怀",
+          "facts": [
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "无明显计划或随意生活方式的事实支撑",
+          "facts": []
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚同伴，恐惧被弃，同时研究药学求安全",
+        "facts": [
+          "f1",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,142 @@
+{
+  "id": "wk_zootopia",
+  "title": "疯狂动物城",
+  "media_type": "film",
+  "notes": [
+    "条目范围含《疯狂动物城 2》新角色，中文官方译名待核"
+  ],
+  "characters": [
+    {
+      "id": "ch_zootopia_zhudi_huopusi",
+      "name": "朱迪·霍普斯",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zootopia_nike_wang_er_de",
+      "name": "尼克·王尔德",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zootopia_niu_juzhang",
+      "name": "牛局长",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zootopia_benjieming_bao_jingguan",
+      "name": "本杰明·豹警官",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zootopia_shandian",
+      "name": "闪电",
+      "aliases": [
+        "树懒"
+      ],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zootopia_yang_fushizhang",
+      "name": "羊副市长",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zootopia_shi_shizhang",
+      "name": "狮市长",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zootopia_da_xiansheng",
+      "name": "大先生",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zootopia_fennike",
+      "name": "芬尼克",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zootopia_xiaqiyang",
+      "name": "夏奇羊",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_zootopia_zhudi_huopusi",
+      "b": "ch_zootopia_nike_wang_er_de",
+      "relation": [
+        "partners",
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": "搭档（官，全民 CP）"
+    },
+    {
+      "a": "ch_zootopia_nike_wang_er_de",
+      "b": "ch_zootopia_fennike",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "老搭档（官）"
+    },
+    {
+      "a": "ch_zootopia_zhudi_huopusi",
+      "b": "ch_zootopia_niu_juzhang",
+      "relation": [
+        "master_servant"
+      ],
+      "canonicity": "canon",
+      "note": "（官）"
+    },
+    {
+      "a": "ch_zootopia_zhudi_huopusi",
+      "b": "ch_zootopia_yang_fushizhang",
+      "relation": [
+        "frenemies",
+        "betrayal"
+      ],
+      "canonicity": "canon",
+      "note": "（官）"
+    },
+    {
+      "a": "ch_zootopia_nike_wang_er_de",
+      "b": "ch_zootopia_shandian",
+      "relation": [
+        "soulmates"
+      ],
+      "canonicity": "canon",
+      "note": "（官）"
+    },
+    {
+      "a": "ch_zootopia_zhudi_huopusi",
+      "b": "ch_zootopia_benjieming_bao_jingguan",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "（官）"
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

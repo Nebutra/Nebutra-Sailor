@@ -1,0 +1,228 @@
+{
+  "id": "ch_bxq_liu_ying",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ENFP",
+    "distribution": {
+      "ENFX": 1,
+      "ENFP": 3
+    }
+  },
+  "enneagram": {
+    "seed": 4,
+    "distribution": {
+      "4": 4
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFX",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动求助、坦白身份、共享情报，社交发起性强",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追寻生存意义与隐藏真相，超越表层现实",
+          "facts": [
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "优先掩护他人、坦白脆弱、助众人醒来，以价值驱动决策",
+          "facts": [
+            "f3",
+            "f5",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "X",
+          "why": "f4示灵活绕行(P)，f9/f10示目标明确(J)，证据矛盾",
+          "facts": [
+            "f4",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "以独特身份(萨姆)与濒死体验赋予存在意义，渴望被看见真实自我",
+        "facts": [
+          "f5",
+          "f6",
+          "f8"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动求助、与人共享情报，社交发起性强",
+          "facts": [
+            "f1",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追寻存在意义与梦境真相，超越表象",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "优先掩护他人、为众人着想，决策以关系为导向",
+          "facts": [
+            "f3",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "绕行躲避、即时应变，探索式而非计划式",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "核心动机为寻找存在意义与身份认同，辅以调查真相",
+        "facts": [
+          "f6",
+          "f5",
+          "f8",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动求助、共享情报、坦白身份，均向外表达",
+          "facts": [
+            "f1",
+            "f8",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追求存在意义与深层真相，反思幻象本质",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "优先掩护他人、担心连累、关注众人福祉",
+          "facts": [
+            "f3",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "即兴躲避、开放探索梦境，非计划驱动",
+          "facts": [
+            "f2",
+            "f4",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "核心动机是真实存在与意义，拒绝虚假幻象",
+        "facts": [
+          "f5",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ENFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动求助，优先掩护他人，共享情报",
+          "facts": [
+            "f1",
+            "f3",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追寻生存意义，拒绝虚幻秩序",
+          "facts": [
+            "f6",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "担心连累他人，坦诚相告",
+          "facts": [
+            "f3",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "选择绕行躲避而非硬闯，灵活应对",
+          "facts": [
+            "f4"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": null,
+        "why": "身患绝症仍追寻意义，拒绝虚假美梦",
+        "facts": [
+          "f5",
+          "f6",
+          "f10"
+        ]
+      },
+      "confidence": 0.9
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,237 @@
+{
+  "id": "wk_benghuai_xingqiong_tiedao",
+  "title": "崩坏：星穹铁道",
+  "media_type": "game",
+  "notes": [
+    "丹恒在关系对中以「饮月」别名出现",
+    "流萤×开拓者标注为官/暧昧",
+    "砂金×真理医生标注为官+同且热度极高"
+  ],
+  "characters": [
+    {
+      "id": "ch_bxq_kaituozhe",
+      "name": "开拓者",
+      "aliases": [
+        "星",
+        "穹"
+      ],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_bxq_san_yue_qi",
+      "name": "三月七",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_bxq_dan_heng",
+      "name": "丹恒",
+      "aliases": [
+        "饮月"
+      ],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_bxq_ji_zi",
+      "name": "姬子",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_bxq_wa_er_te",
+      "name": "瓦尔特",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_bxq_jing_yuan",
+      "name": "景元",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_bxq_ren",
+      "name": "刃",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_bxq_ka_fu_ka",
+      "name": "卡芙卡",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_bxq_yin_lang",
+      "name": "银狼",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_bxq_fu_xuan",
+      "name": "符玄",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_bxq_jing_liu",
+      "name": "镜流",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_bxq_huang_quan",
+      "name": "黄泉",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_bxq_liu_ying",
+      "name": "流萤",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_bxq_sha_jin",
+      "name": "砂金",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_bxq_zhen_li_yi_sheng",
+      "name": "真理医生",
+      "aliases": [
+        "拉帝奥"
+      ],
+      "forms": [],
+      "age_band": "adult"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_bxq_san_yue_qi",
+      "b": "ch_bxq_dan_heng",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "列车同伴"
+    },
+    {
+      "a": "ch_bxq_san_yue_qi",
+      "b": "ch_bxq_kaituozhe",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_bxq_ji_zi",
+      "b": "ch_bxq_wa_er_te",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "列车长辈"
+    },
+    {
+      "a": "ch_bxq_jing_yuan",
+      "b": "ch_bxq_ren",
+      "relation": [
+        "betrayal"
+      ],
+      "canonicity": "canon",
+      "note": "云上五骁旧友"
+    },
+    {
+      "a": "ch_bxq_ren",
+      "b": "ch_bxq_dan_heng",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": "宿怨"
+    },
+    {
+      "a": "ch_bxq_jing_yuan",
+      "b": "ch_bxq_fu_xuan",
+      "relation": [
+        "master_servant"
+      ],
+      "canonicity": "canon",
+      "note": "将军与太卜"
+    },
+    {
+      "a": "ch_bxq_jing_liu",
+      "b": "ch_bxq_jing_yuan",
+      "relation": [
+        "mentor"
+      ],
+      "canonicity": "canon",
+      "note": "师徒"
+    },
+    {
+      "a": "ch_bxq_ka_fu_ka",
+      "b": "ch_bxq_yin_lang",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": "星核猎手"
+    },
+    {
+      "a": "ch_bxq_ka_fu_ka",
+      "b": "ch_bxq_ren",
+      "relation": [
+        "partners"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_bxq_sha_jin",
+      "b": "ch_bxq_zhen_li_yi_sheng",
+      "relation": [
+        "frenemies"
+      ],
+      "canonicity": "canon_fandom",
+      "note": "赌徒与学者，官+同，热度极高"
+    },
+    {
+      "a": "ch_bxq_liu_ying",
+      "b": "ch_bxq_kaituozhe",
+      "relation": [
+        "lovers",
+        "ambiguous"
+      ],
+      "canonicity": "canon",
+      "note": "官 / 暧昧"
+    },
+    {
+      "a": "ch_bxq_huang_quan",
+      "b": "ch_bxq_kaituozhe",
+      "relation": [
+        "soulmates"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

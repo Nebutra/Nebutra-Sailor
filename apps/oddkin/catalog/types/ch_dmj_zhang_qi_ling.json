@@ -1,0 +1,236 @@
+{
+  "id": "ch_dmj_zhang_qi_ling",
+  "work_id": "wk_dao_mu_bi_ji",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISTJ": 2,
+      "ISFJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": 6,
+    "distribution": {
+      "1": 1,
+      "6": 3
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自守门、殿后探路，不依赖群体能量",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以身手和经验即时应对，行动务实",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "决策核心为保护在乎之人，非利益计算",
+          "facts": [
+            "f3",
+            "f6",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确，冷静追查线索，使命驱动",
+          "facts": [
+            "f4",
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "极度忠诚、承担风险、沉默守护，6w5式责任型",
+        "facts": [
+          "f2",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自守门、把风险留给自己、不依赖社交",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "凭经验护人、遇险先探路殿后，实干应对",
+          "facts": [
+            "f1",
+            "f10",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "所有关键决策驱动力是保护特定人、自我牺牲",
+          "facts": [
+            "f3",
+            "f6",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确使命感、定下十年之约、决断果断",
+          "facts": [
+            "f5",
+            "f7",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "忠诚守护同伴、独自承担风险、冷静内省不表露",
+        "facts": [
+          "f1",
+          "f2",
+          "f6",
+          "f7",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "独自守门、沉默承担，不主动社交",
+          "facts": [
+            "f6",
+            "f7",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以身手和经验应对，即时探路殿后",
+          "facts": [
+            "f1",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "冷静判断最优方案，不表露情感",
+          "facts": [
+            "f4",
+            "f6"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、果断执行、有使命感",
+          "facts": [
+            "f5",
+            "f6"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "使命感驱动自我牺牲，沉默履行责任",
+        "facts": [
+          "f5",
+          "f6",
+          "f7"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ISFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "沉默独行，多次单独断后或守门，无社交需求。",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "依赖身体经验应对眼前危险，注重具体保护行为。",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "自我牺牲保护同伴，决定基于情感联结而非纯理性。",
+          "facts": [
+            "f6",
+            "f7",
+            "f3"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "做出守门十年等长期承诺并坚定执行，目标明确。",
+          "facts": [
+            "f6",
+            "f7",
+            "f5"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "持续忠诚保护特定同伴，并冷静孤身追寻使命。",
+        "facts": [
+          "f6",
+          "f7",
+          "f3",
+          "f4"
+        ]
+      },
+      "confidence": 0.85
+    }
+  ],
+  "seed_weight_votes": 3
+}

@@ -1,0 +1,234 @@
+{
+  "id": "ch_bxq_ren",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISTJ": 1,
+      "INFJ": 2,
+      "XXFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 1,
+      "4": 1,
+      "8": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "核心驱动力为内在旧债执念，非社交导向",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "执念锚定具体过去事件与身体感知",
+          "facts": [
+            "f1",
+            "f2",
+            "f5",
+            "f6"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "行动冷硬直接，怒意可压制服从规则",
+          "facts": [
+            "f4",
+            "f5",
+            "f7",
+            "f8"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "锁定目标步步紧逼，接受剧本与约束",
+          "facts": [
+            "f3",
+            "f4",
+            "f7",
+            "f8"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": 9,
+        "why": "以不可摧毁之身行清算，索死为终极自主",
+        "facts": [
+          "f2",
+          "f6",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "行动由内在执念驱动，非社交需求",
+          "facts": [
+            "f4",
+            "f5",
+            "f9"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "关注清算的意义与死亡本质，非感官细节",
+          "facts": [
+            "f2",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心驱动为愧疚、愤怒等深层情感而非逻辑",
+          "facts": [
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确、步步紧逼、不达目的不罢休",
+          "facts": [
+            "f4",
+            "f7",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": 9,
+        "why": "执念于清算旧债、求死赎罪，强烈道德义务感",
+        "facts": [
+          "f5",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.62
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INFJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "世界围绕个人诅咒与旧债展开，社交仅为手段",
+          "facts": [
+            "f2",
+            "f9",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "被抽象的因果、旧债、死亡意义驱动，非感官当下",
+          "facts": [
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "核心动力是仇恨、愧疚与求死等情感执念",
+          "facts": [
+            "f4",
+            "f5",
+            "f9",
+            "f10"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标明确（清算/了结），接受外部框架约束",
+          "facts": [
+            "f3",
+            "f4",
+            "f8",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 5,
+        "why": "独特诅咒身份、自我毁灭求死、情感执念驱动清算",
+        "facts": [
+          "f2",
+          "f5",
+          "f9",
+          "f10"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "XXFJ",
+      "letters": {
+        "EI": {
+          "pick": "X",
+          "why": "无社交偏好相关事实",
+          "facts": []
+        },
+        "SN": {
+          "pick": "X",
+          "why": "无明确关注细节或模式的事实",
+          "facts": []
+        },
+        "TF": {
+          "pick": "F",
+          "why": "逼问旧债、索求死亡显示情感驱动",
+          "facts": [
+            "f5",
+            "f9"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有明确清算目标，行动果断",
+          "facts": [
+            "f4",
+            "f5",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 8,
+        "wing": null,
+        "why": "执着复仇和死亡，攻击性且直面冲突",
+        "facts": [
+          "f5",
+          "f6",
+          "f9"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

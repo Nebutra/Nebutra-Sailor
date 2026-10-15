@@ -1,0 +1,268 @@
+{
+  "id": "wk_zhenhuan_zhuan",
+  "title": "甄嬛传",
+  "media_type": "tv_cn",
+  "notes": [
+    "皇帝（雍正）按剧中角色处理，不作为历史人物",
+    "关系对提到但角色列表未列的颂芝、剪秋已补入角色",
+    "条目中另可补角色未纳入"
+  ],
+  "characters": [
+    {
+      "id": "ch_zhz_zhenhuan",
+      "name": "甄嬛",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_huangdi",
+      "name": "皇帝",
+      "aliases": [
+        "雍正"
+      ],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_huanghou_yixiu",
+      "name": "皇后宜修",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_huafei_nianshilan",
+      "name": "华妃年世兰",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_shenmeizhuang",
+      "name": "沈眉庄",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_anlingrong",
+      "name": "安陵容",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_guojunwang_yunli",
+      "name": "果郡王允礼",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_wenshichu",
+      "name": "温实初",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_cuijinxi",
+      "name": "崔槿汐",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_supeisheng",
+      "name": "苏培盛",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_taihou",
+      "name": "太后",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_duanfei",
+      "name": "端妃",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_yelanyi",
+      "name": "叶澜依",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_huanbi",
+      "name": "浣碧",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_zhz_caoguiren",
+      "name": "曹贵人",
+      "aliases": [],
+      "forms": [],
+      "age_band": "adult"
+    },
+    {
+      "id": "ch_zhz_songzhi",
+      "name": "颂芝",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    },
+    {
+      "id": "ch_zhz_jianqiu",
+      "name": "剪秋",
+      "aliases": [],
+      "forms": [],
+      "age_band": "unknown"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ch_zhz_zhenhuan",
+      "b": "ch_zhz_shenmeizhuang",
+      "relation": [
+        "besties"
+      ],
+      "canonicity": "canon",
+      "note": "一生闺蜜"
+    },
+    {
+      "a": "ch_zhz_zhenhuan",
+      "b": "ch_zhz_anlingrong",
+      "relation": [
+        "besties",
+        "betrayal"
+      ],
+      "canonicity": "canon",
+      "note": "姐妹反目（官，该剧最具代表性的关系对）"
+    },
+    {
+      "a": "ch_zhz_zhenhuan",
+      "b": "ch_zhz_huafei_nianshilan",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_zhz_zhenhuan",
+      "b": "ch_zhz_huanghou_yixiu",
+      "relation": [
+        "nemesis"
+      ],
+      "canonicity": "canon",
+      "note": "终极对手"
+    },
+    {
+      "a": "ch_zhz_zhenhuan",
+      "b": "ch_zhz_guojunwang_yunli",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_zhz_zhenhuan",
+      "b": "ch_zhz_huangdi",
+      "relation": [
+        "lovers",
+        "betrayal"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_zhz_zhenhuan",
+      "b": "ch_zhz_cuijinxi",
+      "relation": [
+        "master_servant"
+      ],
+      "canonicity": "canon",
+      "note": "主仆与军师"
+    },
+    {
+      "a": "ch_zhz_huafei_nianshilan",
+      "b": "ch_zhz_songzhi",
+      "relation": [
+        "master_servant"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_zhz_huanghou_yixiu",
+      "b": "ch_zhz_jianqiu",
+      "relation": [
+        "master_servant"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_zhz_huafei_nianshilan",
+      "b": "ch_zhz_caoguiren",
+      "relation": [
+        "master_servant",
+        "frenemies"
+      ],
+      "canonicity": "canon",
+      "note": "谋士"
+    },
+    {
+      "a": "ch_zhz_shenmeizhuang",
+      "b": "ch_zhz_wenshichu",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_zhz_cuijinxi",
+      "b": "ch_zhz_supeisheng",
+      "relation": [
+        "lovers"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    },
+    {
+      "a": "ch_zhz_zhenhuan",
+      "b": "ch_zhz_huanbi",
+      "relation": [
+        "family",
+        "betrayal"
+      ],
+      "canonicity": "canon",
+      "note": "姐妹"
+    },
+    {
+      "a": "ch_zhz_huafei_nianshilan",
+      "b": "ch_zhz_huangdi",
+      "relation": [
+        "lovers",
+        "betrayal"
+      ],
+      "canonicity": "canon",
+      "note": ""
+    }
+  ],
+  "source": "research/06 §2",
+  "extracted_by": "qwen3.8-max"
+}

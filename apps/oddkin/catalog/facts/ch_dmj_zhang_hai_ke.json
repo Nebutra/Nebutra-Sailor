@@ -1,0 +1,10 @@
+{
+  "id": "ch_dmj_zhang_hai_ke",
+  "work_id": "wk_dao_mu_bi_ji",
+  "name": "张海客",
+  "summary": "按规则不编造：我目前无法仅凭明确原作内容确认张海客足以概括的十项事实。",
+  "facts": [],
+  "dropped": [],
+  "writer": "qwen3.8-max",
+  "judge": "deepseek-v4-pro"
+}

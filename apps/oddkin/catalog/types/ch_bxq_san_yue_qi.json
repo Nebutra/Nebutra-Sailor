@@ -1,0 +1,233 @@
+{
+  "id": "ch_bxq_san_yue_qi",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "seeded",
+  "mbti": {
+    "seed": "ESFP",
+    "distribution": {
+      "ESFP": 3,
+      "ESFJ": 1
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "2": 1,
+      "4": 1,
+      "7": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "初遇即主动拍照社交，主动与陌生人交流",
+          "facts": [
+            "f1",
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以具象照片锚定记忆，关注当下真实处境",
+          "facts": [
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "关系优先，支持同伴、关怀弱势者",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随性拍照、跟随队伍深入、不预设退缩",
+          "facts": [
+            "f1",
+            "f4",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 2,
+        "why": "用拍照记录当下、主动投入新体验，同时以温暖陪伴维系关系",
+        "facts": [
+          "f1",
+          "f2",
+          "f3",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动拍照、主动交流、主动参与，社交驱动明显",
+          "facts": [
+            "f1",
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以照片记录当下、选择真实而非虚幻，重具象体验",
+          "facts": [
+            "f1",
+            "f2",
+            "f10"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "关心弱势居民、忠于同伴、以情义维系关系",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随队深入调查、灵活应变，未见预设计划",
+          "facts": [
+            "f4",
+            "f8",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 7,
+        "wing": 6,
+        "why": "好奇冒险、逃避停滞、以行动和同伴对抗虚无",
+        "facts": [
+          "f2",
+          "f8",
+          "f10"
+        ]
+      },
+      "confidence": 0.68
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ESFP",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动拍照、主动交流、主动参与，社交能量外放",
+          "facts": [
+            "f1",
+            "f3",
+            "f8"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "以具体照片构建记忆与身份，依赖感官记录",
+          "facts": [
+            "f1",
+            "f2"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "关怀弱势、基于情感忠诚支持同伴",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "跟随同伴深入、随性记录当下，非预先规划",
+          "facts": [
+            "f4",
+            "f9",
+            "f1"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 4,
+        "wing": 3,
+        "why": "核心焦虑为身份缺失，以照片与关系建构自我认同",
+        "facts": [
+          "f2",
+          "f1",
+          "f6"
+        ]
+      },
+      "confidence": 0.72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "ESFJ",
+      "letters": {
+        "EI": {
+          "pick": "E",
+          "why": "主动拍照和与陌生人交流，表现出外向倾向。",
+          "facts": [
+            "f1",
+            "f3"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "用照片记录具体记忆，并关注居民实际处境。",
+          "facts": [
+            "f2",
+            "f3"
+          ]
+        },
+        "TF": {
+          "pick": "F",
+          "why": "关心弱势群体感受，并重视同伴之间的情感支持。",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "P",
+          "why": "随团队灵活调整计划，对新奇体验保持开放。",
+          "facts": [
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 2,
+        "wing": 3,
+        "why": "主动照顾他人并建立亲密同伴关系，表现助人特质。",
+        "facts": [
+          "f3",
+          "f6"
+        ]
+      },
+      "confidence": 0.7
+    }
+  ],
+  "seed_weight_votes": 3
+}

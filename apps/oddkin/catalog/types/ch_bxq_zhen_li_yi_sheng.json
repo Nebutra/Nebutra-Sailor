@@ -1,0 +1,241 @@
+{
+  "id": "ch_bxq_zhen_li_yi_sheng",
+  "work_id": "wk_benghuai_xingqiong_tiedao",
+  "status": "contested",
+  "mbti": {
+    "seed": null,
+    "distribution": {
+      "ISTJ": 2,
+      "INTJ": 2
+    }
+  },
+  "enneagram": {
+    "seed": null,
+    "distribution": {
+      "1": 1,
+      "5": 1,
+      "6": 2
+    }
+  },
+  "samples": [
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "观察优先、幕后引导、独立验证",
+          "facts": [
+            "f1",
+            "f5",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "重证据、记录、具体规则与诱因",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "理性计算、反对情绪化、冷静评估",
+          "facts": [
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "有流程有目标、提供方案、推动终结",
+          "facts": [
+            "f2",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心模式为怀疑→独立验证→确认安全",
+        "facts": [
+          "f1",
+          "f4",
+          "f5",
+          "f7"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "ISTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "核心模式为独立观察与验证，社交为工具性",
+          "facts": [
+            "f1",
+            "f2",
+            "f4",
+            "f5"
+          ]
+        },
+        "SN": {
+          "pick": "S",
+          "why": "反复强调证据、记录、验证，拒绝先于观察的猜测",
+          "facts": [
+            "f1",
+            "f2",
+            "f5"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "几乎所有决策以逻辑和功利为准，明确反对情绪化",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "目标导向、追求确定性、果断给出方案并承担风险",
+          "facts": [
+            "f4",
+            "f6",
+            "f9",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 6,
+        "wing": 5,
+        "why": "核心行为是怀疑权威、独立求证、寻求安全与确定性",
+        "facts": [
+          "f5",
+          "f3",
+          "f7",
+          "f4"
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "model": "qwen3.8-flash",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "观察记录先于行动，众人慌乱时仍内省追规则",
+          "facts": [
+            "f1",
+            "f2",
+            "f4"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追查死亡规则、庆典背后操控，重系统模式",
+          "facts": [
+            "f4",
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "以证据推理决策，反对情绪化对抗，策略性合作",
+          "facts": [
+            "f3",
+            "f6",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "要求验证闭环，提供方案后留选择，终局果断承担",
+          "facts": [
+            "f5",
+            "f6",
+            "f10"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 1,
+        "wing": null,
+        "why": "拒绝单方面解释，坚持独立验证与真相，对抗虚假",
+        "facts": [
+          "f5",
+          "f9",
+          "f4"
+        ]
+      },
+      "confidence": 0.78
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mbti": "INTJ",
+      "letters": {
+        "EI": {
+          "pick": "I",
+          "why": "倾向观察、记录与独立推理，而非主导社交",
+          "facts": [
+            "f1",
+            "f2",
+            "f6"
+          ]
+        },
+        "SN": {
+          "pick": "N",
+          "why": "追查梦境规则、幕后操控，关注隐藏的模式与诱因",
+          "facts": [
+            "f4",
+            "f5",
+            "f8"
+          ]
+        },
+        "TF": {
+          "pick": "T",
+          "why": "始终以逻辑、证据和效率为优先，避免情绪化决策",
+          "facts": [
+            "f1",
+            "f3",
+            "f5",
+            "f7"
+          ]
+        },
+        "JP": {
+          "pick": "J",
+          "why": "要求先观察再行动，坚持按规则追查并最终导向决断",
+          "facts": [
+            "f1",
+            "f4",
+            "f9"
+          ]
+        }
+      },
+      "enneagram": {
+        "type": 5,
+        "wing": 6,
+        "why": "高度理性、渴求独立验证与全面掌握规则，具调查者特质",
+        "facts": [
+          "f2",
+          "f4",
+          "f5",
+          "f8"
+        ]
+      },
+      "confidence": 0.8
+    }
+  ],
+  "seed_weight_votes": 3
+}
