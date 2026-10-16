@@ -78,7 +78,9 @@ const home = process.env.NEBUTRA_PREVIEW_DB_DIR
   : join(root, ".nebutra", "pglite");
 const dataDir = (explicitPreview && dataDirFromUrl(rawUrl)) || join(home, "data");
 const stateDir = explicitPreview && dataDirFromUrl(rawUrl) ? `${dataDir}.state` : home;
-const port = Number(flag("port") ?? process.env.NEBUTRA_PREVIEW_DB_PORT ?? DEFAULT_PORT);
+/** A port the caller named (flag or env) is a contract; the default may move. */
+const portIsExplicit = flag("port") !== undefined || Boolean(process.env.NEBUTRA_PREVIEW_DB_PORT);
+let port = Number(flag("port") ?? process.env.NEBUTRA_PREVIEW_DB_PORT ?? DEFAULT_PORT);
 const appRole = process.env.APP_DB_ROLE || "app_user";
 if (!/^[a-z_][a-z0-9_]*$/.test(appRole)) {
   warn(`APP_DB_ROLE=${JSON.stringify(appRole)} is not a bare SQL identifier`);
@@ -220,6 +222,22 @@ function printCredentials() {
 
 // ── serve ───────────────────────────────────────────────────────────────────
 
+const stampFile = () => join(stateDir, "deployed.sha256");
+
+/**
+ * The data directory of a first start that never finished — the schema was
+ * never deployed into it (no stamp), yet files are there: the process was
+ * killed or failed during PGlite's initdb or the first migration. Nothing in
+ * it can be someone's data, and PGlite may not open it again, so it goes.
+ */
+function discardUnfinishedFirstStart() {
+  if (existsSync(stampFile()) || !existsSync(dataDir)) return false;
+  if (readdirSync(dataDir).length === 0) return false;
+  rmSync(dataDir, { recursive: true, force: true });
+  say(`discarded an unfinished first start in ${dataDir}; building it again`);
+  return true;
+}
+
 async function openEngine() {
   const [{ PGlite }, { vector }, { uuid_ossp }, { createWireServer }] = await Promise.all([
     import("@electric-sql/pglite"),
@@ -227,8 +245,17 @@ async function openEngine() {
     import("@electric-sql/pglite/contrib/uuid_ossp"),
     import("./preview/wire.mjs"),
   ]);
+  discardUnfinishedFirstStart();
   mkdirSync(dataDir, { recursive: true });
-  const db = await PGlite.create({ dataDir, extensions: { vector, uuid_ossp } });
+  let db;
+  try {
+    db = await PGlite.create({ dataDir, extensions: { vector, uuid_ossp } });
+  } catch (error) {
+    throw new Error(
+      `PGlite could not open ${dataDir} (${error?.message ?? error}). ` +
+        "If it holds nothing you need, `pnpm db:preview reset` starts it fresh.",
+    );
+  }
   return { db, createWireServer };
 }
 
@@ -244,9 +271,8 @@ async function bootstrap(db, wire) {
     `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${appRole}') THEN CREATE ROLE ${appRole} NOLOGIN; END IF; END $$;`,
   );
 
-  const stampFile = join(stateDir, "deployed.sha256");
   const stamp = schemaStamp();
-  if (existsSync(stampFile) && readFileSync(stampFile, "utf8").trim() === stamp) return false;
+  if (existsSync(stampFile()) && readFileSync(stampFile(), "utf8").trim() === stamp) return false;
 
   const privatePort = await wire.listen(0);
   const url = previewUrl(privatePort);
@@ -271,7 +297,7 @@ async function bootstrap(db, wire) {
   });
   if (code !== 0) throw new Error(`db:deploy failed against the preview database (exit ${code})`);
   mkdirSync(stateDir, { recursive: true });
-  writeFileSync(stampFile, `${stamp}\n`);
+  writeFileSync(stampFile(), `${stamp}\n`);
   return true;
 }
 
@@ -284,7 +310,8 @@ async function serve() {
   if (existsSync(lockFile)) {
     const held = JSON.parse(readFileSync(lockFile, "utf8"));
     if (held.pid !== process.pid && pidAlive(held.pid)) {
-      if (held.port === port && (await portOpen(port))) {
+      if ((held.port === port || !portIsExplicit) && (await portOpen(held.port))) {
+        port = held.port;
         say(`already running (pid ${held.pid}) at ${previewUrl()}`);
         if (flag("run")) process.exit(await runChild(String(flag("run"))));
         return;
@@ -294,14 +321,29 @@ async function serve() {
     }
   }
   if (await portOpen(port)) {
-    warn(`port ${port} is taken by another program; set NEBUTRA_PREVIEW_DB_PORT`);
-    process.exit(1);
+    if (portIsExplicit) {
+      warn(`port ${port} is taken by another program; set NEBUTRA_PREVIEW_DB_PORT`);
+      process.exit(1);
+    }
+    // The default port belongs to someone else: take the next free one. The
+    // lock file records it, and `preview-db.mjs env` reads it from there.
+    const taken = port;
+    while (await portOpen(port)) port += 1;
+    say(`port ${taken} is taken by another program; using ${port}`);
   }
 
   const started = Date.now();
   mkdirSync(stateDir, { recursive: true });
   writeFileSync(lockFile, JSON.stringify({ pid: process.pid, port }));
-  const { db, createWireServer } = await openEngine();
+  let engine;
+  try {
+    engine = await openEngine();
+  } catch (error) {
+    rmSync(lockFile, { force: true });
+    warn(error.message);
+    process.exit(1);
+  }
+  const { db, createWireServer } = engine;
   let idleTimer;
   const idleExit = flag("idle-exit") ? Number(flag("idle-exit")) : 0;
   const wire = createWireServer(db, {
@@ -345,6 +387,15 @@ async function serve() {
     if (idleExit) idleTimer = setTimeout(() => shutdown(0), idleExit);
   } catch (error) {
     warn(error.message);
+    const firstStart = !existsSync(stampFile());
+    await wire.close().catch(() => undefined);
+    await db.close().catch(() => undefined);
+    if (firstStart) {
+      // Nothing was ever deployed here: leave no half-built directory behind
+      // for the next start to trip over.
+      rmSync(dataDir, { recursive: true, force: true });
+      warn(`removed the unfinished database in ${dataDir}; the next start builds it again`);
+    }
     await shutdown(1);
     return;
   }
@@ -373,6 +424,16 @@ function runChild(cmd) {
 }
 
 // ── other commands ──────────────────────────────────────────────────────────
+
+/** The port this project's running preview database listens on, from its lock file. */
+function runningPort() {
+  try {
+    const held = JSON.parse(readFileSync(join(stateDir, "server.json"), "utf8"));
+    return pidAlive(held.pid) ? held.port : null;
+  } catch {
+    return null;
+  }
+}
 
 async function seedCommand() {
   if (realUrl) {
@@ -430,11 +491,14 @@ switch (command) {
   case "reset":
     await reset();
     break;
-  case "env":
+  case "env": {
+    // The running server's port when there is one: it may have moved off the default.
+    const live = runningPort() ?? port;
     process.stdout.write(
-      `DATABASE_URL=${previewUrl()}\nDIRECT_URL=${previewUrl()}\nAPP_DB_ROLE=${appRole}\n`,
+      `DATABASE_URL=${previewUrl(live)}\nDIRECT_URL=${previewUrl(live)}\nAPP_DB_ROLE=${appRole}\n`,
     );
     break;
+  }
   default:
     warn(
       "usage: preview-db.mjs [serve|seed|reset|env] [--run <cmd>] [--port <n>] [--idle-exit <ms>] [--no-seed]",

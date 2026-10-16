@@ -173,10 +173,26 @@ function stampPath(pkg: WorkspacePackage): string {
   return path.join(pkg.dir, "node_modules", ".cache", STAMP);
 }
 
-/** Built after its sources last changed — by this script, or (dist/) by the full build. */
-function isFresh(pkg: WorkspacePackage): boolean {
+/** The package publishes from dist/ (its manifest points there). */
+function exportsDist(pkg: WorkspacePackage): boolean {
+  try {
+    return /["'](?:\.\/)?dist\//.test(fs.readFileSync(path.join(pkg.dir, "package.json"), "utf8"));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Built after its sources last changed — by this script, or (dist/) by the
+ * full build. A stamp does not outlive its output: when a package that
+ * publishes from dist/ has none (a clean, a full build that failed halfway,
+ * another tool wiping it), it is stale whatever the stamp says — otherwise the
+ * preview would start against a package with nothing to import.
+ */
+export function isFresh(pkg: WorkspacePackage): boolean {
   const stamp = stampPath(pkg);
   const dist = path.join(pkg.dir, "dist");
+  if (exportsDist(pkg) && !fs.existsSync(dist)) return false;
   let builtAt: number;
   if (fs.existsSync(stamp)) builtAt = fs.statSync(stamp).mtimeMs;
   else if (fs.existsSync(dist)) builtAt = fs.statSync(dist).mtimeMs;
@@ -184,7 +200,7 @@ function isFresh(pkg: WorkspacePackage): boolean {
   return newestMtime(pkg.dir, builtAt) <= builtAt;
 }
 
-function markBuilt(pkg: WorkspacePackage): void {
+export function markBuilt(pkg: WorkspacePackage): void {
   const stamp = stampPath(pkg);
   fs.mkdirSync(path.dirname(stamp), { recursive: true });
   fs.writeFileSync(stamp, "");

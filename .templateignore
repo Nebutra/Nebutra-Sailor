@@ -53,15 +53,23 @@ apps/landing/src/__tests__/ui-governance.test.ts
 # below for the same reason (docs/architecture/2026-09-29-admin-into-web.md).
 # ---------------------------------------------------------------------------
 apps/web/src/app/(app)/admin/
-apps/web/src/app/(app)/billing/
 apps/web/src/app/(app)/analytics/
 apps/web/src/app/(app)/audit/
 apps/web/src/app/(app)/chat/
 apps/web/src/app/(app)/integrations/
 apps/web/src/app/(app)/tenants/
-apps/web/src/app/(app)/usage/
 apps/web/src/app/(app)/feature-flags/
 apps/web/src/app/demo/
+# Nebutra's own products inside the product app. The scaffold's sidebar
+# (app/providers/nav-items.for-template.ts) lists none of them; /billing and
+# /usage ship — they are the template's own account pages.
+apps/web/src/app/(app)/startup-os/
+apps/web/src/app/(app)/cofounder/
+apps/web/src/app/(app)/reel/
+apps/web/src/app/(app)/atelier/
+# The source repo's home-path rule (Startup OS / Connectors); the template's
+# variant sends sign-in to /welcome.
+apps/web/src/lib/__tests__/authenticated-home-path.test.ts
 # Platform control plane, folded in from apps/admin (see below) — same
 # Nebutra-instance-only status as the standalone app it replaces: a
 # hand-maintained Fleet of Nebutra's own products, a Supply domain wired to
@@ -75,8 +83,6 @@ backends/gateway/src/routes/admin/platform-guard.ts
 backends/gateway/src/routes/admin/platform-supply.ts
 backends/gateway/src/routes/admin/platform-supply.test.ts
 docs/architecture/2026-09-29-admin-into-web.md
-# Test that imports stripped billing journey-state.
-apps/web/src/lib/__tests__/saas-journey-state.test.ts
 # audit-remediation introspects landing source files that are partially
 # stripped — invariant only meaningful in the source repo.
 apps/web/src/lib/__tests__/audit-remediation.test.ts

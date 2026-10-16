@@ -62,7 +62,7 @@ Options: `--pm`, `--no-install`, `--no-git`, `--yes`, `--dry-run`, `--json`,
 
 ```bash
 cd my-app
-pnpm dev                  # site :3000 · app :3001/welcome · gateway :3002 — no keys, no Docker
+pnpm dev                  # site :3000 · app :3001/welcome (API at /api) — no keys, no Docker
 pnpm nebutra status       # what is live, what needs a key (--json for agents)
 ```
 

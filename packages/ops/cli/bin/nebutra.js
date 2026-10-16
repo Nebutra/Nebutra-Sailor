@@ -8,8 +8,9 @@
 //
 // Inside a Sailor workspace (a freshly scaffolded project, or this monorepo)
 // an unbuilt CLI builds itself once, so `pnpm nebutra status` answers right
-// after `create-sailor` instead of asking for a build step. The build writes
-// to stderr only: `--json` callers parse stdout. Anywhere else (a copied bin
+// after `create-sailor` instead of asking for a build step — without
+// rebuilding the packages a running `pnpm dev` serves (see buildOnce). The
+// build writes to stderr only: `--json` callers parse stdout. Anywhere else (a copied bin
 // with no workspace around it) it exits 1 with the build hint.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -33,19 +34,51 @@ function findWorkspaceRoot(from) {
 if (!existsSync(entry)) {
   const workspaceRoot = findWorkspaceRoot(resolve(binDir, "../.."));
   if (workspaceRoot && existsSync(resolve(workspaceRoot, "node_modules"))) {
-    process.stderr.write(
-      "nebutra: building the CLI and its workspace dependencies once (first run, ~1-2 min)…\n",
-    );
-    spawnSync(
-      "pnpm",
-      ["--config.verify-deps-before-run=false", "--filter", "nebutra...", "run", "build"],
-      {
-        cwd: workspaceRoot,
-        stdio: ["ignore", process.stderr, process.stderr],
-        shell: process.platform === "win32",
-      },
-    );
+    buildOnce(workspaceRoot);
   }
+}
+
+/**
+ * Build the CLI once, without touching anything a running `pnpm dev` reads.
+ *
+ * The CLI's workspace dependencies are prepared the way `pnpm dev` prepares
+ * them (scripts/dev/prebuild.ts): JavaScript only, without cleaning dist/, and
+ * only when their sources are newer than their last build. A full
+ * `pnpm --filter nebutra... build` rebuilt and wiped the dist/ of packages the
+ * preview's Next server was serving, so `pnpm nebutra status` broke a running
+ * `pnpm dev`. Then the CLI itself builds into its own dist/.
+ */
+function buildOnce(workspaceRoot) {
+  process.stderr.write("nebutra: building the CLI once (first run)…\n");
+  const out = { cwd: workspaceRoot, stdio: ["ignore", process.stderr, process.stderr] };
+  const prebuild = resolve(workspaceRoot, "scripts/dev/prebuild.ts");
+  const tsx = resolve(workspaceRoot, "node_modules/.bin/tsx");
+  const pnpm = (args) =>
+    spawnSync("pnpm", ["--config.verify-deps-before-run=false", ...args], {
+      ...out,
+      shell: process.platform === "win32",
+    });
+  if (existsSync(prebuild) && existsSync(tsx)) {
+    const script = [
+      `import(${JSON.stringify(pathToFileURL(prebuild).href)})`,
+      // prebuild.ts is CommonJS-transpiled under tsx --eval: its names may sit on .default.
+      "  .then((loaded) => {",
+      "    const { prebuildWorkspacePackages, readWorkspace } = loaded.readWorkspace ? loaded : loaded.default;",
+      `    const root = ${JSON.stringify(workspaceRoot)};`,
+      "    return prebuildWorkspacePackages({ root, workspace: readWorkspace(root), apps: ['nebutra'], env: process.env });",
+      "  })",
+      "  .catch((error) => { console.error(error); process.exit(1); });",
+    ].join("\n");
+    const deps = spawnSync(tsx, ["--eval", script], out);
+    if (deps.status !== 0) {
+      process.stderr.write("nebutra: preparing the CLI's workspace packages failed (see above).\n");
+      return;
+    }
+    pnpm(["--filter", "nebutra", "run", "build"]);
+    return;
+  }
+  // No preview tooling (an older project): the full build of the CLI's graph.
+  pnpm(["--filter", "nebutra...", "run", "build"]);
 }
 
 if (!existsSync(entry)) {

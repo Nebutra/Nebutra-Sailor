@@ -31,7 +31,9 @@ my-app/ contains only the reusable skeleton
 ## What gets stripped
 
 - **Marketing / legal** — landing marketing + legal routes and brand assets
-- **Dashboard business pages** — admin, billing, tenants, chat, feature-flags, …
+- **Nebutra's own product pages in the product app** — admin, tenants,
+  integrations, Startup OS, cofounder, reel, atelier, … (the sidebar comes from
+  `apps/web/src/app/providers/nav-items.for-template.ts`)
 - **Nebutra product apps** — `forge`, `router`, `pebble`, `typelens`, `design`,
   `admin`, `auth` (auth-center), `sleptons`, `studio`, `sailor-docs`
 - **Product backends / infra** — `backends/go`, `backends/rust`,
@@ -95,6 +97,9 @@ template consumer knows the target is absent by design, not by accident.
 
 - Every `packages/*` primitive (UI, tokens, queue, search, metering, vault, …)
 - Scaffold apps: `web`, `landing` (shell), `idp`, `mail-preview`, `storybook`,
+- The product app as production runs it — one runtime, Next.js (`apps/web`:
+  `dev` / `build` / `start` are Next) — with its own pages: `/welcome` (the
+  page `pnpm dev` opens on), `/usage`, `/billing`, `/settings`, developer tools
 - App shells: `layout.tsx`, `globals.css`, `package.json`, `next.config.ts`
 - Build config: `turbo.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`,
   `biome.json`

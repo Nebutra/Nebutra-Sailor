@@ -6,10 +6,17 @@
  * task at once, dev servers that started before the packages they import were
  * built, and a gateway that imported route directories the template strips.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { fastBuildCommand, packagesToBuild, readWorkspace } from "../../scripts/dev/prebuild";
+import {
+  fastBuildCommand,
+  isFresh,
+  markBuilt,
+  packagesToBuild,
+  readWorkspace,
+} from "../../scripts/dev/prebuild";
 
 const ROOT = path.resolve(__dirname, "../..");
 const read = (file: string) => readFileSync(path.join(ROOT, file), "utf8");
@@ -67,5 +74,44 @@ describe("pnpm dev — the local preview", () => {
         existsSync(path.join(ROOT, "backends/gateway/src/routes/product-routes.for-template.ts")),
       ).toBe(true);
     }
+  });
+
+  it("a build stamp does not outlive a wiped dist/", () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "prebuild-stamp-"));
+    try {
+      writeFileSync(
+        path.join(dir, "package.json"),
+        JSON.stringify({ name: "@x/pkg", main: "./dist/index.js" }),
+      );
+      mkdirSync(path.join(dir, "src"));
+      writeFileSync(path.join(dir, "src/index.ts"), "export {};\n");
+      mkdirSync(path.join(dir, "dist"));
+      const pkg = { name: "@x/pkg", dir, deps: [], buildScript: "tsup" };
+      markBuilt(pkg);
+      expect(isFresh(pkg)).toBe(true);
+      rmSync(path.join(dir, "dist"), { recursive: true });
+      expect(isFresh(pkg)).toBe(false);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("serves the API from the product app unless GATEWAY_MODE=external", () => {
+    const preview = read("scripts/dev/preview.ts");
+    expect(preview).toContain('env.GATEWAY_MODE === "external"');
+    expect(preview).toMatch(/app\.id !== "gateway" \|\| gatewayRunsAlone/);
+    expect(preview).toContain('readyPath: "/welcome"');
+    expect(preview).toContain("SAILOR_PREVIEW_CAPABILITIES");
+    expect(preview).not.toContain("VITE_");
+  });
+
+  it("pnpm nebutra builds itself without rebuilding what a running preview serves", () => {
+    const bin = read("packages/ops/cli/bin/nebutra.js");
+    // JavaScript-only, no-clean preparation of its dependencies, then the CLI alone.
+    expect(bin).toContain("scripts/dev/prebuild.ts");
+    expect(bin).toContain('["--filter", "nebutra", "run", "build"]');
+    // The whole-graph build stays only as the fallback for projects without the tooling.
+    const fallback = bin.indexOf('"nebutra...", "run", "build"');
+    expect(fallback).toBeGreaterThan(bin.indexOf("No preview tooling"));
   });
 });

@@ -5,7 +5,7 @@ import path from "node:path";
  * Next-steps cheat sheet for create-sailor.
  *
  * The in-app welcome page ships with the template itself
- * (`apps/web/src/vite-app/routes/welcome.tsx`, the page a fresh project's `/`
+ * (`apps/web/src/app/welcome/page.tsx`, the page a fresh project's `/`
  * opens on): it reads the brand name and the capability readiness `pnpm dev`
  * hands it, so there is nothing to generate there. This writes the same
  * guidance as `.sailor/next-steps.md` for terminals, CI logs and editors.
@@ -39,9 +39,9 @@ database setup:
 pnpm dev
 \`\`\`
 
-That builds what the apps need, starts the product app (http://localhost:3001),
-the site (http://localhost:3000) and the API gateway (http://localhost:3002),
-and prints which capabilities are live and which still run a local fallback.
+That builds what the apps need, starts the product app (http://localhost:3001,
+with the API at /api) and the site (http://localhost:3000), and prints which
+capabilities are live and which still run a local fallback.
 Open http://localhost:3001/welcome — sign up there, or sign in with the demo
 account the local database seeds: admin@example.com / preview-demo.
 
@@ -66,8 +66,10 @@ Then:
    pnpm db:seed
    \`\`\`
 
-The welcome page lives at \`apps/web/src/vite-app/routes/welcome.tsx\`; delete it
-(and point \`routes/index.tsx\` elsewhere) once you have your own home page.
+The welcome page lives at \`apps/web/src/app/welcome/page.tsx\`; once you have
+your own home page, delete it, drop "Get started" from
+\`apps/web/src/app/providers/nav-items.ts\` and point
+\`apps/web/src/lib/authenticated-home-path.ts\` at your home.
 ${renderWhatYouCanDoNext()}
 
 ## Resources
