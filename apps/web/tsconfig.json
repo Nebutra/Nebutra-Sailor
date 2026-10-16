@@ -38,12 +38,11 @@
     ]
   },
   "include": [
-    "src/main.tsx",
-    "src/vite-env.d.ts",
-    "src/vite-app/**/*.ts",
-    "src/vite-app/**/*.tsx",
+    "next-env.d.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "src/app", "src/proxy.ts", "src/instrumentation.ts"]
+  "exclude": ["node_modules"]
 }

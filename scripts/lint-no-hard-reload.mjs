@@ -3,11 +3,10 @@
 // CI guard: a server change refreshes data in place, it does not reload the page.
 //
 // `location.reload()` throws away scroll position, focus, unsaved input and
-// every client cache, and repaints the whole app. In apps/web (a Vite SPA that
-// still compiles legacy Next code through a next-compat shim) the shim's
-// `router.refresh()` used to be exactly that. The replacement is
-// `useRevalidate()` (apps/web/src/lib/navigation/use-revalidate.ts): it re-runs
-// the router's loaders and refreshes the TanStack Query cache by scope.
+// every client cache, and repaints the whole app. The replacement is
+// `useRevalidate()` (apps/web/src/lib/navigation/use-revalidate.ts): it
+// refreshes the server components in place and the TanStack Query cache by
+// scope.
 //
 // Two checks:
 //   1. `location.reload(` anywhere under apps/** — allowed only at the call

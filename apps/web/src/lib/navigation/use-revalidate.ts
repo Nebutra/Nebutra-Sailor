@@ -56,8 +56,7 @@ export async function revalidateQueryCache(
  * Re-reads server state in place after a mutation, with no page load.
  *
  * Replaces `router.refresh()` as the "something changed on the server" call:
- * it refreshes the router's own data (Next: the RSC payload; Vite: the
- * TanStack Router loaders, via the next-compat shim) and the TanStack Query
+ * it refreshes the router's own data (the RSC payload) and the TanStack Query
  * cache, which `router.refresh()` alone never touches. Scroll position, focus
  * and client state survive, unlike `location.reload()`.
  */

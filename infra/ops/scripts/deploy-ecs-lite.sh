@@ -215,9 +215,9 @@ log "构建 Landing Page..."
 pnpm turbo build --filter=@nebutra/landing 2>&1 | tail -5
 
 # @nebutra/web default `build` is Vite (dist/). ECS PM2 runs Next standalone —
-# same contract as .github/workflows/deploy-ecs.yml (build_command: build:next).
-log "构建 Web App (Next standalone via build:next)..."
-pnpm --filter @nebutra/web run build:next 2>&1 | tail -5
+# same contract as .github/workflows/deploy-ecs.yml (build_command: build).
+log "构建 Web App (Next standalone)..."
+pnpm --filter @nebutra/web run build 2>&1 | tail -5
 
 log "构建 API Gateway..."
 pnpm turbo build --filter=@nebutra/gateway 2>&1 | tail -5

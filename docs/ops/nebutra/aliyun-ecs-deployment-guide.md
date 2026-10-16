@@ -250,7 +250,7 @@ cd /opt/nebutra
 pnpm turbo build --filter=@nebutra/landing-page
 
 # Web 默认 turbo build 是 Vite；ECS 需要 Next standalone
-pnpm --filter @nebutra/web run build:next
+pnpm --filter @nebutra/web run build
 
 # Gateway（包名 @nebutra/gateway）
 pnpm turbo build --filter=@nebutra/gateway
@@ -321,7 +321,7 @@ git pull origin main
 # 重新安装依赖 & 构建
 pnpm install
 pnpm turbo build --filter=@nebutra/landing-page --filter=@nebutra/gateway
-pnpm --filter @nebutra/web run build:next
+pnpm --filter @nebutra/web run build
 
 # 重建并重启变更的服务
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build

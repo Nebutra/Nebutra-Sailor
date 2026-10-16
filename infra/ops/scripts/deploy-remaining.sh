@@ -74,12 +74,11 @@ else
   cd apps/landing && npx next build 2>&1 | tail -10 && cd "$PROJECT_DIR"
 fi
 
-echo ">>> 构建 Web App (Next standalone — build:next, not Vite)..."
-# Default turbo `build` for @nebutra/web is Vite; ECS needs Next .next/standalone.
-if pnpm --filter @nebutra/web run build:next 2>&1 | tail -10; then
+echo ">>> 构建 Web App (Next standalone)..."
+if pnpm --filter @nebutra/web run build 2>&1 | tail -10; then
   log "Web App 构建成功"
 else
-  warn "Web App build:next 失败，回退 next build..."
+  warn "Web App build 失败，回退 next build..."
   cd apps/web && npx next build 2>&1 | tail -10 && cd "$PROJECT_DIR"
 fi
 

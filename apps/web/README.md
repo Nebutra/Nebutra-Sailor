@@ -1,37 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Product app (`@nebutra/web`)
 
-## Getting Started
+The signed-in product: workspace, usage, billing, settings, developer tools.
+One runtime — Next.js App Router. The API gateway (`backends/gateway`) is
+mounted in-process at `/api` unless `GATEWAY_MODE=external`.
 
-First, run the development server:
+## Develop
+
+From the repo root, `pnpm dev` starts this app with the site, a local
+database and the gateway — no keys needed — and prints
+`http://localhost:3001/welcome`. On its own:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm --filter @nebutra/web dev     # next dev on PORT (default 3001)
+pnpm --filter @nebutra/web build   # next build (standalone)
+pnpm --filter @nebutra/web start   # the standalone server production runs
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
 ## Deployment
 
 Ships as a Fly Machine (`infra/fly/web.toml`) through
 [`deploy-fly.yml`](../../.github/workflows/deploy-fly.yml) (`app=web`), behind
-the Cloudflare Workers edge. `pnpm --filter @nebutra/web build:next` produces
-the standalone bundle the Machine runs.
+the Cloudflare Workers edge. `pnpm --filter @nebutra/web build` produces
+the standalone bundle the Machine runs (`pnpm --filter @nebutra/web start` runs it locally).

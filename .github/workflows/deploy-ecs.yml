@@ -311,7 +311,7 @@ jobs:
             local design="${10}"
             local items=()
             if [ "$landing" = "true" ]; then items+=('{"app":"landing","package":"@nebutra/landing","workspace":"apps/landing","kind":"next-standalone","build_command":"build","site_url":"https://nebutra.com"}'); fi
-            if [ "$web" = "true" ]; then items+=('{"app":"web","package":"@nebutra/web","workspace":"apps/web","kind":"next-standalone","build_command":"build:next","site_url":"https://app.nebutra.com"}'); fi
+            if [ "$web" = "true" ]; then items+=('{"app":"web","package":"@nebutra/web","workspace":"apps/web","kind":"next-standalone","build_command":"build","site_url":"https://app.nebutra.com"}'); fi
             if [ "$idp" = "true" ]; then items+=('{"app":"idp","package":"@nebutra/idp","workspace":"apps/idp","kind":"next-standalone","build_command":"build","site_url":"https://sso.nebutra.com"}'); fi
             if [ "$auth" = "true" ]; then items+=('{"app":"auth","package":"@nebutra/auth-center","workspace":"apps/auth","kind":"next-standalone","build_command":"build","site_url":"https://auth.nebutra.com"}'); fi
             if [ "$design" = "true" ]; then items+=('{"app":"design","package":"@nebutra/design","workspace":"apps/design","kind":"next-standalone","build_command":"build","site_url":"https://design.nebutra.com"}'); fi
@@ -445,10 +445,9 @@ jobs:
 
   # ──────────────────────────────────────────────────────────────────────
   # build-next — build frontend docs/app artifacts and package as tarballs.
-  # All PM2 frontend fallbacks ship Next standalone bundles. apps/web keeps
-  # Vite as the product-app development/runtime migration target, but VM must
-  # run the Next server so route handlers such as /signup/remote and
-  # /desktop-auth/complete remain available during fallback deploys.
+  # All PM2 frontend fallbacks ship Next standalone bundles, so route
+  # handlers such as /signup/remote and /desktop-auth/complete remain
+  # available during fallback deploys.
   # ──────────────────────────────────────────────────────────────────────
   build-next:
     name: Build ${{ matrix.app }} VM artifact
@@ -547,8 +546,7 @@ jobs:
         run: pnpm --filter ${{ matrix.package }} ${{ matrix.build_command }}
 
       # Next standalone output is at <workspace>/.next/standalone/. Route
-      # handlers are part of this server artifact, which is why apps/web cannot
-      # be assembled from a static Vite dist/ bundle for VM fallback.
+      # handlers are part of this server artifact.
       - name: Assemble VM bundle
         run: |
           set -euo pipefail

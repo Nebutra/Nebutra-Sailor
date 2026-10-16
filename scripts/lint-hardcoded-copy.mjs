@@ -65,9 +65,6 @@ runCountRatchet({
   what: "hardcoded UI strings",
   roots: ["apps/web/src", "apps/auth/src", "apps/idp/src"],
   count(file) {
-    // The Vite preview app has no message runtime yet: next-compat/intl.ts
-    // renders key paths, so its copy cannot move to the catalog until it does.
-    if (file.startsWith("apps/web/src/vite-app/")) return 0;
     if (/^\s*\/\/\s*@copy-exempt:/m.test(readFileSync(file, "utf-8"))) return 0;
     return countHardcodedCopy(sourceFor(file));
   },

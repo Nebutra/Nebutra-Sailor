@@ -122,7 +122,6 @@ describe("@nebutra/web dashboard UI governance", () => {
       join(APP_ROOT, "src/components/reel"),
       join(APP_ROOT, "src/components/cofounder-match"),
       join(APP_ROOT, "src/components/settings/organization"),
-      join(APP_ROOT, "src/vite-app/routes"),
     ];
     const files: string[] = [];
     const walk = (dir: string) => {

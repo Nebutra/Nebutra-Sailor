@@ -6,6 +6,13 @@ Execution contract for the authenticated dashboard app.
 
 Applies to everything under `apps/web/`.
 
+## Runtime
+
+One runtime: Next.js (App Router). `dev` = `next dev`, `build` = `next build`
+(standalone output), `start` = the standalone server — all on `PORT`, default
+3001 (`scripts/next.mjs`). There is no second frontend in this app;
+`src/__tests__/one-runtime-contract.test.ts` fails if one comes back.
+
 ## Source Of Truth
 
 - App Router structure: `src/app`

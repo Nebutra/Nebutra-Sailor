@@ -117,16 +117,13 @@ jobs:
           AUTH_PROVIDER: ${{ env.E2E_AUTH_PROVIDER }}
           NEXT_PUBLIC_AUTH_PROVIDER: ${{ env.E2E_AUTH_PROVIDER }}
 
-      # Production builds. `build` on apps/landing is `next build`; on apps/web
-      # the Next build is the `build:next` task (`build` there is the Vite shell
-      # under migration, and the golden routes live in the Next app). Both go
+      # Production builds — `build` is `next build` on both apps. Both go
       # through turbo so the workspace package closure is built first.
       # NEXT_PUBLIC_* values are inlined at build time, so the local URLs and
       # the auth provider must be fixed here, not at `next start`.
       - name: Build apps/landing and apps/web (production)
         run: |
-          pnpm turbo run build --filter=@nebutra/landing
-          pnpm turbo run build:next --filter=@nebutra/web
+          pnpm turbo run build --filter=@nebutra/landing --filter=@nebutra/web
         env:
           SKIP_ENV_VALIDATION: "true"
           E2E_SKIP_CMS: "1"

@@ -2,25 +2,23 @@ import { describe, expect, it } from "vitest";
 import { resolveApiBaseUrlFromEnv } from "../browser-client";
 
 describe("resolveApiBaseUrlFromEnv", () => {
-  it("prefers the Vite public gateway URL in the browser bundle", () => {
+  it("prefers the public gateway URL", () => {
     expect(
       resolveApiBaseUrlFromEnv({
-        viteEnv: { VITE_API_GATEWAY_URL: "https://vite-api.example.com" },
-        nodeEnv: { NEXT_PUBLIC_API_GATEWAY_URL: "https://next-api.example.com" },
+        NEXT_PUBLIC_API_GATEWAY_URL: "https://api.example.com",
+        NEXT_PUBLIC_API_URL: "https://other.example.com",
       }),
-    ).toBe("https://vite-api.example.com");
+    ).toBe("https://api.example.com");
   });
 
-  it("falls back to Next public env when imported by a server route during standalone builds", () => {
-    expect(
-      resolveApiBaseUrlFromEnv({
-        viteEnv: undefined,
-        nodeEnv: { NEXT_PUBLIC_API_GATEWAY_URL: "https://api.nebutra.com" },
-      }),
-    ).toBe("https://api.nebutra.com");
+  it("falls back to the public API URL", () => {
+    expect(resolveApiBaseUrlFromEnv({ NEXT_PUBLIC_API_URL: "https://api.example.com" })).toBe(
+      "https://api.example.com",
+    );
   });
 
-  it("keeps relative API calls when neither runtime exposes a gateway URL", () => {
-    expect(resolveApiBaseUrlFromEnv({ viteEnv: undefined, nodeEnv: {} })).toBe("");
+  it("keeps API calls same-origin when no gateway URL is set (embedded gateway)", () => {
+    expect(resolveApiBaseUrlFromEnv({})).toBe("");
+    expect(resolveApiBaseUrlFromEnv(undefined)).toBe("");
   });
 });

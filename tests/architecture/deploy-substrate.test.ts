@@ -254,7 +254,8 @@ describe("Deploy substrate governance", () => {
     // producing when it went dynamic.
     expect(yml).toContain('"package":"@nebutra/web"');
     expect(yml).toContain('"kind":"next-standalone"');
-    expect(yml).toContain('"build_command":"build:next"');
+    // apps/web has one runtime (Next): its `build` is `next build`.
+    expect(yml).toMatch(/"package":"@nebutra\/web"[^}]*"build_command":"build"/);
     expect(yml).toContain(
       "pnpm --filter ${" + "{ matrix.package }} ${" + "{ matrix.build_command }}",
     );
@@ -263,7 +264,8 @@ describe("Deploy substrate governance", () => {
     expect(yml).toContain("web-desktop-auth-foundryoss");
     expect(yml).toContain("https://app.nebutra.com/signup/remote?scheme=foundryoss");
 
-    expect(webPackage).toContain('"build:next"');
+    expect(webPackage).not.toContain('"build:next"');
+    expect(webPackage).toMatch(/"build": "[^"]*next build"/);
     expect(pm2Config).toContain('script: "apps/web/server.js"');
     expect(pm2Config).toContain(
       "$DEPLOY_ROOT/web/current/apps/web/server.js                  (Next standalone)",
@@ -287,7 +289,7 @@ describe("Deploy substrate governance", () => {
     expect(webSmoke).not.toContain("web-gateway-auth-session");
   });
 
-  it("manual ECS shell helpers build web with build:next (not Vite turbo build)", () => {
+  it("manual ECS shell helpers build web with its Next build script", () => {
     const lite = readFileSync(
       resolve(process.cwd(), "infra/ops/scripts/deploy-ecs-lite.sh"),
       "utf-8",
@@ -298,7 +300,8 @@ describe("Deploy substrate governance", () => {
     );
 
     for (const script of [lite, remaining]) {
-      expect(script).toContain("pnpm --filter @nebutra/web run build:next");
+      expect(script).toContain("pnpm --filter @nebutra/web run build");
+      expect(script).not.toContain("build:next");
       expect(script).not.toMatch(/turbo build --filter=@nebutra\/web\b/);
       // Gateway is Hono/Node, not next start
       expect(script).toContain('script: "dist/node.js"');

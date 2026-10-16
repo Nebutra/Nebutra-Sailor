@@ -279,6 +279,16 @@ function startDev(projectDir: string, logFile: string): Promise<DevServer> {
   });
 }
 
+/**
+ * The browser: Playwright's bundled Chromium in CI, the installed Google
+ * Chrome locally (no browser download on a developer machine). Override with
+ * CUSTOMER_PATH_BROWSER_CHANNEL ("chromium" for the bundled one).
+ */
+function launchOptions(): { channel?: string } {
+  const channel = process.env.CUSTOMER_PATH_BROWSER_CHANNEL ?? (process.env.CI ? "" : "chrome");
+  return channel && channel !== "chromium" ? { channel } : {};
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }
@@ -862,7 +872,7 @@ async function main(): Promise<void> {
 
   if (args.attach) {
     const { chromium } = await import("playwright");
-    const browser = await chromium.launch();
+    const browser = await chromium.launch(launchOptions());
     try {
       const shots = await browserChecks(browser, args.attach[0], args.attach[1], outDir);
       process.stdout.write(`\n✓ browser checks OK\n    ${shots.join("\n    ")}\n`);
@@ -966,7 +976,7 @@ async function main(): Promise<void> {
     );
 
     const { chromium } = await import("playwright");
-    browser = await chromium.launch();
+    browser = await chromium.launch(launchOptions());
     const browserStarted = Date.now();
     shots = await browserChecks(browser, dev.webUrl, dev.siteUrl, outDir);
     timings["browser checks"] = Date.now() - browserStarted;

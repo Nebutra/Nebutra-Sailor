@@ -19,7 +19,8 @@ on:
       - "scripts/verify-customer-path.ts"
       - "scripts/brand-*.ts"
       - ".templateignore"
-      - "apps/web/src/vite-app/**"
+      - "apps/web/**"
+      - "backends/gateway/**"
       - "packages/platform/db/**"
       - ".github/workflows/customer-path.yml"
   workflow_dispatch:

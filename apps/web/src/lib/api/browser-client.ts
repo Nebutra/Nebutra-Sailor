@@ -3,25 +3,20 @@ import createClient, { type Middleware } from "openapi-fetch";
 import type { paths } from "./types.generated";
 
 type PublicRuntimeEnv = Partial<
-  Record<"VITE_API_GATEWAY_URL" | "NEXT_PUBLIC_API_GATEWAY_URL" | "NEXT_PUBLIC_API_URL", string>
+  Record<"NEXT_PUBLIC_API_GATEWAY_URL" | "NEXT_PUBLIC_API_URL", string>
 >;
 
-interface ResolveApiBaseUrlOptions {
-  viteEnv: PublicRuntimeEnv | undefined;
-  nodeEnv: PublicRuntimeEnv | undefined;
+/**
+ * The gateway's origin as the browser bundle sees it: the public gateway URL,
+ * else the public API URL, else "" — same-origin /api, where the Next app
+ * mounts the gateway (GATEWAY_MODE=embedded, the scaffold default).
+ */
+export function resolveApiBaseUrlFromEnv(env: PublicRuntimeEnv | undefined): string {
+  return env?.NEXT_PUBLIC_API_GATEWAY_URL ?? env?.NEXT_PUBLIC_API_URL ?? "";
 }
 
-export function resolveApiBaseUrlFromEnv({ viteEnv, nodeEnv }: ResolveApiBaseUrlOptions): string {
-  return (
-    viteEnv?.VITE_API_GATEWAY_URL ??
-    nodeEnv?.NEXT_PUBLIC_API_GATEWAY_URL ??
-    nodeEnv?.NEXT_PUBLIC_API_URL ??
-    ""
-  );
-}
-
-const viteEnv = (import.meta as ImportMeta & { env?: PublicRuntimeEnv }).env;
-const nodeEnv =
+// Literal property reads: Next inlines NEXT_PUBLIC_* only where it sees them.
+const publicEnv =
   typeof process === "undefined"
     ? undefined
     : {
@@ -29,7 +24,7 @@ const nodeEnv =
         NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
       };
 
-export const API_BASE_URL = resolveApiBaseUrlFromEnv({ viteEnv, nodeEnv });
+export const API_BASE_URL = resolveApiBaseUrlFromEnv(publicEnv);
 
 export function resolveApiUrl(path: string) {
   if (/^https?:\/\//.test(path)) return path;

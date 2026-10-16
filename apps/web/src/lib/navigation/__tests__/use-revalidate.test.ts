@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 import { queryKeys } from "@/lib/query-keys";
@@ -35,16 +33,5 @@ describe("revalidateQueryCache", () => {
     await revalidateQueryCache(queryClient, "identity");
     expect(queryClient.getQueryData(queryKeys.organizations.list())).toBeUndefined();
     expect(queryClient.getQueryData(queryKeys.session.current())).toBeDefined();
-  });
-});
-
-describe("Vite next-compat router.refresh", () => {
-  it("revalidates in place instead of reloading the page", () => {
-    const shim = readFileSync(
-      path.resolve(__dirname, "../../../vite-app/next-compat/navigation.tsx"),
-      "utf8",
-    ).replace(/\/\*[\s\S]*?\*\//g, "");
-    expect(shim).toContain("router.invalidate()");
-    expect(shim).not.toMatch(/location\.reload/);
   });
 });

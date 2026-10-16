@@ -2974,10 +2974,6 @@
         "count": 1
       },
       {
-        "file": "apps/web/src/vite-app/routes/welcome.tsx",
-        "count": 1
-      },
-      {
         "file": "packages/design/ui/src/catalog/demos/dialog-share-demo.tsx",
         "count": 1
       },
@@ -3258,10 +3254,6 @@
       {
         "file": "apps/web/src/lib/warehouse/gold.ts",
         "count": 1
-      },
-      {
-        "file": "apps/web/vite.config.ts",
-        "count": 1
       }
     ]
   },
@@ -3377,8 +3369,6 @@
       "apps/web/src/components/startup-os/startup-thread-panel.tsx": 3,
       "apps/web/src/components/startup-os/startup-workspace-files-panel.tsx": 1,
       "apps/web/src/components/values/values-statement.tsx": 2,
-      "apps/web/src/vite-app/routes/sign-in.tsx": 1,
-      "apps/web/src/vite-app/routes/welcome.tsx": 5,
       "packages/design/ui/src/layout/FullPageStatus.tsx": 3,
       "packages/design/ui/src/primitives/entity.tsx": 1,
       "packages/design/ui/src/primitives/radio-group.tsx": 1
@@ -3647,26 +3637,6 @@
       {
         "file": "apps/web/src/components/webhooks/webhook-deliveries-panel.tsx",
         "count": 1
-      },
-      {
-        "file": "apps/web/src/vite-app/routes/__root.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/vite-app/routes/settings.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/vite-app/routes/sign-in.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/vite-app/routes/startup-os.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/vite-app/routes/welcome.tsx",
-        "count": 3
       }
     ]
   }
