@@ -34,9 +34,9 @@ export interface BillingReadinessView {
   status: BillingProviderStatus;
   title: string;
   description: string;
-  /** Legacy Stripe plan subscriptions only: checkout sessions can be opened. */
+  /** Subscription checkout sessions can be opened (the readiness says so, whatever the rail). */
   checkoutReady?: boolean;
-  /** Legacy Stripe plan subscriptions only: the hosted portal can be opened. */
+  /** A hosted billing portal can be opened. */
   portalReady?: boolean;
 }
 
@@ -154,8 +154,8 @@ export function getPlanPriceId(
   return undefined;
 }
 
-function isStripePriceId(value: string | undefined) {
-  return typeof value === "string" && value.startsWith("price_");
+function isConfiguredPriceId(value: string | undefined) {
+  return typeof value === "string" && value.trim().length > 0;
 }
 
 function getActivePlanId(plan: string | null | undefined): BillingPlanId {
@@ -170,10 +170,11 @@ function getActivePlanId(plan: string | null | undefined): BillingPlanId {
 }
 
 /**
- * The plan cards and their actions. Paid-plan subscription checkout (the
- * `/api/billing/checkout` form) is the legacy Stripe path and opens only when
- * the server says Stripe is selected and ready; one-time purchases through
- * Creem or the wallets are offers, rendered by the product app's billing route.
+ * The plan cards and their actions. The model never names a payment rail: it
+ * opens subscription checkout and the portal only when the server's readiness
+ * says they are ready, whichever provider that readiness describes. Plans and
+ * credit packs bought through Creem or WeChat Pay / Alipay are offers, rendered
+ * by BillingCheckoutSection from the gateway's self-service answer.
  */
 export function buildBillingSelfServiceModel({
   currentPlan,
@@ -187,8 +188,8 @@ export function buildBillingSelfServiceModel({
     title: readiness.title,
     description: readiness.description,
   };
-  const subscriptionCheckout = readiness.provider === "stripe" && readiness.checkoutReady === true;
-  const portalReady = readiness.provider === "stripe" && readiness.portalReady === true;
+  const subscriptionCheckout = readiness.checkoutReady === true;
+  const portalReady = readiness.portalReady === true;
   const normalizedEnv = PLAN_DEFINITIONS.reduce<Record<BillingPlanId, string | undefined>>(
     (acc, plan) => {
       acc[plan.id] = getPlanPriceId(plan.id, env);
@@ -220,7 +221,7 @@ export function buildBillingSelfServiceModel({
       action = { label: "Included", enabled: false, reason: "No checkout required." };
     } else if (!subscriptionCheckout) {
       action = { label: "Checkout unavailable", enabled: false, reason: provider.description };
-    } else if (!isStripePriceId(priceId)) {
+    } else if (!isConfiguredPriceId(priceId)) {
       action = {
         label: "Checkout unavailable",
         enabled: false,

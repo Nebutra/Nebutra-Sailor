@@ -678,6 +678,19 @@
         "forbidden": "只有这个组织的所有者、管理员或账单管理员可以付款。",
         "unavailable": "付款服务没有响应，没有扣款，请重试。",
         "rejected": "这笔付款无法发起，请检查金额后重试。"
+      },
+      "preview": {
+        "title": "套餐与额度",
+        "badge": "预览",
+        "description": "这是买家结账时会看到的内容。支付还没有开通，所以这里暂时不能购买。",
+        "disabled": "本部署关闭了支付，这里不能购买。",
+        "switchOnTitle": "开通支付",
+        "switchOnBody": "把这些密钥加到 .env.local 并重启：银行卡通过 Creem（记录商户）收款。",
+        "switchOnBodyCn": "把微信支付或支付宝的密钥加到 .env.local 并重启：NEBUTRA_LOCALE=cn 时钱包支付优先，银行卡走 Creem。",
+        "cardVia": "银行卡（Creem）",
+        "grantMembership": "{days, plural, =30 {Pro 一个月} =365 {Pro 一年} other {Pro # 天}}",
+        "grantCredits": "一次性额度包，计入工作区余额",
+        "disabledHint": "开通支付后即可使用"
       }
     },
     "orders": {
@@ -1303,7 +1316,8 @@
       "fleet": "服务集群",
       "supply": "供给",
       "build": "构建",
-      "developers": "开发者"
+      "developers": "开发者",
+      "getStarted": "开始使用"
     },
     "search": "搜索或跳转…",
     "workspaceMenu": "工作区菜单",
@@ -2001,7 +2015,12 @@
       "leaveOrganization2": "离开组织",
       "leave": "离开",
       "remove": "移除",
-      "roles": { "owner": "所有者", "admin": "管理员", "member": "成员", "viewer": "只读成员" },
+      "roles": {
+        "owner": "所有者",
+        "admin": "管理员",
+        "member": "成员",
+        "viewer": "只读成员"
+      },
       "unknownDate": "未知",
       "roleChanged": "{name} 现在是{role}。",
       "memberCount": "{count} 名成员",
@@ -2740,6 +2759,92 @@
       "create": "创建组织",
       "switching": "正在切换…",
       "error": "组织切换失败，请重试。"
+    }
+  },
+  "preview": {
+    "copyValue": "复制 {value}",
+    "demoSignIn": "用演示账号登录",
+    "demoSigningIn": "正在登录…",
+    "demoFailed": "登录服务返回了 {status}。",
+    "signIn": "登录",
+    "signedOutHint": "登录后进入你的工作区。",
+    "demoPanelTitle": "本地预览",
+    "demoPanelBody": "这个项目的本地数据库里有一个演示账号。",
+    "demoPanelUse": "使用演示账号",
+    "welcome": {
+      "metaTitle": "开始使用",
+      "title": "{name} 已经跑起来了。",
+      "description": "产品应用、官网和 API 都已在本机启动，数据在本地数据库里。不配任何密钥也能用——想接真实服务时再加。",
+      "descriptionAllLive": "产品应用、官网和 API 都已启动，每项能力都接上了真实服务。",
+      "descriptionNoPreview": "产品应用已启动。在项目根目录运行 pnpm dev 启动完整预览，就能看到每项能力当前跑在哪里。",
+      "signedInAs": "已登录：{who}",
+      "you": "你",
+      "demoAccount": "演示账号 · {email} · {password}",
+      "running": "运行中",
+      "openWorkspace": "进入工作区",
+      "signIn": "登录",
+      "metricLive": "已上线",
+      "metricLiveNote": "跑在真实服务上",
+      "metricLocal": "本地",
+      "metricLocalNote": "内置兜底，无需密钥",
+      "metricNeedsKey": "待配置密钥",
+      "metricNeedsKeyNote": "加到 .env.local",
+      "metricDatabase": "数据库",
+      "databaseLocal": "本地",
+      "databaseLocalNote": "PGlite，数据在 .nebutra/pglite",
+      "databaseYours": "Postgres",
+      "databaseYoursNote": "来自 DATABASE_URL",
+      "capabilitiesTitle": "能力",
+      "capabilitiesDescription": "每项能力此刻跑在哪里——与 pnpm nebutra status 输出的内容一致。",
+      "colCapability": "能力",
+      "colRunsOn": "运行于",
+      "colStatus": "状态",
+      "stateLive": "已上线",
+      "stateLocal": "本地",
+      "stateNeedsKey": "待配置",
+      "noPreview": "用 pnpm dev 启动预览后，这里会列出每项能力；也可以直接问命令行：",
+      "nextTitle": "下一步",
+      "step": {
+        "brand": {
+          "title": "换成你的品牌",
+          "body": "brand.config.ts 里已经写好了项目名。在那里改名称、颜色或 Logo，然后一次应用到所有地方。"
+        },
+        "keys": {
+          "title": "让一项能力上线",
+          "body": "把该能力需要的密钥加到 .env.local，重启预览，再确认哪些已上线。"
+        },
+        "database": {
+          "title": "接入你自己的 Postgres",
+          "body": "预览把数据存放在本地 PGlite 数据库里。把 DATABASE_URL 指向你的 Postgres 即可切换。"
+        }
+      },
+      "siteLink": "官网",
+      "apiLink": "API 参考",
+      "deleteHint": "这个页面在 <code>apps/web/src/app/welcome/page.tsx</code>。有了自己的首页后就可以删掉它。",
+      "capability": {
+        "auth": "身份认证",
+        "billing": "计费",
+        "email": "邮件",
+        "sms": "短信",
+        "storage": "文件存储",
+        "queue": "后台任务",
+        "cache": "缓存",
+        "notifications": "通知",
+        "ai": "AI",
+        "mcp": "MCP 服务",
+        "monitoring": "错误监控",
+        "analytics": "产品分析",
+        "captcha": "人机验证"
+      },
+      "provider": {
+        "direct": "内置投递",
+        "custom": "内置签名",
+        "built-in": "内置服务",
+        "memory": "内存",
+        "console": "输出到控制台",
+        "local": "本地磁盘",
+        "dev": "开发用认证"
+      }
     }
   }
 }

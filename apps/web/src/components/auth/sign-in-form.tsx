@@ -56,6 +56,11 @@ interface SignInFormProps {
   passkeyEnabled?: boolean;
   /** Cloudflare Turnstile site key — if missing, the widget is not rendered. */
   turnstileSiteKey?: string;
+  /**
+   * The local preview's demo account (`pnpm dev` on the PGlite database
+   * seeds it). Offered as a one-click fill; absent everywhere else.
+   */
+  demoAccount?: { email: string; password: string } | null;
 }
 
 export function SignInForm({
@@ -64,9 +69,11 @@ export function SignInForm({
   magicLinkEnabled = false,
   passkeyEnabled = false,
   turnstileSiteKey,
+  demoAccount,
 }: SignInFormProps) {
   const router = useRouter();
   const t = useTranslations("auth.signIn");
+  const tPreview = useTranslations("preview");
   const accessGateEnabled = process.env.NEXT_PUBLIC_ACCESS_GATE_MODE === "invite";
 
   const form = useForm<SignInValues>({
@@ -216,6 +223,29 @@ export function SignInForm({
           </div>
         </>
       )}
+
+      {demoAccount ? (
+        <div className="mb-6 flex items-center justify-between gap-4 rounded-[var(--radius-lg)] border border-border bg-neutral-2/60 px-4 py-3">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-foreground">{tPreview("demoPanelTitle")}</p>
+            <p className="mt-0.5 font-mono text-xs text-muted-foreground">{demoAccount.email}</p>
+            <p className="font-mono text-xs text-muted-foreground">{demoAccount.password}</p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={loading}
+            onClick={() => {
+              form.setValue("email", demoAccount.email);
+              form.setValue("password", demoAccount.password);
+              void form.handleSubmit(handleSubmit)();
+            }}
+          >
+            {tPreview("demoPanelUse")}
+          </Button>
+        </div>
+      ) : null}
 
       <Form {...form}>
         <form

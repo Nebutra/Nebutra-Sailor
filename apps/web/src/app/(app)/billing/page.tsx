@@ -3,6 +3,7 @@ import { LoadingState, PageHeader } from "@nebutra/ui/layout";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { BillingCheckoutSection } from "@/components/billing/billing-checkout-section";
 import {
   ActivePlanCard,
   buildBillingSelfServiceModel,
@@ -50,18 +51,17 @@ function BillingReturnNotice({ notice }: { notice: BillingJourneyNotice }) {
 }
 
 /**
- * The account ledger (ADR 2026-09-27 product wallets): the organization's plan
- * and every order it paid, across products. Buying happens on each product's
- * own page and on /checkout, never here — which is why the plan grid that
- * could not sell anything is gone, and the revenue snapshot, an operator's
- * number, went with it.
+ * The organization's plan, what it can buy, and every order it paid, across
+ * products (ADR 2026-09-27 product wallets). Buying runs on whichever rail the
+ * gateway's checkout factory picked — Creem for cards, WeChat Pay / Alipay
+ * first under NEBUTRA_LOCALE=cn — and, with none switched on yet, shows a
+ * labelled preview of that checkout instead.
  */
 async function BillingContent({ journeyNotice }: { journeyNotice: BillingJourneyNotice | null }) {
   const tc = await getTranslations("copy.billingPage");
   const tenant = await getTenantContext();
-  // Provider readiness comes from the checkout factory (@nebutra/billing), never
-  // from env sniffing here: the plan portal is the legacy Stripe path and opens
-  // only with BILLING_PROVIDER=stripe (ADR 2026-09-26).
+  // Portal readiness comes from the checkout factory (@nebutra/billing), never
+  // from env sniffing here; the model itself names no provider.
   const billingModel = buildBillingSelfServiceModel({
     currentPlan: tenant.plan,
     env: process.env,
@@ -69,7 +69,6 @@ async function BillingContent({ journeyNotice }: { journeyNotice: BillingJourney
       selfServiceEnabled:
         process.env.FEATURE_FLAG_BILLING === "true" &&
         process.env.NEBUTRA_BILLING_CHECKOUT_MODE !== "none",
-      requiredPriceEnvVars: ["STRIPE_PRICE_ID_PRO_MONTHLY", "STRIPE_PRICE_ID_PRO_YEARLY"],
     }),
   });
 
@@ -85,6 +84,8 @@ async function BillingContent({ journeyNotice }: { journeyNotice: BillingJourney
         )}
 
         <ActivePlanCard model={billingModel} />
+
+        <BillingCheckoutSection />
 
         <OrderHistory />
       </div>

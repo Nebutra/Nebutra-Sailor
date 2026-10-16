@@ -16,6 +16,7 @@ import { MagicLinkPanel } from "@/components/auth/magic-link-panel";
 import { PasskeyPanel } from "@/components/auth/passkey-panel";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { getAuth } from "@/lib/auth";
+import { readPreview } from "@/lib/preview";
 
 /**
  * Better Auth multi-app RP: this route always soft-redirects to the brand
@@ -123,6 +124,7 @@ async function SignInPageContent({
         magicLinkEnabled={magicLinkEnabled}
         passkeyEnabled={passkeyEnabled}
         turnstileSiteKey={turnstileSiteKey}
+        demoAccount={readPreview().demoAccount}
       />
     </AuthSplitLayout>
   );

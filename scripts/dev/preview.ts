@@ -1,12 +1,14 @@
 #!/usr/bin/env tsx
 /**
- * `pnpm dev` — the local preview: the product app, the site and the API
- * gateway, with no keys, no Docker and no database setup.
+ * `pnpm dev` — the local preview: the product app (Next.js, with the API
+ * gateway mounted at /api), the site and a local database, with no keys, no
+ * Docker and no database setup.
  *
  *   1. Loads `.env` then `.env.local` from the repo root into the processes it
  *      starts (the apps do not read the root env files themselves).
- *   2. Picks free ports — 3000 site, 3001 app, 3002 API — moving any that are
- *      taken and rewriting the localhost origins in the env to match.
+ *   2. Picks free ports — 3000 site, 3001 app (3002 API only when
+ *      GATEWAY_MODE=external runs the gateway on its own) — moving any that
+ *      are taken and rewriting the localhost origins in the env to match.
  *   3. Builds the workspace packages the three apps import, JavaScript only
  *      (see prebuild.ts): the full, typed build is `pnpm build`.
  *   4. Starts the three dev servers, prints where they are and which
@@ -46,7 +48,8 @@ const APPS: readonly PreviewApp[] = [
     pkg: "@nebutra/web",
     label: "Product app",
     defaultPort: 3001,
-    readyPath: "/",
+    // The page the preview sends you to: compiled before "ready" is printed.
+    readyPath: "/welcome",
   },
   {
     id: "landing",
@@ -134,19 +137,23 @@ function isLocalOrigin(value: string | undefined): boolean {
  * own origins. A value pointing somewhere other than localhost is the
  * developer's choice and is kept; a localhost one follows the chosen port.
  */
-function buildPreviewEnv(ports: Record<PreviewApp["id"], number>): NodeJS.ProcessEnv {
-  const env = loadEnv(ROOT) as NodeJS.ProcessEnv;
+function buildPreviewEnv(
+  env: NodeJS.ProcessEnv,
+  ports: Record<PreviewApp["id"], number>,
+): NodeJS.ProcessEnv {
   const site = `http://localhost:${ports.landing}`;
   const app = `http://localhost:${ports.web}`;
-  const api = `http://localhost:${ports.gateway}`;
+  // Embedded (the default): the product app serves the gateway at /api, so
+  // the API's origin is the app's own — one origin, no CORS, one cookie.
+  const api = gatewayRunsAlone(env) ? `http://localhost:${ports.gateway}` : app;
 
   const origins: Record<string, string> = {
     NEXT_PUBLIC_SITE_URL: site,
     LANDING_URL: site,
     NEXT_PUBLIC_APP_URL: app,
     WEB_URL: app,
-    // Better Auth is served on the app's origin (its /api proxies to the
-    // gateway), so the session cookie belongs to the page that reads it.
+    // Better Auth is served on the app's origin, so the session cookie
+    // belongs to the page that reads it.
     BETTER_AUTH_URL: app,
     NEXT_PUBLIC_API_URL: api,
     API_GATEWAY_URL: api,
@@ -165,9 +172,16 @@ function buildPreviewEnv(ports: Record<PreviewApp["id"], number>): NodeJS.Proces
   // Better Auth refuses to start without a secret; a fresh project has one in
   // .env.local, but a repo checkout may not.
   env.BETTER_AUTH_SECRET ||= "sailor-local-preview-secret-not-for-production";
-  // The product app talks to the gateway through its own /api proxy.
+  // The product app signs its server-side calls to the gateway with this.
+  env.SERVICE_SECRET ||= "sailor-local-preview-service-secret-not-for-production";
+  env.GATEWAY_MODE ??= "embedded";
   env.CORS_ORIGINS = [env.CORS_ORIGINS, site, app].filter(Boolean).join(",");
   return env;
+}
+
+/** GATEWAY_MODE=external: the gateway runs as its own process, as in production. */
+function gatewayRunsAlone(env: NodeJS.ProcessEnv): boolean {
+  return env.GATEWAY_MODE === "external";
 }
 
 // ---------------------------------------------------------------------------
@@ -220,7 +234,7 @@ function printCapabilities(reports: CapabilityReport[]): void {
 
 /**
  * Logos and favicons are copied into each app's public/ (gitignored) by the
- * brand package; the full build does it before `next build` / `vite build`.
+ * brand package; the full build does it before `next build`.
  */
 /**
  * A project scaffolded without its install (`create-sailor --no-install`)
@@ -278,7 +292,7 @@ function stopAll(code: number): void {
   for (const child of children) {
     if (child.pid && child.exitCode === null) {
       try {
-        // Negative pid: the whole process group (pnpm → next/vite/tsx).
+        // Negative pid: the whole process group (pnpm → next/tsx).
         process.kill(-child.pid, "SIGTERM");
       } catch {
         child.kill("SIGTERM");
@@ -449,17 +463,24 @@ async function main(): Promise<void> {
   const only = onlyArg ? new Set(onlyArg.split(",")) : null;
 
   const workspace = readWorkspace(ROOT);
-  const apps = APPS.filter((app) => workspace.has(app.pkg) && (!only || only.has(app.id)));
+  const rootEnv = loadEnv(ROOT) as NodeJS.ProcessEnv;
+  const apps = APPS.filter(
+    (app) =>
+      workspace.has(app.pkg) &&
+      (!only || only.has(app.id)) &&
+      (app.id !== "gateway" || gatewayRunsAlone(rootEnv)),
+  );
   if (apps.length === 0) throw new Error("None of the preview apps exist in this workspace.");
 
   const taken = new Set<number>();
   const ports = {} as Record<PreviewApp["id"], number>;
   for (const app of APPS) {
+    if (app.id === "gateway" && !gatewayRunsAlone(rootEnv)) continue;
     const port = await pickPort(app.defaultPort, taken);
     taken.add(port);
     ports[app.id] = port;
   }
-  const env = buildPreviewEnv(ports);
+  const env = buildPreviewEnv(rootEnv, ports);
 
   const started = Date.now();
   process.on("SIGINT", () => stopAll(0));
@@ -485,15 +506,16 @@ async function main(): Promise<void> {
 
   syncBrandAssets(env);
 
-  // What the product app's /welcome page shows: the preview's own origins and
-  // the capability readiness printed below.
+  // What the product app's /welcome page shows (read on the server — see
+  // apps/web/src/lib/preview.ts): the preview's own origins and the
+  // capability readiness printed below.
   const reports = readCapabilities(env);
-  env.VITE_SAILOR_PREVIEW = "1";
-  env.VITE_SAILOR_SITE_URL = env.NEXT_PUBLIC_SITE_URL;
-  env.VITE_SAILOR_API_URL = env.API_GATEWAY_URL;
-  env.VITE_SAILOR_CAPABILITIES = JSON.stringify(reports);
-  // The preview database seeds a demo account; the sign-in page offers it.
-  if (previewDb) env.VITE_SAILOR_DEMO_ACCOUNT = "1";
+  env.SAILOR_PREVIEW = "1";
+  env.SAILOR_PREVIEW_SITE_URL = env.NEXT_PUBLIC_SITE_URL;
+  if (gatewayRunsAlone(env)) env.SAILOR_PREVIEW_API_URL = env.API_GATEWAY_URL;
+  env.SAILOR_PREVIEW_CAPABILITIES = JSON.stringify(reports);
+  // The preview database seeds a demo account; /welcome and /sign-in offer it.
+  if (previewDb) env.SAILOR_PREVIEW_DEMO_ACCOUNT = "1";
 
   for (const app of apps) {
     const dir = workspace.get(app.pkg)?.dir;
@@ -517,6 +539,11 @@ async function main(): Promise<void> {
     const status = ms === null ? "not answering yet" : `first 200 at ${at}s`;
     process.stdout.write(
       `    ${app.label.padEnd(12)} http://localhost:${ports[app.id]}   ${status}\n`,
+    );
+  }
+  if (apps.some((app) => app.id === "web") && !gatewayRunsAlone(env)) {
+    process.stdout.write(
+      `    ${"API".padEnd(12)} http://localhost:${ports.web}/api   served by the product app (GATEWAY_MODE=embedded)\n`,
     );
   }
   if (apps.some((app) => app.id === "web")) {

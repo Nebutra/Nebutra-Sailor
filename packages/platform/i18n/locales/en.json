@@ -680,6 +680,19 @@
         "forbidden": "Only an owner, admin or billing admin of this organization can pay.",
         "unavailable": "The payment service did not answer. Nothing was charged; try again.",
         "rejected": "This payment could not be started. Check the amount and try again."
+      },
+      "preview": {
+        "title": "Plans and credits",
+        "badge": "Preview",
+        "description": "What buyers will see at checkout. Payments are not switched on yet, so nothing here can be bought.",
+        "disabled": "Payments are switched off for this deployment, so nothing here can be bought.",
+        "switchOnTitle": "Switch payments on",
+        "switchOnBody": "Add these keys to .env.local and restart: cards are charged through Creem, the merchant of record.",
+        "switchOnBodyCn": "Add the WeChat Pay or Alipay keys to .env.local and restart: wallets come first under NEBUTRA_LOCALE=cn, and cards go through Creem.",
+        "cardVia": "Card via Creem",
+        "grantMembership": "{days, plural, =30 {Pro for a month} =365 {Pro for a year} other {Pro for # days}}",
+        "grantCredits": "One-time pack, added to the workspace balance",
+        "disabledHint": "Opens once payments are switched on"
       }
     },
     "orders": {
@@ -1306,7 +1319,8 @@
       "fleet": "Fleet",
       "supply": "Supply",
       "build": "Build",
-      "developers": "Developers"
+      "developers": "Developers",
+      "getStarted": "Get started"
     },
     "search": "Search or jump to…",
     "workspaceMenu": "Workspace menu",
@@ -2049,7 +2063,12 @@
       "leaveOrganization2": "Leave organization",
       "leave": "Leave",
       "remove": "Remove",
-      "roles": { "owner": "Owner", "admin": "Admin", "member": "Member", "viewer": "Viewer" },
+      "roles": {
+        "owner": "Owner",
+        "admin": "Admin",
+        "member": "Member",
+        "viewer": "Viewer"
+      },
       "unknownDate": "Unknown",
       "roleChanged": "{name} is now {role}.",
       "memberCount": "{count, plural, one {# member} other {# members}}",
@@ -2787,6 +2806,93 @@
     },
     "securityActiveSessionsBlock": {
       "unknownTime": "Unknown time"
+    }
+  },
+  "preview": {
+    "copyValue": "Copy {value}",
+    "demoSignIn": "Sign in with the demo account",
+    "demoSigningIn": "Signing in…",
+    "demoFailed": "The sign-in service answered {status}.",
+    "signIn": "Sign in",
+    "signedOutHint": "Sign in to open your workspace.",
+    "demoPanelTitle": "Local preview",
+    "demoPanelBody": "This project's local database has a demo account.",
+    "demoPanelUse": "Use the demo account",
+    "welcome": {
+      "metaTitle": "Get started",
+      "title": "{name} is running.",
+      "description": "The product app, the site and the API are up on this machine, on a local database. Everything works without keys — add one when you want the real provider.",
+      "descriptionAllLive": "The product app, the site and the API are up, and every capability runs on its real provider.",
+      "descriptionNoPreview": "The product app is up. Start the full preview with pnpm dev from the project root to see what each capability runs on.",
+      "signedInAs": "Signed in as {who}",
+      "you": "you",
+      "demoAccount": "Demo account · {email} · {password}",
+      "running": "Running",
+      "openWorkspace": "Open your workspace",
+      "signIn": "Sign in",
+      "metricLive": "Live",
+      "metricLiveNote": "On the real provider",
+      "metricLocal": "Local",
+      "metricLocalNote": "Built-in fallback, no key needed",
+      "metricNeedsKey": "Needs a key",
+      "metricNeedsKeyNote": "Add it to .env.local",
+      "metricDatabase": "Database",
+      "databaseLocal": "Local",
+      "databaseLocalNote": "PGlite, kept in .nebutra/pglite",
+      "databaseYours": "Postgres",
+      "databaseYoursNote": "From DATABASE_URL",
+      "capabilitiesTitle": "Capabilities",
+      "capabilitiesDescription": "What each capability runs on right now — the rows pnpm nebutra status prints.",
+      "colCapability": "Capability",
+      "colRunsOn": "Runs on",
+      "colStatus": "Status",
+      "stateLive": "Live",
+      "stateLocal": "Local",
+      "stateNeedsKey": "Needs a key",
+      "noPreview": "Start the preview with pnpm dev to list each capability here, or ask the CLI:",
+      "nextTitle": "Next steps",
+      "step": {
+        "brand": {
+          "title": "Make it yours",
+          "body": "brand.config.ts already carries the project's name. Change the name, colours or logo there, then apply it everywhere."
+        },
+        "keys": {
+          "title": "Take a capability live",
+          "body": "Add the keys a capability needs to .env.local, restart the preview, and check what went live."
+        },
+        "database": {
+          "title": "Bring your own Postgres",
+          "body": "The preview keeps its data in a local PGlite database. Point DATABASE_URL at your Postgres to switch."
+        }
+      },
+      "siteLink": "Marketing site",
+      "apiLink": "API reference",
+      "deleteHint": "This page is <code>apps/web/src/app/welcome/page.tsx</code>. Delete it once you have a home page of your own.",
+      "capability": {
+        "auth": "Authentication",
+        "billing": "Billing",
+        "email": "Email",
+        "sms": "SMS",
+        "storage": "File storage",
+        "queue": "Background jobs",
+        "cache": "Cache",
+        "notifications": "Notifications",
+        "webhooks": "Webhooks",
+        "ai": "AI",
+        "mcp": "MCP server",
+        "monitoring": "Error monitoring",
+        "analytics": "Product analytics",
+        "captcha": "Bot protection"
+      },
+      "provider": {
+        "direct": "Built-in delivery",
+        "custom": "Built-in signing",
+        "built-in": "Built-in server",
+        "memory": "In memory",
+        "console": "Printed to the console",
+        "local": "Local disk",
+        "dev": "Dev provider"
+      }
     }
   }
 }

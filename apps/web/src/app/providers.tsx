@@ -6,12 +6,19 @@ import { usePathname } from "next/navigation";
 
 const DEVTOOLS_BLOCKLIST_PATHS = ["/startup-os"] as const;
 
+/**
+ * The React Query devtools badge floats over every page, so it is opt-in:
+ * NEXT_PUBLIC_REACT_QUERY_DEVTOOLS=1 in development. A fresh project's
+ * preview shows the product, not a debugging widget on top of it.
+ */
 export function shouldRenderReactQueryDevtools(
   pathname: string | null,
   env = process.env.NODE_ENV,
+  optIn = process.env.NEXT_PUBLIC_REACT_QUERY_DEVTOOLS,
 ) {
   return (
     env === "development" &&
+    optIn === "1" &&
     !DEVTOOLS_BLOCKLIST_PATHS.some((blockedPath) => pathname?.includes(blockedPath))
   );
 }

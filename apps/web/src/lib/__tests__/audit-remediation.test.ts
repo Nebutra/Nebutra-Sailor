@@ -198,7 +198,7 @@ describe("UI/UX audit remediation invariants", () => {
   });
 
   it("keeps subscription plan status out of the dashboard header chrome", () => {
-    const layout = readFromRepo("apps/web/src/app/(app)/layout.tsx");
+    const layout = readFromRepo("apps/web/src/components/shell/product-chrome.tsx");
     const shell = readFromRepo("apps/web/src/app/providers/design-system-shell.tsx");
     const planBadge = readFromRepo("apps/web/src/components/billing/plan-badge.tsx");
 

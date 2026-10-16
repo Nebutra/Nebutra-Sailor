@@ -151,13 +151,14 @@ interface ThreadSummary {
 }
 
 /** English nav label → `Sidebar.nav.*` key (dashboard-nav groups, items, badges, settings sections). */
-const NAV_LABEL_KEYS: Record<string, string> = {
+export const NAV_LABEL_KEYS: Record<string, string> = {
   Product: "product",
   Build: "build",
   "Developer tools": "developers",
   Workspace: "workspace",
   Admin: "admin",
   "Startup OS": "startupOs",
+  "Get started": "getStarted",
   Connectors: "connectors",
   "Match your cofounder": "cofounder",
   Alpha: "alpha",

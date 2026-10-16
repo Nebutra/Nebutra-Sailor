@@ -1,17 +1,6 @@
 import { routing } from "@nebutra/i18n/routing";
-import {
-  ChartActivity,
-  CreditCard,
-  Key,
-  Lightning,
-  type Icon as LucideIcon,
-  Connection as Plug,
-  Servers,
-  SettingsGear,
-  Shield,
-  Users,
-  Webhook,
-} from "@nebutra/icons";
+import type { Icon as LucideIcon } from "@nebutra/icons";
+import { DASHBOARD_NAV_ITEMS, STARTUP_OS_HREF } from "./nav-items";
 
 export interface DashboardNavBadge {
   label: string;
@@ -38,41 +27,11 @@ export interface DashboardNavCapabilities {
   readonly startupAgentOS?: boolean;
 }
 
-const STARTUP_OS_NAV_ITEM: DashboardNavItem = {
-  href: "/startup-os",
-  label: "Startup OS",
-  icon: Lightning,
-  group: "Build",
-  badge: { label: "Alpha", tone: "beta" },
-};
-
-export const DASHBOARD_NAV_ITEMS: readonly DashboardNavItem[] = [
-  STARTUP_OS_NAV_ITEM,
-  { href: "/integrations", label: "Connectors", icon: Plug, group: "Build" },
-  { href: "/cofounder", label: "Match your cofounder", icon: Users, group: "Build" },
-  { href: "/settings/api-keys", label: "Api Keys", icon: Key, group: "Developer tools" },
-  { href: "/settings/webhooks", label: "Webhooks", icon: Webhook, group: "Developer tools" },
-  {
-    href: "/settings/provider-keys",
-    label: "Provider Keys",
-    icon: Servers,
-    group: "Developer tools",
-  },
-  { href: "/usage", label: "Usage", icon: ChartActivity, group: "Workspace" },
-  { href: "/billing", label: "Billing", icon: CreditCard, group: "Workspace" },
-  { href: "/settings", label: "Settings", icon: SettingsGear, group: "Workspace" },
-  {
-    href: "/admin",
-    label: "Admin",
-    icon: Shield,
-    group: "Admin",
-    badge: { label: "Owner", tone: "owner" },
-  },
-];
+export { DASHBOARD_NAV_ITEMS };
 
 export function getDashboardNavItems(capabilities?: DashboardNavCapabilities) {
   return capabilities?.startupAgentOS === false
-    ? DASHBOARD_NAV_ITEMS.filter((item) => item.href !== STARTUP_OS_NAV_ITEM.href)
+    ? DASHBOARD_NAV_ITEMS.filter((item) => item.href !== STARTUP_OS_HREF)
     : DASHBOARD_NAV_ITEMS;
 }
 

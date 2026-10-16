@@ -28,6 +28,20 @@ export function misansFontFaceCss(origin?: string): string {
   ).join("\n");
 }
 
+/**
+ * In development, with no asset bucket named, the faces would load from the
+ * brand's production CDN — which does not answer a localhost origin (CORS)
+ * and, in a fresh scaffold, does not exist yet. Every CJK page then logs a
+ * failed font request on each load. Leave the faces out there: the token
+ * stacks fall through to PingFang / YaHei, exactly as when a request fails.
+ */
+export function shouldServeCjkFaces(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  if (env.NODE_ENV !== "development") return true;
+  return Boolean(env.NEXT_PUBLIC_R2_PUBLIC_URL?.trim() || env.R2_PUBLIC_URL?.trim());
+}
+
 export interface CjkFontFaceProps {
   /** Asset origin override; defaults to the publicAssetUrl() resolution. */
   origin?: string;
@@ -45,6 +59,7 @@ export interface CjkFontFaceProps {
  * dedupes it by `href`, so rendering it twice costs nothing.
  */
 export function CjkFontFace({ origin, nonce }: CjkFontFaceProps) {
+  if (!origin && !shouldServeCjkFaces()) return null;
   return (
     <style href="nebutra-misans" precedence="default" nonce={nonce || undefined}>
       {misansFontFaceCss(origin)}

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { MISANS_FILES, MISANS_UNICODE_RANGE } from "../generated/index";
-import { misansFontFaceCss } from "./cjk-font-face";
+import { misansFontFaceCss, shouldServeCjkFaces } from "./cjk-font-face";
 import { FONT_REGISTRY } from "./index";
 
 /**
@@ -61,5 +61,18 @@ describe("DM Sans wiring", () => {
     // faces, caught by the same audit.
     const pkg = JSON.parse(read("../package.json")) as { files: string[] };
     expect(pkg.files).toContain("generated/dm-sans.woff2");
+  });
+});
+
+describe("shouldServeCjkFaces", () => {
+  it("serves the faces in production and wherever an asset bucket is named", () => {
+    expect(shouldServeCjkFaces({ NODE_ENV: "production" })).toBe(true);
+    expect(
+      shouldServeCjkFaces({ NODE_ENV: "development", R2_PUBLIC_URL: "https://a.example" }),
+    ).toBe(true);
+  });
+
+  it("leaves them out of local development with no bucket (the CDN refuses localhost)", () => {
+    expect(shouldServeCjkFaces({ NODE_ENV: "development" })).toBe(false);
   });
 });

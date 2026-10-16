@@ -21,6 +21,7 @@ import path from "node:path";
  *  - ENCRYPTION_KEY
  *  - API_SECRET_KEY
  *  - SESSION_SECRET
+ *  - SERVICE_SECRET (signs the product app's calls to the API gateway)
  *
  * Silent-skip semantics: if no `.env.example` exists, we do nothing (the
  * caller — `injectEnv` — may still write a minimal `.env.local`).
@@ -34,7 +35,8 @@ export type SecretName =
   | "WEBHOOK_SECRET"
   | "ENCRYPTION_KEY"
   | "API_SECRET_KEY"
-  | "SESSION_SECRET";
+  | "SESSION_SECRET"
+  | "SERVICE_SECRET";
 
 export type SecretMap = Record<SecretName, string>;
 
@@ -65,6 +67,7 @@ export function buildSecretMap(): SecretMap {
     ENCRYPTION_KEY: base64(32),
     API_SECRET_KEY: base64(32),
     SESSION_SECRET: base64(32),
+    SERVICE_SECRET: base64(32),
   };
 }
 

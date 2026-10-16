@@ -103,6 +103,10 @@ const nextConfig: NextConfig = {
 
   reactCompiler: true,
 
+  // The dev-tools badge sits bottom-left by default, on top of the sidebar's
+  // account row; bottom-right it covers nothing in the product shell.
+  devIndicators: { position: "bottom-right" },
+
   // Rewrite barrel imports of the heavy internal UI/icon/brand packages into
   // direct per-module imports so the build-time module graph stays small (80+
   // files import the ~1MB @nebutra/ui/primitives barrel). Mirrors the
