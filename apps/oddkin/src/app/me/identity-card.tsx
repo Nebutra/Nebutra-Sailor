@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { CardActions } from "@/components/card-actions";
+import { CharacterTile, shortTitle } from "@/components/character-tile";
+import { NoteText, NoteTopBar, topic } from "@/components/note";
 import { Oddo } from "@/components/oddo";
-import { sameType, typeOf, work } from "@/lib/catalog";
+import { sameType, work } from "@/lib/catalog";
 import { decodeWorks, encodeWorks, formFor, isMbti, isScene } from "@/lib/flow";
-import { characterImage, useIp, workImage } from "@/lib/ip";
 
 export function IdentityCard() {
   const params = useSearchParams();
-  const ip = useIp();
   const t = params.get("t");
   const works = decodeWorks(params.get("w"));
   const rawScene = params.get("s");
@@ -37,29 +37,40 @@ export function IdentityCard() {
   const twins = sameType(t, works, 3);
   const invite = `/join?from=${t}~${encodeWorks(works)}&s=${scene}`;
 
+  const first = twins[0];
+  const titles = works.map((w) => shortTitle(work(w)?.title));
+
   return (
-    <div className="mx-auto min-h-dvh max-w-[480px] bg-white pb-36">
-      <div ref={cardRef} className="bg-white px-4 pb-6 pt-[max(16px,env(safe-area-inset-top))]">
-        <div className="relative overflow-hidden rounded-[8px] bg-[#fff4ee] pt-4">
-          <span className="absolute left-3 top-3 rounded-md bg-you px-1.5 py-0.5 text-[12px] font-bold text-white">奇偶</span>
-          <Oddo form={formFor(t)} size={230} priority className="mx-auto" />
-        </div>
-        <h1 className="mt-4 text-[22px] font-bold leading-snug">我是 {t}，和我同频的是{twins[0] ? ` ${twins[0].name}` : "……"}</h1>
-        <p className="mt-1.5 text-[14px] leading-relaxed text-[#666]">
-          本命：{works.length ? works.map((w) => work(w)?.title.replace(/（.*）/, "")).join("、") : "还没选"}
-        </p>
-        {twins.length > 0 && (
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            {twins.map((c) => (
-              <div key={c.id} className="overflow-hidden rounded-[6px] bg-[#f5f5f5]">
-                <img src={characterImage(ip, c.id) ?? workImage(ip, c.work)} alt="" className="aspect-[3/4] w-full object-cover" />
-                <p className="truncate px-1.5 pb-1.5 pt-1 text-[13px] font-medium">{c.name}</p>
-                <p className="truncate px-1.5 pb-2 text-[11px] text-muted">{work(c.work)?.title.replace(/（.*）/, "")} · {c.mbti ? typeOf(c) : `${typeOf(c)}?`}</p>
-              </div>
-            ))}
+    <div className="mx-auto min-h-dvh max-w-[480px] bg-white pb-[calc(72px+env(safe-area-inset-bottom))]">
+      <NoteTopBar action={{ href: "/start", label: "再测一次" }} />
+      <div ref={cardRef} className="bg-white pb-5">
+        <div className="relative aspect-[3/4] w-full overflow-hidden bg-[linear-gradient(170deg,#fff7f2_0%,#ffe6d8_100%)]">
+          <div className="absolute inset-x-0 top-[9%] text-center">
+            <p className="text-[15px] tracking-[0.2em] text-[#b07a5e]">我的同频人格</p>
+            <p className="mt-1 text-[76px] font-bold leading-none tracking-[0.04em] text-ink">{t}</p>
           </div>
+          <Oddo form={formFor(t)} size={290} priority className="absolute bottom-[4%] left-1/2 -translate-x-1/2" />
+        </div>
+        <NoteText
+          title={<>我是 {t}，和我同频的是{first ? ` ${first.name}` : "……"}</>}
+          tags={[t, ...titles.map(topic), ...(first ? [topic(first.name)] : [])].filter((x, i, a) => x && a.indexOf(x) === i)}
+          meta="奇偶 Oddkin · 类型为本人自报；角色类型为 AI 初判，带 ? 的还有争议 · 仅供娱乐"
+        >
+          <p>
+            本命{titles.length ? `是${titles.join("、")}` : "还没选"}。
+            {first ? `和我同频的 ${t} 里，排第一的是《${shortTitle(work(first.work)?.title)}》的${first.name}。` : `角色库还在给 ${t} 找人。`}
+          </p>
+        </NoteText>
+        {twins.length > 0 && (
+          <section className="mt-5 border-t border-[#f0f0f0] px-4 pt-4">
+            <h2 className="text-[14px] text-[#666]">同频角色 {twins.length}</h2>
+            <div className="mt-2.5 grid grid-cols-3 gap-[5px]">
+              {twins.map((c) => (
+                <CharacterTile key={c.id} c={c} caption />
+              ))}
+            </div>
+          </section>
         )}
-        <p className="mt-4 text-[11px] text-muted">类型为本人自报；角色类型为 AI 初判，带 ? 的还有争议 · 仅供娱乐</p>
       </div>
       <CardActions cardRef={cardRef} fileName={`oddkin-${t}`} sharePath={invite} shareText={`我是 ${t}，来看看我们是哪对：`} shareLabel="邀请 TA 一起测" />
     </div>

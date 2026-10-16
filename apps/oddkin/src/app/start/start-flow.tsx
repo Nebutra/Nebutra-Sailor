@@ -65,18 +65,16 @@ export function StartFlow() {
         >
           {step === 0 && (
             <>
-              <h1 className="pt-3 text-center text-[20px] font-semibold">{from ? "TA 在等你，先选你的本命" : "选择你的本命"}</h1>
-              <p className="mt-1.5 text-center text-[13px] text-muted">同频角色会先从这里找</p>
-              <div className="mt-6 grid grid-cols-3 gap-3">
+              <h1 className="pt-2 text-center text-[18px] font-semibold text-ink">{from ? "TA 在等你，先选你的本命" : "选择你的本命"}</h1>
+              <div className="mx-auto mt-9 grid max-w-[313px] grid-cols-3 gap-x-[17px] gap-y-[19px]">
                 {WORKS.map((w) => {
                   const on = picked.includes(w.id);
                   return (
-                    <button key={w.id} type="button" aria-pressed={on} onClick={() => toggle(w.id)} className="relative aspect-square overflow-hidden rounded-[6px] bg-[#eee]">
+                    <button key={w.id} type="button" aria-pressed={on} onClick={() => toggle(w.id)} className="relative aspect-square overflow-hidden rounded-[4px] bg-[#eee]">
                       <img src={workImage(ip, w.id)} alt="" className="absolute inset-0 size-full object-cover" />
-                      <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0" />
-                      <span className="absolute bottom-1.5 left-2 right-2 text-left text-[14px] font-medium leading-tight text-white">{short(w.title)}</span>
-                      <span className={`absolute right-1.5 top-1.5 grid size-[18px] place-items-center rounded-full border-[1.5px] text-[11px] ${on ? "border-you bg-you text-white" : "border-white/90 bg-black/10"}`}>{on ? "✓" : ""}</span>
-                      {on && <span className="absolute inset-0 rounded-[6px] ring-2 ring-inset ring-you" />}
+                      <span className={`absolute inset-0 transition-colors ${on ? "bg-black/25" : "bg-gradient-to-t from-black/45 via-black/0 to-black/0"}`} />
+                      <span className="absolute bottom-1 left-1.5 right-1 text-left text-[14px] leading-tight text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.35)]">{short(w.title)}</span>
+                      <span className={`absolute right-1 top-1 grid size-5 place-items-center rounded-full border text-[11px] font-bold leading-none ${on ? "border-you bg-you text-white" : "border-white bg-black/5"}`}>{on ? "✓" : ""}</span>
                     </button>
                   );
                 })}
@@ -86,7 +84,7 @@ export function StartFlow() {
 
           {step === 1 && (
             <>
-              <h1 className="pt-3 text-center text-[20px] font-semibold">你的 MBTI</h1>
+              <h1 className="pt-2 text-center text-[18px] font-semibold text-ink">你的 MBTI</h1>
               <p className="mt-1.5 text-center text-[13px] text-muted">知道就直接选，拿不准选更像你的那边</p>
               <div className="mt-6 flex flex-col gap-5">
                 {LETTERS.map((row, i) => (
@@ -101,7 +99,7 @@ export function StartFlow() {
                             type="button"
                             aria-pressed={on}
                             onClick={() => setLetters((l) => l.map((v, j) => (j === i ? o.k : v)))}
-                            className={`rounded-[8px] px-3.5 py-3 text-left transition-colors ${on ? "bg-[#fff1ea] ring-1 ring-inset ring-you" : "bg-[#f5f5f5]"}`}
+                            className={`rounded-[6px] px-3.5 py-3 text-left transition-colors ${on ? "bg-[#fff1ea] ring-1 ring-inset ring-you" : "bg-[#f5f5f5]"}`}
                           >
                             <span className={`block text-[15px] font-semibold ${on ? "text-you" : "text-ink"}`}>{o.label}</span>
                             <span className="text-[12px] text-muted">{o.hint}</span>
@@ -118,7 +116,7 @@ export function StartFlow() {
 
           {step === 2 && type && (
             <>
-              <h1 className="pt-3 text-center text-[20px] font-semibold">和你同频的 {type}</h1>
+              <h1 className="pt-2 text-center text-[18px] font-semibold text-ink">和你同频的 {type}</h1>
               <p className="mt-1.5 text-center text-[13px] text-muted">点一下翻开</p>
               {twins.length > 0 ? (
                 <div className="mt-6 grid grid-cols-3 gap-2.5">
@@ -134,18 +132,16 @@ export function StartFlow() {
         </motion.main>
       </AnimatePresence>
 
-      <footer className="fixed inset-x-0 bottom-0 bg-white pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
-        <div className="mx-auto flex max-w-[480px] gap-3 px-4">
-          {step > 0 && (
-            <button type="button" onClick={() => setStep(step - 1)} className="h-11 flex-1 rounded-full bg-[#f5f5f5] text-[15px] font-medium text-ink">
-              上一步
-            </button>
-          )}
+      <footer className="fixed inset-x-0 bottom-0 bg-white pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5">
+        <div className="mx-auto flex max-w-[480px] gap-4 px-5">
+          <button type="button" onClick={() => (step === 0 ? router.back() : setStep(step - 1))} className="h-10 flex-1 rounded-full bg-[#f5f5f5] text-[15px] font-medium text-ink">
+            上一步
+          </button>
           <button
             type="button"
             disabled={!ready}
             onClick={next}
-            className="h-11 flex-[1.6] rounded-full bg-you text-[15px] font-semibold text-white disabled:bg-[#ffc9b3]"
+            className="h-10 flex-1 rounded-full bg-you text-[15px] font-medium text-white disabled:bg-[#ffc4ae]"
           >
             {cta}
           </button>

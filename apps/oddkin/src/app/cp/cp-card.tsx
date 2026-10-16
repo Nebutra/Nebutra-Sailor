@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRef } from "react";
 import { CardActions } from "@/components/card-actions";
+import { CharacterTile, shortTitle } from "@/components/character-tile";
+import { NoteText, NoteTopBar, topic } from "@/components/note";
 import { Oddo } from "@/components/oddo";
-import { type Character, cpMatches, work } from "@/lib/catalog";
+import { cpMatches, work } from "@/lib/catalog";
 import { decodeWorks, formFor, isMbti, isScene, SCENES } from "@/lib/flow";
-import { characterImage, useIp, workImage } from "@/lib/ip";
 import { RELATION_LABEL, TOUGH_RELATION_NOTE } from "@/lib/socionics";
 
 const RELATION_NAME: Record<string, string> = {
@@ -17,7 +18,6 @@ const RELATION_NAME: Record<string, string> = {
 
 export function CpCard() {
   const p = useSearchParams();
-  const ip = useIp();
   const a = p.get("a");
   const b = p.get("b");
   const rawScene = p.get("s");
@@ -35,50 +35,54 @@ export function CpCard() {
   const { relation, matches } = cpMatches(a, b, scene, favs, 3);
   const label = RELATION_LABEL[relation];
   const top = matches[0];
-  const pic = (c: Character) => characterImage(ip, c.id) ?? workImage(ip, c.work);
+
+  const sceneLabel = SCENES.find((x) => x.id === scene)?.label;
+  const topWork = top ? shortTitle(work(top.pair.work)?.title) : "";
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[480px] bg-white pb-36">
-      <div ref={cardRef} className="bg-white px-4 pb-6 pt-[max(16px,env(safe-area-inset-top))]">
+    <div className="mx-auto min-h-dvh max-w-[480px] bg-white pb-[calc(72px+env(safe-area-inset-bottom))]">
+      <NoteTopBar action={{ href: "/start", label: "我也测" }} />
+      <div ref={cardRef} className="bg-white pb-5">
         {top ? (
-          <div className="relative grid grid-cols-2 gap-[3px] overflow-hidden rounded-[8px]">
-            <img src={pic(top.asA)} alt={top.asA.name} className="aspect-[3/4] w-full object-cover" />
-            <img src={pic(top.asB)} alt={top.asB.name} className="aspect-[3/4] w-full object-cover" />
-            <span className="absolute left-3 top-3 rounded-md bg-you px-1.5 py-0.5 text-[12px] font-bold text-white">奇偶</span>
-            <span className="absolute bottom-2 left-2 rounded-full bg-black/45 px-2 py-0.5 text-[12px] text-white backdrop-blur">{a} · {top.asA.name}</span>
-            <span className="absolute bottom-2 right-2 rounded-full bg-black/45 px-2 py-0.5 text-[12px] text-white backdrop-blur">{top.asB.name} · {b}</span>
+          <div className="grid aspect-[4/3] w-full grid-cols-2 gap-[2px] bg-white">
+            <CharacterTile c={top.asA} caption rounded="" aspect="h-full" />
+            <CharacterTile c={top.asB} caption rounded="" aspect="h-full" />
           </div>
         ) : (
-          <div className="flex justify-center rounded-[8px] bg-[#fff4ee] pt-4">
-            <Oddo form={formFor(a)} size={150} />
-            <Oddo form={formFor(b)} size={150} flip />
+          <div className="flex aspect-[4/3] w-full items-end justify-center bg-[linear-gradient(170deg,#fff7f2_0%,#ffe6d8_100%)] pb-6">
+            <Oddo form={formFor(a)} size={170} />
+            <Oddo form={formFor(b)} size={170} flip />
           </div>
         )}
-        <p className="mt-4 text-[13px] text-muted">{SCENES.find((s) => s.id === scene)?.label} · {a} × {b}</p>
-        <h1 className="mt-1 text-[22px] font-bold leading-snug">
-          我们是「{label.name}」{top ? `，像《${work(top.pair.work)?.title.replace(/（.*）/, "")}》的${top.asA.name}和${top.asB.name}` : ""}
-        </h1>
-        <p className="mt-2 text-[15px] leading-relaxed text-[#444]">{label.line}</p>
-        {top?.pair.note && (
-          <p className="mt-3 rounded-[8px] bg-[#f7f7f7] px-3 py-2.5 text-[14px] leading-relaxed text-[#555]">
-            {top.pair.relation.map((r) => RELATION_NAME[r] ?? r).join(" / ")} · {top.pair.note}
+        <NoteText
+          title={`我们是「${label.name}」`}
+          tags={[a, b, topic(label.name), ...(top ? [topic(topWork)] : [])].filter((x, i, arr) => x && arr.indexOf(x) === i)}
+          meta={`${sceneLabel} · ${a} × ${b} · 「哪对」基于社会人格学类型间关系理论与角色 AI 初判，属于娱乐内容，不能预测你们关系的好坏`}
+        >
+          <p>
+            {top ? `像《${topWork}》的${top.asA.name}和${top.asB.name}。` : ""}
+            {label.line}
           </p>
-        )}
-        {label.tough && <p className="mt-3 text-[13px] leading-relaxed text-[#666]">{TOUGH_RELATION_NOTE}</p>}
-        <p className="mt-4 text-[11px] text-muted">「哪对」基于社会人格学类型间关系理论与角色 AI 初判，属于娱乐内容，不能预测你们关系的好坏</p>
+          {top?.pair.note && (
+            <p className="text-[15px] text-[#666]">
+              {top.pair.relation.map((r) => RELATION_NAME[r] ?? r).join(" / ")} · {top.pair.note}
+            </p>
+          )}
+          {label.tough && <p className="text-[15px] text-[#666]">{TOUGH_RELATION_NOTE}</p>}
+        </NoteText>
       </div>
 
       {matches.length > 1 && (
-        <section className="px-4">
-          <h2 className="mb-2 text-[15px] font-semibold">也很像</h2>
-          <div className="grid grid-cols-2 gap-[5px]">
+        <section className="border-t border-[#f0f0f0] px-4 pb-4 pt-4">
+          <h2 className="text-[14px] text-[#666]">也很像 {matches.length - 1}</h2>
+          <div className="mt-2.5 grid grid-cols-2 gap-[5px]">
             {matches.slice(1).map((m) => (
-              <div key={`${m.pair.a}${m.pair.b}`} className="overflow-hidden rounded-[4px] bg-[#f7f7f7]">
+              <div key={`${m.pair.a}${m.pair.b}`} className="overflow-hidden rounded-[4px] bg-[#fafafa]">
                 <div className="grid grid-cols-2 gap-[2px]">
-                  <img src={pic(m.asA)} alt="" className="aspect-[3/4] w-full object-cover" />
-                  <img src={pic(m.asB)} alt="" className="aspect-[3/4] w-full object-cover" />
+                  <CharacterTile c={m.asA} rounded="" />
+                  <CharacterTile c={m.asB} rounded="" />
                 </div>
-                <p className="px-2 py-2 text-[13px] leading-snug">{m.asA.name} & {m.asB.name}</p>
+                <p className="truncate px-2 py-2 text-[14px] font-medium leading-snug">{m.asA.name} & {m.asB.name}</p>
               </div>
             ))}
           </div>
