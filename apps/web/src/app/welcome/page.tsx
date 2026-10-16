@@ -234,9 +234,7 @@ export default async function WelcomePage() {
                 {index + 1}
               </span>
               <div className="min-w-0">
-                <h3 className="text-sm font-medium text-foreground">
-                  {t(`step.${step.key}.title`)}
-                </h3>
+                <h3 className="text-sm text-foreground">{t(`step.${step.key}.title`)}</h3>
                 <p className="mt-0.5 text-sm text-muted-foreground">{t(`step.${step.key}.body`)}</p>
               </div>
               <div className="col-start-2 mt-3 sm:col-start-auto sm:mt-0">

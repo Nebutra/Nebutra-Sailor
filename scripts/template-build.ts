@@ -83,6 +83,10 @@ const HARD_SKIP = new Set([
   "playwright-report",
   "test-results",
   "artifacts",
+  // Local state of this checkout: the preview database (.nebutra/pglite) of a
+  // `pnpm dev` that may be running right now. Copied live, it is a corrupt
+  // database the scaffold's first `pnpm dev` cannot open.
+  ".nebutra",
 ]);
 
 function copyTree(src: string, dst: string, verbose: boolean): number {

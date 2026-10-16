@@ -165,7 +165,7 @@ function PreviewOfferCard({
     <article className="flex min-h-full flex-col rounded-xl border border-border bg-card p-6 shadow-glass-sm">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-base font-medium text-foreground">{offer.name}</h3>
+          <h3 className="text-base text-foreground">{offer.name}</h3>
           {grant ? <p className="mt-1 text-sm text-muted-foreground">{grant}</p> : null}
         </div>
         {offer.highlight ? (

@@ -5,6 +5,7 @@ import { Button } from "@nebutra/ui/primitives";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { useRevalidate } from "@/lib/navigation/use-revalidate";
 
 /**
  * One click into the product with the account the local preview database
@@ -23,6 +24,7 @@ export function DemoSignInButton({
 }) {
   const t = useTranslations("preview");
   const router = useRouter();
+  const revalidate = useRevalidate();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -42,10 +44,10 @@ export function DemoSignInButton({
         setPending(false);
         return;
       }
-      // A full navigation: the server reads the new session cookie, and the
-      // signed-in chrome renders around the page.
+      // The server reads the new session cookie on the next render: the
+      // signed-in chrome renders around the page, with no page load.
       router.replace(returnTo);
-      router.refresh();
+      await revalidate("identity");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
       setPending(false);
