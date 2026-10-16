@@ -64,7 +64,7 @@ vi.mock("@nebutra/ui/primitives", () => ({
     children?: ReactNode;
     onClick?: ButtonHTMLAttributes<HTMLButtonElement>["onClick"];
     disabled?: boolean;
-    type?: string;
+    type?: "button" | "reset" | "submit";
     variant?: string;
   } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type">) => (
     <button type={type ?? "button"} onClick={onClick} disabled={disabled} {...rest}>

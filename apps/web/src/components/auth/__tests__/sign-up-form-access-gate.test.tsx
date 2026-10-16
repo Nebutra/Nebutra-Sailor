@@ -47,7 +47,7 @@ vi.mock("@nebutra/ui/primitives", () => ({
     ...props
   }: {
     children?: ReactNode;
-    type?: string;
+    type?: "button" | "reset" | "submit";
   } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type">) => (
     <button type={type ?? "button"} {...props}>
       {children}

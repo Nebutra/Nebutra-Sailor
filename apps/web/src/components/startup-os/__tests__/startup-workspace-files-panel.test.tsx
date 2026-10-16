@@ -74,7 +74,7 @@ const FILES: StartupOSFile[] = [
     kind: "source",
     language: "tsx",
     content: "export const Route = 'home';",
-    generatedFrom: "compiler",
+    generatedFrom: "startup-os-compiler",
     updatedAt: "2026-01-05T09:00:00.000Z",
   },
   {
@@ -82,7 +82,7 @@ const FILES: StartupOSFile[] = [
     kind: "config",
     language: "json",
     content: '{"name":"demo"}',
-    generatedFrom: "compiler",
+    generatedFrom: "startup-os-compiler",
     updatedAt: "2026-01-05T09:00:00.000Z",
   },
 ];

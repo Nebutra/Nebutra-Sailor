@@ -250,7 +250,7 @@ describe("POST /api/account (email change)", () => {
 
     // The mail goes to the *new* address, carrying the minted token.
     expect(sendEmailChangeEmail).toHaveBeenCalledTimes(1);
-    const mailArgs = sendEmailChangeEmail.mock.calls[0]?.[0] as unknown as {
+    const mailArgs = (sendEmailChangeEmail.mock.calls[0] as unknown[] | undefined)?.[0] as {
       to: string;
       confirmUrl: string;
     };
