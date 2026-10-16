@@ -9,23 +9,27 @@
  *   3. scaffolds `acme-rocket` from that template (SAILOR_TEMPLATE_LOCAL_DIR,
  *      --yes --json) — create-sailor installs dependencies and sets the brand
  *   4. `pnpm dev` in the scaffold, until it prints the product app's URL
- *   5. Playwright (chromium): / lands on /welcome showing the project's name
- *      and not Nebutra's, the one-click demo sign-in signs in, settings open;
- *      no page errors and no failed same-origin requests on the way. The
- *      site's / answers server-rendered HTML with real text.
+ *   5. Playwright (bundled Chromium in CI, installed Chrome locally): / lands
+ *      on /welcome showing the project's name and not Nebutra's, inside the
+ *      product shell (the Next app production runs — one runtime); /sign-in
+ *      is the shared sign-in and offers the demo account; the one-click demo
+ *      sign-in signs in; /workspace, /usage, /billing, /settings and the
+ *      settings pages answer 200 inside the shell, with no error overlay, no
+ *      page or console errors and no failed same-origin requests. The site's
+ *      / answers server-rendered HTML with real text.
  *   6. what the customer reads is theirs: every page walked (welcome,
- *      sign-in, each settings tab, billing, and every page the site serves
- *      per site-map.ts, en + zh) shows no Nebutra, no upstream product copy
- *      (Sailor, Agent OS, its prices, Nebutra's product names) and — in the
- *      product app — no notes meant for developers; the signed-in nav has no
- *      Startup OS, settings shows the demo account's email, no devtools
- *      widget floats over the app, no page loads images or media from
- *      another host, and every icon the app and the site serve (link rel
- *      icons, manifest icons, /favicon.ico) is an image that is not
+ *      sign-in, the product pages, every settings page, and every page the
+ *      site serves per site-map.ts, en + zh) shows no Nebutra, no upstream
+ *      product copy (Sailor, Agent OS, its prices, Nebutra's product names)
+ *      and — in the product app — no notes meant for developers; the
+ *      signed-in sidebar has no Startup OS, settings shows the demo account's
+ *      email, no devtools widget floats over the app, no page loads images
+ *      or media from another host, and every icon the app and the site serve
+ *      (link rel icons, manifest icons, /favicon.ico) is an image that is not
  *      byte-equal to Nebutra's own.
- *   7. screenshots (welcome light + dark, mobile, signed in, settings
- *      profile, site desktop + mobile, the pricing section) and timings into
- *      the output dir, then tears everything down.
+ *   7. screenshots — the walk's own, plus screens/: every product page in
+ *      light and dark × English and Chinese at 1440 and English at 390 — and
+ *      timings into the output dir, then tears everything down.
  *
  * Exits non-zero, naming the failed step, on any failure.
  *
@@ -97,7 +101,7 @@ const DEVELOPER_NOTES: ReadonlyArray<[label: string, pattern: RegExp]> = [
   ["browser-rendered", /browser-rendered/i],
 ];
 
-/** The preview database's demo account (apps/web/src/vite-app/preview-auth.ts). */
+/** The preview database's demo account (apps/web/src/lib/preview/index.ts). */
 const DEMO_EMAIL = "admin@example.com";
 
 /** Hosts a page may load images and media from: its own origins and data:/blob: URLs. */
@@ -354,6 +358,14 @@ function watch(context: BrowserContext, origins: string[]): PageWatch {
     page.on("pageerror", (error) =>
       state.problems.push(`page error on ${page.url()}: ${error.message}`),
     );
+    page.on("console", (message) => {
+      if (message.type() !== "error") return;
+      const text = message.text();
+      // A 401/403 is an answer the page expects (signed-out session probes);
+      // the response watcher below already judges every status.
+      if (/status of 40[13]\b/.test(text)) return;
+      state.problems.push(`console error on ${page.url()}: ${text.slice(0, 300)}`);
+    });
     page.on("requestfailed", (request) => {
       const failure = request.failure()?.errorText ?? "failed";
       // A navigation away aborts in-flight requests; that is not a failure.
@@ -575,6 +587,140 @@ async function expectBrandIcons(page: Page, origin: string, where: string): Prom
   return checked;
 }
 
+/** The product app's shell: proof the page is the real product, not a stand-in. */
+const APP_SHELL = '[data-ui="nebutra-app-shell"]';
+
+/**
+ * Next's error overlay (a dev-only dialog in a shadow root; Playwright's CSS
+ * engine pierces it). The dev-tools badge itself is not an error.
+ */
+const ERROR_OVERLAY = "[data-nextjs-dialog], [data-nextjs-dialog-overlay]";
+
+/** Pages a signed-in customer walks in the product app, besides /welcome. */
+const APP_ROUTES = ["/workspace", "/usage", "/billing", "/settings"] as const;
+
+/** Settings pages the template ships, walked for customer copy. */
+const SETTINGS_ROUTES = [
+  "/settings/account",
+  "/settings/appearance",
+  "/settings/security",
+  "/settings/team",
+  "/settings/api-keys",
+  "/settings/webhooks",
+  "/settings/provider-keys",
+  "/settings/notifications",
+] as const;
+
+/**
+ * Full-height screenshot of a page whose content scrolls inside the product
+ * shell's fixed-height panel: grow the viewport by what the panel hides.
+ */
+async function fullShot(page: Page, file: string): Promise<void> {
+  const viewport = page.viewportSize();
+  const hidden = await page.evaluate(() => {
+    let max = 0;
+    for (const el of Array.from(document.querySelectorAll("main, [data-ui] *"))) {
+      if (/(auto|scroll)/.test(getComputedStyle(el).overflowY)) {
+        max = Math.max(max, el.scrollHeight - el.clientHeight);
+      }
+    }
+    return max;
+  });
+  if (viewport && hidden > 0) {
+    await page.setViewportSize({
+      width: viewport.width,
+      height: Math.min(viewport.height + hidden, 6000),
+    });
+    await page.waitForTimeout(400);
+  }
+  await page.screenshot({ path: file, fullPage: true });
+  if (viewport && hidden > 0) await page.setViewportSize(viewport);
+}
+
+async function expectProductPage(page: Page, route: string, where: string): Promise<void> {
+  if ((await page.locator(APP_SHELL).count()) === 0) {
+    throw new GateError("app shell", `${where} (${route}) is not inside the product shell`);
+  }
+  if ((await page.locator(ERROR_OVERLAY).count()) > 0) {
+    throw new GateError("app", `${where} (${route}) shows Next's error overlay`);
+  }
+}
+
+/** Demo sign-in through the shared sign-in page: the button the preview adds. */
+async function signInWithDemo(page: Page, webUrl: string): Promise<void> {
+  await page.goto(`${webUrl}/sign-in`, { waitUntil: "domcontentloaded", timeout: 120_000 });
+  await settle(page);
+  await page
+    .getByRole("button", { name: /demo account|演示账号/i })
+    .first()
+    .click();
+  await page.waitForURL((url) => !url.pathname.startsWith("/sign-in"), { timeout: 120_000 });
+  await settle(page);
+}
+
+/**
+ * Screens a release reviewer looks at: each product page in light and dark,
+ * English and Chinese at 1440, and English light on a 390 phone.
+ */
+async function productScreens(
+  browser: Browser,
+  webUrl: string,
+  outDir: string,
+  origins: string[],
+): Promise<{ shots: string[]; problems: string[] }> {
+  const shots: string[] = [];
+  const problems: string[] = [];
+  const host = new URL(webUrl).hostname;
+  const variants = [
+    { tag: "en-light", locale: "en", dark: false, mobile: false },
+    { tag: "en-dark", locale: "en", dark: true, mobile: false },
+    { tag: "zh-light", locale: "zh-Hans", dark: false, mobile: false },
+    { tag: "zh-dark", locale: "zh-Hans", dark: true, mobile: false },
+    { tag: "en-390", locale: "en", dark: false, mobile: true },
+  ];
+  for (const v of variants) {
+    const context = await browser.newContext({
+      viewport: v.mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      deviceScaleFactor: v.mobile ? 2 : 1,
+      isMobile: v.mobile,
+      hasTouch: v.mobile,
+      colorScheme: v.dark ? "dark" : "light",
+    });
+    await context.addCookies([{ name: "NEXT_LOCALE", value: v.locale, domain: host, path: "/" }]);
+    const watcher = watch(context, origins);
+    const page = await context.newPage();
+    for (const route of ["/welcome", "/sign-in"]) {
+      await page.goto(`${webUrl}${route}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
+      await settle(page);
+      const file = path.join(
+        outDir,
+        "screens",
+        `${v.tag}-signed-out${route.replace(/\//g, "-")}.png`,
+      );
+      await fullShot(page, file);
+      shots.push(file);
+    }
+    await signInWithDemo(page, webUrl);
+    for (const route of ["/welcome", ...APP_ROUTES]) {
+      await page.goto(`${webUrl}${route}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
+      await settle(page);
+      await expectProductPage(page, route, `${v.tag}`);
+      if (v.mobile) {
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        if (overflow > 1) problems.push(`${route} scrolls sideways by ${overflow}px at 390`);
+      }
+      const file = path.join(outDir, "screens", `${v.tag}${route.replace(/\//g, "-")}.png`);
+      await fullShot(page, file);
+      shots.push(file);
+    }
+    problems.push(...watcher.problems.map((p) => `${v.tag}: ${p}`));
+    await context.close();
+  }
+  return { shots, problems };
+}
+
 async function browserChecks(
   browser: Browser,
   webUrl: string,
@@ -582,11 +728,12 @@ async function browserChecks(
   outDir: string,
 ): Promise<string[]> {
   const shots: string[] = [];
-  const shot = async (page: Page, name: string, fullPage = true) => {
+  const shot = async (page: Page, name: string) => {
     const file = path.join(outDir, `${name}.png`);
-    await page.screenshot({ path: file, fullPage });
+    await fullShot(page, file);
     shots.push(file);
   };
+  fs.mkdirSync(path.join(outDir, "screens"), { recursive: true });
   const origins = [webUrl, ...(siteUrl ? [siteUrl] : [])];
   const desktop = { width: 1440, height: 900 };
   const foreignMedia = new Set<string>();
@@ -603,6 +750,7 @@ async function browserChecks(
     .catch(() => undefined);
   await page
     .getByRole("heading", { level: 1 })
+    .first()
     .waitFor({ timeout: 60_000 })
     .catch(() => undefined);
   timings["browser: / → welcome rendered"] = Date.now() - firstLoad;
@@ -610,34 +758,34 @@ async function browserChecks(
   if (new URL(page.url()).pathname !== "/welcome") {
     throw new GateError("welcome", `/ landed on ${page.url()}, expected /welcome`);
   }
-  await page.getByRole("heading", { level: 1 }).waitFor({ timeout: 30_000 });
-  const h1 = await page.getByRole("heading", { level: 1 }).innerText();
+  const h1 = await page.getByRole("heading", { level: 1 }).first().innerText();
   if (!h1.includes(BRAND)) {
     throw new GateError("welcome", `the welcome headline reads "${h1}", expected "${BRAND}"`);
   }
+  await expectProductPage(page, "/welcome", "signed out");
   await expectCustomerCopy(page, "/welcome");
   const appIcons = await expectBrandIcons(page, webUrl, "the product app");
   log(`icons (product app): ${appIcons.join(", ")}`);
   await shot(page, "welcome-light-desktop");
 
-  // -- sign-in page, signed out
+  // -- sign-in page, signed out: the shared sign-in, offering the demo account
   const signInPage = await light.newPage();
   await signInPage.goto(`${webUrl}/sign-in`, { waitUntil: "domcontentloaded", timeout: 120_000 });
   await settle(signInPage);
   await expectCustomerCopy(signInPage, "/sign-in", { developerNotes: true });
+  if ((await signInPage.getByRole("button", { name: /demo account/i }).count()) === 0) {
+    throw new GateError("sign-in", "/sign-in does not offer the preview's demo account");
+  }
+  await shot(signInPage, "sign-in-desktop");
   await signInPage.close();
 
-  // -- the one-click demo sign-in → signed in
+  // -- the one-click demo sign-in on /welcome → signed in, inside the product shell
   const signIn = page.getByRole("button", { name: /sign in with the demo account/i });
   await signIn.waitFor({ timeout: 30_000 });
   const signInStarted = Date.now();
-  await Promise.all([
-    page.waitForURL(/\/welcome/, { waitUntil: "load", timeout: 60_000 }),
-    signIn.click(),
-  ]);
-  await settle(page);
+  await signIn.click();
   try {
-    await page.getByText(/Signed in as /).waitFor({ timeout: 30_000 });
+    await page.getByText(/Signed in as /).waitFor({ timeout: 60_000 });
   } catch {
     const shown = await page.locator("[role=alert]").allInnerTexts();
     throw new GateError(
@@ -645,45 +793,52 @@ async function browserChecks(
       `the demo sign-in did not sign in${shown.length ? `: ${shown.join(" ")}` : ""}`,
     );
   }
+  await settle(page);
   timings["browser: demo sign-in"] = Date.now() - signInStarted;
+  await expectProductPage(page, "/welcome", "signed in");
   await expectCustomerCopy(page, "/welcome (signed in)");
-  const nav = await page.getByRole("navigation", { name: "Product" }).innerText();
-  if (/Startup\s?OS/i.test(nav)) {
-    throw new GateError("app nav", `the signed-in navigation offers Nebutra's product: ${nav}`);
+  const rail = await page.locator(`${APP_SHELL} aside`).first().innerText();
+  if (/Startup\s?OS|cofounder|Connectors/i.test(rail)) {
+    throw new GateError("app nav", `the signed-in sidebar offers Nebutra's products: ${rail}`);
   }
   await shot(page, "signed-in-desktop");
 
-  // -- settings, signed in: the demo account's own details, every tab customer copy
-  await page.getByRole("link", { name: /open your workspace/i }).click();
-  await page.waitForURL(/\/settings/, { timeout: 30_000 });
-  await page.getByRole("heading", { name: "Settings" }).waitFor({ timeout: 30_000 });
+  // -- the product's own pages: each one inside the shell, in customer copy
+  for (const route of APP_ROUTES) {
+    const response = await page.goto(`${webUrl}${route}`, {
+      waitUntil: "domcontentloaded",
+      timeout: 120_000,
+    });
+    if (!response || response.status() >= 400) {
+      throw new GateError("app", `${route} answered ${response?.status() ?? "nothing"}`);
+    }
+    await settle(page);
+    await expectProductPage(page, route, "signed in");
+    await expectCustomerCopy(page, route, { developerNotes: route !== "/workspace" });
+    await shot(page, `${route.slice(1)}-desktop`);
+  }
+  // /settings shows the signed-in account
+  await page.goto(`${webUrl}/settings`, { waitUntil: "domcontentloaded", timeout: 120_000 });
   await settle(page);
-  try {
-    await page.getByText(DEMO_EMAIL).first().waitFor({ timeout: 30_000 });
-  } catch {
+  const shownEmail = await page.evaluate(
+    (email) =>
+      document.body.innerText.includes(email) ||
+      Array.from(document.querySelectorAll("input")).some((input) => input.value === email),
+    DEMO_EMAIL,
+  );
+  if (!shownEmail) {
     throw new GateError("settings", `the profile does not show the signed-in email ${DEMO_EMAIL}`);
   }
-  await expectCustomerCopy(page, "/settings (profile)", { developerNotes: true });
   const devtools = await page.evaluate(
     () => document.querySelectorAll('[class*="tsqd"], .TanStackRouterDevtools').length,
   );
   if (devtools > 0) {
     throw new GateError("settings", "a developer tools widget floats over the product app");
   }
-  await shot(page, "settings-profile-desktop");
-  const tabs = page.getByRole("tab");
-  const tabCount = await tabs.count();
-  for (let i = 0; i < tabCount; i++) {
-    const tab = tabs.nth(i);
-    const name = (await tab.innerText()).trim();
-    await tab.click();
-    await page.waitForTimeout(600);
+  for (const route of SETTINGS_ROUTES) {
+    await page.goto(`${webUrl}${route}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
     await settle(page);
-    await expectCustomerCopy(page, `/settings (${name})`, { developerNotes: true });
-  }
-  for (const route of ["/billing", "/startup-os"]) {
-    await page.goto(`${webUrl}${route}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await settle(page);
+    await expectProductPage(page, route, "settings");
     await expectCustomerCopy(page, route, { developerNotes: true });
   }
   await light.close();
@@ -694,7 +849,7 @@ async function browserChecks(
   const darkPage = await dark.newPage();
   await darkPage.goto(`${webUrl}/welcome`, { waitUntil: "domcontentloaded", timeout: 120_000 });
   await settle(darkPage);
-  await darkPage.getByRole("heading", { level: 1 }).waitFor({ timeout: 30_000 });
+  await darkPage.getByRole("heading", { level: 1 }).first().waitFor({ timeout: 30_000 });
   const isDark = await darkPage.evaluate(() => document.documentElement.classList.contains("dark"));
   if (!isDark) throw new GateError("welcome", "a dark-mode system does not get the dark theme");
   await shot(darkPage, "welcome-dark-desktop");
@@ -712,7 +867,7 @@ async function browserChecks(
   const mobilePage = await mobile.newPage();
   await mobilePage.goto(`${webUrl}/welcome`, { waitUntil: "domcontentloaded", timeout: 120_000 });
   await settle(mobilePage);
-  await mobilePage.getByRole("heading", { level: 1 }).waitFor({ timeout: 30_000 });
+  await mobilePage.getByRole("heading", { level: 1 }).first().waitFor({ timeout: 30_000 });
   const overflow = await mobilePage.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );
@@ -721,6 +876,16 @@ async function browserChecks(
   }
   await shot(mobilePage, "welcome-mobile");
   await mobile.close();
+
+  // -- every product screen, light/dark × en/zh, and a phone
+  const screens = await productScreens(browser, webUrl, outDir, origins);
+  shots.push(...screens.shots);
+  if (screens.problems.length > 0) {
+    throw new GateError(
+      "product screens",
+      `errors while walking the product app:\n  ${[...new Set(screens.problems)].slice(0, 25).join("\n  ")}`,
+    );
+  }
 
   // -- the site: server-rendered HTML with real text, then every page it serves
   if (!siteUrl) throw new GateError("site", "pnpm dev did not print the site's URL");
