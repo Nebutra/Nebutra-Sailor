@@ -173,12 +173,19 @@ export default function RootLayout({
 /**
  * Template for a new package
  */
-function getPackageTemplate(packageName: string): Record<string, string> {
+export function getPackageTemplate(packageName: string): Record<string, string> {
+  // Packages live at packages/<category>/<name>, three levels below the repo root,
+  // so they extend the root tsconfig.base.json — there is no packages/tsconfig.json.
+  // Tool versions come from the workspace catalog like every other package.
   return {
     "package.json": `{
   "name": "@nebutra/${packageName}",
   "version": "0.0.0",
   "type": "module",
+  "nebutra": {
+    "status": "wip",
+    "productionReady": false
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -190,22 +197,37 @@ function getPackageTemplate(packageName: string): Record<string, string> {
   "files": ["dist", "src"],
   "scripts": {
     "build": "tsup",
-    "typecheck": "tsc --noEmit"
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
-    "typescript": "^5.9.3",
-    "tsup": "^8.0.0"
+    "@types/node": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }`,
     "tsconfig.json": `{
-  "extends": "../../tsconfig.json",
+  "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./dist",
     "rootDir": "./src"
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }`,
+    "tsup.config.ts": `import { defineConfig } from "tsup";
+
+export default defineConfig({
+  entry: { index: "src/index.ts" },
+  format: ["esm"],
+  dts: true,
+  sourcemap: true,
+  clean: true,
+  target: "es2022",
+});
+`,
     "src/index.ts": `/**
  * @nebutra/${packageName}
  *

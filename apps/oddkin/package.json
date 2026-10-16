@@ -22,6 +22,7 @@
     "@heroui/styles": "3.2.6",
     "@internationalized/date": "3.12.0",
     "@nebutra/brand": "workspace:*",
+    "@nebutra/consumer-ui": "workspace:*",
     "@nebutra/fonts": "workspace:*",
     "@nebutra/icons": "workspace:*",
     "@nebutra/tokens": "workspace:*",

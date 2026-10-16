@@ -16,28 +16,19 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
     );
   }
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[440px] flex-col px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-[max(16px,env(safe-area-inset-top))]">
-      <span className="font-display text-[28px]">奇偶</span>
-      <section className="relative mt-8 flex flex-col items-center text-center">
-        <div className="oddkin-glow absolute inset-x-10 top-0 h-56" aria-hidden />
-        <Oddo form={formFor(t)} size={210} priority className="relative" />
-        <p className="mt-2 text-sm text-[color:var(--muted)]">TA 是</p>
-        <p className="font-display text-[56px] leading-none tracking-wider text-you">{t}</p>
-        <h1 className="mt-4 font-display text-[30px] leading-tight">
-          TA 想知道，你们俩
-          <br />
-          像哪部剧里的哪一对
-        </h1>
-      </section>
-      <div className="mt-auto flex flex-col gap-3 pt-8">
-        <Link
-          href={`/start?s=${scene}&from=${encodeURIComponent(sp.from ?? "")}`}
-          className="flex h-14 items-center justify-center rounded-full bg-ink text-[17px] font-semibold text-white shadow-[0_14px_30px_-14px_rgb(30_27_38/0.7)]"
-        >
-          30 秒，对一对 →
-        </Link>
-        <p className="text-center text-xs text-[color:var(--muted)]">{SCENES.find((s) => s.id === scene)?.label} · 不用注册</p>
+    <main className="mx-auto flex min-h-dvh max-w-[480px] flex-col bg-white px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-[max(16px,env(safe-area-inset-top))]">
+      <span className="w-fit rounded-md bg-you px-1.5 py-0.5 text-[13px] font-bold text-white">奇偶</span>
+      <div className="mt-6 rounded-[8px] bg-[#fff4ee] pt-4">
+        <Oddo form={formFor(t)} size={230} priority className="mx-auto" />
       </div>
+      <h1 className="mt-5 text-[22px] font-bold leading-snug">一个 {t} 邀请你：看看你们像哪部剧里的哪一对</h1>
+      <p className="mt-2 text-[14px] text-[#666]">{SCENES.find((s) => s.id === scene)?.label} · 30 秒 · 不用注册 · 答完之前看不到 TA 的选择</p>
+      <Link
+        href={`/start?s=${scene}&from=${encodeURIComponent(sp.from ?? "")}`}
+        className="mt-auto flex h-11 items-center justify-center rounded-full bg-you text-[15px] font-semibold text-white"
+      >
+        开始
+      </Link>
     </main>
   );
 }

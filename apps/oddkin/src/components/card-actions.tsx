@@ -1,55 +1,29 @@
 "use client";
 
-import { Button, toast } from "@heroui/react";
-import { domToPng } from "modern-screenshot";
+import { toast } from "@heroui/react";
+import { useShareCard } from "@nebutra/consumer-ui";
 import type { RefObject } from "react";
 
-/** Save the card as a PNG and share a link — the two actions every result card ends with. */
-export function CardActions({
-  cardRef,
-  fileName,
-  sharePath,
-  shareText,
-  shareLabel,
-}: {
-  cardRef: RefObject<HTMLElement | null>;
-  fileName: string;
-  sharePath: string;
-  shareText: string;
-  shareLabel: string;
-}) {
-  async function save() {
-    if (!cardRef.current) return;
-    const url = await domToPng(cardRef.current, { scale: 3, backgroundColor: "#fcf8f3" });
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${fileName}.png`;
-    a.click();
-    toast.success("卡片已保存");
-  }
-
-  async function share() {
-    const url = new URL(sharePath, window.location.origin).toString();
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: "奇偶 Oddkin", text: shareText, url });
-        return;
-      } catch {
-        // dismissed — fall through to copy
-      }
-    }
-    await navigator.clipboard.writeText(`${shareText} ${url}`);
-    toast.success("链接已复制，发给 TA 吧");
-  }
-
+/** Save + share bar under every result card; feedback copy lives here, logic in @nebutra/consumer-ui. */
+export function CardActions({ cardRef, fileName, sharePath, shareText, shareLabel }: { cardRef: RefObject<HTMLElement | null>; fileName: string; sharePath: string; shareText: string; shareLabel: string }) {
+  const { save, share } = useShareCard(cardRef, "#ffffff");
   return (
-    <div className="grid grid-cols-[1fr_1.2fr] gap-2.5">
-      <Button fullWidth variant="secondary" size="lg" className="h-14 rounded-full bg-white text-[16px] font-semibold" onPress={save}>
-        保存卡片
-      </Button>
-      <Button fullWidth variant="primary" size="lg" className="h-14 rounded-full bg-[color:var(--oddkin-you)] text-[16px] font-semibold text-white" onPress={share}>
-        {shareLabel}
-      </Button>
+    <div className="fixed inset-x-0 bottom-0 bg-white pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
+      <div className="mx-auto flex max-w-[480px] gap-3 px-4">
+        <button type="button" onClick={async () => { await save(fileName); toast.success("已保存到相册"); }} className="h-11 flex-1 rounded-full bg-[#f5f5f5] text-[15px] font-medium text-ink">
+          保存图片
+        </button>
+        <button
+          type="button"
+          onClick={async () => {
+            const r = await share({ title: "奇偶 Oddkin", text: shareText, path: sharePath });
+            if (r === "copied") toast.success("链接已复制，发给 TA 吧");
+          }}
+          className="h-11 flex-[1.6] rounded-full bg-you text-[15px] font-semibold text-white"
+        >
+          {shareLabel}
+        </button>
+      </div>
     </div>
   );
 }

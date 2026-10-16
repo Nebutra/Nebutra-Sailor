@@ -6,7 +6,7 @@ const monorepoRoot = path.join(__dirname, "../..");
 const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: monorepoRoot,
-  transpilePackages: ["@nebutra/fonts", "@nebutra/brand", "@nebutra/ui", "@nebutra/tokens", "@nebutra/icons"],
+  transpilePackages: ["@nebutra/consumer-ui", "@nebutra/fonts", "@nebutra/brand", "@nebutra/ui", "@nebutra/tokens", "@nebutra/icons"],
   turbopack: { root: monorepoRoot },
   experimental: { optimizePackageImports: ["@nebutra/icons"] },
 };

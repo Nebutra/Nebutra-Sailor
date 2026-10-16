@@ -1,26 +1,36 @@
 "use client";
 
-import { motion } from "motion/react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { CardActions } from "@/components/card-actions";
 import { Oddo } from "@/components/oddo";
-import { sameType, work } from "@/lib/catalog";
+import { sameType, typeOf, work } from "@/lib/catalog";
 import { decodeWorks, encodeWorks, formFor, isMbti, isScene } from "@/lib/flow";
+import { characterImage, useIp, workImage } from "@/lib/ip";
 
 export function IdentityCard() {
   const params = useSearchParams();
+  const ip = useIp();
   const t = params.get("t");
   const works = decodeWorks(params.get("w"));
   const rawScene = params.get("s");
   const scene = isScene(rawScene) ? rawScene : "friend";
   const cardRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (!isMbti(t)) return;
+    try {
+      localStorage.setItem("oddkin:me", `t=${t}&w=${encodeWorks(works)}&s=${scene}`);
+    } catch {
+      // storage blocked — the link itself still carries the card
+    }
+  }, [t, works, scene]);
+
   if (!isMbti(t)) {
     return (
       <main className="grid min-h-dvh place-items-center p-6 text-center">
-        <Link href="/" className="underline">这张卡的链接不完整，重新开始</Link>
+        <Link href="/start" className="text-you">还没有卡片，去测一测</Link>
       </main>
     );
   }
@@ -28,48 +38,30 @@ export function IdentityCard() {
   const invite = `/join?from=${t}~${encodeWorks(works)}&s=${scene}`;
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[440px] flex-col gap-5 px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-[max(16px,env(safe-area-inset-top))]">
-      <motion.div
-        ref={cardRef}
-        initial={{ y: 30, opacity: 0, rotate: -2 }}
-        animate={{ y: 0, opacity: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 200, damping: 20 }}
-        className="oddkin-foil rounded-[30px] p-[3px] shadow-[0_30px_60px_-30px_rgb(120_80_40/0.6)]"
-      >
-        <div className="flex flex-col items-center rounded-[27px] bg-[color:oklch(0.99_0.006_75)] px-5 pb-6 pt-5">
-          <div className="flex w-full items-center justify-between text-xs text-[color:var(--muted)]">
-            <span className="font-display text-base text-ink">奇偶</span>
-            <span>我的偶朵</span>
-          </div>
-          <div className="relative mt-2">
-            <div className="oddkin-glow absolute inset-0 scale-110" aria-hidden />
-            <Oddo form={formFor(t)} size={220} priority className="relative" />
-          </div>
-          <p className="font-display text-[56px] leading-none tracking-wider">{t}</p>
-          {works.length > 0 && (
-            <p className="mt-2 text-xs text-[color:var(--muted)]">本命 · {works.map((w) => work(w)?.title.replace(/（.*）/, "")).join(" / ")}</p>
-          )}
-          {twins.length > 0 && (
-            <div className="mt-5 w-full">
-              <p className="mb-2 text-center text-xs text-[color:var(--muted)]">和我同频的角色</p>
-              <div className="grid grid-cols-3 gap-2">
-                {twins.map((c) => (
-                  <div key={c.id} className="rounded-2xl bg-white px-2 py-3 text-center shadow-[0_8px_18px_-14px_rgb(120_80_40/0.5)]">
-                    <p className="font-display text-[17px] leading-tight">{c.name}</p>
-                    <p className="mt-1 truncate text-[10px] text-[color:var(--muted)]">{work(c.work)?.title.replace(/（.*）/, "")}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-          <p className="mt-5 text-[10px] text-[color:var(--muted)]">类型由你自报 · 角色类型为 AI 初判与社区投票 · 仅供娱乐</p>
+    <div className="mx-auto min-h-dvh max-w-[480px] bg-white pb-36">
+      <div ref={cardRef} className="bg-white px-4 pb-6 pt-[max(16px,env(safe-area-inset-top))]">
+        <div className="relative overflow-hidden rounded-[8px] bg-[#fff4ee] pt-4">
+          <span className="absolute left-3 top-3 rounded-md bg-you px-1.5 py-0.5 text-[12px] font-bold text-white">奇偶</span>
+          <Oddo form={formFor(t)} size={230} priority className="mx-auto" />
         </div>
-      </motion.div>
-
-      <div className="mt-auto flex flex-col gap-3">
-        <p className="text-center text-sm">一个人是奇。叫上 TA，看看你们是哪对。</p>
-        <CardActions cardRef={cardRef} fileName={`oddkin-${t}`} sharePath={invite} shareText={`我是 ${t}，来看看我们是哪对：`} shareLabel="邀请 TA" />
+        <h1 className="mt-4 text-[22px] font-bold leading-snug">我是 {t}，和我同频的是{twins[0] ? ` ${twins[0].name}` : "……"}</h1>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-[#666]">
+          本命：{works.length ? works.map((w) => work(w)?.title.replace(/（.*）/, "")).join("、") : "还没选"}
+        </p>
+        {twins.length > 0 && (
+          <div className="mt-4 grid grid-cols-3 gap-2">
+            {twins.map((c) => (
+              <div key={c.id} className="overflow-hidden rounded-[6px] bg-[#f5f5f5]">
+                <img src={characterImage(ip, c.id) ?? workImage(ip, c.work)} alt="" className="aspect-[3/4] w-full object-cover" />
+                <p className="truncate px-1.5 pb-1.5 pt-1 text-[13px] font-medium">{c.name}</p>
+                <p className="truncate px-1.5 pb-2 text-[11px] text-muted">{work(c.work)?.title.replace(/（.*）/, "")} · {c.mbti ? typeOf(c) : `${typeOf(c)}?`}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="mt-4 text-[11px] text-muted">类型为本人自报；角色类型为 AI 初判，带 ? 的还有争议 · 仅供娱乐</p>
       </div>
-    </main>
+      <CardActions cardRef={cardRef} fileName={`oddkin-${t}`} sharePath={invite} shareText={`我是 ${t}，来看看我们是哪对：`} shareLabel="邀请 TA 一起测" />
+    </div>
   );
 }

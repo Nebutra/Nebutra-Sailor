@@ -1,0 +1,54 @@
+{
+  "name": "@nebutra/consumer-ui",
+  "version": "0.0.0",
+  "type": "module",
+  "nebutra": {
+    "status": "wip",
+    "productionReady": false
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./src/styles.css"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@types/d3-force": "^3.0.10",
+    "@types/node": "catalog:",
+    "@types/react": "^19.2.14",
+    "motion": "14.2.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "dependencies": {
+    "@use-gesture/react": "10.3.1",
+    "d3-force": "3.0.0",
+    "modern-screenshot": "4.7.0"
+  },
+  "description": "Consumer-grade interaction kit: motion language, physics bubble picker, collectible foil card, headless share actions. Product-agnostic.",
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19",
+    "motion": ">=14"
+  },
+  "license": "MIT"
+}

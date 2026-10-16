@@ -1,54 +1,41 @@
 /* Oddkin CSS entry. Consumer-grade stack: Tailwind v4 + HeroUI v3 themed to Oddkin. */
 @import "tailwindcss";
 @import "@heroui/styles";
+@import "@nebutra/consumer-ui/styles.css";
 
 @source "../**/*.{ts,tsx}";
 
-@font-face {
-  font-family: "Smiley Sans";
-  src: url("/fonts/smiley-sans.woff2") format("woff2");
-  font-display: swap;
-}
 
-/* HeroUI theme variables → Oddkin brand (light only for now). */
+/* Xiaohongshu-anchored visual language (refs/xhs/README.md): grey page, white cards,
+   no borders or shadows, 4px image radius, system type, one accent. */
 :root {
-  --oddkin-you: oklch(0.7 0.19 42);      /* 心橙 #ff6b35 */
-  --oddkin-them: oklch(0.55 0.22 268);   /* TA 蓝 #3f5ef7 */
-  --oddkin-ink: oklch(0.22 0.02 300);    /* #1e1b26 */
-  --oddkin-paper: oklch(0.985 0.008 75); /* warm paper */
+  --oddkin-you: #ff6b35;   /* accent, the xhs-red slot */
+  --oddkin-them: #3f5ef7;
+  --oddkin-ink: #333333;
+  --oddkin-paper: #fafafa;
+  --oddkin-muted: #9a9a9a;
 
   --background: var(--oddkin-paper);
   --foreground: var(--oddkin-ink);
-  --surface: oklch(1 0 0);
-  --surface-secondary: oklch(0.965 0.012 70);
+  --surface: #ffffff;
   --accent: var(--oddkin-you);
-  --accent-foreground: oklch(1 0 0);
-  --muted: oklch(0.52 0.02 300);
-  --radius: 1rem;
-  --field-radius: 1.25rem;
+  --accent-foreground: #ffffff;
+  --muted: var(--oddkin-muted);
+  --radius: 0.5rem;
 }
 
 @theme inline {
-  --font-display: "Smiley Sans", "MiSans", system-ui, sans-serif;
+  --font-sans: -apple-system, "PingFang SC", "MiSans", "Helvetica Neue", system-ui, sans-serif;
+  --font-display: var(--font-sans);
   --color-you: var(--oddkin-you);
   --color-them: var(--oddkin-them);
   --color-ink: var(--oddkin-ink);
   --color-paper: var(--oddkin-paper);
+  --color-muted: var(--oddkin-muted);
 }
 
 html, body { background: var(--oddkin-paper); color: var(--oddkin-ink); }
 body { -webkit-tap-highlight-color: transparent; }
 
-/* Paper grain + warm glow behind characters. */
-.oddkin-grain::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
-  background-image: radial-gradient(oklch(0.7 0.05 70 / .08) 1px, transparent 1px);
-  background-size: 3px 3px;
-}
-.oddkin-glow { background: radial-gradient(closest-side, oklch(0.8 0.15 55 / .45), transparent 70%); filter: blur(8px); }
-.oddkin-foil {
-  background: linear-gradient(115deg, oklch(0.9 0.08 20), oklch(0.92 0.08 120), oklch(0.9 0.08 220), oklch(0.92 0.08 320), oklch(0.9 0.08 20));
-  background-size: 300% 300%; animation: foil 6s linear infinite;
-}
-@keyframes foil { to { background-position: 300% 0; } }
-@media (prefers-reduced-motion: reduce) { .oddkin-foil { animation: none; } }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
