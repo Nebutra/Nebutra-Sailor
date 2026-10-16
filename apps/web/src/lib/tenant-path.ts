@@ -58,6 +58,7 @@ export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   "providers",
   "select-org",
   "signup",
+  "welcome",
   "_next",
   "static",
   "favicon.ico",

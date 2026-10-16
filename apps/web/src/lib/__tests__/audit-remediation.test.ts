@@ -281,15 +281,16 @@ describe("UI/UX audit remediation invariants", () => {
   it("uses real dashboard IA routes with breadcrumb navigation", () => {
     const shell = readFromRepo("apps/web/src/app/providers/design-system-shell.tsx");
     const navModel = readFromRepo("apps/web/src/app/providers/dashboard-nav.ts");
+    const navItems = readFromRepo("apps/web/src/app/providers/nav-items.ts");
 
     // Real Product IA routes (the Operations group — Billing/Tenants/Audit —
     // was intentionally removed from the sidebar; those pages remain reachable
     // by route but are no longer top-level nav items). The Home item was merged
     // into Startup OS; /workspace is a post-login alias, not a nav item.
-    expect(navModel).toContain('href: "/startup-os"');
-    expect(navModel).not.toContain('href: "/workspace"');
-    expect(navModel).toContain('href: "/integrations"');
-    expect(navModel).toContain('href: "/admin"');
+    expect(navItems).toContain('STARTUP_OS_HREF = "/startup-os"');
+    expect(navItems).not.toContain('href: "/workspace"');
+    expect(navItems).toContain('href: "/integrations"');
+    expect(navItems).toContain('href: "/admin"');
     expect(navModel).toContain('import { routing } from "@nebutra/i18n/routing"');
     expect(navModel).toContain("export function stripLocalePrefix");
     expect(navModel).toContain("const normalizedPathname = stripLocalePrefix(pathname)");

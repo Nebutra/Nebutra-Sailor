@@ -87,6 +87,23 @@ describe("buildBillingSelfServiceModel", () => {
     expect(model.plans.find((plan) => plan.id === "pro_yearly")?.action.enabled).toBe(false);
   });
 
+  it("names no rail: any readiness that reports checkout and portal ready opens them", () => {
+    const model = buildBillingSelfServiceModel({
+      currentPlan: "FREE",
+      env: { PRICE_ID_PRO_MONTHLY: "pro_monthly_offer" },
+      readiness: {
+        provider: "creem",
+        status: "ready",
+        title: "ready",
+        description: "ready",
+        checkoutReady: true,
+        portalReady: true,
+      },
+    });
+    expect(model.portal.enabled).toBe(true);
+    expect(model.plans.find((plan) => plan.id === "pro_monthly")?.action.enabled).toBe(true);
+  });
+
   it("marks the server's current plan as active", () => {
     const model = buildBillingSelfServiceModel({ currentPlan: "pro" });
     expect(model.activePlan.id).toBe("pro_monthly");
