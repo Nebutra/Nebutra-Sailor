@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Propojené účty",
-        "description": "Zkontrolujte metody přihlášení přes OAuth propojené s vaší identitou Nebutra.",
+        "description": "Zkontrolujte metody přihlášení přes OAuth propojené s vaší identitou {brandName}.",
         "connected": "Připojeno",
         "connect": "Připojit",
         "help": "Než poskytovatele odpojte, ujistěte se, že máte k dispozici alespoň jednu důvěryhodnou metodu přihlášení.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Spusťte svůj startup s řízením od prvního dne.",
       "tagline": "Multi-regionální agenti, multi-tenant výchozí. Bez nutnosti týmu platformy."
     },
     "signIn": {
-      "title": "Přihlásit se do Nebutra",
+      "title": "Přihlásit se do {brandName}",
       "subtitle": "Vyberte způsob přihlášení.",
       "continueWith": "Pokračovat pomocí",
       "continueWithProvider": "Pokračovat pomocí {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Přesměrováváme vás na {provider} pro {email}.",
       "ssoError": "Enterprise SSO se nepodařilo spustit. Zkuste jinou metodu.",
       "ssoRetry": "Zkusit znovu",
-      "newToProduct": "Nový v Nebutra?",
+      "newToProduct": "Nový v {brandName}?",
       "signUpLink": "Registrovat se",
       "homeLink": "Domů",
       "signInFailed": "Přihlášení se nezdařilo",
@@ -382,8 +382,8 @@
       "captchaError": "Ověření proti botům se nezdařilo. Obnovte stránku a zkuste to znovu."
     },
     "signUp": {
-      "title": "Vytvořte si účet Nebutra",
-      "subtitle": "Jeden účet pro všechny aplikace Nebutra.",
+      "title": "Vytvořte si účet {brandName}",
+      "subtitle": "Jeden účet pro všechny aplikace {brandName}.",
       "firstNameLabel": "Jméno",
       "lastNameLabel": "Příjmení",
       "firstNamePlaceholder": "Jméno",
@@ -392,8 +392,7 @@
       "submitLoading": "Vytváření účtu…",
       "alreadyHaveAccount": "Už máte účet?",
       "signInLink": "Přihlásit se",
-      "signUpFailed": "Registrace se nezdařila",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Registrace se nezdařila"
     },
     "passkeys": {
       "title": "Klíče k přihlášení",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Přihlášení dokončeno",
       "title": "Jste přihlášen/a",
-      "description": "Vaše relace je připravena. Otevíráme pracovní prostor Nebutra a zachováváme bezpečné předání z autentizačního procesu.",
+      "description": "Vaše relace je připravena. Otevíráme pracovní prostor {brandName} a zachováváme bezpečné předání z autentizačního procesu.",
       "session": "Relace",
       "verified": "Ověřeno",
       "workspace": "Pracovní prostor",
@@ -694,7 +693,7 @@
   "settings": {
     "apiKeys": {
       "title": "Klíče API",
-      "description": "Vytvářejte a spravujte klíče API pro programový přístup k Nebutra.",
+      "description": "Vytvářejte a spravujte klíče API pro programový přístup k {brandName}.",
       "createButton": "Vytvořit klíč API",
       "noPermission": "Nemáte oprávnění k zobrazení klíčů API.",
       "loading": "Načítání…",
@@ -771,7 +770,7 @@
     },
     "notifications": {
       "title": "Oznámení",
-      "description": "Nastavte, jak vás Nebutra kontaktuje pro jednotlivé typy událostí a kanály doručování.",
+      "description": "Nastavte, jak vás {brandName} kontaktuje pro jednotlivé typy událostí a kanály doručování.",
       "actions": {
         "resetAll": "Obnovit výchozí hodnoty",
         "save": "Uložit"
@@ -827,7 +826,7 @@
       "create": {
         "heading": "Nový koncový bod",
         "urlLabel": "URL koncového bodu",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Události",
         "submit": "Vytvořit koncový bod",
         "submitting": "Vytváří se…",

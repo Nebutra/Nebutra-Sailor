@@ -335,7 +335,7 @@
       },
       "connectedAccounts": {
         "title": "Connected accounts",
-        "description": "Review OAuth sign-in methods linked to your Nebutra identity.",
+        "description": "Review OAuth sign-in methods linked to your {brandName} identity.",
         "connected": "Connected",
         "connect": "Connect",
         "help": "Keep at least one trusted sign-in method available before unlinking a provider.",
@@ -369,12 +369,12 @@
       "providerManaged": "Managed by your provider"
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Ship your Startup, governed from day one.",
       "tagline": "Multi-region agents, multi-tenant by default. No platform team required."
     },
     "signIn": {
-      "title": "Log in to Nebutra",
+      "title": "Log in to {brandName}",
       "subtitle": "Welcome back. Sign in to continue.",
       "continueWith": "Continue with",
       "continueWithProvider": "Continue with {provider}",
@@ -411,7 +411,7 @@
       "ssoDescription": "Redirecting you to {provider} for {email}.",
       "ssoError": "Enterprise SSO could not start. Try another method.",
       "ssoRetry": "Try again",
-      "newToProduct": "New to Nebutra?",
+      "newToProduct": "New to {brandName}?",
       "signUpLink": "Sign up",
       "homeLink": "Home",
       "signInFailed": "Sign in failed",
@@ -427,8 +427,8 @@
       "oauthUnavailable": "This sign-in method is temporarily unavailable. Use email and password, or try another provider."
     },
     "signUp": {
-      "title": "Create your Nebutra account",
-      "subtitle": "One account for every Nebutra app.",
+      "title": "Create your {brandName} account",
+      "subtitle": "One account for every {brandName} app.",
       "firstNameLabel": "First name",
       "lastNameLabel": "Last name",
       "firstNamePlaceholder": "First",
@@ -440,7 +440,7 @@
       "signUpFailed": "Sign up failed",
       "inviteLabel": "Invite code",
       "invitePlaceholder": "neb_...",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled.",
+      "inviteHint": "{brandName} is invite-only while the cold-start gate is enabled.",
       "inviteRequired": "A valid invite code is required to sign up.",
       "inviteInvalid": "Invite code is invalid, expired, or not available.",
       "inviteRedemptionFailed": "Invite redemption failed. Contact support before retrying."
@@ -511,7 +511,7 @@
     "loginSuccess": {
       "eyebrow": "Login complete",
       "title": "You're signed in",
-      "description": "Your session is ready. We are opening the Nebutra workspace and preserving the secure handoff from the authentication flow.",
+      "description": "Your session is ready. We are opening the {brandName} workspace and preserving the secure handoff from the authentication flow.",
       "session": "Session",
       "verified": "Verified",
       "workspace": "Workspace",
@@ -779,7 +779,7 @@
   "settings": {
     "apiKeys": {
       "title": "API Keys",
-      "description": "Generate and manage API keys for programmatic access to Nebutra.",
+      "description": "Generate and manage API keys for programmatic access to {brandName}.",
       "createButton": "Create API key",
       "noPermission": "You do not have permission to view API keys.",
       "loading": "Loading…",
@@ -810,7 +810,7 @@
       },
       "dialog": {
         "title": "Create API key",
-        "description": "API keys let external systems talk to Nebutra on your behalf. Treat them like passwords.",
+        "description": "API keys let external systems talk to {brandName} on your behalf. Treat them like passwords.",
         "nameLabel": "Name",
         "namePlaceholder": "e.g. Production backend",
         "scopesLabel": "Scopes",
@@ -856,7 +856,7 @@
     },
     "notifications": {
       "title": "Notifications",
-      "description": "Choose how Nebutra reaches you for each event type, on each delivery channel.",
+      "description": "Choose how {brandName} reaches you for each event type, on each delivery channel.",
       "actions": {
         "resetAll": "Reset to defaults",
         "save": "Save"
@@ -913,7 +913,7 @@
       "create": {
         "heading": "New endpoint",
         "urlLabel": "Endpoint URL",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Events",
         "submit": "Create endpoint",
         "submitting": "Creating…",
@@ -1719,7 +1719,7 @@
       "email": "Email",
       "password": "Password",
       "inviteCode": "Invite code",
-      "nebutraIsInviteOnly": "Nebutra is invite-only while the cold-start gate is enabled.",
+      "nebutraIsInviteOnly": "{brandName} is invite-only while the cold-start gate is enabled.",
       "alreadyHaveAnAccount": "Already have an account?",
       "signIn": "Sign in",
       "anErrorOccurredPlease": "An error occurred. Please try again.",
@@ -2125,11 +2125,11 @@
     },
     "authDesktopAuthCompleteHandoff": {
       "desktopSignIn": "Desktop sign-in",
-      "openingNebutraFoundry": "Opening Nebutra Foundry",
+      "openingNebutraFoundry": "Opening {brandName} Foundry",
       "yourBrowserCreatedA": "Your browser created a short-lived desktop handoff. Continue in the app to finish sign-in.",
       "webSession": "Web session",
       "handoffExpiry": "Handoff expiry",
-      "openNebutraFoundry": "Open Nebutra Foundry"
+      "openNebutraFoundry": "Open {brandName} Foundry"
     },
     "onboardingDashboardHintCard": {
       "welcomeToYourSailor": "Welcome to your Sailor workspace.",
@@ -2141,10 +2141,10 @@
     "securitySecuritySettingsClient": {
       "loadingSecuritySettings": "Loading security settings…",
       "security": "Security",
-      "thisWorkspaceIsUsing": "This workspace is using {authProvider}. Advanced security controls are still being migrated into the shared Nebutra auth layer.",
+      "thisWorkspaceIsUsing": "This workspace is using {authProvider}. Advanced security controls are still being migrated into the shared {brandName} auth layer.",
       "forNowManagePassword": "For now, manage password resets, MFA, and session policies from your auth provider dashboard.",
       "signedInAs": "Signed in as",
-      "nebutraShowsEverySecurity": "Nebutra shows every security capability in one place, only enabling controls that the current auth layer can execute safely.",
+      "nebutraShowsEverySecurity": "{brandName} shows every security capability in one place, only enabling controls that the current auth layer can execute safely.",
       "failedToLoadLinked": "Failed to load linked sign-in methods.",
       "failedToLoadActive": "Failed to load active sessions.",
       "failedToLoadSecurity": "Failed to load security settings."
@@ -2480,7 +2480,7 @@
       "shipsInBatch": "Ships in batch 2"
     },
     "brandBrandAssets": {
-      "nebutra": "Nebutra"
+      "nebutra": "{brandName}"
     },
     "cofounderMatchCofounderCard": {
       "compiledCompany": "Compiled company",
@@ -2838,7 +2838,7 @@
       "metricNeedsKeyNote": "Add it to .env.local",
       "metricDatabase": "Database",
       "databaseLocal": "Local",
-      "databaseLocalNote": "PGlite, kept in .nebutra/pglite",
+      "databaseLocalNote": "PGlite, kept inside this project",
       "databaseYours": "Postgres",
       "databaseYoursNote": "From DATABASE_URL",
       "capabilitiesTitle": "Capabilities",

@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Conturi conectate",
-        "description": "Verifică metodele de autentificare OAuth legate de identitatea ta Nebutra.",
+        "description": "Verifică metodele de autentificare OAuth legate de identitatea ta {brandName}.",
         "connected": "Conectat",
         "connect": "Conectează",
         "help": "Păstrează cel puțin o metodă de autentificare de încredere disponibilă înainte de a deconecta un furnizor.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Lansează-ți Startup-ul, guvernat de la prima zi.",
       "tagline": "Agenți multi-region, multi-tenant din start. Fără echipă de platformă necesară."
     },
     "signIn": {
-      "title": "Autentifică-te în Nebutra",
+      "title": "Autentifică-te în {brandName}",
       "subtitle": "Alege cum vrei să te autentifici.",
       "continueWith": "Continuă cu",
       "continueWithProvider": "Continuă cu {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Te redirecționăm către {provider} pentru {email}.",
       "ssoError": "SSO Enterprise nu a putut fi inițiat. Încearcă o altă metodă.",
       "ssoRetry": "Încearcă din nou",
-      "newToProduct": "Ești nou pe Nebutra?",
+      "newToProduct": "Ești nou pe {brandName}?",
       "signUpLink": "Înregistrează-te",
       "homeLink": "Acasă",
       "signInFailed": "Autentificarea a eșuat",
@@ -382,8 +382,8 @@
       "captchaError": "Verificarea botului a eșuat. Reîmprospătați pagina și încercați din nou."
     },
     "signUp": {
-      "title": "Creați-vă contul Nebutra",
-      "subtitle": "Un singur cont pentru fiecare aplicație Nebutra.",
+      "title": "Creați-vă contul {brandName}",
+      "subtitle": "Un singur cont pentru fiecare aplicație {brandName}.",
       "firstNameLabel": "Prenume",
       "lastNameLabel": "Nume",
       "firstNamePlaceholder": "Prenume",
@@ -392,8 +392,7 @@
       "submitLoading": "Se creează contul…",
       "alreadyHaveAccount": "Aveți deja un cont?",
       "signInLink": "Autentificare",
-      "signUpFailed": "Înregistrarea a eșuat",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Înregistrarea a eșuat"
     },
     "passkeys": {
       "title": "Chei de acces",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Autentificare finalizată",
       "title": "Ești autentificat",
-      "description": "Sesiunea ta este pregătită. Deschidem spațiul de lucru Nebutra și păstrăm transferul securizat din fluxul de autentificare.",
+      "description": "Sesiunea ta este pregătită. Deschidem spațiul de lucru {brandName} și păstrăm transferul securizat din fluxul de autentificare.",
       "session": "Sesiune",
       "verified": "Verificat",
       "workspace": "Spațiu de lucru",
@@ -693,7 +692,7 @@
   "settings": {
     "apiKeys": {
       "title": "Chei API",
-      "description": "Generează și gestionează chei API pentru accesul programatic la Nebutra.",
+      "description": "Generează și gestionează chei API pentru accesul programatic la {brandName}.",
       "createButton": "Creează cheia API",
       "noPermission": "Nu ai permisiunea de a vizualiza cheile API.",
       "loading": "Se încarcă…",
@@ -724,7 +723,7 @@
       },
       "dialog": {
         "title": "Creează cheie API",
-        "description": "Cheile API permit sistemelor externe să comunice cu Nebutra în numele tău. Tratează-le ca pe parole.",
+        "description": "Cheile API permit sistemelor externe să comunice cu {brandName} în numele tău. Tratează-le ca pe parole.",
         "nameLabel": "Nume",
         "namePlaceholder": "ex. Backend de producție",
         "scopesLabel": "Domenii",
@@ -770,7 +769,7 @@
     },
     "notifications": {
       "title": "Notificări",
-      "description": "Alege cum te contactează Nebutra pentru fiecare tip de eveniment, pe fiecare canal de livrare.",
+      "description": "Alege cum te contactează {brandName} pentru fiecare tip de eveniment, pe fiecare canal de livrare.",
       "actions": {
         "resetAll": "Resetează la valorile implicite",
         "save": "Salvează"
@@ -827,7 +826,7 @@
       "create": {
         "heading": "Endpoint nou",
         "urlLabel": "URL endpoint",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Evenimente",
         "submit": "Creează endpoint",
         "submitting": "Se creează…",

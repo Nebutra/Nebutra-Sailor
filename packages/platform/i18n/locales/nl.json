@@ -300,7 +300,7 @@
       },
       "connectedAccounts": {
         "title": "Verbonden accounts",
-        "description": "Bekijk de OAuth-aanmeldmethoden die zijn gekoppeld aan je Nebutra-identiteit.",
+        "description": "Bekijk de OAuth-aanmeldmethoden die zijn gekoppeld aan je {brandName}-identiteit.",
         "connected": "Verbonden",
         "connect": "Verbinden",
         "help": "Houd ten minste één vertrouwde aanmeldmethode beschikbaar voordat je een provider loskoppelt.",
@@ -333,12 +333,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Lanceer je startup, vanaf dag één beheerd.",
       "tagline": "Multi-region agents, standaard multi-tenant. Geen platformteam nodig."
     },
     "signIn": {
-      "title": "Inloggen bij Nebutra",
+      "title": "Inloggen bij {brandName}",
       "subtitle": "Kies hoe je wilt inloggen.",
       "continueWith": "Doorgaan met",
       "continueWithProvider": "Doorgaan met {provider}",
@@ -375,7 +375,7 @@
       "ssoDescription": "Je wordt doorgestuurd naar {provider} voor {email}.",
       "ssoError": "Enterprise SSO kon niet worden gestart. Probeer een andere methode.",
       "ssoRetry": "Opnieuw proberen",
-      "newToProduct": "Nieuw bij Nebutra?",
+      "newToProduct": "Nieuw bij {brandName}?",
       "signUpLink": "Aanmelden",
       "homeLink": "Home",
       "signInFailed": "Inloggen mislukt",
@@ -383,8 +383,8 @@
       "captchaError": "Botverificatie mislukt. Vernieuw de pagina en probeer het opnieuw."
     },
     "signUp": {
-      "title": "Maak je Nebutra-account aan",
-      "subtitle": "Eén account voor elke Nebutra-app.",
+      "title": "Maak je {brandName}-account aan",
+      "subtitle": "Eén account voor elke {brandName}-app.",
       "firstNameLabel": "Voornaam",
       "lastNameLabel": "Achternaam",
       "firstNamePlaceholder": "Voornaam",
@@ -393,8 +393,7 @@
       "submitLoading": "Account aanmaken…",
       "alreadyHaveAccount": "Heb je al een account?",
       "signInLink": "Inloggen",
-      "signUpFailed": "Aanmelden mislukt",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Aanmelden mislukt"
     },
     "passkeys": {
       "title": "Passkeys",
@@ -462,7 +461,7 @@
     "loginSuccess": {
       "eyebrow": "Inloggen voltooid",
       "title": "Je bent ingelogd",
-      "description": "Je sessie is klaar. We openen de Nebutra-werkruimte en behouden de veilige overdracht vanuit het authenticatieproces.",
+      "description": "Je sessie is klaar. We openen de {brandName}-werkruimte en behouden de veilige overdracht vanuit het authenticatieproces.",
       "session": "Sessie",
       "verified": "Geverifieerd",
       "workspace": "Werkruimte",
@@ -693,7 +692,7 @@
   "settings": {
     "apiKeys": {
       "title": "API-sleutels",
-      "description": "Genereer en beheer API-sleutels voor programmatieke toegang tot Nebutra.",
+      "description": "Genereer en beheer API-sleutels voor programmatieke toegang tot {brandName}.",
       "createButton": "API-sleutel aanmaken",
       "noPermission": "Je hebt geen toestemming om API-sleutels te bekijken.",
       "loading": "Laden…",
@@ -724,7 +723,7 @@
       },
       "dialog": {
         "title": "API-sleutel aanmaken",
-        "description": "Met API-sleutels kunnen externe systemen namens jou communiceren met Nebutra. Behandel ze als wachtwoorden.",
+        "description": "Met API-sleutels kunnen externe systemen namens jou communiceren met {brandName}. Behandel ze als wachtwoorden.",
         "nameLabel": "Naam",
         "namePlaceholder": "bijv. Productie backend",
         "scopesLabel": "Bereiken",
@@ -770,7 +769,7 @@
     },
     "notifications": {
       "title": "Meldingen",
-      "description": "Kies hoe Nebutra je bereikt voor elk gebeurtenistype op elk leveringskanaal.",
+      "description": "Kies hoe {brandName} je bereikt voor elk gebeurtenistype op elk leveringskanaal.",
       "actions": {
         "resetAll": "Terugzetten naar standaard",
         "save": "Opslaan"
@@ -827,7 +826,7 @@
       "create": {
         "heading": "Nieuw eindpunt",
         "urlLabel": "Eindpunt-URL",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Gebeurtenissen",
         "submit": "Eindpunt aanmaken",
         "submitting": "Aanmaken…",

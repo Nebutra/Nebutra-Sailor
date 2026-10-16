@@ -90,3 +90,31 @@ export function pickMessages(messages: Messages, paths: readonly string[]): Mess
   }
   return out;
 }
+
+/**
+ * Fill `{name}` placeholders the catalog uses for deployment identity — the
+ * product's name above all — before next-intl formats anything. The shared
+ * catalog says `{brandName}`, never a literal name, so a project that renamed
+ * itself (brand.config.ts) reads its own name on every page, in every
+ * language. Unknown placeholders are left for the call site's own values.
+ */
+export function injectMessageVars<T extends Messages>(
+  messages: T,
+  vars: Record<string, string>,
+): T {
+  const fill = (value: unknown): unknown => {
+    if (typeof value === "string") {
+      return value.replace(/\{(\w+)\}/g, (match, name: string) =>
+        Object.hasOwn(vars, name) ? (vars[name] as string) : match,
+      );
+    }
+    if (Array.isArray(value)) return value.map(fill);
+    if (isRecord(value)) {
+      const out: Messages = {};
+      for (const [key, inner] of Object.entries(value)) out[key] = fill(inner);
+      return out;
+    }
+    return value;
+  };
+  return fill(messages) as T;
+}

@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "บัญชีที่เชื่อมต่อ",
-        "description": "ตรวจสอบวิธีการเข้าสู่ระบบ OAuth ที่เชื่อมต่อกับบัญชี Nebutra ของคุณ",
+        "description": "ตรวจสอบวิธีการเข้าสู่ระบบ OAuth ที่เชื่อมต่อกับบัญชี {brandName} ของคุณ",
         "connected": "เชื่อมต่อแล้ว",
         "connect": "เชื่อมต่อ",
         "help": "รักษาวิธีการเข้าสู่ระบบที่เชื่อถือได้ไว้อย่างน้อยหนึ่งวิธีก่อนยกเลิกการเชื่อมต่อกับผู้ให้บริการ",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "ปล่อย Startup ของคุณ พร้อมการกำกับดูแลตั้งแต่เริ่มต้น",
       "tagline": "เอเจนต์หลายภูมิภาค หลายผู้เช่าเป็นค่าเริ่มต้น ไม่ต้องใช้ทีมแพลตฟอร์ม"
     },
     "signIn": {
-      "title": "เข้าสู่ระบบ Nebutra",
+      "title": "เข้าสู่ระบบ {brandName}",
       "subtitle": "เลือกวิธีที่คุณต้องการเข้าสู่ระบบ",
       "continueWith": "ดำเนินการต่อด้วย",
       "continueWithProvider": "ดำเนินการต่อด้วย {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "กำลังเปลี่ยนเส้นทางไปยัง {provider} สำหรับ {email}",
       "ssoError": "Enterprise SSO ไม่สามารถเริ่มต้นได้ ลองใช้วิธีอื่น",
       "ssoRetry": "ลองอีกครั้ง",
-      "newToProduct": "新用户 Nebutra?",
+      "newToProduct": "新用户 {brandName}?",
       "signUpLink": "ลงทะเบียน",
       "homeLink": "หน้าแรก",
       "signInFailed": "เข้าสู่ระบบไม่สำเร็จ",
@@ -382,8 +382,8 @@
       "captchaError": "การยืนยันว่าไม่ใช่บอทล้มเหลว กรุณารีเฟรชหน้าแล้วลองอีกครั้ง"
     },
     "signUp": {
-      "title": "สร้างบัญชี Nebutra ของคุณ",
-      "subtitle": "บัญชีเดียวสำหรับทุกแอป Nebutra",
+      "title": "สร้างบัญชี {brandName} ของคุณ",
+      "subtitle": "บัญชีเดียวสำหรับทุกแอป {brandName}",
       "firstNameLabel": "ชื่อ",
       "lastNameLabel": "นามสกุล",
       "firstNamePlaceholder": "ชื่อ",
@@ -392,8 +392,7 @@
       "submitLoading": "กำลังสร้างบัญชี…",
       "alreadyHaveAccount": "มีบัญชีอยู่แล้ว?",
       "signInLink": "เข้าสู่ระบบ",
-      "signUpFailed": "สมัครไม่สำเร็จ",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "สมัครไม่สำเร็จ"
     },
     "passkeys": {
       "title": "รหัสผ่านแบบไม่ใช้รหัสผ่าน",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "เข้าสู่ระบบเสร็จสิ้น",
       "title": "คุณเข้าสู่ระบบแล้ว",
-      "description": "เซสชันของคุณพร้อมใช้งาน เรากำลังเปิด workspace ของ Nebutra และรักษาการส่งต่ออย่างปลอดภัยจากขั้นตอนการยืนยันตัวตน",
+      "description": "เซสชันของคุณพร้อมใช้งาน เรากำลังเปิด workspace ของ {brandName} และรักษาการส่งต่ออย่างปลอดภัยจากขั้นตอนการยืนยันตัวตน",
       "session": "เซสชัน",
       "verified": "ยืนยันแล้ว",
       "workspace": "พื้นที่ทำงาน",
@@ -696,7 +695,7 @@
   "settings": {
     "apiKeys": {
       "title": "คีย์ API",
-      "description": "สร้างและจัดการ API keys สำหรับการเข้าถึง Nebutra แบบโปรแกรม",
+      "description": "สร้างและจัดการ API keys สำหรับการเข้าถึง {brandName} แบบโปรแกรม",
       "createButton": "สร้าง API key",
       "noPermission": "คุณไม่มีสิทธิ์ในการดู API keys",
       "loading": "กำลังโหลด…",
@@ -727,7 +726,7 @@
       },
       "dialog": {
         "title": "สร้างคีย์ API",
-        "description": "API key ช่วยให้ระบบภายนอกสื่อสารกับ Nebutra แทนคุณ กรุณาเก็บรักษาเหมือนรหัสผ่าน",
+        "description": "API key ช่วยให้ระบบภายนอกสื่อสารกับ {brandName} แทนคุณ กรุณาเก็บรักษาเหมือนรหัสผ่าน",
         "nameLabel": "ชื่อ",
         "namePlaceholder": "เช่น Production backend",
         "scopesLabel": "ขอบเขต",
@@ -773,7 +772,7 @@
     },
     "notifications": {
       "title": "การแจ้งเตือน",
-      "description": "เลือกช่องทางที่ Nebutra จะติดต่อคุณสำหรับแต่ละประเภทเหตุการณ์",
+      "description": "เลือกช่องทางที่ {brandName} จะติดต่อคุณสำหรับแต่ละประเภทเหตุการณ์",
       "actions": {
         "resetAll": "รีเซ็ตเป็นค่าเริ่มต้น",
         "save": "บันทึก"
@@ -830,7 +829,7 @@
       "create": {
         "heading": "Endpoint ใหม่",
         "urlLabel": "URL ของ Endpoint",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "เหตุการณ์",
         "submit": "สร้าง endpoint",
         "submitting": "กำลังสร้าง…",

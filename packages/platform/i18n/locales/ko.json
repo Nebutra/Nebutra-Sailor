@@ -308,7 +308,7 @@
       },
       "connectedAccounts": {
         "title": "연결된 계정",
-        "description": "Nebutra 계정에 연결된 OAuth 로그인 방법을 검토합니다.",
+        "description": "{brandName} 계정에 연결된 OAuth 로그인 방법을 검토합니다.",
         "connected": "연결됨",
         "connect": "연결",
         "help": "공급자를 연결 해제하기 전에 신뢰할 수 있는 로그인 방법을 최소 하나 유지하세요.",
@@ -341,12 +341,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "스타트업을 출시하세요. 첫날부터 관리합니다.",
       "tagline": "멀티 리전 에이전트, 멀티 테넌트 기본값. 플랫폼 팀이 필요 없습니다."
     },
     "signIn": {
-      "title": "Nebutra에 로그인",
+      "title": "{brandName}에 로그인",
       "subtitle": "로그인 방법을 선택하세요.",
       "continueWith": "다음으로 계속",
       "continueWithProvider": "{provider}(으)로 계속",
@@ -383,7 +383,7 @@
       "ssoDescription": "{email}을(를) {provider}(으)로 리디렉션합니다.",
       "ssoError": "Enterprise SSO를 시작할 수 없습니다. 다른 방법을 시도하세요.",
       "ssoRetry": "다시 시도",
-      "newToProduct": "Nebutra가 처음이신가요?",
+      "newToProduct": "{brandName}가 처음이신가요?",
       "signUpLink": "가입",
       "homeLink": "홈",
       "signInFailed": "로그인 실패",
@@ -392,8 +392,8 @@
       "legalNotice": "계속 진행하면 {brandName}의 <terms>서비스 약관</terms> 및 <privacy>개인정보 처리방침</privacy>에 동의하는 것으로 간주됩니다."
     },
     "signUp": {
-      "title": "Nebutra 계정 만들기",
-      "subtitle": "모든 Nebutra 앱에 하나의 계정으로 로그인하세요.",
+      "title": "{brandName} 계정 만들기",
+      "subtitle": "모든 {brandName} 앱에 하나의 계정으로 로그인하세요.",
       "firstNameLabel": "이름",
       "lastNameLabel": "성",
       "firstNamePlaceholder": "이름",
@@ -402,8 +402,7 @@
       "submitLoading": "만드는 중…",
       "alreadyHaveAccount": "이미 계정이 있나요?",
       "signInLink": "로그인",
-      "signUpFailed": "가입에 실패했습니다",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "가입에 실패했습니다"
     },
     "passkeys": {
       "title": "패스키",
@@ -471,7 +470,7 @@
     "loginSuccess": {
       "eyebrow": "로그인 완료",
       "title": "로그인되었습니다.",
-      "description": "세션이 준비되었습니다. Nebutra 워크스페이스를 열고 인증 흐름에서 안전한 이동을 보존합니다.",
+      "description": "세션이 준비되었습니다. {brandName} 워크스페이스를 열고 인증 흐름에서 안전한 이동을 보존합니다.",
       "session": "세션",
       "verified": "확인됨",
       "workspace": "워크스페이스",
@@ -706,7 +705,7 @@
   "settings": {
     "apiKeys": {
       "title": "API 키",
-      "description": "Nebutra에 프로그래밍 방식으로 접근하기 위한 API 키를 생성하고 관리합니다.",
+      "description": "{brandName}에 프로그래밍 방식으로 접근하기 위한 API 키를 생성하고 관리합니다.",
       "createButton": "API 키 생성",
       "noPermission": "API 키를 볼 권한이 없습니다.",
       "loading": "로드 중…",
@@ -737,7 +736,7 @@
       },
       "dialog": {
         "title": "API 키 생성",
-        "description": "API 키를 사용하면 외부 시스템이 당신을 대신하여 Nebutra에 접근할 수 있습니다. 비밀번호처럼 취급하세요.",
+        "description": "API 키를 사용하면 외부 시스템이 당신을 대신하여 {brandName}에 접근할 수 있습니다. 비밀번호처럼 취급하세요.",
         "nameLabel": "이름",
         "namePlaceholder": "예: 프로덕션 백엔드",
         "scopesLabel": "범위",
@@ -783,7 +782,7 @@
     },
     "notifications": {
       "title": "알림",
-      "description": "각 이벤트 유형에 대해 Nebutra가 어떻게 연락할지 선택합니다.",
+      "description": "각 이벤트 유형에 대해 {brandName}가 어떻게 연락할지 선택합니다.",
       "actions": {
         "resetAll": "기본값으로 재설정",
         "save": "저장"
@@ -840,7 +839,7 @@
       "create": {
         "heading": "새 엔드포인트",
         "urlLabel": "엔드포인트 URL",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "이벤트",
         "submit": "엔드포인트 생성",
         "submitting": "생성 중…",

@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Tilkoblede kontoer",
-        "description": "Se gjennom OAuth-innloggingsmetoder som er knyttet til Nebutra-identiteten din.",
+        "description": "Se gjennom OAuth-innloggingsmetoder som er knyttet til {brandName}-identiteten din.",
         "connected": "Tilkoblet",
         "connect": "Koble til",
         "help": "Hold minst én pålitelig påloggingsmetode tilgjengelig før du kobler fra en leverandør.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Lanser startuppen din, styrt fra dag én.",
       "tagline": "Multi-region agenter, multi-tenant som standard. Ingen plattformteam nødvendig."
     },
     "signIn": {
-      "title": "Logg inn på Nebutra",
+      "title": "Logg inn på {brandName}",
       "subtitle": "Velg hvordan du vil logge inn.",
       "continueWith": "Fortsett med",
       "continueWithProvider": "Fortsett med {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Videresender deg til {provider} for {email}.",
       "ssoError": "Enterprise SSO kunne ikke startes. Prøv en annen metode.",
       "ssoRetry": "Prøv igjen",
-      "newToProduct": "Ny i Nebutra?",
+      "newToProduct": "Ny i {brandName}?",
       "signUpLink": "Registrer deg",
       "homeLink": "Hjem",
       "signInFailed": "Logg inn mislyktes",
@@ -382,8 +382,8 @@
       "captchaError": "Bot-verifisering mislyktes. Oppdater siden og prøv igjen."
     },
     "signUp": {
-      "title": "Opprett din Nebutra-konto",
-      "subtitle": "Én konto for alle Nebutra-appene.",
+      "title": "Opprett din {brandName}-konto",
+      "subtitle": "Én konto for alle {brandName}-appene.",
       "firstNameLabel": "Fornavn",
       "lastNameLabel": "Etternavn",
       "firstNamePlaceholder": "Fornavn",
@@ -392,8 +392,7 @@
       "submitLoading": "Oppretter konto…",
       "alreadyHaveAccount": "Har du allerede en konto?",
       "signInLink": "Logg inn",
-      "signUpFailed": "Registrering mislyktes",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Registrering mislyktes"
     },
     "passkeys": {
       "title": "Passnøkler",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Innlogging fullført",
       "title": "Du er logget inn",
-      "description": "Økten din er klar. Vi åpner Nebutra-arbeidsområdet og sikrer en trygg overgang fra autentiseringsflyten.",
+      "description": "Økten din er klar. Vi åpner {brandName}-arbeidsområdet og sikrer en trygg overgang fra autentiseringsflyten.",
       "session": "Økt",
       "verified": "Verifisert",
       "workspace": "Arbeidsområde",
@@ -693,7 +692,7 @@
   "settings": {
     "apiKeys": {
       "title": "API-nøkler",
-      "description": "Generer og administrer API-nøkler for programmatisk tilgang til Nebutra.",
+      "description": "Generer og administrer API-nøkler for programmatisk tilgang til {brandName}.",
       "createButton": "Opprett API-nøkkel",
       "noPermission": "Du har ikke tillatelse til å se API-nøkler.",
       "loading": "Laster inn…",
@@ -724,7 +723,7 @@
       },
       "dialog": {
         "title": "Opprett API-nøkkel",
-        "description": "API-nøkler lar eksterne systemer kommunisere med Nebutra på dine vegne. Behandle dem som passord.",
+        "description": "API-nøkler lar eksterne systemer kommunisere med {brandName} på dine vegne. Behandle dem som passord.",
         "nameLabel": "Navn",
         "namePlaceholder": "f.eks. Produksjonsbackend",
         "scopesLabel": "Områder",
@@ -770,7 +769,7 @@
     },
     "notifications": {
       "title": "Varsler",
-      "description": "Velg hvordan Nebutra kontakter deg for hver hendelsestype, på hver leveringskanal.",
+      "description": "Velg hvordan {brandName} kontakter deg for hver hendelsestype, på hver leveringskanal.",
       "actions": {
         "resetAll": "Tilbakestill til standardverdier",
         "save": "Lagre"
@@ -827,7 +826,7 @@
       "create": {
         "heading": "Nytt sluttpunkt",
         "urlLabel": "Sluttpunkt-URL",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Hendelser",
         "submit": "Opprett sluttpunkt",
         "submitting": "Oppretter…",

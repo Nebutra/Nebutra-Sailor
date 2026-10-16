@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "সংযুক্ত অ্যাকাউন্ট",
-        "description": "আপনার Nebutra পরিচয়ের সাথে যুক্ত OAuth সাইন-ইন পদ্ধতিগুলো পর্যালোচনা করুন।",
+        "description": "আপনার {brandName} পরিচয়ের সাথে যুক্ত OAuth সাইন-ইন পদ্ধতিগুলো পর্যালোচনা করুন।",
         "connected": "সংযুক্ত",
         "connect": "সংযুক্ত করুন",
         "help": "একটি প্রদানকারী বিচ্ছিন্ন করার আগে অন্তত একটি বিশ্বস্ত সাইন-ইন পদ্ধতি উপলব্ধ রাখুন।",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "আপনার স্টার্টআপ শিপ করুন, প্রথম দিন থেকেই নিয়ন্ত্রিত।",
       "tagline": "মাল্টি-রিজিয়ন এজেন্ট, ডিফল্টভাবে মাল্টি-টেন্যান্ট। প্ল্যাটফর্ম টিমের প্রয়োজন নেই."
     },
     "signIn": {
-      "title": "Nebutra-তে লগ ইন করুন",
+      "title": "{brandName}-তে লগ ইন করুন",
       "subtitle": "কীভাবে সাইন ইন করতে চান তা বেছে নিন।",
       "continueWith": "এর মাধ্যমে চালিয়ে যান",
       "continueWithProvider": "{provider} এর মাধ্যমে চালিয়ে যান",
@@ -382,8 +382,8 @@
       "captchaError": "বট যাচাই ব্যর্থ হয়েছে। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।"
     },
     "signUp": {
-      "title": "আপনার Nebutra অ্যাকাউন্ট তৈরি করুন",
-      "subtitle": "প্রতিটি Nebutra অ্যাপের জন্য একটি অ্যাকাউন্ট।",
+      "title": "আপনার {brandName} অ্যাকাউন্ট তৈরি করুন",
+      "subtitle": "প্রতিটি {brandName} অ্যাপের জন্য একটি অ্যাকাউন্ট।",
       "firstNameLabel": "প্রথম নাম",
       "lastNameLabel": "শেষ নাম",
       "firstNamePlaceholder": "প্রথম",
@@ -392,8 +392,7 @@
       "submitLoading": "অ্যাকাউন্ট তৈরি হচ্ছে…",
       "alreadyHaveAccount": "আগে থেকেই অ্যাকাউন্ট আছে?",
       "signInLink": "লগ ইন করুন",
-      "signUpFailed": "সাইন আপ ব্যর্থ হয়েছে",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "সাইন আপ ব্যর্থ হয়েছে"
     },
     "passkeys": {
       "title": "পাসকি",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "লগইন সম্পন্ন",
       "title": "আপনি সাইন ইন করেছেন",
-      "description": "আপনার সেশন প্রস্তুত। আমরা Nebutra ওয়ার্কস্পেস খুলছি এবং অথেন্টিকেশন ফ্লো থেকে নিরাপদ হ্যান্ডঅফ বজায় রাখছি।",
+      "description": "আপনার সেশন প্রস্তুত। আমরা {brandName} ওয়ার্কস্পেস খুলছি এবং অথেন্টিকেশন ফ্লো থেকে নিরাপদ হ্যান্ডঅফ বজায় রাখছি।",
       "session": "সেশন",
       "verified": "যাচাইকৃত",
       "workspace": "ওয়ার্কস্পেস",
@@ -696,7 +695,7 @@
   "settings": {
     "apiKeys": {
       "title": "API কী",
-      "description": "Nebutra-তে প্রোগ্রাম্যাটিক অ্যাক্সেসের জন্য API কী তৈরি এবং পরিচালনা করুন।",
+      "description": "{brandName}-তে প্রোগ্রাম্যাটিক অ্যাক্সেসের জন্য API কী তৈরি এবং পরিচালনা করুন।",
       "createButton": "API কী তৈরি করুন",
       "noPermission": "আপনার API কী দেখার অনুমতি নেই।",
       "loading": "লোড হচ্ছে…",
@@ -727,7 +726,7 @@
       },
       "dialog": {
         "title": "API কী তৈরি করুন",
-        "description": "API কীগুলি বাহ্যিক সিস্টেমকে আপনার形容 Nebutra-এর সাথে কথা বলতে দেয়। এগুলিকে পাসওয়ার্ডের মতো বিবেচনা করুন।",
+        "description": "API কীগুলি বাহ্যিক সিস্টেমকে আপনার形容 {brandName}-এর সাথে কথা বলতে দেয়। এগুলিকে পাসওয়ার্ডের মতো বিবেচনা করুন।",
         "nameLabel": "নাম",
         "namePlaceholder": "যেমন, Production backend",
         "scopesLabel": "স্কোপ",
@@ -773,7 +772,7 @@
     },
     "notifications": {
       "title": "নোটিফিকেশন",
-      "description": "প্রতিটি ইভেন্ট টাইপের জন্য এবং প্রতিটি ডেলিভারি চ্যানেলে Nebutra আপনাকে কীভাবে পৌঁছাবে তা নির্বাচন করুন।",
+      "description": "প্রতিটি ইভেন্ট টাইপের জন্য এবং প্রতিটি ডেলিভারি চ্যানেলে {brandName} আপনাকে কীভাবে পৌঁছাবে তা নির্বাচন করুন।",
       "actions": {
         "resetAll": "ডিফল্টে রিসেট করুন",
         "save": "সংরক্ষণ করুন"
@@ -830,7 +829,7 @@
       "create": {
         "heading": "নতুন এন্ডপয়েন্ট",
         "urlLabel": "এন্ডপয়েন্ট ইউআরএল",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "ইভেন্ট",
         "submit": "এন্ডপয়েন্ট তৈরি করুন",
         "submitting": "তৈরি হচ্ছে…",

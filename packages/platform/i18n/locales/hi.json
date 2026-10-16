@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "जुड़े खाते",
-        "description": "अपने Nebutra पहचान से जुड़े OAuth साइन-इन तरीकों की समीक्षा करें।",
+        "description": "अपने {brandName} पहचान से जुड़े OAuth साइन-इन तरीकों की समीक्षा करें।",
         "connected": "जुड़ा हुआ",
         "connect": "जोड़ें",
         "help": "किसी प्रदाता को अनलिंक करने से पहले कम से कम एक विश्वसनीय साइन-इन विधि उपलब्ध रखें।",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "अपना Startup शिप करें, पहले दिन से ही नियंत्रित।",
       "tagline": "बहु-क्षेत्रीय एजेंट, डिफ़ॉल्ट रूप से बहु-टेनेंट। प्लेटफ़ॉर्म टीम की आवश्यकता नहीं।"
     },
     "signIn": {
-      "title": "Nebutra में लॉग इन करें",
+      "title": "{brandName} में लॉग इन करें",
       "subtitle": "चुनें कि आप कैसे साइन इन करना चाहते हैं।",
       "continueWith": "इसके साथ जारी रखें",
       "continueWithProvider": "{provider} के साथ जारी रखें",
@@ -374,7 +374,7 @@
       "ssoDescription": "आपको {email} के लिए {provider} पर रीडायरेक्ट किया जा रहा है।",
       "ssoError": "एंटरप्राइज़ SSO शुरू नहीं हो सका। कोई अन्य विधि आज़माएं.",
       "ssoRetry": "फिर से आज़माएं",
-      "newToProduct": "Nebutra में नए हैं?",
+      "newToProduct": "{brandName} में नए हैं?",
       "signUpLink": "साइन अप करें",
       "homeLink": "होम",
       "signInFailed": "साइन इन विफल",
@@ -382,8 +382,8 @@
       "captchaError": "बॉट सत्यापन विफल। पेज रीफ़्रेश करें और पुनः प्रयास करें।"
     },
     "signUp": {
-      "title": "अपना Nebutra खाता बनाएं",
-      "subtitle": "हर Nebutra ऐप के लिए एक खाता।",
+      "title": "अपना {brandName} खाता बनाएं",
+      "subtitle": "हर {brandName} ऐप के लिए एक खाता।",
       "firstNameLabel": "पहला नाम",
       "lastNameLabel": "उपनाम",
       "firstNamePlaceholder": "पहला",
@@ -392,8 +392,7 @@
       "submitLoading": "खाता बनाया जा रहा है…",
       "alreadyHaveAccount": "पहले से खाता है?",
       "signInLink": "लॉग इन करें",
-      "signUpFailed": "साइन अप विफल",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "साइन अप विफल"
     },
     "passkeys": {
       "title": "पासकीज़",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "लॉगिन पूर्ण",
       "title": "आप साइन इन हैं",
-      "description": "आपका सेशन तैयार है। हम Nebutra वर्कस्पेस खोल रहे हैं और प्रमाणीकरण प्रवाह से सुरक्षित हस्तान्तरण बनाए रख रहे हैं।",
+      "description": "आपका सेशन तैयार है। हम {brandName} वर्कस्पेस खोल रहे हैं और प्रमाणीकरण प्रवाह से सुरक्षित हस्तान्तरण बनाए रख रहे हैं।",
       "session": "सेशन",
       "verified": "सत्यापित",
       "workspace": "वर्कस्पेस",
@@ -696,7 +695,7 @@
   "settings": {
     "apiKeys": {
       "title": "API Keys",
-      "description": "Nebutra तक प्रोग्रामेटिक एक्सेस के लिए API keys बनाएं और प्रबंधित करें।",
+      "description": "{brandName} तक प्रोग्रामेटिक एक्सेस के लिए API keys बनाएं और प्रबंधित करें।",
       "createButton": "API key बनाएं",
       "noPermission": "आपके पास API keys देखने की अनुमति नहीं है।",
       "loading": "लोड हो रहा है…",
@@ -727,7 +726,7 @@
       },
       "dialog": {
         "title": "API key बनाएं",
-        "description": "API keys allow external systems to communicate with Nebutra on your behalf. Treat them like passwords.",
+        "description": "API keys allow external systems to communicate with {brandName} on your behalf. Treat them like passwords.",
         "nameLabel": "नाम",
         "namePlaceholder": "जैसे Production backend",
         "scopesLabel": "Scopes",
@@ -773,7 +772,7 @@
     },
     "notifications": {
       "title": "सूचनाएँ",
-      "description": "चुनें कि Nebutra आपको प्रत्येक इवेंट प्रकार और प्रत्येक डिलीवरी चैनल के लिए कैसे पहुँचे।",
+      "description": "चुनें कि {brandName} आपको प्रत्येक इवेंट प्रकार और प्रत्येक डिलीवरी चैनल के लिए कैसे पहुँचे।",
       "actions": {
         "resetAll": "डिफ़ॉल्ट पर रीसेट करें",
         "save": "सहेजें"
@@ -830,7 +829,7 @@
       "create": {
         "heading": "नया एंडपॉइंट",
         "urlLabel": "एंडपॉइंट URL",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "इवेंट्स",
         "submit": "एंडपॉइंट बनाएं",
         "submitting": "बना रहे हैं…",

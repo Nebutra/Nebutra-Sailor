@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Akaun disambungkan",
-        "description": "Semak kaedah log masuk OAuth yang disambungkan kepada identiti Nebutra anda.",
+        "description": "Semak kaedah log masuk OAuth yang disambungkan kepada identiti {brandName} anda.",
         "connected": "Disambung",
         "connect": "Sambung",
         "help": "Pastikan sekurang-kurangnya satu kaedah log masuk yang dipercayai tersedia sebelum memutuskan sambungan penyedia.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Lancarkan Startup anda, diuruskan sejak hari pertama.",
       "tagline": "Ejen multi-kawasan, multi-tenant secara lalai. Tiada pasukan platform diperlukan."
     },
     "signIn": {
-      "title": "Log masuk ke Nebutra",
+      "title": "Log masuk ke {brandName}",
       "subtitle": "Pilih cara anda ingin log masuk.",
       "continueWith": "Teruskan dengan",
       "continueWithProvider": "Teruskan dengan {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Mengalihkan anda ke {provider} untuk {email}.",
       "ssoError": "SSO Perusahaan tidak dapat dimulakan. Cuba kaedah lain.",
       "ssoRetry": "Cuba lagi",
-      "newToProduct": "Baharu di Nebutra?",
+      "newToProduct": "Baharu di {brandName}?",
       "signUpLink": "Daftar",
       "homeLink": "Laman Utama",
       "signInFailed": "Log masuk gagal",
@@ -382,8 +382,8 @@
       "captchaError": "Pengesahan bot gagal. Muat semula halaman dan cuba lagi."
     },
     "signUp": {
-      "title": "Cipta akaun Nebutra anda",
-      "subtitle": "Satu akaun untuk setiap aplikasi Nebutra.",
+      "title": "Cipta akaun {brandName} anda",
+      "subtitle": "Satu akaun untuk setiap aplikasi {brandName}.",
       "firstNameLabel": "Nama pertama",
       "lastNameLabel": "Nama keluarga",
       "firstNamePlaceholder": "Pertama",
@@ -392,8 +392,7 @@
       "submitLoading": "Mencipta akaun…",
       "alreadyHaveAccount": "Sudah ada akaun?",
       "signInLink": "Log masuk",
-      "signUpFailed": "Daftar gagal",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Daftar gagal"
     },
     "passkeys": {
       "title": "Kunci Lintas",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Log masuk selesai",
       "title": "Anda telah log masuk",
-      "description": "Sesi anda sedia. Kami sedang membuka ruang kerja Nebutra dan mengekalkan sambungan selamat daripada aliran pengesahan.",
+      "description": "Sesi anda sedia. Kami sedang membuka ruang kerja {brandName} dan mengekalkan sambungan selamat daripada aliran pengesahan.",
       "session": "Sesi",
       "verified": "Disahkan",
       "workspace": "Ruang kerja",
@@ -692,7 +691,7 @@
   "settings": {
     "apiKeys": {
       "title": "Kunci API",
-      "description": "Jana dan uruskan kunci API untuk akses programatik ke Nebutra.",
+      "description": "Jana dan uruskan kunci API untuk akses programatik ke {brandName}.",
       "createButton": "Cipta kunci API",
       "noPermission": "Anda tidak mempunyai kebenaran untuk melihat kunci API.",
       "loading": "Memuatkan…",
@@ -723,7 +722,7 @@
       },
       "dialog": {
         "title": "Cipta kunci API",
-        "description": "Kunci API membolehkan sistem luar berkomunikasi dengan Nebutra atas nama anda. Rawat seperti kata laluan.",
+        "description": "Kunci API membolehkan sistem luar berkomunikasi dengan {brandName} atas nama anda. Rawat seperti kata laluan.",
         "nameLabel": "Nama",
         "namePlaceholder": "cth. Backend pengeluaran",
         "scopesLabel": "Skop",
@@ -769,7 +768,7 @@
     },
     "notifications": {
       "title": "Pemberitahuan",
-      "description": "Pilih cara Nebutra menghubungi anda untuk setiap jenis peristiwa, pada setiap saluran penghantaran.",
+      "description": "Pilih cara {brandName} menghubungi anda untuk setiap jenis peristiwa, pada setiap saluran penghantaran.",
       "actions": {
         "resetAll": "Set semula ke lalai",
         "save": "Simpan"
@@ -826,7 +825,7 @@
       "create": {
         "heading": "Titik akhir baharu",
         "urlLabel": "URL titik akhir",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Peristiwa",
         "submit": "Cipta titik akhir",
         "submitting": "Mencipta…",

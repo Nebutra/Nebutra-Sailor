@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Yhdistetyt tilit",
-        "description": "Tarkista Nebutra-identiteettisi kanssa yhdistetyt OAuth-merkinnät.",
+        "description": "Tarkista {brandName}-identiteettisi kanssa yhdistetyt OAuth-merkinnät.",
         "connected": "Yhdistetty",
         "connect": "Yhdistä",
         "help": "Pidä vähintään yksi luotettava kirjautumistapa käytettävissä ennen palveluntarjoajan irrottamista.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Julkaise startuppi, hallittuna jo päivästä yksi.",
       "tagline": "Monialueiset agentit, monivuokraisuus oletuksena. Ei alustatiimiä tarvita."
     },
     "signIn": {
-      "title": "Kirjaudu sisään Nebutraan",
+      "title": "Kirjaudu sisään {brandName}an",
       "subtitle": "Valitse kirjautumistapa.",
       "continueWith": "Jatka käyttäen",
       "continueWithProvider": "Jatka käyttäen {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Ohjataan sinut kohteeseen {provider} sähköpostiosoitteella {email}.",
       "ssoError": "Yrityksen SSO:ta ei voitu aloittaa. Kokeile toista menetelmää.",
       "ssoRetry": "Yritä uudelleen",
-      "newToProduct": "Uusi Nebutra-käyttäjä?",
+      "newToProduct": "Uusi {brandName}-käyttäjä?",
       "signUpLink": "Rekisteröidy",
       "homeLink": "Koti",
       "signInFailed": "Kirjautuminen epäonnistui",
@@ -382,8 +382,8 @@
       "captchaError": "Bot-tunnistus epäonnistui. Päivitä sivu ja yritä uudelleen."
     },
     "signUp": {
-      "title": "Luo Nebutra-tilisi",
-      "subtitle": "Yksi tili kaikille Nebutra-sovelluksille.",
+      "title": "Luo {brandName}-tilisi",
+      "subtitle": "Yksi tili kaikille {brandName}-sovelluksille.",
       "firstNameLabel": "Etunimi",
       "lastNameLabel": "Sukunimi",
       "firstNamePlaceholder": "Etunimi",
@@ -392,8 +392,7 @@
       "submitLoading": "Luodaan tiliä…",
       "alreadyHaveAccount": "Onko sinulla jo tili?",
       "signInLink": "Kirjaudu sisään",
-      "signUpFailed": "Rekisteröityminen epäonnistui",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Rekisteröityminen epäonnistui"
     },
     "passkeys": {
       "title": "Salaisimet",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Kirjautuminen valmis",
       "title": "Olet kirjautunut sisään",
-      "description": "Istunto on valmis. Avataan Nebutra-työtila ja varmistetaan turvallinen siirto kirjautumisprosessista.",
+      "description": "Istunto on valmis. Avataan {brandName}-työtila ja varmistetaan turvallinen siirto kirjautumisprosessista.",
       "session": "Istunto",
       "verified": "Varmennettu",
       "workspace": "Työtila",
@@ -694,7 +693,7 @@
   "settings": {
     "apiKeys": {
       "title": "API-avaimet",
-      "description": "Luo ja hallinnoi API-avaimia Nebutraan ohjelmalliseen pääsyyn.",
+      "description": "Luo ja hallinnoi API-avaimia {brandName}an ohjelmalliseen pääsyyn.",
       "createButton": "Luo API-avain",
       "noPermission": "Sinulla ei ole oikeutta näyttää API-avaimia.",
       "loading": "Ladataan…",
@@ -725,7 +724,7 @@
       },
       "dialog": {
         "title": "Luo API-avain",
-        "description": "API-avaimet mahdollistavat ulkoisten järjestelmien viestinnän Nebutraan puolestasi. Käsittele niitä kuten salasanoja.",
+        "description": "API-avaimet mahdollistavat ulkoisten järjestelmien viestinnän {brandName}an puolestasi. Käsittele niitä kuten salasanoja.",
         "nameLabel": "Nimi",
         "namePlaceholder": "esim. Tuotannon backend",
         "scopesLabel": "Alueet",
@@ -771,7 +770,7 @@
     },
     "notifications": {
       "title": "Ilmoitukset",
-      "description": "Valitse, miten Nebutra tavoittaa sinut kunkin tapahtumatyypin ja toimituskanavan osalta.",
+      "description": "Valitse, miten {brandName} tavoittaa sinut kunkin tapahtumatyypin ja toimituskanavan osalta.",
       "actions": {
         "resetAll": "Palauta oletusasetukset",
         "save": "Tallenna"
@@ -828,7 +827,7 @@
       "create": {
         "heading": "Uusi päätepiste",
         "urlLabel": "Päätepisteen URL",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Tapahtumat",
         "submit": "Luo päätepiste",
         "submitting": "Luodaan…",

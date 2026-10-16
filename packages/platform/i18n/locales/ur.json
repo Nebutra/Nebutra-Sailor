@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "منسلک اکاؤنٹس",
-        "description": "اپنی Nebutra شناخت سے منسلک OAuth سائن ان طریقوں کا جائزہ لیں۔",
+        "description": "اپنی {brandName} شناخت سے منسلک OAuth سائن ان طریقوں کا جائزہ لیں۔",
         "connected": "منسلک",
         "connect": "منسلک کریں",
         "help": "کسی فراہم کنندہ کو غیر منسلک کرنے سے پہلے کم از کم ایک قابل اعتماد سائن ان طریقہ دستیاب رکھیں۔",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "اپنی اسٹارٹ اپ کو شپ کریں، پہلے دن سے ہی گورنڈ۔",
       "tagline": "ملٹی ریجن ایجنٹس، ڈیفالٹ طور پر ملٹی ٹیننٹ۔ کوئی پلیٹ فارم ٹیم درکار نہیں۔"
     },
     "signIn": {
-      "title": "Nebutra میں لاگ ان کریں",
+      "title": "{brandName} میں لاگ ان کریں",
       "subtitle": "سائن ان کرنے کا طریقہ منتخب کریں۔",
       "continueWith": "اس کے ساتھ جاری رکھیں",
       "continueWithProvider": "{provider} کے ساتھ جاری رکھیں",
@@ -382,8 +382,8 @@
       "captchaError": "بوٹ تصدیق ناکام رہی۔ صفحہ ریفریش کریں اور دوبارہ کوشش کریں۔"
     },
     "signUp": {
-      "title": "اپنا Nebutra اکاؤنٹ بنائیں",
-      "subtitle": "ہر Nebutra ایپ کے لیے ایک اکاؤنٹ۔",
+      "title": "اپنا {brandName} اکاؤنٹ بنائیں",
+      "subtitle": "ہر {brandName} ایپ کے لیے ایک اکاؤنٹ۔",
       "firstNameLabel": "پہلا نام",
       "lastNameLabel": "آخری نام",
       "firstNamePlaceholder": "پہلا",
@@ -392,8 +392,7 @@
       "submitLoading": "اکاؤنٹ بنایا جا رہا ہے…",
       "alreadyHaveAccount": "پہلے سے اکاؤنٹ ہے؟",
       "signInLink": "لاگ ان کریں",
-      "signUpFailed": "سائن اپ ناکام رہا",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "سائن اپ ناکام رہا"
     },
     "passkeys": {
       "title": "پاس کیز",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "لاگ ان مکمل",
       "title": "آپ سائن ان ہو چکے ہیں",
-      "description": "آپ کی سیشن تیار ہے۔ ہم Nebutra ورک اسپیس کھول رہے ہیں اور تصدیق کے عمل سے محفوظ منتقلی کو برقرار رکھ رہے ہیں۔",
+      "description": "آپ کی سیشن تیار ہے۔ ہم {brandName} ورک اسپیس کھول رہے ہیں اور تصدیق کے عمل سے محفوظ منتقلی کو برقرار رکھ رہے ہیں۔",
       "session": "سیشن",
       "verified": "تصدیق شدہ",
       "workspace": "ورک اسپیس",
@@ -696,7 +695,7 @@
   "settings": {
     "apiKeys": {
       "title": "API کیز",
-      "description": "Nebutra تک پروگرامیٹک رسائی کے لیے API keys بنائیں اور ان کا انتظام کریں۔",
+      "description": "{brandName} تک پروگرامیٹک رسائی کے لیے API keys بنائیں اور ان کا انتظام کریں۔",
       "createButton": "API key بنائیں",
       "noPermission": "آپ کے پاس API keys دیکھنے کی اجازت نہیں ہے۔",
       "loading": "لوڈ ہو رہا ہے…",
@@ -727,7 +726,7 @@
       },
       "dialog": {
         "title": "API کی بنائیں",
-        "description": "API keys allow external systems to communicate with Nebutra on your behalf. Treat them like passwords.",
+        "description": "API keys allow external systems to communicate with {brandName} on your behalf. Treat them like passwords.",
         "nameLabel": "نام",
         "namePlaceholder": "جیسے پروڈکشن بیک اینڈ",
         "scopesLabel": "سکوپس",
@@ -773,7 +772,7 @@
     },
     "notifications": {
       "title": "اطلاعات",
-      "description": "فیصلہ کریں کہ ہر واقعے کی قسم اور ہر ڈیلیوری چینل پر Nebutra آپ تک کیسے پہنچے۔",
+      "description": "فیصلہ کریں کہ ہر واقعے کی قسم اور ہر ڈیلیوری چینل پر {brandName} آپ تک کیسے پہنچے۔",
       "actions": {
         "resetAll": "ڈیفالٹ پر ری سیٹ کریں",
         "save": "محفوظ کریں"
@@ -830,7 +829,7 @@
       "create": {
         "heading": "نیا اینڈ پوائنٹ",
         "urlLabel": "اینڈ پوائنٹ یو آر ایل",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "ایونٹس",
         "submit": "اینڈ پوائنٹ بنائیں",
         "submitting": "بن رہا ہے…",

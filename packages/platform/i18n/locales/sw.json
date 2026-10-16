@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Akaunti zilizounganishwa",
-        "description": "Angalia njia za kuingia kwa OAuth zilizounganishwa na utambulisho wako wa Nebutra.",
+        "description": "Angalia njia za kuingia kwa OAuth zilizounganishwa na utambulisho wako wa {brandName}.",
         "connected": "Imeunganishwa",
         "connect": "unganisha",
         "help": "Weka angalau njia moja ya kuingia inayoweza kuaminika kabla ya kutenganisha mtoa huduma.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Zindua Startup yako, ikiongozwa tangu siku ya kwanza.",
       "tagline": "Wakala wa maeneo mengi, multi-tenant kwa chaguo-msingi. Hakuna timu ya platform inayohitajika."
     },
     "signIn": {
-      "title": "Ingia kwenye Nebutra",
+      "title": "Ingia kwenye {brandName}",
       "subtitle": "Chagua jinsi unavyotaka kuingia.",
       "continueWith": "Endelea na",
       "continueWithProvider": "Endelea na {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Tunakuletea {provider} kwa {email}.",
       "ssoError": "Enterprise SSO haikuweza kuanza. Jaribu njia nyingine.",
       "ssoRetry": "Jaribu tena",
-      "newToProduct": "Mpya kwenye Nebutra?",
+      "newToProduct": "Mpya kwenye {brandName}?",
       "signUpLink": "Jisajili",
       "homeLink": "Nyumbani",
       "signInFailed": "Uingizaji umeshindwa",
@@ -382,8 +382,8 @@
       "captchaError": "Uthibitisho wa bot umeshindwa. Onyesha upya ukurasa na jaribu tena."
     },
     "signUp": {
-      "title": "Unda akaunti yako ya Nebutra",
-      "subtitle": "Akaunti moja kwa kila programu ya Nebutra.",
+      "title": "Unda akaunti yako ya {brandName}",
+      "subtitle": "Akaunti moja kwa kila programu ya {brandName}.",
       "firstNameLabel": "Jina la kwanza",
       "lastNameLabel": "Jina la mwisho",
       "firstNamePlaceholder": "Kwanza",
@@ -392,8 +392,7 @@
       "submitLoading": "Inaunda akaunti…",
       "alreadyHaveAccount": "Tayari una akaunti?",
       "signInLink": "Ingia",
-      "signUpFailed": "Ujiandishi umeshindwa",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Ujiandishi umeshindwa"
     },
     "passkeys": {
       "title": "Passkeys",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Kuingia kumekamilika",
       "title": "Umeingia",
-      "description": "Kipindi chako kimeandaliwa. Tunafungua eneo la kazi la Nebutra na kuhifadhi uhamisho salama kutoka mtiririko wa uthibitishaji.",
+      "description": "Kipindi chako kimeandaliwa. Tunafungua eneo la kazi la {brandName} na kuhifadhi uhamisho salama kutoka mtiririko wa uthibitishaji.",
       "session": "Kipindi",
       "verified": "Imethibitishwa",
       "workspace": "Eneo la kazi",
@@ -694,7 +693,7 @@
   "settings": {
     "apiKeys": {
       "title": "Ufunguo wa API",
-      "description": "Tengeneza na simamia ufunguo wa API kwa upatikanaji wa programu wa Nebutra.",
+      "description": "Tengeneza na simamia ufunguo wa API kwa upatikanaji wa programu wa {brandName}.",
       "createButton": "Tengeneza ufunguo wa API",
       "noPermission": "Huna ruhusa ya kuona ufunguo wa API.",
       "loading": "Inapakia…",
@@ -725,7 +724,7 @@
       },
       "dialog": {
         "title": "Tengeneza API key",
-        "description": "Ufunguo wa API huruhusu mifumo ya nje kuongana na Nebutra kwa niaba yako. Uchukue kama nywila.",
+        "description": "Ufunguo wa API huruhusu mifumo ya nje kuongana na {brandName} kwa niaba yako. Uchukue kama nywila.",
         "nameLabel": "Jina",
         "namePlaceholder": "k.m. Backend ya uzalishaji",
         "scopesLabel": "Masafa",
@@ -771,7 +770,7 @@
     },
     "notifications": {
       "title": "Arifa",
-      "description": "Chagua jinsi Nebutra inavyokufika kwa kila aina ya tukio, kwenye kila njia ya utoaji.",
+      "description": "Chagua jinsi {brandName} inavyokufika kwa kila aina ya tukio, kwenye kila njia ya utoaji.",
       "actions": {
         "resetAll": "Weka upya kwa vigezo vya awali",
         "save": "Hifadhi"
@@ -828,7 +827,7 @@
       "create": {
         "heading": "Endpoint mpya",
         "urlLabel": "URL ya endpoint",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Matukio",
         "submit": "Tengeneza endpoint",
         "submitting": "Inatengenezwa…",

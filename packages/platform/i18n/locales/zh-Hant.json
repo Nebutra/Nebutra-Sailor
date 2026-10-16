@@ -334,7 +334,7 @@
       },
       "connectedAccounts": {
         "title": "已关联账户",
-        "description": "查看已关联到 Nebutra 账户的 OAuth 登录方式。",
+        "description": "查看已关联到 {brandName} 账户的 OAuth 登录方式。",
         "connected": "已关联",
         "connect": "关联",
         "help": "解除关联前，请确保至少保留一种可信登录方式。",
@@ -367,12 +367,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "你的创业,值得一套 OS。",
       "tagline": "多区域智能体,多租户开箱即用。不需要平台团队。"
     },
     "signIn": {
-      "title": "登录 Nebutra",
+      "title": "登录 {brandName}",
       "subtitle": "歡迎回來，登入後繼續。",
       "continueWith": "使用",
       "continueWithProvider": "使用 {provider} 继续",
@@ -425,8 +425,8 @@
       "oauthUnavailable": "此登入方式暫時無法使用。請改用電子郵件密碼，或換一種方式。"
     },
     "signUp": {
-      "title": "创建 Nebutra 账号",
-      "subtitle": "一个账号，登录所有 Nebutra 应用。",
+      "title": "创建 {brandName} 账号",
+      "subtitle": "一个账号，登录所有 {brandName} 应用。",
       "firstNameLabel": "名",
       "lastNameLabel": "姓",
       "firstNamePlaceholder": "名",
@@ -743,7 +743,7 @@
   "settings": {
     "apiKeys": {
       "title": "API 密钥",
-      "description": "生成并管理用于以编程方式访问 Nebutra 的 API 密钥。",
+      "description": "生成并管理用于以编程方式访问 {brandName} 的 API 密钥。",
       "createButton": "创建 API 密钥",
       "noPermission": "您没有查看 API 密钥的权限。",
       "loading": "加载中…",
@@ -774,7 +774,7 @@
       },
       "dialog": {
         "title": "创建 API 密钥",
-        "description": "API 密钥允许外部系统代表您访问 Nebutra。请像对待密码一样妥善保管。",
+        "description": "API 密钥允许外部系统代表您访问 {brandName}。请像对待密码一样妥善保管。",
         "nameLabel": "名称",
         "namePlaceholder": "例如：生产后端",
         "scopesLabel": "范围",
@@ -820,7 +820,7 @@
     },
     "notifications": {
       "title": "通知",
-      "description": "为每种事件类型选择 Nebutra 通过哪些渠道通知你。",
+      "description": "为每种事件类型选择 {brandName} 通过哪些渠道通知你。",
       "actions": {
         "resetAll": "恢复默认设置",
         "save": "保存"
@@ -877,7 +877,7 @@
       "create": {
         "heading": "新建 Endpoint",
         "urlLabel": "端點 URL",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "事件",
         "submit": "创建 Endpoint",
         "submitting": "正在创建…",

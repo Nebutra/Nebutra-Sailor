@@ -1,8 +1,9 @@
+import { brand } from "@nebutra/brand/metadata";
 import { cookies, headers } from "next/headers";
 import { getRequestConfig } from "next-intl/server";
 import { LOCALE_COOKIE } from "./cookies";
 import { toMessageLocale } from "./locales";
-import { loadMessages, type Messages } from "./messages";
+import { injectMessageVars, loadMessages, type Messages } from "./messages";
 import { resolveRequestLocale } from "./resolve-locale";
 
 type Importer = (locale: string) => Promise<{ default: Messages } | Messages>;
@@ -35,7 +36,10 @@ export function createCookieRequestConfig(
     const messageLocale = toMessageLocale(canonical);
     return {
       locale: options.locale === "message" ? messageLocale : canonical,
-      messages: await loadMessages(messageLocale, load),
+      // `{brandName}` in the shared catalog is this deployment's own name.
+      messages: injectMessageVars(await loadMessages(messageLocale, load), {
+        brandName: brand.name,
+      }),
       // The request's clock, inherited by NextIntlClientProvider. Without it
       // every `format.relativeTime(date)` on the client logs an
       // ENVIRONMENT_FALLBACK error (≈100 per render of /settings/security)

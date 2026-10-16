@@ -334,7 +334,7 @@
       },
       "connectedAccounts": {
         "title": "已关联账户",
-        "description": "查看已关联到 Nebutra 账户的 OAuth 登录方式。",
+        "description": "查看已关联到 {brandName} 账户的 OAuth 登录方式。",
         "connected": "已关联",
         "connect": "关联",
         "help": "解除关联前，请确保至少保留一种可信登录方式。",
@@ -368,12 +368,12 @@
       "providerManaged": "由登录服务商管理"
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "你的创业,值得一套 OS。",
       "tagline": "多区域智能体,多租户开箱即用。不需要平台团队。"
     },
     "signIn": {
-      "title": "登录 Nebutra",
+      "title": "登录 {brandName}",
       "subtitle": "欢迎回来，登录后继续。",
       "continueWith": "使用",
       "continueWithProvider": "使用 {provider} 继续",
@@ -426,8 +426,8 @@
       "oauthUnavailable": "该登录方式暂时不可用。请改用邮箱密码，或换一种方式。"
     },
     "signUp": {
-      "title": "创建 Nebutra 账号",
-      "subtitle": "一个账号，登录所有 Nebutra 应用。",
+      "title": "创建 {brandName} 账号",
+      "subtitle": "一个账号，登录所有 {brandName} 应用。",
       "firstNameLabel": "名",
       "lastNameLabel": "姓",
       "firstNamePlaceholder": "名",
@@ -777,7 +777,7 @@
   "settings": {
     "apiKeys": {
       "title": "API 密钥",
-      "description": "生成并管理用于以编程方式访问 Nebutra 的 API 密钥。",
+      "description": "生成并管理用于以编程方式访问 {brandName} 的 API 密钥。",
       "createButton": "创建 API 密钥",
       "noPermission": "您没有查看 API 密钥的权限。",
       "loading": "加载中…",
@@ -808,7 +808,7 @@
       },
       "dialog": {
         "title": "创建 API 密钥",
-        "description": "API 密钥允许外部系统代表您访问 Nebutra。请像对待密码一样妥善保管。",
+        "description": "API 密钥允许外部系统代表您访问 {brandName}。请像对待密码一样妥善保管。",
         "nameLabel": "名称",
         "namePlaceholder": "例如：生产后端",
         "scopesLabel": "范围",
@@ -854,7 +854,7 @@
     },
     "notifications": {
       "title": "通知",
-      "description": "为每种事件类型选择 Nebutra 通过哪些渠道通知你。",
+      "description": "为每种事件类型选择 {brandName} 通过哪些渠道通知你。",
       "actions": {
         "resetAll": "恢复默认设置",
         "save": "保存"
@@ -911,7 +911,7 @@
       "create": {
         "heading": "新建 Endpoint",
         "urlLabel": "端点 URL",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "事件",
         "submit": "创建 Endpoint",
         "submitting": "正在创建…",
@@ -1703,7 +1703,7 @@
       "email": "邮箱",
       "password": "密码",
       "inviteCode": "邀请码",
-      "nebutraIsInviteOnly": "冷启动阶段，Nebutra 仅限邀请注册。",
+      "nebutraIsInviteOnly": "冷启动阶段，{brandName} 仅限邀请注册。",
       "alreadyHaveAnAccount": "已有账号？",
       "signIn": "登录",
       "anErrorOccurredPlease": "出错了，请重试。",
@@ -2077,11 +2077,11 @@
     },
     "authDesktopAuthCompleteHandoff": {
       "desktopSignIn": "桌面端登录",
-      "openingNebutraFoundry": "正在打开 Nebutra Foundry",
+      "openingNebutraFoundry": "正在打开 {brandName} Foundry",
       "yourBrowserCreatedA": "浏览器已生成一个短时有效的桌面端交接。请在应用中继续完成登录。",
       "webSession": "网页会话",
       "handoffExpiry": "交接有效期",
-      "openNebutraFoundry": "打开 Nebutra Foundry"
+      "openNebutraFoundry": "打开 {brandName} Foundry"
     },
     "onboardingDashboardHintCard": {
       "welcomeToYourSailor": "欢迎来到你的 Sailor 工作区。",
@@ -2093,10 +2093,10 @@
     "securitySecuritySettingsClient": {
       "loadingSecuritySettings": "正在加载安全设置…",
       "security": "安全",
-      "thisWorkspaceIsUsing": "此工作区使用 {authProvider}。高级安全控制仍在迁移到共享的 Nebutra 认证层。",
+      "thisWorkspaceIsUsing": "此工作区使用 {authProvider}。高级安全控制仍在迁移到共享的 {brandName} 认证层。",
       "forNowManagePassword": "目前请在你的认证服务商后台管理密码重置、多因素认证和会话策略。",
       "signedInAs": "当前登录：",
-      "nebutraShowsEverySecurity": "Nebutra 把所有安全能力集中在这里，只开放当前认证层能安全执行的控制项。",
+      "nebutraShowsEverySecurity": "{brandName} 把所有安全能力集中在这里，只开放当前认证层能安全执行的控制项。",
       "failedToLoadLinked": "关联登录方式加载失败。",
       "failedToLoadActive": "活跃会话加载失败。",
       "failedToLoadSecurity": "安全设置加载失败。"
@@ -2791,7 +2791,7 @@
       "metricNeedsKeyNote": "加到 .env.local",
       "metricDatabase": "数据库",
       "databaseLocal": "本地",
-      "databaseLocalNote": "PGlite，数据在 .nebutra/pglite",
+      "databaseLocalNote": "PGlite，数据就在本项目里",
       "databaseYours": "Postgres",
       "databaseYoursNote": "来自 DATABASE_URL",
       "capabilitiesTitle": "能力",

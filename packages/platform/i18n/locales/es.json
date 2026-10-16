@@ -305,7 +305,7 @@
       },
       "connectedAccounts": {
         "title": "Cuentas conectadas",
-        "description": "Revisa los métodos de inicio de sesión OAuth vinculados a tu identidad Nebutra.",
+        "description": "Revisa los métodos de inicio de sesión OAuth vinculados a tu identidad {brandName}.",
         "connected": "Conectado",
         "connect": "Conectar",
         "help": "Mantén al menos un método de inicio de sesión confiable disponible antes de desvinculár un proveedor.",
@@ -338,12 +338,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Envía tu Startup, gobernada desde el primer día.",
       "tagline": "Agentes multirregión, multitenantes por defecto. No se requiere equipo de plataforma."
     },
     "signIn": {
-      "title": "Inicia sesión en Nebutra",
+      "title": "Inicia sesión en {brandName}",
       "subtitle": "Elige cómo quieres iniciar sesión.",
       "continueWith": "Continuar con",
       "continueWithProvider": "Continuar con {provider}",
@@ -380,7 +380,7 @@
       "ssoDescription": "Redirigiendo {email} a {provider}.",
       "ssoError": "No se pudo iniciar el SSO empresarial. Intenta otro método.",
       "ssoRetry": "Intentar de nuevo",
-      "newToProduct": "¿Nuevo en Nebutra?",
+      "newToProduct": "¿Nuevo en {brandName}?",
       "signUpLink": "Registrarse",
       "homeLink": "Inicio",
       "signInFailed": "Falló el inicio de sesión",
@@ -389,8 +389,8 @@
       "legalNotice": "Al continuar, aceptas los <terms>Términos de servicio</terms> y la <privacy>Política de privacidad</privacy> de {brandName}."
     },
     "signUp": {
-      "title": "Crea tu cuenta de Nebutra",
-      "subtitle": "Una cuenta para todas las apps de Nebutra.",
+      "title": "Crea tu cuenta de {brandName}",
+      "subtitle": "Una cuenta para todas las apps de {brandName}.",
       "firstNameLabel": "Nombre",
       "lastNameLabel": "Apellido",
       "firstNamePlaceholder": "Nombre",
@@ -399,8 +399,7 @@
       "submitLoading": "Creando cuenta…",
       "alreadyHaveAccount": "¿Ya tienes una cuenta?",
       "signInLink": "Iniciar sesión",
-      "signUpFailed": "Error al registrarse",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Error al registrarse"
     },
     "passkeys": {
       "title": "Claves de acceso",
@@ -468,7 +467,7 @@
     "loginSuccess": {
       "eyebrow": "Inicio de sesión completado",
       "title": "Has iniciado sesión",
-      "description": "Tu sesión está lista. Estamos abriendo el espacio de trabajo Nebutra y preservando la entrega segura del flujo de autenticación.",
+      "description": "Tu sesión está lista. Estamos abriendo el espacio de trabajo {brandName} y preservando la entrega segura del flujo de autenticación.",
       "session": "Sesión",
       "verified": "Verificado",
       "workspace": "Espacio de trabajo",
@@ -701,7 +700,7 @@
   "settings": {
     "apiKeys": {
       "title": "Claves API",
-      "description": "Genera y administra claves API para acceso programático a Nebutra.",
+      "description": "Genera y administra claves API para acceso programático a {brandName}.",
       "createButton": "Crear clave API",
       "noPermission": "No tienes permiso para ver claves API.",
       "loading": "Cargando…",
@@ -732,7 +731,7 @@
       },
       "dialog": {
         "title": "Crear clave API",
-        "description": "Las claves API permiten que sistemas externos hablen con Nebutra en tu nombre. Trátalas como contraseñas.",
+        "description": "Las claves API permiten que sistemas externos hablen con {brandName} en tu nombre. Trátalas como contraseñas.",
         "nameLabel": "Nombre",
         "namePlaceholder": "ej. Backend de producción",
         "scopesLabel": "Alcances",
@@ -778,7 +777,7 @@
     },
     "notifications": {
       "title": "Notificaciones",
-      "description": "Elige cómo Nebutra te alcanza para cada tipo de evento, en cada canal de entrega.",
+      "description": "Elige cómo {brandName} te alcanza para cada tipo de evento, en cada canal de entrega.",
       "actions": {
         "resetAll": "Restablecer a defaults",
         "save": "Guardar"

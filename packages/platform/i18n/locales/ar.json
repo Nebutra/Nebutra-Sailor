@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "الحسابات المتصلة",
-        "description": "راجع طرق تسجيل الدخول عبر OAuth المرتبطة بهوية Nebutra الخاصة بك.",
+        "description": "راجع طرق تسجيل الدخول عبر OAuth المرتبطة بهوية {brandName} الخاصة بك.",
         "connected": "متصل",
         "connect": "ربط",
         "help": "تأكد من وجود طريقة تسجيل دخول موثوقة واحدة على الأقل قبل فك ربط المزود.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "أطلق مشروعك الناشئ، مُدارًا منذ اليوم الأول.",
       "tagline": "وكلاء متعددو المناطق، متعددو المستأجرين افتراضيًا. لا حاجة لفريق منصة."
     },
     "signIn": {
-      "title": "تسجيل الدخول إلى Nebutra",
+      "title": "تسجيل الدخول إلى {brandName}",
       "subtitle": "اختر طريقة تسجيل الدخول.",
       "continueWith": "المتابعة باستخدام",
       "continueWithProvider": "المتابعة باستخدام {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "جارٍ تحويلك إلى {provider} لـ {email}.",
       "ssoError": "لم يتمكن SSO المؤسسي من البدء. جرب طريقة أخرى.",
       "ssoRetry": "حاول مرة أخرى",
-      "newToProduct": "جديد في Nebutra؟",
+      "newToProduct": "جديد في {brandName}؟",
       "signUpLink": "إنشاء حساب",
       "homeLink": "الرئيسية",
       "signInFailed": "فشل تسجيل الدخول",
@@ -382,8 +382,8 @@
       "captchaError": "فشل التحقق من البوت. قم بتحديث الصفحة وحاول مرة أخرى."
     },
     "signUp": {
-      "title": "أنشئ حسابك في Nebutra",
-      "subtitle": "حساب واحد لجميع تطبيقات Nebutra.",
+      "title": "أنشئ حسابك في {brandName}",
+      "subtitle": "حساب واحد لجميع تطبيقات {brandName}.",
       "firstNameLabel": "الاسم الأول",
       "lastNameLabel": "اسم العائلة",
       "firstNamePlaceholder": "الأول",
@@ -392,8 +392,7 @@
       "submitLoading": "جارٍ إنشاء الحساب…",
       "alreadyHaveAccount": "لديك حساب بالفعل؟",
       "signInLink": "تسجيل الدخول",
-      "signUpFailed": "فشل التسجيل",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "فشل التسجيل"
     },
     "passkeys": {
       "title": "مفاتيح المرور",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "اكتمل تسجيل الدخول",
       "title": "تم تسجيل دخولك",
-      "description": "جلستك جاهزة. نحن نفتح مساحة عمل Nebutra ونحافظ على التسليم الآمن من تدفق المصادقة.",
+      "description": "جلستك جاهزة. نحن نفتح مساحة عمل {brandName} ونحافظ على التسليم الآمن من تدفق المصادقة.",
       "session": "الجلسة",
       "verified": "تم التحقق",
       "workspace": "مساحة العمل",
@@ -696,7 +695,7 @@
   "settings": {
     "apiKeys": {
       "title": "مفاتيح API",
-      "description": "إنشاء وإدارة مفاتيح API للوصول البرمجي إلى Nebutra.",
+      "description": "إنشاء وإدارة مفاتيح API للوصول البرمجي إلى {brandName}.",
       "createButton": "إنشاء مفتاح API",
       "noPermission": "ليس لديك إذن لعرض مفاتيح API.",
       "loading": "جارٍ التحميل…",
@@ -727,7 +726,7 @@
       },
       "dialog": {
         "title": "إنشاء مفتاح API",
-        "description": "تتيح مفاتيح API للنظم الخارجية التواصل مع Nebutra نيابةً عنك. تعامل معها كما تتعامل مع كلمات المرور.",
+        "description": "تتيح مفاتيح API للنظم الخارجية التواصل مع {brandName} نيابةً عنك. تعامل معها كما تتعامل مع كلمات المرور.",
         "nameLabel": "الاسم",
         "namePlaceholder": "مثال: واجهة الإنتاج الخلفية",
         "scopesLabel": "النطاقات",
@@ -773,7 +772,7 @@
     },
     "notifications": {
       "title": "الإشعارات",
-      "description": "اختر كيف يصلك Nebutra لكل نوع من الأحداث، وعلى كل قناة توصيل.",
+      "description": "اختر كيف يصلك {brandName} لكل نوع من الأحداث، وعلى كل قناة توصيل.",
       "actions": {
         "resetAll": "إعادة تعيين إلى الإعدادات الافتراضية",
         "save": "حفظ"
@@ -830,7 +829,7 @@
       "create": {
         "heading": "نقطة نهاية جديدة",
         "urlLabel": "عنوان نقطة النهاية",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "الأحداث",
         "submit": "إنشاء نقطة نهاية",
         "submitting": "جارٍ الإنشاء…",

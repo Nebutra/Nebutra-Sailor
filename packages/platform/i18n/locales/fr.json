@@ -305,7 +305,7 @@
       },
       "connectedAccounts": {
         "title": "Comptes connectés",
-        "description": "Examinez les méthodes de connexion OAuth liées à votre identité Nebutra.",
+        "description": "Examinez les méthodes de connexion OAuth liées à votre identité {brandName}.",
         "connected": "Connecté",
         "connect": "Connecter",
         "help": "Conservez au moins une méthode de connexion de confiance avant de dissocier un fournisseur.",
@@ -338,12 +338,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Lancez votre startup, gouvernée dès le premier jour.",
       "tagline": "Agents multi-régions, multi-locataires par défaut. Aucune équipe de plateforme requise."
     },
     "signIn": {
-      "title": "Se connecter à Nebutra",
+      "title": "Se connecter à {brandName}",
       "subtitle": "Choisissez comment vous voulez vous connecter.",
       "continueWith": "Continuer avec",
       "continueWithProvider": "Continuer avec {provider}",
@@ -380,7 +380,7 @@
       "ssoDescription": "Redirection de {email} vers {provider}.",
       "ssoError": "Le SSO d'entreprise n'a pas pu démarrer. Essayez une autre méthode.",
       "ssoRetry": "Réessayer",
-      "newToProduct": "Nouveau chez Nebutra?",
+      "newToProduct": "Nouveau chez {brandName}?",
       "signUpLink": "S'inscrire",
       "homeLink": "Accueil",
       "signInFailed": "Échec de la connexion",
@@ -389,8 +389,8 @@
       "legalNotice": "En continuant, vous acceptez les <terms>Conditions d'utilisation</terms> et la <privacy>Politique de confidentialité</privacy> de {brandName}."
     },
     "signUp": {
-      "title": "Créez votre compte Nebutra",
-      "subtitle": "Un compte pour toutes les apps Nebutra.",
+      "title": "Créez votre compte {brandName}",
+      "subtitle": "Un compte pour toutes les apps {brandName}.",
       "firstNameLabel": "Prénom",
       "lastNameLabel": "Nom",
       "firstNamePlaceholder": "Prénom",
@@ -399,8 +399,7 @@
       "submitLoading": "Création…",
       "alreadyHaveAccount": "Vous avez déjà un compte ?",
       "signInLink": "Se connecter",
-      "signUpFailed": "Échec de l'inscription",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Échec de l'inscription"
     },
     "passkeys": {
       "title": "Clés d'accès",
@@ -468,7 +467,7 @@
     "loginSuccess": {
       "eyebrow": "Connexion terminée",
       "title": "Vous êtes connecté",
-      "description": "Votre session est prête. Nous ouvrons votre espace de travail Nebutra et préservons la remise sécurisée du flux d'authentification.",
+      "description": "Votre session est prête. Nous ouvrons votre espace de travail {brandName} et préservons la remise sécurisée du flux d'authentification.",
       "session": "Session",
       "verified": "Vérifié",
       "workspace": "Espace de travail",
@@ -700,7 +699,7 @@
   "settings": {
     "apiKeys": {
       "title": "Clés API",
-      "description": "Générez et gérez les clés API pour l'accès programmatique à Nebutra.",
+      "description": "Générez et gérez les clés API pour l'accès programmatique à {brandName}.",
       "createButton": "Créer une clé API",
       "noPermission": "Vous n'avez pas la permission de voir les clés API.",
       "loading": "Chargement…",
@@ -731,7 +730,7 @@
       },
       "dialog": {
         "title": "Créer une clé API",
-        "description": "Les clés API permettent aux systèmes externes de parler à Nebutra en votre nom. Traitez-les comme des mots de passe.",
+        "description": "Les clés API permettent aux systèmes externes de parler à {brandName} en votre nom. Traitez-les comme des mots de passe.",
         "nameLabel": "Nom",
         "namePlaceholder": "par ex. Backend de production",
         "scopesLabel": "Portées",
@@ -777,7 +776,7 @@
     },
     "notifications": {
       "title": "Notifications",
-      "description": "Choisissez comment Nebutra vous contacte pour chaque type d'événement, sur chaque canal de livraison.",
+      "description": "Choisissez comment {brandName} vous contacte pour chaque type d'événement, sur chaque canal de livraison.",
       "actions": {
         "resetAll": "Réinitialiser par défaut",
         "save": "Enregistrer"

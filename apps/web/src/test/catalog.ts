@@ -1,5 +1,9 @@
+import { brand } from "@nebutra/brand/metadata";
 import { createTranslator } from "use-intl";
-import messages from "../../../../packages/platform/i18n/locales/en.json";
+import enCatalog from "../../../../packages/platform/i18n/locales/en.json";
+import { injectMessageVars } from "../../../../packages/platform/i18n/src/messages";
+
+const messages = injectMessageVars(enCatalog, { brandName: brand.name });
 
 /**
  * A translator over the real English catalog, for test files that mock

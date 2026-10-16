@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "حساب‌های متصل",
-        "description": "روش‌های ورود OAuth متصل به هویت Nebutra خود را بررسی کنید.",
+        "description": "روش‌های ورود OAuth متصل به هویت {brandName} خود را بررسی کنید.",
         "connected": "متصل",
         "connect": "اتصال",
         "help": "قبل از قطع ارتباط با یک ارائه‌دهنده، حداقل یک روش ورود قابل اعتماد را در دسترس نگه دارید.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "استارتاپ خود را از روز اول با کنترل کامل عرضه کنید.",
       "tagline": "ایجنت‌های چندمنطقه‌ای، چنداجاره‌نشین به‌طور پیش‌فرض. بدون نیاز به تیم پلتفرم."
     },
     "signIn": {
-      "title": "ورود به Nebutra",
+      "title": "ورود به {brandName}",
       "subtitle": "روش ورود خود را انتخاب کنید.",
       "continueWith": "ادامه با",
       "continueWithProvider": "ادامه با {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "در حال انتقال شما به {provider} برای {email}.",
       "ssoError": "SSO سازمانی شروع نشد. روش دیگری را امتحان کن.",
       "ssoRetry": "دوباره تلاش کن",
-      "newToProduct": "اولین بار است که از Nebutra استفاده می‌کنی؟",
+      "newToProduct": "اولین بار است که از {brandName} استفاده می‌کنی؟",
       "signUpLink": "ثبت‌نام",
       "homeLink": "خانه",
       "signInFailed": "ورود ناموفق بود",
@@ -382,8 +382,8 @@
       "captchaError": "تأیید ربات ناموفق بود. صفحه را تازه کنید و دوباره تلاش کنید."
     },
     "signUp": {
-      "title": "حساب Nebutra خود را بسازید",
-      "subtitle": "یک حساب برای تمام برنامه‌های Nebutra.",
+      "title": "حساب {brandName} خود را بسازید",
+      "subtitle": "یک حساب برای تمام برنامه‌های {brandName}.",
       "firstNameLabel": "نام",
       "lastNameLabel": "نام خانوادگی",
       "firstNamePlaceholder": "نام",
@@ -392,8 +392,7 @@
       "submitLoading": "در حال ساخت حساب…",
       "alreadyHaveAccount": "قبلاً حساب دارید؟",
       "signInLink": "ورود",
-      "signUpFailed": "ثبت‌نام ناموفق بود",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "ثبت‌نام ناموفق بود"
     },
     "passkeys": {
       "title": "کلیدهای عبور",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "ورود کامل شد",
       "title": "شما وارد شدید",
-      "description": "جلسه شما آماده است. فضای کاری Nebutra باز می‌شود و انتقال امن از جریان احراز هویت حفظ می‌شود.",
+      "description": "جلسه شما آماده است. فضای کاری {brandName} باز می‌شود و انتقال امن از جریان احراز هویت حفظ می‌شود.",
       "session": "جلسه",
       "verified": "تأیید شده",
       "workspace": "فضای کاری",
@@ -696,7 +695,7 @@
   "settings": {
     "apiKeys": {
       "title": "کلیدهای API",
-      "description": "کلیدهای API را برای دسترسی برنامه‌ای به Nebutra ایجاد و مدیریت کنید.",
+      "description": "کلیدهای API را برای دسترسی برنامه‌ای به {brandName} ایجاد و مدیریت کنید.",
       "createButton": "ایجاد کلید API",
       "noPermission": "شما اجازه مشاهده کلیدهای API را ندارید.",
       "loading": "در حال بارگذاری…",
@@ -727,7 +726,7 @@
       },
       "dialog": {
         "title": "ساخت کلید API",
-        "description": "کلیدهای API به سیستم‌های خارجی اجازه می‌دهند به جای شما با Nebutra ارتباط برقرار کنند. با آن‌ها مانند رمز عبور رفتار کنید.",
+        "description": "کلیدهای API به سیستم‌های خارجی اجازه می‌دهند به جای شما با {brandName} ارتباط برقرار کنند. با آن‌ها مانند رمز عبور رفتار کنید.",
         "nameLabel": "نام",
         "namePlaceholder": "مثلاً بک‌اند تولید",
         "scopesLabel": "محدوده‌ها",
@@ -773,7 +772,7 @@
     },
     "notifications": {
       "title": "اعلان‌ها",
-      "description": "برای هر نوع رویداد و در هر کانال تحویل، مشخص کنید که Nebutra چگونه با شما تماس بگیرد.",
+      "description": "برای هر نوع رویداد و در هر کانال تحویل، مشخص کنید که {brandName} چگونه با شما تماس بگیرد.",
       "actions": {
         "resetAll": "بازنشانی به پیش‌فرض",
         "save": "ذخیره"
@@ -830,7 +829,7 @@
       "create": {
         "heading": "نقطه پایانی جدید",
         "urlLabel": "آدرس نقطه پایانی",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "رویدادها",
         "submit": "ایجاد نقطه پایانی",
         "submitting": "در حال ایجاد…",

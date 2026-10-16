@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Підключені акаунти",
-        "description": "Перегляньте методи входу через OAuth, пов’язані з вашим акаунтом Nebutra.",
+        "description": "Перегляньте методи входу через OAuth, пов’язані з вашим акаунтом {brandName}.",
         "connected": "Підключено",
         "connect": "Підключити",
         "help": "Перед відключенням провайдера залишайте хоча б один надійний спосіб входу.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Запускайте свій стартап із керуванням з першого дня.",
       "tagline": "Агенти в кількох регіонах, багатокористувацькість за замовчуванням. Без команди платформи."
     },
     "signIn": {
-      "title": "Увійти в Nebutra",
+      "title": "Увійти в {brandName}",
       "subtitle": "Оберіть спосіб входу.",
       "continueWith": "Продовжити з",
       "continueWithProvider": "Продовжити з {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Переспрямування на {provider} для {email}.",
       "ssoError": "Не вдалося запустити корпоративний SSO. Спробуйте інший спосіб.",
       "ssoRetry": "Спробувати ще раз",
-      "newToProduct": "Ще не користувач Nebutra?",
+      "newToProduct": "Ще не користувач {brandName}?",
       "signUpLink": "Реєстрація",
       "homeLink": "Головна",
       "signInFailed": "Не вдалося увійти",
@@ -382,8 +382,8 @@
       "captchaError": "Перевірка на бота не пройшла. Оновіть сторінку і спробуйте ще раз."
     },
     "signUp": {
-      "title": "Створіть обліковий запис Nebutra",
-      "subtitle": "Один обліковий запис для всіх додатків Nebutra.",
+      "title": "Створіть обліковий запис {brandName}",
+      "subtitle": "Один обліковий запис для всіх додатків {brandName}.",
       "firstNameLabel": "Ім'я",
       "lastNameLabel": "Прізвище",
       "firstNamePlaceholder": "Ім'я",
@@ -392,8 +392,7 @@
       "submitLoading": "Створюємо обліковий запис…",
       "alreadyHaveAccount": "Вже маєте обліковий запис?",
       "signInLink": "Увійти",
-      "signUpFailed": "Не вдалося зареєструватися",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Не вдалося зареєструватися"
     },
     "passkeys": {
       "title": "Пароль-ключі",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Вхід завершено",
       "title": "Ви увійшли в систему",
-      "description": "Сесію підготовлено. Відкриваємо робочу область Nebutra та забезпечуємо безпечну передачу з потоку автентифікації.",
+      "description": "Сесію підготовлено. Відкриваємо робочу область {brandName} та забезпечуємо безпечну передачу з потоку автентифікації.",
       "session": "Сесія",
       "verified": "Підтверджено",
       "workspace": "Робоча область",
@@ -694,7 +693,7 @@
   "settings": {
     "apiKeys": {
       "title": "Ключі API",
-      "description": "Створюйте та керуйте ключами API для програмного доступу до Nebutra.",
+      "description": "Створюйте та керуйте ключами API для програмного доступу до {brandName}.",
       "createButton": "Створити ключ API",
       "noPermission": "У вас немає дозволу переглядати ключі API.",
       "loading": "Завантаження…",
@@ -725,7 +724,7 @@
       },
       "dialog": {
         "title": "Створити ключ API",
-        "description": "Ключі API дозволяють зовнішнім системам взаємодіяти з Nebutra від вашого імені. Ставтеся до них як до паролів.",
+        "description": "Ключі API дозволяють зовнішнім системам взаємодіяти з {brandName} від вашого імені. Ставтеся до них як до паролів.",
         "nameLabel": "Назва",
         "namePlaceholder": "напр. Production backend",
         "scopesLabel": "Діапазони",
@@ -771,7 +770,7 @@
     },
     "notifications": {
       "title": "Сповіщення",
-      "description": "Оберіть, як Nebutra повідомляє вас про кожен тип події на кожному каналі доставки.",
+      "description": "Оберіть, як {brandName} повідомляє вас про кожен тип події на кожному каналі доставки.",
       "actions": {
         "resetAll": "Скинути до типових",
         "save": "Зберегти"
@@ -828,7 +827,7 @@
       "create": {
         "heading": "Новий кінцевий пункт",
         "urlLabel": "URL-адреса кінцевого пункту",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Події",
         "submit": "Створити кінцевий пункт",
         "submitting": "Створюється…",

@@ -300,7 +300,7 @@
       },
       "connectedAccounts": {
         "title": "Account collegati",
-        "description": "Visualizza i metodi di accesso OAuth collegati alla tua identità Nebutra.",
+        "description": "Visualizza i metodi di accesso OAuth collegati alla tua identità {brandName}.",
         "connected": "Connesso",
         "connect": "Connetti",
         "help": "Tieni almeno un metodo di accesso attendibile disponibile prima di scollegare un provider.",
@@ -333,12 +333,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Lancia la tua Startup, governata fin dal primo giorno.",
       "tagline": "Agenti multi-regione, multi-tenant di default. Nessun team di piattaforma richiesto."
     },
     "signIn": {
-      "title": "Accedi a Nebutra",
+      "title": "Accedi a {brandName}",
       "subtitle": "Scegli come accedere.",
       "continueWith": "Continua con",
       "continueWithProvider": "Continua con {provider}",
@@ -375,7 +375,7 @@
       "ssoDescription": "Reindirizzamento a {provider} per {email}.",
       "ssoError": "Impossibile avviare SSO aziendale. Prova un altro metodo.",
       "ssoRetry": "Riprova",
-      "newToProduct": "Non hai ancora un account Nebutra?",
+      "newToProduct": "Non hai ancora un account {brandName}?",
       "signUpLink": "Registrati",
       "homeLink": "Home",
       "signInFailed": "Accesso non riuscito",
@@ -383,8 +383,8 @@
       "captchaError": "Verifica bot non riuscita. Aggiorna la pagina e riprova."
     },
     "signUp": {
-      "title": "Crea il tuo account Nebutra",
-      "subtitle": "Un account per ogni app Nebutra.",
+      "title": "Crea il tuo account {brandName}",
+      "subtitle": "Un account per ogni app {brandName}.",
       "firstNameLabel": "Nome",
       "lastNameLabel": "Cognome",
       "firstNamePlaceholder": "Nome",
@@ -393,8 +393,7 @@
       "submitLoading": "Creazione account…",
       "alreadyHaveAccount": "Hai già un account?",
       "signInLink": "Accedi",
-      "signUpFailed": "Registrazione non riuscita",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Registrazione non riuscita"
     },
     "passkeys": {
       "title": "Chiavi di accesso",
@@ -462,7 +461,7 @@
     "loginSuccess": {
       "eyebrow": "Accesso completato",
       "title": "Accesso effettuato",
-      "description": "La sessione è pronta. Stiamo aprendo lo spazio di lavoro Nebutra e mantenendo il passaggio sicuro dal flusso di autenticazione.",
+      "description": "La sessione è pronta. Stiamo aprendo lo spazio di lavoro {brandName} e mantenendo il passaggio sicuro dal flusso di autenticazione.",
       "session": "Sessione",
       "verified": "Verificato",
       "workspace": "Spazio di lavoro",
@@ -695,7 +694,7 @@
   "settings": {
     "apiKeys": {
       "title": "Chiavi API",
-      "description": "Genera e gestisci le chiavi API per l'accesso programmatico a Nebutra.",
+      "description": "Genera e gestisci le chiavi API per l'accesso programmatico a {brandName}.",
       "createButton": "Crea chiave API",
       "noPermission": "Non hai l'autorizzazione per visualizzare le chiavi API.",
       "loading": "Caricamento…",
@@ -726,7 +725,7 @@
       },
       "dialog": {
         "title": "Crea chiave API",
-        "description": "Le chiavi API consentono ai sistemi esterni di comunicare con Nebutra per tuo conto. Trattale come password.",
+        "description": "Le chiavi API consentono ai sistemi esterni di comunicare con {brandName} per tuo conto. Trattale come password.",
         "nameLabel": "Nome",
         "namePlaceholder": "es. Backend di produzione",
         "scopesLabel": "Ambiti",
@@ -772,7 +771,7 @@
     },
     "notifications": {
       "title": "Notifiche",
-      "description": "Scegli come Nebutra ti contatta per ciascun tipo di evento su ogni canale di consegna.",
+      "description": "Scegli come {brandName} ti contatta per ciascun tipo di evento su ogni canale di consegna.",
       "actions": {
         "resetAll": "Ripristina valori predefiniti",
         "save": "Salva"
@@ -829,7 +828,7 @@
       "create": {
         "heading": "Nuovo endpoint",
         "urlLabel": "URL dell'endpoint",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Eventi",
         "submit": "Crea endpoint",
         "submitting": "Creazione in corso…",

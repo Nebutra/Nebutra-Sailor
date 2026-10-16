@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Połączone konta",
-        "description": "Przeglądaj metody logowania OAuth połączone z Twoją tożsamością Nebutra.",
+        "description": "Przeglądaj metody logowania OAuth połączone z Twoją tożsamością {brandName}.",
         "connected": "Połączono",
         "connect": "Połącz",
         "help": "Zanim odłączysz dostawcę, upewnij się, że masz co najmniej jedną zaufaną metodę logowania.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Wdrażaj swój startup, zarządzany od pierwszego dnia.",
       "tagline": "Agenci wieloregionalni, wielodostępni domyślnie. Bez zespołu platformowego."
     },
     "signIn": {
-      "title": "Zaloguj się do Nebutra",
+      "title": "Zaloguj się do {brandName}",
       "subtitle": "Wybierz sposób logowania.",
       "continueWith": "Kontynuuj z",
       "continueWithProvider": "Kontynuuj z {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Przekierowujemy Cię do {provider} dla {email}.",
       "ssoError": "Nie udało się uruchomić Enterprise SSO. Spróbuj innej metody.",
       "ssoRetry": "Spróbuj ponownie",
-      "newToProduct": "Nowy w Nebutra?",
+      "newToProduct": "Nowy w {brandName}?",
       "signUpLink": "Zarejestruj się",
       "homeLink": "Strona główna",
       "signInFailed": "Logowanie nie powiodło się",
@@ -382,8 +382,8 @@
       "captchaError": "Weryfikacja botów nie powiodła się. Odśwież stronę i spróbuj ponownie."
     },
     "signUp": {
-      "title": "Utwórz konto Nebutra",
-      "subtitle": "Jedno konto dla każdej aplikacji Nebutra.",
+      "title": "Utwórz konto {brandName}",
+      "subtitle": "Jedno konto dla każdej aplikacji {brandName}.",
       "firstNameLabel": "Imię",
       "lastNameLabel": "Nazwisko",
       "firstNamePlaceholder": "Imię",
@@ -392,8 +392,7 @@
       "submitLoading": "Tworzenie konta…",
       "alreadyHaveAccount": "Masz już konto?",
       "signInLink": "Zaloguj się",
-      "signUpFailed": "Rejestracja nie powiodła się",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Rejestracja nie powiodła się"
     },
     "passkeys": {
       "title": "Klucze dostępu",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Logowanie zakończone",
       "title": "Zalogowano",
-      "description": "Sesja jest gotowa. Otwieramy przestrzeń roboczą Nebutra i utrzymujemy bezpieczne przejście z procesu uwierzytelniania.",
+      "description": "Sesja jest gotowa. Otwieramy przestrzeń roboczą {brandName} i utrzymujemy bezpieczne przejście z procesu uwierzytelniania.",
       "session": "Sesja",
       "verified": "Zweryfikowano",
       "workspace": "Przestrzeń robocza",
@@ -692,7 +691,7 @@
   "settings": {
     "apiKeys": {
       "title": "Klucze API",
-      "description": "Generuj i zarządzaj kluczami API, aby uzyskać programowy dostęp do Nebutra.",
+      "description": "Generuj i zarządzaj kluczami API, aby uzyskać programowy dostęp do {brandName}.",
       "createButton": "Utwórz klucz API",
       "noPermission": "Nie masz uprawnień do przeglądania kluczy API.",
       "loading": "Ładowanie…",
@@ -723,7 +722,7 @@
       },
       "dialog": {
         "title": "Utwórz klucz API",
-        "description": "Klucze API pozwalają zewnętrznym systemom komunikować się z Nebutra w Twoim imieniu. Traktuj je jak hasła.",
+        "description": "Klucze API pozwalają zewnętrznym systemom komunikować się z {brandName} w Twoim imieniu. Traktuj je jak hasła.",
         "nameLabel": "Nazwa",
         "namePlaceholder": "np. Backend produkcyjny",
         "scopesLabel": "Zakresy",
@@ -769,7 +768,7 @@
     },
     "notifications": {
       "title": "Powiadomienia",
-      "description": "Wybierz, w jaki sposób Nebutra ma Cię kontaktować w przypadku każdego typu zdarzenia i kanału dostawy.",
+      "description": "Wybierz, w jaki sposób {brandName} ma Cię kontaktować w przypadku każdego typu zdarzenia i kanału dostawy.",
       "actions": {
         "resetAll": "Przywróć domyślne",
         "save": "Zapisz"
@@ -826,7 +825,7 @@
       "create": {
         "heading": "Nowy punkt końcowy",
         "urlLabel": "URL punktu końcowego",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Zdarzenia",
         "submit": "Utwórz punkt końcowy",
         "submitting": "Tworzenie…",

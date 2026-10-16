@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Akun terhubung",
-        "description": "Lihat metode masuk OAuth yang terhubung ke identitas Nebutra Anda.",
+        "description": "Lihat metode masuk OAuth yang terhubung ke identitas {brandName} Anda.",
         "connected": "Terhubung",
         "connect": "Hubungkan",
         "help": "Pastikan setidaknya satu metode masuk yang tepercaya tersedia sebelum memisahkan penyedia.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Luncurkan Startup Anda, dikelola sejak hari pertama.",
       "tagline": "Agen multi-region, multi-tenant secara default. Tanpa tim platform."
     },
     "signIn": {
-      "title": "Masuk ke Nebutra",
+      "title": "Masuk ke {brandName}",
       "subtitle": "Pilih cara Anda ingin masuk.",
       "continueWith": "Lanjutkan dengan",
       "continueWithProvider": "Lanjutkan dengan {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Mengalihkan Anda ke {provider} untuk {email}.",
       "ssoError": "SSO Perusahaan tidak dapat dimulai. Coba metode lain.",
       "ssoRetry": "Coba lagi",
-      "newToProduct": "Baru di Nebutra?",
+      "newToProduct": "Baru di {brandName}?",
       "signUpLink": "Daftar",
       "homeLink": "Beranda",
       "signInFailed": "Gagal masuk",
@@ -382,8 +382,8 @@
       "captchaError": "Verifikasi bot gagal. Muat ulang halaman dan coba lagi."
     },
     "signUp": {
-      "title": "Buat akun Nebutra Anda",
-      "subtitle": "Satu akun untuk semua aplikasi Nebutra.",
+      "title": "Buat akun {brandName} Anda",
+      "subtitle": "Satu akun untuk semua aplikasi {brandName}.",
       "firstNameLabel": "Nama depan",
       "lastNameLabel": "Nama belakang",
       "firstNamePlaceholder": "Depan",
@@ -392,8 +392,7 @@
       "submitLoading": "Membuat akun…",
       "alreadyHaveAccount": "Sudah punya akun?",
       "signInLink": "Masuk",
-      "signUpFailed": "Gagal mendaftar",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Gagal mendaftar"
     },
     "passkeys": {
       "title": "Kunci Akses",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Login selesai",
       "title": "Anda sudah masuk",
-      "description": "Sesi Anda siap. Kami sedang membuka workspace Nebutra dan menjaga alur autentikasi tetap aman.",
+      "description": "Sesi Anda siap. Kami sedang membuka workspace {brandName} dan menjaga alur autentikasi tetap aman.",
       "session": "Sesi",
       "verified": "Terverifikasi",
       "workspace": "Workspace",
@@ -692,7 +691,7 @@
   "settings": {
     "apiKeys": {
       "title": "Kunci API",
-      "description": "Buat dan kelola kunci API untuk akses terprogram ke Nebutra.",
+      "description": "Buat dan kelola kunci API untuk akses terprogram ke {brandName}.",
       "createButton": "Buat kunci API",
       "noPermission": "Anda tidak memiliki izin untuk melihat kunci API.",
       "loading": "Memuat…",
@@ -723,7 +722,7 @@
       },
       "dialog": {
         "title": "Buat API key",
-        "description": "Kunci API memungkinkan sistem eksternal berkomunikasi dengan Nebutra atas nama Anda. Perlakukan seperti kata sandi.",
+        "description": "Kunci API memungkinkan sistem eksternal berkomunikasi dengan {brandName} atas nama Anda. Perlakukan seperti kata sandi.",
         "nameLabel": "Nama",
         "namePlaceholder": "mis. Backend produksi",
         "scopesLabel": "Ruang Lingkup",
@@ -769,7 +768,7 @@
     },
     "notifications": {
       "title": "Notifikasi",
-      "description": "Pilih cara Nebutra menghubungi Anda untuk setiap jenis peristiwa, di setiap saluran pengiriman.",
+      "description": "Pilih cara {brandName} menghubungi Anda untuk setiap jenis peristiwa, di setiap saluran pengiriman.",
       "actions": {
         "resetAll": "Reset ke default",
         "save": "Simpan"
@@ -826,7 +825,7 @@
       "create": {
         "heading": "Endpoint baru",
         "urlLabel": "URL endpoint",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Peristiwa",
         "submit": "Buat endpoint",
         "submitting": "Membuat…",

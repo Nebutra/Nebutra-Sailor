@@ -1,7 +1,10 @@
 // @microcopy-exempt: test-only translation fixture mirrors catalog copy for Vitest assertions.
+
+import { brand } from "@nebutra/brand/metadata";
 import type { ReactNode } from "react";
 import { vi } from "vitest";
-import catalog from "../../../../packages/platform/i18n/locales/en.json";
+import enCatalog from "../../../../packages/platform/i18n/locales/en.json";
+import { injectMessageVars } from "../../../../packages/platform/i18n/src/messages";
 
 type TranslationValues = Record<string, string | number | Date | null | undefined>;
 
@@ -19,6 +22,8 @@ const TRANSLATIONS: Record<string, string> = {
  * The real English catalog, so a test asserts the copy a user reads. A key the
  * catalog lacks falls back to the fixtures above, then to its own path.
  */
+// As the request config serves it: `{brandName}` is this deployment's name.
+const catalog = injectMessageVars(enCatalog, { brandName: brand.name });
 const { createTranslator } = await vi.importActual<typeof import("next-intl")>("next-intl");
 const translateEnglish = createTranslator({
   locale: "en",

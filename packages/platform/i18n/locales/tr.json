@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Bağlı hesaplar",
-        "description": "Nebutra kimliğinize bağlı OAuth giriş yöntemlerini inceleyin.",
+        "description": "{brandName} kimliğinize bağlı OAuth giriş yöntemlerini inceleyin.",
         "connected": "Bağlandı",
         "connect": "Bağla",
         "help": "Bir sağlayıcıyı bağlantıyı kesmeden önce en az bir güvenilir oturum açma yönteminin kullanılabilir olduğundan emin olun.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Startup'ınızı, ilk günden itibaren yönetilerek piyasaya sürün.",
       "tagline": "Bölgesel ajanlar, varsayılan olarak çok kiracılı. Platform ekibi gerekmez."
     },
     "signIn": {
-      "title": "Nebutra'ya giriş yapın",
+      "title": "{brandName}'ya giriş yapın",
       "subtitle": "Nasıl oturum açmak istediğinizi seçin.",
       "continueWith": "Devam et",
       "continueWithProvider": "{provider} ile devam et",
@@ -374,7 +374,7 @@
       "ssoDescription": "{email} için {provider} yönlendiriliyorsunuz.",
       "ssoError": "Kurumsal SSO başlatılamadı. Başka bir yöntem deneyin.",
       "ssoRetry": "Tekrar dene",
-      "newToProduct": "Nebutra'yı yeni mi kullanıyorsunuz?",
+      "newToProduct": "{brandName}'yı yeni mi kullanıyorsunuz?",
       "signUpLink": "Kayıt ol",
       "homeLink": "Ana sayfa",
       "signInFailed": "Giriş başarısız oldu",
@@ -382,8 +382,8 @@
       "captchaError": "Bot doğrulaması başarısız oldu. Sayfayı yenileyin ve tekrar deneyin."
     },
     "signUp": {
-      "title": "Nebutra hesabınızı oluşturun",
-      "subtitle": "Her Nebutra uygulaması için tek bir hesap.",
+      "title": "{brandName} hesabınızı oluşturun",
+      "subtitle": "Her {brandName} uygulaması için tek bir hesap.",
       "firstNameLabel": "Ad",
       "lastNameLabel": "Soyad",
       "firstNamePlaceholder": "Ad",
@@ -392,8 +392,7 @@
       "submitLoading": "Hesap oluşturuluyor…",
       "alreadyHaveAccount": "Zaten hesabınız var mı?",
       "signInLink": "Giriş yap",
-      "signUpFailed": "Kayıt başarısız oldu",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Kayıt başarısız oldu"
     },
     "passkeys": {
       "title": "Geçiş Anahtarları",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Giriş tamamlandı",
       "title": "Oturum açtınız",
-      "description": "Oturumunuz hazır. Nebutra çalışma alanını açıyoruz ve kimlik doğrulama akışından güvenli geçişi koruyoruz.",
+      "description": "Oturumunuz hazır. {brandName} çalışma alanını açıyoruz ve kimlik doğrulama akışından güvenli geçişi koruyoruz.",
       "session": "Oturum",
       "verified": "Doğrulanmış",
       "workspace": "Çalışma alanı",
@@ -694,7 +693,7 @@
   "settings": {
     "apiKeys": {
       "title": "API Anahtarları",
-      "description": "Nebutra'ya programlı erişim için API anahtarları oluşturun ve yönetin.",
+      "description": "{brandName}'ya programlı erişim için API anahtarları oluşturun ve yönetin.",
       "createButton": "API anahtarı oluştur",
       "noPermission": "API anahtarlarını görüntüleme izniniz yok.",
       "loading": "Yükleniyor…",
@@ -725,7 +724,7 @@
       },
       "dialog": {
         "title": "API anahtarı oluştur",
-        "description": "API anahtarları, harici sistemlerin sizin adınıza Nebutra ile iletişim kurmasını sağlar. Onları şifreler gibi koruyun.",
+        "description": "API anahtarları, harici sistemlerin sizin adınıza {brandName} ile iletişim kurmasını sağlar. Onları şifreler gibi koruyun.",
         "nameLabel": "Ad",
         "namePlaceholder": "örn. Üretim arka ucu",
         "scopesLabel": "Kapsamlar",
@@ -771,7 +770,7 @@
     },
     "notifications": {
       "title": "Bildirimler",
-      "description": "Her etkinlik türü ve her teslim kanalı için Nebutra'nın size nasıl ulaşacağını seçin.",
+      "description": "Her etkinlik türü ve her teslim kanalı için {brandName}'nın size nasıl ulaşacağını seçin.",
       "actions": {
         "resetAll": "Varsayılana sıfırla",
         "save": "Kaydet"
@@ -828,7 +827,7 @@
       "create": {
         "heading": "Yeni uç nokta",
         "urlLabel": "Uç nokta URL'si",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Etkinlikler",
         "submit": "Uç nokta oluştur",
         "submitting": "Oluşturuluyor…",

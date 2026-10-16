@@ -64,3 +64,18 @@ describe("resolveRequestLocale", () => {
     expect(negotiateAcceptLanguage("xx-YY")).toBeUndefined();
   });
 });
+
+describe("injectMessageVars", () => {
+  it("fills deployment placeholders and leaves the call site's own", async () => {
+    const { injectMessageVars } = await import("./messages");
+    const out = injectMessageVars(
+      { a: "Log in to {brandName}", b: { c: "{count} keys for {brandName}" }, d: ["{brandName}"] },
+      { brandName: "Acme Rocket" },
+    );
+    expect(out).toEqual({
+      a: "Log in to Acme Rocket",
+      b: { c: "{count} keys for Acme Rocket" },
+      d: ["Acme Rocket"],
+    });
+  });
+});

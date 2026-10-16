@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Kapcsolt fiókok",
-        "description": "Tekintse át az OAuth-bejelentkezési módszereket, amelyek a Nebutra-azonosságához vannak kapcsolva.",
+        "description": "Tekintse át az OAuth-bejelentkezési módszereket, amelyek a {brandName}-azonosságához vannak kapcsolva.",
         "connected": "Csatlakoztatva",
         "connect": "Csatlakozás",
         "help": "Tarts fenn legalább egy megbízható bejelentkezési módszert, mielőtt egy szolgáltatót leválasztasz.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Indítsd el a Startupodat, már az első naptól kezdve szabályozva.",
       "tagline": "Több régiós ügynökök, alapértelmezett több bérlős. Nem szükséges platform csapat."
     },
     "signIn": {
-      "title": "Bejelentkezés a Nebutra-ba",
+      "title": "Bejelentkezés a {brandName}-ba",
       "subtitle": "Válaszd ki, hogyan szeretnél bejelentkezni.",
       "continueWith": "Folytatás ezzel",
       "continueWithProvider": "Folytatás ezzel: {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Átirányítunk a {provider} oldalára a {email} címhez.",
       "ssoError": "A vállalati SSO nem indítható el. Próbálj másik módszert.",
       "ssoRetry": "Újrapróbál",
-      "newToProduct": "Új a Nebutra-nál?",
+      "newToProduct": "Új a {brandName}-nál?",
       "signUpLink": "Regisztráció",
       "homeLink": "Kezdőlap",
       "signInFailed": "Bejelentkezés sikertelen",
@@ -382,8 +382,8 @@
       "captchaError": "A bot-ellenőrzés sikertelen. Frissítsd az oldalt, és próbáld újra."
     },
     "signUp": {
-      "title": "Hozd létre a Nebutra-fiókod",
-      "subtitle": "Egy fiók minden Nebutra-alkalmazáshoz.",
+      "title": "Hozd létre a {brandName}-fiókod",
+      "subtitle": "Egy fiók minden {brandName}-alkalmazáshoz.",
       "firstNameLabel": "Keresztnév",
       "lastNameLabel": "Vezetéknév",
       "firstNamePlaceholder": "Kereszt",
@@ -392,8 +392,7 @@
       "submitLoading": "Fiók létrehozása…",
       "alreadyHaveAccount": "Már van fiókod?",
       "signInLink": "Bejelentkezés",
-      "signUpFailed": "Regisztráció sikertelen",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Regisztráció sikertelen"
     },
     "passkeys": {
       "title": "Jelszómentes belépés",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Bejelentkezés sikeres",
       "title": "Bejelentkeztél",
-      "description": "A munkamenet készen áll. Megnyitjuk a Nebutra munkateret és biztosítjuk a hitelesítési folyamat biztonságos átadását.",
+      "description": "A munkamenet készen áll. Megnyitjuk a {brandName} munkateret és biztosítjuk a hitelesítési folyamat biztonságos átadását.",
       "session": "Munkamenet",
       "verified": "Hitelesített",
       "workspace": "Munkater",
@@ -694,7 +693,7 @@
   "settings": {
     "apiKeys": {
       "title": "API-kulcsok",
-      "description": "Hozzon létre és kezeljen API-kulcsokat a Nebutra programozott hozzáféréséhez.",
+      "description": "Hozzon létre és kezeljen API-kulcsokat a {brandName} programozott hozzáféréséhez.",
       "createButton": "API-kulcs létrehozása",
       "noPermission": "Nincs jogosultsága az API-kulcsok megtekintéséhez.",
       "loading": "Betöltés…",
@@ -771,7 +770,7 @@
     },
     "notifications": {
       "title": "Értesítések",
-      "description": "Válaszd ki, hogyan érjen el a Nebutra az egyes eseménytípusoknál, minden kézbesítési csatornán.",
+      "description": "Válaszd ki, hogyan érjen el a {brandName} az egyes eseménytípusoknál, minden kézbesítési csatornán.",
       "actions": {
         "resetAll": "Alapértelmezettre visszaállítás",
         "save": "Mentés"
@@ -827,7 +826,7 @@
       "create": {
         "heading": "Új végpont",
         "urlLabel": "Végpont URL",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Események",
         "submit": "Végpont létrehozása",
         "submitting": "Létrehozás…",

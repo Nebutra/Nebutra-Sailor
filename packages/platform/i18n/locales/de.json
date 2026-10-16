@@ -305,7 +305,7 @@
       },
       "connectedAccounts": {
         "title": "Verbundene Konten",
-        "description": "Überprüfen Sie die OAuth-Anmeldeverfahren, die mit Ihrer Nebutra-Identität verknüpft sind.",
+        "description": "Überprüfen Sie die OAuth-Anmeldeverfahren, die mit Ihrer {brandName}-Identität verknüpft sind.",
         "connected": "Verbunden",
         "connect": "Verbinden",
         "help": "Halten Sie mindestens eine vertrauenswürdige Anmeldemethode verfügbar, bevor Sie einen Anbieter trennen.",
@@ -338,12 +338,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Starten Sie Ihr Startup, von Anfang an verwaltet.",
       "tagline": "Multi-Region-Agenten, standardmäßig Multi-Mandant. Kein Platform-Team erforderlich."
     },
     "signIn": {
-      "title": "Melden Sie sich bei Nebutra an",
+      "title": "Melden Sie sich bei {brandName} an",
       "subtitle": "Wählen Sie, wie Sie sich anmelden möchten.",
       "continueWith": "Weiter mit",
       "continueWithProvider": "Weiter mit {provider}",
@@ -380,7 +380,7 @@
       "ssoDescription": "Sie werden für {email} zu {provider} weitergeleitet.",
       "ssoError": "Enterprise-SSO konnte nicht gestartet werden. Versuchen Sie eine andere Methode.",
       "ssoRetry": "Erneut versuchen",
-      "newToProduct": "Neu bei Nebutra?",
+      "newToProduct": "Neu bei {brandName}?",
       "signUpLink": "Registrieren",
       "homeLink": "Startseite",
       "signInFailed": "Anmeldung fehlgeschlagen",
@@ -389,8 +389,8 @@
       "legalNotice": "Mit dem Fortfahren stimmst du den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> von {brandName} zu."
     },
     "signUp": {
-      "title": "Nebutra-Konto erstellen",
-      "subtitle": "Ein Konto für alle Nebutra-Apps.",
+      "title": "{brandName}-Konto erstellen",
+      "subtitle": "Ein Konto für alle {brandName}-Apps.",
       "firstNameLabel": "Vorname",
       "lastNameLabel": "Nachname",
       "firstNamePlaceholder": "Vorname",
@@ -399,8 +399,7 @@
       "submitLoading": "Wird erstellt…",
       "alreadyHaveAccount": "Bereits ein Konto?",
       "signInLink": "Anmelden",
-      "signUpFailed": "Registrierung fehlgeschlagen",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Registrierung fehlgeschlagen"
     },
     "passkeys": {
       "title": "Passkeys",
@@ -468,7 +467,7 @@
     "loginSuccess": {
       "eyebrow": "Anmeldung abgeschlossen",
       "title": "Sie sind angemeldet",
-      "description": "Ihre Sitzung ist bereit. Wir öffnen Ihren Nebutra-Arbeitsbereich und bewahren die sichere Übergabe aus dem Authentifizierungsfluss auf.",
+      "description": "Ihre Sitzung ist bereit. Wir öffnen Ihren {brandName}-Arbeitsbereich und bewahren die sichere Übergabe aus dem Authentifizierungsfluss auf.",
       "session": "Sitzung",
       "verified": "Bestätigt",
       "workspace": "Arbeitsbereich",
@@ -700,7 +699,7 @@
   "settings": {
     "apiKeys": {
       "title": "API-Schlüssel",
-      "description": "Generieren und verwalten Sie API-Schlüssel für den programmgesteuerten Zugriff auf Nebutra.",
+      "description": "Generieren und verwalten Sie API-Schlüssel für den programmgesteuerten Zugriff auf {brandName}.",
       "createButton": "API-Schlüssel erstellen",
       "noPermission": "Sie haben keine Berechtigung, API-Schlüssel anzuzeigen.",
       "loading": "Wird geladen…",
@@ -731,7 +730,7 @@
       },
       "dialog": {
         "title": "API-Schlüssel erstellen",
-        "description": "API-Schlüssel ermöglichen es externen Systemen, Nebutra in Ihrem Namen zu verwenden. Behandeln Sie sie wie Passwörter.",
+        "description": "API-Schlüssel ermöglichen es externen Systemen, {brandName} in Ihrem Namen zu verwenden. Behandeln Sie sie wie Passwörter.",
         "nameLabel": "Name",
         "namePlaceholder": "z.B. Production Backend",
         "scopesLabel": "Bereiche",
@@ -777,7 +776,7 @@
     },
     "notifications": {
       "title": "Benachrichtigungen",
-      "description": "Wählen Sie, wie Nebutra Sie für jeden Ereignistyp auf jedem Lieferkanal erreicht.",
+      "description": "Wählen Sie, wie {brandName} Sie für jeden Ereignistyp auf jedem Lieferkanal erreicht.",
       "actions": {
         "resetAll": "Auf Standard zurücksetzen",
         "save": "Speichern"
@@ -834,7 +833,7 @@
       "create": {
         "heading": "Neuer Endpunkt",
         "urlLabel": "Endpunkt-URL",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Ereignisse",
         "submit": "Endpunkt erstellen",
         "submitting": "Wird erstellt…",

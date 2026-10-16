@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Συνδεδεμένοι λογαριασμοί",
-        "description": "Επισκόπηση των μεθόδων σύνδεσης OAuth που συνδέονται με την ταυτότητά σας στο Nebutra.",
+        "description": "Επισκόπηση των μεθόδων σύνδεσης OAuth που συνδέονται με την ταυτότητά σας στο {brandName}.",
         "connected": "Συνδεδεμένο",
         "connect": "Σύνδεση",
         "help": "Διατηρείτε τουλάχιστον μία αξιόπιστη μέθοδο σύνδεσης διαθέσιμη πριν αποσυνδέσετε έναν πάροχο.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Καταβάλετε το Startup σας, με διακυβέρνηση από την πρώτη μέρα.",
       "tagline": "Πολυπεριοχικοί πράκτορες, πολυενοικιαστές από προεπιλογή. Χωρίς ομάδα πλατφόρμας."
     },
     "signIn": {
-      "title": "Σύνδεση στο Nebutra",
+      "title": "Σύνδεση στο {brandName}",
       "subtitle": "Επιλέξτε πώς θέλετε να συνδεθείτε.",
       "continueWith": "Συνέχεια με",
       "continueWithProvider": "Συνέχεια με {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Σε ανακατευθύνουμε στον {provider} για το {email}.",
       "ssoError": "Η εκκίνηση του Enterprise SSO απέτυχε. Δοκίμασε άλλη μέθοδο.",
       "ssoRetry": "Δοκίμασε ξανά",
-      "newToProduct": "Είσαι νέος στο Nebutra;",
+      "newToProduct": "Είσαι νέος στο {brandName};",
       "signUpLink": "Εγγραφή",
       "homeLink": "Αρχική",
       "signInFailed": "Η σύνδεση απέτυχε",
@@ -382,8 +382,8 @@
       "captchaError": "Η επαλήθευση bot απέτυχε. Ανανεώστε τη σελίδα και δοκιμάστε ξανά."
     },
     "signUp": {
-      "title": "Δημιουργία λογαριασμού Nebutra",
-      "subtitle": "Ένας λογαριασμός για κάθε εφαρμογή Nebutra.",
+      "title": "Δημιουργία λογαριασμού {brandName}",
+      "subtitle": "Ένας λογαριασμός για κάθε εφαρμογή {brandName}.",
       "firstNameLabel": "Όνομα",
       "lastNameLabel": "Επώνυμο",
       "firstNamePlaceholder": "Όνομα",
@@ -392,8 +392,7 @@
       "submitLoading": "Δημιουργία λογαριασμού…",
       "alreadyHaveAccount": "Έχετε ήδη λογαριασμό;",
       "signInLink": "Σύνδεση",
-      "signUpFailed": "Η εγγραφή απέτυχε",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Η εγγραφή απέτυχε"
     },
     "passkeys": {
       "title": "Κλειδιά πρόσβασης",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Η σύνδεση ολοκληρώθηκε",
       "title": "Είστε συνδεδεμένος",
-      "description": "Η συνεδρία σας είναι έτοιμη. Ανοίγουμε τον χώρο εργασίας της Nebutra και διατηρούμε την ασφαλή μεταβίβαση από τη ροή εγγραφής.",
+      "description": "Η συνεδρία σας είναι έτοιμη. Ανοίγουμε τον χώρο εργασίας της {brandName} και διατηρούμε την ασφαλή μεταβίβαση από τη ροή εγγραφής.",
       "session": "Συνεδρία",
       "verified": "Επαληθεύτηκε",
       "workspace": "Χώρος εργασίας",
@@ -694,7 +693,7 @@
   "settings": {
     "apiKeys": {
       "title": "Κλειδιά API",
-      "description": "Δημιουργήστε και διαχειριστείτε κλειδιά API για προγραμματιστική πρόσβαση στο Nebutra.",
+      "description": "Δημιουργήστε και διαχειριστείτε κλειδιά API για προγραμματιστική πρόσβαση στο {brandName}.",
       "createButton": "Δημιουργία κλειδιού API",
       "noPermission": "Δεν έχετε άδεια για να δείτε τα κλειδιά API.",
       "loading": "Φόρτωση…",
@@ -725,7 +724,7 @@
       },
       "dialog": {
         "title": "Δημιουργία κλειδιού API",
-        "description": "Τα API keys επιτρέπουν σε εξωτερικά συστήματα να επικοινωνούν με το Nebutra εξ ονόματός σας. Χειριστείτε τα όπως κωδικούς πρόσβασης.",
+        "description": "Τα API keys επιτρέπουν σε εξωτερικά συστήματα να επικοινωνούν με το {brandName} εξ ονόματός σας. Χειριστείτε τα όπως κωδικούς πρόσβασης.",
         "nameLabel": "Όνομα",
         "namePlaceholder": "π.χ. Production backend",
         "scopesLabel": "Εμβέλειες",
@@ -771,7 +770,7 @@
     },
     "notifications": {
       "title": "Ειδοποιήσεις",
-      "description": "Επιλέξτε πώς θα σας φτάνει η Nebutra για κάθε τύπο συμβάντος, σε κάθε κανάλι παράδοσης.",
+      "description": "Επιλέξτε πώς θα σας φτάνει η {brandName} για κάθε τύπο συμβάντος, σε κάθε κανάλι παράδοσης.",
       "actions": {
         "resetAll": "Επαναφορά στις προεπιλογές",
         "save": "Αποθήκευση"
@@ -828,7 +827,7 @@
       "create": {
         "heading": "Νέο endpoint",
         "urlLabel": "URL endpoint",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Συμβάντα",
         "submit": "Δημιουργία endpoint",
         "submitting": "Δημιουργία…",

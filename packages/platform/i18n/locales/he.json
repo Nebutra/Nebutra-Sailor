@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "חשבונות מחוברים",
-        "description": "עיין בשיטות הכניסה דרך OAuth המחוברות לזהות Nebutra שלך.",
+        "description": "עיין בשיטות הכניסה דרך OAuth המחוברות לזהות {brandName} שלך.",
         "connected": "מחובר",
         "connect": "חבר",
         "help": "שמור לפחות שיטת כניסה אחת אמינה לפני שאתה מנתק ספק.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "השק את הסטארטאפ שלך, מנוהל מהיום הראשון.",
       "tagline": "סוכנים רב-אזוריים, רב-שוכרים כברירת מחדל. אין צורך בצוות פלטפורמה."
     },
     "signIn": {
-      "title": "התחבר ל-Nebutra",
+      "title": "התחבר ל-{brandName}",
       "subtitle": "בחר כיצד תרצה להתחבר.",
       "continueWith": "המשך עם",
       "continueWithProvider": "המשך עם {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "מפנה אותך ל-{provider} עבור {email}.",
       "ssoError": "לא ניתן היה להתחיל את ה-SSO הארגוני. נסה שיטה אחרת.",
       "ssoRetry": "נסה שוב",
-      "newToProduct": "חדש ב-Nebutra?",
+      "newToProduct": "חדש ב-{brandName}?",
       "signUpLink": "הירשם",
       "homeLink": "דף הבית",
       "signInFailed": "הכניסה נכשלה",
@@ -382,8 +382,8 @@
       "captchaError": "אימות הבוט נכשל. רענן את הדף ונסה שוב."
     },
     "signUp": {
-      "title": "צור את חשבון Nebutra שלך",
-      "subtitle": "חשבון אחד לכל אפליקציית Nebutra.",
+      "title": "צור את חשבון {brandName} שלך",
+      "subtitle": "חשבון אחד לכל אפליקציית {brandName}.",
       "firstNameLabel": "שם פרטי",
       "lastNameLabel": "שם משפחה",
       "firstNamePlaceholder": "שם פרטי",
@@ -392,8 +392,7 @@
       "submitLoading": "יוצר חשבון…",
       "alreadyHaveAccount": "כבר יש לך חשבון?",
       "signInLink": "היכנס",
-      "signUpFailed": "ההרשמה נכשלה",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "ההרשמה נכשלה"
     },
     "passkeys": {
       "title": "מפתחות גישה",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "ההתחברות הושלמה",
       "title": "אתה מחובר",
-      "description": "המפגש שלך מוכן. אנו פותחים את מרחב העבודה של Nebutra ושומרים על המעבר הבטוח מתהליך האימות.",
+      "description": "המפגש שלך מוכן. אנו פותחים את מרחב העבודה של {brandName} ושומרים על המעבר הבטוח מתהליך האימות.",
       "session": "מפגש",
       "verified": "אומת",
       "workspace": "מרחב עבודה",
@@ -696,7 +695,7 @@
   "settings": {
     "apiKeys": {
       "title": "מפתחות API",
-      "description": "צור ונהל מפתחות API לגישה תכנותית ל-Nebutra.",
+      "description": "צור ונהל מפתחות API לגישה תכנותית ל-{brandName}.",
       "createButton": "צור מפתח API",
       "noPermission": "אין לך הרשאה לצפות במפתחות API.",
       "loading": "טוען…",
@@ -727,7 +726,7 @@
       },
       "dialog": {
         "title": "צור מפתח API",
-        "description": "מפתחות API מאפשרים למערכות חיצוניות לתקשר עם Nebutra בשמך. יש לטפל בהם כמו בסיסמאות.",
+        "description": "מפתחות API מאפשרים למערכות חיצוניות לתקשר עם {brandName} בשמך. יש לטפל בהם כמו בסיסמאות.",
         "nameLabel": "שם",
         "namePlaceholder": "למשל, Production backend",
         "scopesLabel": "טווחי פעולה",
@@ -773,7 +772,7 @@
     },
     "notifications": {
       "title": "התראות",
-      "description": "בחר כיצד Nebutra תגיע אליך עבור כל סוג אירוע, בכל ערוץ משלוח.",
+      "description": "בחר כיצד {brandName} תגיע אליך עבור כל סוג אירוע, בכל ערוץ משלוח.",
       "actions": {
         "resetAll": "אפס לברירות מחדל",
         "save": "שמור"
@@ -830,7 +829,7 @@
       "create": {
         "heading": "נקודת קצה חדשה",
         "urlLabel": "כתובת נקודת קצה",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "אירועים",
         "submit": "צור נקודת קצה",
         "submitting": "יוצר…",

@@ -299,7 +299,7 @@
       },
       "connectedAccounts": {
         "title": "Tài khoản đã kết nối",
-        "description": "Xem xét các phương thức đăng nhập OAuth đã liên kết với danh tính Nebutra của bạn.",
+        "description": "Xem xét các phương thức đăng nhập OAuth đã liên kết với danh tính {brandName} của bạn.",
         "connected": "Đã kết nối",
         "connect": "Kết nối",
         "help": "Giữ ít nhất một phương thức đăng nhập đáng tin cậy trước khi ngắt kết nối nhà cung cấp.",
@@ -332,12 +332,12 @@
       }
     },
     "banner": {
-      "logoAlt": "Nebutra",
+      "logoAlt": "{brandName}",
       "slogan": "Phát hành Startup của bạn, được quản trị ngay từ ngày đầu.",
       "tagline": "Tác nhân đa vùng, đa thuê bao mặc định. Không cần đội ngũ nền tảng."
     },
     "signIn": {
-      "title": "Đăng nhập vào Nebutra",
+      "title": "Đăng nhập vào {brandName}",
       "subtitle": "Chọn cách bạn muốn đăng nhập.",
       "continueWith": "Tiếp tục với",
       "continueWithProvider": "Tiếp tục với {provider}",
@@ -374,7 +374,7 @@
       "ssoDescription": "Đang chuyển hướng bạn đến {provider} cho {email}.",
       "ssoError": "Không thể khởi động SSO doanh nghiệp. Hãy thử phương thức khác.",
       "ssoRetry": "Thử lại",
-      "newToProduct": "Mới dùng Nebutra?",
+      "newToProduct": "Mới dùng {brandName}?",
       "signUpLink": "Đăng ký",
       "homeLink": "Trang chủ",
       "signInFailed": "Đăng nhập thất bại",
@@ -382,8 +382,8 @@
       "captchaError": "Xác minh chống bot thất bại. Làm mới trang và thử lại."
     },
     "signUp": {
-      "title": "Tạo tài khoản Nebutra",
-      "subtitle": "Một tài khoản cho mọi ứng dụng Nebutra.",
+      "title": "Tạo tài khoản {brandName}",
+      "subtitle": "Một tài khoản cho mọi ứng dụng {brandName}.",
       "firstNameLabel": "Tên",
       "lastNameLabel": "Họ",
       "firstNamePlaceholder": "Tên",
@@ -392,8 +392,7 @@
       "submitLoading": "Đang tạo tài khoản…",
       "alreadyHaveAccount": "Đã có tài khoản?",
       "signInLink": "Đăng nhập",
-      "signUpFailed": "Đăng ký thất bại",
-      "inviteHint": "Nebutra is invite-only while the cold-start gate is enabled."
+      "signUpFailed": "Đăng ký thất bại"
     },
     "passkeys": {
       "title": "Passkey",
@@ -461,7 +460,7 @@
     "loginSuccess": {
       "eyebrow": "Đăng nhập hoàn tất",
       "title": "Bạn đã đăng nhập",
-      "description": "Phiên làm việc của bạn đã sẵn sàng. Chúng tôi đang mở không gian làm việc Nebutra và duy trì quá trình chuyển giao an toàn từ luồng xác thực.",
+      "description": "Phiên làm việc của bạn đã sẵn sàng. Chúng tôi đang mở không gian làm việc {brandName} và duy trì quá trình chuyển giao an toàn từ luồng xác thực.",
       "session": "Phiên làm việc",
       "verified": "Đã xác minh",
       "workspace": "Không gian làm việc",
@@ -694,7 +693,7 @@
   "settings": {
     "apiKeys": {
       "title": "Khóa API",
-      "description": "Tạo và quản lý API keys để truy cập Nebutra theo chương trình.",
+      "description": "Tạo và quản lý API keys để truy cập {brandName} theo chương trình.",
       "createButton": "Tạo API key",
       "noPermission": "Bạn không có quyền xem API keys.",
       "loading": "Đang tải…",
@@ -725,7 +724,7 @@
       },
       "dialog": {
         "title": "Tạo khóa API",
-        "description": "API keys cho phép các hệ thống bên ngoài giao tiếp với Nebutra thay mặt bạn. Hãy coi chúng như mật khẩu.",
+        "description": "API keys cho phép các hệ thống bên ngoài giao tiếp với {brandName} thay mặt bạn. Hãy coi chúng như mật khẩu.",
         "nameLabel": "Tên",
         "namePlaceholder": "ví dụ: Production backend",
         "scopesLabel": "Phạm vi",
@@ -771,7 +770,7 @@
     },
     "notifications": {
       "title": "Thông báo",
-      "description": "Chọn cách Nebutra liên hệ với bạn cho từng loại sự kiện, trên mỗi kênh phân phối.",
+      "description": "Chọn cách {brandName} liên hệ với bạn cho từng loại sự kiện, trên mỗi kênh phân phối.",
       "actions": {
         "resetAll": "Đặt lại về mặc định",
         "save": "Lưu"
@@ -828,7 +827,7 @@
       "create": {
         "heading": "Endpoint mới",
         "urlLabel": "URL endpoint",
-        "urlPlaceholder": "https://api.example.com/webhooks/nebutra",
+        "urlPlaceholder": "https://api.example.com/webhooks/incoming",
         "eventsLegend": "Sự kiện",
         "submit": "Tạo endpoint",
         "submitting": "Đang tạo…",
