@@ -270,6 +270,7 @@ export async function runScaffold(ctx: ScaffoldContext): Promise<void> {
       execFileSync(installProgram, installArgs, {
         cwd: resolvedTarget,
         stdio: useJson ? "ignore" : "inherit",
+        env: installEnv(process.env, resolvedPm),
       });
       installed = true;
       emitJson(useJson, { event: "step", step: "install", status: "ok" });
@@ -402,4 +403,23 @@ export async function runScaffold(ctx: ScaffoldContext): Promise<void> {
   } catch {
     // swallow — non-critical
   }
+}
+
+/**
+ * The environment for the dependency install. Started through `npx`, this
+ * process inherits npm's own settings as `npm_config_*` (and npm's
+ * `npm_package_*` / `npm_lifecycle_*` context); pnpm reads `npm_config_*` as
+ * its configuration too, so npm's script policy and user agent leaked into
+ * the project's pnpm install. They are npm's, not the project's: drop them.
+ */
+export function installEnv(env: NodeJS.ProcessEnv, pm: string): NodeJS.ProcessEnv {
+  if (pm !== "pnpm") return env;
+  const launchedByNpm = /^npm\//.test(env.npm_config_user_agent ?? "");
+  if (!launchedByNpm) return env;
+  const next: NodeJS.ProcessEnv = {};
+  for (const [key, value] of Object.entries(env)) {
+    if (/^npm_(config|package|lifecycle)_/i.test(key)) continue;
+    next[key] = value;
+  }
+  return next;
 }
