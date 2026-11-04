@@ -46,7 +46,7 @@ export function ComponentSection({
       </h2>
       <AnimateIn inView preset="fadeUp">
         {note ? (
-          <div className="mt-3 mb-8 max-w-3xl space-y-3 text-base text-neutral-11 [&_p]:m-0">
+          <div className="mt-3 mb-8 flex max-w-3xl flex-col gap-3 text-base text-neutral-11 [&_p]:m-0">
             {note}
           </div>
         ) : (

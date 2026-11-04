@@ -107,16 +107,10 @@ export function AnimatedSpan({
   return (
     <motion.div
       ref={elementRef}
-      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -5 }}
-      animate={
-        shouldAnimate
-          ? shouldReduceMotion
-            ? { opacity: 1 }
-            : { opacity: 1, y: 0 }
-          : shouldReduceMotion
-            ? { opacity: 0 }
-            : { opacity: 0, y: -5 }
-      }
+      // Same targets either way: the server cannot read the preference, so only
+      // the transition may depend on it (see reduced-motion-hydration.test).
+      initial={{ opacity: 0, y: -5 }}
+      animate={shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: -5 }}
       transition={
         shouldReduceMotion ? { duration: 0 } : { duration: 0.3, delay: sequence ? 0 : delay / 1000 }
       }

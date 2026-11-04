@@ -119,7 +119,10 @@ export default function AdoptionPage() {
             tree. It writes <Mono>src/lib/generated/adoption.json</Mono> and runs from{" "}
             <Mono>predev</Mono> and <Mono>prebuild</Mono>.
           </p>
-          <pre className="m-0 overflow-x-auto rounded-lg border border-border bg-card p-4 font-mono text-sm">
+          <pre
+            className="m-0 overflow-x-auto rounded-lg border border-border bg-card p-4 font-mono text-sm"
+            dir="ltr"
+          >
             <code>node apps/design/scripts/adoption.mjs</code>
           </pre>
           <Note>

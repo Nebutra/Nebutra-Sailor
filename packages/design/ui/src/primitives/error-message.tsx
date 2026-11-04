@@ -1,6 +1,7 @@
 "use client";
 
 import { Warning as AlertCircle, External as ExternalLink } from "@nebutra/icons";
+import { useUiLabels } from "@nebutra/ui/config";
 import type * as React from "react";
 import { cn } from "../utils/cn";
 import { Button, ButtonLink } from "./button";
@@ -78,7 +79,7 @@ export type ErrorProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> &
     error?: ErrorObject;
     /** Stable request, trace, deployment, or run identifier. */
     errorId?: string;
-    /** Label used before the stable identifier. */
+    /** Label used before the stable identifier. Defaults to the locale's `errorMessage.requestId`. */
     errorIdLabel?: string;
     /** Async announcement mode. Use assertive only for blocking failures. */
     live?: "polite" | "assertive" | "off";
@@ -201,7 +202,7 @@ const ErrorSurface = ({
   size = "medium",
   error,
   errorId,
-  errorIdLabel = "Request ID",
+  errorIdLabel: errorIdLabelProp,
   live = "polite",
   action,
   link,
@@ -212,6 +213,8 @@ const ErrorSurface = ({
   ref,
   ...props
 }: ErrorProps & { ref?: React.Ref<HTMLDivElement> | undefined }) => {
+  const labels = useUiLabels("errorMessage");
+  const errorIdLabel = errorIdLabelProp ?? labels.requestId;
   const message = error?.message ?? children;
   const resolvedTitle = title ?? error?.title;
   const resolvedAction = action ?? error?.action;

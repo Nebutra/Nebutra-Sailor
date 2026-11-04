@@ -1,8 +1,10 @@
 "use client";
 
+import { useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 import { sliderTokens } from "../tokens/components/slider";
 import { cn } from "../utils";
+import { useResolvedDirection } from "../utils/direction";
 import { asPlainStyle } from "../utils/primitive-props";
 import { rangeThumbFocusClassName } from "./form-control";
 
@@ -174,6 +176,10 @@ export const Slider = ({
   } = props;
   const generatedId = React.useId();
   const sliderId = id ?? generatedId;
+  // The browser mirrors a native range (keys and fill) from its own direction. A provider
+  // direction with no dir attribute around reaches it only through the input itself.
+  const wrapperRef = React.useRef<HTMLDivElement | null>(null);
+  const direction = useResolvedDirection(wrapperRef);
   const [internalValue, setInternalValue] = React.useState(() =>
     normalizeSliderValue(defaultValue, min),
   );
@@ -183,6 +189,7 @@ export const Slider = ({
     ? formatValue(currentValue)
     : formatSliderValue(currentValue, unit);
   const hasAccessibleName = Boolean(label || ariaLabel || ariaLabelledBy);
+  const fallbackLabel = useUiLabels("slider").value;
 
   function emitValueChange(nextValue: number) {
     if (isArraySliderProps(props)) {
@@ -238,6 +245,7 @@ export const Slider = ({
 
   return (
     <div
+      ref={wrapperRef}
       className={cn("grid w-full gap-[var(--slider-gap)]", wrapperClassName)}
       style={getSliderStyle(progress, style)}
     >
@@ -266,12 +274,13 @@ export const Slider = ({
         step={step}
         value={currentValue}
         disabled={disabled}
-        aria-label={hasAccessibleName ? ariaLabel : "Slider value"}
+        aria-label={hasAccessibleName ? ariaLabel : fallbackLabel}
         aria-labelledby={ariaLabelledBy}
         onChange={handleChange}
         onPointerUp={handlePointerUp}
         onKeyUp={handleKeyUp}
         onBlur={onBlur}
+        {...(direction === "rtl" ? { dir: "rtl" } : {})}
         className={cn(
           "h-[var(--slider-height)] w-full cursor-pointer appearance-none rounded-[var(--slider-radius)] bg-[linear-gradient(to_right,var(--slider-track-fill)_0,var(--slider-track-fill)_var(--slider-progress),var(--slider-track-background)_var(--slider-progress),var(--slider-track-background)_100%)] rtl:bg-[linear-gradient(to_left,var(--slider-track-fill)_0,var(--slider-track-fill)_var(--slider-progress),var(--slider-track-background)_var(--slider-progress),var(--slider-track-background)_100%)] bg-[length:100%_var(--slider-track-height)] bg-center bg-no-repeat outline-none",
           "disabled:cursor-not-allowed disabled:opacity-50",

@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ChevronDown, Copy, File, FileText as FileCode, FileText } from "@nebutra/icons";
+import { formatLabel, useUiLabels } from "@nebutra/ui/config";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { motion, useReducedMotion } from "../shared/animation/motion";
@@ -97,7 +98,10 @@ interface CommonCodeBlockProps {
   hideHeader?: boolean;
   /** Accessible label for the code block. Pass via the standard `aria-label` attribute. */
   "aria-label"?: string;
-  /** Accessible name for the copy-code button. Pass a translated string. */
+  /**
+   * Accessible name for the copy-code button.
+   * @default the locale's `codeBlock.copy` ("Copy code")
+   */
   copyLabel?: string;
 }
 
@@ -400,6 +404,7 @@ function HeaderIcon({
  *   - Multi-file (legacy) → hidden by default; opt in via `showLineNumbers`.
  */
 export function CodeBlock(props: CodeBlockProps) {
+  const labels = useUiLabels("codeBlock");
   // Normalize single-file (Geist) and multi-file (legacy) shapes into one
   // internal representation. Single-file form is the canonical Geist surface;
   // multi-file form keeps tabs across `files[]`.
@@ -433,7 +438,7 @@ export function CodeBlock(props: CodeBlockProps) {
     languageIcons,
     showLanguageIcon = true,
     "aria-label": ariaLabel,
-    copyLabel = "Copy code",
+    copyLabel = labels.copy,
   } = props;
 
   // Line numbers default differs by form: Geist shows them by default
@@ -697,9 +702,9 @@ export function CodeBlock(props: CodeBlockProps) {
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    aria-label={`Switch language, current: ${
-                      selectedControlledLabel ?? controlledSwitcher.value
-                    }`}
+                    aria-label={formatLabel(labels.switchLanguage, {
+                      language: selectedControlledLabel ?? controlledSwitcher.value,
+                    })}
                     aria-haspopup="menu"
                     className="inline-flex items-center gap-1 rounded-[var(--radius-md)] px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   >
@@ -746,7 +751,9 @@ export function CodeBlock(props: CodeBlockProps) {
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    aria-label={`Switch language, current: ${effectiveLanguage}`}
+                    aria-label={formatLabel(labels.switchLanguage, {
+                      language: effectiveLanguage,
+                    })}
                     aria-haspopup="menu"
                     className="inline-flex items-center gap-1 rounded-[var(--radius-md)] px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   >

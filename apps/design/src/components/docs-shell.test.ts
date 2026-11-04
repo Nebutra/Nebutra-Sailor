@@ -16,9 +16,12 @@ const read = (file: string) => readFileSync(resolve(SRC, file), "utf8");
 
 const SHELL_FILES = [
   "app/layout.tsx",
+  "components/docs-chrome.tsx",
   "components/site-header.tsx",
   "components/site-nav.tsx",
   "components/site-footer.tsx",
+  "components/site-locale.tsx",
+  "components/site-english.tsx",
   "components/page-toc.tsx",
   "components/command-palette.tsx",
   "components/language-switcher.tsx",

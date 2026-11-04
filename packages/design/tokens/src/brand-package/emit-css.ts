@@ -54,13 +54,22 @@ const GENERIC_FAMILIES = new Set([
  * the default stack spells out is lost the moment a visitor picks a language.
  *
  * The tail goes in ahead of the first generic family, which is the last point
- * at which it can still be reached.
+ * at which it can still be reached. It is the default stack's tail (core.json
+ * fontFamily.sans): the MiSans webfont, then a system face per desktop OS —
+ * PingFang SC (macOS), Hiragino Sans GB (older macOS), Microsoft YaHei
+ * (Windows), Noto Sans CJK SC (Linux).
  */
 function withCjkTail(stack: string): string {
   const families = stack.split(",").map((f) => f.trim());
   const cut = families.findIndex((f) => GENERIC_FAMILIES.has(f.replace(/"/g, "")));
   if (cut === -1 || families.some((f) => f.includes("MiSans"))) return stack;
-  const cjk = ['var(--font-misans, "MiSans")', '"PingFang SC"'];
+  const cjk = [
+    'var(--font-misans, "MiSans")',
+    '"PingFang SC"',
+    '"Hiragino Sans GB"',
+    '"Microsoft YaHei"',
+    '"Noto Sans CJK SC"',
+  ];
   return [...families.slice(0, cut), ...cjk, ...families.slice(cut)].join(", ");
 }
 

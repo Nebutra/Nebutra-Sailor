@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ChevronUpDown as ChevronsUpDown } from "@nebutra/icons";
+import { useUiLabels } from "@nebutra/ui/config";
 import { cva } from "class-variance-authority";
 import * as React from "react";
 import { controlFontSize, controlHeight } from "../tokens/components/control-ladder";
@@ -110,17 +111,17 @@ interface ComboboxBaseProps
   hideLabel?: boolean;
   /**
    * Trigger text when no value is selected; also the accessible-name fallback without a label.
-   * @default "Select..."
+   * @default the locale's `combobox.placeholder` ("Select...")
    */
   placeholder?: string;
   /**
    * No-results text for options mode; in composition mode configure Combobox.List instead.
-   * @default "No results found."
+   * @default the locale's `combobox.empty` ("No results found.")
    */
   emptyMessage?: string;
   /**
    * Search-input placeholder in options mode; configure Combobox.Input directly in composition mode.
-   * @default "Search..."
+   * @default the locale's `combobox.searchPlaceholder` ("Search...")
    */
   searchPlaceholder?: string;
   /** Portal target for the options list; defaults to document.body. */
@@ -134,7 +135,7 @@ interface ComboboxBaseProps
   loading?: boolean;
   /**
    * Text used in place of the options list's empty message while loading.
-   * @default "Loading options..."
+   * @default the locale's `combobox.loading` ("Loading options...")
    */
   loadingMessage?: string;
   /** Accessible name when no visible label is rendered. */
@@ -207,7 +208,7 @@ export interface ComboboxListProps extends CommandListProps {
   style?: React.CSSProperties;
   /**
    * Content displayed when the command list has no matching options.
-   * @default "No results found."
+   * @default the locale's `combobox.empty` ("No results found.")
    */
   emptyMessage?: React.ReactNode;
   // explicit `| undefined` to accept passthrough under `exactOptionalPropertyTypes`
@@ -369,12 +370,13 @@ const ComboboxSeparator = CommandSeparator;
 const ComboboxList = ({
   children,
   className,
-  emptyMessage = "No results found.",
+  emptyMessage,
   maxWidth,
   style,
   ref,
   ...props
 }: ComboboxListProps & { ref?: React.Ref<React.ElementRef<typeof CommandList>> | undefined }) => {
+  const labels = useUiLabels("combobox");
   const listStyle = {
     ...style,
     ...(maxWidth ? { maxWidth: toCssLength(maxWidth) } : undefined),
@@ -382,7 +384,7 @@ const ComboboxList = ({
 
   return (
     <CommandList ref={ref} className={className} style={listStyle} {...props}>
-      <CommandEmpty>{emptyMessage}</CommandEmpty>
+      <CommandEmpty>{emptyMessage ?? labels.empty}</CommandEmpty>
       {children}
     </CommandList>
   );
@@ -412,18 +414,23 @@ function ComboboxRoot({
   listMaxWidth,
   label,
   hideLabel = false,
-  placeholder = "Select...",
-  emptyMessage = "No results found.",
-  searchPlaceholder = "Search...",
+  placeholder: placeholderProp,
+  emptyMessage: emptyMessageProp,
+  searchPlaceholder: searchPlaceholderProp,
   container,
   loading = false,
-  loadingMessage = "Loading options...",
+  loadingMessage: loadingMessageProp,
   children,
   className,
   style,
   "aria-label": ariaLabel,
   ...props
 }: ComboboxProps) {
+  const labels = useUiLabels("combobox");
+  const placeholder = placeholderProp ?? labels.placeholder;
+  const emptyMessage = emptyMessageProp ?? labels.empty;
+  const searchPlaceholder = searchPlaceholderProp ?? labels.searchPlaceholder;
+  const loadingMessage = loadingMessageProp ?? labels.loading;
   // Controlled / uncontrolled value management
   const [internalValue, setInternalValue] = React.useState<ComboboxValue>(defaultValue);
   const selectedValue = controlledValue !== undefined ? controlledValue : internalValue;

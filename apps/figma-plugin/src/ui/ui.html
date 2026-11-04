@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- build:styles -->
+  </head>
+  <body>
+    <main class="app">
+      <section class="block" aria-labelledby="source-label">
+        <h2 id="source-label" class="label">Source</h2>
+        <div class="segmented" role="radiogroup" aria-labelledby="source-label">
+          <label><input type="radio" name="source" value="production" checked /><span>Design site</span></label>
+          <label><input type="radio" name="source" value="local" /><span>Local dev</span></label>
+          <label><input type="radio" name="source" value="file" /><span>File</span></label>
+        </div>
+        <p class="hint" id="source-hint"></p>
+
+        <div class="row" id="pick">
+          <label class="field grow">
+            <span class="label">Language</span>
+            <select id="language" disabled></select>
+          </label>
+          <div class="field">
+            <span class="label" id="mode-label">Modes</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="mode-label">
+              <label><input type="radio" name="mode" value="both" checked /><span>Both</span></label>
+              <label><input type="radio" name="mode" value="light" /><span>Light</span></label>
+              <label><input type="radio" name="mode" value="dark" /><span>Dark</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div id="file-pick" hidden>
+          <label class="button secondary file">
+            <input type="file" id="file" accept=".json,application/json" />
+            <span>Choose a .figma.json file</span>
+          </label>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="preview" class="block reveal" aria-labelledby="preview-title" hidden>
+        <h2 class="label" id="preview-title">In the export</h2>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Collection</th>
+                <th scope="col">Modes</th>
+                <th scope="col" class="num">Color</th>
+                <th scope="col" class="num">Number</th>
+                <th scope="col" class="num">String</th>
+                <th scope="col" class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody id="counts"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="counts-note"></p>
+        <details id="skipped" class="disclosure">
+          <summary></summary>
+          <ul class="list"></ul>
+        </details>
+      </section>
+
+      <section id="plan" class="block reveal" aria-labelledby="plan-title" hidden>
+        <h2 class="label" id="plan-title">In this Figma file</h2>
+        <p id="warning" class="callout" hidden></p>
+        <dl class="tally" id="tally"></dl>
+        <details id="changes" class="disclosure" hidden>
+          <summary></summary>
+          <ul class="list"></ul>
+        </details>
+        <details id="conflicts" class="disclosure" hidden>
+          <summary></summary>
+          <ul class="list"></ul>
+        </details>
+        <ul id="notes" class="notes"></ul>
+      </section>
+
+      <section id="result" class="block reveal" aria-labelledby="result-title" hidden>
+        <h2 class="label" id="result-title">Last import</h2>
+        <p id="result-text"></p>
+        <ul id="failures" class="list"></ul>
+      </section>
+    </main>
+
+    <footer class="bar">
+      <button id="run" class="button primary" type="button" disabled>Import</button>
+    </footer>
+    <!-- build:script -->
+  </body>
+</html>

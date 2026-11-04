@@ -105,6 +105,8 @@ const ENTRIES: Record<string, string> = {
   "utils/index": "src/utils/index.ts",
   // One shared client context; other entries import this public subpath externally.
   "utils/portal-container": "src/utils/portal-container.tsx",
+  // Locale, labels and direction: the same pattern, one context for every entry.
+  "config/index": "src/config/index.ts",
   // Pure string contracts — must stay server-importable for AuthSplitLayout (RSC).
   // See SERVER_ONLY_ENTRIES: utils/* must never ship a "use client" stamp.
   "utils/auth-surfaces": "src/utils/auth-surfaces.ts",

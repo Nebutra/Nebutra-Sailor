@@ -317,11 +317,12 @@
   --ring-hairline: inset 0 0 0 1px rgb(255 255 255 / 0.04); /** Etched-glass hairline (light mode value, dark mode override in themes/dark.json) */
   --overlay-faint: rgb(0 0 0 / 0.06); /** Light-mode faint overlay (6% black) */
   --font-sans:
-    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC", "Microsoft YaHei",
-    -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif; /** CJK tail: one system face per desktop OS, before any generic family — PingFang SC (macOS), Hiragino Sans GB (older macOS), Microsoft YaHei (Windows), Noto Sans CJK SC (Linux). Brand Packages append the same tail (withCjkTail). */
   --font-cn:
-    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC", "Microsoft YaHei",
-    sans-serif; /** CJK-locale stack — same order as sans, minus the Latin-only system faces */
+    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; /** CJK-locale stack — same order as sans, minus the Latin-only system faces */
   --font-display:
     var(--font-dm-sans, "DM Sans"), var(--font-misans, "MiSans"), "PingFang SC", sans-serif;
   --font-heading:
@@ -885,11 +886,12 @@
     255 255 255 / 0.06
   ); /** Dark-mode faint overlay (6% white) — inverted from light */
   --font-sans:
-    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC", "Microsoft YaHei",
-    -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif; /** CJK tail: one system face per desktop OS, before any generic family — PingFang SC (macOS), Hiragino Sans GB (older macOS), Microsoft YaHei (Windows), Noto Sans CJK SC (Linux). Brand Packages append the same tail (withCjkTail). */
   --font-cn:
-    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC", "Microsoft YaHei",
-    sans-serif; /** CJK-locale stack — same order as sans, minus the Latin-only system faces */
+    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; /** CJK-locale stack — same order as sans, minus the Latin-only system faces */
   --font-display:
     var(--font-dm-sans, "DM Sans"), var(--font-misans, "MiSans"), "PingFang SC", sans-serif;
   --font-heading:
@@ -1471,11 +1473,12 @@
      tokens/core.json. Read from those tokens at build time — this block used
      to be a hand-kept mirror, and the mirror was the copy that shipped. */
   --font-sans:
-    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC", "Microsoft YaHei",
-    -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
   --font-cn:
-    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC", "Microsoft YaHei",
-    sans-serif;
+    var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --font-display:
     var(--font-dm-sans, "DM Sans"), var(--font-misans, "MiSans"), "PingFang SC", sans-serif;
   --font-heading:
@@ -2467,11 +2470,18 @@ body {
     max-width: 100%;
   }
 
-  /* Grid/flex children should be allowed to shrink below min-content */
-  .grid > *,
-  .flex > *,
-  .inline-flex > * {
-    min-width: 0;
+  /*
+   * Grid/flex children should be allowed to shrink below min-content.
+   * Layered on purpose: unlayered, this beat every `min-w-*` utility on a
+   * flex or grid child under 768px, so a control that asked for a floor
+   * (a copy button, a slider label) was squeezed anyway.
+   */
+  @layer base {
+    .grid > *,
+    .flex > *,
+    .inline-flex > * {
+      min-width: 0;
+    }
   }
 }
 

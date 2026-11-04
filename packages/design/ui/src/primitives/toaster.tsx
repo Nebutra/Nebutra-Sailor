@@ -8,6 +8,7 @@
  * tokenized styling, and the Geist-compatible `useToasts` API.
  */
 
+import { useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 import type { ExternalToast, ToasterProps as SonnerToasterProps, ToastClassnames } from "sonner";
 import { Toaster as SonnerToaster, toast as sonnerToast } from "sonner";
@@ -63,8 +64,8 @@ export interface ToasterProps extends SonnerToasterProps {
    */
   mobileOffset?: Required<SonnerToasterProps>["mobileOffset"];
   /**
-   * Accessible name for the notification container; provide a translated string when needed.
-   * @default "Notifications"
+   * Accessible name for the notification container.
+   * @default the locale's `toaster.notifications` ("Notifications")
    */
   containerAriaLabel?: Required<SonnerToasterProps>["containerAriaLabel"];
   /** Shared toast options merged over the 3000 ms lifetime and tokenized default class names. */
@@ -237,11 +238,13 @@ export function Toaster({
   gap = toastTokens.stack.gap,
   offset = toastTokens.stack.offset,
   mobileOffset = toastTokens.stack.mobileOffset,
-  containerAriaLabel = "Notifications",
+  containerAriaLabel: containerAriaLabelProp,
   toastOptions,
   style,
   ...props
 }: ToasterProps = {}) {
+  const labels = useUiLabels("toaster");
+  const containerAriaLabel = containerAriaLabelProp ?? labels.notifications;
   return (
     <SonnerToaster
       position={position}
@@ -265,6 +268,7 @@ export function Toaster({
  * Mount Toaster once to render notifications; returned identifiers support updating and dismissal.
  */
 export function useToasts(): UseToastsReturn {
+  const { undo } = useUiLabels("toaster");
   const message = React.useCallback(
     ({
       text,
@@ -295,7 +299,7 @@ export function useToasts(): UseToastsReturn {
 
       if (onUndoAction) {
         toastOptions.action = {
-          label: "Undo",
+          label: undo,
           onClick: () => {
             onUndoAction();
             sonnerToast.dismiss(controlledId);
@@ -313,7 +317,7 @@ export function useToasts(): UseToastsReturn {
 
       return sonnerToast.message(text, toastOptions);
     },
-    [],
+    [undo],
   );
 
   const success = React.useCallback((text: React.ReactNode, options: ToastOptions = {}) => {

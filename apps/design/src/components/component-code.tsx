@@ -72,7 +72,11 @@ export function CodeBlock({
           value={code}
         />
       </div>
-      <pre className="m-0 overflow-x-auto px-4 py-3 font-mono text-foreground text-xs leading-relaxed">
+      {/* Code reads left to right on a right-to-left page too. */}
+      <pre
+        className="m-0 overflow-x-auto px-4 py-3 font-mono text-foreground text-xs leading-relaxed"
+        dir="ltr"
+      >
         <code>{code}</code>
       </pre>
     </>
@@ -126,7 +130,10 @@ export function InstallCard({ importLine }: { importLine: string }) {
 function Line({ value, copyLabel }: { value: string; copyLabel: string }) {
   return (
     <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-      <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-foreground text-sm">
+      <code
+        className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-foreground text-sm"
+        dir="ltr"
+      >
         {value}
       </code>
       <CopyButton

@@ -233,6 +233,7 @@ function FunctionSignatures({ block }: { block: ApiBlock }) {
         {block.signatures.map((signature) => (
           <pre
             className="m-0 overflow-x-auto border-hairline border-b px-4 py-3 font-mono text-foreground text-xs last:border-b-0"
+            dir="ltr"
             key={signature}
           >
             <code>{`${block.name}${signature}`}</code>

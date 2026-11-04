@@ -12,6 +12,9 @@
  * The index is the navigation tree plus the showcase, handed in from the server.
  * Nothing is listed here that is not already reachable, and nothing reachable is
  * missing, because both come from the same call the sidebar renders.
+ *
+ * On a Chinese page the chrome and the rows are Chinese, the English names stay
+ * searchable, and a row that leads to an English-only page carries the marker.
  */
 
 import { MagnifyingGlass } from "@nebutra/icons";
@@ -20,14 +23,34 @@ import { cn } from "@nebutra/ui/utils";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { createPortal } from "react-dom";
+import { EnglishMark } from "@/components/site-english";
 import { type CommandEntry, rank } from "@/lib/command-rank";
+import { fill } from "@/lib/i18n/format";
+import { localizeEntries } from "@/lib/i18n/nav";
+import { useShellMessages, useSiteLocale } from "@/lib/i18n/use-site-locale";
+import type { NavGroupId } from "@/lib/nav-groups";
 
 export type { CommandEntry };
 
+/** An index row as the site builds it: the ids behind the English labels, for translation. */
+export interface SiteCommandEntry extends CommandEntry {
+  /** The top-level group, so a translated palette names it in its own words. */
+  groupId: NavGroupId;
+  /** The rail section within the group, when it is not the group itself. */
+  sectionId?: string;
+  /** A Pro template's title: its row reads "<title> template" in each language. */
+  template?: string;
+  /** Leads from a translated page to an English one; set by `localizeEntries`. */
+  english?: boolean;
+}
+
 const MAX_RESULTS = 12;
 
-export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
+export function CommandPalette({ entries: source }: { entries: SiteCommandEntry[] }) {
   const router = useRouter();
+  const locale = useSiteLocale();
+  const m = useShellMessages();
+  const entries = React.useMemo(() => localizeEntries(source, locale, m), [source, locale, m]);
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [active, setActive] = React.useState(0);
@@ -64,7 +87,7 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
     }
   }, [open]);
 
-  function go(entry: CommandEntry | undefined) {
+  function go(entry: SiteCommandEntry | undefined) {
     if (!entry) return;
     setOpen(false);
     if (!entry.external) router.push(entry.href);
@@ -76,14 +99,14 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
     <>
       <button
         aria-keyshortcuts="Meta+K Control+K"
-        aria-label="Search the design system"
+        aria-label={m.search.trigger}
         className="flex h-9 items-center gap-2 rounded-[min(var(--radius-lg),0.5rem)] text-muted-foreground transition-[background-color,border-color,color] duration-micro ease-out hover:text-foreground max-lg:w-8 max-lg:justify-center max-lg:hover:bg-muted lg:w-full lg:border lg:border-transparent lg:bg-muted/50 lg:pe-1.5 lg:ps-2.5 lg:hover:border-hairline/30 lg:hover:bg-card"
         onClick={() => setOpen(true)}
         type="button"
       >
         <MagnifyingGlass aria-hidden className="size-4 shrink-0" />
         <span className="hidden min-w-0 flex-1 truncate whitespace-nowrap text-start text-ui lg:inline">
-          Search documentation…
+          {m.search.field}
         </span>
         <Kbd
           className="hidden shrink-0 border-hairline/20 bg-background/70 text-2xs lg:inline-flex"
@@ -113,7 +136,7 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
               }}
             >
               <div
-                aria-label="Search the design system"
+                aria-label={m.search.trigger}
                 aria-modal="true"
                 className="w-full max-w-xl overflow-hidden rounded-[var(--radius-lg)] bg-popover shadow-ambient-lg ring-1 ring-hairline"
                 role="dialog"
@@ -139,7 +162,7 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
                       go(results[active]);
                     }
                   }}
-                  placeholder="Search tokens, components, patterns…"
+                  placeholder={m.search.placeholder}
                   ref={inputRef}
                   value={query}
                 />
@@ -147,7 +170,7 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
                 <div className="max-h-[52vh] overflow-y-auto p-1.5">
                   {results.length === 0 ? (
                     <p className="px-3 py-6 text-center text-ui text-muted-foreground">
-                      Nothing matches “{query}”.
+                      {fill(m.search.empty, { query })}
                     </p>
                   ) : (
                     results.map((entry, index) => (
@@ -161,7 +184,10 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
                         onMouseEnter={() => setActive(index)}
                         type="button"
                       >
-                        <span className="text-sm">{entry.label}</span>
+                        <span className="flex min-w-0 items-center gap-2 text-sm">
+                          <span className="truncate">{entry.label}</span>
+                          {entry.english ? <EnglishMark label={m.english.link} /> : null}
+                        </span>
                         <span className="shrink-0 text-muted-foreground text-xs">
                           {entry.group}
                         </span>

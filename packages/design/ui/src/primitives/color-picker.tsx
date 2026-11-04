@@ -1,6 +1,7 @@
 "use client";
 
 import { Droplet } from "@nebutra/icons";
+import { type ColorPickerLabels, useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 import { cn } from "../utils/cn";
 import {
@@ -21,7 +22,6 @@ import {
 import { Input } from "./input";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
-import { type ColorPickerLabels, useUiLabels } from "./ui-labels";
 
 /* -------------------------------------------------------------------------- */
 /* Public API                                                                  */

@@ -1,433 +1,258 @@
 "use client";
 
-import * as AllIcons from "@nebutra/icons";
-import { Check, Copy, MagnifyingGlass as Search } from "@nebutra/icons";
-import { Button, Input, Slider, ToggleGroup, ToggleGroupItem } from "@nebutra/ui/primitives";
+import { brand } from "@nebutra/brand/metadata";
+import { Button, EmptyState } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
 import { useCopy } from "@/lib/use-copy";
+import { searchCatalog } from "../app/(foundations)/icons/_lib/icon-catalog";
+import { downloadText } from "../app/(foundations)/icons/_lib/icon-export";
 import {
-  CATEGORIES,
-  type CategoryId,
-  categoryOf,
-  type IconStyle,
-  importSnippet,
-  jsxSnippet,
-  searchIcons,
+  CATALOG,
+  ICON_COUNT,
+  iconRecord,
+  isIcon,
+  STROKE_EDITABLE,
+} from "../app/(foundations)/icons/_lib/icon-registry";
+import {
+  DEFAULT_STATE,
+  gridStep,
+  type IconBoxState,
+  type IconLook,
+  iconRequestUrl,
+  importLine,
+  readState,
+  strokeOverride,
   TONES,
-  type ToneId,
-  tidySvg,
-} from "../app/(foundations)/icons/_lib/icon-catalog";
+  writeState,
+} from "../app/(foundations)/icons/_lib/icon-settings";
+import { spriteSvg } from "../app/(foundations)/icons/_lib/icon-svg";
+import { IconFacets, IconSearch, IconStylePanel, KeyboardHints } from "./icon-controls";
+import { IconDetail } from "./icon-detail";
+import { IconGrid, type OpenVia } from "./icon-grid";
 
 /**
- * IconBox — the whole @nebutra/icons set as a workbench rather than a list.
+ * IconBox: the whole @nebutra/icons set as a workbench.
  *
- * Search (by the set's names and by the words people type), category, then
- * size / weight / colour applied to every glyph at once, and a click that
- * copies the import line, the React element, or the SVG, as chosen. What is
- * copied is read from what is on screen: the JSX from the controls, the SVG from
- * the rendered element's own markup, so the snippet cannot disagree with the
- * preview.
+ * State lives here and in the URL (`?q=&size=&stroke=…`), so a configured view
+ * is a link. Every visual control reaches the grid as custom properties and
+ * classes on an element around it, never as props, so moving a slider
+ * restyles the glyphs without re-rendering the grid. Typing is deferred: the input updates
+ * at once and the results follow when React has a moment. The children are
+ * memoised and get only the slice of state they draw, so a keystroke renders
+ * the search field and nothing else until the results are ready.
  */
 
-type IconComponent = React.ComponentType<{
-  size?: number | string;
-  className?: string;
-  stroke?: string;
-  strokeWidth?: number;
-  overflow?: string;
-}>;
+const cellId = (name: string) => `ib-${name}`;
+const HINTS_ID = "ib-keys";
+const BYCATALOG = new Map(CATALOG.map((entry) => [entry.name, entry]));
 
-// The package also exports a type; only components have a runtime value worth listing.
-const ICONS = new Map<string, IconComponent>(
-  Object.entries(AllIcons)
-    .filter(([name]) => name !== "IconProps")
-    .map(([name, icon]) => [name, icon as unknown as IconComponent]),
-);
-const NAMES = [...ICONS.keys()];
-
-const SIZES = [16, 20, 24, 32, 48] as const;
-
-type CopyFormat = "import" | "react" | "svg";
-const FORMATS: { id: CopyFormat; label: string }[] = [
-  { id: "import", label: "Import" },
-  { id: "react", label: "React" },
-  { id: "svg", label: "SVG" },
-];
-
-/** SVG props for a weight. Zero passes nothing, so the glyph is the Geist drawing untouched. */
-function weightProps(weight: number) {
-  return weight > 0
-    ? { stroke: "currentColor", strokeWidth: weight, overflow: "visible" }
-    : ({} as Record<string, never>);
+/** Custom properties for the glyphs: size, frame, pixel-grid pitch, and any stroke override. */
+function glyphVars(look: IconLook): React.CSSProperties {
+  const pitch = (look.size / 16) * gridStep(look.size);
+  return {
+    ["--ib-size" as string]: `${look.size}px`,
+    ["--ib-pitch" as string]: `${pitch}px`,
+    ["--ib-pad" as string]: `${pitch / 2}px`,
+    ["--ib-frame" as string]: `${look.size + 2 * pitch}px`,
+    ["--ib-dot" as string]: "color-mix(in oklab, var(--color-muted-foreground) 55%, transparent)",
+    ...(look.stroke === null ? {} : { ["--ib-stroke" as string]: String(look.stroke) }),
+    ...(look.cap === null ? {} : { ["--ib-cap" as string]: look.cap }),
+    ...(look.join === null ? {} : { ["--ib-join" as string]: look.join }),
+  };
 }
 
-function toneClass(tone: ToneId): string {
-  return TONES.find((entry) => entry.id === tone)?.className ?? "";
+/**
+ * Stroke rules reach only glyphs marked `data-stroke="edit"`, and only for the
+ * parts that were changed, so an untouched icon keeps its own values.
+ */
+function strokeRules(look: IconLook): string {
+  return cn(
+    look.stroke !== null && "[&_[data-stroke=edit]_*]:[stroke-width:var(--ib-stroke)]",
+    look.cap !== null && "[&_[data-stroke=edit]_*]:[stroke-linecap:var(--ib-cap)]",
+    look.join !== null && "[&_[data-stroke=edit]_*]:[stroke-linejoin:var(--ib-join)]",
+  );
+}
+
+function toneClass(tone: IconBoxState["tone"]): string {
+  return TONES.find((entry) => entry.id === tone)?.className ?? "text-foreground";
 }
 
 export function IconGallery() {
-  const [query, setQuery] = React.useState("");
-  const [category, setCategory] = React.useState<CategoryId | "all">("all");
-  const [size, setSize] = React.useState<number>(24);
-  const [weight, setWeight] = React.useState(0);
-  const [tone, setTone] = React.useState<ToneId>("inherit");
-  const [format, setFormat] = React.useState<CopyFormat>("import");
-  const [selected, setSelected] = React.useState<string | null>(null);
-  const [flash, setFlash] = React.useState<{ name: string; label: string } | null>(null);
-  const { copy } = useCopy();
+  const [state, setState] = React.useState<IconBoxState>(DEFAULT_STATE);
+  const [hydrated, setHydrated] = React.useState(false);
+  const [selection, setSelection] = React.useState<ReadonlySet<string>>(() => new Set());
+  const focusOnOpen = React.useRef(false);
+  const searchRef = React.useRef<HTMLInputElement>(null);
+  const { copied, copy } = useCopy();
 
-  const style: IconStyle = React.useMemo(() => ({ size, weight, tone }), [size, weight, tone]);
-
-  const counts = React.useMemo(() => {
-    const byCategory = new Map<string, number>();
-    for (const name of NAMES) {
-      const id = categoryOf(name);
-      byCategory.set(id, (byCategory.get(id) ?? 0) + 1);
-    }
-    return byCategory;
-  }, []);
-
-  const filtered = React.useMemo(() => searchIcons(NAMES, query, category), [query, category]);
-  const active = selected && filtered.includes(selected) ? selected : (filtered[0] ?? null);
-
-  const flashTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  React.useEffect(
-    () => () => {
-      if (flashTimer.current) clearTimeout(flashTimer.current);
-    },
+  const patch = React.useCallback(
+    (next: Partial<IconBoxState>) => setState((current) => ({ ...current, ...next })),
     [],
   );
 
-  const handlePick = React.useCallback(
-    (name: string, svg: SVGElement | null) => {
-      setSelected(name);
-      const text =
-        format === "import"
-          ? importSnippet(name)
-          : format === "react"
-            ? jsxSnippet(name, style)
-            : svg
-              ? tidySvg(svg.outerHTML)
-              : "";
-      if (!text) return;
-      void copy(text, name);
-      setFlash({ name, label: FORMATS.find((entry) => entry.id === format)?.label ?? "" });
-      if (flashTimer.current) clearTimeout(flashTimer.current);
-      flashTimer.current = setTimeout(() => setFlash(null), 1600);
-    },
-    [copy, format, style],
-  );
-
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-4">
-          <div className="relative w-full max-w-md">
-            <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-muted-foreground">
-              <Search size={16} />
-            </div>
-            <Input
-              aria-label="Search icons"
-              className="h-10 w-full bg-background ps-9 text-foreground"
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search — “close”, “arrow up”"
-              value={query}
-            />
-          </div>
-          <p
-            aria-live="polite"
-            className="m-0 shrink-0 whitespace-nowrap text-muted-foreground text-sm tabular-nums"
-          >
-            {filtered.length} of {NAMES.length}
-          </p>
-        </div>
-
-        <div className="-mx-4 overflow-x-auto px-4 pb-1 md:mx-0 md:overflow-visible md:px-0">
-          <ToggleGroup
-            aria-label="Category"
-            className="md:max-w-full md:flex-wrap md:justify-start"
-            onValueChange={(value) => {
-              if (typeof value === "string" && value) setCategory(value as CategoryId | "all");
-            }}
-            size="sm"
-            type="single"
-            value={category}
-          >
-            <ToggleGroupItem value="all">All {NAMES.length}</ToggleGroupItem>
-            {CATEGORIES.map((entry) => (
-              <ToggleGroupItem key={entry.id} value={entry.id}>
-                {entry.label}
-                <span className="text-muted-foreground tabular-nums">{counts.get(entry.id)}</span>
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </div>
-
-        <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-          <Control label="Size">
-            <ToggleGroup
-              aria-label="Size"
-              onValueChange={(value) => {
-                if (typeof value === "string" && value) setSize(Number(value));
-              }}
-              size="sm"
-              type="single"
-              value={String(size)}
-            >
-              {SIZES.map((option) => (
-                <ToggleGroupItem key={option} value={String(option)}>
-                  {option}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </Control>
-
-          <Control label="Weight">
-            <Slider
-              aria-label="Weight"
-              formatValue={(value: number) => (value === 0 ? "as shipped" : value.toFixed(2))}
-              max={1.5}
-              min={0}
-              onValueChange={(value: number) => setWeight(value)}
-              showValue
-              step={0.25}
-              value={weight}
-            />
-          </Control>
-
-          <Control label="Colour">
-            <ToggleGroup
-              aria-label="Colour"
-              onValueChange={(value) => {
-                if (typeof value === "string" && value) setTone(value as ToneId);
-              }}
-              size="sm"
-              type="single"
-              value={tone}
-            >
-              {TONES.map((option) => (
-                <ToggleGroupItem aria-label={option.label} key={option.id} value={option.id}>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "size-3 rounded-full bg-current",
-                      option.className ?? "text-foreground",
-                    )}
-                  />
-                  <span className="sr-only">{option.label}</span>
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </Control>
-
-          <Control label="A click copies">
-            <ToggleGroup
-              aria-label="A click copies"
-              onValueChange={(value) => {
-                if (typeof value === "string" && value) setFormat(value as CopyFormat);
-              }}
-              size="sm"
-              type="single"
-              value={format}
-            >
-              {FORMATS.map((option) => (
-                <ToggleGroupItem key={option.id} value={option.id}>
-                  {option.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </Control>
-        </div>
-      </div>
-
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
-        <div className="min-w-0">
-          {/* Cell seams are the 1px gap over the border colour, so every line is one
-              hairline — never two adjacent borders doubling up at the joins. */}
-          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-panel border border-border bg-border sm:grid-cols-4 md:grid-cols-5">
-            {filtered.map((name) => {
-              const Icon = ICONS.get(name);
-              if (!Icon) return null;
-              return (
-                <IconCell
-                  flashed={flash?.name === name ? flash.label : null}
-                  icon={Icon}
-                  key={name}
-                  name={name}
-                  onPick={handlePick}
-                  selected={selected === name}
-                  size={size}
-                  tone={tone}
-                  weight={weight}
-                />
-              );
-            })}
-            {filtered.length === 0 && (
-              <div className="col-span-full bg-card px-6 py-16 text-center text-muted-foreground">
-                No icons match “{query}”{category === "all" ? "" : " in this category"}.
-              </div>
-            )}
-          </div>
-        </div>
-
-        <aside className="order-first min-w-0 lg:sticky lg:top-24 lg:order-last lg:self-start">
-          {active ? (
-            <IconDetail
-              icon={ICONS.get(active)}
-              name={active}
-              size={size}
-              style={style}
-              weight={weight}
-            />
-          ) : null}
-        </aside>
-      </div>
-    </div>
-  );
-}
-
-function Control({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex min-w-0 flex-col gap-1.5">
-      <span className="text-muted-foreground text-xs">{label}</span>
-      <div className="flex min-h-8 items-center overflow-x-auto">{children}</div>
-    </div>
-  );
-}
-
-const IconCell = React.memo(function IconCell({
-  name,
-  icon: Icon,
-  size,
-  weight,
-  tone,
-  selected,
-  flashed,
-  onPick,
-}: {
-  name: string;
-  icon: IconComponent;
-  size: number;
-  weight: number;
-  tone: ToneId;
-  selected: boolean;
-  flashed: string | null;
-  onPick: (name: string, svg: SVGElement | null) => void;
-}) {
-  return (
-    <Button
-      aria-label={name}
-      aria-pressed={selected}
-      className={cn(
-        "group relative h-28 flex-col gap-0 rounded-none bg-card p-3 text-foreground focus-visible:z-10",
-        selected && "bg-accent",
-      )}
-      onClick={(event) => onPick(name, event.currentTarget.querySelector("svg"))}
-      variant="ghost"
-    >
-      <span
-        className={cn(
-          "mb-2 flex min-h-0 flex-1 items-center justify-center overflow-hidden",
-          toneClass(tone),
-        )}
-      >
-        <Icon className="shrink-0" size={size} {...weightProps(weight)} />
-      </span>
-      <span className="line-clamp-2 w-full whitespace-normal break-all px-1 text-center font-medium text-2xs text-muted-foreground leading-tight transition-colors group-hover:text-current">
-        {name}
-      </span>
-
-      {flashed ? (
-        <span className="absolute inset-0 flex items-center justify-center gap-2 bg-background/80 font-medium text-foreground text-xs backdrop-blur-sm">
-          <Check className="text-success-strong" size={16} />
-          Copied {flashed}
-        </span>
-      ) : null}
-    </Button>
-  );
-});
-
-function IconDetail({
-  name,
-  icon: Icon,
-  size,
-  weight,
-  style,
-}: {
-  name: string;
-  icon: IconComponent | undefined;
-  size: number;
-  weight: number;
-  style: IconStyle;
-}) {
-  const previewRef = React.useRef<HTMLDivElement>(null);
-  const [svg, setSvg] = React.useState("");
-  const { copied, copy } = useCopy();
-
-  // The SVG is read back from the rendered element, so it is exactly what the
-  // preview shows — size, weight and all.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: re-read whenever the drawing changes
+  // Read the URL once, after mount: the server render has no query string.
   React.useEffect(() => {
-    const element = previewRef.current?.querySelector("svg");
-    setSvg(element ? tidySvg(element.outerHTML) : "");
-  }, [name, size, weight]);
+    setState(readState(window.location.search, isIcon));
+    setHydrated(true);
+  }, []);
 
-  if (!Icon) return null;
+  // Write it back, never before the read, and not on every slider tick.
+  React.useEffect(() => {
+    if (!hydrated) return;
+    const timer = setTimeout(() => {
+      const url = `${window.location.pathname}${writeState(state)}${window.location.hash}`;
+      window.history.replaceState(window.history.state, "", url);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [hydrated, state]);
 
-  const category = CATEGORIES.find((entry) => entry.id === categoryOf(name));
-  const snippets: { key: string; label: string; text: string }[] = [
-    { key: "import", label: "Import", text: importSnippet(name) },
-    { key: "react", label: "React", text: jsxSnippet(name, style) },
-    { key: "svg", label: "SVG", text: svg },
-  ];
+  const query = React.useDeferredValue(state.query);
+  const { category, drawing, size, stroke, cap, join, tone, grid } = state;
+  const facets = React.useMemo(() => ({ category, drawing }), [category, drawing]);
+  const look = React.useMemo<IconLook>(
+    () => ({ size, stroke, cap, join, tone, grid }),
+    [size, stroke, cap, join, tone, grid],
+  );
+  const search = React.useMemo(() => searchCatalog(CATALOG, query, facets), [query, facets]);
+  const strokeTargets = React.useMemo(
+    () => search.results.filter((entry) => STROKE_EDITABLE.has(entry.name)).length,
+    [search.results],
+  );
+
+  const style = React.useMemo(() => glyphVars(look), [look]);
+  const strokeClassName = strokeRules(look);
+  const gridClassName = cn(toneClass(tone), strokeClassName);
+
+  const handleOpen = React.useCallback(
+    (name: string, via: OpenVia) => {
+      focusOnOpen.current = via === "keyboard";
+      patch({ icon: name });
+    },
+    [patch],
+  );
+  const handleClose = React.useCallback(() => patch({ icon: null }), [patch]);
+  const handleCopyImport = React.useCallback(
+    (names: readonly string[]) => void copy(importLine(names), "import"),
+    [copy],
+  );
+  const downloadSprite = () => {
+    const override = strokeOverride(state);
+    const symbols = [...selection].flatMap((name) => {
+      const record = iconRecord(name);
+      const entry = BYCATALOG.get(name);
+      if (!record || !entry) return [];
+      return [
+        { id: entry.slug, tree: record.tree, stroke: record.strokeEditable ? override : null },
+      ];
+    });
+    downloadText(spriteSvg(symbols), "icons.svg");
+  };
+
+  const filtered = category !== "all" || drawing !== "all";
+  const openRecord = state.icon ? (iconRecord(state.icon) ?? null) : null;
+  const openEntry = state.icon ? (BYCATALOG.get(state.icon) ?? null) : null;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
-      <div
-        className={cn(
-          "flex h-24 items-center justify-center border-border border-b bg-background lg:h-40",
-          toneClass(style.tone),
-        )}
-        ref={previewRef}
-      >
-        <Icon size={size} {...weightProps(weight)} />
+    <div className="flex flex-col gap-5" data-iconbox="">
+      <div className="flex flex-col gap-4">
+        <IconSearch
+          inputRef={searchRef}
+          patch={patch}
+          query={state.query}
+          shown={search.results.length}
+          total={ICON_COUNT}
+        />
+        <IconFacets counts={search} patch={patch} state={facets} />
+        <IconStylePanel patch={patch} state={look} strokeTargets={strokeTargets} />
+        <KeyboardHints id={HINTS_ID} />
       </div>
 
-      <div className="flex items-start justify-between gap-3 px-4 pt-4">
-        <div className="min-w-0">
-          <p className="m-0 truncate font-medium text-foreground text-sm">{name}</p>
-          <p className="m-0 text-muted-foreground text-xs">{category?.label}</p>
+      {search.results.length === 0 ? (
+        <EmptyState.Root
+          description={
+            filtered
+              ? "Nothing matches in the chosen category and drawing. Clear them, try a synonym, or ask for the icon."
+              : "Nothing in the set matches. Try a synonym, or ask for the icon to be drawn."
+          }
+          title={state.query.trim() ? `No icon for “${state.query.trim()}”` : "No icons here"}
+        >
+          <Button asChild size="sm" variant="outline">
+            <a
+              href={iconRequestUrl({ github: brand.social.github, name: brand.name }, state.query)}
+              rel="noreferrer"
+              target="_blank"
+            >
+              Request an icon on GitHub
+            </a>
+          </Button>
+          {filtered || state.query ? (
+            <Button
+              onClick={() => {
+                patch({ query: "", category: "all", drawing: "all" });
+                searchRef.current?.focus();
+              }}
+              size="sm"
+              variant="ghost"
+            >
+              Clear search and filters
+            </Button>
+          ) : null}
+        </EmptyState.Root>
+      ) : (
+        <div className={gridClassName} style={style}>
+          <IconGrid
+            cellId={cellId}
+            describedBy={HINTS_ID}
+            grid={grid}
+            label="Icons"
+            onClose={handleClose}
+            onCopyImport={handleCopyImport}
+            onOpen={handleOpen}
+            onSelectionChange={setSelection}
+            open={state.icon}
+            results={search.results}
+            selection={selection}
+          />
         </div>
-        <Button onClick={() => void copy(name, "name")} size="sm" variant="ghost">
-          {copied === "name" ? <Check size={14} /> : <Copy size={14} />}
-          {copied === "name" ? "Copied" : "Name"}
-        </Button>
-      </div>
+      )}
 
-      <div className="flex flex-col gap-2 p-4 lg:gap-3">
-        {snippets.map((snippet) => (
-          <div className="min-w-0" key={snippet.key}>
-            <div className="mb-1 flex items-center justify-between">
-              <span className="text-muted-foreground text-xs">{snippet.label}</span>
-              <Button
-                aria-label={`Copy ${snippet.label} for ${name}`}
-                disabled={!snippet.text}
-                onClick={() => void copy(snippet.text, snippet.key)}
-                size="tiny"
-                variant="ghost"
-              >
-                {copied === snippet.key ? <Check size={12} /> : <Copy size={12} />}
-                {copied === snippet.key ? "Copied" : "Copy"}
-              </Button>
-            </div>
-            {/* Below lg the panel sits above the grid; the code stays one tap away via Copy. */}
-            <pre className="m-0 hidden max-h-40 overflow-auto whitespace-pre-wrap break-all rounded-md border border-border bg-background p-2.5 font-mono text-foreground text-xs leading-relaxed lg:block">
-              <code>{snippet.text || " "}</code>
-            </pre>
+      <span aria-live="polite" className="sr-only">
+        {copied === "import" ? "Import line copied" : ""}
+      </span>
+
+      {selection.size > 0 ? (
+        <section
+          aria-label="Selected icons"
+          className="sticky bottom-4 flex justify-center motion-safe:transition-[opacity,translate] motion-safe:duration-flow motion-safe:ease-out motion-safe:starting:translate-y-1 motion-safe:starting:opacity-0"
+        >
+          <div className="flex max-w-full flex-wrap items-center gap-1 rounded-panel border border-border bg-popover p-1.5 ps-4 text-popover-foreground text-sm shadow-md">
+            <span className="me-2 tabular-nums">{selection.size} selected</span>
+            <Button onClick={() => handleCopyImport([...selection])} size="sm" variant="ghost">
+              {copied === "import" ? "Copied" : "Copy import"}
+            </Button>
+            <Button onClick={downloadSprite} size="sm" variant="ghost">
+              Download sprite
+            </Button>
+            <Button onClick={() => setSelection(new Set())} size="sm" variant="ghost">
+              Clear
+            </Button>
           </div>
-        ))}
-      </div>
+        </section>
+      ) : null}
+
+      <IconDetail
+        cellId={cellId}
+        entry={openEntry}
+        focusOnOpen={focusOnOpen}
+        glyphStyle={style}
+        onClose={handleClose}
+        patch={patch}
+        record={openRecord}
+        state={look}
+        strokeClassName={strokeClassName}
+        toneClass={toneClass(tone)}
+      />
     </div>
   );
 }

@@ -90,6 +90,7 @@
       "./catalog/sources.json",
       "./chat",
       "./components",
+      "./config",
       "./editorial",
       "./hooks",
       "./icons",

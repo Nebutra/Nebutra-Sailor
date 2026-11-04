@@ -4,7 +4,8 @@
     "previousSlide": "上一张",
     "nextSlide": "下一张",
     "more": "更多",
-    "loadingAvatar": "正在加载头像"
+    "loadingAvatar": "正在加载头像",
+    "loading": "加载中"
   },
   "colorPicker": {
     "area": "饱和度与亮度",
@@ -64,6 +65,132 @@
     "presets": "预设",
     "selectAll": "全选",
     "summary": "共 {total} 行，显示 {visible} 行",
-    "tip": "拖动选择单元格，然后复制"
+    "tip": "拖动选择单元格，然后复制",
+    "searchPlaceholder": "搜索…",
+    "noResults": "暂无结果"
+  },
+  "pagination": {
+    "previous": "上一页",
+    "next": "下一页",
+    "navigation": "分页导航",
+    "goToPrevious": "前往上一页：{title}",
+    "goToNext": "前往下一页：{title}"
+  },
+  "select": {
+    "placeholder": "请选择"
+  },
+  "combobox": {
+    "placeholder": "请选择",
+    "searchPlaceholder": "搜索…",
+    "empty": "暂无结果",
+    "loading": "正在加载选项…"
+  },
+  "multipleSelector": {
+    "clearAll": "全部清除",
+    "remove": "移除 {label}"
+  },
+  "command": {
+    "dialogTitle": "命令菜单",
+    "resultsUpdated": "命令结果已更新。",
+    "results": "共 {count} 条命令结果。",
+    "resultsFor": "“{search}”共 {count} 条命令结果。"
+  },
+  "input": {
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "clear": "清空输入"
+  },
+  "numberField": {
+    "increase": "增加",
+    "decrease": "减少"
+  },
+  "datePicker": {
+    "openCalendar": "打开日历"
+  },
+  "alert": {
+    "dismiss": "关闭提示"
+  },
+  "confirmDialog": {
+    "confirm": "确定",
+    "cancel": "取消"
+  },
+  "copyButton": {
+    "copy": "复制",
+    "copied": "已复制",
+    "copiedToClipboard": "已复制到剪贴板",
+    "copyFailed": "复制失败，请选中文本后手动复制。",
+    "copyId": "复制 ID",
+    "idCopied": "已复制 ID",
+    "copyLink": "复制链接",
+    "linkCopied": "已复制链接",
+    "copyCode": "复制代码",
+    "codeCopied": "已复制代码"
+  },
+  "codeBlock": {
+    "copy": "复制代码",
+    "switchLanguage": "切换语言，当前：{language}"
+  },
+  "dropzone": {
+    "dropFiles": "将文件拖到此处，或点击选择文件",
+    "dropFile": "将文件拖到此处，或点击选择",
+    "progress": "上传进度",
+    "rejectedType": "{name} 不是支持的文件类型。",
+    "rejectedSize": "{name} 超过了 {size} 的大小限制。",
+    "rejectedCountOne": "{name} 未添加：最多只能添加 1 个文件。",
+    "rejectedCount": "{name} 未添加：最多只能添加 {count} 个文件。",
+    "selectedFile": "已选择 {name}。",
+    "selectedFiles": "已选择 {count} 个文件。"
+  },
+  "toaster": {
+    "notifications": "通知",
+    "undo": "撤销"
+  },
+  "breadcrumb": {
+    "navigation": "面包屑导航"
+  },
+  "dataList": {
+    "errorTitle": "出错了",
+    "retry": "重试",
+    "emptyTitle": "暂无数据"
+  },
+  "errorState": {
+    "title": "无法加载资源",
+    "retry": "重试"
+  },
+  "showMore": {
+    "showMore": "显示更多",
+    "showCount": "再显示 {count} 项",
+    "showLess": "收起"
+  },
+  "stepper": {
+    "previous": "上一步",
+    "next": "下一步",
+    "finish": "完成"
+  },
+  "errorMessage": {
+    "requestId": "请求 ID"
+  },
+  "slider": {
+    "value": "滑块数值"
+  },
+  "appShell": {
+    "primaryNavigation": "主导航",
+    "collapseNavigation": "收起导航",
+    "openNavigationMenu": "打开导航菜单"
+  },
+  "statusDot": {
+    "subject": "该部署",
+    "queued": "排队中",
+    "building": "构建中",
+    "ready": "已就绪",
+    "error": "出错",
+    "canceled": "已取消",
+    "deleted": "已删除",
+    "queuedTitle": "{subject}：排队中",
+    "buildingTitle": "{subject}：构建中",
+    "readyTitle": "{subject}：已就绪",
+    "errorTitle": "{subject}：出错",
+    "canceledTitle": "{subject}：已取消",
+    "deletedTitle": "{subject}：已删除"
   }
 }

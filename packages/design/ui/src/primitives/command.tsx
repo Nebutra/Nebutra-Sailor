@@ -1,6 +1,7 @@
 "use client";
 
 import { MagnifyingGlass as Search } from "@nebutra/icons";
+import { formatLabel, useUiLabels } from "@nebutra/ui/config";
 import { Command as CommandPrimitive } from "cmdk";
 import * as React from "react";
 import { cn } from "../utils/cn";
@@ -19,9 +20,8 @@ export type CommandDialogProps = React.ComponentPropsWithoutRef<typeof Dialog> &
   /** Palette content: a `CommandInput`, a `CommandList`, and any groups or items inside it. */
   children?: React.ReactNode;
   /**
-   * Accessible name of the dialog, rendered as a visually hidden `DialogTitle`. Pass a
-   * translated string.
-   * @default "Command menu"
+   * Accessible name of the dialog, rendered as a visually hidden `DialogTitle`.
+   * @default the locale's `command.dialogTitle` ("Command menu")
    */
   title?: React.ReactNode;
   /**
@@ -132,18 +132,20 @@ Command.displayName = CommandPrimitive.displayName;
 /**
  * Hosts a `Command` palette inside a modal `Dialog`, with no padding so the input sits flush
  * against the edge. Control it with the `open` and `onOpenChange` props it forwards to `Dialog`.
- * The dialog is named by a visually hidden title ("Command menu" unless you pass `title`), and
- * `loop`, `shouldFilter` and `filter` reach the inner `Command`.
+ * The dialog is named by a visually hidden title (the locale's "Command menu" unless you pass
+ * `title`), and `loop`, `shouldFilter` and `filter` reach the inner `Command`.
  */
 const CommandDialog = ({
   children,
-  title = "Command menu",
+  title: titleProp,
   description,
   loop,
   shouldFilter,
   filter,
   ...props
 }: CommandDialogProps) => {
+  const labels = useUiLabels("command");
+  const title = titleProp ?? labels.dialogTitle;
   return (
     <Dialog {...props}>
       <DialogContent
@@ -266,32 +268,35 @@ const CommandItem = ({
 );
 CommandItem.displayName = CommandPrimitive.Item.displayName;
 
-const defaultResultsLabel = (count: number | undefined, search: string) => {
-  if (typeof count !== "number") return "Command results updated.";
-  if (search.trim().length === 0) return `${count} command results available.`;
-  return `${count} command results available for ${search}.`;
-};
-
 /** Visually hidden live region that announces the result count to screen readers. */
 const CommandResults = ({
   className,
   count,
   search = "",
-  label = defaultResultsLabel,
+  label: labelProp,
   children,
   ref,
   ...props
-}: CommandResultsProps & { ref?: React.Ref<HTMLDivElement> | undefined }) => (
-  <div
-    ref={ref}
-    aria-atomic="true"
-    aria-live="polite"
-    className={cn("sr-only", className)}
-    {...props}
-  >
-    {children ?? label(count, search)}
-  </div>
-);
+}: CommandResultsProps & { ref?: React.Ref<HTMLDivElement> | undefined }) => {
+  const labels = useUiLabels("command");
+  const announce = () => {
+    if (labelProp) return labelProp(count, search);
+    if (typeof count !== "number") return labels.resultsUpdated;
+    if (search.trim().length === 0) return formatLabel(labels.results, { count });
+    return formatLabel(labels.resultsFor, { count, search });
+  };
+  return (
+    <div
+      ref={ref}
+      aria-atomic="true"
+      aria-live="polite"
+      className={cn("sr-only", className)}
+      {...props}
+    >
+      {children ?? announce()}
+    </div>
+  );
+};
 CommandResults.displayName = "CommandResults";
 
 const shortcutKeyId = (key: React.ReactNode) => {

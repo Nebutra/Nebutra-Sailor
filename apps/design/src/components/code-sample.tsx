@@ -19,6 +19,7 @@ export function CodeSample({
 }) {
   return (
     <figure
+      dir="ltr"
       className={cn(
         "m-0 overflow-hidden rounded-lg border border-hairline bg-card shadow-xs",
         className,

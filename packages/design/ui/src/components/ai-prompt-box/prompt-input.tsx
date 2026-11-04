@@ -10,15 +10,11 @@ import {
   StopCircle,
   StopFill,
 } from "@nebutra/icons";
+import { DEFAULT_UI_LABELS, type PromptInputBoxLabels, useUiLabels } from "@nebutra/ui/config";
 import React, { useEffectEvent } from "react";
 import { Button } from "../../primitives/button";
 import { Textarea } from "../../primitives/textarea";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../primitives/tooltip";
-import {
-  DEFAULT_UI_LABELS,
-  type PromptInputBoxLabels,
-  useUiLabels,
-} from "../../primitives/ui-labels";
 import {
   AnimatePresence,
   domAnimation,

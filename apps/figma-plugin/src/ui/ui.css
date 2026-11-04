@@ -1,0 +1,390 @@
+/*
+ * The plugin window. Values come from @nebutra/tokens, inlined at build time
+ * (scripts/token-css.mjs) into :root and .figma-dark — Figma puts that class
+ * on <html> when its own UI is dark (showUI themeColors). Density follows
+ * Figma's panels: 11–12px text, 28px controls.
+ */
+
+:root {
+  --ui-text: var(--type-xs-size);
+  --ui-small: calc(var(--type-xs-size) - 1px);
+  --ui-control: 28px;
+  --ui-gap: 12px;
+  --ui-surface: var(--neutral-1);
+  --ui-raised: var(--neutral-2);
+  --ui-sunken: var(--neutral-3);
+  --ui-line: var(--neutral-6);
+  --ui-ink: var(--neutral-12);
+  --ui-muted: var(--neutral-11);
+  color-scheme: light;
+}
+
+.figma-dark {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  font-family: var(--font-sans);
+  font-size: var(--ui-text);
+  line-height: var(--type-xs-leading);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--ui-gap);
+  display: grid;
+  gap: var(--ui-gap);
+  align-content: start;
+}
+
+.block {
+  display: grid;
+  gap: 8px;
+}
+
+.block + .block {
+  padding-block-start: var(--ui-gap);
+  border-block-start: 1px solid var(--ui-line);
+}
+
+.label {
+  margin: 0;
+  font-size: var(--ui-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--ui-muted);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--ui-small);
+  color: var(--ui-muted);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.grow {
+  flex: 1;
+}
+
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: the hidden attribute must win over every display rule in this sheet */
+  display: none !important;
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+select {
+  appearance: none;
+  width: 100%;
+  height: var(--ui-control);
+  padding-inline: 8px 24px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--ui-muted) 50%) right 12px center / 4px 4px
+    no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--ui-muted) 50%) right 8px center / 4px 4px
+    no-repeat,
+    var(--ui-surface);
+  color: inherit;
+  font: inherit;
+}
+
+select:disabled {
+  color: var(--ui-muted);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: var(--radius-md);
+  background: var(--ui-sunken);
+}
+
+.segmented label {
+  position: relative;
+  display: inline-flex;
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--ui-control) - 4px);
+  padding-inline: 8px;
+  border-radius: var(--radius-sm);
+  color: var(--ui-muted);
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-micro) var(--ease-out),
+    color var(--duration-micro) var(--ease-out);
+}
+
+.segmented input:checked + span {
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  box-shadow: 0 0 0 1px var(--ui-line);
+}
+
+.segmented input:focus-visible + span {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--ui-control);
+  padding-inline: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-micro) var(--ease-out),
+    border-color var(--duration-micro) var(--ease-out);
+}
+
+.button:disabled {
+  cursor: default;
+  background: var(--ui-sunken);
+  color: var(--ui-muted);
+}
+
+.primary:not(:disabled) {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.secondary {
+  border-color: var(--ui-line);
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+}
+
+.file {
+  position: relative;
+}
+
+.file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file:has(input:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .segmented label:hover span {
+    color: var(--ui-ink);
+  }
+  .primary:not(:disabled):hover {
+    background: hsl(var(--primary) / 0.9);
+  }
+  .secondary:hover {
+    background: var(--ui-raised);
+  }
+}
+
+/* ── Output ─────────────────────────────────────────────────────────────── */
+
+.status {
+  margin: 0;
+  min-height: 1lh;
+  color: var(--ui-muted);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status[data-tone="error"] {
+  /* The text tier: --destructive is a fill and reads at about 2:1 on the dark surface. */
+  color: hsl(var(--destructive-strong));
+}
+
+.table {
+  overflow-x: auto;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-lg);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: start;
+  white-space: nowrap;
+}
+
+thead th {
+  font-size: var(--ui-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--ui-muted);
+  background: var(--ui-raised);
+}
+
+tbody th {
+  font-weight: var(--font-weight-medium);
+}
+
+tbody tr {
+  border-block-start: 1px solid var(--ui-line);
+}
+
+.num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+}
+
+.tally div {
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  background: var(--ui-raised);
+}
+
+.tally dt {
+  font-size: var(--ui-small);
+  color: var(--ui-muted);
+}
+
+.tally dd {
+  margin: 0;
+  font-size: var(--type-sm-size);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.callout {
+  margin: 0;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid hsl(var(--warning-strong) / 0.4);
+  background: hsl(var(--warning-strong) / 0.08);
+}
+
+.disclosure summary {
+  cursor: pointer;
+  color: var(--ui-ink);
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  gap: 2px;
+}
+
+.list span {
+  color: var(--ui-muted);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: var(--ui-small);
+  overflow-wrap: anywhere;
+}
+
+.notes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 16px;
+  color: var(--ui-muted);
+}
+
+.bar {
+  padding: var(--ui-gap);
+  border-block-start: 1px solid var(--ui-line);
+  background: var(--ui-surface);
+}
+
+.bar .button {
+  width: 100%;
+}
+
+.reveal:not([hidden]) {
+  animation: reveal var(--duration-flow) var(--ease-out);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal:not([hidden]) {
+    animation: none;
+  }
+  .segmented span,
+  .button {
+    transition: none;
+  }
+}

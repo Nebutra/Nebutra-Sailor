@@ -85,7 +85,12 @@ export function oklchToHex(color: Oklch): string {
 const trim = (value: number, digits: number) =>
   String(Number.parseFloat((Number.isFinite(value) ? value : 0).toFixed(digits)));
 
-/** CSS `oklch()` with enough precision to round-trip an 8-bit hex. */
+/**
+ * CSS `oklch()` with enough precision to round-trip an 8-bit hex. A chroma
+ * that rounds to zero has no hue worth writing — white measured from `#ffffff`
+ * carries float noise for one — so it is written as 0.
+ */
 export function formatOklch({ l, c, h }: Oklch): string {
-  return `oklch(${trim(l, 4)} ${trim(c, 4)} ${trim(h, 2)})`;
+  const chroma = trim(c, 4);
+  return `oklch(${trim(l, 4)} ${chroma} ${chroma === "0" ? "0" : trim(h, 2)})`;
 }

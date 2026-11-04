@@ -1986,6 +1986,7 @@
       "packages/design/tokens/src/brand-package/presets/vercel.ts": "Another design language's own palette; overlap with House hex is coincidence, not a copy.",
       "packages/design/tokens/src/brand-package/presets/generic.ts": "Another design language's own palette; overlap with House hex is coincidence, not a copy.",
       "scripts/lint-token-mirrors.mjs": "This guard.",
+      "apps/kcq-docs/src/app/globals.css": "KCQ docs runs its own token pipeline (--klc-*) and never loads @nebutra/tokens; its CJK fallback tail is the platform convention, not a copy of a token it could read.",
       "scripts/verify-brand-token-sync.ts": "The brand:apply drift verifier: names the values it asserts."
     },
     "allowlist": {}
@@ -2191,27 +2192,11 @@
         "count": 4
       },
       {
-        "file": "packages/design/ui/src/layout/app-shell.tsx",
-        "count": 3
-      },
-      {
-        "file": "packages/design/ui/src/primitives/input.tsx",
-        "count": 3
-      },
-      {
-        "file": "packages/design/ui/src/primitives/pagination.tsx",
-        "count": 3
-      },
-      {
         "file": "packages/design/ui/src/primitives/assisted-password-confirmation.tsx",
         "count": 2
       },
       {
         "file": "packages/design/ui/src/primitives/edit-tool.tsx",
-        "count": 2
-      },
-      {
-        "file": "packages/design/ui/src/primitives/number-field.tsx",
         "count": 2
       },
       {
@@ -2267,51 +2252,11 @@
         "count": 1
       },
       {
-        "file": "packages/design/ui/src/primitives/alert.tsx",
-        "count": 1
-      },
-      {
         "file": "packages/design/ui/src/primitives/avatar-extended.tsx",
         "count": 1
       },
       {
-        "file": "packages/design/ui/src/primitives/breadcrumb.tsx",
-        "count": 1
-      },
-      {
-        "file": "packages/design/ui/src/primitives/code-block.tsx",
-        "count": 1
-      },
-      {
-        "file": "packages/design/ui/src/primitives/combobox.tsx",
-        "count": 1
-      },
-      {
         "file": "packages/design/ui/src/primitives/command-menu-parts.tsx",
-        "count": 1
-      },
-      {
-        "file": "packages/design/ui/src/primitives/confirm-dialog.tsx",
-        "count": 1
-      },
-      {
-        "file": "packages/design/ui/src/primitives/copy-button.tsx",
-        "count": 1
-      },
-      {
-        "file": "packages/design/ui/src/primitives/data-list.tsx",
-        "count": 1
-      },
-      {
-        "file": "packages/design/ui/src/primitives/date-picker.tsx",
-        "count": 1
-      },
-      {
-        "file": "packages/design/ui/src/primitives/dropzone.tsx",
-        "count": 1
-      },
-      {
-        "file": "packages/design/ui/src/primitives/error-message.tsx",
         "count": 1
       },
       {
@@ -2327,10 +2272,6 @@
         "count": 1
       },
       {
-        "file": "packages/design/ui/src/primitives/multiple-selector.tsx",
-        "count": 1
-      },
-      {
         "file": "packages/design/ui/src/primitives/reaction-chip.tsx",
         "count": 1
       },
@@ -2343,23 +2284,11 @@
         "count": 1
       },
       {
-        "file": "packages/design/ui/src/primitives/sheet.tsx",
-        "count": 1
-      },
-      {
-        "file": "packages/design/ui/src/primitives/show-more.tsx",
-        "count": 1
-      },
-      {
         "file": "packages/design/ui/src/primitives/slider-number-flow.tsx",
         "count": 1
       },
       {
         "file": "packages/design/ui/src/primitives/subagent-tool.tsx",
-        "count": 1
-      },
-      {
-        "file": "packages/design/ui/src/primitives/toaster.tsx",
         "count": 1
       },
       {

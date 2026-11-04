@@ -36,7 +36,8 @@ const ALLOWLIST = config.allowlist;
 const SKIP_DIR =
   /(^|\/)(node_modules|dist|build|\.next|\.open-next|\.turbo|storybook-static|coverage|__tests__)(\/|$)/;
 const SKIP_FILE = /(\.test\.|\.spec\.|\.generated\.|\.d\.ts$)/;
-const SKIP_PATH = /^packages\/design\/(tokens\/(styles\.css|skins\/)|theme\/skins\.css)/;
+// Generated outputs of the token pipeline: styles.css, the skins and the scoped skins.
+const SKIP_PATH = /^packages\/design\/(tokens\/(styles\.css|skins\/)|theme\/(skins\.css|scoped\/))/;
 
 // ── the values, parsed out of the stylesheet apps import ─────────────────────
 // Same parser as @nebutra/tokens/values (emit-values.mjs), run on styles.css

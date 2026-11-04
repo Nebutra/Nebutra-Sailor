@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown } from "@nebutra/icons";
+import { formatLabel, type ShowMoreLabels, useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 import { showMoreTokens } from "../tokens/components/show-more";
 import { cn } from "../utils/cn";
@@ -24,9 +25,12 @@ type ShowMoreBaseProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onClick"> &
   hiddenCount?: number;
   /** Removes the divider rails while preserving the trigger affordance. */
   noBorder?: boolean;
-  /** Label shown after expansion. */
+  /** Label shown after expansion. Defaults to the locale's `showMore.showLess` ("Show Less"). */
   expandedLabel?: string;
-  /** Label shown before expansion when `hiddenCount` is omitted. */
+  /**
+   * Label shown before expansion. Defaults to the locale's `showMore.showCount` with
+   * `hiddenCount`, or `showMore.showMore` without it.
+   */
   collapsedLabel?: string;
   /** Focus target for the first newly revealed row. */
   focusTargetRef?: React.RefObject<HTMLElement | null>;
@@ -51,16 +55,16 @@ type ShowMoreControlledProps =
 
 export type ShowMoreProps = ShowMoreBaseProps & ShowMoreControlledProps;
 
-function getCollapsedLabel(hiddenCount?: number, collapsedLabel?: string) {
+function getCollapsedLabel(labels: ShowMoreLabels, hiddenCount?: number, collapsedLabel?: string) {
   if (collapsedLabel) {
     return collapsedLabel;
   }
 
   if (typeof hiddenCount === "number" && hiddenCount > 0) {
-    return `Show ${hiddenCount} More`;
+    return formatLabel(labels.showCount, { count: hiddenCount });
   }
 
-  return "Show More";
+  return labels.showMore;
 }
 
 function callExpandedChange(props: ShowMoreControlledProps, expanded: boolean) {
@@ -80,7 +84,7 @@ export const ShowMore = ({
   controls,
   hiddenCount,
   noBorder = false,
-  expandedLabel = "Show Less",
+  expandedLabel: expandedLabelProp,
   collapsedLabel,
   focusTargetRef,
   focusOnExpand = true,
@@ -94,8 +98,10 @@ export const ShowMore = ({
   ref,
   ...props
 }: ShowMoreProps & { ref?: React.Ref<HTMLDivElement> | undefined }) => {
+  const labels = useUiLabels("showMore");
+  const expandedLabel = expandedLabelProp ?? labels.showLess;
   const wasExpanded = React.useRef(expanded);
-  const label = expanded ? expandedLabel : getCollapsedLabel(hiddenCount, collapsedLabel);
+  const label = expanded ? expandedLabel : getCollapsedLabel(labels, hiddenCount, collapsedLabel);
 
   React.useEffect(() => {
     if (focusOnExpand && expanded && !wasExpanded.current) {

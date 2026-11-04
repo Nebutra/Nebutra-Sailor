@@ -179,7 +179,7 @@
   },
   "monorepoTree": {
     "badge": "STRUCTURE TURBOREPO",
-    "title": "10 apps. 110 packages. 4 lignes backend.",
+    "title": "11 apps. 110 packages. 4 lignes backend.",
     "description": "Code partagé, builds parallèles, zéro duplication. Typage end-to-end complet de la base de données au frontend.",
     "metricApps": "applications",
     "metricBackends": "lignes backend",

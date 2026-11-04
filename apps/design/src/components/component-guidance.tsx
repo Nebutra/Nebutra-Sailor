@@ -117,7 +117,10 @@ function RuleColumn({ rules, tone }: { rules: Rule[]; tone: "do" | "dont" }) {
             <span className="font-medium text-foreground text-sm">{rule.title}</span>
             <span className="text-neutral-11 text-sm">{rule.body}</span>
             {rule.code ? (
-              <pre className="m-0 overflow-x-auto rounded-md border border-hairline bg-background px-3 py-2 font-mono text-foreground text-xs leading-relaxed">
+              <pre
+                className="m-0 overflow-x-auto rounded-md border border-hairline bg-background px-3 py-2 font-mono text-foreground text-xs leading-relaxed"
+                dir="ltr"
+              >
                 <code>{rule.code}</code>
               </pre>
             ) : null}

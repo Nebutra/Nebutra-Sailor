@@ -1,14 +1,15 @@
 /**
- * The IconBox's brain: categories, search and the three things a click copies.
+ * The IconBox's index: categories, search words and ranked search with facet counts.
  *
  * Kept free of React so it can be tested, and kept honest about where its data
- * comes from. The Geist source ships no categories or keywords, so both are
- * derived here from the icon's own name — a rule per category, a short synonym
- * table for the words designers actually type. The test asserts every icon in
- * the package lands somewhere and that the catch-all stays a minority, so a
- * regenerated set that outgrows these rules fails loudly instead of silently
- * filling "Interface".
+ * comes from. The Geist source ships no categories, aliases or keywords, so all
+ * three are derived here from the icon's own name: a rule per category, and two
+ * tables of the words people type. The tests assert every icon lands in a
+ * category, the catch-all stays a minority, and every table entry still names
+ * an icon, so a regenerated set that outgrows these rules fails loudly.
  */
+
+import type { DrawingKind } from "./icon-svg";
 
 export type CategoryId =
   | "arrows"
@@ -33,6 +34,24 @@ export const CATEGORIES: readonly { id: CategoryId; label: string }[] = [
   { id: "layout", label: "Layout & text" },
   { id: "brands", label: "Brands & logos" },
   { id: "interface", label: "Interface" },
+];
+
+export const DRAWINGS: readonly { id: DrawingKind; label: string; description: string }[] = [
+  {
+    id: "fill",
+    label: "Filled",
+    description: "Drawn as filled outlines. Size and colour apply; there is no stroke to change.",
+  },
+  {
+    id: "stroke",
+    label: "Stroked",
+    description: "Drawn with strokes. Width, cap and join apply, except on brand marks.",
+  },
+  {
+    id: "color",
+    label: "Multicolour",
+    description: "Carries its own colours. Only the parts drawn in currentColor take the colour.",
+  },
 ];
 
 /** `ArrowUpRight` → `arrow-up-right`; digits stay with their word (`forward10-seconds`). */
@@ -80,122 +99,406 @@ export function categoryOf(name: string): CategoryId {
   return "interface";
 }
 
+// ── what people type ────────────────────────────────────────────────────────
+
 /**
- * What people type versus what the set calls it. Each word maps to name
- * fragments; a query word matches an icon if the word itself or any of its
- * fragments appears in the icon's kebab name.
+ * Aliases: what other sets and other people call the same glyph. A typed word
+ * maps to name fragments; an icon whose kebab name contains a fragment is found.
  */
-const SYNONYMS: Record<string, readonly string[]> = {
+export const ALIASES: Readonly<Record<string, readonly string[]>> = {
+  account: ["user"],
   add: ["plus"],
-  back: ["arrow-left", "chevron-left"],
-  chat: ["message"],
+  attach: ["paperclip"],
+  bin: ["trash"],
+  bolt: ["lightning"],
+  bot: ["robot"],
+  building: ["buildings"],
+  call: ["phone"],
+  cancel: ["cross"],
+  chip: ["cpu"],
+  cli: ["terminal"],
   close: ["cross"],
-  collapse: ["chevron-up", "fullscreen-close"],
-  dark: ["moon"],
-  date: ["calendar"],
+  cog: ["settings-gear"],
+  console: ["terminal"],
+  db: ["database"],
   delete: ["trash"],
-  download: ["download"],
-  edit: ["pen", "pencil"],
-  error: ["cross-circle", "warning"],
-  expand: ["chevron-down", "fullscreen"],
+  directory: ["folder"],
+  dismiss: ["cross"],
+  duplicate: ["copy"],
+  edit: ["pencil", "pen"],
+  ellipsis: ["more-horizontal", "more-vertical"],
+  exit: ["logout"],
+  find: ["magnifying-glass"],
+  flash: ["lightning"],
+  funnel: ["filter"],
+  gear: ["settings-gear"],
+  hamburger: ["menu"],
+  hashtag: ["hash"],
+  house: ["home"],
+  info: ["information"],
+  kebab: ["more-vertical"],
+  login: ["sign-in"],
+  mail: ["envelope", "email"],
+  meatballs: ["more-horizontal"],
+  mic: ["microphone"],
+  monitor: ["display", "device-desktop"],
+  padlock: ["lock"],
+  percent: ["percentage"],
+  person: ["user"],
+  plugin: ["puzzle"],
+  pointer: ["cursor"],
+  profile: ["user"],
+  reload: ["refresh"],
+  repo: ["repositories"],
+  search: ["magnifying-glass"],
+  send: ["paper-airplane"],
+  server: ["servers"],
+  shell: ["terminal"],
+  signout: ["logout"],
+  spinner: ["loader"],
+  sync: ["refresh"],
+  team: ["users"],
+  tick: ["check"],
+  timer: ["stopwatch"],
+  undo: ["rotate-counter-clockwise"],
+  redo: ["rotate-clockwise"],
+  x: ["cross"],
+  zoom: ["magnifying-glass-plus", "magnifying-glass-minus"],
+};
+
+/** Keywords: related ideas rather than other names. They rank below aliases. */
+export const KEYWORDS: Readonly<Record<string, readonly string[]>> = {
+  ai: ["sparkles", "robot", "brain", "agent"],
+  alert: ["warning", "bell"],
+  audio: ["speaker", "music", "microphone"],
+  back: ["arrow-left", "chevron-left", "skip-back"],
+  basket: ["cart"],
+  card: ["credit-card"],
+  chat: ["message"],
+  collapse: ["fullscreen-close", "chevron-up"],
+  colour: ["droplet", "blend-mode", "prism"],
+  color: ["droplet", "blend-mode", "prism"],
+  comment: ["message"],
+  company: ["buildings", "briefcase"],
+  dark: ["moon"],
+  dashboard: ["layout", "gauge"],
+  date: ["calendar"],
+  debug: ["bug"],
+  docs: ["book-open", "file-text"],
+  document: ["file", "notes"],
+  done: ["check"],
+  error: ["warning", "cross-circle"],
+  expand: ["fullscreen", "chevron-down"],
+  experiment: ["beaker-flask"],
+  export: ["download", "share"],
+  favourite: ["star", "heart"],
+  favorite: ["star", "heart"],
+  graph: ["chart"],
+  help: ["question", "lifebuoy"],
   hidden: ["eye-off"],
-  home: ["home"],
+  hide: ["eye-off"],
+  history: ["clock-rewind"],
+  integration: ["puzzle", "webhook"],
+  internet: ["globe"],
+  keyboard: ["command", "option", "shift"],
+  label: ["tag"],
+  language: ["globe"],
   light: ["sun"],
   like: ["heart", "thumb-up"],
   loading: ["loader", "refresh"],
-  mail: ["email", "envelope"],
-  next: ["arrow-right", "chevron-right"],
+  magic: ["sparkles"],
+  map: ["location", "pin", "compass"],
+  maximize: ["fullscreen"],
+  minimize: ["fullscreen-close"],
+  money: ["dollar", "coins"],
+  move: ["arrow-move"],
+  mute: ["speaker-off", "microphone-off"],
+  next: ["arrow-right", "chevron-right", "skip-forward"],
   notification: ["bell"],
-  password: ["key", "lock"],
-  profile: ["user"],
-  remove: ["trash", "minus"],
-  save: ["floppy"],
-  search: ["magnifying-glass"],
-  settings: ["settings-gear", "settings-slider"],
+  open: ["external"],
+  password: ["key", "lock", "user-passkey"],
+  paste: ["clipboard"],
+  payment: ["credit-card", "invoice"],
+  performance: ["gauge", "stopwatch-fast"],
+  photo: ["image", "camera"],
+  previous: ["arrow-left", "chevron-left", "skip-back"],
+  protect: ["shield"],
+  rating: ["star"],
+  reminder: ["bell"],
+  report: ["flag"],
+  save: ["floppy-disk", "bookmark"],
+  schedule: ["calendar"],
+  security: ["shield", "lock", "fingerprint"],
+  shop: ["store", "cart"],
+  shortcut: ["command"],
+  show: ["eye"],
+  sound: ["speaker"],
+  stats: ["chart", "analytics"],
   success: ["check"],
+  support: ["lifebuoy", "headset"],
+  test: ["beaker-flask"],
   theme: ["sun", "moon"],
   time: ["clock"],
-  upload: ["upload"],
+  tool: ["wrench"],
+  trend: ["chart-trending"],
+  url: ["link"],
+  view: ["eye", "preview"],
   visible: ["eye"],
+  volume: ["speaker-volume"],
+  world: ["globe"],
 };
 
-/** Names matching every word of `query` (and, unless "all", the category), in input order. */
-export function searchIcons(
-  names: readonly string[],
-  query: string,
-  category: CategoryId | "all",
-): string[] {
-  const words = query
-    .toLowerCase()
-    .split(/[\s,]+/u)
-    .filter(Boolean);
+function wordsMatching(table: Readonly<Record<string, readonly string[]>>, slug: string): string[] {
+  return Object.entries(table)
+    .filter(([, fragments]) => fragments.some((fragment) => slug.includes(fragment)))
+    .map(([word]) => word)
+    .sort();
+}
 
-  return names.filter((name) => {
-    if (category !== "all" && categoryOf(name) !== category) return false;
+/** The words that find an icon without being part of its name, for the detail panel. */
+export function wordsFor(name: string): { aliases: string[]; keywords: string[] } {
+  const slug = kebab(name);
+  return { aliases: wordsMatching(ALIASES, slug), keywords: wordsMatching(KEYWORDS, slug) };
+}
+
+// ── search ──────────────────────────────────────────────────────────────────
+
+export interface CatalogEntry {
+  name: string;
+  slug: string;
+  /** The slug with hyphens removed, for queries typed without them. */
+  compact: string;
+  tokens: readonly string[];
+  category: CategoryId;
+  drawing: DrawingKind;
+  /** Package order, the tiebreak that keeps results stable. */
+  index: number;
+}
+
+export function buildCatalog(
+  icons: readonly { name: string; drawing: DrawingKind }[],
+): CatalogEntry[] {
+  return icons.map(({ name, drawing }, index) => {
     const slug = kebab(name);
-    const compact = slug.replaceAll("-", "");
-    return words.every((word) => {
-      const bare = word.replaceAll("-", "");
-      if (slug.includes(word) || compact.includes(bare)) return true;
-      return (SYNONYMS[word] ?? []).some((fragment) => slug.includes(fragment));
-    });
+    return {
+      name,
+      slug,
+      compact: slug.replaceAll("-", ""),
+      tokens: slug.split("-"),
+      category: categoryOf(name),
+      drawing,
+      index,
+    };
   });
 }
 
-// ── what a click copies ─────────────────────────────────────────────────────
-
-export interface IconStyle {
-  /** px. 16 is the package default. */
-  size: number;
-  /** Outline thickening in the glyph's 16-unit space; 0 leaves the Geist drawing as shipped. */
-  weight: number;
-  tone: ToneId;
+/** Optimal string alignment distance: Levenshtein plus adjacent transpositions, capped. */
+function distance(a: string, b: string, cap: number): number {
+  if (Math.abs(a.length - b.length) > cap) return cap + 1;
+  const rows: number[][] = Array.from({ length: a.length + 1 }, (_, i) =>
+    Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)),
+  );
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      const row = rows[i] as number[];
+      const up = rows[i - 1] as number[];
+      let best = Math.min(
+        (up[j] as number) + 1,
+        (row[j - 1] as number) + 1,
+        (up[j - 1] as number) + cost,
+      );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        best = Math.min(best, ((rows[i - 2] as number[])[j - 2] as number) + 1);
+      }
+      row[j] = best;
+    }
+  }
+  return (rows[a.length] as number[])[b.length] as number;
 }
 
-export type ToneId = "inherit" | "muted" | "primary" | "success" | "warning" | "danger";
+/** In-order characters of `needle` in `haystack`, scored 0–1 by how tightly they sit; -1 if absent or loose. */
+function subsequence(haystack: string, needle: string): number {
+  let at = -1;
+  let first = -1;
+  for (const char of needle) {
+    at = haystack.indexOf(char, at + 1);
+    if (at === -1) return -1;
+    if (first === -1) first = at;
+  }
+  const spread = at - first + 1;
+  // "arwup" spans 7 of "arrowup"; a needle smeared across a long name is noise.
+  if (spread > needle.length + 3) return -1;
+  return needle.length / spread;
+}
 
-/** Semantic text classes, so a copied snippet follows the theme instead of freezing a colour. */
-export const TONES: readonly { id: ToneId; label: string; className: string | null }[] = [
-  { id: "inherit", label: "Inherit", className: null },
-  { id: "muted", label: "Muted", className: "text-muted-foreground" },
-  { id: "primary", label: "Primary", className: "text-primary" },
-  { id: "success", label: "Success", className: "text-success-strong" },
-  { id: "warning", label: "Warning", className: "text-warning-strong" },
-  { id: "danger", label: "Danger", className: "text-destructive-strong" },
-];
+/** Fragments a word reaches through a table, by how it reached them. */
+interface TableReach {
+  exact: readonly string[];
+  prefix: readonly string[];
+  typo: readonly string[];
+}
 
-export const DEFAULT_SIZE = 16;
+function reach(table: Readonly<Record<string, readonly string[]>>, word: string): TableReach {
+  const keys = Object.keys(table);
+  const pick = (match: (key: string) => boolean) =>
+    keys.filter(match).flatMap((key) => table[key] ?? []);
+  return {
+    exact: table[word] ?? [],
+    prefix: word.length >= 3 ? pick((key) => key !== word && key.startsWith(word)) : [],
+    typo: word.length >= 4 ? pick((key) => key !== word && distance(key, word, 1) <= 1) : [],
+  };
+}
 
-export function importSnippet(name: string): string {
-  return `import { ${name} } from "@nebutra/icons";`;
+const within = (slug: string, fragments: readonly string[]) =>
+  fragments.some((fragment) => slug.includes(fragment));
+
+/**
+ * Everything about a query word that does not depend on the icon, worked out
+ * once per search rather than once per icon: which table fragments it reaches
+ * and which name words it is one typo away from. Per icon, what is left is
+ * substring checks.
+ */
+interface PreparedWord {
+  word: string;
+  bare: string;
+  alias: TableReach;
+  keyword: TableReach;
+  typoTokens: ReadonlySet<string>;
+}
+
+const VOCABULARY = new WeakMap<readonly CatalogEntry[], readonly string[]>();
+
+function vocabulary(catalog: readonly CatalogEntry[]): readonly string[] {
+  let tokens = VOCABULARY.get(catalog);
+  if (!tokens) {
+    tokens = [...new Set(catalog.flatMap((entry) => entry.tokens))];
+    VOCABULARY.set(catalog, tokens);
+  }
+  return tokens;
+}
+
+function prepare(word: string, tokens: readonly string[]): PreparedWord {
+  const bare = word.replaceAll("-", "");
+  return {
+    word,
+    bare,
+    alias: reach(ALIASES, word),
+    keyword: reach(KEYWORDS, word),
+    typoTokens: new Set(
+      bare.length >= 4
+        ? tokens.filter((token) => token !== bare && distance(token, bare, 1) <= 1)
+        : [],
+    ),
+  };
 }
 
 /**
- * The JSX element, with only the props that differ from the defaults. Weight is
- * an SVG stroke laid over the filled Geist glyph: `stroke="currentColor"` plus
- * `strokeWidth` thickens the drawing outward, which is why both appear together.
+ * One query word against one icon. Tiers, highest first, so a weaker kind of
+ * match never beats a stronger one:
+ *
+ *   10  a whole word of the name ("up" in ArrowUp)
+ *    9  an alias ("close" for Cross)
+ *    8  the start of a word of the name ("chev" in ChevronDown)
+ *    7  anywhere in the name ("rowu" in ArrowUp)
+ *    6  the start of an alias
+ *    5  a keyword ("success" for Check); 4 for its start
+ *    3  one typo in a word of the name; 2.5 in an alias or keyword
+ *  1–2  a tight subsequence of the name ("arwup" in ArrowUp)
  */
-export function jsxSnippet(name: string, style: IconStyle): string {
-  const props: string[] = [];
-  if (style.size !== DEFAULT_SIZE) props.push(`size={${style.size}}`);
-  if (style.weight > 0) props.push('stroke="currentColor"', `strokeWidth={${style.weight}}`);
-  const className = TONES.find((tone) => tone.id === style.tone)?.className;
-  if (className) props.push(`className="${className}"`);
-  return props.length === 0 ? `<${name} />` : `<${name} ${props.join(" ")} />`;
+function wordScore(entry: CatalogEntry, prepared: PreparedWord): number {
+  const { word, bare, alias, keyword } = prepared;
+  if (!bare) return 0;
+  if (entry.tokens.includes(word) || entry.compact === bare) return 10;
+  if (within(entry.slug, alias.exact)) return 9;
+  if (entry.tokens.some((token) => token.startsWith(word))) return 8;
+  if (entry.slug.includes(word) || entry.compact.includes(bare)) return 7;
+  if (within(entry.slug, alias.prefix)) return 6;
+  if (within(entry.slug, keyword.exact)) return 5;
+  if (within(entry.slug, keyword.prefix)) return 4;
+  if (entry.tokens.some((token) => prepared.typoTokens.has(token))) return 3;
+  if (within(entry.slug, alias.typo) || within(entry.slug, keyword.typo)) return 2.5;
+  if (bare.length >= 3) {
+    const tight = subsequence(entry.compact, bare);
+    if (tight >= 0) return 1 + tight;
+  }
+  return -1;
+}
+
+/** Words of a query: lower-cased, split on spaces and commas, stripped of punctuation. */
+function wordsOf(query: string): string[] {
+  return query
+    .toLowerCase()
+    .split(/[\s,]+/u)
+    .map((word) => word.replace(/[^a-z0-9-]/gu, ""))
+    .filter(Boolean);
+}
+
+/** -1 when any word misses; otherwise the summed tiers, nudged towards the shorter name. */
+function matchScore(entry: CatalogEntry, words: readonly PreparedWord[], joined: string): number {
+  let total = 0;
+  for (const word of words) {
+    const score = wordScore(entry, word);
+    if (score < 0) return -1;
+    total += score;
+  }
+  const exact = joined === entry.compact ? 2 : 0;
+  // Under one point, so length breaks ties inside a tier and never jumps one.
+  return total + exact + 1 / (1 + entry.compact.length);
+}
+
+export interface Filters {
+  category: CategoryId | "all";
+  drawing: DrawingKind | "all";
+}
+
+export interface SearchResult {
+  results: CatalogEntry[];
+  /** Per category under the query and the drawing filter (not the category filter). */
+  categories: Record<CategoryId | "all", number>;
+  /** Per drawing under the query and the category filter (not the drawing filter). */
+  drawings: Record<DrawingKind | "all", number>;
 }
 
 /**
- * Serialised `<svg>` (from `outerHTML`) → something worth pasting: no React
- * accessibility hint, no classes or inline styles that only mean something on
- * this page, one element per line, empty paths self-closed.
+ * Ranked results plus facet counts. Each facet is counted with every filter
+ * except its own, so a count says what choosing that option would show.
  */
-export function tidySvg(markup: string): string {
-  return markup
-    .replace(/\s(?:aria-hidden|class|style)="[^"]*"/gu, "")
-    .replace(
-      /<(path|circle|rect|g|defs|clipPath|mask|ellipse|line|polygon|polyline)\b([^>]*)><\/\1>/gu,
-      "<$1$2 />",
-    )
-    .replace(/>(?=<)/gu, ">\n")
-    .replace(/^(<(?!\/|svg)[^\n]*)$/gmu, "  $1");
+export function searchCatalog(
+  catalog: readonly CatalogEntry[],
+  query: string,
+  filters: Filters,
+): SearchResult {
+  const tokens = vocabulary(catalog);
+  const words = wordsOf(query).map((word) => prepare(word, tokens));
+  const joined = words.map((word) => word.bare).join("");
+  const scored: { entry: CatalogEntry; score: number }[] = [];
+  for (const entry of catalog) {
+    const score = words.length === 0 ? 0 : matchScore(entry, words, joined);
+    if (score >= 0) scored.push({ entry, score });
+  }
+  if (words.length > 0) {
+    scored.sort((a, b) => b.score - a.score || a.entry.index - b.entry.index);
+  }
+
+  const categories = { all: 0 } as Record<CategoryId | "all", number>;
+  for (const category of CATEGORIES) categories[category.id] = 0;
+  const drawings = { all: 0, fill: 0, stroke: 0, color: 0 } as Record<DrawingKind | "all", number>;
+  const results: CatalogEntry[] = [];
+
+  for (const { entry } of scored) {
+    const inCategory = filters.category === "all" || entry.category === filters.category;
+    const inDrawing = filters.drawing === "all" || entry.drawing === filters.drawing;
+    if (inDrawing) {
+      categories[entry.category] += 1;
+      categories.all += 1;
+    }
+    if (inCategory) {
+      drawings[entry.drawing] += 1;
+      drawings.all += 1;
+    }
+    if (inCategory && inDrawing) results.push(entry);
+  }
+
+  return { results, categories, drawings };
 }

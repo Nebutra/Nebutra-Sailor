@@ -1,7 +1,8 @@
 "use client";
 
 import { Calendar as CalendarIcon } from "@nebutra/icons";
-import { format, isValid, parse } from "date-fns";
+import { useProvidedLocale, useUiLabels } from "@nebutra/ui/config";
+import { type Locale as DateFnsLocale, format, isValid, parse } from "date-fns";
 import * as React from "react";
 import type { DayPickerProps } from "react-day-picker";
 import { type InputSize, inputTokens } from "../tokens/components/input";
@@ -27,6 +28,11 @@ export function parseIsoDate(value: string | undefined | null): Date | undefined
 /** Format a date as the ISO `yyyy-MM-dd` wire value. */
 export function toIsoDate(date: Date): string {
   return format(date, ISO_DATE_FORMAT);
+}
+
+/** A react-day-picker locale may be partial; date-fns can only name months with a whole one. */
+function isDateFnsLocale(locale: Partial<DateFnsLocale> | undefined): locale is DateFnsLocale {
+  return Boolean(locale?.localize && locale.formatLong && locale.match);
 }
 
 type DatePickerCssVars = React.CSSProperties & Record<string, string | number | undefined>;
@@ -124,11 +130,15 @@ export interface DatePickerProps extends CalendarPassthrough, FieldPassthrough {
   max?: string;
   /**
    * How the value is rendered and parsed in the field, as a date-fns format string.
-   * Callers still receive `yyyy-MM-dd`.
+   * Callers still receive `yyyy-MM-dd`. Month and weekday names in the format (`PPP`, `MMM`)
+   * follow `locale`, then the `ConfigProvider` locale.
    * @default "yyyy-MM-dd"
    */
   displayFormat?: string;
-  /** Accessible name for the calendar button. */
+  /**
+   * Accessible name for the calendar button.
+   * @default the locale's `datePicker.openCalendar` ("Open calendar")
+   */
   triggerLabel?: string;
   /** Applied to the text field. */
   className?: string;
@@ -166,11 +176,11 @@ function DatePicker({
   min,
   max,
   displayFormat = ISO_DATE_FORMAT,
-  triggerLabel = "Open calendar",
+  triggerLabel: triggerLabelProp,
   className,
   fieldClassName,
   wrapperClassName,
-  locale,
+  locale: localeProp,
   weekStartsOn,
   numberOfMonths,
   fixedWeeks,
@@ -178,6 +188,11 @@ function DatePicker({
   dir,
   ...fieldProps
 }: DatePickerProps) {
+  const labels = useUiLabels("datePicker");
+  const providedLocale = useProvidedLocale();
+  const triggerLabel = triggerLabelProp ?? labels.openCalendar;
+  const locale = localeProp ?? providedLocale?.dateLocale;
+  const formatOptions = isDateFnsLocale(locale) ? { locale } : {};
   const isControlled = value !== undefined;
   const generatedId = React.useId();
   const fieldId = id ?? generatedId;
@@ -193,7 +208,8 @@ function DatePicker({
   const [draft, setDraft] = React.useState<string | null>(null);
   const [open, setOpen] = React.useState(false);
 
-  const displayValue = draft ?? (selected ? format(selected, displayFormat) : (currentValue ?? ""));
+  const displayValue =
+    draft ?? (selected ? format(selected, displayFormat, formatOptions) : (currentValue ?? ""));
 
   const descriptionId = description ? `${fieldId}-description` : undefined;
   const errorId = typeof error === "string" ? `${fieldId}-error` : undefined;
@@ -204,7 +220,7 @@ function DatePicker({
     const iso = toIsoDate(date);
     return Boolean((minDate && iso < toIsoDate(minDate)) || (maxDate && iso > toIsoDate(maxDate)));
   };
-  const draftDate = draft ? parse(draft, displayFormat, new Date()) : undefined;
+  const draftDate = draft ? parse(draft, displayFormat, new Date(), formatOptions) : undefined;
   const draftOutOfRange = Boolean(draftDate && isValid(draftDate) && isOutOfRange(draftDate));
 
   const commit = React.useCallback(
@@ -224,7 +240,7 @@ function DatePicker({
       return;
     }
 
-    const parsed = parse(text, displayFormat, new Date());
+    const parsed = parse(text, displayFormat, new Date(), formatOptions);
     if (isValid(parsed) && !isOutOfRange(parsed)) commit(toIsoDate(parsed));
   };
 

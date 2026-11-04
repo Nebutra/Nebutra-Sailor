@@ -32,6 +32,7 @@
  */
 
 import { CloudUpload } from "@nebutra/icons";
+import { formatLabel, useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 import { cn } from "../utils/cn";
 import { Progress } from "./progress";
@@ -82,7 +83,7 @@ export interface DropzoneProps {
   progress?: number | null;
   /**
    * Accessible label for the progress bar.
-   * @default "Upload progress"
+   * @default the locale's `dropzone.progress` ("Upload progress")
    */
   progressLabel?: string;
   /** External error to show (e.g. an upload failure). */
@@ -175,7 +176,7 @@ export function Dropzone({
   label,
   description,
   progress,
-  progressLabel = "Upload progress",
+  progressLabel: progressLabelProp,
   error,
   children,
   size = "md",
@@ -185,6 +186,8 @@ export function Dropzone({
   inputProps,
   messages,
 }: DropzoneProps) {
+  const labels = useUiLabels("dropzone");
+  const progressLabel = progressLabelProp ?? labels.progress;
   const generatedId = React.useId();
   const inputId = id ?? generatedId;
   const descriptionId = `${inputId}-description`;
@@ -199,11 +202,17 @@ export function Dropzone({
     (reason: DropzoneRejectionReason, file: File): string => {
       const custom = messages?.[reason];
       if (custom) return custom(file);
-      if (reason === "type") return `${file.name} is not an accepted file type.`;
-      if (reason === "size") return `${file.name} is larger than ${formatBytes(maxSize ?? 0)}.`;
-      return `${file.name} was not added: at most ${maxFiles ?? 1} file${(maxFiles ?? 1) === 1 ? "" : "s"}.`;
+      const name = file.name;
+      if (reason === "type") return formatLabel(labels.rejectedType, { name });
+      if (reason === "size") {
+        return formatLabel(labels.rejectedSize, { name, size: formatBytes(maxSize ?? 0) });
+      }
+      const count = maxFiles ?? 1;
+      return count === 1
+        ? formatLabel(labels.rejectedCountOne, { name })
+        : formatLabel(labels.rejectedCount, { name, count });
     },
-    [messages, maxSize, maxFiles],
+    [labels, messages, maxSize, maxFiles],
   );
 
   const handleFiles = React.useCallback(
@@ -228,13 +237,13 @@ export function Dropzone({
           tone: "info",
           text:
             accepted.length === 1
-              ? `${accepted[0]?.name} selected.`
-              : `${accepted.length} files selected.`,
+              ? formatLabel(labels.selectedFile, { name: accepted[0]?.name ?? "" })
+              : formatLabel(labels.selectedFiles, { count: accepted.length }),
         });
       }
       if (accepted.length > 0) onFiles(accepted);
     },
-    [accept, disabled, maxFiles, maxSize, messageFor, multiple, onFiles, onReject],
+    [accept, disabled, labels, maxFiles, maxSize, messageFor, multiple, onFiles, onReject],
   );
 
   function resetDrag() {
@@ -251,7 +260,7 @@ export function Dropzone({
     .filter(Boolean)
     .join(" ");
 
-  const defaultLabel = multiple ? "Drop files here or browse" : "Drop a file here or browse";
+  const defaultLabel = multiple ? labels.dropFiles : labels.dropFile;
 
   return (
     <div className={cn("flex w-full flex-col gap-2", className)}>

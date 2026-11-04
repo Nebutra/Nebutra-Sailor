@@ -1,0 +1,241 @@
+{
+  "format": "nebutra.token-exports",
+  "version": 1,
+  "languages": [
+    {
+      "id": "factory",
+      "name": "Nebutra Factory",
+      "defaultMode": "dark"
+    },
+    {
+      "id": "cosmos",
+      "name": "Cosmos",
+      "defaultMode": "light"
+    },
+    {
+      "id": "gsap",
+      "name": "GSAP",
+      "defaultMode": "dark"
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "defaultMode": "dark"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "defaultMode": "light"
+    },
+    {
+      "id": "raycast",
+      "name": "Raycast",
+      "defaultMode": "dark"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "defaultMode": "light"
+    },
+    {
+      "id": "vanta",
+      "name": "Vanta",
+      "defaultMode": "light"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "defaultMode": "light"
+    }
+  ],
+  "formats": [
+    {
+      "id": "dtcg",
+      "label": "W3C DTCG",
+      "description": "Design Tokens Community Group format 2025.10. Both modes come as a resolver document.",
+      "mime": "application/json"
+    },
+    {
+      "id": "figma",
+      "label": "Figma Variables",
+      "description": "Collections, modes and aliases for a Figma plugin to import.",
+      "mime": "application/json"
+    },
+    {
+      "id": "tailwind",
+      "label": "Tailwind v4",
+      "description": "An @theme stylesheet to import after tailwindcss.",
+      "mime": "text/css"
+    },
+    {
+      "id": "css",
+      "label": "CSS variables",
+      "description": "Plain custom properties on :root and .dark.",
+      "mime": "text/css"
+    }
+  ],
+  "files": [
+    {
+      "path": "/tokens/export/factory.figma.json",
+      "language": "factory",
+      "format": "figma",
+      "mode": "both"
+    },
+    {
+      "path": "/tokens/export/factory.light.figma.json",
+      "language": "factory",
+      "format": "figma",
+      "mode": "light"
+    },
+    {
+      "path": "/tokens/export/factory.dark.figma.json",
+      "language": "factory",
+      "format": "figma",
+      "mode": "dark"
+    },
+    {
+      "path": "/tokens/export/cosmos.figma.json",
+      "language": "cosmos",
+      "format": "figma",
+      "mode": "both"
+    },
+    {
+      "path": "/tokens/export/cosmos.light.figma.json",
+      "language": "cosmos",
+      "format": "figma",
+      "mode": "light"
+    },
+    {
+      "path": "/tokens/export/cosmos.dark.figma.json",
+      "language": "cosmos",
+      "format": "figma",
+      "mode": "dark"
+    },
+    {
+      "path": "/tokens/export/gsap.figma.json",
+      "language": "gsap",
+      "format": "figma",
+      "mode": "both"
+    },
+    {
+      "path": "/tokens/export/gsap.light.figma.json",
+      "language": "gsap",
+      "format": "figma",
+      "mode": "light"
+    },
+    {
+      "path": "/tokens/export/gsap.dark.figma.json",
+      "language": "gsap",
+      "format": "figma",
+      "mode": "dark"
+    },
+    {
+      "path": "/tokens/export/linear.figma.json",
+      "language": "linear",
+      "format": "figma",
+      "mode": "both"
+    },
+    {
+      "path": "/tokens/export/linear.light.figma.json",
+      "language": "linear",
+      "format": "figma",
+      "mode": "light"
+    },
+    {
+      "path": "/tokens/export/linear.dark.figma.json",
+      "language": "linear",
+      "format": "figma",
+      "mode": "dark"
+    },
+    {
+      "path": "/tokens/export/notion.figma.json",
+      "language": "notion",
+      "format": "figma",
+      "mode": "both"
+    },
+    {
+      "path": "/tokens/export/notion.light.figma.json",
+      "language": "notion",
+      "format": "figma",
+      "mode": "light"
+    },
+    {
+      "path": "/tokens/export/notion.dark.figma.json",
+      "language": "notion",
+      "format": "figma",
+      "mode": "dark"
+    },
+    {
+      "path": "/tokens/export/raycast.figma.json",
+      "language": "raycast",
+      "format": "figma",
+      "mode": "both"
+    },
+    {
+      "path": "/tokens/export/raycast.light.figma.json",
+      "language": "raycast",
+      "format": "figma",
+      "mode": "light"
+    },
+    {
+      "path": "/tokens/export/raycast.dark.figma.json",
+      "language": "raycast",
+      "format": "figma",
+      "mode": "dark"
+    },
+    {
+      "path": "/tokens/export/stripe.figma.json",
+      "language": "stripe",
+      "format": "figma",
+      "mode": "both"
+    },
+    {
+      "path": "/tokens/export/stripe.light.figma.json",
+      "language": "stripe",
+      "format": "figma",
+      "mode": "light"
+    },
+    {
+      "path": "/tokens/export/stripe.dark.figma.json",
+      "language": "stripe",
+      "format": "figma",
+      "mode": "dark"
+    },
+    {
+      "path": "/tokens/export/vanta.figma.json",
+      "language": "vanta",
+      "format": "figma",
+      "mode": "both"
+    },
+    {
+      "path": "/tokens/export/vanta.light.figma.json",
+      "language": "vanta",
+      "format": "figma",
+      "mode": "light"
+    },
+    {
+      "path": "/tokens/export/vanta.dark.figma.json",
+      "language": "vanta",
+      "format": "figma",
+      "mode": "dark"
+    },
+    {
+      "path": "/tokens/export/vercel.figma.json",
+      "language": "vercel",
+      "format": "figma",
+      "mode": "both"
+    },
+    {
+      "path": "/tokens/export/vercel.light.figma.json",
+      "language": "vercel",
+      "format": "figma",
+      "mode": "light"
+    },
+    {
+      "path": "/tokens/export/vercel.dark.figma.json",
+      "language": "vercel",
+      "format": "figma",
+      "mode": "dark"
+    }
+  ]
+}

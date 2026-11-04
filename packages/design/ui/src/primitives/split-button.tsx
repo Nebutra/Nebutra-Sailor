@@ -245,12 +245,13 @@ function SplitButtonRoot({
         </DropdownMenuTrigger>
       </div>
 
+      {/* Portalled outside the root div, so the panel and its items need the variables too. */}
       <DropdownMenuContent
         align={placement.align}
         className={cn("min-w-[var(--split-button-menu-min-width)] p-1", menuClassName)}
         side={placement.side}
         sideOffset={6}
-        style={{ width: menuWidth, ...menuStyle }}
+        style={{ ...splitVars, width: menuWidth, ...menuStyle }}
         {...contentProps}
       >
         {menuItems}

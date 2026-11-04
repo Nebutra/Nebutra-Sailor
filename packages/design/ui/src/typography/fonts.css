@@ -24,10 +24,9 @@
   --font-primary: var(--font-sans);
 
   /* CJK — appended as a fallback on the rules below (see the note there). The
-     token already leads with the self-hosted face; the system families repeat
-     here so this alias still degrades on its own. */
-  --font-cjk:
-    var(--font-cn), "MiSans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+     token carries the whole stack, self-hosted face first and the system
+     families after it; without the tokens loaded this degrades to sans-serif. */
+  --font-cjk: var(--font-cn, sans-serif);
 
   /* Not a token: no Nebutra surface uses a serif, this exists for shadcn parity. */
   --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
@@ -50,4 +49,48 @@
 /* Enable case-sensitive forms for all-caps text */
 .case-sensitive {
   font-feature-settings: "case" 1;
+}
+
+/* ============================================
+   CJK — tracking and heading leading
+   ============================================ */
+
+/* base.css sets CJK headings solid (letter-spacing 0, line-height 1.35), but
+   in @layer base, under the tracking and leading utilities nearly every
+   heading carries — so a Chinese h1 kept the Latin curve (-0.04em, 1.15) and
+   its Han glyphs touched. This sheet is unlayered, so these win over any
+   utility, including breakpoint variants (matched on the class text).
+
+   Matched on the element's OWN language, not an ancestor's: a lang="en" run
+   inside a Chinese page — the italic "Design" wordmark, a product name — does
+   not match and keeps its tracking. Leading is reset on headings only; body
+   leading is base.css's. */
+:is([class*="tracking-display"], [class*="tracking-heading"], [class*="tracking-tight"]):is(
+    :lang(zh),
+    :lang(ja),
+    :lang(ko)
+  ) {
+  letter-spacing: 0;
+}
+
+:is(h1, h2, h3, h4, h5, h6):is(
+    [class*="leading-heading"],
+    [class*="leading-display"],
+    [class*="leading-tight"]
+  ):is(:lang(zh), :lang(ja), :lang(ko)) {
+  line-height: 1.35;
+}
+
+/* Han text may break between any two characters, so a heading splits a word
+   (每一 / 款) and a paragraph leaves one character and a full stop on its
+   last line. Balance headings and let paragraphs avoid the orphan; browsers
+   without it simply wrap as before. The longhand, not `text-wrap`: the
+   shorthand also sets text-wrap-mode, and from this unlayered sheet it would
+   undo `whitespace-nowrap` and `truncate`. */
+:where(h1, h2, h3):is(:lang(zh), :lang(ja), :lang(ko)) {
+  text-wrap-style: balance;
+}
+
+:where(p):is(:lang(zh), :lang(ja), :lang(ko)) {
+  text-wrap-style: pretty;
 }

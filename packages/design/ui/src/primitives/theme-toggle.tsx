@@ -1,12 +1,12 @@
 "use client";
 
+import { useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 import { useReducedMotion } from "../hooks/use-reduced-motion";
 import { motion } from "../shared/animation/motion";
 import { type ThemeToggleSize, themeToggleTokens } from "../tokens/components/theme-toggle";
 import { cn } from "../utils/cn";
 import { asPlainStyle } from "../utils/primitive-props";
-import { useUiLabels } from "./ui-labels";
 
 type MotionButtonProps = React.ComponentProps<typeof motion.button>;
 type MotionStyle = NonNullable<MotionButtonProps["style"]>;

@@ -1,3 +1,4 @@
+import { ConfigProvider, zhCN } from "@nebutra/ui/config";
 import type { Meta, StoryObj } from "@storybook/react";
 import { StatusDot } from "./status-dot";
 
@@ -37,5 +38,21 @@ export const AllStates: Story = {
       <StatusDot state="CANCELED" label titlePrefix="Staging deployment" />
       <StatusDot state="DELETED" label titlePrefix="Old deployment" />
     </div>
+  ),
+};
+
+/** State names and hover sentences come from the `statusDot` labels, so they follow the locale. */
+export const SimplifiedChinese: Story = {
+  render: () => (
+    <ConfigProvider locale={zhCN}>
+      <div className="grid gap-3">
+        <StatusDot state="QUEUED" label />
+        <StatusDot state="BUILDING" label />
+        <StatusDot state="READY" label titlePrefix="生产环境" />
+        <StatusDot state="ERROR" label titlePrefix="acme-analytics" />
+        <StatusDot state="CANCELED" label />
+        <StatusDot state="DELETED" label />
+      </div>
+    </ConfigProvider>
   ),
 };

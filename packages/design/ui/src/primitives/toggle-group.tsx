@@ -1,5 +1,6 @@
 "use client";
 
+import { useDirection } from "@base-ui/react/direction-provider";
 import type { VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { cn } from "../utils/cn";
@@ -199,6 +200,8 @@ const ToggleGroupItem = ({
   // arrow keys moving *and selecting* the focused item. A "multiple" group is
   // a row of independent toggle buttons (checkbox semantics), each its own
   // tab stop, so it opts out entirely.
+  // A provider direction (ConfigProvider) applies where no dir attribute is set.
+  const contextDirection = useDirection();
   function handleItemKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
     props.onKeyDown?.(event);
     if (context.type !== "single" || event.defaultPrevented) return;
@@ -221,7 +224,7 @@ const ToggleGroupItem = ({
     };
 
     // Left and Right follow the reading direction; Up and Down always mean previous and next.
-    const rtl = readElementDirection(event.currentTarget) === "rtl";
+    const rtl = readElementDirection(event.currentTarget, contextDirection) === "rtl";
     const key =
       rtl && (event.key === "ArrowLeft" || event.key === "ArrowRight")
         ? event.key === "ArrowLeft"

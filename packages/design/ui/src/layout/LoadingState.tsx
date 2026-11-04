@@ -1,11 +1,15 @@
 "use client";
 
+import { useUiLabels } from "@nebutra/ui/config";
 import { usePendingVisible } from "../hooks/use-pending-visible";
 import { Spinner } from "../primitives/spinner";
 import { cn } from "../utils";
 
 export interface LoadingStateProps {
-  /** Message shown below the spinner and used as its accessible status label. */
+  /**
+   * Message shown below the spinner and used as its accessible status label. Without one the
+   * spinner is named by the locale's `common.loading` ("Loading").
+   */
   message?: string;
   /**
    * Spinner size within the centered loading region.
@@ -37,6 +41,7 @@ const spinnerSize = {
  * ```
  */
 export function LoadingState({ message, size = "large" }: LoadingStateProps) {
+  const labels = useUiLabels("common");
   const visible = usePendingVisible(true);
   return (
     <div
@@ -46,7 +51,12 @@ export function LoadingState({ message, size = "large" }: LoadingStateProps) {
       )}
     >
       {/* The block already waits out the pending delay, so the spinner paints at once. */}
-      <Spinner immediate size={spinnerSize[size]} tone="foreground" label={message ?? "Loading"} />
+      <Spinner
+        immediate
+        size={spinnerSize[size]}
+        tone="foreground"
+        label={message ?? labels.loading}
+      />
       {message && <p className="mt-3 text-sm text-muted-foreground">{message}</p>}
     </div>
   );

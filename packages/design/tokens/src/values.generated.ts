@@ -228,7 +228,7 @@ export const TOKEN_VALUES = {
   "--focus-ring": { light: "0 0 0 2px hsl(var(--ring) / 0.4)" },
   "--font-cn": {
     light:
-      'var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC", "Microsoft YaHei", sans-serif',
+      'var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif',
   },
   "--font-display": {
     light:
@@ -247,7 +247,7 @@ export const TOKEN_VALUES = {
   },
   "--font-sans": {
     light:
-      'var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
+      'var(--font-geist-sans, "Geist"), var(--font-misans, "MiSans"), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
   },
   "--font-weight-body": { light: "400" },
   "--font-weight-heading": { light: "500" },

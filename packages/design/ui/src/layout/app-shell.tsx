@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu } from "@nebutra/icons";
+import { useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 
 import { Sheet, SheetContent } from "../primitives/sheet";
@@ -51,11 +52,11 @@ export interface AppShellProps {
    * `header` — usually the workspace or brand mark, so the bar is not empty.
    */
   mobileBar?: React.ReactNode;
-  /** Accessible name for the primary sidebar landmark. Pass a translated string. */
+  /** Accessible name for the primary sidebar landmark. Defaults to the locale's `appShell` labels. */
   primaryNavLabel?: string;
-  /** Accessible name for the overlay-collapse button. Pass a translated string. */
+  /** Accessible name for the overlay-collapse button. Defaults to the locale's `appShell` labels. */
   collapseNavigationLabel?: string;
-  /** Accessible name for the mobile hamburger button. Pass a translated string. */
+  /** Accessible name for the mobile hamburger button. Defaults to the locale's `appShell` labels. */
   openNavigationMenuLabel?: string;
 }
 
@@ -99,13 +100,17 @@ export function AppShell({
   contentClassName,
   className,
   overlay = false,
-  primaryNavLabel = "Primary",
-  collapseNavigationLabel = "Collapse navigation",
-  openNavigationMenuLabel = "Open navigation menu",
+  primaryNavLabel: primaryNavLabelProp,
+  collapseNavigationLabel: collapseNavigationLabelProp,
+  openNavigationMenuLabel: openNavigationMenuLabelProp,
   surface = "canvas",
   ambientLight = false,
   mobileBar,
 }: AppShellProps) {
+  const labels = useUiLabels("appShell");
+  const primaryNavLabel = primaryNavLabelProp ?? labels.primaryNavigation;
+  const collapseNavigationLabel = collapseNavigationLabelProp ?? labels.collapseNavigation;
+  const openNavigationMenuLabel = openNavigationMenuLabelProp ?? labels.openNavigationMenu;
   // `inset`: the working area is a raised panel inside the canvas, with a
   // hairline, a lit top edge and one soft shadow step — the layered shell of
   // Linear and Vercel. Below md it is a plain card surface (no gutter).

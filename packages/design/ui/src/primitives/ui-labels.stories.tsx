@@ -1,8 +1,8 @@
+import { type UiLabelMessages, UiLabelsProvider, UiLabelText } from "@nebutra/ui/config";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { ColorPicker } from "./color-picker";
 import { ThemeToggle } from "./theme-toggle";
-import { type UiLabelMessages, UiLabelsProvider, UiLabelText } from "./ui-labels";
 
 /**
  * In an app these come from `loadUiLabels(locale)` (@nebutra/i18n/ui-labels),

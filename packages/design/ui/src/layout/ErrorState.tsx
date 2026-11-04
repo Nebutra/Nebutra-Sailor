@@ -1,13 +1,14 @@
 "use client";
 
+import { useUiLabels } from "@nebutra/ui/config";
 import { Error as ErrorSurface } from "../primitives/error-message";
 
 export interface ErrorStateProps {
-  /** Heading describing the failed operation. */
+  /** Heading describing the failed operation. Defaults to the locale's `errorState.title`. */
   title?: string;
   /** Supporting detail explaining the failure or how to recover. */
   message?: string;
-  /** Shows a "Try Again" action and runs this callback when it is activated. */
+  /** Shows a retry action (the locale's `errorState.retry`) and runs this callback on activation. */
   onRetry?: () => void;
   /** Stable request, trace, deployment, or run identifier passed to the error surface. */
   errorId?: string;
@@ -28,18 +29,15 @@ export interface ErrorStateProps {
  * />
  * ```
  */
-export function ErrorState({
-  title = "Couldn’t Load Resource",
-  message,
-  onRetry,
-  errorId,
-}: ErrorStateProps) {
+export function ErrorState({ title: titleProp, message, onRetry, errorId }: ErrorStateProps) {
+  const labels = useUiLabels("errorState");
+  const title = titleProp ?? labels.title;
   const stableIdProps = errorId === undefined ? {} : { errorId };
 
   return (
     <div className="px-4 py-6">
       {onRetry ? (
-        <ErrorSurface title={title} action="Try Again" onAction={onRetry} {...stableIdProps}>
+        <ErrorSurface title={title} action={labels.retry} onAction={onRetry} {...stableIdProps}>
           {message}
         </ErrorSurface>
       ) : (

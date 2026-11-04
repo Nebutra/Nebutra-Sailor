@@ -1,10 +1,13 @@
 "use client";
 // @primitive-exempt: each swatch is a bare hit target painted in the generated colour; Button would paint it in the active theme.
 
+import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
-import { evaluatePairs, formatOklch, type PairResult, STEP_ROLES, type Step } from "@/lib/color";
+import { formatOklch } from "@/lib/color/oklch";
+import { evaluatePairs, type PairResult, STEP_ROLES, type Step } from "@/lib/color/scale";
 import { useCopy } from "@/lib/use-copy";
 import { Chip } from "../app/(tokens)/tokens/_components/primitives";
+import { swatchStyle } from "./palette-swatches";
 
 /**
  * One mode of the generated ladder: the twelve steps, then every pairing the
@@ -21,9 +24,44 @@ const BANDS = [
   { label: "Text", range: "11–12", span: "col-span-2" },
 ] as const;
 
+/** Which way an arrow key moves along the ladder, given the reading direction. */
+function arrowDelta(key: string, rtl: boolean): number {
+  switch (key) {
+    case "ArrowDown":
+      return 1;
+    case "ArrowUp":
+      return -1;
+    case "ArrowRight":
+      return rtl ? -1 : 1;
+    case "ArrowLeft":
+      return rtl ? 1 : -1;
+    default:
+      return 0;
+  }
+}
+
 function Swatches({ steps }: { steps: readonly Step[] }) {
   const { copied, copy } = useCopy();
   const [liveMessage, setLiveMessage] = React.useState("");
+  // One tab stop for the whole ladder; arrows walk it, Home and End jump.
+  const [focusIndex, setFocusIndex] = React.useState(8);
+  const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = steps.length - 1;
+    let next = index;
+    if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    else {
+      const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+      const delta = arrowDelta(event.key, rtl);
+      if (delta === 0) return;
+      next = Math.min(last, Math.max(0, index + delta));
+    }
+    event.preventDefault();
+    setFocusIndex(next);
+    refs.current[next]?.focus();
+  };
 
   return (
     <div>
@@ -38,40 +76,57 @@ function Swatches({ steps }: { steps: readonly Step[] }) {
           </p>
         ))}
       </div>
-      <div className="grid grid-cols-4 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-6 md:grid-cols-12">
-        {steps.map((step) => {
-          const role = STEP_ROLES[step.step - 1];
-          const value = formatOklch(step.oklch);
-          const key = `step-${step.step}`;
-          return (
-            <button
-              aria-label={`Copy step ${step.step}, ${role?.label ?? ""}, ${value}`}
-              className="group flex min-w-0 flex-col bg-card text-start focus-visible:z-10"
-              key={step.step}
-              onClick={() => {
-                void copy(value, key);
-                setLiveMessage(`Copied step ${step.step}`);
-              }}
-              type="button"
-            >
-              <span
-                className="block h-16 w-full transition-transform duration-micro group-hover:scale-[1.02] md:h-20"
-                // Generated colour: this is the thing being shown.
-                style={{ backgroundColor: step.hex }}
-              />
-              <span className="flex min-w-0 flex-col gap-0.5 px-2 py-2">
-                <span className="font-medium text-foreground text-xs tabular-nums">
-                  {step.step}
-                  {copied === key ? <span className="ms-1 text-success-strong">copied</span> : null}
+      <fieldset className="m-0 min-w-0 border-0 p-0">
+        <legend className="sr-only">Ladder, 12 steps. Arrow keys move, Enter copies.</legend>
+        <div className="grid grid-cols-4 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-6 md:grid-cols-12">
+          {steps.map((step, index) => {
+            const role = STEP_ROLES[step.step - 1];
+            const value = formatOklch(step.oklch);
+            const key = `step-${step.step}`;
+            return (
+              <button
+                aria-label={`Copy step ${step.step}, ${role?.label ?? ""}, ${value}${step.wide ? ", richer on P3 screens" : ""}`}
+                className="group flex min-w-0 flex-col bg-card text-start focus-visible:z-[var(--layer-raised)]"
+                key={step.step}
+                onClick={() => {
+                  void copy(value, key);
+                  setLiveMessage(`Copied step ${step.step}`);
+                }}
+                onFocus={() => setFocusIndex(index)}
+                onKeyDown={(event) => onKeyDown(event, index)}
+                ref={(node) => {
+                  refs.current[index] = node;
+                }}
+                tabIndex={index === focusIndex ? 0 : -1}
+                type="button"
+              >
+                <span
+                  className={cn(
+                    "block h-16 w-full bg-[var(--swatch)] md:h-20 [@media(color-gamut:p3)]:bg-[var(--swatch-p3)]",
+                    "transition-[background-color,scale] duration-flow ease-out group-hover:scale-[1.02] motion-reduce:transition-none",
+                  )}
+                  // Generated colour: this is the thing being shown.
+                  style={swatchStyle(step)}
+                />
+                <span className="flex min-w-0 flex-col gap-0.5 px-2 py-2">
+                  <span className="flex items-baseline gap-1 font-medium text-foreground text-xs tabular-nums">
+                    {step.step}
+                    {step.wide ? (
+                      <span className="font-mono font-normal text-2xs text-muted-foreground">
+                        P3
+                      </span>
+                    ) : null}
+                    {copied === key ? <span className="text-success-strong">copied</span> : null}
+                  </span>
+                  <span className="truncate font-mono text-muted-foreground text-2xs">
+                    <bdi>{step.hex}</bdi>
+                  </span>
                 </span>
-                <span className="truncate font-mono text-muted-foreground text-2xs">
-                  {step.hex}
-                </span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
       <p aria-live="polite" className="sr-only">
         {liveMessage}
       </p>
@@ -154,7 +209,10 @@ export function PaletteModePanel({
             Contrast, {mode === "light" ? "light" : "dark"}
           </h3>
           <p className="m-0 text-muted-foreground text-xs tabular-nums">
-            {wcagPassing} of {pairs.length} pass WCAG 2 · {apcaPassing} of {pairs.length} pass APCA
+            <bdi>
+              {wcagPassing} of {pairs.length} pass WCAG 2 · {apcaPassing} of {pairs.length} pass
+              APCA
+            </bdi>
           </p>
         </div>
         <div

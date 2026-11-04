@@ -29,15 +29,19 @@ export function readElementDirection(
 /**
  * Tracks the reading direction around the element held by `ref`. It re-reads after every commit,
  * so a `dir` change that re-renders the tree is picked up; the first (server) render is
- * `inherited`, which defaults to `"ltr"`.
+ * `inherited`. `inherited` defaults to the nearest Base UI `DirectionProvider` (which
+ * `ConfigProvider` feeds), then `"ltr"`, so a `direction` set on the provider reaches every
+ * primitive that has no `dir` attribute above it.
  */
 export function useResolvedDirection(
   ref: React.RefObject<Element | null>,
-  inherited: TextDirection = "ltr",
+  inherited?: TextDirection,
 ): TextDirection {
-  const [direction, setDirection] = React.useState<TextDirection>(inherited);
+  const contextDirection = useDirection();
+  const fallback = inherited ?? contextDirection;
+  const [direction, setDirection] = React.useState<TextDirection>(fallback);
   React.useLayoutEffect(() => {
-    setDirection(readElementDirection(ref.current, inherited));
+    setDirection(readElementDirection(ref.current, fallback));
   });
   return direction;
 }

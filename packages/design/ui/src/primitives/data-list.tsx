@@ -1,5 +1,6 @@
 "use client";
 
+import { useUiLabels } from "@nebutra/ui/config";
 import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { Button } from "./button";
@@ -93,14 +94,14 @@ export interface DataListProps<Row> {
    * query hook can be passed straight through.
    */
   error?: ReactNode | undefined;
-  /** Heading shown on the error body. */
+  /** Heading shown on the error body. Defaults to the locale's `dataList.errorTitle`. */
   errorTitle?: ReactNode | undefined;
   /** Retry affordance rendered on the error body. */
   onRetry?: (() => void) | undefined;
-  /** Label for the retry control — pass the translated string. */
+  /** Label for the retry control. Defaults to the locale's `dataList.retry` ("Try again"). */
   retryLabel?: string | undefined;
 
-  /** Heading shown on the empty body. */
+  /** Heading shown on the empty body. Defaults to the locale's `dataList.emptyTitle`. */
   emptyTitle?: ReactNode | undefined;
   /** Supporting copy shown on the empty body. */
   emptyDescription?: ReactNode | undefined;
@@ -235,10 +236,10 @@ export function DataList<Row>({
   status,
   isRefreshing = false,
   error,
-  errorTitle = "Something went wrong",
+  errorTitle: errorTitleProp,
   onRetry,
-  retryLabel = "Try again",
-  emptyTitle = "Nothing here",
+  retryLabel: retryLabelProp,
+  emptyTitle: emptyTitleProp,
   emptyDescription,
   emptyIcon,
   emptyAction,
@@ -254,6 +255,10 @@ export function DataList<Row>({
   style,
   "data-testid": dataTestId,
 }: DataListProps<Row>) {
+  const labels = useUiLabels("dataList");
+  const errorTitle = errorTitleProp ?? labels.errorTitle;
+  const retryLabel = retryLabelProp ?? labels.retry;
+  const emptyTitle = emptyTitleProp ?? labels.emptyTitle;
   const resolved = resolveStatus(status, error, rows);
   const columnCount = Math.max(columns.length, 1);
 

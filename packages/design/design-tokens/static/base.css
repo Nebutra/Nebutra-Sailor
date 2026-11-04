@@ -981,11 +981,18 @@ body {
     max-width: 100%;
   }
 
-  /* Grid/flex children should be allowed to shrink below min-content */
-  .grid > *,
-  .flex > *,
-  .inline-flex > * {
-    min-width: 0;
+  /*
+   * Grid/flex children should be allowed to shrink below min-content.
+   * Layered on purpose: unlayered, this beat every `min-w-*` utility on a
+   * flex or grid child under 768px, so a control that asked for a floor
+   * (a copy button, a slider label) was squeezed anyway.
+   */
+  @layer base {
+    .grid > *,
+    .flex > *,
+    .inline-flex > * {
+      min-width: 0;
+    }
   }
 }
 

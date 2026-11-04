@@ -5,6 +5,12 @@ import {
   Message as MessageSquarePlus,
   Cross as X,
 } from "@nebutra/icons";
+import {
+  DEFAULT_UI_LABELS,
+  formatLabel,
+  type GithubInlineDiffLabels,
+  useUiLabels,
+} from "@nebutra/ui/config";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
 import { Avatar, AvatarFallback } from "./avatar";
@@ -13,12 +19,6 @@ import { Button } from "./button";
 import { Separator } from "./separator";
 import { Textarea } from "./textarea";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";
-import {
-  DEFAULT_UI_LABELS,
-  formatLabel,
-  type GithubInlineDiffLabels,
-  useUiLabels,
-} from "./ui-labels";
 
 // =============================================================================
 // Types

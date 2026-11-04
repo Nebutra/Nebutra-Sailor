@@ -24,6 +24,7 @@ import { Check, ChevronDown, Command } from "@nebutra/icons";
 import { Button, CopyButton } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
+import { ExampleStackBlitzButton } from "@/components/page-actions-example";
 import { registerCatch } from "./catches";
 
 // ─── page frame ───────────────────────────────────────────────────────────────
@@ -96,7 +97,7 @@ export function State({
         <div className="overflow-x-auto p-4 sm:p-6" data-stage>
           {children}
         </div>
-        {code ? <ExampleCode code={code} /> : null}
+        {code ? <ExampleCode code={code} id={id} /> : null}
       </div>
     </section>
   );
@@ -108,8 +109,11 @@ export function State({
 const COPY_PRESS =
   "transition-[background-color,border-color,box-shadow,color,transform] active:scale-[0.97] motion-reduce:transform-none motion-reduce:active:scale-100";
 
-/** "Show code" strip under an example's stage, with copy available while closed. */
-function ExampleCode({ code }: { code: string }) {
+/**
+ * "Show code" strip under an example's stage, with copy available while closed.
+ * The StackBlitz button renders only for an example the server found runnable.
+ */
+function ExampleCode({ code, id }: { code: string; id: string }) {
   const [open, setOpen] = React.useState(false);
   const panelId = React.useId();
 
@@ -132,16 +136,20 @@ function ExampleCode({ code }: { code: string }) {
           />
           {open ? "Hide code" : "Show code"}
         </Button>
-        <CopyButton
-          className={cn("text-muted-foreground", COPY_PRESS)}
-          showToast={false}
-          tooltipText="Copy code"
-          value={code}
-        />
+        <div className="flex items-center gap-1">
+          <ExampleStackBlitzButton id={id} />
+          <CopyButton
+            className={cn("text-muted-foreground", COPY_PRESS)}
+            showToast={false}
+            tooltipText="Copy code"
+            value={code}
+          />
+        </div>
       </div>
       {open ? (
         <pre
           className="m-0 overflow-x-auto border-border border-t px-4 py-3 font-mono text-foreground text-xs leading-relaxed"
+          dir="ltr"
           id={panelId}
         >
           <code>{code}</code>

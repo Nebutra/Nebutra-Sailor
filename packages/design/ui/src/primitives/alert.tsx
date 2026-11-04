@@ -1,6 +1,7 @@
 "use client";
 
 import { Cross as X } from "@nebutra/icons";
+import { useUiLabels } from "@nebutra/ui/config";
 import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
 import { cn } from "../utils";
@@ -304,7 +305,10 @@ export interface AlertProps
    * Called when the dismiss button is activated.
    */
   onClose?: () => void;
-  /** Accessible name for the close button. Pass a translated string. */
+  /**
+   * Accessible name for the close button.
+   * @default the locale's `alert.dismiss` ("Dismiss")
+   */
   closeLabel?: string;
 }
 
@@ -380,10 +384,12 @@ function Alert({
   appearance,
   close = false,
   onClose,
-  closeLabel = "Dismiss",
+  closeLabel: closeLabelProp,
   children,
   ...props
 }: AlertProps) {
+  const labels = useUiLabels("alert");
+  const closeLabel = closeLabelProp ?? labels.dismiss;
   return (
     <div
       data-slot="alert"

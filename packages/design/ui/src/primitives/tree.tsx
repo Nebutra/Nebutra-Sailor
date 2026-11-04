@@ -252,9 +252,11 @@ export const TreeProvider = ({
       }}
     >
       <motion.div
-        animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+        // Same targets either way: the server cannot read the preference, so
+        // only the transition may depend on it (see reduced-motion-hydration.test).
+        animate={{ opacity: 1, y: 0 }}
         className={cn("w-full", className)}
-        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 10 }}
         transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.3, ease: "easeOut" }}
       >
         {children}
@@ -612,7 +614,9 @@ export const TreeNodeContent = ({
   useRegisterChildren(hasChildren);
 
   return (
-    <AnimatePresence initial={!reduceMotion}>
+    // A zero duration already makes the reduced expand instant; switching
+    // `initial` or the targets on the preference would differ from the server.
+    <AnimatePresence>
       {hasChildren && isExpanded && (
         <motion.div
           role="group"
@@ -627,10 +631,10 @@ export const TreeNodeContent = ({
           }}
         >
           <motion.div
-            animate={reduceMotion ? { opacity: 1 } : { y: 0 }}
+            animate={{ y: 0 }}
             className={className}
-            exit={reduceMotion ? { opacity: 0 } : { y: -10 }}
-            initial={reduceMotion ? { opacity: 0 } : { y: -10 }}
+            exit={{ y: -10 }}
+            initial={{ y: -10 }}
             transition={{
               duration: animateExpand && !reduceMotion ? 0.2 : 0,
               delay: animateExpand && !reduceMotion ? 0.1 : 0,

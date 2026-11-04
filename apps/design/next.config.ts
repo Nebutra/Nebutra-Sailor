@@ -34,6 +34,13 @@ const RUNTIME_READ_FILES = [
   "./src/app/*/showcase/_blocks/**/*",
   // tokens/switchability page
   "./src/lib/generated/switchability.json",
+  // /mcp: the catalog snapshot prebuild writes (scripts/mcp-catalog.mjs). The
+  // route reads it instead of building the catalog, which needs the TypeScript
+  // checker and type declarations a standalone tree does not have.
+  "./src/lib/mcp/generated/catalog.json",
+  // component-tokens-source.ts: the Tailwind defaults a component's classes
+  // resolve to, for the "Design tokens" section of each component page
+  "./node_modules/tailwindcss/theme.css",
 ];
 
 const nextConfig: NextConfig = {
@@ -61,6 +68,17 @@ const nextConfig: NextConfig = {
   // Catalog demos (/showcase) use next/image with Unsplash photography; without
   // this the dev overlay reports an "Invalid src prop" issue per card.
   images: { remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }] },
+  // A component page as Markdown at its own URL plus `.md`. Next cannot put a
+  // suffix on a dynamic segment, so the route is `/components/<slug>/markdown`
+  // and this serves it here; an unknown slug still 404s there. Plain-array
+  // rewrites run after the filesystem and before dynamic routes, so
+  // `/components/[slug]` never sees "button.md".
+  async rewrites() {
+    return [
+      { source: "/components/:slug.md", destination: "/components/:slug/markdown" },
+      { source: "/templates/:slug.md", destination: "/templates/:slug/markdown" },
+    ];
+  },
   experimental: {
     optimizePackageImports: ["@nebutra/icons"],
   },

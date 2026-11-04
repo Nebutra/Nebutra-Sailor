@@ -34,6 +34,7 @@
 
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { ChevronUp, Minus, Plus } from "@nebutra/icons";
+import { useProvidedLocale, useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 import { type InputSize, inputTokens } from "../tokens/components/input";
 import { cn } from "../utils/cn";
@@ -81,9 +82,15 @@ export interface NumberFieldProps
   "aria-describedby"?: string;
   /** Set by `FormControl`; equivalent to `error={true}`. */
   "aria-invalid"?: boolean | "true" | "false";
-  /** Accessible name of the increment stepper. Pass a translated string. */
+  /**
+   * Accessible name of the increment stepper.
+   * @default the locale's `numberField.increase` ("Increase")
+   */
   incrementLabel?: string;
-  /** Accessible name of the decrement stepper. Pass a translated string. */
+  /**
+   * Accessible name of the decrement stepper.
+   * @default the locale's `numberField.decrease` ("Decrease")
+   */
   decrementLabel?: string;
   /** Fires when the input loses focus. */
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
@@ -117,7 +124,8 @@ const stepperClassName = cn(
  * Numeric entry with − / + steppers, arrow-key stepping, min / max clamping and
  * locale-aware parsing. Replaces `<input type="number">`. Own props follow the
  * `Input` label / description / error contract; `min`, `max`, `step`, `format`,
- * `locale` and `disabled` come from Base UI.
+ * `locale` and `disabled` come from Base UI; `locale` defaults to the `ConfigProvider` locale's
+ * BCP-47 code, and to the browser's locale without a provider.
  */
 export function NumberField({
   value,
@@ -136,8 +144,9 @@ export function NumberField({
   inputClassName,
   id,
   format,
-  incrementLabel = "Increase",
-  decrementLabel = "Decrease",
+  incrementLabel: incrementLabelProp,
+  decrementLabel: decrementLabelProp,
+  locale: localeProp,
   "aria-label": ariaLabel,
   "aria-describedby": ariaDescribedBy,
   "aria-invalid": ariaInvalid,
@@ -145,6 +154,11 @@ export function NumberField({
   disabled,
   ...rootProps
 }: NumberFieldProps) {
+  const labels = useUiLabels("numberField");
+  const providedLocale = useProvidedLocale();
+  const incrementLabel = incrementLabelProp ?? labels.increase;
+  const decrementLabel = decrementLabelProp ?? labels.decrease;
+  const locale = localeProp ?? providedLocale?.code;
   const generatedId = React.useId();
   const inputId = id ?? generatedId;
   const descriptionId = description ? `${inputId}-description` : undefined;
@@ -177,6 +191,7 @@ export function NumberField({
     <BaseNumberField.Root
       id={inputId}
       format={format ?? DEFAULT_FORMAT}
+      locale={locale}
       disabled={disabled}
       onValueChange={(next) => onValueChange?.(next)}
       className={cn("flex w-full flex-col gap-1.5", className)}

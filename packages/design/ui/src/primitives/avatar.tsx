@@ -1,10 +1,10 @@
 "use client";
 
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
+import { UiLabelText } from "@nebutra/ui/config";
 import * as React from "react";
 import { type AvatarSize as AvatarPresetSize, avatarTokens } from "../tokens/components/avatar";
 import { cn } from "../utils/cn";
-import { UiLabelText } from "./ui-labels";
 
 export type AvatarSize = AvatarPresetSize | number;
 

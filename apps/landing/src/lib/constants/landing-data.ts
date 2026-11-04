@@ -217,7 +217,7 @@ export const TREE_DATA: FileNode[] = [
     id: "apps",
     label: "apps",
     path: "apps",
-    tag: "10",
+    tag: "11",
     icon: React.createElement(FolderOpen, {
       className: "h-[15px] w-[15px] fill-current/20",
     }),
@@ -243,6 +243,13 @@ export const TREE_DATA: FileNode[] = [
         path: "apps/design",
         description: "- Live design system surface (tokens + components)",
         icon: React.createElement(Paintbrush, { className: "h-4 w-4" }),
+      },
+      {
+        id: "apps-figma-plugin",
+        label: "figma-plugin",
+        path: "apps/figma-plugin",
+        description: "- Figma plugin: imports a design language as Figma Variables (labs)",
+        icon: React.createElement(Palette, { className: "h-4 w-4" }),
       },
       {
         id: "apps-idp",

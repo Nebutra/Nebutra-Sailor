@@ -2,6 +2,7 @@
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Cross as XIcon } from "@nebutra/icons";
+import { useUiLabels } from "@nebutra/ui/config";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { overlayClassNames, overlayTokens, overlayZIndex } from "../tokens/components/overlay";
@@ -233,8 +234,8 @@ export interface SheetContentProps
   /** Alias for `showClose`, matching newer generated examples; wins over `showClose` when both are set. */
   close?: boolean;
   /**
-   * Accessible name for the built-in close button. Pass a translated string.
-   * @default "Close"
+   * Accessible name for the built-in close button.
+   * @default the locale's `common.close` ("Close")
    */
   closeLabel?: string;
 }
@@ -253,11 +254,13 @@ const SheetContent = ({
   noOverlay = false,
   showClose,
   close,
-  closeLabel = "Close",
+  closeLabel: closeLabelProp,
   style,
   ref,
   ...props
 }: SheetContentProps & { ref?: React.Ref<HTMLDivElement> | undefined }) => {
+  const labels = useUiLabels("common");
+  const closeLabel = closeLabelProp ?? labels.close;
   const shouldRenderClose = close ?? showClose ?? true;
   const shouldRenderOverlay = overlay && !noOverlay;
 

@@ -213,9 +213,10 @@ describe("per-app robots posture", () => {
   /**
    * Apps with no static asset root to serve /robots.txt from. apps/storybook
    * builds to storybook-static/ and declares no `staticDirs`, so there is no
-   * place to put the file.
+   * place to put the file. apps/figma-plugin is never served on the web: it
+   * builds a manifest, code.js and ui.html that Figma loads.
    */
-  const NO_ROBOTS_SURFACE = ["storybook"];
+  const NO_ROBOTS_SURFACE = ["figma-plugin", "storybook"];
 
   it("classifies every app exactly once", () => {
     const classified = [

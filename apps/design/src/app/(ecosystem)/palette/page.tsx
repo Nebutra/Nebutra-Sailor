@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { PaletteStudio } from "@/components/palette-studio";
-import { oklchToHex } from "@/lib/color";
+import { oklchToHex } from "@/lib/color/oklch";
 import { scales } from "@/lib/tokens";
 import { Mono, PageHeader } from "../../(tokens)/tokens/_components/primitives";
 
 export const metadata: Metadata = {
   title: "Palette — ecosystem",
   description:
-    "An OKLCH palette generator: one seed colour becomes a 12-step light and dark ladder, with WCAG 2 and APCA contrast measured on every pairing and CSS or DTCG export.",
+    "An OKLCH palette generator: one seed colour becomes brand, neutral and status ladders for light and dark, gamut-mapped to sRGB with Display P3 where screens allow, measured with WCAG 2.2 and APCA, previewed on real components and under colour-vision simulation, and exported as CSS, Tailwind v4, DTCG, Figma variables or TypeScript.",
 };
 
 /**
@@ -29,9 +29,10 @@ export default function PalettePage() {
     <div>
       <PageHeader eyebrow="ecosystem / palette" title="Palette">
         <p>
-          One colour in, a 12-step ladder out — light and dark, in OKLCH, with the same step
-          meanings as <Mono>--blue-1…12</Mono>. Every pairing the ladder is meant for is measured
-          with WCAG 2 and APCA, and a miss is marked, not smoothed over.
+          One colour in, a full semantic set out: brand, a neutral tinted by it, and success,
+          warning, danger and info turned toward it, each a 12-step OKLCH ladder for light and dark
+          with the step meanings of <Mono>--blue-1…12</Mono>. Every pairing the system uses is
+          measured with WCAG 2.2 and APCA, and a miss is marked, not smoothed over.
         </p>
       </PageHeader>
       <PaletteStudio defaultSeed={seed} />

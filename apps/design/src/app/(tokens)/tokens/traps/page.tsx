@@ -27,7 +27,10 @@ function Broken({ children, why }: { children: ReactNode; why: string }) {
         <CrossCircle className="h-3.5 w-3.5" aria-hidden="true" />
         broken — do not copy
       </figcaption>
-      <pre className="select-none overflow-x-auto font-mono text-[12.5px] text-foreground/70 leading-relaxed line-through decoration-1 decoration-destructive/50">
+      <pre
+        className="select-none overflow-x-auto font-mono text-[12.5px] text-foreground/70 leading-relaxed line-through decoration-1 decoration-destructive/50"
+        dir="ltr"
+      >
         {children}
       </pre>
       <p className="mt-2.5 text-[12.5px] text-muted-foreground leading-relaxed">{why}</p>
@@ -42,7 +45,10 @@ function Works({ children, why }: { children: ReactNode; why: string }) {
       <figcaption className="mb-2.5 font-medium font-mono text-[11px] uppercase tracking-widest">
         use this
       </figcaption>
-      <pre className="overflow-x-auto font-mono text-[12.5px] text-foreground leading-relaxed">
+      <pre
+        className="overflow-x-auto font-mono text-[12.5px] text-foreground leading-relaxed"
+        dir="ltr"
+      >
         {children}
       </pre>
       <p className="mt-2.5 text-[12.5px] text-muted-foreground leading-relaxed">{why}</p>

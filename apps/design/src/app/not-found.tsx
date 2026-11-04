@@ -1,15 +1,15 @@
-import { FullPageStatus } from "@nebutra/ui/layout";
+import { NotFoundStatus } from "@/components/not-found-status";
 
-/** No route matched the address. */
+/**
+ * No route matched the address.
+ *
+ * Stays prerendered on purpose. Rendering it per request (`connection()`)
+ * would put the server body in the URL's language, but it then suspends under
+ * the root loading state, and a `dynamicParams = false` slug miss such as
+ * `/components/nope` streams out as a 200. The cost of staying static: a
+ * `/zh/...` miss is served the English prerender and re-renders in Chinese on
+ * hydration, which React reports as a recoverable mismatch.
+ */
 export default function NotFound() {
-  return (
-    <FullPageStatus
-      // Inside the site shell: the header, rail and footer are already there.
-      variant="section"
-      code="Error 404"
-      title="We couldn't find that page."
-      description="The address may be mistyped, or the page has moved."
-      primaryAction={{ label: "Go home", href: "/" }}
-    />
-  );
+  return <NotFoundStatus />;
 }

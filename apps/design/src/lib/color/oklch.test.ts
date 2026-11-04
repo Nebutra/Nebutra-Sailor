@@ -97,4 +97,11 @@ describe("formatOklch", () => {
   it("prints achromatic hue as 0 rather than NaN", () => {
     expect(formatOklch({ l: 1, c: 0, h: Number.NaN })).toBe("oklch(1 0 0)");
   });
+
+  it("drops the hue when the chroma rounds to zero, so white is not written with a stray hue", () => {
+    expect(formatOklch(hexToOklch("#ffffff"))).toBe("oklch(1 0 0)");
+    expect(formatOklch({ l: 0.5, c: 0.00004, h: 197.14 })).toBe("oklch(0.5 0 0)");
+    // Small but real chroma keeps its hue.
+    expect(formatOklch({ l: 0.97, c: 0.0011, h: 197.14 })).toBe("oklch(0.97 0.0011 197.14)");
+  });
 });

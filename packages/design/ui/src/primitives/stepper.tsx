@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, LoaderCircle as Loader2 } from "@nebutra/icons";
+import { useUiLabels } from "@nebutra/ui/config";
 import { createContext, use, useCallback, useMemo, useState } from "react";
 
 import { cn } from "../utils/cn";
@@ -341,17 +342,17 @@ export function StepperContent({ step, children, className }: StepperContentProp
 export interface StepperNavigationProps {
   /**
    * Label of the back button.
-   * @default "Previous"
+   * @default the locale's `stepper.previous` ("Previous")
    */
   prevLabel?: string;
   /**
    * Label of the forward button on every step except the last.
-   * @default "Next"
+   * @default the locale's `stepper.next` ("Next")
    */
   nextLabel?: string;
   /**
    * Label of the forward button on the last step.
-   * @default "Finish"
+   * @default the locale's `stepper.finish` ("Finish")
    */
   finishLabel?: string;
   /** Called when the forward button is pressed on the last step. */
@@ -385,11 +386,12 @@ export function StepperNavigation({
   className,
 }: StepperNavigationProps) {
   const { prevStep, nextStep, isFirstStep, isLastStep } = useStepperContext();
+  const labels = useUiLabels("stepper");
 
   return (
     <div className={cn("flex items-center justify-between pt-4", className)}>
       <Button type="button" variant="outline" onClick={prevStep} disabled={isFirstStep || loading}>
-        {prevLabel || "Previous"}
+        {prevLabel || labels.previous}
       </Button>
 
       {isLastStep ? (
@@ -400,12 +402,12 @@ export function StepperNavigation({
           className="bg-primary hover:bg-primary/90"
         >
           {loading && <Loader2 className="me-2 h-4 w-4 animate-spin motion-reduce:animate-pulse" />}
-          {finishLabel || "Finish"}
+          {finishLabel || labels.finish}
         </Button>
       ) : (
         <Button type="button" onClick={nextStep} disabled={loading || disableNext}>
           {loading && <Loader2 className="me-2 h-4 w-4 animate-spin motion-reduce:animate-pulse" />}
-          {nextLabel || "Next"}
+          {nextLabel || labels.next}
         </Button>
       )}
     </div>

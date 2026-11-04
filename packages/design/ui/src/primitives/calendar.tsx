@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "@nebutra/icons";
+import { useProvidedLocale } from "@nebutra/ui/config";
 import * as React from "react";
 import {
   type ChevronProps,
@@ -142,6 +143,9 @@ export type CalendarProps = DayPickerProps;
  * Reading direction comes from the `dir` prop when set, otherwise from the nearest `dir`
  * attribute above the calendar. It decides which way the previous and next chevrons point and
  * which way ArrowLeft and ArrowRight move between days.
+ *
+ * Month and weekday names, the first day of the week and the navigation labels come from the
+ * `locale` prop, then the `ConfigProvider` locale's `dateLocale`, then react-day-picker's English.
  */
 function Calendar({
   className,
@@ -164,6 +168,8 @@ function Calendar({
     [],
   );
   const measuredDirection = useResolvedDirection(surroundings);
+  const providedLocale = useProvidedLocale();
+  const locale = props.locale ?? providedLocale?.dateLocale;
   const direction = dir ?? measuredDirection;
   const mirrorChevrons = direction === "rtl" && props.navLayout !== "around";
 
@@ -212,6 +218,7 @@ function Calendar({
             Root: CalendarRoot,
           }}
           {...props}
+          {...(locale ? { locale } : {})}
         />
       </CalendarMirrorChevronsContext.Provider>
     </CalendarRootRefContext.Provider>

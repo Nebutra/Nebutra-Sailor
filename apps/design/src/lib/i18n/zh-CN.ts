@@ -1,0 +1,520 @@
+// @brand-exempt: design-system documentation copy; it names products and packages in prose and carries no brand colour or domain literal.
+
+/**
+ * Simplified Chinese. Same keys and `{slots}` as `en.ts`; a test holds them
+ * together.
+ *
+ * House style, the way Arco and Semi write their docs: a half-width space
+ * between Han and Latin or digits, full-width punctuation, product and package
+ * names left as they are (IconBox, Motion Lab, @nebutra/ui), "Token" for
+ * design tokens, and the system's own terms explained once rather than
+ * translated into something a reader cannot search for.
+ */
+
+import type { PageMessages, ShellMessages, VisualMessages } from "./en";
+
+export const shell: ShellMessages = {
+  skipToContent: "跳到正文",
+  homeLink: "{site} 首页",
+  elsewhere: "其他站点",
+  sections: "分区",
+  designSystem: "设计系统",
+  openNavigation: "打开导航",
+  readingDirection: "阅读方向",
+  rtlLayout: "从右到左布局",
+  toLtr: "切换为从左到右",
+  toRtl: "切换为从右到左",
+  home: "首页",
+  overview: "概览",
+  onThisPage: "本页内容",
+  siteMap: "网站地图",
+  footerLine: "{site} · 由它所记录的软件包直接渲染",
+  english: {
+    link: "（英文页面）",
+    group: "（以下为英文页面）",
+    legend: "标有 {mark} 的链接暂时指向英文页面。",
+  },
+  locale: {
+    menu: "网站语言",
+    trigger: "网站语言：{name}",
+    row: "语言",
+    untranslated: "本页暂无中文版，将打开中文首页。",
+  },
+  designLanguage: {
+    menu: "设计语言",
+    trigger: "设计语言：{name}",
+    shortcut: "按 {key} 切换",
+  },
+  command: {
+    copy: "复制命令",
+    copied: "命令已复制",
+  },
+  notFound: {
+    code: "错误 404",
+    title: "找不到这个页面。",
+    description: "地址可能输错了，或者页面已经移走。",
+    home: "返回首页",
+  },
+  search: {
+    trigger: "搜索设计系统",
+    field: "搜索文档…",
+    placeholder: "搜索组件、Token、模板和工具…",
+    empty: "没有与“{query}”匹配的结果。",
+    template: "{title} 模板",
+  },
+  groups: {
+    design: "设计",
+    develop: "开发",
+    ecosystem: "生态",
+    resources: "资源",
+  },
+  footer: {
+    principles: "设计原则",
+    color: "色彩",
+    type: "字体",
+    motion: "动效",
+    tokenExport: "Token 导出",
+    accessibility: "无障碍",
+    copywriting: "文案",
+    gettingStarted: "快速上手",
+    components: "组件",
+    mcpServer: "MCP 服务器",
+    showcase: "组件展示",
+    patterns: "设计模式",
+    adoption: "采用情况",
+    changelog: "更新日志",
+    overview: "概览",
+    proTemplates: "Pro 模板",
+    palette: "Palette",
+    motionLab: "Motion Lab",
+    iconBox: "IconBox",
+    studio: "Sailor Studio",
+    brand: "品牌",
+    github: "GitHub",
+    docs: "文档",
+    status: "服务状态",
+  },
+  status: {
+    live: "可用",
+    beta: "测试版",
+    planned: "规划中",
+  },
+};
+
+export const visuals: VisualMessages = {
+  scene: {
+    rail: {
+      overview: "概览",
+      deployments: "部署",
+      keys: "API 密钥",
+      domains: "域名",
+      settings: "设置",
+    },
+    view: "产品视图",
+    searchDeployments: "搜索部署",
+    newDeployment: "新建部署",
+    newShort: "新建",
+    deployment: "部署",
+    environment: "环境",
+    branch: "分支",
+    age: "时间",
+    production: "生产",
+    preview: "预览",
+    noMatch: "没有与“{query}”匹配的结果。",
+    approvalOn: "开启审批",
+    approvalOff: "关闭",
+    approvalNote: "新密钥需经管理员审批后才能使用。",
+    createKey: "创建密钥",
+    name: "名称",
+    scope: "权限",
+    lastUsed: "最近使用",
+    readWrite: "读写",
+    readOnly: "只读",
+    keyCopied: "已复制密钥“{name}”",
+    copyKey: "复制密钥",
+    minutes: "{n} 分钟",
+    hours: "{n} 小时",
+    days: "{n} 天",
+    ageValue: "{time}前",
+    ago: "{time}前",
+    state: {
+      READY: "就绪",
+      BUILDING: "构建中",
+      ERROR: "出错",
+    },
+  },
+  strip: {
+    legend: "设计语言",
+    same: "同一个产品，{count} 种设计语言 · 按 {key} 切换",
+  },
+  install: {
+    copy: "复制",
+    copied: "已复制",
+    copyCommand: "复制 {command}",
+    announced: "已复制安装命令",
+  },
+  product: {
+    why: "标为“{status}”的依据：",
+    open: "打开 {name}",
+    live: "实时运行。",
+  },
+  captions: {
+    studio: "在这里选择一种设计语言，整个页面会随之切换，顶栏里的选择也会同步。",
+    palette: "根据你设定的色相，在浏览器中实时生成 12 级色阶。",
+    icons: "{total} 个图标中的 {shown} 个，直接从 @nebutra/icons 引入。点击即可复制它的 JSX。",
+    motionLab: "AnimateIn 自带的入场预设，运行在真实的元素上。",
+    templates: "模板自己的预览路由，以 1280×800 的尺寸和当前外观嵌入展示。",
+    mcp: "从本页向 /mcp 发出的真实请求，只有按下按钮才会发送。",
+    tokenExport: "读取自本页的计算样式；切换设计语言或明暗模式，内容会随之更新。",
+  },
+  studio: {
+    languages: "设计语言",
+    invite: "邀请成员加入 Acme",
+    seats: "当前套餐还剩 3 个席位（共 10 个）",
+    email: "邮箱地址",
+    inviteButton: "邀请",
+    owner: "所有者",
+    admin: "管理员",
+    member: "成员",
+  },
+  palette: {
+    hue: "种子色相",
+    steps: "12 级色阶，{mode}模式",
+    light: "浅色",
+    dark: "深色",
+    sample: "已收到付款",
+    sampleNote: "标题用第 12 级，下方说明用第 11 级，底色均为第 2 级。",
+    pair: "第 {text} 级在第 {on} 级上",
+    below: "低于 AA",
+  },
+  icons: {
+    search: "搜索这些图标",
+    placeholder: "搜索其中 {shown} 个（共 {total} 个）",
+    copy: "复制 <{name} />",
+    none: "这里没有与“{query}”匹配的图标。IconBox 可以搜索全部 {total} 个。",
+    copied: "已复制",
+    hint: "指向图标可查看引入方式，点击即可复制它的 JSX。",
+    announced: "已复制 <{name} />",
+  },
+  motion: {
+    preset: "入场预设",
+    replay: "重播",
+    reduced:
+      "你的系统开启了“减弱动态效果”，因此每个预设都只播放一段简短的淡入，没有位移。AnimateIn 对你的访客也会这样处理。",
+  },
+  templates: {
+    label: "模板",
+    open: "打开 {title}",
+    frame: "{title} 模板预览",
+  },
+  mcp: {
+    list: "列出工具",
+    requests: "请求",
+    initialize: "协商协议版本，建立会话。",
+    initialized: "告知服务器客户端已就绪。",
+    toolsList: "获取工具列表及各工具的参数。",
+    waiting: "等待中",
+    notSent: "未发送",
+    idle: "按下按钮之前不会发送任何请求。按下后，本页会依次发出这三个请求，并列出服务器返回的工具。",
+    toolOne: "返回了 {count} 个工具",
+    toolMany: "返回了 {count} 个工具",
+    httpError: "{method} 返回了 HTTP {status}。",
+    incomplete: "请求未能完成。",
+    failed:
+      "{reason}服务器未能完成本页发起的握手，因此没有列出工具。接入方式和服务状态见 MCP 服务器页面。",
+    listed: "已列出 {count} 个工具",
+  },
+  tokens: {
+    format: "文件格式",
+    copyAs: "复制为 {format}",
+    copied: "已复制 Token",
+    note: "本页此刻解析出的其中 8 个变量。",
+  },
+};
+
+export const pages: PageMessages = {
+  home: {
+    description: "{brand} 设计系统的产品化呈现：实时的 Token、实时的组件，全部由源码生成。",
+    releaseNotes: "更新说明",
+    title: "{site}，是构建每一款 {brand} 产品的设计系统。",
+    lead: "Token、组件和 {languages} 种设计语言，都以你安装的软件包形式发布。本站的一切都由它们渲染：在下方选择一种设计语言，整个页面连同其中的产品都会随之改变。",
+    getStarted: "快速上手",
+    browse: "浏览组件",
+    scene: "一个用组件库搭建的产品，呈现为当前的设计语言",
+    resources: {
+      title: "资源",
+      lead: "同一套系统的两个侧面：页面由什么构成，以及如何把它放进应用。",
+    },
+    designPanel: {
+      title: "设计资源",
+      lead: "可供阅读的设计基础、推敲外观的工具，以及可以带走的文件。",
+      hub: "设计总览",
+    },
+    developPanel: {
+      title: "开发资源",
+      lead: "安装、组件、可以直接起步的完整页面，以及每个版本的变更。",
+      hub: "开发总览",
+    },
+    foundations: {
+      label: "设计基础",
+      body: "色彩、字体、形状、阴影与动效，也就是组件所读取的 Token。",
+    },
+    tokenExport: {
+      label: "Token 导出",
+      body: "把 Token 导出为文件，用于设计工具或其他代码库。",
+    },
+    palette: {
+      label: "Palette",
+      body: "由一个种子色生成 12 级色阶，并测量其对比度。",
+    },
+    icons: {
+      label: "IconBox",
+      body: "@nebutra/icons 的全部 {count} 个图标，可搜索，可复制引入代码。",
+    },
+    patterns: {
+      label: "设计模式",
+      body: "{count} 项组合决策：该打开哪种浮层，表单出错时如何提示。",
+    },
+    brand: {
+      label: "品牌",
+      body: "标志、字标，以及它们的使用规范。",
+    },
+    gettingStarted: {
+      label: "快速上手",
+      body: "安装软件包、引入组件，并选定所用的层级。",
+    },
+    components: {
+      label: "组件",
+      body: "{count} 个目录组件，附属性、状态与实时示例。",
+    },
+    templates: {
+      label: "模板",
+      body: "完全由组件库搭建的完整产品页面，可以作为新页面的起点。",
+    },
+    mcp: {
+      label: "MCP 服务器",
+      body: "供智能体调用的只读工具，用来查询组件和 Token。",
+    },
+    changelog: {
+      label: "更新日志",
+      body: "@nebutra/ui、tokens、theme 与 icons 的版本说明。",
+    },
+    registry: {
+      label: "组件注册表",
+      body: "每个目录示例都是一个 shadcn 格式的注册表条目，以 JSON 提供。",
+    },
+    ecosystem: {
+      title: "组件库周边",
+      lead: "基于同一套软件包构建的 {count} 款产品。每个标签页都是产品本身，只是尺寸更小，依然可以直接操作。",
+      all: "全部产品及其状态",
+      tabs: "生态产品",
+    },
+    principles: {
+      title: "我们坚持的原则",
+      all: "查看全部原则",
+      quiet: {
+        title: "先求安静，再用一种强调色",
+        body: "界面与文字采用灰阶；只有一种蓝色用于焦点与选中，所以它一出现就有意义。",
+      },
+      switch: {
+        title: "设计语言是切换，不是重写",
+        body: "组件读取语义化 Token，因此切换设计语言就能为产品换肤，无需改动产品本身。目前 {dimensions} 个维度中已有 {live} 个可以切换。",
+      },
+      contrast: {
+        title: "对比度靠测量，而非承诺",
+        pass: "构建时会逐一检查每一组声明的文字与表面配对是否达标，目前没有一组低于标准。",
+        fail: "构建时会检查每一组声明的配对；目前有 {count} 组低于标准，并已逐一列出。",
+      },
+      motion: {
+        title: "动效用来解释变化",
+        body: "元素运动，是为了说明它从哪里来、到哪里去。入场动画共用少数几种预设，没有任何动效只为吸引注意。",
+      },
+    },
+    proof: {
+      color: "色彩",
+      switchability: "可切换性",
+      accessibility: "无障碍",
+      motion: "动效",
+    },
+    start: {
+      title: "从你的角色开始",
+      designer: "我是设计师",
+      designerTitle: "把外观带走",
+      designerBody:
+        "下载 Token，用于设计工具或其他代码库；也可以在 Studio 中设定完整的外观，交给开发者一个预设代码，而不是一份规格说明。",
+      download: "下载 Token",
+      studio: "打开 Studio",
+      engineer: "我是工程师",
+      engineerTitle: "安装并引入组件",
+      engineerBody:
+        "组件只需安装一个包，Token 和图标会随之一起安装。在根部引入一次样式表，剩下的就只是 import。",
+      setup: "安装配置、引入方式与三个层级",
+      agent: "在用智能体？让它读取 {llms}，或在 {path} 连接 {mcp}。",
+      mcpServer: "MCP 服务器",
+    },
+    numbers: {
+      title: "背后的数字",
+      documented: "已记录的导出（共 {total} 个）",
+      stable: "稳定的目录组件（共 {total} 个）",
+      tokens: "每种模式的设计 Token",
+      icons: "@nebutra/icons 中的图标",
+      languages: "设计语言",
+      failing: "低于对比度标准的颜色配对",
+      note: "以上数字在站点构建时统计，来源为 Token 源文件、组件导出入口和组件目录。各产品中共有 {readers} 个文件读取了切换设计语言时会变化的维度。",
+    },
+  },
+  design: {
+    title: "设计",
+    description: "{site} 产品应有的外观与行为，以及设计它们所需的 Token、模式与工具。",
+    lead: "一款 {brand} 产品应当是什么样子、如何表现，以及实现它所需的 Token、模式与工具。每条原则都链接到衡量它的页面。",
+    principles: {
+      title: "设计原则",
+      quiet: {
+        title: "先求安静，再用一种强调色",
+        body: "界面与文字采用灰阶。只有一种蓝色用于焦点与选中，而且克制使用，所以它一出现就有意义。",
+      },
+      switch: {
+        title: "设计语言是切换，不是重写",
+        body: "组件读取语义化 Token，因此切换设计语言就能为产品换肤，无需改动产品本身。目前 {dimensions} 个维度中已有 {live} 个可以切换。",
+      },
+      contrast: {
+        title: "对比度靠测量，而非承诺",
+        pass: "构建时会把每一组声明的文字与表面配对与其标准逐一对照，没有一组低于标准。",
+        fail: "构建时会测量每一组声明的配对；目前有 {count} 组低于标准，无障碍页面列出了它们。",
+      },
+      motion: {
+        title: "动效用来解释变化",
+        body: "元素运动，是为了说明它从哪里来、到哪里去。入场动画共用少数几种预设，没有任何动效只是为了吸引注意。",
+      },
+    },
+    foundations: {
+      title: "设计基础",
+      note: "每个页面背后的数值。每一页都从源文件渲染两种模式下的 Token，你读到的就是实际发布的。",
+      color: "以灰阶为先，一种蓝色用于焦点与选中。",
+      type: "一款展示字体、一款正文字体和一款代码字体。",
+      shape: "圆角可以由设计语言在一处统一修改。",
+      elevation: "只有一条阴影阶梯；悬停时上移一级。",
+      motion: "时长与缓动曲线，以及各自的使用场景。",
+      layers: "什么叠在什么之上，以及为什么。",
+      switchability: "切换设计语言时会改变哪些维度。",
+      traps: "那些看起来没错、实际上有问题的做法。",
+    },
+    patterns: {
+      title: "设计模式",
+      note: "关于组合的决策：该打开哪种浮层、表单出错时如何提示、空状态该说什么。共 {count} 个模式，每个都写明了所用的组件。",
+    },
+    tools: {
+      title: "工具",
+      note: "在外观变成代码之前，用来推敲它的工具。每一款都注明了完成程度。",
+    },
+    resources: {
+      title: "资源",
+      note: "可以带走的素材与参考。",
+      brand: "标志、字标，以及它们的使用规范。",
+      copywriting: "产品文案的写法。",
+      llms: "整个站点的纯文本索引，供工具和智能体读取。",
+      landing: "公司官网，这些系统在那里交付。",
+    },
+  },
+  develop: {
+    title: "开发",
+    description: "安装 {site}，引入组件，并在 Core、Patterns 与 Expressive 三个层级之间做出选择。",
+    lead: "把组件库加入 React 应用、引入组件，并弄清一段界面属于三个层级中的哪一层。本页内容都在站点构建时与软件包源码核对过。",
+    install: {
+      title: "安装",
+      note: "使用 Tailwind v4 的应用只需引入一个样式表。不使用 Tailwind 时，在根部引入一次 {path}，即可获得 CSS 变量。",
+    },
+    use: {
+      title: "使用组件",
+      note: "Core 组件从 {path} 引入，组件库的其余部分从同级路径引入。每个组件页面都列出了它的属性、变体与状态。",
+      rendered: "由组件库渲染",
+      deploy: "部署",
+      ready: "就绪",
+    },
+    look: {
+      title: "从一种外观开始",
+      note: "新项目不必从默认外观起步。传入一种设计语言，或 {studio} 生成的预设代码，脚手架就会以该外观生成。",
+    },
+    layers: {
+      title: "层级",
+      note: "组件目录把每个组件归入一个类别，这些层级再按产品应当依赖它们的程度为类别分组。数量取自组件目录本身；{stable} 表示组件库之外已有代码引入了它。",
+      stableWord: "稳定",
+      layer: "层级",
+      importFrom: "引入路径",
+      components: "组件",
+      use: "适用于",
+      avoid: "不适用于",
+      stableCount: "{count} 个稳定",
+      core: {
+        name: "Core",
+        use: "所有日常工作界面：设置、表格、表单、对话框。默认保持安静，也是首先查找的地方。",
+        avoid: "没有。考虑其他层级之前，先从这里开始。",
+      },
+      patterns: {
+        name: "Patterns",
+        use: "原本需要自己重新搭建的组合：图表、地图、聊天与智能体界面。",
+        avoid: "Core 组件加一个属性就能做到的场景。",
+      },
+      expressive: {
+        name: "Expressive",
+        use: "落地页，以及产品中需要强调的某个时刻。",
+        avoid: "工作界面的框架部分。在那里，动效和特效会与数据争夺注意力。",
+      },
+    },
+    packages: {
+      title: "软件包",
+      note: "组件库经过拆分，应用只会引入它实际渲染的部分。共有 {count} 个组件拥有文档页面，分为{groups}。",
+      package: "软件包",
+      version: "版本",
+      role: "用途",
+      ui: "组件、布局、模式与 Hooks。",
+      tokens: "运行时 CSS 变量、主题 Provider 与字体。",
+      icons: "图标集，按单个图标 tree-shake。",
+      theme: "设计语言，以及切换它们的控件。",
+      brand: "标志、字标与品牌元数据。",
+      createSailor: "生成项目脚手架，可以指定外观。",
+    },
+    next: {
+      title: "下一步",
+      components: "每一个导出及其状态。",
+      templates: "完全由组件库搭建的完整页面。",
+      mcp: "供智能体查询组件和 Token 的只读工具。",
+      showcase: "以实际渲染尺寸呈现的组件。",
+      adoption: "{brand} 各产品实际用到了什么。",
+      changelog: "四个设计软件包每个版本的变更。",
+      note: "这些软件包以基础阶段的库发布：它们已在 {brand} 各产品中使用，但自身的元数据尚未将其标记为可用于生产环境。",
+    },
+  },
+  ecosystem: {
+    title: "生态",
+    description: "{site} 周边的工具与产品，每一项都标明可用、测试版或规划中。",
+    lead: "组件库只是其中一环。这里列出它周边的一切，以及每一项的确切完成程度：{live} 项可用，{beta} 项处于测试版，{planned} 项仍在规划。",
+    products: {
+      title: "产品",
+      note: "目前可以打开的 {count} 款产品，都在这里以更小的尺寸运行。预览就是产品本身，不是截图。",
+    },
+    labels: {
+      title: "状态标签的含义",
+      count: "{count} / {total}",
+      live: "现在就能通过链接使用。",
+      beta: "已经存在，仍在变化，可能有不完善之处。",
+      planned: "尚未构建。列出来是为了让你看到方向；目前没有可以链接的内容。",
+    },
+    audiences: {
+      design: {
+        title: "面向设计师",
+        note: "选择外观、生成色板、检查动效、查找图标。",
+      },
+      develop: {
+        title: "面向工程师",
+        note: "软件包、组件注册表，以及采用情况背后的数据。",
+      },
+      agent: {
+        title: "面向智能体",
+        note: "MCP 服务器、供机器读取的索引，以及教编程智能体掌握这套技术栈的技能。",
+      },
+    },
+    footnote:
+      "状态在一个文件中手动维护，每一项都附有判断依据。标为“{planned}”的项目不会带任何链接。",
+  },
+};

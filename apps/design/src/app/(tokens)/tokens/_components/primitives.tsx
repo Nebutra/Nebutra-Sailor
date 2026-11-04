@@ -37,7 +37,7 @@ export function PageHeader({
         {actions ? <div className="flex items-center gap-2 pt-2">{actions}</div> : null}
       </div>
       {children ? (
-        <div className="mt-4 max-w-3xl space-y-4 text-base text-neutral-11 sm:text-lg [&_p]:m-0">
+        <div className="mt-4 flex max-w-3xl flex-col gap-4 text-base text-neutral-11 sm:text-lg [&_p]:m-0">
           {children}
         </div>
       ) : null}
@@ -80,7 +80,7 @@ export function Section({
         {title}
       </h2>
       {note ? (
-        <div className="mt-3 mb-8 max-w-3xl space-y-3 text-base text-neutral-11 [&_p]:m-0">
+        <div className="mt-3 mb-8 flex max-w-3xl flex-col gap-3 text-base text-neutral-11 [&_p]:m-0">
           {note}
         </div>
       ) : (
@@ -231,7 +231,7 @@ export function ModeFrame({
       <p className="m-0 mb-5 flex items-baseline gap-2 text-sm">
         <span className="font-medium text-foreground">{mode === "dark" ? "Dark" : "Light"}</span>
         <code className="font-mono text-muted-foreground text-xs">
-          {mode === "dark" ? ".dark" : ":root"}
+          <bdi>{mode === "dark" ? ".dark" : ":root"}</bdi>
         </code>
       </p>
       {children}

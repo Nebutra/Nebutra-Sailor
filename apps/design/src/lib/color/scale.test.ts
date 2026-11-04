@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { wcagContrast } from "./contrast";
+import { apcaLc, wcagContrast } from "./contrast";
+import { inGamut } from "./gamut";
 import { hexToOklch } from "./oklch";
 import { evaluatePairs, generatePalette, generateScale, PAIRS, STEP_ROLES } from "./scale";
 
@@ -213,12 +214,122 @@ describe("generateScale", () => {
   });
 });
 
+describe("generateScale — every seed, both modes", () => {
+  const MODES = ["light", "dark"] as const;
+  /** +1 when lightness climbs with the step number (dark), −1 when it falls (light). */
+  const direction = (mode: (typeof MODES)[number]) => (mode === "dark" ? 1 : -1);
+
+  it("keeps steps 1–8 strictly monotonic in lightness, in the mode's direction", () => {
+    for (const [name, hex] of Object.entries(SEEDS)) {
+      for (const mode of MODES) {
+        const l = generateScale(hex, mode).map((step) => step.oklch.l);
+        for (let i = 1; i < 8; i += 1) {
+          const gap = ((l[i] as number) - (l[i - 1] as number)) * direction(mode);
+          expect(gap, `${name} ${mode} step ${i + 1}`).toBeGreaterThan(0.005);
+        }
+      }
+    }
+  });
+
+  it("puts both text steps past the borders, and 12 past 11", () => {
+    for (const [name, hex] of Object.entries(SEEDS)) {
+      for (const mode of MODES) {
+        const l = generateScale(hex, mode).map((step) => step.oklch.l);
+        const d = direction(mode);
+        expect(((l[10] as number) - (l[7] as number)) * d, `${name} ${mode} 11>8`).toBeGreaterThan(
+          0,
+        );
+        expect(
+          ((l[11] as number) - (l[10] as number)) * d,
+          `${name} ${mode} 12>11`,
+        ).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("derives dark perceptually rather than by inversion: a lifted floor and even, small steps", () => {
+    for (const hex of Object.values(SEEDS)) {
+      const dark = generateScale(hex, "dark").map((step) => step.oklch.l);
+      const light = generateScale(hex, "light").map((step) => step.oklch.l);
+      // Inverting light would put step 1 at 1 − 0.99 ≈ 0.01, a black hole.
+      expect(dark[0]).toBeGreaterThan(0.1);
+      expect(Math.abs((dark[0] as number) - (1 - (light[0] as number)))).toBeGreaterThan(0.08);
+      for (let i = 1; i < 5; i += 1) {
+        expect((dark[i] as number) - (dark[i - 1] as number)).toBeLessThan(0.065);
+      }
+    }
+  });
+
+  it("with the APCA target, also clears Lc 60 and Lc 75 on the subtle background", () => {
+    for (const [name, hex] of Object.entries(SEEDS)) {
+      for (const mode of MODES) {
+        const steps = generateScale(hex, mode, { target: "apca" });
+        const bg = steps[1]?.hex ?? "";
+        const low = steps[10]?.hex ?? "";
+        const high = steps[11]?.hex ?? "";
+        expect(Math.abs(apcaLc(low, bg)), `${name} ${mode} 11/2 Lc`).toBeGreaterThanOrEqual(60);
+        expect(Math.abs(apcaLc(high, bg)), `${name} ${mode} 12/2 Lc`).toBeGreaterThanOrEqual(75);
+        expect(wcagContrast(low, bg), `${name} ${mode} 11/2 WCAG`).toBeGreaterThanOrEqual(4.5);
+        expect(wcagContrast(high, bg), `${name} ${mode} 12/2 WCAG`).toBeGreaterThanOrEqual(7);
+      }
+    }
+  });
+
+  it("leaves a ladder that already clears APCA alone", () => {
+    const wcag = generateScale(SEEDS.blue, "light");
+    const apca = generateScale(SEEDS.blue, "light", { target: "apca" });
+    expect(apca.map((step) => step.hex)).toEqual(wcag.map((step) => step.hex));
+  });
+});
+
+describe("generateScale — OKLCH seeds and wide gamut", () => {
+  it("accepts an OKLCH seed and treats it exactly like the hex it maps to", () => {
+    const fromHex = generateScale(SEEDS.violet, "light");
+    const fromOklch = generateScale(hexToOklch(SEEDS.violet), "light");
+    expect(fromOklch.map((step) => step.hex)).toEqual(fromHex.map((step) => step.hex));
+  });
+
+  it("gives every step a display-p3 value", () => {
+    for (const step of generateScale(SEEDS.blue, "dark")) {
+      expect(step.p3).toMatch(/^color\(display-p3 [\d.]+ [\d.]+ [\d.]+\)$/);
+    }
+  });
+
+  it("keeps a seed sRGB cannot hold for P3 screens, and marks the steps that gain from it", () => {
+    const seed = { l: 0.66, c: 0.27, h: 145 };
+    expect(inGamut(seed, "srgb")).toBe(false);
+    const steps = generateScale(seed, "light");
+    const solid = steps[8];
+    expect(solid?.wide).toBe(true);
+    expect(solid?.oklch.c).toBeLessThan(seed.c);
+    expect(steps.some((step) => step.wide)).toBe(true);
+  });
+
+  it("never widens the text steps: their contrast is measured on the sRGB value", () => {
+    const steps = generateScale({ l: 0.62, c: 0.3, h: 25 }, "dark");
+    expect(steps[10]?.wide).toBe(false);
+    expect(steps[11]?.wide).toBe(false);
+  });
+
+  it("marks nothing wide for an sRGB seed whose ladder stays inside sRGB", () => {
+    expect(generateScale(SEEDS.nearGrey, "light").some((step) => step.wide)).toBe(false);
+  });
+});
+
 describe("generatePalette", () => {
   it("returns both modes for a normalised seed", () => {
     const palette = generatePalette("#2E65EE");
     expect(palette.seed).toBe("#2e65ee");
     expect(palette.light).toHaveLength(12);
     expect(palette.dark).toHaveLength(12);
+  });
+
+  it("passes the contrast target through to both modes", () => {
+    const palette = generatePalette(SEEDS.blue, { target: "apca" });
+    expect(palette.target).toBe("apca");
+    expect(palette.dark.map((step) => step.hex)).toEqual(
+      generateScale(SEEDS.blue, "dark", { target: "apca" }).map((step) => step.hex),
+    );
   });
 });
 

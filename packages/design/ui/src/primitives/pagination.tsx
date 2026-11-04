@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "@nebutra/icons";
+import { formatLabel, useUiLabels } from "@nebutra/ui/config";
 import type * as React from "react";
 import { paginationTokens } from "../tokens/components/pagination";
 import { cn } from "../utils/cn";
@@ -34,24 +35,19 @@ export interface PaginationProps extends Omit<React.ComponentPropsWithoutRef<"na
   next?: PaginationDestination;
   /**
    * Small caption above the previous page's title.
-   * @default "Previous"
+   * @default the locale's `pagination.previous` ("Previous")
    */
   previousLabel?: string;
   /**
    * Small caption above the next page's title.
-   * @default "Next"
+   * @default the locale's `pagination.next` ("Next")
    */
   nextLabel?: string;
   /**
-   * Accessible name of each link. It replaces the English default, so pass it to localise the
-   * rail; the visible caption (`previousLabel` / `nextLabel`) is separate.
-   * @default (direction, title) => `Go to ${direction} page: ${title}`
+   * Accessible name of each link. The visible caption (`previousLabel` / `nextLabel`) is separate.
+   * @default the locale's `pagination.goToPrevious` / `goToNext` ("Go to previous page: {title}")
    */
   linkLabel?: (direction: "previous" | "next", title: string) => string;
-}
-
-function defaultLinkLabel(direction: "previous" | "next", title: string): string {
-  return `Go to ${direction} page: ${title}`;
 }
 
 function paginationCssVars(style: React.CSSProperties | undefined): PaginationCssVars {
@@ -133,7 +129,7 @@ function PaginationRail({
  * A two-slot navigation rail for ordered content such as docs or posts, not a
  * numbered page list: there are no page numbers, current-page marker or
  * ellipsis. Each side is a titled link with a caption. The two sit side by side
- * from `sm` up and stack below it. The rail labels itself "Page navigation"
+ * from `sm` up and stack below it. The rail labels itself "Page navigation" (from the locale)
  * (override with `aria-label`). With neither `previous` nor `next` it renders nothing instead of
  * an empty landmark. In right-to-left pages the slots swap sides and the arrows mirror.
  *
@@ -148,15 +144,23 @@ function PaginationRail({
 export function Pagination({
   previous,
   next,
-  previousLabel = "Previous",
-  nextLabel = "Next",
-  linkLabel = defaultLinkLabel,
+  previousLabel: previousLabelProp,
+  nextLabel: nextLabelProp,
+  linkLabel: linkLabelProp,
   className,
   style,
-  "aria-label": ariaLabel = "Page navigation",
+  "aria-label": ariaLabelProp,
   ...props
 }: PaginationProps) {
+  const labels = useUiLabels("pagination");
   if (!previous && !next) return null;
+  const previousLabel = previousLabelProp ?? labels.previous;
+  const nextLabel = nextLabelProp ?? labels.next;
+  const ariaLabel = ariaLabelProp ?? labels.navigation;
+  const linkLabel =
+    linkLabelProp ??
+    ((direction: "previous" | "next", title: string) =>
+      formatLabel(direction === "previous" ? labels.goToPrevious : labels.goToNext, { title }));
   return (
     <nav
       aria-label={ariaLabel}

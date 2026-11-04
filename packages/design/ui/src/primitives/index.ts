@@ -7,6 +7,19 @@
  * Note: For typography, use the dedicated `typography/` module instead.
  */
 
+// Hooks and providers come from their own entry so the context is shared, not bundled per entry.
+export {
+  ConfigProvider,
+  type ConfigProviderProps,
+  type ConfigValue,
+  type Locale,
+  UiLabelsProvider,
+  type UiLabelsProviderProps,
+  UiLabelText,
+  useConfig,
+  useLocale,
+  useUiLabels,
+} from "@nebutra/ui/config";
 // ─── Radix-based UI components ───────────────────────────────────────────────
 export {
   Accordion,

@@ -19,7 +19,6 @@ import { overlayPrimitiveClassNames } from "./overlay";
 type PortalContainer = React.ComponentProps<typeof BaseMenu.Portal>["container"];
 
 type DropdownMenuContextValue = {
-  setOpen: (open: boolean) => void;
   /** Trigger element the reading direction is measured from. */
   triggerRef: React.RefObject<HTMLButtonElement | null>;
   /** Reading direction applied to the popups and handed to Base UI for arrow keys. */
@@ -68,7 +67,7 @@ function DropdownMenu({
     onOpenChange?.(nextOpen, eventDetails as never);
   }
 
-  const contextValue: DropdownMenuContextValue = { setOpen, triggerRef, direction };
+  const contextValue: DropdownMenuContextValue = { triggerRef, direction };
 
   return (
     <DropdownMenuContext.Provider value={contextValue}>
@@ -87,7 +86,10 @@ type DropdownMenuTriggerProps = React.ComponentProps<typeof BaseMenu.Trigger> & 
   asChild?: boolean;
 };
 
-/** Opens the menu, optionally applying trigger behavior to a single child element. */
+/**
+ * Opens the menu, optionally applying trigger behavior to a single child element. Base UI owns
+ * the whole interaction for both forms: a press toggles, and Enter, Space and ArrowDown open.
+ */
 const DropdownMenuTrigger = ({
   asChild,
   children: rawChildren,
@@ -96,40 +98,12 @@ const DropdownMenuTrigger = ({
   ...props
 }: DropdownMenuTriggerProps & { ref?: React.Ref<HTMLButtonElement> | undefined }) => {
   const children = resolveLazyChild(rawChildren);
-  const context = React.use(DropdownMenuContext);
-  const triggerRef = context?.triggerRef;
+  const triggerRef = React.use(DropdownMenuContext)?.triggerRef;
   // Memoised: a fresh callback ref every render would detach and re-register the trigger in Base UI.
   const mergedRef = React.useMemo(() => mergeRefs(ref, triggerRef), [ref, triggerRef]);
-  function openFromTrigger() {
-    context?.setOpen(true);
-  }
-
-  const childRenderElement =
-    asChild && React.isValidElement<Record<string, unknown>>(children)
-      ? React.cloneElement(children, {
-          onMouseDown: (event: React.MouseEvent<HTMLElement>) => {
-            (
-              children.props.onMouseDown as
-                | ((event: React.MouseEvent<HTMLElement>) => void)
-                | undefined
-            )?.(event);
-            if (!event.defaultPrevented) {
-              openFromTrigger();
-            }
-          },
-          onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
-            (
-              children.props.onKeyDown as
-                | ((event: React.KeyboardEvent<HTMLElement>) => void)
-                | undefined
-            )?.(event);
-            if (!event.defaultPrevented && (event.key === "Enter" || event.key === " ")) {
-              openFromTrigger();
-            }
-          },
-        })
-      : null;
-
+  // The child goes to Base UI as it is. Opening it again from our own keydown or mousedown
+  // handler made Enter open the menu and its native click close it straight after.
+  const childRenderElement = asChild && React.isValidElement(children) ? children : null;
   const renderElement = childRenderElement ?? render;
   return (
     <BaseMenu.Trigger

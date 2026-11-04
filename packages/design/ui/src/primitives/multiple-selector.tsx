@@ -1,6 +1,7 @@
 "use client";
 
 import { Cross as XIcon } from "@nebutra/icons";
+import { formatLabel, useUiLabels } from "@nebutra/ui/config";
 import { Command as CommandPrimitive, useCommandState } from "cmdk";
 import * as React from "react";
 import { type Ref, useEffect } from "react";
@@ -116,11 +117,14 @@ export interface MultipleSelectorProps {
    */
   hideClearAllButton?: boolean;
   /**
-   * Accessible name for an option's remove button. Pass a translated string.
-   * @default (optionLabel) => `Remove ${optionLabel}`
+   * Accessible name for an option's remove button.
+   * @default the locale's `multipleSelector.remove` ("Remove {label}")
    */
   removeLabel?: (optionLabel: string) => string;
-  /** Accessible name for the clear-all button. Pass a translated string. */
+  /**
+   * Accessible name for the clear-all button.
+   * @default the locale's `multipleSelector.clearAll` ("Clear all")
+   */
   clearAllLabel?: string;
 }
 
@@ -279,9 +283,14 @@ const MultipleSelector = ({
   commandProps,
   inputProps,
   hideClearAllButton = false,
-  removeLabel = (optionLabel) => `Remove ${optionLabel}`,
-  clearAllLabel = "Clear all",
+  removeLabel: removeLabelProp,
+  clearAllLabel: clearAllLabelProp,
 }: MultipleSelectorProps & { ref?: React.Ref<MultipleSelectorRef> | undefined }) => {
+  const labels = useUiLabels("multipleSelector");
+  const removeLabel =
+    removeLabelProp ??
+    ((optionLabel: string) => formatLabel(labels.remove, { label: optionLabel }));
+  const clearAllLabel = clearAllLabelProp ?? labels.clearAll;
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [open, setOpen] = React.useState(false);
   const [onScrollbar, setOnScrollbar] = React.useState(false);

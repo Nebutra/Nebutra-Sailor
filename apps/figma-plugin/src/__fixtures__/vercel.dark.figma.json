@@ -1,0 +1,737 @@
+{
+  "format": "nebutra.figma-variables",
+  "version": 1,
+  "language": {
+    "id": "vercel",
+    "name": "Vercel"
+  },
+  "generator": "@nebutra/design-sync",
+  "collections": [
+    {
+      "id": "base",
+      "name": "Base",
+      "modes": [
+        {
+          "modeId": "value",
+          "name": "Value"
+        }
+      ],
+      "defaultModeId": "value"
+    },
+    {
+      "id": "theme",
+      "name": "Theme",
+      "modes": [
+        {
+          "modeId": "dark",
+          "name": "Dark"
+        }
+      ],
+      "defaultModeId": "dark"
+    }
+  ],
+  "variables": [
+    {
+      "id": "nebutra-blue-50",
+      "name": "color/nebutra-blue/50",
+      "collectionId": "base",
+      "resolvedType": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--nebutra-blue-50)"
+      },
+      "valuesByMode": {
+        "value": {
+          "r": 0.941176,
+          "g": 0.956863,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "nebutra-blue-100",
+      "name": "color/nebutra-blue/100",
+      "collectionId": "base",
+      "resolvedType": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--nebutra-blue-100)"
+      },
+      "valuesByMode": {
+        "value": {
+          "r": 0.858824,
+          "g": 0.894118,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "nebutra-blue-200",
+      "name": "color/nebutra-blue/200",
+      "collectionId": "base",
+      "resolvedType": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--nebutra-blue-200)"
+      },
+      "valuesByMode": {
+        "value": {
+          "r": 0.729412,
+          "g": 0.784314,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "nebutra-blue-300",
+      "name": "color/nebutra-blue/300",
+      "collectionId": "base",
+      "resolvedType": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--nebutra-blue-300)"
+      },
+      "valuesByMode": {
+        "value": {
+          "r": 0.568627,
+          "g": 0.654902,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "nebutra-blue-400",
+      "name": "color/nebutra-blue/400",
+      "collectionId": "base",
+      "resolvedType": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--nebutra-blue-400)"
+      },
+      "valuesByMode": {
+        "value": {
+          "r": 0.360784,
+          "g": 0.486275,
+          "b": 0.980392,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "nebutra-blue-500",
+      "name": "color/nebutra-blue/500",
+      "collectionId": "base",
+      "resolvedType": "COLOR",
+      "description": "Base brand color — 云毓蓝",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--nebutra-blue-500)"
+      },
+      "valuesByMode": {
+        "value": {
+          "r": 0,
+          "g": 0.2,
+          "b": 0.996078,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "breakpoint-xs",
+      "name": "size/breakpoint/xs",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "420px — narrow-phone grid flip",
+      "scopes": ["WIDTH_HEIGHT"],
+      "codeSyntax": {
+        "WEB": "var(--breakpoint-xs)"
+      },
+      "valuesByMode": {
+        "value": 420
+      }
+    },
+    {
+      "id": "breakpoint-tight",
+      "name": "size/breakpoint/tight",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "1080px — dense dashboard header horizontal",
+      "scopes": ["WIDTH_HEIGHT"],
+      "codeSyntax": {
+        "WEB": "var(--breakpoint-tight)"
+      },
+      "valuesByMode": {
+        "value": 1080
+      }
+    },
+    {
+      "id": "breakpoint-shell",
+      "name": "size/breakpoint/shell",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "1180px — three-pane shell threshold",
+      "scopes": ["WIDTH_HEIGHT"],
+      "codeSyntax": {
+        "WEB": "var(--breakpoint-shell)"
+      },
+      "valuesByMode": {
+        "value": 1180
+      }
+    },
+    {
+      "id": "breakpoint-3xl",
+      "name": "size/breakpoint/3xl",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "1800px — 4K / Studio Display friendliness",
+      "scopes": ["WIDTH_HEIGHT"],
+      "codeSyntax": {
+        "WEB": "var(--breakpoint-3xl)"
+      },
+      "valuesByMode": {
+        "value": 1800
+      }
+    },
+    {
+      "id": "radius-none",
+      "name": "size/radius/none",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "Job: flush. Edge-to-edge surfaces — a full-bleed table row, a segment welded to its neighbour, an inset that must not round twice.",
+      "scopes": ["CORNER_RADIUS"],
+      "codeSyntax": {
+        "WEB": "var(--radius-none)"
+      },
+      "valuesByMode": {
+        "value": 0
+      }
+    },
+    {
+      "id": "radius-xs",
+      "name": "size/radius/xs",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "Job: swatch. The smallest corner that still reads as intentional at 8-12px: chart legend keys, mark highlights, progress and sparkline bar caps. Added because 18 call sites had hand-written 1px, 2px and 3px corners with no step to reach for. Matches the bottom of the Tailwind scale, so rounded-xs and var(--radius-xs) agree.",
+      "scopes": ["CORNER_RADIUS"],
+      "codeSyntax": {
+        "WEB": "var(--radius-xs)"
+      },
+      "valuesByMode": {
+        "value": 2
+      }
+    },
+    {
+      "id": "type-xs-size",
+      "name": "type/xs/size",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": ["FONT_SIZE"],
+      "codeSyntax": {
+        "WEB": "var(--type-xs-size)"
+      },
+      "valuesByMode": {
+        "value": 12
+      }
+    },
+    {
+      "id": "type-xs-leading",
+      "name": "type/xs/leading",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--type-xs-leading)"
+      },
+      "valuesByMode": {
+        "value": 1.4
+      }
+    },
+    {
+      "id": "type-sm-size",
+      "name": "type/sm/size",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": ["FONT_SIZE"],
+      "codeSyntax": {
+        "WEB": "var(--type-sm-size)"
+      },
+      "valuesByMode": {
+        "value": 14
+      }
+    },
+    {
+      "id": "type-sm-leading",
+      "name": "type/sm/leading",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--type-sm-leading)"
+      },
+      "valuesByMode": {
+        "value": 1.5
+      }
+    },
+    {
+      "id": "type-xl-size",
+      "name": "type/xl/size",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": ["FONT_SIZE"],
+      "codeSyntax": {
+        "WEB": "var(--type-xl-size)"
+      },
+      "valuesByMode": {
+        "value": 20
+      }
+    },
+    {
+      "id": "type-xl-leading",
+      "name": "type/xl/leading",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--type-xl-leading)"
+      },
+      "valuesByMode": {
+        "value": 1.45
+      }
+    },
+    {
+      "id": "type-display-size",
+      "name": "type/display/size",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": ["FONT_SIZE"],
+      "codeSyntax": {
+        "WEB": "var(--type-display-size)"
+      },
+      "valuesByMode": {
+        "value": {
+          "type": "VARIABLE_ALIAS",
+          "id": "type-xl-size"
+        }
+      }
+    },
+    {
+      "id": "type-display-leading",
+      "name": "type/display/leading",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--type-display-leading)"
+      },
+      "valuesByMode": {
+        "value": {
+          "type": "VARIABLE_ALIAS",
+          "id": "type-xl-leading"
+        }
+      }
+    },
+    {
+      "id": "type-body-size",
+      "name": "type/body/size",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": ["FONT_SIZE"],
+      "codeSyntax": {
+        "WEB": "var(--type-body-size)"
+      },
+      "valuesByMode": {
+        "value": {
+          "type": "VARIABLE_ALIAS",
+          "id": "type-sm-size"
+        }
+      }
+    },
+    {
+      "id": "type-body-leading",
+      "name": "type/body/leading",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--type-body-leading)"
+      },
+      "valuesByMode": {
+        "value": {
+          "type": "VARIABLE_ALIAS",
+          "id": "type-sm-leading"
+        }
+      }
+    },
+    {
+      "id": "type-label-size",
+      "name": "type/label/size",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": ["FONT_SIZE"],
+      "codeSyntax": {
+        "WEB": "var(--type-label-size)"
+      },
+      "valuesByMode": {
+        "value": {
+          "type": "VARIABLE_ALIAS",
+          "id": "type-xs-size"
+        }
+      }
+    },
+    {
+      "id": "type-label-leading",
+      "name": "type/label/leading",
+      "collectionId": "base",
+      "resolvedType": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--type-label-leading)"
+      },
+      "valuesByMode": {
+        "value": {
+          "type": "VARIABLE_ALIAS",
+          "id": "type-xs-leading"
+        }
+      }
+    },
+    {
+      "id": "overlay-faint",
+      "name": "overlay/faint",
+      "collectionId": "theme",
+      "resolvedType": "COLOR",
+      "description": "Light-mode faint overlay (6% black)",
+      "scopes": ["ALL_FILLS", "STROKE_COLOR", "EFFECT_COLOR"],
+      "codeSyntax": {
+        "WEB": "var(--overlay-faint)"
+      },
+      "valuesByMode": {
+        "dark": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.06
+        }
+      }
+    },
+    {
+      "id": "font-sans",
+      "name": "fontFamily/sans",
+      "collectionId": "base",
+      "resolvedType": "STRING",
+      "description": "",
+      "scopes": ["FONT_FAMILY"],
+      "codeSyntax": {
+        "WEB": "var(--font-sans)"
+      },
+      "valuesByMode": {
+        "value": "Geist Sans"
+      }
+    },
+    {
+      "id": "font-cn",
+      "name": "fontFamily/cn",
+      "collectionId": "base",
+      "resolvedType": "STRING",
+      "description": "CJK-locale stack — same order as sans, minus the Latin-only system faces",
+      "scopes": ["FONT_FAMILY"],
+      "codeSyntax": {
+        "WEB": "var(--font-cn)"
+      },
+      "valuesByMode": {
+        "value": "Geist Sans"
+      }
+    },
+    {
+      "id": "font-display",
+      "name": "fontFamily/display",
+      "collectionId": "base",
+      "resolvedType": "STRING",
+      "description": "",
+      "scopes": ["FONT_FAMILY"],
+      "codeSyntax": {
+        "WEB": "var(--font-display)"
+      },
+      "valuesByMode": {
+        "value": "Geist Sans"
+      }
+    },
+    {
+      "id": "font-heading",
+      "name": "fontFamily/heading",
+      "collectionId": "base",
+      "resolvedType": "STRING",
+      "description": "",
+      "scopes": ["FONT_FAMILY"],
+      "codeSyntax": {
+        "WEB": "var(--font-heading)"
+      },
+      "valuesByMode": {
+        "value": "Geist Sans"
+      }
+    },
+    {
+      "id": "font-mono",
+      "name": "fontFamily/mono",
+      "collectionId": "base",
+      "resolvedType": "STRING",
+      "description": "",
+      "scopes": ["FONT_FAMILY"],
+      "codeSyntax": {
+        "WEB": "var(--font-mono)"
+      },
+      "valuesByMode": {
+        "value": "Geist Mono"
+      }
+    },
+    {
+      "id": "brand-primary",
+      "name": "brand/primary",
+      "collectionId": "theme",
+      "resolvedType": "COLOR",
+      "description": "Brand primary — 云毓蓝",
+      "scopes": ["ALL_FILLS", "STROKE_COLOR", "EFFECT_COLOR"],
+      "codeSyntax": {
+        "WEB": "var(--brand-primary)"
+      },
+      "valuesByMode": {
+        "dark": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "brand-accent",
+      "name": "brand/accent",
+      "collectionId": "theme",
+      "resolvedType": "COLOR",
+      "description": "Brand accent — 云毓青",
+      "scopes": ["ALL_FILLS", "STROKE_COLOR", "EFFECT_COLOR"],
+      "codeSyntax": {
+        "WEB": "var(--brand-accent)"
+      },
+      "valuesByMode": {
+        "dark": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "brand-tertiary",
+      "name": "brand/tertiary",
+      "collectionId": "theme",
+      "resolvedType": "COLOR",
+      "description": "",
+      "scopes": ["ALL_FILLS", "STROKE_COLOR", "EFFECT_COLOR"],
+      "codeSyntax": {
+        "WEB": "var(--brand-tertiary)"
+      },
+      "valuesByMode": {
+        "dark": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "brand-gradient-start",
+      "name": "brand/gradient/start",
+      "collectionId": "theme",
+      "resolvedType": "COLOR",
+      "description": "Legacy alias of --primary (shadcn product blue). Prefer bg-primary / Button default.",
+      "scopes": ["ALL_FILLS", "STROKE_COLOR", "EFFECT_COLOR"],
+      "codeSyntax": {
+        "WEB": "var(--brand-gradient-start)"
+      },
+      "valuesByMode": {
+        "dark": {
+          "type": "VARIABLE_ALIAS",
+          "id": "primary"
+        }
+      }
+    },
+    {
+      "id": "brand-gradient-end",
+      "name": "brand/gradient/end",
+      "collectionId": "theme",
+      "resolvedType": "COLOR",
+      "description": "Legacy alias of --primary. Prefer hover:bg-primary/90.",
+      "scopes": ["ALL_FILLS", "STROKE_COLOR", "EFFECT_COLOR"],
+      "codeSyntax": {
+        "WEB": "var(--brand-gradient-end)"
+      },
+      "valuesByMode": {
+        "dark": {
+          "type": "VARIABLE_ALIAS",
+          "id": "primary"
+        }
+      }
+    },
+    {
+      "id": "status-info",
+      "name": "status/info",
+      "collectionId": "theme",
+      "resolvedType": "COLOR",
+      "description": "VI: Info = Brand Blue",
+      "scopes": ["ALL_FILLS", "STROKE_COLOR", "EFFECT_COLOR"],
+      "codeSyntax": {
+        "WEB": "var(--status-info)"
+      },
+      "valuesByMode": {
+        "dark": {
+          "type": "VARIABLE_ALIAS",
+          "id": "nebutra-blue-400"
+        }
+      }
+    },
+    {
+      "id": "primary",
+      "name": "shadcn/primary",
+      "collectionId": "theme",
+      "resolvedType": "COLOR",
+      "description": "House action fill = ink, not blue (owner decision 2026-09-24). Every measured reference ships a solid near-black primary (Vercel #171717, Figma #000) and keeps its one saturated hue for a single signal. Blue now lives on --ring (focus, selection) only.",
+      "scopes": ["ALL_FILLS", "STROKE_COLOR", "EFFECT_COLOR"],
+      "codeSyntax": {
+        "WEB": "hsl(var(--primary))"
+      },
+      "valuesByMode": {
+        "dark": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "ring",
+      "name": "shadcn/ring",
+      "collectionId": "theme",
+      "resolvedType": "COLOR",
+      "description": "The House blue. Focus rings, selection and links — the one saturated hue on a product screen. #2e65ee light / #6b93f5 dark.",
+      "scopes": ["STROKE_COLOR", "EFFECT_COLOR"],
+      "codeSyntax": {
+        "WEB": "hsl(var(--ring))"
+      },
+      "valuesByMode": {
+        "dark": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "brand-category-carbon",
+      "name": "brand/category-carbon",
+      "collectionId": "base",
+      "resolvedType": "COLOR",
+      "description": "",
+      "scopes": ["ALL_FILLS", "STROKE_COLOR", "EFFECT_COLOR"],
+      "codeSyntax": {
+        "WEB": "var(--brand-category-carbon)"
+      },
+      "valuesByMode": {
+        "value": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        }
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "cssVar": "--ease-in",
+      "name": "easing.in",
+      "type": "cubicBezier",
+      "reason": "easing: Figma variables have no easing type"
+    },
+    {
+      "cssVar": "--ease-out",
+      "name": "easing.out",
+      "type": "cubicBezier",
+      "reason": "easing: Figma variables have no easing type"
+    },
+    {
+      "cssVar": "--spring-snappy-easing",
+      "name": "spring.snappy.easing",
+      "type": "string",
+      "reason": "free-form CSS text with no Figma variable type"
+    },
+    {
+      "cssVar": "--spring-smooth-easing",
+      "name": "spring.smooth.easing",
+      "type": "string",
+      "reason": "free-form CSS text with no Figma variable type"
+    },
+    {
+      "cssVar": "--ring-hairline",
+      "name": "ring.hairline",
+      "type": "shadow",
+      "reason": "shadow: Figma variables have no effect type (use an effect style)"
+    },
+    {
+      "cssVar": "--brand-gradient-logo",
+      "name": "brand.gradient.logo",
+      "type": "gradient",
+      "reason": "gradient: Figma variables have no gradient type"
+    },
+    {
+      "cssVar": "--brand-gradient-logo-reverse",
+      "name": "brand.gradient.logo-reverse",
+      "type": "gradient",
+      "reason": "gradient: Figma variables have no gradient type"
+    },
+    {
+      "cssVar": "--elevation-xs",
+      "name": "elevation.xs",
+      "type": "shadow",
+      "reason": "shadow: Figma variables have no effect type (use an effect style)"
+    },
+    {
+      "cssVar": "--category-1",
+      "name": "category.1",
+      "type": "color",
+      "reason": "colour the exporter cannot evaluate",
+      "css": "color-mix(in oklab, color-mix(in oklab, hsl(0 0% 93%) 55%, hsl(0 0% 0%)) 75%, oklch(from hsl(0 0% 100%) l c h))"
+    },
+    {
+      "cssVar": "--category-2",
+      "name": "category.2",
+      "type": "color",
+      "reason": "colour the exporter cannot evaluate",
+      "css": "color-mix(in oklab, color-mix(in oklab, hsl(0 0% 93%) 67%, hsl(0 0% 0%)) 75%, oklch(from hsl(0 0% 100%) l c calc(h + 72)))"
+    }
+  ]
+}

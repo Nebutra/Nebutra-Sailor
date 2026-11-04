@@ -5,25 +5,27 @@ import { InstallCard } from "@/components/component-code";
 import { A11yList, DoDont, KeyboardTable } from "@/components/component-guidance";
 import { ComponentMaintainers } from "@/components/component-maintainers";
 import { ComponentSection } from "@/components/component-section";
+import { ComponentTokens } from "@/components/component-tokens";
 import { UsedBy } from "@/components/component-used-by";
+import { PageActions } from "@/components/page-actions";
+import { ExampleStackBlitzProvider } from "@/components/page-actions-example";
 import { apiForEntry } from "@/lib/components/api-docs";
 import { mergeCva } from "@/lib/components/api-merge";
-import { importLine } from "@/lib/components/code-gen";
-import type { DemoProps, Derived } from "@/lib/components/derived";
+import {
+  componentTokens,
+  languageOverrides,
+  TOKENLESS,
+} from "@/lib/components/component-tokens-source";
+import { derive, importLineFor } from "@/lib/components/derive";
+import type { DemoProps } from "@/lib/components/derived";
 import { LIVE_DOCS } from "@/lib/components/docs";
 import { GUIDANCE } from "@/lib/components/guidance";
 import { PreviewTheme } from "@/lib/components/preview-theme";
-import type { ComponentEntry } from "@/lib/components/registry";
 import { COMPONENTS, COMPONENTS_BY_SLUG, GROUPS } from "@/lib/components/registry";
-import {
-  type CvaSpec,
-  findConstArray,
-  findCva,
-  findObjectKeys,
-  findUnion,
-  storyFor,
-} from "@/lib/components/ui-source";
+import { findRepoFile } from "@/lib/mcp/repo";
+import { componentEditFiles, componentMarkdownPath, editUrl } from "@/lib/page-actions";
 import { SITE_NAME } from "@/lib/site";
+import { stackblitzExamples } from "@/lib/stackblitz-examples";
 import { PageHeader } from "../../../(tokens)/tokens/_components/primitives";
 
 /**
@@ -50,43 +52,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${entry.name} — ${SITE_NAME}`,
     description: entry.blurb,
-  };
-}
-
-/**
- * What a reader pastes to start using the component: the exports the page
- * covers, minus the cva helpers. A long list falls back to the headline name
- * rather than a wall of imports.
- */
-function importLineFor(entry: ComponentEntry, from: string): string {
-  const names = entry.covers.filter((name) => !name.endsWith("Variants"));
-  const shown = names.length > 0 && names.length <= 4 ? names : [entry.name];
-  return importLine([...shown], from);
-}
-
-function derive(entry: ComponentEntry): Derived {
-  const cva: Record<string, CvaSpec> = {};
-  for (const request of entry.cva ?? []) {
-    const found = findCva(request.file ?? entry.entry, request.name);
-    if (found) cva[request.as] = found;
-  }
-
-  const axes: Record<string, string[]> = {};
-  for (const request of entry.axes ?? []) {
-    const values =
-      request.kind === "union"
-        ? findUnion(request.file, request.name)
-        : request.kind === "constArray"
-          ? findConstArray(request.file, request.name)
-          : findObjectKeys(request.file, request.name);
-    if (values) axes[request.as] = values;
-  }
-
-  return {
-    cva,
-    axes,
-    sourceFile: `packages/design/ui/src/${entry.entry}`,
-    storyFile: storyFor(entry.entry),
   };
 }
 
@@ -120,8 +85,21 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const { blocks, unresolved } = apiForEntry(entry, COMPONENTS);
   const apiBlocks = blocks.map((block) => mergeCva(block, derived.cva));
   const guidance = GUIDANCE[entry.slug];
+  const tokenReport = componentTokens(entry);
+  const tokenLanguages = languageOverrides(tokenReport.tokens.map((token) => token.name));
 
   const importLine = importLineFor(entry, group?.importPath ?? "@nebutra/ui");
+
+  // The header's actions menu: the files this page is built from, and the
+  // examples that run on the packages as published (see stackblitz-examples.ts).
+  const editFiles = componentEditFiles({
+    slug: entry.slug,
+    sourceFile: derived.sourceFile,
+    playground: live !== null,
+    guidance: Boolean(guidance?.keyboard || guidance?.a11y || (guidance?.dos && guidance.donts)),
+    exists: (path) => findRepoFile(path) !== null,
+  }).map((file) => ({ ...file, href: editUrl(file.path) }));
+  const stackblitz = stackblitzExamples(entry);
 
   const axes = [
     ...Object.values(derived.cva).flatMap((spec) =>
@@ -132,7 +110,19 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
   return (
     <div className="flex flex-col">
-      <PageHeader eyebrow={`components / ${entry.slug}`} title={entry.name}>
+      <PageHeader
+        actions={
+          <PageActions
+            editFiles={editFiles}
+            examples={stackblitz.examples}
+            markdownPath={componentMarkdownPath(entry.slug)}
+            pagePath={`/components/${entry.slug}`}
+            versions={stackblitz.versions}
+          />
+        }
+        eyebrow={`components / ${entry.slug}`}
+        title={entry.name}
+      >
         <p>{entry.blurb}</p>
       </PageHeader>
 
@@ -156,7 +146,9 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
       <PreviewTheme>
         <ComponentSection title="Examples">
-          <Demo derived={derived} />
+          <ExampleStackBlitzProvider examples={stackblitz.examples} versions={stackblitz.versions}>
+            <Demo derived={derived} />
+          </ExampleStackBlitzProvider>
         </ComponentSection>
         {live ? <live.StatesMatrix derived={derived} /> : null}
       </PreviewTheme>
@@ -172,6 +164,31 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         title="API"
       >
         <ApiBlocks blocks={apiBlocks} unresolved={unresolved} />
+      </ComponentSection>
+
+      <ComponentSection
+        note={
+          <p>
+            The CSS custom properties {entry.name} reads, found in{" "}
+            {tokenReport.files.map((file, index) => (
+              <span key={file}>
+                {index > 0 ? (index === tokenReport.files.length - 1 ? " and " : ", ") : null}
+                <code className="break-all font-mono text-sm">{file}</code>
+              </span>
+            ))}{" "}
+            when this site is built. Values are read from this page, so they change with the design
+            language and mode in the header. Click a name to copy it.
+          </p>
+        }
+        title="Design tokens"
+      >
+        {tokenReport.tokens.length > 0 ? (
+          <ComponentTokens languages={tokenLanguages} tokens={tokenReport.tokens} />
+        ) : (
+          <p className="m-0 max-w-3xl text-muted-foreground text-sm">
+            {TOKENLESS[entry.slug] ?? "No design token is read from this component's source."}
+          </p>
+        )}
       </ComponentSection>
 
       {guidance?.keyboard || guidance?.a11y ? (

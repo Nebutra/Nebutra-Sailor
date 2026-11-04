@@ -37,6 +37,9 @@ function runBrandApply() {
   execFileSync(join(ROOT, "node_modules/.bin/tsx"), [join(ROOT, "scripts/brand-apply.ts")], {
     cwd: ROOT,
     stdio: "pipe",
+    // A child that never exits (a stuck `biome format --stdin` has been seen)
+    // must fail the test inside its own 120s budget, not hang the suite.
+    timeout: 100_000,
   });
 }
 

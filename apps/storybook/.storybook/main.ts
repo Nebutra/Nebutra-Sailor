@@ -144,6 +144,10 @@ const config: StorybookConfig = {
               "../../../packages/design/ui/src/utils/portal-container.tsx",
             ),
           },
+          {
+            find: /^@nebutra\/ui\/config$/,
+            replacement: resolve(HERE, "../../../packages/design/ui/src/config/index.ts"),
+          },
           { find: /^next\/link$/, replacement: resolve(stubsDir, "./next-link.tsx") },
           { find: /^next\/image$/, replacement: resolve(stubsDir, "./next-image.tsx") },
           { find: /^next\/navigation$/, replacement: resolve(stubsDir, "./next-navigation.tsx") },

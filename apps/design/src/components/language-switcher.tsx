@@ -35,6 +35,9 @@ import {
 import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
 import { type Mode, PaletteDots } from "@/components/language-gallery";
+import { fill, rich } from "@/lib/i18n/format";
+import { languageTagline } from "@/lib/i18n/languages";
+import { useShellMessages, useSiteLocale } from "@/lib/i18n/use-site-locale";
 import { useMounted } from "@/lib/use-mounted";
 
 /** The site's mode once the stored theme is known; light until then. */
@@ -68,6 +71,8 @@ export interface LanguageSwitcherProps {
 export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitcherProps) {
   const { active, select } = useDesignLanguage();
   const mode = useSiteMode();
+  const locale = useSiteLocale();
+  const m = useShellMessages().designLanguage;
   const [open, setOpen] = React.useState(false);
   const current = LANGUAGES.find((language) => language.id === active) ?? LANGUAGES[0];
 
@@ -75,6 +80,8 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
   useShortcut(shortcut ? toggle : noop);
 
   if (!current) return null;
+  // Language names are names in every locale; the tagline is translated.
+  const tagline = languageTagline(current, locale);
 
   // The design system's menu, not a hand-rolled one: it brings the roving
   // focus, typeahead and portal the old hand-written menu re-implemented.
@@ -82,7 +89,7 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
     <DropdownMenu onOpenChange={setOpen} open={open}>
       <DropdownMenuTrigger asChild>
         <button
-          aria-label={`Design language: ${current.name}`}
+          aria-label={fill(m.trigger, { name: current.name })}
           className={cn(
             // A crumb, not a field: no border, no fill at rest, the tint on
             // hover and while open is the only thing that says "press me".
@@ -99,10 +106,10 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-[min(19rem,calc(100vw-2rem))]" sideOffset={8}>
         <DropdownMenuLabel className="flex items-baseline justify-between gap-3 px-2 py-1.5">
-          <span>Design language</span>
+          <span>{m.menu}</span>
           {shortcut ? (
             <span className="hidden items-center gap-1.5 font-normal text-2xs text-muted-foreground md:inline-flex">
-              Switch <Kbd small>L</Kbd>
+              {rich(m.shortcut, { key: <Kbd small>L</Kbd> })}
             </span>
           ) : null}
         </DropdownMenuLabel>
@@ -119,10 +126,15 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
-        {current.tagline ? (
+        {tagline ? (
           <>
             <DropdownMenuSeparator />
-            <p className="m-0 px-2 py-1.5 text-muted-foreground text-xs">{current.tagline}</p>
+            <p
+              className="m-0 px-2 py-1.5 text-muted-foreground text-xs"
+              lang={tagline.english ? "en" : undefined}
+            >
+              {tagline.text}
+            </p>
           </>
         ) : null}
       </DropdownMenuContent>

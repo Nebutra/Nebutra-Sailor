@@ -240,7 +240,7 @@ export const PATTERNS: readonly Pattern[] = [
     slug: "charts",
     title: "Charts",
     intro:
-      "The chart primitives wrap Recharts and take their colour, grid and tooltip styling from the tokens, so a chart re-skins with the rest of the product when the design language changes.",
+      "Recharts, wrapped so its colour, grid and tooltip come from the tokens. A chart re-skins with the rest of the product when the design language changes.",
     columns: ["Piece", "What it owns", "Note"],
     rows: [
       {

@@ -1,0 +1,30 @@
+{
+  "name": "@nebutra/figma-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "nebutra": {
+    "status": "wip",
+    "graph": "labs",
+    "productionReady": false
+  },
+  "description": "Figma plugin that imports a Nebutra design language as Figma Variables, from the design site's token export.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "fixtures": "node scripts/fixtures.mjs",
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.ui.json",
+    "test": "vitest run",
+    "test:live": "FIGMA_PLUGIN_LIVE_ORIGIN=${FIGMA_PLUGIN_LIVE_ORIGIN:-http://localhost:3109} vitest run src/live.test.ts"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "1.142.0",
+    "@nebutra/brand": "workspace:*",
+    "@nebutra/design-sync": "workspace:*",
+    "@nebutra/tokens": "workspace:*",
+    "esbuild": "^0.28.1",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "license": "Apache-2.0"
+}

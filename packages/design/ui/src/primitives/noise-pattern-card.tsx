@@ -49,8 +49,10 @@ export function NoisePatternCard({
         "border-border",
         className,
       )}
-      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -20 }}
-      animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      // Same targets either way: the server cannot read the preference, so only
+      // the transition may depend on it (see reduced-motion-hydration.test).
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.8, ease: "easeOut" }}
     >
       <div

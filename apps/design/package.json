@@ -10,17 +10,20 @@
   "description": "Nebutra design system documentation, component playgrounds, tokens, and adoption tooling.",
   "scripts": {
     "predev": "node ../../scripts/lint-inert-dimensions.mjs --write apps/design/src/lib/generated/switchability.json && node scripts/adoption.mjs --write apps/design/src/lib/generated/adoption.json",
-    "prebuild": "node ../../scripts/lint-inert-dimensions.mjs --write apps/design/src/lib/generated/switchability.json && node scripts/adoption.mjs --write apps/design/src/lib/generated/adoption.json",
+    "prebuild": "node ../../scripts/lint-inert-dimensions.mjs --write apps/design/src/lib/generated/switchability.json && node scripts/adoption.mjs --write apps/design/src/lib/generated/adoption.json && node scripts/mcp-catalog.mjs --write apps/design/src/lib/mcp/generated/catalog.json",
     "dev": "next dev --port 3109",
     "build": "next build --webpack",
     "start": "next start --port 3109",
     "typecheck": "node ../../scripts/next-typegen-guard.mjs && tsc --noEmit",
     "test": "vitest run",
     "clean": "rm -rf .next",
-    "audit:contrast": "node scripts/audit-rendered-contrast.mjs"
+    "audit:contrast": "node scripts/audit-rendered-contrast.mjs",
+    "mcp:catalog": "node scripts/mcp-catalog.mjs --write apps/design/src/lib/mcp/generated/catalog.json"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.0",
     "@nebutra/brand": "workspace:*",
+    "@nebutra/design-sync": "workspace:*",
     "@nebutra/design-tokens": "workspace:*",
     "@nebutra/fonts": "workspace:*",
     "@nebutra/health": "workspace:*",
@@ -31,15 +34,18 @@
     "geist": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "ajv": "^8.18.0",
     "tailwindcss": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vite": "catalog:"
   },
   "license": "Apache-2.0"
 }

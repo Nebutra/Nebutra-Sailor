@@ -24,6 +24,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      // Shared client contexts: one module instance however a file reaches them.
+      "@nebutra/ui/config": path.resolve(__dirname, "./src/config/index.ts"),
       "@nebutra/ui/utils/portal-container": path.resolve(
         __dirname,
         "./src/utils/portal-container.tsx",

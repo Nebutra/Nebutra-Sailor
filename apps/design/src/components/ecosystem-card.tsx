@@ -9,11 +9,22 @@ const STATUS_VARIANT = {
   planned: "coming-soon",
 } as const satisfies Record<EcosystemStatus, string>;
 
-/** One word, one colour: the state of a piece of the ecosystem, never decoration. */
-export function StatusBadge({ status }: { status: EcosystemStatus }) {
+/**
+ * One word, one colour: the state of a piece of the ecosystem, never decoration.
+ * `label` is that word in the page's language (`shellMessages(locale).status`);
+ * English when absent. The planned badge is italic, which Han text can only
+ * fake with a slant, so a Chinese page sets it upright.
+ */
+export function StatusBadge({
+  status,
+  label,
+}: {
+  status: EcosystemStatus;
+  label?: string | undefined;
+}) {
   return (
-    <Badge size="sm" variant={STATUS_VARIANT[status]}>
-      {STATUS_LABEL[status]}
+    <Badge className="[&:lang(zh)]:not-italic" size="sm" variant={STATUS_VARIANT[status]}>
+      {label ?? STATUS_LABEL[status]}
     </Badge>
   );
 }
@@ -26,9 +37,12 @@ export function StatusBadge({ status }: { status: EcosystemStatus }) {
 export function EcosystemCard({
   item,
   showBasis = false,
+  statusLabel,
 }: {
   item: EcosystemItem;
   showBasis?: boolean;
+  /** The status word in the page's language; see StatusBadge. */
+  statusLabel?: string | undefined;
 }) {
   const title = (
     <>
@@ -57,7 +71,7 @@ export function EcosystemCard({
         ) : (
           <p className="m-0 font-medium text-base text-foreground">{item.name}</p>
         )}
-        <StatusBadge status={item.status} />
+        <StatusBadge label={statusLabel} status={item.status} />
       </div>
       <p className="m-0 text-neutral-11 text-sm">{item.summary}</p>
       {showBasis ? <p className="m-0 text-muted-foreground text-xs">{item.basis}</p> : null}

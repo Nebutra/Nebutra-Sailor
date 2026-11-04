@@ -176,17 +176,18 @@ export function AnimateIn(props: AnimateInProps) {
   const shouldReduce = useFramerReducedMotion();
   const base = PRESETS[preset] || PRESETS.fade;
 
-  // Accessibility: honour prefers-reduced-motion
-  const initial = (shouldReduce ? { opacity: 0 } : base.initial) as MotionInitial;
-  const animate = (shouldReduce ? { opacity: 1 } : base.animate) as MotionAnimate;
-  const exit = (shouldReduce ? { opacity: 0 } : "exit" in base ? base.exit : undefined) as
-    | MotionExit
-    | undefined;
-  const transition = {
-    ...(shouldReduce ? { duration: 0.15 } : base.transition),
-    delay,
-    ...(duration ? { duration } : {}),
-  } as MotionTransition;
+  // Accessibility: honour prefers-reduced-motion. The targets stay the preset's
+  // own: the server cannot read the media query, so a reduced `initial` would
+  // hydrate onto the server's transform and leave it there. Reduction lives in
+  // the transition instead — travel, scale and blur jump, only opacity fades.
+  const initial = base.initial as MotionInitial;
+  const animate = base.animate as MotionAnimate;
+  const exit = ("exit" in base ? base.exit : undefined) as MotionExit | undefined;
+  const transition = (
+    shouldReduce
+      ? { default: { duration: 0, delay }, opacity: { duration: 0.15, delay } }
+      : { ...base.transition, delay, ...(duration ? { duration } : {}) }
+  ) as MotionTransition;
 
   if (inView) {
     return (

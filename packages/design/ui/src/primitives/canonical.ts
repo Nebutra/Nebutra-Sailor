@@ -7,6 +7,12 @@
  */
 
 export {
+  ConfigProvider,
+  type ConfigProviderProps,
+  type UiLabelMessages,
+  UiLabelsProvider,
+} from "@nebutra/ui/config";
+export {
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -148,5 +154,4 @@ export {
   TooltipTrigger,
 } from "./tooltip";
 export * from "./tree";
-export { type UiLabelMessages, UiLabelsProvider } from "./ui-labels";
 export * from "./use-confirm";

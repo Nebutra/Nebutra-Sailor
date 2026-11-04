@@ -2,6 +2,7 @@
 
 import { Select as BaseSelect, type SelectRoot } from "@base-ui/react/select";
 import { Check, ChevronDown } from "@nebutra/icons";
+import { useUiLabels } from "@nebutra/ui/config";
 import { usePortalContainer } from "@nebutra/ui/utils/portal-container";
 import * as React from "react";
 import {
@@ -429,6 +430,7 @@ function OptionsListboxSelect({
   "data-testid": dataTestId,
 }: OptionsSelectProps & { "data-testid"?: string }) {
   const generatedId = React.useId();
+  const labels = useUiLabels("select");
   const selectId = id ?? generatedId;
   const errorId = error ? `${selectId}-error` : undefined;
   const describedBy = [ariaDescribedBy, errorId].filter(Boolean).join(" ") || undefined;
@@ -510,8 +512,8 @@ function OptionsListboxSelect({
                 className,
               )}
             >
-              <SelectValue placeholder={placeholder ?? "Select…"}>
-                {() => selectedLabel || placeholder || "Select…"}
+              <SelectValue placeholder={placeholder ?? labels.placeholder}>
+                {() => selectedLabel || placeholder || labels.placeholder}
               </SelectValue>
             </SelectTrigger>
             <SelectContent>

@@ -43,6 +43,7 @@ import {
   LoaderCircle as Loader2,
   Trash as Trash2,
 } from "@nebutra/icons";
+import { useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 import { overlayClassNames, overlayZIndex } from "../tokens/components/overlay";
 import { cn } from "../utils/cn";
@@ -76,9 +77,9 @@ export interface ConfirmDialogProps {
   title: string;
   /** Dialog description */
   description?: string;
-  /** Confirm button text */
+  /** Confirm button text. Defaults to the locale's `confirmDialog.confirm` ("Confirm"). */
   confirmText?: string;
-  /** Cancel button text */
+  /** Cancel button text. Defaults to the locale's `confirmDialog.cancel` ("Cancel"). */
   cancelText?: string;
   /** Confirm callback */
   onConfirm: () => void | Promise<void>;
@@ -103,8 +104,8 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
-  confirmText = "Confirm",
-  cancelText = "Cancel",
+  confirmText: confirmTextProp,
+  cancelText: cancelTextProp,
   onConfirm,
   onCancel,
   variant = "default",
@@ -112,6 +113,9 @@ export function ConfirmDialog({
   icon,
   children,
 }: ConfirmDialogProps) {
+  const labels = useUiLabels("confirmDialog");
+  const confirmText = confirmTextProp ?? labels.confirm;
+  const cancelText = cancelTextProp ?? labels.cancel;
   const [isLoading, setIsLoading] = React.useState(false);
 
   const handleConfirm = async () => {
@@ -222,7 +226,7 @@ export interface DestructiveActionModalProps {
   onCancel: () => void;
   /** Confirm callback. The component never closes itself from here. */
   onConfirm: () => void;
-  /** Cancel button label. */
+  /** Cancel button label. Defaults to the locale's `confirmDialog.cancel` ("Cancel"). */
   cancelLabel?: string;
   /** Optional className for the modal panel. */
   className?: string;
@@ -269,9 +273,11 @@ function DestructiveActionModalContent({
   loading = false,
   onCancel,
   onConfirm,
-  cancelLabel = "Cancel",
+  cancelLabel: cancelLabelProp,
   className,
 }: DestructiveActionModalProps) {
+  const labels = useUiLabels("confirmDialog");
+  const cancelLabel = cancelLabelProp ?? labels.cancel;
   const [value, setValue] = React.useState("");
   const inputRef = React.useRef<HTMLInputElement>(null);
   const inputId = React.useId();
@@ -505,6 +511,7 @@ function BulkActionConfirmDialogContent({
   description,
   previewItems = EMPTY_PREVIEW_ITEMS,
 }: BulkActionConfirmDialogProps) {
+  const labels = useUiLabels("confirmDialog");
   const [inputValue, setInputValue] = React.useState("");
   const [isLoading, setIsLoading] = React.useState(false);
 
@@ -612,7 +619,7 @@ function BulkActionConfirmDialogContent({
         )}
 
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isProcessing}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isProcessing}>{labels.cancel}</AlertDialogCancel>
           <Button
             variant={variant === "destructive" ? "destructive" : "default"}
             onClick={handleConfirm}
@@ -621,7 +628,7 @@ function BulkActionConfirmDialogContent({
             {isProcessing && (
               <Loader2 className="size-4 me-2 animate-spin motion-reduce:animate-pulse" />
             )}
-            Confirm
+            {labels.confirm}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

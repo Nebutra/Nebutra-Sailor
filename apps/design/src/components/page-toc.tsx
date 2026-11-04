@@ -17,6 +17,7 @@
 import { cn } from "@nebutra/ui/utils";
 import { usePathname } from "next/navigation";
 import * as React from "react";
+import { useShellMessages } from "@/lib/i18n/use-site-locale";
 
 interface Heading {
   id: string;
@@ -25,6 +26,7 @@ interface Heading {
 
 export function PageToc() {
   const pathname = usePathname();
+  const m = useShellMessages();
   const [headings, setHeadings] = React.useState<Heading[]>([]);
   const [active, setActive] = React.useState<string>("");
 
@@ -66,10 +68,10 @@ export function PageToc() {
 
   return (
     <nav
-      aria-label="On this page"
+      aria-label={m.onThisPage}
       className="sticky top-16 hidden max-h-[calc(100dvh-4rem)] w-56 shrink-0 flex-col self-start overflow-y-auto py-12 pe-6 xl:flex"
     >
-      <span className="pb-3 font-medium text-foreground text-sm">On this page</span>
+      <span className="pb-3 font-medium text-foreground text-sm">{m.onThisPage}</span>
       {/* A hairline rail with the current section marked on it — position in
           the article, not a second menu competing with the sidebar. */}
       <ul className="m-0 flex list-none flex-col border-hairline border-s p-0">
@@ -85,7 +87,7 @@ export function PageToc() {
               )}
               href={`#${heading.id}`}
             >
-              {heading.text}
+              <span dir="auto">{heading.text}</span>
             </a>
           </li>
         ))}

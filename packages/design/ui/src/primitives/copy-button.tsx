@@ -40,6 +40,7 @@
  */
 
 import { Check, Code, Copy, Hash, Link, Warning } from "@nebutra/icons";
+import { useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 // Toast feedback handled by consumer
 import { toast } from "sonner";
@@ -55,7 +56,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
  */
 const COPIED_TINT = "text-[hsl(var(--success-strong))]";
 const FAILED_TINT = "text-destructive-strong";
-const DEFAULT_COPY_ERROR = "Couldn't copy. Select the text and copy it manually.";
 
 /**
  * Polite live region for the copied confirmation. The check mark is `aria-hidden`
@@ -98,22 +98,22 @@ export interface CopyButtonProps
    * it for "Copied" would hide the thing the user was reading, and the check
    * carries the confirmation on its own.
    *
-   * @default "Copied"
+   * @default the locale's `copyButton.copied` ("Copied")
    */
   copiedLabel?: string | false;
   /**
    * Success message for toast, and the text announced to screen readers
-   * @default "Copied to clipboard"
+   * @default the locale's `copyButton.copiedToClipboard` ("Copied to clipboard")
    */
   successMessage?: string;
   /**
    * Failure message for toast, and the text announced when the write is refused
-   * @default "Couldn't copy. Select the text and copy it manually."
+   * @default the locale's `copyButton.copyFailed`
    */
   errorMessage?: string;
   /**
    * Tooltip text — also the accessible name of an icon-only button
-   * @default "Copy"
+   * @default the locale's `copyButton.copy` ("Copy")
    */
   tooltipText?: string;
   /**
@@ -155,10 +155,10 @@ export interface CopyButtonProps
 export function CopyButton({
   value,
   label,
-  copiedLabel = "Copied",
-  successMessage = "Copied to clipboard",
-  errorMessage = DEFAULT_COPY_ERROR,
-  tooltipText = "Copy",
+  copiedLabel: copiedLabelProp,
+  successMessage,
+  errorMessage,
+  tooltipText: tooltipTextProp,
   iconType = "copy",
   iconPosition = "leading",
   showToast = true,
@@ -169,13 +169,16 @@ export function CopyButton({
   className,
   ...props
 }: CopyButtonProps) {
+  const labels = useUiLabels("copyButton");
+  const copiedLabel = copiedLabelProp === undefined ? labels.copied : copiedLabelProp;
+  const tooltipText = tooltipTextProp ?? labels.copy;
   // `icon` is a 40×40 square: right for the icon-only button, wrong once a
   // label is passed — every labelled CopyButton that did not set `size` was
   // squeezed into that square and its label truncated to "C..".
   const size = sizeProp ?? (label ? "default" : "icon");
   // Single clipboard implementation for the whole file — the hook owns the
   // timeout, the toast, and the failure path.
-  const { copied, failed, status, copy } = useCopyToClipboard({
+  const { copied, failed, status, copy, messages } = useCopyToClipboard({
     successMessage,
     errorMessage,
     showToast,
@@ -229,7 +232,11 @@ export function CopyButton({
       {/* Icon-only: the tooltip text is the accessible name. With a visible
           label the name is the label, so don't emit a second one. */}
       {!label && <span className="sr-only">{tooltipText}</span>}
-      <CopiedAnnouncement status={status} message={successMessage} errorMessage={errorMessage} />
+      <CopiedAnnouncement
+        status={status}
+        message={messages.success}
+        errorMessage={messages.error}
+      />
     </Button>
   );
 
@@ -241,7 +248,7 @@ export function CopyButton({
         <TooltipContent>
           {/* No trailing "!" — the microcopy rules ban the shout, and the
               wording matches `copiedLabel` so the two confirmations agree. */}
-          <p>{copied ? "Copied" : tooltipText}</p>
+          <p>{copied ? labels.copied : tooltipText}</p>
         </TooltipContent>
       </Tooltip>
     );
@@ -267,12 +274,13 @@ export function CopyIdButton({
   /** Merged after the default `size-6` box. */
   className?: string;
 } & Omit<CopyButtonProps, "value" | "iconType" | "tooltipText">) {
+  const labels = useUiLabels("copyButton");
   return (
     <CopyButton
       value={id}
       iconType="hash"
-      tooltipText="Copy ID"
-      successMessage="ID copied"
+      tooltipText={labels.copyId}
+      successMessage={labels.idCopied}
       className={cn("size-6", className)}
       {...props}
     />
@@ -292,12 +300,13 @@ export function CopyLinkButton({
   /** Merged after the default `size-6` box. */
   className?: string;
 } & Omit<CopyButtonProps, "value" | "iconType" | "tooltipText">) {
+  const labels = useUiLabels("copyButton");
   return (
     <CopyButton
       value={url}
       iconType="link"
-      tooltipText="Copy link"
-      successMessage="Link copied"
+      tooltipText={labels.copyLink}
+      successMessage={labels.linkCopied}
       className={cn("size-6", className)}
       {...props}
     />
@@ -317,12 +326,13 @@ export function CopyCodeButton({
   /** Merged after the default `size-6` box. */
   className?: string;
 } & Omit<CopyButtonProps, "value" | "iconType" | "tooltipText">) {
+  const labels = useUiLabels("copyButton");
   return (
     <CopyButton
       value={code}
       iconType="code"
-      tooltipText="Copy code"
-      successMessage="Code copied"
+      tooltipText={labels.copyCode}
+      successMessage={labels.codeCopied}
       className={cn("size-6", className)}
       {...props}
     />
@@ -341,12 +351,12 @@ export interface CopyMenuItemProps
   children: React.ReactNode;
   /**
    * Success message for toast, and the text announced to screen readers
-   * @default "Copied to clipboard"
+   * @default the locale's `copyButton.copiedToClipboard` ("Copied to clipboard")
    */
   successMessage?: string;
   /**
    * Failure message, announced when the write is refused
-   * @default "Couldn't copy. Select the text and copy it manually."
+   * @default the locale's `copyButton.copyFailed`
    */
   errorMessage?: string;
   /**
@@ -381,8 +391,8 @@ export interface CopyMenuItemProps
 export function CopyMenuItem({
   value,
   children,
-  successMessage = "Copied to clipboard",
-  errorMessage = DEFAULT_COPY_ERROR,
+  successMessage,
+  errorMessage,
   showToast = false,
   timeout = 2000,
   closeOnCopy = false,
@@ -390,7 +400,7 @@ export function CopyMenuItem({
   className,
   ...props
 }: CopyMenuItemProps) {
-  const { copied, failed, status, copy } = useCopyToClipboard({
+  const { copied, failed, status, copy, messages } = useCopyToClipboard({
     successMessage,
     errorMessage,
     showToast,
@@ -416,7 +426,11 @@ export function CopyMenuItem({
       ) : (
         <Copy aria-hidden="true" className="size-4 text-muted-foreground" />
       )}
-      <CopiedAnnouncement status={status} message={successMessage} errorMessage={errorMessage} />
+      <CopiedAnnouncement
+        status={status}
+        message={messages.success}
+        errorMessage={messages.error}
+      />
     </DropdownMenuItem>
   );
 }
@@ -465,11 +479,14 @@ export function CopyableField({ value, label, truncate = true, className }: Copy
 export interface UseCopyToClipboardOptions {
   /**
    * Toast text shown after a successful write.
-   * @default "Copied to clipboard"
+   * @default the locale's `copyButton.copiedToClipboard` ("Copied to clipboard")
    */
-  successMessage?: string;
-  /** Shown (toast) and announced when the clipboard write is refused. */
-  errorMessage?: string;
+  successMessage?: string | undefined;
+  /**
+   * Shown (toast) and announced when the clipboard write is refused.
+   * @default the locale's `copyButton.copyFailed`
+   */
+  errorMessage?: string | undefined;
   /**
    * Show a toast on success and failure.
    * @default true
@@ -490,6 +507,8 @@ export interface UseCopyToClipboardReturn {
   failed: boolean;
   status: CopyStatus;
   copy: (value: string) => Promise<boolean>;
+  /** The resolved success and failure text, for a live region that mirrors the toast. */
+  messages: { success: string; error: string };
 }
 
 /**
@@ -502,12 +521,10 @@ export interface UseCopyToClipboardReturn {
 export function useCopyToClipboard(
   options: UseCopyToClipboardOptions = {},
 ): UseCopyToClipboardReturn {
-  const {
-    successMessage = "Copied to clipboard",
-    errorMessage = DEFAULT_COPY_ERROR,
-    showToast = true,
-    timeout = 2000,
-  } = options;
+  const labels = useUiLabels("copyButton");
+  const { showToast = true, timeout = 2000 } = options;
+  const successMessage = options.successMessage ?? labels.copiedToClipboard;
+  const errorMessage = options.errorMessage ?? labels.copyFailed;
 
   const [status, setStatus] = React.useState<CopyStatus>("idle");
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -546,5 +563,11 @@ export function useCopyToClipboard(
     [hold, successMessage, errorMessage, showToast],
   );
 
-  return { copied: status === "copied", failed: status === "failed", status, copy };
+  return {
+    copied: status === "copied",
+    failed: status === "failed",
+    status,
+    copy,
+    messages: { success: successMessage, error: errorMessage },
+  };
 }

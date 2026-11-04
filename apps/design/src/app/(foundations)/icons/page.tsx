@@ -6,7 +6,7 @@ import { Mono, PageHeader, Section } from "../../(tokens)/tokens/_components/pri
 export const metadata: Metadata = {
   title: "Icons — foundations",
   description:
-    "IconBox: the Geist set as a workbench — search, categories, size, weight and colour controls, and one click to copy the import, the React element or the SVG — plus the three-tier rule for which library a surface may reach for.",
+    "IconBox: the Geist set as a workbench. Search by name or synonym, filter by category and drawing, set size, colour and (on stroked icons) width, cap and join, then copy JSX or SVG, or download SVG, PNG or a sprite. Plus the three-tier rule for which library a surface may reach for.",
 };
 
 /**
@@ -101,16 +101,18 @@ export default function IconsPage() {
         note={
           <>
             <p>
-              Search matches the set&apos;s own names and the words people type — <Mono>close</Mono>{" "}
-              finds <Mono>Cross</Mono>, <Mono>delete</Mono> finds <Mono>Trash</Mono>. Categories are
-              derived from the names, because the Geist source ships none. A click copies the format
-              you pick; the panel beside the grid holds all three.
+              Search matches names and the words people type: <Mono>close</Mono> finds{" "}
+              <Mono>Cross</Mono>, <Mono>delete</Mono> finds <Mono>Trash</Mono>, and one typo is
+              forgiven. Every setting is in the URL, so a configured view is a link.
             </p>
             <p>
-              The Geist glyphs are filled shapes, not strokes. <Mono>Weight</Mono> lays an SVG
-              stroke over the fill, which thickens the drawing outward; at zero you get the glyph
-              exactly as shipped. Colour sets a semantic text class, so a copied snippet follows the
-              theme. Brand logos keep their own colours.
+              Most Geist glyphs are filled outlines with no stroke to change, so width, cap and join
+              apply only to the few drawn with strokes, brand marks excepted. Geist sets the stroke
+              on each path, which a prop cannot reach; the copied JSX uses Tailwind&apos;s{" "}
+              <Mono>**:</Mono> classes, which can. Colour is a semantic class, and Brand is{" "}
+              <span className="whitespace-nowrap">
+                <Mono>--brand-mark</Mono>.
+              </span>
             </p>
           </>
         }

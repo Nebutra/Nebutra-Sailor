@@ -1,19 +1,87 @@
 {
-  "cosmos": ["Fraunces", "GT Super", "MiSans", "PingFang SC", "JetBrains Mono"],
-  "gsap": ["Inter Tight", "Mori", "DM Sans", "MiSans", "PingFang SC"],
-  "linear": ["Inter", "Inter Variable", "MiSans", "PingFang SC", "JetBrains Mono", "Berkeley Mono"],
+  "cosmos": [
+    "Fraunces",
+    "GT Super",
+    "MiSans",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    "JetBrains Mono"
+  ],
+  "gsap": [
+    "Inter Tight",
+    "Mori",
+    "DM Sans",
+    "MiSans",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC"
+  ],
+  "linear": [
+    "Inter",
+    "Inter Variable",
+    "MiSans",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    "JetBrains Mono",
+    "Berkeley Mono"
+  ],
   "nebutra-site": ["Geist", "MiSans", "DM Sans", "Geist Mono"],
-  "notion": ["Inter", "NotionInter", "MiSans", "PingFang SC"],
-  "raycast": ["Inter", "MiSans", "PingFang SC", "Geist Mono", "GeistMono", "Menlo"],
-  "stripe": ["Inter Tight", "sohne-var", "Inter", "MiSans", "PingFang SC"],
+  "notion": [
+    "Inter",
+    "NotionInter",
+    "MiSans",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC"
+  ],
+  "raycast": [
+    "Inter",
+    "MiSans",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    "Geist Mono",
+    "GeistMono",
+    "Menlo"
+  ],
+  "stripe": [
+    "Inter Tight",
+    "sohne-var",
+    "Inter",
+    "MiSans",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC"
+  ],
   "vanta": [
     "Inter",
     "Inter Variable",
     "MiSans",
     "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
     "Source Serif 4",
     "Reckless",
     "Lora"
   ],
-  "vercel": ["Geist Sans", "Geist", "MiSans", "PingFang SC", "Geist Mono", "Menlo"]
+  "vercel": [
+    "Geist Sans",
+    "Geist",
+    "MiSans",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    "Geist Mono",
+    "Menlo"
+  ]
 }

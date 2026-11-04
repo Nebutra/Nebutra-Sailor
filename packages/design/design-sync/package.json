@@ -35,6 +35,10 @@
       "types": "./dist/serialize/from-design-md.d.ts",
       "import": "./dist/serialize/from-design-md.js"
     },
+    "./serialize/formats": {
+      "types": "./dist/serialize/formats.d.ts",
+      "import": "./dist/serialize/formats.js"
+    },
     "./git-only": {
       "types": "./dist/providers/git-only.d.ts",
       "import": "./dist/providers/git-only.js"

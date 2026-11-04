@@ -849,6 +849,8 @@ const APP_ICON_TARGETS: ReadonlyArray<[source: string, target: string]> = [
   ["favicon.svg", "apps/landing/src/app/icon.svg"],
   ["favicon.ico", "apps/landing/src/app/favicon.ico"],
   ["favicon.ico", "apps/web/src/app/favicon.ico"],
+  ["favicon.svg", "apps/design/src/app/icon.svg"],
+  ["favicon.ico", "apps/design/src/app/favicon.ico"],
 ];
 
 function syncFaviconsToApps(brandAssetsDir: string): void {

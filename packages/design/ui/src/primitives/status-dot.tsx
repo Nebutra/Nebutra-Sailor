@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLabel, type StatusDotLabels, useUiLabels } from "@nebutra/ui/config";
 import type { Ref } from "react";
 import { cn } from "../utils/cn";
 
@@ -22,11 +23,13 @@ import { cn } from "../utils/cn";
  *      not convey time.
  *
  *  Color isn't the only signal:
- *    Every state ships with a distinct `title` (full sentence) and `label`
- *    (single-word sentence-cased), so colorblind users get the same info.
+ *    Every state ships with a distinct sentence (the `*Title` labels) and a
+ *    single-word name, so colorblind users get the same info. Both come from
+ *    the `statusDot` section of the labels contract, so they follow the
+ *    ConfigProvider locale.
  *
  *  A11y:
- *    - Default: composes `aria-label` from `titlePrefix` + the state message.
+ *    - Default: `aria-label` is the state's sentence with `titlePrefix` as its subject.
  *      Don't override with a generic `aria-label="status"` — that loses the
  *      state name.
  *    - When the dot sits next to text that already names the state, pass
@@ -35,51 +38,27 @@ import { cn } from "../utils/cn";
 \* -------------------------------------------------------------------------- */
 
 // ---------------------------------------------------------------------------
-// State catalog — token / title / sentence-cased label per Geist state
+// State catalog — colour token and label key per Geist state
 // ---------------------------------------------------------------------------
 
 export type DeploymentState = "QUEUED" | "BUILDING" | "READY" | "ERROR" | "CANCELED" | "DELETED";
 
+type StateLabelKey = Lowercase<DeploymentState>;
+
 type StateMeta = {
   /** Tailwind background utility for the dot. Uses semantic tokens. */
   dotBg: string;
-  /** Full-sentence title for `title` + base `aria-label`. */
-  title: string;
-  /** Single-word sentence-cased label rendered when `label={true}`. */
-  label: string;
+  /** The state's word in `StatusDotLabels`; its sentence is `${key}Title`. */
+  key: StateLabelKey;
 };
 
 const STATE_META: Readonly<Record<DeploymentState, StateMeta>> = {
-  QUEUED: {
-    dotBg: "bg-muted-foreground",
-    title: "is queued.",
-    label: "Queued",
-  },
-  BUILDING: {
-    dotBg: "bg-warning",
-    title: "is building.",
-    label: "Building",
-  },
-  READY: {
-    dotBg: "bg-success",
-    title: "is ready.",
-    label: "Ready",
-  },
-  ERROR: {
-    dotBg: "bg-destructive",
-    title: "had an error.",
-    label: "Error",
-  },
-  CANCELED: {
-    dotBg: "bg-muted-foreground/60",
-    title: "was canceled.",
-    label: "Canceled",
-  },
-  DELETED: {
-    dotBg: "bg-muted-foreground/40",
-    title: "was deleted.",
-    label: "Deleted",
-  },
+  QUEUED: { dotBg: "bg-muted-foreground", key: "queued" },
+  BUILDING: { dotBg: "bg-warning", key: "building" },
+  READY: { dotBg: "bg-success", key: "ready" },
+  ERROR: { dotBg: "bg-destructive", key: "error" },
+  CANCELED: { dotBg: "bg-muted-foreground/60", key: "canceled" },
+  DELETED: { dotBg: "bg-muted-foreground/40", key: "deleted" },
 };
 
 const ANIMATED_STATES: ReadonlySet<DeploymentState> = new Set(["QUEUED", "BUILDING"]);
@@ -94,11 +73,13 @@ export interface StatusDotProps {
   /** Render the sentence-cased state name next to the dot. */
   label?: boolean;
   /**
-   * Noun phrase identifying the entity. Default `"This deployment"`. In lists
-   * pass the entity (e.g. `"vercel-site production"`). Don't end with a verb
-   * or punctuation — the title sentence is composed from this + the state.
+   * Noun phrase identifying the entity, the subject of the state's sentence. In lists pass the
+   * entity (e.g. `"vercel-site production"`). Don't end with a verb or punctuation.
+   * @default the `statusDot.subject` label ("This deployment")
    */
   titlePrefix?: string;
+  /** Any of the state names and sentences, over the ConfigProvider locale's. */
+  labels?: Partial<StatusDotLabels>;
   /**
    * Mark the dot decorative when the surrounding text already names the state.
    * The dot becomes `aria-hidden` so screen readers don't announce twice.
@@ -121,12 +102,16 @@ export const StatusDot = function StatusDot({
   ref,
   state,
   label,
-  titlePrefix = "This deployment",
+  titlePrefix,
+  labels: labelOverrides,
   decorative = false,
   className,
 }: StatusDotProps & { ref?: Ref<HTMLSpanElement> | undefined }) {
+  const labels = useUiLabels("statusDot", labelOverrides);
   const meta = STATE_META[state];
-  const title = `${titlePrefix} ${meta.title}`;
+  const title = formatLabel(labels[`${meta.key}Title`], {
+    subject: titlePrefix ?? labels.subject,
+  });
   const animated = ANIMATED_STATES.has(state);
 
   return (
@@ -143,7 +128,9 @@ export const StatusDot = function StatusDot({
           animated && "animate-pulse motion-reduce:animate-none",
         )}
       />
-      {label && <span className="font-sans text-foreground text-sm leading-4">{meta.label}</span>}
+      {label && (
+        <span className="font-sans text-foreground text-sm leading-4">{labels[meta.key]}</span>
+      )}
     </span>
   );
 };

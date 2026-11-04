@@ -2,6 +2,7 @@
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Cross as X } from "@nebutra/icons";
+import { UiLabelText } from "@nebutra/ui/config";
 import { usePortalContainer } from "@nebutra/ui/utils/portal-container";
 import * as React from "react";
 import { overlayClassNames, overlayZIndex } from "../tokens/components/overlay";
@@ -9,7 +10,6 @@ import { cn } from "../utils/cn";
 import { resolveLazyChild } from "../utils/lazy-child";
 import { rendersNativeButton } from "../utils/native-button";
 import { overlayPrimitiveClassNames } from "./overlay";
-import { UiLabelText } from "./ui-labels";
 
 // We keep these standard export names so the rest of the application using Nebutra UI doesn't break.
 /** Coordinates dialog open state, modality, dismissal, and focus restoration through Base UI. */

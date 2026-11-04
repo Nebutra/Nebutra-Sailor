@@ -1,9 +1,9 @@
 "use client";
 import { ChevronRight, MoreHorizontal } from "@nebutra/icons";
+import { UiLabelText, useUiLabels } from "@nebutra/ui/config";
 import * as React from "react";
 import { cn } from "../utils";
 import { Slot } from "../utils/slot";
-import { UiLabelText } from "./ui-labels";
 // =============================================================================
 // Types
 // =============================================================================
@@ -90,11 +90,13 @@ const BreadcrumbSeparatorContext = React.createContext<React.ReactNode>(undefine
  */
 const Breadcrumb = ({
   ref,
-  "aria-label": ariaLabel = "breadcrumb",
+  "aria-label": ariaLabelProp,
   separator,
   children,
   ...props
 }: BreadcrumbProps & { ref?: React.Ref<HTMLElement> | undefined }) => {
+  const labels = useUiLabels("breadcrumb");
+  const ariaLabel = ariaLabelProp ?? labels.navigation;
   // An empty landmark is announced but leads nowhere, so render nothing without content.
   if (React.Children.toArray(children).length === 0) return null;
   return (

@@ -63,6 +63,7 @@ export default defineConfig({
         "../../packages/design/ui/src/primitives/index.ts",
       ),
       // Match the shared context subpath before the utility barrel's prefix alias.
+      "@nebutra/ui/config": path.resolve(__dirname, "../../packages/design/ui/src/config/index.ts"),
       "@nebutra/ui/utils/portal-container": path.resolve(
         __dirname,
         "../../packages/design/ui/src/utils/portal-container.tsx",

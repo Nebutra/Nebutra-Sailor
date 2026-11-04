@@ -1,3 +1,4 @@
+import { useProvidedLocale, useUiLabels } from "@nebutra/ui/config";
 import {
   type ColumnPinningState,
   type ColumnSizingInfoState,
@@ -14,7 +15,6 @@ import type { CSSProperties } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useDebounceValue } from "usehooks-ts";
-import { useUiLabels } from "../../../primitives/ui-labels";
 import { createDataTableTranslator } from "../labels";
 import type { DataTableProps } from "../types";
 import { getFilterValue, getPinnedStyles } from "../utils";
@@ -65,9 +65,11 @@ export function useDataTable<TData>(props: DataTableProps<TData>) {
   });
   const [scrollContainerWidth, setScrollContainerWidth] = useState(0);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
-  const resolvedSearchPlaceholder = searchPlaceholder ?? "Search...";
-  const resolvedNoResultsMessage = noResultsMessage ?? "No results found.";
-  const collator = useMemo(() => new Intl.Collator("en-US"), []);
+  const resolvedSearchPlaceholder = searchPlaceholder ?? labels.searchPlaceholder;
+  const resolvedNoResultsMessage = noResultsMessage ?? labels.noResults;
+  // Sorting follows the provider's language; without one it stays en-US, as it always was.
+  const collatorLocale = useProvidedLocale()?.code ?? "en-US";
+  const collator = useMemo(() => new Intl.Collator(collatorLocale), [collatorLocale]);
 
   const derivedFilters = useMemo(() => {
     return filterableColumns.map((filter) => {

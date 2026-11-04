@@ -12,6 +12,8 @@ import {
   SITE_ORIGIN,
   STUDIO_URL,
 } from "@/lib/site";
+import { TEMPLATES } from "@/lib/templates";
+import { registryIndexUrl, registryItemUrl } from "@/lib/templates-registry";
 
 /**
  * The machine-readable index of the site, in the llms.txt shape: a title, a
@@ -26,6 +28,14 @@ import {
  * and a planned ecosystem item is listed without a link: there is nothing to
  * fetch, and saying so is the point.
  */
+
+/** The MCP endpoint this site serves, and the page that explains connecting to it. */
+const MCP_ENDPOINT = "/mcp";
+const MCP_DOCS = "/develop/mcp";
+/** Where the token files are served, and the index that lists them. */
+const TOKEN_FILES = "/tokens/export";
+/** The page that sets up the Figma plugin, which imports the `.figma.json` files. */
+const FIGMA_DOCS = "/develop/figma";
 
 const absolute = (href: string) => (href.startsWith("/") ? `${SITE_ORIGIN}${href}` : href);
 
@@ -63,6 +73,9 @@ export function buildLlmsTxt(): string {
   out.push(
     "- Scaffold an app in a chosen look: `npx create-sailor@latest my-app --preset <language-or-code>`",
   );
+  out.push(
+    `- Connect an agent over MCP: \`${absolute(MCP_ENDPOINT)}\` (read-only tools; setup at ${absolute(MCP_DOCS)})`,
+  );
   for (const group of GROUPS) {
     out.push(`- \`${group.importPath}\`: ${group.note}`);
   }
@@ -91,13 +104,57 @@ export function buildLlmsTxt(): string {
   }
   out.push("");
 
+  out.push("## Templates", "");
+  out.push(
+    "Whole product pages built only from @nebutra/ui, each with a live preview and its source.",
+    "",
+  );
+  for (const template of TEMPLATES) {
+    out.push(link(template.title, `/templates/${template.slug}`, template.blurb));
+  }
+  out.push("");
+
+  out.push("## Design tokens", "");
+  out.push(
+    link(
+      "Token file index",
+      `${TOKEN_FILES}/index.json`,
+      "every design language, format and file below, as JSON",
+    ),
+  );
+  out.push(
+    `- Files: \`${absolute(TOKEN_FILES)}/<file>\`, named \`<lang>[.<mode>].{resolver.json|tokens.json|figma.json|tailwind.css|css}\`, for example [linear.light.tokens.json](${absolute(`${TOKEN_FILES}/linear.light.tokens.json`)}) or [linear.resolver.json](${absolute(`${TOKEN_FILES}/linear.resolver.json`)}) for both modes in one DTCG resolver document.`,
+  );
+  out.push(
+    "- Every component page has a `#design-tokens` section listing the tokens that component reads.",
+  );
+  out.push(
+    `- Figma: the \`.figma.json\` files import as Figma Variables with the Figma plugin; setup at ${absolute(FIGMA_DOCS)}.`,
+  );
+  out.push("");
+
   out.push("## Machine-readable", "");
   out.push(link("This index", "/llms.txt"));
+  out.push(
+    link(
+      "MCP server",
+      MCP_ENDPOINT,
+      "components, props and tokens as read-only tools for a coding agent",
+    ),
+  );
+  out.push(link("Connecting to the MCP server", MCP_DOCS));
   out.push(
     link(
       "Component registry (shadcn format)",
       REGISTRY_URL,
       "every catalog demo as an installable example",
+    ),
+  );
+  out.push(
+    link(
+      "Templates registry",
+      registryIndexUrl(SITE_ORIGIN),
+      `the Pro templates as a shadcn registry. Add one with \`npx shadcn@latest add ${registryItemUrl(SITE_ORIGIN, "<template>")}\`.`,
     ),
   );
   out.push(link("Sailor Studio", STUDIO_URL, "choose a look and take it as a preset code"));

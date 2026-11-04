@@ -2,6 +2,7 @@
 
 import { Input as BaseInput } from "@base-ui/react/input";
 import { Eye, EyeOff, LoaderCircle as Loader2, Cross as X } from "@nebutra/icons";
+import { useUiLabels } from "@nebutra/ui/config";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import {
@@ -164,11 +165,20 @@ type InputOwnProps = {
   loading?: boolean;
   /** Adds a tokenized password visibility control when `type="password"`. */
   revealable?: boolean;
-  /** Accessible label for the password visibility control when the value is hidden. */
+  /**
+   * Accessible label for the password visibility control when the value is hidden.
+   * @default the locale's `input.showPassword` ("Show password")
+   */
   revealLabel?: string;
-  /** Accessible label for the password visibility control when the value is visible. */
+  /**
+   * Accessible label for the password visibility control when the value is visible.
+   * @default the locale's `input.hidePassword` ("Hide password")
+   */
   hideLabel?: string;
-  /** Accessible label for the clear-input button. Pass a translated string. */
+  /**
+   * Accessible label for the clear-input button.
+   * @default the locale's `input.clear` ("Clear input")
+   */
   clearLabel?: string;
   /** Clear the current value when Escape is pressed. Defaults to true for search inputs. */
   clearOnEscape?: boolean;
@@ -264,6 +274,7 @@ const Input = ({
   ref: forwardedRef,
   ...props
 }: InputProps & { ref?: React.Ref<HTMLInputElement> | undefined }) => {
+  const labels = useUiLabels("input");
   const {
     className,
     type = "text",
@@ -277,9 +288,9 @@ const Input = ({
     shortcut,
     loading,
     revealable,
-    revealLabel = "Show password",
-    hideLabel = "Hide password",
-    clearLabel = "Clear input",
+    revealLabel = labels.showPassword,
+    hideLabel = labels.hidePassword,
+    clearLabel = labels.clear,
     clearOnEscape,
     wrapperClassName,
     fieldClassName,

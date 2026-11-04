@@ -13,14 +13,29 @@
  *   - the seed IS step 9 in light mode (a brand colour is not re-interpreted),
  *   - the text steps clear WCAG AA / AAA on the subtle background for any seed,
  *     because the generator darkens (or lightens) them until they do.
+ *     With `target: "apca"` they are also pushed to APCA Lc 60 / Lc 75.
  * Everything else is reported, not forced: `evaluatePairs` says which pairings
  * miss, rather than bending the ladder until nothing does.
+ *
+ * Wide gamut: each step keeps the OKLCH it was asked to be (`requested`). The
+ * hex is that colour mapped into sRGB; `p3` is the same request mapped into
+ * Display P3, which holds more chroma. A step whose P3 value is visibly richer
+ * than its hex is `wide`. The text steps are never wide: their contrast is
+ * measured on the sRGB value, and a P3 screen must not show a different one.
  */
 
 import { apcaLc, wcagContrast } from "./contrast";
+import { formatP3, inGamut, mapToGamut } from "./gamut";
 import { hexToOklch, normalizeHex, type Oklch, oklchToHex } from "./oklch";
 
 export type Mode = "light" | "dark";
+
+/** Which contrast model the text steps are pushed to satisfy. WCAG 2 is always met. */
+export type ContrastTarget = "wcag" | "apca";
+
+export interface ScaleOptions {
+  target?: ContrastTarget;
+}
 
 export interface StepRole {
   step: number;
@@ -56,11 +71,20 @@ export interface Step {
   hex: string;
   /** Measured from `hex`, so it describes what the swatch actually is. */
   oklch: Oklch;
+  /** The colour the ladder asked for, before any gamut mapping. */
+  requested: Oklch;
+  /** `requested` mapped into Display P3, as CSS `color(display-p3 …)`. */
+  p3: string;
+  /** True when the P3 value carries visibly more chroma than the hex. */
+  wide: boolean;
 }
 
 export interface Palette {
   /** The normalised seed. */
   seed: string;
+  /** The seed as asked for — may sit outside sRGB. */
+  seedOklch: Oklch;
+  target: ContrastTarget;
   light: Step[];
   dark: Step[];
 }
@@ -79,82 +103,135 @@ const DARK_SOLID_L = [0.52, 0.78] as const;
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
-function stepOf(index: number, hex: string): Step {
-  return { step: index + 1, role: STEP_ROLES[index]?.id ?? "", hex, oklch: hexToOklch(hex) };
+/** Chroma a P3 value must add over the hex before the step counts as wide. */
+const WIDE_MIN_GAIN = 0.005;
+
+interface Draft {
+  requested: Oklch;
+  hex: string;
+  /** Text steps: the hex is the colour, whatever was requested. */
+  narrow?: boolean;
+}
+
+function stepOf(index: number, draft: Draft): Step {
+  const oklch = hexToOklch(draft.hex);
+  const requested = draft.narrow ? oklch : draft.requested;
+  const wide =
+    !draft.narrow &&
+    !inGamut(requested, "srgb") &&
+    mapToGamut(requested, "p3").c - oklch.c > WIDE_MIN_GAIN;
+  return {
+    step: index + 1,
+    role: STEP_ROLES[index]?.id ?? "",
+    hex: draft.hex,
+    oklch,
+    requested,
+    p3: formatP3(requested),
+    wide,
+  };
 }
 
 /**
- * Walk lightness in `direction` until `candidate` clears `minimum` against
- * `background`, giving up at the ends of the range (a seed that cannot reach the
- * target is then reported by `evaluatePairs`, not hidden).
+ * Walk lightness in `direction` until the colour clears `wcagMin` (and, with
+ * an APCA target, `apcaMin`) against `background`, giving up at the ends of the
+ * range (a seed that cannot reach the target is then reported by
+ * `evaluatePairs`, not hidden).
  */
 function pushUntilContrast(
   base: Oklch,
   background: string,
-  minimum: number,
+  bar: { wcagMin: number; apcaMin: number | null },
   direction: 1 | -1,
 ): string {
+  const passes = (hex: string) =>
+    wcagContrast(hex, background) >= bar.wcagMin &&
+    (bar.apcaMin === null || Math.abs(apcaLc(hex, background)) >= bar.apcaMin);
   let { l } = base;
   let hex = oklchToHex({ ...base, l });
-  for (let i = 0; i < 80 && wcagContrast(hex, background) < minimum; i += 1) {
+  for (let i = 0; i < 100 && !passes(hex); i += 1) {
     l = clamp(l + direction * 0.01, 0, 1);
     hex = oklchToHex({ ...base, l });
   }
   return hex;
 }
 
-/** Build the 12 steps for one mode. Throws on an input that is not a hex colour. */
-export function generateScale(seedHex: string, mode: Mode): Step[] {
-  const seed = normalizeHex(seedHex);
-  if (!seed) throw new Error(`generateScale: expected a hex colour, got "${seedHex}"`);
+/** A hex seed, or an OKLCH one (which may sit outside sRGB). */
+export type Seed = string | Oklch;
 
-  const { l: seedL, c: seedC, h } = hexToOklch(seed);
-  const at = (l: number, c: number) => oklchToHex({ l, c, h });
+function resolveSeed(seed: Seed, caller: string): { hex: string; oklch: Oklch } {
+  if (typeof seed !== "string") return { hex: oklchToHex(seed), oklch: seed };
+  const hex = normalizeHex(seed);
+  if (!hex) throw new Error(`${caller}: expected a hex colour, got "${seed}"`);
+  return { hex, oklch: hexToOklch(hex) };
+}
 
-  const hexes: string[] = [];
+/** Build the 12 steps for one mode. Throws on a string that is not a hex colour. */
+export function generateScale(seedInput: Seed, mode: Mode, options: ScaleOptions = {}): Step[] {
+  const { hex: seed, oklch: seedOklch } = resolveSeed(seedInput, "generateScale");
+  const apca = options.target === "apca";
+  const lowBar = { wcagMin: 4.5, apcaMin: apca ? 60 : null };
+  const highBar = { wcagMin: 7, apcaMin: apca ? 75 : null };
+
+  const { l: seedL, c: seedC, h } = seedOklch;
+  const at = (l: number, c: number): Draft => {
+    const requested = { l, c, h };
+    return { requested, hex: oklchToHex(requested) };
+  };
+  const text = (hex: string): Draft => ({ requested: hexToOklch(hex), hex, narrow: true });
+
+  const drafts: Draft[] = [];
   if (mode === "light") {
     for (let i = 0; i < 5; i += 1) {
-      hexes.push(at(LIGHT_L_TOP[i] ?? 0, seedC * (LIGHT_C_TOP[i] ?? 0)));
+      drafts.push(at(LIGHT_L_TOP[i] ?? 0, seedC * (LIGHT_C_TOP[i] ?? 0)));
     }
     // A pale seed would pull the borders lighter than the step they follow; cap
     // the interpolation target so 6–8 still read as borders.
     const anchorL = Math.min(seedL, 0.7);
     for (const t of BORDER_T) {
-      hexes.push(at(lerp(LIGHT_L_TOP[4], anchorL, t), lerp(seedC * LIGHT_C_TOP[4], seedC, t)));
+      drafts.push(at(lerp(LIGHT_L_TOP[4], anchorL, t), lerp(seedC * LIGHT_C_TOP[4], seedC, t)));
     }
-    hexes.push(seed);
-    hexes.push(at(seedL - 0.06, seedC * 0.953));
+    drafts.push({ requested: seedOklch, hex: seed });
+    drafts.push(at(seedL - 0.06, seedC * 0.953));
 
-    const subtle = hexes[1] ?? seed;
+    const subtle = drafts[1]?.hex ?? seed;
     const lowL = clamp(seedL - 0.135, 0.34, 0.45);
-    const low = pushUntilContrast({ l: lowL, c: seedC * 0.837, h }, subtle, 4.5, -1);
-    hexes.push(low);
+    const low = pushUntilContrast({ l: lowL, c: seedC * 0.837, h }, subtle, lowBar, -1);
+    drafts.push(text(low));
     const highL = clamp(Math.min(0.24, hexToOklch(low).l - 0.1), 0.15, 0.24);
-    hexes.push(pushUntilContrast({ l: highL, c: seedC * 0.535, h }, subtle, 7, -1));
+    drafts.push(text(pushUntilContrast({ l: highL, c: seedC * 0.535, h }, subtle, highBar, -1)));
   } else {
     for (let i = 0; i < 5; i += 1) {
-      hexes.push(at(DARK_L_TOP[i] ?? 0, seedC * (DARK_C_TOP[i] ?? 0)));
+      drafts.push(at(DARK_L_TOP[i] ?? 0, seedC * (DARK_C_TOP[i] ?? 0)));
     }
     const solidL = clamp(seedL, DARK_SOLID_L[0], DARK_SOLID_L[1]);
     for (const t of BORDER_T) {
-      hexes.push(at(lerp(DARK_L_TOP[4], solidL, t), lerp(seedC * DARK_C_TOP[4], seedC, t)));
+      drafts.push(at(lerp(DARK_L_TOP[4], solidL, t), lerp(seedC * DARK_C_TOP[4], seedC, t)));
     }
-    hexes.push(at(solidL, seedC));
-    hexes.push(at(solidL + 0.015, seedC * 0.95));
+    drafts.push(at(solidL, seedC));
+    drafts.push(at(solidL + 0.015, seedC * 0.95));
 
-    const subtle = hexes[1] ?? seed;
-    const low = pushUntilContrast({ l: 0.74, c: seedC * 0.49, h }, subtle, 4.5, 1);
-    hexes.push(low);
+    const subtle = drafts[1]?.hex ?? seed;
+    const low = pushUntilContrast({ l: 0.74, c: seedC * 0.49, h }, subtle, lowBar, 1);
+    drafts.push(text(low));
     const highL = Math.max(0.905, hexToOklch(low).l + 0.1);
-    hexes.push(pushUntilContrast({ l: Math.min(highL, 0.98), c: seedC * 0.2, h }, subtle, 7, 1));
+    drafts.push(
+      text(pushUntilContrast({ l: Math.min(highL, 0.98), c: seedC * 0.2, h }, subtle, highBar, 1)),
+    );
   }
-  return hexes.map((hex, index) => stepOf(index, hex));
+  return drafts.map((draft, index) => stepOf(index, draft));
 }
 
-export function generatePalette(seedHex: string): Palette {
-  const seed = normalizeHex(seedHex);
-  if (!seed) throw new Error(`generatePalette: expected a hex colour, got "${seedHex}"`);
-  return { seed, light: generateScale(seed, "light"), dark: generateScale(seed, "dark") };
+export function generatePalette(seedInput: Seed, options: ScaleOptions = {}): Palette {
+  const { hex, oklch } = resolveSeed(seedInput, "generatePalette");
+  const target = options.target ?? "wcag";
+  const seed = typeof seedInput === "string" ? hex : seedInput;
+  return {
+    seed: hex,
+    seedOklch: oklch,
+    target,
+    light: generateScale(seed, "light", { target }),
+    dark: generateScale(seed, "dark", { target }),
+  };
 }
 
 // ── contrast pairs ──────────────────────────────────────────────────────────

@@ -7,17 +7,22 @@ describe("groupForPath", () => {
       "/design": "design",
       "/tokens": "design",
       "/tokens/motion": "design",
+      "/tokens/export": "design",
       "/patterns/modality": "design",
       "/accessibility": "design",
       "/develop": "develop",
+      "/develop/mcp": "develop",
       "/components": "develop",
       "/components/button": "develop",
       "/showcase": "develop",
       "/adoption": "develop",
+      "/changelog": "develop",
       "/ecosystem": "ecosystem",
       "/palette": "ecosystem",
       "/motion-lab": "ecosystem",
       "/icons": "ecosystem",
+      "/templates": "ecosystem",
+      "/templates/saas-dashboard": "ecosystem",
       "/brand": "resources",
     };
     for (const [path, id] of Object.entries(expected)) {
@@ -38,6 +43,14 @@ describe("groupForPath", () => {
   it("ignores a trailing slash and a query string", () => {
     expect(groupForPath("/showcase/")?.id).toBe("develop");
     expect(groupForPath("/showcase?tier=core")?.id).toBe("develop");
+  });
+
+  it("puts a Chinese page in the same group as its English one", () => {
+    expect(groupForPath("/zh/design")?.id).toBe("design");
+    expect(groupForPath("/zh/develop")?.id).toBe("develop");
+    expect(groupForPath("/zh/ecosystem/")?.id).toBe("ecosystem");
+    expect(groupForPath("/zh")).toBeNull();
+    expect(groupForPath("/zhx/design")).toBeNull();
   });
 
   it("never claims the same prefix for two groups", () => {

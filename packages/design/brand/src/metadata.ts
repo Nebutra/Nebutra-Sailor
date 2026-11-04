@@ -137,8 +137,8 @@ export const colors = {
 export const typography = {
   fontFamily: {
     en: '"Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
-    cn: '"MiSans", "PingFang SC", "Microsoft YaHei", sans-serif',
-    sans: '"Geist", "MiSans", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
+    cn: '"MiSans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif',
+    sans: '"Geist", "MiSans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
     mono: '"Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace',
     display: '"DM Sans", "MiSans", "PingFang SC", sans-serif',
     heading: '"DM Sans", "MiSans", "PingFang SC", sans-serif',

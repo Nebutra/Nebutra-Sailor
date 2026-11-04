@@ -4,7 +4,8 @@
     "previousSlide": "Previous slide",
     "nextSlide": "Next slide",
     "more": "More",
-    "loadingAvatar": "Loading avatar"
+    "loadingAvatar": "Loading avatar",
+    "loading": "Loading"
   },
   "colorPicker": {
     "area": "Saturation and brightness",
@@ -64,6 +65,132 @@
     "presets": "Presets",
     "selectAll": "Select all",
     "summary": "{visible} of {total} rows",
-    "tip": "Drag across cells to select, then copy"
+    "tip": "Drag across cells to select, then copy",
+    "searchPlaceholder": "Search...",
+    "noResults": "No results found."
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "navigation": "Page navigation",
+    "goToPrevious": "Go to previous page: {title}",
+    "goToNext": "Go to next page: {title}"
+  },
+  "select": {
+    "placeholder": "Select…"
+  },
+  "combobox": {
+    "placeholder": "Select...",
+    "searchPlaceholder": "Search...",
+    "empty": "No results found.",
+    "loading": "Loading options..."
+  },
+  "multipleSelector": {
+    "clearAll": "Clear all",
+    "remove": "Remove {label}"
+  },
+  "command": {
+    "dialogTitle": "Command menu",
+    "resultsUpdated": "Command results updated.",
+    "results": "{count} command results available.",
+    "resultsFor": "{count} command results available for {search}."
+  },
+  "input": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "clear": "Clear input"
+  },
+  "numberField": {
+    "increase": "Increase",
+    "decrease": "Decrease"
+  },
+  "datePicker": {
+    "openCalendar": "Open calendar"
+  },
+  "alert": {
+    "dismiss": "Dismiss"
+  },
+  "confirmDialog": {
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "copyButton": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copiedToClipboard": "Copied to clipboard",
+    "copyFailed": "Couldn't copy. Select the text and copy it manually.",
+    "copyId": "Copy ID",
+    "idCopied": "ID copied",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "copyCode": "Copy code",
+    "codeCopied": "Code copied"
+  },
+  "codeBlock": {
+    "copy": "Copy code",
+    "switchLanguage": "Switch language, current: {language}"
+  },
+  "dropzone": {
+    "dropFiles": "Drop files here or browse",
+    "dropFile": "Drop a file here or browse",
+    "progress": "Upload progress",
+    "rejectedType": "{name} is not an accepted file type.",
+    "rejectedSize": "{name} is larger than {size}.",
+    "rejectedCountOne": "{name} was not added: at most 1 file.",
+    "rejectedCount": "{name} was not added: at most {count} files.",
+    "selectedFile": "{name} selected.",
+    "selectedFiles": "{count} files selected."
+  },
+  "toaster": {
+    "notifications": "Notifications",
+    "undo": "Undo"
+  },
+  "breadcrumb": {
+    "navigation": "breadcrumb"
+  },
+  "dataList": {
+    "errorTitle": "Something went wrong",
+    "retry": "Try again",
+    "emptyTitle": "Nothing here"
+  },
+  "errorState": {
+    "title": "Couldn’t Load Resource",
+    "retry": "Try Again"
+  },
+  "showMore": {
+    "showMore": "Show More",
+    "showCount": "Show {count} More",
+    "showLess": "Show Less"
+  },
+  "stepper": {
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Finish"
+  },
+  "errorMessage": {
+    "requestId": "Request ID"
+  },
+  "slider": {
+    "value": "Slider value"
+  },
+  "appShell": {
+    "primaryNavigation": "Primary",
+    "collapseNavigation": "Collapse navigation",
+    "openNavigationMenu": "Open navigation menu"
+  },
+  "statusDot": {
+    "subject": "This deployment",
+    "queued": "Queued",
+    "building": "Building",
+    "ready": "Ready",
+    "error": "Error",
+    "canceled": "Canceled",
+    "deleted": "Deleted",
+    "queuedTitle": "{subject} is queued.",
+    "buildingTitle": "{subject} is building.",
+    "readyTitle": "{subject} is ready.",
+    "errorTitle": "{subject} had an error.",
+    "canceledTitle": "{subject} was canceled.",
+    "deletedTitle": "{subject} was deleted."
   }
 }

@@ -121,16 +121,20 @@ html[data-brand="cosmos"] {
   /* Typography */
   --font-sans:
     var(--font-reg-fraunces, "Fraunces"), "Fraunces", "GT Super", Georgia,
-    var(--font-misans, "MiSans"), "PingFang SC", ui-serif, serif;
+    var(--font-misans, "MiSans"), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", ui-serif, serif;
   --font-cn:
     var(--font-reg-fraunces, "Fraunces"), "Fraunces", "GT Super", Georgia,
-    var(--font-misans, "MiSans"), "PingFang SC", ui-serif, serif;
+    var(--font-misans, "MiSans"), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", ui-serif, serif;
   --font-heading:
     var(--font-reg-fraunces, "Fraunces"), "Fraunces", "GT Super", Georgia,
-    var(--font-misans, "MiSans"), "PingFang SC", ui-serif, serif;
+    var(--font-misans, "MiSans"), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", ui-serif, serif;
   --font-display:
     var(--font-reg-fraunces, "Fraunces"), "Fraunces", "GT Super", Georgia,
-    var(--font-misans, "MiSans"), "PingFang SC", ui-serif, serif;
+    var(--font-misans, "MiSans"), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", ui-serif, serif;
   --font-mono:
     var(--font-jetbrains-mono, "JetBrains Mono"), "JetBrains Mono", ui-monospace, monospace;
   --font-weight-heading: 350;

@@ -158,10 +158,20 @@ const EmptyStateRoot = ({
   ref,
   ...props
 }: EmptyStateRootProps & { ref?: React.Ref<HTMLElement> | undefined }) => {
-  // toArray keys the legacy action/link pair — rendering the bare array warned
-  // "each child in a list should have a unique key" on every EmptyState.
-  const actions = children ?? React.Children.toArray([action, link].filter(Boolean));
-  const hasActions = React.Children.toArray(actions).length > 0;
+  // The legacy action / link pair renders as two static children. Passing them
+  // through an array (even via Children.toArray, which React 19 marks as
+  // unvalidated) warns "each child in a list should have a unique key".
+  const hasLegacyActions = Boolean(action) || Boolean(link);
+  const actions =
+    children ??
+    (hasLegacyActions ? (
+      <>
+        {action || null}
+        {link || null}
+      </>
+    ) : null);
+  const hasActions =
+    children != null ? React.Children.toArray(children).length > 0 : hasLegacyActions;
 
   return (
     <section

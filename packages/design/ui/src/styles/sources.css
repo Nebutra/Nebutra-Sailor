@@ -20,8 +20,16 @@
  * and when resolved through node_modules/@nebutra/ui.
  */
 
-/* All CVA / className strings under the UI package */
+/* All CVA / className strings under the UI package: the sources, for workspace apps */
 @source "../**/*.{ts,tsx,js,jsx}";
+
+/*
+ * …and the build, for an app that installs the package. npm ships dist/ plus
+ * the few src/ paths in package.json `files` (no component sources), so the
+ * glob above finds almost nothing there and every primitive renders unstyled.
+ * Covers the shared chunks at the root of dist/. Guarded by sources.test.ts.
+ */
+@source "../../dist/**/*.js";
 
 /* Icon components often appear in class strings next to UI primitives */
 @source "../../../icons/src/**/*.{ts,tsx,js,jsx}";

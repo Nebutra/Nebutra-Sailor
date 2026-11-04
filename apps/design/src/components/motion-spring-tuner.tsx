@@ -225,7 +225,10 @@ export function MotionSpringTuner({ presets }: { presets: SpringPreset[] }) {
           <div className="absolute top-2 end-2">
             <CopyButton size="sm" successMessage={`Copied ${format}`} value={code} />
           </div>
-          <pre className="m-0 max-h-80 overflow-auto p-4 pe-14 font-mono text-foreground text-xs leading-relaxed">
+          <pre
+            className="m-0 max-h-80 overflow-auto p-4 pe-14 font-mono text-foreground text-xs leading-relaxed"
+            dir="ltr"
+          >
             <code>{code}</code>
           </pre>
         </div>

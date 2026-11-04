@@ -28,6 +28,7 @@
       "@nebutra/ui": ["./src/index.ts"],
       "@nebutra/ui/primitives": ["./src/primitives/index.ts"],
       "@nebutra/ui/components": ["./src/components/index.ts"],
+      "@nebutra/ui/config": ["./src/config/index.ts"],
       "@nebutra/ui/patterns": ["./src/patterns/index.ts"],
       "@nebutra/ui/layout": ["./src/layout/index.ts"],
       "@nebutra/ui/utils": ["./src/utils/index.ts"],

@@ -1,17 +1,34 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown } from "@nebutra/icons";
-import { encodePreset, PRESET_SCHEMA_ID, type Preset } from "@nebutra/tokens/preset";
+import type {
+  ExportModeChoice,
+  TokenExportFormatId,
+  TokenModel,
+} from "@nebutra/design-sync/serialize/formats";
+import { ArrowUpRight, ChevronDown, Download } from "@nebutra/icons";
+import { getBuiltInBrandPackage, getLanguageById } from "@nebutra/theme/client";
+import { type BrandPackage, emitBrandCss } from "@nebutra/tokens/brand-package";
+import {
+  encodePreset,
+  factoryBrandPackage,
+  PRESET_SCHEMA_ID,
+  type Preset,
+  resolvePreset,
+} from "@nebutra/tokens/preset";
+import { TOKEN_VALUES } from "@nebutra/tokens/values";
 import {
   Badge,
+  Button,
   ButtonLink,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
   CopyButton,
+  ToggleGroup,
+  ToggleGroupItem,
 } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { contrastLevel, contrastRatio } from "./contrast";
 import { channelsToCss, type TokenRow } from "./theme-token-data";
 
@@ -45,6 +62,97 @@ export const agentPrompt = (preset: Preset) =>
 export const createCommand = (preset: Preset) =>
   `npx create-sailor@latest my-app --preset ${presetArgument(preset)}`;
 
+// ─── token export ────────────────────────────────────────────────────────────
+
+const isPlain = (preset: Preset) => Object.keys(preset).length === 1;
+
+/** File stem: the language id for a plain language, `<base>-preset` once anything is tuned. */
+export function presetExportStem(preset: Preset): string {
+  return isPlain(preset) ? preset.base : `${preset.base}-preset`;
+}
+
+/**
+ * The Brand Package a preset paints with, or null for plain factory, which is
+ * the token source itself. A plain language is its shipped package, as in
+ * `skins/<id>.css`; a tuned one is resolved over it, as the artboard and
+ * `nebutra apply --preset` do.
+ */
+function presetBrand(preset: Preset): BrandPackage | null {
+  if (preset.base === "factory" && isPlain(preset)) return null;
+  const base =
+    preset.base === "factory" ? factoryBrandPackage() : getBuiltInBrandPackage(preset.base);
+  if (!base) return null;
+  if (isPlain(preset)) return base;
+  return resolvePreset(preset, base, { id: presetExportStem(preset), name: base.name }).brand;
+}
+
+/**
+ * The preset's token model, built from the same layers as the design site's
+ * token export (apps/design /tokens/export): the DTCG source, the variables
+ * styles.css adds, recipe.css when the caller has it, then the preset's Brand
+ * Package. The serializers and the DTCG files load on first use.
+ */
+export async function presetTokenModel(
+  preset: Preset,
+  options: { recipeCss?: string | undefined } = {},
+): Promise<TokenModel> {
+  const [sync, core, semantic, light, dark, names, borders, springs] = await Promise.all([
+    import("@nebutra/design-sync/serialize/formats"),
+    import("@nebutra/design-tokens/tokens/core.json"),
+    import("@nebutra/design-tokens/tokens/semantic.json"),
+    import("@nebutra/design-tokens/tokens/themes/light.json"),
+    import("@nebutra/design-tokens/tokens/themes/dark.json"),
+    import("@nebutra/design-tokens/scripts/css-var-name.mjs"),
+    import("@nebutra/design-tokens/scripts/derive-border-tier.mjs"),
+    import("@nebutra/design-tokens/scripts/spring.mjs"),
+  ]);
+  const brand = presetBrand(preset);
+  // The registry's name and first mode, as the design site's files carry them.
+  // A preset that picks a mode has it on the resolved brand (when the base can
+  // show it). The factory package itself says light; the registry says dark.
+  const language = getLanguageById(preset.base);
+  const name = language?.name ?? preset.base;
+  const picksMode = preset.mode === "light" || preset.mode === "dark";
+  const opensDark = picksMode ? brand?.darkDefault : language?.darkDefault;
+  return sync.buildTokenModel({
+    language: { id: presetExportStem(preset), name: isPlain(preset) ? name : `${name} preset` },
+    defaultMode: opensDark ? "dark" : "light",
+    sources: {
+      core: core.default,
+      semantic: semantic.default,
+      light: light.default,
+      dark: dark.default,
+    },
+    cssVarName: names.pathToCssVarName,
+    derive: [borders.deriveBorderTier, springs.deriveSpring],
+    layers: [
+      sync.valuesLayer("styles", TOKEN_VALUES, { fillOnly: true }),
+      ...(options.recipeCss ? [sync.cssLayer("recipe", options.recipeCss)] : []),
+      ...(brand ? [sync.cssLayer("language", emitBrandCss(brand, { mode: "global" }))] : []),
+    ],
+  });
+}
+
+export interface PresetExportFile {
+  name: string;
+  text: string;
+  mime: string;
+}
+
+/** One export file for a built model, named as the design site names its files. */
+export async function presetExportFile(
+  model: TokenModel,
+  format: TokenExportFormatId,
+  mode: ExportModeChoice,
+): Promise<PresetExportFile> {
+  const sync = await import("@nebutra/design-sync/serialize/formats");
+  return {
+    name: sync.exportFileName(model.language.id, format, mode),
+    text: sync.serializeTokens(model, format, mode),
+    mime: sync.tokenExportFormat(format).mime,
+  };
+}
+
 const copyProps = {
   variant: "tertiary",
   size: "tiny",
@@ -52,6 +160,156 @@ const copyProps = {
   timeout: 1200,
   className: "h-7 shrink-0 border-border/70 bg-card/70 px-2 text-2xs",
 } as const;
+
+const EXPORT_FORMATS: { id: TokenExportFormatId; label: string }[] = [
+  { id: "dtcg", label: "DTCG" },
+  { id: "figma", label: "Figma" },
+  { id: "tailwind", label: "Tailwind" },
+  { id: "css", label: "CSS" },
+];
+
+const EXPORT_MODES: { id: ExportModeChoice; label: string }[] = [
+  { id: "both", label: "Both modes" },
+  { id: "light", label: "Light" },
+  { id: "dark", label: "Dark" },
+];
+
+const toggleItem = "h-7 px-2 text-2xs";
+
+function TokenExport({ preset, recipeCss }: { preset: Preset; recipeCss?: string | undefined }) {
+  const [format, setFormat] = useState<TokenExportFormatId>("dtcg");
+  const [mode, setMode] = useState<ExportModeChoice>("both");
+  const [model, setModel] = useState<{ key: string; model: TokenModel } | null>(null);
+  const [file, setFile] = useState<PresetExportFile | null>(null);
+  const [failed, setFailed] = useState(false);
+  // Rebuild when the look changes, not when the parent hands over a new object for the same one.
+  const key = presetArgument(preset);
+  const latest = useRef(preset);
+  latest.current = preset;
+
+  useEffect(() => {
+    let live = true;
+    setFailed(false);
+    presetTokenModel(latest.current, { recipeCss })
+      .then((built) => {
+        if (live) setModel({ key, model: built });
+      })
+      .catch(() => {
+        if (live) setFailed(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [recipeCss, key]);
+
+  const current = model?.key === key ? model.model : null;
+  useEffect(() => {
+    if (!current) return;
+    let live = true;
+    presetExportFile(current, format, mode)
+      .then((next) => {
+        if (live) setFile(next);
+      })
+      .catch(() => {
+        if (live) setFailed(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [current, format, mode]);
+
+  const ready =
+    file !== null && current !== null && file.name.startsWith(`${current.language.id}.`);
+  const lines = useMemo(() => (file ? file.text.split("\n").length - 1 : 0), [file]);
+
+  const download = () => {
+    if (!file) return;
+    const url = URL.createObjectURL(new Blob([file.text], { type: file.mime }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name;
+    link.click();
+    // Give the browser a tick to start the download before the URL goes.
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  };
+
+  return (
+    <div className="grid gap-2 pt-2">
+      <ToggleGroup
+        aria-label="Format"
+        className="flex-wrap justify-start"
+        onValueChange={(next) => {
+          if (typeof next === "string" && next) setFormat(next as TokenExportFormatId);
+        }}
+        size="sm"
+        type="single"
+        value={format}
+      >
+        {EXPORT_FORMATS.map((entry) => (
+          <ToggleGroupItem className={toggleItem} key={entry.id} value={entry.id}>
+            {entry.label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <ToggleGroup
+        aria-label="Mode"
+        className="flex-wrap justify-start"
+        onValueChange={(next) => {
+          if (typeof next === "string" && next) setMode(next as ExportModeChoice);
+        }}
+        size="sm"
+        type="single"
+        value={mode}
+      >
+        {EXPORT_MODES.map((entry) => (
+          <ToggleGroupItem className={toggleItem} key={entry.id} value={entry.id}>
+            {entry.label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <div className="flex min-w-0 items-center gap-2">
+        <p
+          aria-live="polite"
+          className="min-w-0 flex-1 truncate font-mono text-2xs text-muted-foreground"
+        >
+          {failed ? (
+            "The tokens could not be built."
+          ) : ready && file ? (
+            <>
+              <bdi className="text-foreground">{file.name}</bdi>{" "}
+              <bdi>{lines.toLocaleString("en")} lines</bdi>
+            </>
+          ) : (
+            "Building…"
+          )}
+        </p>
+        <Button
+          disabled={!ready}
+          onClick={download}
+          size="sm"
+          variant="tertiary"
+          className="h-7 shrink-0 px-2 text-2xs"
+        >
+          <Download aria-hidden className="size-3.5" />
+          Download
+        </Button>
+        {ready && file ? (
+          <CopyButton {...copyProps} label="Copy" value={file.text} />
+        ) : (
+          <Button className={copyProps.className} disabled size="tiny" variant="tertiary">
+            Copy
+          </Button>
+        )}
+      </div>
+      {recipeCss ? null : (
+        <p className="text-2xs text-muted-foreground">
+          Leaves out the component recipe defaults (button, control and focus ring tokens from
+          recipe.css). A Sailor project already has them.
+        </p>
+      )}
+    </div>
+  );
+}
 
 function Block({
   title,
@@ -111,6 +369,7 @@ export function StudioOutput({
   rows,
   shareUrl,
   siteUrl,
+  recipeCss,
 }: {
   preset: Preset;
   /** The variables the artboard actually resolves (read off its computed style). */
@@ -118,10 +377,16 @@ export function StudioOutput({
   shareUrl: string;
   /** The template site, wearing this look. */
   siteUrl: string;
+  /**
+   * recipe.css as shipped, read on the server. With it the token export carries
+   * the component recipe defaults too, as the design site's files do.
+   */
+  recipeCss?: string | undefined;
 }) {
   const argument = presetArgument(preset);
   const value = (name: string) => rows.find((row) => row.name === name)?.value;
   const [tokensOpen, setTokensOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
 
   return (
     <div className="grid min-w-0 gap-5">
@@ -200,6 +465,22 @@ export function StudioOutput({
           />
         </div>
       </Block>
+
+      <Collapsible
+        open={exportOpen}
+        onOpenChange={setExportOpen}
+        className="border-border/70 border-t pt-3"
+      >
+        <CollapsibleTrigger className="flex h-8 w-full items-center justify-between rounded-[var(--radius-md)] text-start font-medium text-muted-foreground text-xs hover:text-foreground">
+          <span>Export tokens — DTCG, Figma, Tailwind, CSS</span>
+          <ChevronDown
+            className={cn("size-4 transition-transform duration-flow", exportOpen && "rotate-180")}
+          />
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <TokenExport preset={preset} recipeCss={recipeCss} />
+        </CollapsibleContent>
+      </Collapsible>
 
       <Collapsible
         open={tokensOpen}

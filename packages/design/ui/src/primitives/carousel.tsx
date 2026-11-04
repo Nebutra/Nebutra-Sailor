@@ -1,11 +1,11 @@
 "use client";
 
 import { ArrowLeft, ArrowRight } from "@nebutra/icons";
+import { UiLabelText } from "@nebutra/ui/config";
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react";
 import * as React from "react";
 import { cn } from "../utils/cn";
 import { Button } from "./button";
-import { UiLabelText } from "./ui-labels";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
