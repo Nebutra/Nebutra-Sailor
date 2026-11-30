@@ -75,7 +75,7 @@ jobs:
   deploy:
     if: inputs.diagnostics != true && inputs.verify_only != true
     name: Fly KCQ
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Supported by the locked Playwright version.
     timeout-minutes: 40
     steps:
       - name: Require deployment credentials
