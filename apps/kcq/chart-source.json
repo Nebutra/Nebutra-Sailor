@@ -1,5 +1,6 @@
 {
   "repository": "https://github.com/TsekaLuk/KLineChartQuant.git",
   "upstreamRepository": "https://github.com/363045841/KLineChartQuant.git",
-  "commit": "b2550c2035a33128ca062bc8fbe6ac7a81858a02"
+  "commit": "2c99dcdc9770de8e969278535f686e73d038a4a8",
+  "upstreamCommit": "534e8b27f9dd1172e6e981486f85a70bfbc14216"
 }

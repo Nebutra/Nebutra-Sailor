@@ -1,4 +1,4 @@
-import type { DataSourceInstrument, MarketDataSource } from "@363045841yyt/klinechart-core/market-data";
+import { type DataSourceInstrument, InstrumentType, type MarketDataSource } from "@363045841yyt/klinechart-core/market-data";
 import { type Bar, HERO_INSTRUMENT, HERO_QUERY } from "./bars";
 
 /** Present the hero's current real-data snapshot through an isolated chart data source. */
@@ -6,7 +6,7 @@ export function createHeroDataSource(initialBars: readonly Bar[]) {
   const instrument: DataSourceInstrument = {
     ...HERO_INSTRUMENT,
     name: "Kweichow Moutai",
-    assetClass: "stock",
+    instrumentType: InstrumentType.Stock,
     sessionId: "CN",
     timezone: "Asia/Shanghai",
     volumeUnit: "share",
@@ -20,7 +20,7 @@ export function createHeroDataSource(initialBars: readonly Bar[]) {
   const source: MarketDataSource = {
     id: HERO_QUERY.sourceId,
     name: "GoTDX",
-    capabilities: { ...instrument.capabilities, assetClasses: [instrument.assetClass] },
+    capabilities: { ...instrument.capabilities, instrumentTypes: [instrument.instrumentType] },
     instruments: {
       async search({ keyword, signal }) {
         signal?.throwIfAborted();
@@ -31,6 +31,36 @@ export function createHeroDataSource(initialBars: readonly Bar[]) {
         if (id !== instrument.id) throw new Error(`Unknown hero instrument: ${id}`);
         return instrument;
       },
+    },
+    stream(request, handlers) {
+      let sequence = 0;
+      const publish = () => handlers.onFrame({
+        type: "snapshot",
+        seq: ++sequence,
+        ts: Date.now(),
+        instrumentId: instrument.id,
+        bars: snapshot,
+      });
+      return {
+        open() {
+          handlers.onOpen();
+          handlers.onFrame({
+            type: "hello",
+            seq: ++sequence,
+            ts: Date.now(),
+            instruments: request.instrumentIds,
+            snapshotSize: snapshot.length,
+            period: request.period,
+            adjustment: request.adjustment,
+            barAggregation: request.barAggregation,
+          });
+          subscribers.add(publish);
+          publish();
+        },
+        close() {
+          subscribers.delete(publish);
+        },
+      };
     },
     bars: {
       async fetch({ beforeTimestamp, limit, signal }) {
@@ -44,22 +74,13 @@ export function createHeroDataSource(initialBars: readonly Bar[]) {
           olderData: available.length > limit ? "available" : "exhausted",
         };
       },
-      subscribe({ signal }, observer) {
-        signal.throwIfAborted();
-        const invalidate = () => observer.invalidate();
-        subscribers.add(invalidate);
-        observer.status("connected");
-        return () => {
-          subscribers.delete(invalidate);
-        };
-      },
     },
   };
   return {
     source,
     setBars(bars: readonly Bar[]) {
       snapshot = bars;
-      for (const invalidate of subscribers) invalidate();
+      for (const publish of subscribers) publish();
     },
   };
 }

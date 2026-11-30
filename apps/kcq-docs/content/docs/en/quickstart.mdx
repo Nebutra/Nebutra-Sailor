@@ -7,20 +7,24 @@ This example selects the built-in `MOCK-100` instrument. Its candles are generat
 
 ```vue
 <script setup lang="ts">
-import { KlineWorkbench } from '@363045841yyt/klinechart'
+import { onScopeDispose } from 'vue'
+import { KlineWorkbench, createPersistedMarketDataHost, provideBrowserAppRuntime } from '@363045841yyt/klinechart'
 import '@363045841yyt/klinechart/style.css'
+const host = createPersistedMarketDataHost()
+provideBrowserAppRuntime(host.context, true, console.error)
+onScopeDispose(() => host.dispose())
 </script>
 
 <template>
   <KlineWorkbench
     style="height: 480px"
-    :instrument="{ sourceId: 'mock', id: 'mock:MOCK-100' }"
+    :instrument="{ source: 'mock', id: 'mock:MOCK-100' }"
     period="daily"
   />
 </template>
 ```
 
-To connect an application data feed, create a market data host, register your `MarketDataSource`, and pass the host as `marketDataContext`. Select an instrument by its source and stable ID. Dispose of the host when your application no longer uses it.
+To connect an application data feed, create a market data host, register your `MarketDataSource`, and pass the host to `provideBrowserAppRuntime`. Select an instrument by its source and stable ID. Dispose of the host when your application no longer uses it.
 
 ```ts
 import { createMarketDataHost, type MarketDataSource } from '@363045841yyt/klinechart'
@@ -32,4 +36,4 @@ export function connectMarketData(source: MarketDataSource) {
 }
 ```
 
-For a customized Agent host, import `BrowserAgentBridge` from `@363045841yyt/klinechart/agent`. See the [Agent tool reference](./agent/tools) for the chart tools and their parameter schemas.
+For a customized Agent host, import `getChartAgentClient` from `@363045841yyt/klinechart/agent`. See the [Agent tool reference](./agent/tools) for the chart tools and their parameter schemas.

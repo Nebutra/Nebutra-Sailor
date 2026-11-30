@@ -1,6 +1,6 @@
 /** Tenant headers, fixed transports and key redaction in the browser adapter. */
-import { marketDataProviderRegistry } from "@363045841yyt/klinechart-core/market-data";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { MarketDataProviderRegistry } from "@363045841yyt/klinechart-core/market-data";
+import { describe, expect, it, vi } from "vitest";
 import { createMarketConnections } from "./market-connections";
 
 const context = {
@@ -15,9 +15,6 @@ const row = {
   maskedKey: "••••1234",
   updatedAt: "2026-10-08",
 };
-afterEach(() => {
-  marketDataProviderRegistry.unregister("byok-connection-a");
-});
 describe("hosted market connections", () => {
   it("registers dynamic sources and fixes the request destination despite local overrides", async () => {
     const upstream = vi.fn<typeof fetch>(async (input) =>
@@ -25,11 +22,12 @@ describe("hosted market connections", () => {
         ? Response.json({ connections: [row], canManage: true })
         : Response.json({ data: { items: [] }, requestId: "test" }),
     );
-    const state = createMarketConnections(context, "https://kcq.nebutra.com", upstream);
+    const registry = new MarketDataProviderRegistry();
+    const state = createMarketConnections(context, "https://kcq.nebutra.com", registry, upstream);
     expect(await state.initialize()).toBe(true);
-    const provider = marketDataProviderRegistry.getRequired("byok-connection-a");
+    const provider = registry.getRequired("byok-connection-a");
     expect(provider.source.endpointEditable).toBe(false);
-    marketDataProviderRegistry.setConfig(provider.source.id, { baseUrl: "https://evil.example" });
+    registry.setConfig(provider.source.id, { baseUrl: "https://evil.example" });
     await provider.catalog?.search({ keyword: "AAPL", limit: 1 });
     const call = upstream.mock.calls.at(-1);
     if (!call) throw new Error("missing transport request");
@@ -39,21 +37,70 @@ describe("hosted market connections", () => {
     expect(new Headers(call[1]?.headers).get("X-KCQ-Workspace")).toBe("workspace-a");
     expect(call[1]?.credentials).toBe("same-origin");
   });
+  it("adapts the legacy gateway's instrument fields before the V1.1 provider reads them", async () => {
+    const upstream = vi.fn<typeof fetch>(async (input, init) => {
+      if (String(input).endsWith("/connections")) {
+        return Response.json({ connections: [row], canManage: true });
+      }
+      if (String(input).endsWith("/probe")) {
+        return Response.json({
+          data: { status: "online", checkedAt: 100, capabilities: { assetClasses: ["stock"] } },
+        });
+      }
+      expect(JSON.parse(String(init?.body)).assetClasses).toEqual(["stock"]);
+      return Response.json({
+        data: {
+          items: [
+            {
+              sourceId: "byok-connection-a",
+              id: "aapl",
+              name: "Apple",
+              symbol: "AAPL",
+              exchange: "NASDAQ",
+              assetClass: "stock",
+              capabilities: {},
+            },
+          ],
+        },
+      });
+    });
+    const registry = new MarketDataProviderRegistry();
+    await createMarketConnections(
+      context,
+      "https://kcq.nebutra.com",
+      registry,
+      upstream,
+    ).initialize();
+    const provider = registry.getRequired("byok-connection-a");
+    expect((await provider.probe()).capabilities?.instrumentTypes).toEqual(["stock"]);
+    expect(
+      await provider.catalog?.search({ keyword: "AAPL", limit: 1, instrumentTypes: ["stock"] }),
+    ).toMatchObject([{ instrumentType: "stock" }]);
+  });
+
   it("sends a key only in a bounded write body and retains masked metadata", async () => {
     const upstream = vi.fn<typeof fetch>(async (_input, init) =>
       init?.method === "POST"
         ? Response.json(row)
         : Response.json({ connections: [row], canManage: true }),
     );
-    const state = createMarketConnections(context, "https://kcq.nebutra.com", upstream);
+    const state = createMarketConnections(
+      context,
+      "https://kcq.nebutra.com",
+      new MarketDataProviderRegistry(),
+      upstream,
+    );
     await state.save("My source", "private-key-1234");
     expect(upstream.mock.calls[0]?.[1]?.body).toContain("private-key-1234");
     expect(JSON.stringify(state.connections.value)).not.toContain("private-key-1234");
     expect(state.connections.value).toEqual([row]);
   });
   it("keeps bootstrap errors visible without registering fake connections", async () => {
-    const state = createMarketConnections(context, "https://kcq.nebutra.com", async () =>
-      Response.json({ error: { message: "Unavailable" } }, { status: 503 }),
+    const state = createMarketConnections(
+      context,
+      "https://kcq.nebutra.com",
+      new MarketDataProviderRegistry(),
+      async () => Response.json({ error: { message: "Unavailable" } }, { status: 503 }),
     );
     expect(await state.initialize()).toBe(false);
     expect(state.error.value).toBe("Unavailable");
@@ -61,7 +108,12 @@ describe("hosted market connections", () => {
   });
   it("never loads private connections for a signed-out visitor", async () => {
     const upstream = vi.fn<typeof fetch>();
-    await createMarketConnections(null, "https://kcq.nebutra.com", upstream).initialize();
+    await createMarketConnections(
+      null,
+      "https://kcq.nebutra.com",
+      new MarketDataProviderRegistry(),
+      upstream,
+    ).initialize();
     expect(upstream).not.toHaveBeenCalled();
   });
 });

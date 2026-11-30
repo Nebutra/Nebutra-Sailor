@@ -17,7 +17,7 @@ import { useI18n } from "vue-i18n";
 import PageSection from "../components/page-section.vue";
 
 /** The session's calls, in order (the agent panel in the hero screenshot). */
-const CALLS = ["instruments_query_name", "market_bars_query", "drawing_create"] as const;
+const CALLS = ["instruments_query", "market_bars_query", "drawings_write"] as const;
 
 const { t } = useI18n();
 const steps = computed(() =>

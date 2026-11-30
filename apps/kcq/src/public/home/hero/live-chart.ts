@@ -1,3 +1,4 @@
+import { createDefinitionRegistry, createMarketRuntime, systemClock } from "@363045841yyt/klinechart-core";
 /**
  * The /home hero chart: the real KCQ engine, headless (`createChartController`), on bars read
  * through the core market-data transport from the public read-only `/market/tdx` route.
@@ -22,6 +23,7 @@ export async function fetchLiveBars(origin: string, signal?: AbortSignal): Promi
   const transport = createHttpMarketDataTransport({
     baseUrl: origin + HERO_FEED_PATH,
     sourceLabel: HERO_QUERY.sourceId,
+    fetchImpl: (input, init) => globalThis.fetch(input, init),
   });
   const series = await transport.fetchBars({ ...HERO_QUERY, instrument: HERO_INSTRUMENT }, signal);
   const bars = series.items.map(({ timestamp, open, high, low, close, volume }) => ({
@@ -100,22 +102,15 @@ export async function mountHeroChart(
   const marketDataContext = createMarketDataHost();
   marketDataContext.registerDataSource(feed.source);
   const instrument = await marketDataContext.resolveInstrument(feed.source.id, HERO_INSTRUMENT.id);
+  const definitions = createDefinitionRegistry();
+  const runtime = createMarketRuntime({ market: marketDataContext, definitions, clock: systemClock });
   const controller = await createChartController({
     container: scroller,
     canvasLayer,
     rightAxisLayer,
     xAxisCanvas,
-    marketDataContext,
-    symbols: [{
-      id: instrument.id,
-      instrument,
-      symbol: instrument.symbol,
-      market: instrument.sessionId ?? "CN",
-      exchange: instrument.exchange,
-      source: feed.source.id,
-      period: HERO_QUERY.period,
-      adjust: HERO_QUERY.adjustment,
-    }],
+    runtime,
+    symbols: [{ instrument, period: HERO_QUERY.period, adjust: HERO_QUERY.adjustment }],
     theme: options.mode,
     rightAxisWidth: 0,
     minKWidth: MIN_K_WIDTH,
@@ -128,12 +123,13 @@ export async function mountHeroChart(
     settings: {
       theme: options.mode,
       showGridLines: true,
-      showVolumePriceMarkers: false,
       showLastPriceCountdown: false,
       mainLeftAxisDisplaySetting: "none",
       isAsiaMarket: true,
     },
   }).catch((error: unknown) => {
+    runtime.dispose();
+    definitions.dispose();
     marketDataContext.dispose();
     scroller.remove();
     rightAxisLayer.remove();
@@ -235,7 +231,9 @@ export async function mountHeroChart(
       try {
         await controller.dispose();
       } finally {
-        marketDataContext.dispose();
+        runtime.dispose();
+    definitions.dispose();
+    marketDataContext.dispose();
         scroller.remove();
         rightAxisLayer.remove();
       }

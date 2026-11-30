@@ -1,7 +1,6 @@
 /**
  * Runs inside the pinned KCQ checkout (via tsx, with the chart's own path aliases) and prints the
- * agent tool catalog as JSON: exactly what BrowserToolRegistry hands the model. Importing the
- * modules performs their `@Tool` registrations; nothing here restates a tool by hand.
+ * tool catalog as JSON from the same tool-definition factories used by the host.
  *
  * Usage: tsx --tsconfig <generated tsconfig> extract-agent-tools.ts <kcq source dir>
  */
@@ -23,44 +22,39 @@ const root = process.argv[2];
 if (!root) throw new Error("Pass the KCQ source directory.");
 const load = (file: string) => import(pathToFileURL(resolve(root, file)).href);
 
-const AGENT_FILE = "packages/core/src/features/agent/impl/chartAgentController.ts";
-const REGISTRY_FILE = "packages/core/src/foundation/agent/chartToolRegistry.ts";
-const INTERPRETER_FILE = "packages/agent-runtime/src/tools/code-interpreter/tool.ts";
-const ASK_FILE = "packages/agent-runtime/src/tools/ask-user-tool.ts";
-const SEARCH_FILE = "packages/agent-runtime/src/search/impl/web-search-tool.ts";
+const unsupported = () => {
+  throw new Error("Documentation only reads a tool definition.");
+};
+const { createChartToolCatalog, createUnwiredScripts } = await load(
+  "packages/core/dist/features/agent/tools/index.js",
+);
+const catalog = createChartToolCatalog({
+  indicators: {},
+  drawings: {},
+  comparisons: {},
+  market: { listSources: () => [] },
+  scripts: createUnwiredScripts(),
+});
+const tools: ToolRecord[] = catalog.map((definition: Record<string, unknown>) => ({
+  ...plain(definition),
+  origin: "core",
+}));
 
-await load(AGENT_FILE);
-const registry = await load(REGISTRY_FILE);
-const coreNames = new Set<string>();
-const tools: ToolRecord[] = [];
-for (const tool of registry.getRegisteredChartTools()) {
-  coreNames.add(tool.config.name);
-  tools.push({ ...plain(tool.config), origin: "core" });
-}
-
-// Runtime tools the browser registry adds after the chart's own (browser-tool-registry.ts).
-const search = await load(SEARCH_FILE);
-const ask = await load(ASK_FILE);
-for (const definition of [
-  search.createWebSearchTool(undefined),
-  ask.createAskUserTool({ request: async () => ({}) }),
-]) {
-  tools.push({ ...plain(definition), origin: "runtime" });
-}
-
-// The code interpreter registers into the same registry only when a host imports it.
-await load(INTERPRETER_FILE);
-for (const tool of registry.getRegisteredChartTools()) {
-  if (coreNames.has(tool.config.name)) continue;
-  tools.push({ ...plain(tool.config), origin: "opt-in" });
-}
+const search = await load("packages/agent-runtime/dist/search/impl/web-search-tool.js");
+const ask = await load("packages/agent-runtime/dist/tools/ask-user-tool.js");
+const interpreter = await load("packages/agent-runtime/dist/tools/code-interpreter/tool.js");
+tools.push(
+  { ...plain(search.createWebSearchTool({ search: unsupported })), origin: "runtime" },
+  { ...plain(ask.createAskUserTool({ request: unsupported })), origin: "runtime" },
+  { ...plain(interpreter.createCodeInterpreterTool({})), origin: "opt-in" },
+);
 
 function plain(config: Record<string, unknown>) {
   return {
     name: String(config.name),
     label: String(config.label),
     description: String(config.description),
-    safety: config.safety as ToolRecord["safety"],
+    safety: (config.effect === "read" ? "read-only" : "destructive") as ToolRecord["safety"],
     ...(config.executionMode ? { executionMode: String(config.executionMode) } : {}),
     parameters: JSON.parse(JSON.stringify(config.parameters)) as Schema,
   };

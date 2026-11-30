@@ -22,7 +22,7 @@ describe("developer snippets", () => {
     expect(entry).toContain("MarketDataSource");
     expect(manifest.exports).toHaveProperty(["./style.css"]);
     expect(manifest.exports).toHaveProperty(["./agent"]);
-    expect(read("packages/vue/src/agent.ts")).toMatch(/export \{ BrowserAgentBridge \}/);
+    expect(read("packages/vue/src/agent.ts")).toContain("getChartAgentClient");
     const imports = [...code.matchAll(/['"](@363045841yyt\/[^'"\s]+)['"]/g)].map((match) => match[1]);
     const publishedImports = Object.keys(manifest.exports).map((key) =>
       key === "." ? manifest.name : `${manifest.name}/${key.slice(2)}`,
@@ -31,12 +31,12 @@ describe("developer snippets", () => {
     expect(imports.every((specifier) => publishedImports.includes(specifier))).toBe(true);
   });
 
-  it("the agent replay uses registered tool names only", () => {
+  it("the agent replay uses registered tool names only", async () => {
     const pin = JSON.parse(readFileSync(resolve(app, "chart-source.json"), "utf8"));
-    const facts = readFacts(source, pin);
+    const facts = await readFacts(source, pin);
     const replay = readFileSync(new URL("./home-agent.vue", import.meta.url), "utf8");
     const names = [...replay.matchAll(/tool: "([a-z_]+)"/g)].map((m) => m[1]);
-    expect(names).toEqual(["panes_list", "drawing_create", "instruments_query_name", "comparison_create"]);
+    expect(names).toEqual(["drawings_list", "drawings_write", "instruments_query", "comparisons_write"]);
     for (const name of names) expect(facts.tools.names).toContain(name);
   });
 });

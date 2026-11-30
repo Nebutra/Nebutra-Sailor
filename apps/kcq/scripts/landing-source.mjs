@@ -4,7 +4,8 @@
  * chart-source.json pins, so a number on /home is only ever what that commit contains.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 export const DEFAULT_PRESET = "pro";
 export const PRESET_ORDER = ["pro", "exchange", "terminal", "zen", "quant"];
@@ -102,36 +103,20 @@ export function readPresetPalettes(source) {
   return palettes;
 }
 
-function walk(dir, files = []) {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === "__tests__" || entry.name === "node_modules") continue;
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) walk(path, files);
-    else if (/\.ts$/.test(entry.name) && !/\.(test|spec)\.ts$/.test(entry.name)) files.push(path);
-  }
-  return files;
-}
-
 /**
  * Proof-strip facts. Each carries the file it was counted from, so the page links the reader to
  * the exact line of evidence at the pinned commit.
  */
-export function readFacts(source, pin) {
+export async function readFacts(source, pin) {
   const core = resolve(source, "packages/core");
-  const tools = [];
-  for (const file of walk(resolve(core, "src"))) {
-    const text = readFileSync(file, "utf8");
-    // The decorator's own object literal: name first, then (before the closing `})`) its safety.
-    for (const match of text.matchAll(/@Tool\(\{\s*name:\s*'([a-z_]+)'([\s\S]*?)\n\s*\}\)/g)) {
-      const safety = /safety:\s*'(read-only|destructive)'/.exec(match[2])?.[1];
-      if (!safety) throw new Error(`@Tool ${match[1]} declares no safety level`);
-      tools.push({ name: match[1], safety, file: relative(source, file) });
-    }
-  }
-  if (tools.length === 0) throw new Error("No @Tool registrations found in the chart source");
+  const load = (path) => import(pathToFileURL(resolve(core, "dist", path)).href);
+  const [{ CHART_TOOL_METADATA: tools }, { AGENT_DRAWING_KINDS: drawingKinds }] = await Promise.all(
+    [load("features/agent/tools/index.js"), load("engine/drawing/index.js")],
+  );
+  if (!tools.length) throw new Error("No tools in the pinned chart catalog");
 
   const hostFile = "packages/core/src/rendering/render/rendererHost.ts";
-  const agentFile = "packages/core/src/features/agent/impl/chartAgentController.ts";
+  const agentFile = "packages/core/src/features/agent/tools/impl/catalog.ts";
   const backendUnion = readFileSync(resolve(source, hostFile), "utf8").match(
     /export type RendererBackend = ([^\n]+)/,
   );
@@ -140,16 +125,11 @@ export function readFacts(source, pin) {
     : [];
   if (backends.length === 0) throw new Error(`RendererBackend union not found in ${hostFile}`);
 
-  const kinds = readFileSync(resolve(source, agentFile), "utf8").match(
-    /const DRAWING_KIND_VALUES = \[([\s\S]*?)\] as const/,
-  );
-  const drawingKinds = kinds ? [...kinds[1].matchAll(/'([a-z-]+)'/g)].map((m) => m[1]) : [];
-
   const bindings = [
     ["Vue", "packages/vue/package.json"],
     ["React", "packages/react/package.json"],
     ["Angular", "packages/angular/package.json"],
-    ["Web Component", "packages/vue/src/web-component.ts"],
+    ["Web Component", "packages/web-component/package.json"],
   ].filter(([, file]) => existsSync(resolve(source, file)));
 
   const presets = readdirSync(resolve(source, TOKEN_DIR)).filter((f) =>
@@ -168,12 +148,17 @@ export function readFacts(source, pin) {
     tools: {
       count: tools.length,
       names: tools.map((t) => t.name),
-      /** `@Tool` safety per tool: a read-only agent receives only the read-only ones. */
-      safety: Object.fromEntries(tools.map((t) => [t.name, t.safety])),
+      /** The documented safety classification corresponds to the runtime effect. */
+      safety: Object.fromEntries(
+        tools.map((t) => [t.name, t.effect === "read" ? "read-only" : "destructive"]),
+      ),
       href: blob(agentFile),
     },
     backends: { names: backends, href: blob(hostFile) },
-    drawingKinds: { count: drawingKinds.length, href: blob(agentFile) },
+    drawingKinds: {
+      count: drawingKinds.length,
+      href: blob("packages/core/src/engine/drawing/model/impl/drawingKindSpecs.ts"),
+    },
     bindings: { names: bindings.map(([name]) => name), href: blob("README.md") },
     presets: { count: presets.length, href: blob(TOKEN_DIR) },
     license_href: blob("LICENSE"),

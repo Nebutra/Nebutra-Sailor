@@ -34,9 +34,8 @@ run(
     "src/data/provider/__tests__/router.test.ts",
     "src/data/provider/protocol/__tests__/provider.test.ts",
     "src/engine/data/__tests__",
-    "src/engine/data/marketRuntime/__tests__",
+    "src/data/stream/__tests__",
     "src/engine/layout/__tests__",
-    "src/data/__tests__/barsLive.test.ts",
   ],
   source,
 );
@@ -48,7 +47,17 @@ run(
     "vitest",
     "run",
     "src/components/toolbar/TopToolbar.slots.test.ts",
-    "src/features/agent/__tests__/browser-agent-bridge-managed.test.ts",
+    "src/workbench/__tests__/KlineWorkbench.recovery.test.ts",
+  ],
+  source,
+);
+run(
+  [
+    "--filter",
+    "@363045841yyt/klinechart-agent-runtime",
+    "test",
+    "provider-admin",
+    "legacy-browser-sessions",
   ],
   source,
 );

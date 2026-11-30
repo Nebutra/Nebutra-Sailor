@@ -85,7 +85,7 @@ export function kcqLandingPlugin({ root, source }) {
         return `export default ${JSON.stringify(await highlightSnippets(SNIPPETS))};`;
       }
       if (id === MODULES["virtual:kcq-facts"]) {
-        return `export default ${JSON.stringify(readFacts(source, pin))};`;
+        return `export default ${JSON.stringify(await readFacts(source, pin))};`;
       }
       return undefined;
     },

@@ -1,4 +1,3 @@
-import type { AgentRunView } from "@363045841yyt/klinechart/agent";
 import type { KcqActivationPayload } from "@nebutra/analytics/events";
 import { brand } from "@nebutra/brand/metadata";
 
@@ -23,7 +22,9 @@ export function buildFeedbackUrl(message: string, diagnostics?: FeedbackDiagnost
 /** Count runs created during this mount; opening old sessions is not activation. */
 export function collectRunMilestones(mountedAt: number) {
   const seen = new Map<string, Set<string>>();
-  return (runs: ReadonlyArray<Pick<AgentRunView, "id" | "status" | "startedAt" | "endedAt">>) => {
+  return (
+    runs: ReadonlyArray<{ id: string; status: string; startedAt?: number; endedAt?: number }>,
+  ) => {
     const actions: KcqActivationPayload["action"][] = [];
     for (const run of runs) {
       if (!run.id || run.startedAt === undefined || run.startedAt < mountedAt) continue;

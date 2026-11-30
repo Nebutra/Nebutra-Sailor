@@ -13,7 +13,8 @@ const productContracts = [
   "packages/core/src/data/provider/impl/sources/index.ts",
   "scripts/core-source-aliases.mjs",
   "scripts/package-source-aliases.mjs",
-  "scripts/indicator-entrypoints-plugin.mjs",
+  "packages/agent-runtime/src/browser-host.ts",
+  "packages/core/src/data/stream/types.ts",
 ];
 
 export function missingProductContracts(source) {

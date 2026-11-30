@@ -8,8 +8,12 @@ export const SNIPPETS = [
     label: "Vue",
     file: "Chart.vue",
     code: `<script setup>
-import { KlineWorkbench } from '@363045841yyt/klinechart'
+import { onScopeDispose } from 'vue'
+import { createPersistedMarketDataHost, KlineWorkbench, provideBrowserAppRuntime } from '@363045841yyt/klinechart'
 import '@363045841yyt/klinechart/style.css'
+const host = createPersistedMarketDataHost()
+provideBrowserAppRuntime(host.context, true, console.error)
+onScopeDispose(() => host.dispose())
 </script>
 
 <template>
@@ -33,12 +37,12 @@ export function connect(source: MarketDataSource) {
     label: "Agent tools",
     file: "agent.ts",
     code: `import type { KlineWorkbenchHandle } from '@363045841yyt/klinechart'
-import { BrowserAgentBridge } from '@363045841yyt/klinechart/agent'
+import { getChartAgentClient } from '@363045841yyt/klinechart/agent'
 
 export function attachAgent(workbench: KlineWorkbenchHandle) {
-  return new BrowserAgentBridge({
-    getChartAgent: () => workbench.getController()?.agent,
-  })
+  const client = getChartAgentClient()
+  client.bindChartAgent(workbench.getController()?.agent)
+  return client
 }`,
   },
 ] as const;

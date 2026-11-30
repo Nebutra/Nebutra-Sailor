@@ -95,6 +95,7 @@ export const TOOL_GROUPS = [
   { id: "settings", match: (n) => /^settings_/.test(n) },
   { id: "market-data", match: (n) => /^(market_|instruments_)/.test(n) },
   { id: "indicators", match: (n) => /^indicators?_/.test(n) },
+  { id: "scripts", match: (n) => /^scripts?_/.test(n) },
   { id: "conversation", match: (n) => n === "ask_user" || n === "web_search" },
   { id: "code-interpreter", match: (n) => n === "code_interpreter" },
 ];

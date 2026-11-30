@@ -116,7 +116,7 @@ const en = {
         drawing: "Last close",
       },
       promptText:
-        "Add KLineChartQuant to my app: install {install} and mount KlineWorkbench. For a custom Agent host, use BrowserAgentBridge from {'@'}363045841yyt/klinechart/agent. See the chart tool schemas and safety levels in the docs: {docs}",
+        "Add KLineChartQuant to my app: install {install} and mount KlineWorkbench. For a custom Agent host, use getChartAgentClient from {'@'}363045841yyt/klinechart/agent. See the chart tool schemas and safety levels in the docs: {docs}",
       promptCta: "Copy a prompt for your agent",
       promptDone: "Prompt copied",
     },
@@ -542,7 +542,7 @@ const zh: PublicMessages = {
         drawing: "最新收盘",
       },
       promptText:
-        "帮我把 KLineChartQuant 加进应用：安装 {install}，挂载 KlineWorkbench。自定义智能体宿主可用 {'@'}363045841yyt/klinechart/agent 的 BrowserAgentBridge。图表工具的参数和安全级别见文档：{docs}",
+        "帮我把 KLineChartQuant 加进应用：安装 {install}，挂载 KlineWorkbench。自定义智能体宿主可用 {'@'}363045841yyt/klinechart/agent 的 getChartAgentClient。图表工具的参数和安全级别见文档：{docs}",
       promptCta: "复制给智能体的提示词",
       promptDone: "已复制",
     },

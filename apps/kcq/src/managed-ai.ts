@@ -59,7 +59,9 @@ export function managedAiFetch(
   hooks: ManagedAiHooks = {},
 ): typeof fetch {
   return async (input, init = {}) => {
-    const headers = new Headers(init.headers);
+    const headers = new Headers(
+      init.headers ?? (input instanceof Request ? input.headers : undefined),
+    );
     headers.delete("Authorization");
     headers.set("X-KCQ-Workspace", workspace);
     const response = await fetchImpl(input, {

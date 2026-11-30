@@ -7,14 +7,18 @@ description: 挂载 Vue 工作台并加载内置的示例数据。
 
 ```vue
 <script setup lang="ts">
-import { KlineWorkbench } from '@363045841yyt/klinechart'
+import { onScopeDispose } from 'vue'
+import { KlineWorkbench, createPersistedMarketDataHost, provideBrowserAppRuntime } from '@363045841yyt/klinechart'
 import '@363045841yyt/klinechart/style.css'
+const host = createPersistedMarketDataHost()
+provideBrowserAppRuntime(host.context, true, console.error)
+onScopeDispose(() => host.dispose())
 </script>
 
 <template>
   <KlineWorkbench
     style="height: 480px"
-    :instrument="{ sourceId: 'mock', id: 'mock:MOCK-100' }"
+    :instrument="{ source: 'mock', id: 'mock:MOCK-100' }"
     period="daily"
   />
 </template>
@@ -32,4 +36,4 @@ export function connectMarketData(source: MarketDataSource) {
 }
 ```
 
-自定义 Agent 宿主可以从 `@363045841yyt/klinechart/agent` 导入 `BrowserAgentBridge`。图表工具和参数结构见 [Agent 工具参考](./agent/tools)。
+自定义 Agent 宿主可以从 `@363045841yyt/klinechart/agent` 导入 `getChartAgentClient`。图表工具和参数结构见 [Agent 工具参考](./agent/tools)。

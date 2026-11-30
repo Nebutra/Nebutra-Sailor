@@ -36,15 +36,18 @@ async function boot() {
     document.title = "个人资料 · KCQ";
     app = createApp(Profile, { context, auth });
   } else {
-    const { initializeMarketConnectors } = await import("./market-connectors");
-    initializeMarketConnectors(window.location.origin, window.localStorage);
+    const { createWorkbenchMarketHost } = await import("./market-connectors");
+    const marketHost = createWorkbenchMarketHost(window.location.origin);
     const { createMarketConnections } = await import("./market-connections");
-    const marketConnections = createMarketConnections(context, window.location.origin);
+    const marketConnections = createMarketConnections(
+      context,
+      window.location.origin,
+      marketHost.context.registry,
+    );
     await marketConnections.initialize();
     const { default: Workbench } = await import("./workbench.vue");
-    app = createApp(Workbench, { context, auth, scope, marketConnections });
-    const { initializeScriptIndicators } = await import("./script-indicators");
-    await initializeScriptIndicators(app);
+    app = createApp(Workbench, { context, auth, scope, marketHost, marketConnections });
+    app.onUnmount(() => marketHost.dispose());
   }
   app.mount("#app");
   let checking = false;

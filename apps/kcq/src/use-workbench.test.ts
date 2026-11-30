@@ -4,13 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, h } from "vue";
 import { useWorkbench, type WorkbenchProps } from "./use-workbench";
 
-const mocks = vi.hoisted(() => ({
-  track: vi.fn(),
-  close: vi.fn(async () => {}),
-  unsubscribeAgent: vi.fn(),
-  bindChartAgent: vi.fn(),
-  listener: undefined as ((event: unknown) => void) | undefined,
-}));
+const mocks = vi.hoisted(() => ({ track: vi.fn(), unwatch: vi.fn() }));
 vi.mock("./activation", () => ({
   createActivationAnalytics: () => ({
     track: mocks.track,
@@ -18,22 +12,9 @@ vi.mock("./activation", () => ({
     setConsent: () => true,
   }),
 }));
-vi.mock("@363045841yyt/klinechart", () => ({
-  KlineChart: {},
-}));
-vi.mock("@363045841yyt/klinechart/agent", () => ({
-  AgentWorkbenchShell: {},
-  createAgentPanelWidthStorage: () => ({}),
-  createBrowserRuntimeSessions: vi.fn(),
-  ReadOnlyProviderCredentialStore: class {},
-  BrowserAgentBridge: class {
-    bindChartAgent = mocks.bindChartAgent;
-    close = mocks.close;
-    subscribe(listener: (event: unknown) => void) {
-      mocks.listener = listener;
-      return mocks.unsubscribeAgent;
-    }
-  },
+vi.mock("./workbench-agent", () => ({
+  configureWorkbenchAgent: vi.fn(),
+  watchManagedBalance: () => mocks.unwatch,
 }));
 
 function signal<T>(initial: T) {
@@ -60,10 +41,10 @@ describe("workbench activation lifecycle", () => {
   it("tracks loaded charts once, retries through the public API and releases subscriptions", () => {
     vi.stubGlobal("__KCQ_CHART_REVISION__", "source-revision");
     const data = signal<unknown[]>([]);
-    const symbols = signal([{ symbol: "BTCUSDT", market: "crypto" }]);
+    const symbols = signal([{ instrument: { symbol: "BTCUSDT" } }]);
     const dataLoading = signal(false);
     const dataError = signal<string | null>(null);
-    const setSymbols = vi.fn();
+    const setPrimaryMarket = vi.fn().mockResolvedValue(undefined);
     let workbench!: ReturnType<typeof useWorkbench>;
     const app = createApp({
       setup: function WorkbenchHarness() {
@@ -80,14 +61,14 @@ describe("workbench activation lifecycle", () => {
       dataError,
       theme: signal("dark"),
       agent: {},
-      setSymbols,
+      setPrimaryMarket,
     } as unknown as ChartController);
     expect(workbench.hasSelection.value).toBe(true);
     workbench.retryChart();
-    expect(setSymbols).toHaveBeenCalledWith([symbols.peek()[0]]);
+    expect(setPrimaryMarket).toHaveBeenCalledWith(symbols.peek()[0]);
     dataLoading.set(true);
     workbench.retryChart();
-    expect(setSymbols).toHaveBeenCalledOnce();
+    expect(setPrimaryMarket).toHaveBeenCalledOnce();
     data.set([{}]);
     data.set([{}, {}]);
     expect(
@@ -99,7 +80,6 @@ describe("workbench activation lifecycle", () => {
     app.unmount();
     expect(data.listeners.size).toBe(0);
     expect(symbols.listeners.size).toBe(0);
-    expect(mocks.unsubscribeAgent).toHaveBeenCalledOnce();
-    expect(mocks.close).toHaveBeenCalledOnce();
+    expect(mocks.unwatch).toHaveBeenCalledOnce();
   });
 });

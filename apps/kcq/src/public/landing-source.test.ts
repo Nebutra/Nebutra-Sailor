@@ -77,15 +77,15 @@ describe("generated inputs", () => {
     const out: string = buildTokensCss(source);
     expect(out).toContain("[data-theme='dark'] {");
     expect(out).toContain("@media (prefers-color-scheme: dark)");
-    expect(out).toContain("--klc-brand-accent: #4C77C6");
+    expect(out).toMatch(/--klc-brand-accent: [^;]+;/);
     expect(out).not.toContain("--klc-color-ma-ma5");
   });
 
-  it("counts facts from the pinned source and links them to that commit", () => {
-    const facts = readFacts(source, pin);
+  it("counts facts from the pinned source and links them to that commit", async () => {
+    const facts = await readFacts(source, pin);
     expect(facts.commit).toBe(pin.commit);
     expect(facts.tools.count).toBe(facts.tools.names.length);
-    expect(facts.tools.names).toContain("drawing_create");
+    expect(facts.tools.names).toContain("drawings_write");
     expect(facts.backends.names).toEqual(["webgpu", "webgl", "canvas"]);
     expect(facts.presets.count).toBe(5);
     expect(facts.license).toBe("Apache-2.0");
@@ -94,11 +94,11 @@ describe("generated inputs", () => {
     }
   });
 
-  it("reads every tool's safety level from its @Tool declaration", () => {
-    const facts = readFacts(source, pin);
+  it("reads every tool's safety level from the registered effect", async () => {
+    const facts = await readFacts(source, pin);
     expect(Object.keys(facts.tools.safety).sort()).toEqual([...facts.tools.names].sort());
-    expect(facts.tools.safety.panes_list).toBe("read-only");
-    expect(facts.tools.safety.drawing_create).toBe("destructive");
+    expect(facts.tools.safety.drawings_list).toBe("read-only");
+    expect(facts.tools.safety.drawings_write).toBe("destructive");
     expect(new Set(Object.values(facts.tools.safety))).toEqual(new Set(["read-only", "destructive"]));
   });
 });

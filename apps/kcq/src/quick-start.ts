@@ -1,8 +1,5 @@
 import type { ChartController } from "@363045841yyt/klinechart-core";
-import {
-  type MarketDataProvider,
-  marketDataProviderRegistry,
-} from "@363045841yyt/klinechart-core/market-data";
+import type { MarketDataProvider } from "@363045841yyt/klinechart-core/market-data";
 import type { KcqActivationPayload } from "@nebutra/analytics/events";
 import { shallowRef } from "vue";
 
@@ -39,11 +36,11 @@ export type MarketShortcutId = (typeof MARKET_SHORTCUTS)[number]["id"];
 
 export function createQuickStart({
   getController,
-  getProvider = (id) => marketDataProviderRegistry.get(id),
+  getProvider,
   track,
 }: {
   getController: () => ChartController | null;
-  getProvider?: (id: string) => Pick<MarketDataProvider, "catalog"> | undefined;
+  getProvider: (id: string) => Pick<MarketDataProvider, "catalog"> | undefined;
   track: (event: KcqActivationPayload) => unknown;
 }) {
   const loading = shallowRef(false);
@@ -61,7 +58,7 @@ export function createQuickStart({
     const chart = getController();
     if (!chart || chart.data.peek().length || chart.dataLoading.peek()) return;
     const initialSymbols = chart.symbols.peek();
-    if (initialSymbols.some((spec) => spec.symbol.trim())) return;
+    if (initialSymbols.some((spec) => spec.instrument.symbol.trim())) return;
     cancel();
     const preset = MARKET_SHORTCUTS.find((item) => item.id === id);
     if (!preset) return;
@@ -97,7 +94,7 @@ export function createQuickStart({
       if (!isCurrent() || request.signal.aborted) return;
       const instrument = items.find(
         (item) =>
-          item.sourceId === preset.source &&
+          item.source === preset.source &&
           item.symbol === preset.symbol &&
           item.exchange === preset.exchange &&
           item.capabilities.bars?.periods.includes(preset.period) &&
@@ -108,18 +105,7 @@ export function createQuickStart({
         void track({ action: "preset_failed", preset: id });
         return;
       }
-      chart.setSymbols([
-        {
-          id: instrument.id,
-          instrument,
-          symbol: instrument.symbol,
-          market: instrument.sessionId ?? preset.market,
-          exchange: instrument.exchange,
-          source: instrument.sourceId,
-          period: preset.period,
-          adjust: "none",
-        },
-      ]);
+      await chart.setPrimaryMarket({ instrument, period: preset.period, adjust: "none" });
     } catch {
       if (!isCurrent()) return;
       error.value = timedOut
