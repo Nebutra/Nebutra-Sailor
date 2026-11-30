@@ -2,7 +2,7 @@
 /** Account pages await the active layout's settings before applying chart tokens. */
 import { readActiveLayoutSettings } from "@363045841yyt/klinechart-core/config";
 import { afterEach, expect, it, vi } from "vitest";
-import { initializeProfileTheme } from "./profile-theme";
+import { initialChartThemeSetting, initializeProfileTheme } from "./profile-theme";
 
 vi.mock("@363045841yyt/klinechart-core/config", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@363045841yyt/klinechart-core/config")>()),
@@ -14,6 +14,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   document.body.removeAttribute("style");
   document.documentElement.removeAttribute("style");
+  document.documentElement.removeAttribute("data-theme");
   document.documentElement.classList.remove("dark");
 });
 
@@ -43,4 +44,17 @@ it.each([true, false])("resolves system appearance when dark preference is %s", 
   await initializeProfileTheme();
   expect(document.documentElement.style.colorScheme).toBe(matches ? "dark" : "light");
   expect(document.documentElement.classList.contains("dark")).toBe(matches);
+});
+
+it("falls back to the public theme preference or system mode when no layout is saved yet", async () => {
+  expect(initialChartThemeSetting({ getItem: () => null })).toBe("auto");
+  expect(initialChartThemeSetting({ getItem: () => "light" })).toBe("light");
+  expect(initialChartThemeSetting({ getItem: () => "dark" })).toBe("dark");
+
+  vi.mocked(readActiveLayoutSettings).mockResolvedValue(undefined);
+  vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: false }));
+  await initializeProfileTheme();
+  expect(document.documentElement.dataset.theme).toBe("light");
+  expect(document.documentElement.style.colorScheme).toBe("light");
+  expect(document.documentElement.classList.contains("dark")).toBe(false);
 });

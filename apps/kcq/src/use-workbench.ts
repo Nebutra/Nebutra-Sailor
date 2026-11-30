@@ -13,6 +13,7 @@ import { createActivationAnalytics } from "./activation";
 import { APP_PATH } from "./main-route";
 import { createManagedAiClient } from "./managed-ai";
 import type { MarketConnections } from "./market-connections";
+import { initialChartThemeSetting } from "./profile-theme";
 import { createQuickStart, MARKET_SHORTCUTS } from "./quick-start";
 import type { WalletState } from "./wallet";
 import { configureWorkbenchAgent, watchManagedBalance } from "./workbench-agent";
@@ -36,7 +37,10 @@ export function useWorkbench(props: WorkbenchProps) {
   const chartReady = shallowRef(false);
   const help = shallowRef<HelpSection | null>(null);
   const helpReturnFocus = shallowRef<HTMLElement | null>(null);
-  const chartTheme = shallowRef<"light" | "dark">("light");
+  const chartTheme = shallowRef<"light" | "dark">(
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+  );
+  const initialChartSettings = { theme: initialChartThemeSetting() } as const;
   const supportViewport = shallowRef<"compact" | "wide">(
     window.innerWidth < 880 ? "compact" : "wide",
   );
@@ -176,6 +180,8 @@ export function useWorkbench(props: WorkbenchProps) {
   }
   function onThemeChange(theme: "light" | "dark") {
     chartTheme.value = theme;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
     document.documentElement.classList.toggle("dark", theme === "dark");
   }
   onMounted(() => {
@@ -203,6 +209,7 @@ export function useWorkbench(props: WorkbenchProps) {
     dataError,
     hasSelection,
     chartReady,
+    initialChartSettings,
     quickStart,
     shortcuts: MARKET_SHORTCUTS,
     retryChart,
