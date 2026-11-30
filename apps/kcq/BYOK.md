@@ -29,7 +29,7 @@ KCQ requires sign-in, and the Agent's default model goes through Nebutra Router.
 
 Host client: `src/managed-ai.ts` (`createManagedAiClient`, `managedAiFetch`, `MANAGED_AI_BASE_PATH`).
 
-Wiring: `src/use-workbench.ts` passes `managedProvider` to `BrowserAgentBridge` (upstream KCQ PR TsekaLuk/KLineChartQuant#11, pinned in `chart-source.json`): `baseUrl` from `createManagedAiClient(origin)`, a placeholder model id (`MANAGED_AI_MODEL`, never routed), `ReadOnlyProviderCredentialStore(MANAGED_AI_CREDENTIAL)` and `fetch = managedAiFetch()`. The Nebutra provider is the default selection and never persisted; the Agent settings hide its key, URL and model picker, and users can still add their own provider.
+The managed Provider is injected by the scoped SharedWorker in `src/workbench-agent.worker.ts`. Its placeholder credential is stripped by `managedAiFetch`. The gateway authenticates the session cookie and authorizes the workspace from `X-KCQ-Workspace`. The managed profile is read-only and remains separate from persisted user-owned profiles.
 
 ### Wallet in the shell
 
