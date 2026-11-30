@@ -102,6 +102,7 @@ try {
         await page.getByRole("button", { name: "Agent", exact: true }).click();
         await page.getByRole("complementary", { name: "Agent", exact: true }).waitFor();
         const previous = bars.length;
+        await page.locator(".chart-navigation").hover({ position: { x: 10, y: 8 } });
         for (let step = 0; step < zoomSteps; step++) {
           await page.getByRole("button", { name: "缩小", exact: true }).click();
         }
@@ -118,6 +119,12 @@ try {
       assert.ok(
         bars.some((bar) => bar.beforeTimestamp !== undefined),
         `${id}: cursor pagination was not exercised`,
+      );
+      assert.ok(
+        bars.every(
+          (bar) => bar.beforeTimestamp === undefined || bar.lastTimestamp < bar.beforeTimestamp,
+        ),
+        `${id}: cursor must exclude the oldest bar already loaded`,
       );
       assert.ok(
         bars.reduce((total, bar) => total + bar.count, 0) > maxBarsPerRequest,
