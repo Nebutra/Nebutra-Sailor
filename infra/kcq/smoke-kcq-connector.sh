@@ -25,7 +25,11 @@ if [ "$CONNECTOR" = binance ]; then
   curl -fsS --max-time 25 "$api/sources/binance/depth?symbol=BTCUSDT" |
     jq -e '(.data.bids | length) > 0 and (.data.asks | length) > 0'
   stream=$(mktemp)
-  trap 'rm -f "$stream"' EXIT
+  bars_stream=$(mktemp)
+  trap 'rm -f "$stream" "$bars_stream"' EXIT
+  curl -fsSN --max-time 8 "$api/sources/binance/stream?instruments=binance%3Aspot%3ABTCUSDT&period=1min&adjustment=none&barAggregation=original" > "$bars_stream" || test "$?" = 28
+  sed -n 's/^data: //p' "$bars_stream" |
+    jq -se 'any(.[]; .type == "hello") and any(.[]; .type == "snapshot") and all(.[] | select(.type == "status"); .status == "live" and .code == null)'
   curl -fsSN --max-time 12 "$api/sources/binance/trades/stream?symbol=BTCUSDT&kind=aggregated" > "$stream" || test "$?" = 28
   sed -n 's/^data: //p' "$stream" | jq -se 'any(.[]; .type == "trades" and (.trades | length) > 0)'
   exit

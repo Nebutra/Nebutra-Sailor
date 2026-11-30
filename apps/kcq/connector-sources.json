@@ -5,7 +5,7 @@
   },
   "binance": {
     "repository": "TsekaLuk/Binance-Connector",
-    "commit": "358c590671fb1e4ba17dae3d274fb7b18be321fe"
+    "commit": "a9ab746dfddc9606a8e626f51ee41404a0142598"
   },
   "python": {
     "repository": "TsekaLuk/Baostock-Tradingview-Connector",
