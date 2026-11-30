@@ -52,7 +52,7 @@ concurrency:
 
 jobs:
   compatibility:
-    runs-on: ubuntu-24.04 # Supported by the locked Playwright version.
+    runs-on: ubuntu-24.04 # Includes Google Chrome for UI acceptance.
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -83,15 +83,14 @@ jobs:
           pnpm --filter @nebutra/kcq-docs typecheck
           pnpm --filter @nebutra/kcq-docs test
           pnpm --filter @nebutra/kcq-docs build
-      - name: Install UI acceptance browser
-        if: inputs.candidate_ref == ''
-        run: pnpm exec playwright install --with-deps chromium
       - name: Verify built UI across themes and viewport sizes
         if: inputs.candidate_ref == ''
         env:
           KCQ_UI_SERVE: "true"
-          KCQ_UI_BROWSER: "chromium"
-        run: node apps/kcq/scripts/ui-smoke.mjs
+          KCQ_UI_BROWSER: chrome
+        run: |
+          google-chrome --version
+          node apps/kcq/scripts/ui-smoke.mjs
       - name: Preserve UI acceptance evidence
         if: always() && inputs.candidate_ref == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

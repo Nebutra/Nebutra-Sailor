@@ -75,7 +75,7 @@ jobs:
   deploy:
     if: inputs.diagnostics != true && inputs.verify_only != true
     name: Fly KCQ
-    runs-on: ubuntu-24.04 # Supported by the locked Playwright version.
+    runs-on: ubuntu-24.04 # Includes Google Chrome for UI acceptance.
     timeout-minutes: 40
     steps:
       - name: Require deployment credentials
@@ -281,13 +281,13 @@ jobs:
 
       # Use the product origin: auth deliberately trusts kcq.nebutra.com,
       # while the fly.dev origin is only an infrastructure health endpoint.
-      - name: Verify wide, zoomed and restored market history in Chromium
+      - name: Verify wide, zoomed and restored market history in Chrome
         env:
           KCQ_SMOKE_ORIGIN: https://kcq.nebutra.com
-          KCQ_UI_BROWSER: chromium
+          KCQ_UI_BROWSER: chrome
           KCQ_MARKET_OUTPUT: .nebutra/kcq-candidates/market-acceptance
         run: |
-          pnpm exec playwright install --with-deps chromium
+          google-chrome --version
           node apps/kcq/scripts/market-smoke.mjs
 
       - name: Upload real market browser evidence
