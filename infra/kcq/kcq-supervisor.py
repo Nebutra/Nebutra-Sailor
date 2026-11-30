@@ -41,10 +41,12 @@ SERVICES = {
     },
     "binance": {
         "argv": ["kcq-binance"],
-        # The canonical V1 connector defaults to a developer proxy; production uses direct egress.
+        # The canonical V1 connector defaults to a developer proxy and spot+perp;
+        # US production egress serves Spot directly (data-api.binance.vision) while fapi.binance.com returns HTTP 451.
         "env": {
             "BINANCE_LISTEN": "127.0.0.1:" + PORTS["binance"],
             "BINANCE_PROXY": "direct",
+            "BINANCE_MARKETS": "spot",
             "BINANCE_CACHE_DIR": "/var/lib/kcq/binance",
         },
         "user": CONNECTOR_USER,

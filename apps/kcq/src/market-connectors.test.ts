@@ -76,6 +76,46 @@ describe("production market connectors", () => {
           "/market/tdx/api/v1/market-data/sources/gotdx/stream?instruments=gotdx%3ASZ%3A000001&period=5min&adjustment=none&barAggregation=original",
       ]);
       expect(registry.getRequired("binance").trades).toBeDefined();
+      expect(registry.getRequired("binance").source.displayName).toBe("Binance Spot");
+    } finally {
+      host.dispose();
+    }
+  });
+
+  it("scopes hosted Binance catalog searches to spot while leaving custom external connectors untouched", async () => {
+    const fetchData = vi.fn(async () => Response.json({ data: { items: [] }, requestId: "test" }));
+    vi.stubGlobal("fetch", fetchData);
+    const host = createWorkbenchMarketHost(origin);
+    try {
+      const { registry } = host.context;
+      const binance = registry.getRequired("binance");
+      await binance.catalog?.search({ keyword: "BTCUSDT", limit: 5 });
+      expect(fetchData).toHaveBeenCalledWith(
+        origin + "/market/binance/api/v1/market-data/instruments/search",
+        expect.objectContaining({
+          method: "POST",
+          body: JSON.stringify({
+            sourceId: "binance",
+            keyword: "BTCUSDT",
+            limit: 5,
+            market: "spot",
+          }),
+        }),
+      );
+
+      registry.setConfig("binance", { baseUrl: "https://custom-binance.example" });
+      await binance.catalog?.search({ keyword: "BTCUSDT", limit: 5 });
+      expect(fetchData).toHaveBeenCalledWith(
+        "https://custom-binance.example/api/v1/market-data/instruments/search",
+        expect.objectContaining({
+          method: "POST",
+          body: JSON.stringify({
+            sourceId: "binance",
+            keyword: "BTCUSDT",
+            limit: 5,
+          }),
+        }),
+      );
     } finally {
       host.dispose();
     }

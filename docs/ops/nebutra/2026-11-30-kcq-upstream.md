@@ -129,10 +129,13 @@ in `~/nebutra/kcq/state`. The staged configuration from `prepare-rootfs.py`
 forwards BYOK and managed AI to the Hono gateway over the private
 `nebutra-kcq-gateway.socket`.
 
-Smoke the workbench, public pages, localized docs and real GOTDX and
-TradingView history on the staged origin. Verify the anonymous BYOK
-endpoint returns 401. San Jose egress receives HTTP 451 from the Binance
-global API. Treat that source as unavailable when verifying the rollout.
+Smoke the workbench, public pages, localized docs and real GOTDX,
+TradingView and Binance Spot history on the staged origin. Verify the
+anonymous BYOK endpoint returns 401. San Jose egress receives HTTP 451 from
+Binance USDT-M Futures (`fapi.binance.com`), while Binance Spot
+(`data-api.binance.vision`, `data-stream.binance.vision`, `data.binance.vision`)
+is reachable directly; `kcq-supervisor.py` sets `BINANCE_MARKETS=spot` so
+catalog searches and live streams serve Spot cleanly without touching Perp.
 
 The `nebutra-xiaojiyun` Tunnel routes `kcq.nebutra.com` to the loopback
 listener. The workbench verifies its browser session before chart boot.
