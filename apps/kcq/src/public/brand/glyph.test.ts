@@ -9,9 +9,15 @@ describe("KCQ candle glyph", () => {
     expect(GLYPH.body.x + GLYPH.body.width / 2).toBe(GLYPH_GRID / 2);
   });
 
-  it("is the favicon's only shape, so every rendering of the mark is the same mark", () => {
+  it("is the favicon's only shape and drives the boot dot-matrix field from the same definition", async () => {
     const favicon = readFileSync(new URL("../../../public/favicon.svg", import.meta.url), "utf8");
+    const { GLYPH_MATRIX_BANDS, MATRIX_BANDS, renderGlyphMatrixSvg } = await import(
+      "../../glyph-matrix"
+    );
     expect(favicon.match(/ d="([^"]+)"/)?.[1]).toBe(glyphPath());
+    expect(GLYPH_MATRIX_BANDS).toHaveLength(MATRIX_BANDS);
+    expect(GLYPH_MATRIX_BANDS.every((band) => band.length > 0)).toBe(true);
+    expect(renderGlyphMatrixSvg()).toContain('class="kcq-matrix-band"');
   });
 
   it("becomes a wick capsule and a body box for the light field", () => {

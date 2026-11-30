@@ -11,7 +11,7 @@ import { resolveChartSource } from "../../scripts/chart-source.mjs";
 // @ts-expect-error: plain ESM build helpers without types.
 import { highlightSnippets } from "../../scripts/landing-plugin.mjs";
 // @ts-expect-error: plain ESM build helpers without types.
-import { buildTokensCss, readFacts, readPresetPalettes, readVars } from "../../scripts/landing-source.mjs";
+import { buildBootStyleCss, buildTokensCss, readFacts, readPresetPalettes, readVars } from "../../scripts/landing-source.mjs";
 
 const app = new URL("../../", import.meta.url).pathname;
 const source: string = resolveChartSource(app);
@@ -79,6 +79,17 @@ describe("generated inputs", () => {
     expect(out).toContain("@media (prefers-color-scheme: dark)");
     expect(out).toMatch(/--klc-brand-accent: [^;]+;/);
     expect(out).not.toContain("--klc-color-ma-ma5");
+  });
+
+  it("emits zero-FOUC boot shell tokens and reduced-motion rules from the pinned source", () => {
+    const boot: string = buildBootStyleCss(source);
+    expect(boot).toContain("[data-theme='dark'] {");
+    expect(boot).toContain("@media (prefers-color-scheme: dark)");
+    expect(boot).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(boot).toMatch(/--klc-brand-accent: [^;]+;/);
+    expect(boot).toContain("--klc-color-ui-background: #F5F5F7");
+    expect(boot).toContain("--klc-color-ui-background: #151619");
+    expect(boot).not.toContain("--klc-color-ma-ma5");
   });
 
   it("counts facts from the pinned source and links them to that commit", async () => {

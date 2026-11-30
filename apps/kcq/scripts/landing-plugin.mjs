@@ -13,7 +13,12 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { buildTokensCss, readFacts, readPresetPalettes } from "./landing-source.mjs";
+import {
+  buildBootStyleCss,
+  buildTokensCss,
+  readFacts,
+  readPresetPalettes,
+} from "./landing-source.mjs";
 
 const MODULES = {
   "virtual:kcq-tokens.css": "\0kcq-tokens.css",
@@ -92,17 +97,41 @@ export function kcqLandingPlugin({ root, source }) {
     transformIndexHtml: {
       order: "pre",
       handler(html, context) {
-        if (!context.filename.endsWith("public.html")) return html;
-        return {
-          html,
-          tags: [
-            {
-              tag: "script",
-              children: THEME_INIT_SCRIPT,
-              injectTo: "head-prepend",
-            },
-          ],
-        };
+        if (context.filename.endsWith("public.html")) {
+          return {
+            html,
+            tags: [
+              {
+                tag: "script",
+                children: THEME_INIT_SCRIPT,
+                injectTo: "head-prepend",
+              },
+            ],
+          };
+        }
+        if (context.filename.endsWith("index.html")) {
+          const matrixFile = resolve(root, "src/glyph-matrix.ts");
+          this.addWatchFile?.(matrixFile);
+          return import(`${pathToFileURL(matrixFile).href}?t=${Date.now()}`).then(
+            ({ renderGlyphMatrixSvg }) => ({
+              html: html.replace("<!--kcq-boot-matrix-->", renderGlyphMatrixSvg()),
+              tags: [
+                {
+                  tag: "script",
+                  children: THEME_INIT_SCRIPT,
+                  injectTo: "head-prepend",
+                },
+                {
+                  tag: "style",
+                  attrs: { id: "kcq-boot-style" },
+                  children: buildBootStyleCss(source),
+                  injectTo: "head-prepend",
+                },
+              ],
+            }),
+          );
+        }
+        return html;
       },
     },
   };

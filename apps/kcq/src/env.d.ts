@@ -69,11 +69,12 @@ declare module "*.woff2?url" {
   export default url;
 }
 declare const __KCQ_CHART_REVISION__: string;
+interface ImportMetaEnv {
+  readonly VITE_PUBLIC_POSTHOG_KEY?: string;
+  readonly VITE_PUBLIC_POSTHOG_HOST?: string;
+}
 interface ImportMeta {
-  readonly env: {
-    readonly VITE_PUBLIC_POSTHOG_KEY?: string;
-    readonly VITE_PUBLIC_POSTHOG_HOST?: string;
-  };
+  readonly env: ImportMetaEnv;
 }
 
 declare module "*?sharedworker&url" {

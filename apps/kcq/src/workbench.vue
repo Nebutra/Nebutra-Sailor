@@ -32,6 +32,7 @@ const {
   dataError,
   hasSelection,
   chartReady,
+  initialChartSettings,
   quickStart,
   shortcuts,
   retryChart,
@@ -60,7 +61,7 @@ onMounted(() => scheduleScreenshotFont());
     <div v-if="error" role="alert" class="notice">{{ error }}</div>
     <BalanceNoticeSurface v-if="lowBalance" :origin="origin" :on-dismiss="() => (lowBalance = false)" />
     <main class="chart-area" :inert="busy || undefined" aria-label="图表与 Agent 工作台">
-      <KlineWorkbench @controller-ready="onControllerReady" @theme-change="onThemeChange">
+      <KlineWorkbench :chart="{ settings: initialChartSettings }" @controller-ready="onControllerReady" @theme-change="onThemeChange">
         <template #source-management>
           <SourceConnectionsSurface :signed-in="Boolean(context)" :sign-in-url="signInUrl" :connections="connections" :can-manage="canManage" :busy="connectionBusy" :error="connectionError" :on-save="saveConnection" :on-remove="removeConnection" :on-test="testConnection" :on-retry="refreshConnections" />
         </template>
