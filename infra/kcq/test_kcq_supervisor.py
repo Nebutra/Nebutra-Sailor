@@ -82,6 +82,7 @@ class SupervisorTest(unittest.TestCase):
                 if name == "binance":
                     self.assertEqual(spec["env"]["BINANCE_LISTEN"], f"127.0.0.1:{sup.PORTS[name]}")
                     self.assertEqual(spec["env"]["BINANCE_PROXY"], "direct")
+                    self.assertEqual(spec["env"]["BINANCE_MARKETS"], "spot")
                     self.assertEqual(spec["env"]["BINANCE_CACHE_DIR"], "/var/lib/kcq/binance")
                 else:
                     self.assertEqual(spec["env"]["PORT"], sup.PORTS[name])

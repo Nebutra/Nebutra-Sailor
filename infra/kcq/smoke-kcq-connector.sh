@@ -12,7 +12,12 @@ base=http://127.0.0.1:${KCQ_CONNECTOR_PORT:-$port}
 if [ "$CONNECTOR" = binance ]; then
   api="$base/api/v1/market-data"
   curl -fsS --max-time 25 "$api/sources/binance/probe" |
-    jq -e '.data.capabilities.trades.live == true'
+    jq -e '.data.status == "online" and .data.capabilities.trades.live == true'
+  search=$(curl -fsS --max-time 25 -H 'Content-Type: application/json' \
+    -d '{"sourceId":"binance","keyword":"BTCUSDT","limit":5}' \
+    "$api/instruments/search")
+  printf '%s\n' "$search" |
+    jq -e '(.data.items | length) > 0 and any(.data.items[]; .id == "binance:spot:BTCUSDT")'
   curl -fsS --max-time 25 -H 'Content-Type: application/json' \
     -d '{"sourceId":"binance","instrument":{"id":"binance:spot:BTCUSDT","symbol":"BTCUSDT","exchange":"BINANCE"},"period":"1min","adjustment":"none","limit":5}' \
     "$api/bars" |
