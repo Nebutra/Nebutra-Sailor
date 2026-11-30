@@ -109,7 +109,6 @@ const DEFAULT_TRUSTED = [
   `https://${brand.domains.auth}`,
   `https://${brand.domains.forge}`,
   `https://${brand.domains.router}`,
-  `https://${brand.domains.kuanlan}`,
   `https://${brand.domains.kcq}`,
   "http://localhost:3130",
 ] as const;

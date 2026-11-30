@@ -46,9 +46,6 @@ describe("brand config facts (contract lock for app helpers + i18n)", () => {
       "status",
       "open",
       "analytics",
-      "pebble",
-      "carina",
-      "kuanlan",
       "kcq",
     ] as const) {
       expect(typeof brand.domains[key], `brand.domains.${key}`).toBe("string");

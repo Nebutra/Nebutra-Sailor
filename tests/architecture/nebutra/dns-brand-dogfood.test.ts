@@ -6,17 +6,7 @@ import { DEFAULT_BRAND } from "../../../scripts/brand-types";
 
 describe("dns brand dogfood", () => {
   it("brand.domains includes product edges", () => {
-    for (const key of [
-      "landing",
-      "app",
-      "auth",
-      "api",
-      "sso",
-      "router",
-      "forge",
-      "pebble",
-      "carina",
-    ] as const) {
+    for (const key of ["landing", "app", "auth", "api", "sso", "router", "forge", "kcq"] as const) {
       expect(DEFAULT_BRAND.domains[key]).toMatch(/\./);
     }
   });

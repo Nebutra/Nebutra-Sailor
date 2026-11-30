@@ -13,7 +13,6 @@ mail:
     pop3: "pop.qiye.aliyun.com"
     smtp: "smtp.qiye.aliyun.com"
 # Shanghai ECS is China-forward / rollback only. Product edges live on Fly sin.
-# carina: static Astro from Nebutra/carina apps/docs → nebutra-carina.
 # New-API: private Fly Machine (no public hostname). Leak DNS: dedicated IPv4.
 #
 # status/open: landing host aliases on the same Machine — open.nebutra.com
@@ -38,9 +37,6 @@ proxy:
       status,
       open,
       admin,
-      pebble,
-      carina,
-      kuanlan,
       mail,
       imap,
       pop3,

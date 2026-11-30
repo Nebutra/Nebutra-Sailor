@@ -76,8 +76,6 @@ const UPSTREAM_DENYLIST: ReadonlyArray<[label: string, pattern: RegExp]> = [
   ["Startup OS", /Startup\s?OS/i],
   ["Founder OS", /Founder\s?OS/i],
   ["Sleptons", /Sleptons/i],
-  ["Kuanlan", /Kuanlan|观澜/i],
-  ["Pebble", /\bPebble\b/],
   ["TypeLens", /TypeLens/i],
   ["Forge", /\bForge\b/],
 ];

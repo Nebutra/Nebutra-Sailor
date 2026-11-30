@@ -62,8 +62,8 @@ describe("Nebutra offer catalog", () => {
     expect(topup?.customAmount?.USD?.min).toBe(5);
   });
 
-  it("sells Kuanlan and Para as memberships plus credit packs, like 剪映 and LibTV", () => {
-    for (const product of ["kuanlan", "para"]) {
+  it("sells Para as memberships plus credit packs, like 剪映 and LibTV", () => {
+    for (const product of ["para"]) {
       const mine = offers.filter((o) => o.product === product);
       const memberships = mine.filter((o) => o.fulfillment.type === "membership");
       const packs = mine.filter((o) => o.fulfillment.type === "credits");
@@ -89,12 +89,10 @@ describe("Nebutra offer catalog", () => {
   });
 
   it("bills each product to the account its benchmark does", () => {
-    // Kuanlan is a consumer app like 剪映: what a person buys is theirs. Para is
-    // a team workspace. A Router key and KCQ's managed AI belong to whichever
-    // account is active (the workspace the caller names).
+    // Para is a team workspace. A Router key and KCQ's managed AI belong to
+    // whichever account is active (the workspace the caller names).
     const expected: Record<string, string> = {
       kcq: "workspace",
-      kuanlan: "personal",
       para: "organization",
       router: "workspace",
     };

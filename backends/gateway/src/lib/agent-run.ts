@@ -9,6 +9,7 @@ import {
   type ModelInvoker,
   PersistentRolloutStore,
   type RolloutStore,
+  RuntimeToolRegistry,
   runTurn,
   type TurnConfig,
 } from "@nebutra/agent-runtime";
@@ -21,7 +22,6 @@ import { createAgentContext } from "@nebutra/agents";
 import { getTenantDb } from "@nebutra/db";
 import { logger } from "@nebutra/logger";
 import { getGatewayOrchestrator } from "../agents/orchestrator-singleton.js";
-import { createGatewayCarinaBundle } from "./carina-sandbox.js";
 import { AI_GATEWAY_WALLET_PRODUCT } from "./gateway-deps.js";
 
 /** Automation runs are durable: rollout lines persist for replay/debugging. */
@@ -49,9 +49,8 @@ export interface AgentTurnResult {
 }
 
 /**
- * Run a single agent turn to completion. Tools include `command_exec` when
- * Carina is configured; Sailor ApprovalGate auto-denies so automation never
- * stalls on product HITL (use CARINA_AUTO_APPROVE or /carina/approvals for kernel).
+ * Run a single agent turn to completion. ApprovalGate auto-denies so
+ * unattended automation never stalls waiting on interactive HITL.
  */
 export async function runAgentTurn(opts: AgentTurnInput): Promise<AgentTurnResult> {
   const orch = getGatewayOrchestrator();
@@ -101,10 +100,7 @@ export async function runAgentTurn(opts: AgentTurnInput): Promise<AgentTurnResul
       config,
       approvalPolicy: { kind: "on_request" },
       model,
-      tools: createGatewayCarinaBundle(process.env, {
-        tenantId: opts.tenantId,
-        threadId: opts.threadId,
-      }).tools,
+      tools: new RuntimeToolRegistry(),
       store: durableRolloutStore(),
       approvalGate: {
         async request() {

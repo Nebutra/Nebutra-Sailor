@@ -125,14 +125,6 @@ export const FLEET: readonly FleetServiceDefinition[] = [
     note: "Shared API origin on the nebutra-gateway Machine; the edge Worker fronts it. Each product owns /<product>/v1/*.",
   },
   {
-    id: "carina-daemon",
-    label: "Carina Daemon",
-    pm2Name: "carina-daemon",
-    runtime: "ecs-pm2",
-    health: null,
-    note: "Track-B kernel on the gateway host. Socket-only; no HTTP PORT.",
-  },
-  {
     id: "@nebutra/router",
     label: "Router",
     domainKey: "router",
@@ -143,19 +135,6 @@ export const FLEET: readonly FleetServiceDefinition[] = [
     deployService: "router",
     health: DEFAULT_HEALTH_PATH,
     note: "Model fabric edge on the nebutra-router Machine. Supply engines stay internal.",
-  },
-  {
-    id: "@nebutra/pebble",
-    label: "Pebble",
-    domainKey: "pebble",
-    pm2Name: "pebble",
-    port: 3017,
-    runtime: "fly",
-    health: DEFAULT_HEALTH_PATH,
-    // No deployService on purpose. pebble is not in DEPLOYABLE_SERVICES and not
-    // dispatchable by name — claiming a pipeline it does not have would make
-    // this inventory lie about the one thing it exists to report.
-    note: "Support intake — unauthenticated by design, non-tenant tables. Ships with the Fly product edges, not by name.",
   },
   {
     id: "@nebutra/forge",
@@ -211,16 +190,6 @@ export const FLEET: readonly FleetServiceDefinition[] = [
     deployService: "design-docs",
     health: DEFAULT_HEALTH_PATH,
     note: "Replaced design-docs at the design hostname. Deploy service id is still design-docs.",
-  },
-  {
-    id: "@nebutra/kuanlan",
-    label: "Kuanlan",
-    domainKey: "kuanlan",
-    pm2Name: "kuanlan",
-    port: 3120,
-    runtime: "fly",
-    health: DEFAULT_HEALTH_PATH,
-    note: "观澜. Production is the nebutra-kuanlan Machine in sin; ECS PM2 is rollback only.",
   },
   {
     id: "@nebutra/studio",

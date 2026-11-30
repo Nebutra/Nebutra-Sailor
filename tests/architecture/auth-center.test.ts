@@ -83,7 +83,7 @@ describe("sign-in can return to every product host", () => {
     "router.nebutra.com",
     "forge.nebutra.com",
     "admin.nebutra.com",
-    "kuanlan.nebutra.com",
+    "kcq.nebutra.com",
   ];
 
   for (const config of ["apps/auth/wrangler.edge.jsonc", "apps/auth/wrangler.jsonc"]) {

@@ -100,10 +100,10 @@ describe("product wallet ledger (real Prisma over PGlite)", () => {
   const balance = async (product: string) => (await getCreditBalanceFresh(ORG, product)).balance;
 
   it("spends the soonest-expiring credits first, and the never-expiring part last", async () => {
-    await addCredits({ organizationId: ORG, product: "kuanlan", amount: 500, type: "BONUS" });
+    await addCredits({ organizationId: ORG, product: "kcq", amount: 500, type: "BONUS" });
     await addCredits({
       organizationId: ORG,
-      product: "kuanlan",
+      product: "kcq",
       amount: 300,
       type: "PURCHASE",
       relatedId: "pack",
@@ -111,17 +111,17 @@ describe("product wallet ledger (real Prisma over PGlite)", () => {
     });
     await addCredits({
       organizationId: ORG,
-      product: "kuanlan",
+      product: "kcq",
       amount: 200,
       type: "PURCHASE",
       relatedId: "month",
       lot: { source: "SUBSCRIPTION", expiresAt: new Date(Date.now() + 20 * DAY) },
     });
 
-    await deductCredits({ organizationId: ORG, product: "kuanlan", amount: 250 });
+    await deductCredits({ organizationId: ORG, product: "kcq", amount: 250 });
 
-    expect(await balance("kuanlan")).toBe(750);
-    const expiring = await getExpiringCredits(ORG, "kuanlan");
+    expect(await balance("kcq")).toBe(750);
+    const expiring = await getExpiringCredits(ORG, "kcq");
     // The month's 200 went first, then 50 of the pack; the 500 never-expiring is untouched.
     expect(expiring.map((l) => [l.source, l.remaining])).toEqual([["PURCHASE", 250]]);
   });
@@ -178,7 +178,7 @@ describe("product wallet ledger (real Prisma over PGlite)", () => {
       applyMembershipPurchase({
         orderId,
         organizationId: ORG,
-        product: "kuanlan",
+        product: "kcq",
         tier,
         days,
         monthlyCredits: 3200,
@@ -190,10 +190,10 @@ describe("product wallet ledger (real Prisma over PGlite)", () => {
       await buy("o1", "pro", 30, now);
       await buy("o1", "pro", 30, now);
 
-      const membership = await getMembership(ORG, "kuanlan");
+      const membership = await getMembership(ORG, "kcq");
       expect(membership?.tier).toBe("pro");
       expect(membership?.endsAt.getTime()).toBe(now.getTime() + 30 * DAY);
-      expect(await balance("kuanlan")).toBe(3200);
+      expect(await balance("kcq")).toBe(3200);
     });
 
     it("extends the same tier from where it ends, and grants that month when it arrives", async () => {
@@ -201,10 +201,8 @@ describe("product wallet ledger (real Prisma over PGlite)", () => {
       await buy("o1", "pro", 30, now);
       await buy("o2", "pro", 30, now);
 
-      expect((await getMembership(ORG, "kuanlan"))?.endsAt.getTime()).toBe(
-        now.getTime() + 60 * DAY,
-      );
-      expect(await balance("kuanlan")).toBe(3200);
+      expect((await getMembership(ORG, "kcq"))?.endsAt.getTime()).toBe(now.getTime() + 60 * DAY);
+      expect(await balance("kcq")).toBe(3200);
 
       const monthTwo = new Date(now.getTime() + 30 * DAY + 1000);
       expect(await grantDueMemberships(database.prisma, { now: monthTwo })).toEqual({
@@ -214,7 +212,7 @@ describe("product wallet ledger (real Prisma over PGlite)", () => {
       await grantDueMemberships(database.prisma, { now: monthTwo });
       // The first month's 3,200 expired at its end; the job takes that back separately.
       await expireCreditLots(database.prisma, { now: monthTwo });
-      expect(await balance("kuanlan")).toBe(3200);
+      expect(await balance("kcq")).toBe(3200);
     });
 
     it("pays an annual membership monthly, and stops at its end", async () => {
@@ -235,7 +233,7 @@ describe("product wallet ledger (real Prisma over PGlite)", () => {
       const later = new Date(now.getTime() + 10 * DAY);
       await buy("o2", "max", 30, later);
 
-      const membership = await getMembership(ORG, "kuanlan", later);
+      const membership = await getMembership(ORG, "kcq", later);
       expect(membership?.tier).toBe("max");
       expect(membership?.endsAt.getTime()).toBe(later.getTime() + 30 * DAY);
     });
@@ -243,7 +241,7 @@ describe("product wallet ledger (real Prisma over PGlite)", () => {
     it("is gone once its period ends", async () => {
       const now = new Date();
       await buy("o1", "pro", 30, now);
-      expect(await getMembership(ORG, "kuanlan", new Date(now.getTime() + 31 * DAY))).toBeNull();
+      expect(await getMembership(ORG, "kcq", new Date(now.getTime() + 31 * DAY))).toBeNull();
     });
   });
 });

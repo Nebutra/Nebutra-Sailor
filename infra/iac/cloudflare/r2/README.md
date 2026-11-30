@@ -9,11 +9,6 @@ Object storage for user uploads, static assets, and media files.
 | `nebutra-assets` | Public static assets | ✅ Yes | `cdn.nebutra.com` |
 | `nebutra-uploads` | User uploads (private) | ❌ No | Signed URLs |
 | `nebutra-backups` | Database backups | ❌ No | Internal only |
-| `nebutra-pebble-diagnostics` | Pebble desktop diagnostic NDJSON | ❌ No | Server-side only |
-
-Pebble diagnostics: [docs/ops/nebutra/pebble-support-intake.md](../../../../docs/ops/nebutra/pebble-support-intake.md) (source repo only) ·  
-`infra/ops/scripts/provision-pebble-diagnostics-r2.sh` ·  
-`gh workflow run ops-configure-pebble-r2.yml`
 
 ## Setup
 
@@ -107,11 +102,9 @@ const signedUrl = await getSignedUrl(r2, new GetObjectCommand({
 nebutra-assets/           # Public CDN (cdn.nebutra.com)
 ├── brand/logo/           # VI marks — Logo + docs
 ├── brand/logo-compliant/
-├── kuanlan/{orbit,skus,wardrobe}/
 ├── landing/{images,screenshots,animations,logos,dashboard}/
 ├── router/{banners,product}/
-├── forge/product/
-└── pebble/assets/
+└── forge/product/
 
 Seed: `pnpm assets:seed`. `public/` is the seed tree, not consumption.
 Favicons stay same-origin.
@@ -137,12 +130,10 @@ it is named after; the API replaces the set on every apply.
 | Bucket | Rule | Action |
 |--------|------|--------|
 | `nebutra-uploads` | Abort incomplete multipart uploads after 1 day | Abort |
-| `nebutra-pebble-diagnostics` | Abort incomplete multipart uploads after 1 day | Abort |
 | `nebutra-backups` | Abort incomplete multipart uploads after 1 day | Abort |
 | `nebutra-backups` | Delete after 30 days | Expiration |
 
-Object expiry is deliberately absent on `nebutra-uploads` (user photos and exports) and
-`nebutra-pebble-diagnostics` (support bundles): how long those are kept is a retention decision,
+Object expiry is deliberately absent on `nebutra-uploads` (user photos and exports): how long those are kept is a retention decision,
 not a cost guardrail. The backups rule is a backstop; `backup-db.sh` already prunes at
 `BACKUP_RETENTION_DAYS` (default 7).
 
@@ -151,6 +142,6 @@ not a cost guardrail. The backups rule is a backstop; `backup-db.sh` already pru
 `cdn.nebutra.com` has one Cache Rule, defined as "Cache CDN assets" in
 `../rules/cache-rules.json` and applied by the same workflow: 30-day edge TTL on 2xx, no caching
 of 3xx/4xx/5xx, and **query strings are not part of the cache key**. Without that last part a flood
-of `?x=<random>` requests is a cache miss each, and every miss is a billed bucket read. The
-`?v=` suffixes in kuanlan are harmless but no longer bust the edge cache: replace an object in
+of `?x=<random>` requests is a cache miss each, and every miss is a billed bucket read. `?v=`
+query suffixes are harmless but do not bust the edge cache: replace an object in
 place and purge it, or write it under a new key. Applying a changed rule purges the cdn host once.

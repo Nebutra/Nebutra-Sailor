@@ -26,7 +26,7 @@ const lifecycle = (bucket: string) =>
   JSON.parse(read(`infra/iac/cloudflare/r2/lifecycle/${bucket}.json`)).rules as LifecycleRule[];
 
 const SCRIPT = "infra/ops/scripts/apply-r2-guardrails.sh";
-const PRIVATE_BUCKETS = ["nebutra-uploads", "nebutra-pebble-diagnostics", "nebutra-backups"];
+const PRIVATE_BUCKETS = ["nebutra-uploads", "nebutra-backups"];
 
 /**
  * R2 has no egress fee, so the bill is storage plus billed operations. The two ways that gets out
@@ -47,8 +47,8 @@ describe("R2 cost guardrails", () => {
     }
   });
 
-  it("never expires user uploads or support bundles by lifecycle: that is a retention decision", () => {
-    for (const bucket of ["nebutra-uploads", "nebutra-pebble-diagnostics"]) {
+  it("never expires user uploads by lifecycle: that is a retention decision", () => {
+    for (const bucket of ["nebutra-uploads"]) {
       expect(lifecycle(bucket).some((r) => r.deleteObjectsTransition)).toBe(false);
     }
   });
@@ -101,7 +101,7 @@ describe("R2 cost guardrails", () => {
   });
 
   it("does not let the Next image optimizer reach the bucket through r2.dev", () => {
-    expect(read("apps/kuanlan/next.config.ts")).not.toContain("r2.dev");
+    expect(read("apps/landing/next.config.ts")).not.toContain("r2.dev");
   });
 
   it("signs the declared size into every presigned upload the python origin hands out", () => {

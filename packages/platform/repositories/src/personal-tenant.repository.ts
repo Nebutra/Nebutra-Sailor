@@ -4,8 +4,8 @@ import { UserRepository } from "./user.repository";
 /**
  * A person's own tenant — the account a consumer product bills.
  *
- * Kuanlan sells to individuals, like 剪映: the credits a person buys are theirs,
- * not their company's. The schema already models it (`Tenant.kind =
+ * Consumer products sell to individuals, like 剪映: the credits a person buys
+ * are theirs, not their company's. The schema already models it (`Tenant.kind =
  * INDIVIDUAL`, `Tenant.userId @unique`), so this is one upsert, idempotent
  * under concurrency because the uniqueness lives in the database.
  *

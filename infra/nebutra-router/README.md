@@ -44,12 +44,12 @@ The 302.ai key never leaves New-API. Public consume is `https://router.nebutra.c
    - Base: `https://api.302.ai`  
    - Key: the 302.ai secret  
    - Models: `gpt-image-2` (and any other sellable ids)
-2. Create a **user token** for 观澜 / product consume. That token is the router API key.
+2. Create a **user token** for product consume. That token is the router API key.
 3. Router PM2 env: `NEW_API_BASE_URL=http://127.0.0.1:3001/v1`  
    On the ECS box, landing already owns `:3001`. Bind New-API to a free
    localhost port (for example `127.0.0.1:3301:3000`) and point Router at
    that port. Do not publish New-API on a public hostname.
-4. 观澜 backend env: `ROUTER_API_KEY=<that user token>`  
+4. Consumer backend env: `ROUTER_API_KEY=<that user token>`  
    `IMAGE2_BASE_URL=https://router.nebutra.com/v1`  
    `IMAGE2_MODEL=gpt-image-2`
 

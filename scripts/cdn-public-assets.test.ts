@@ -16,7 +16,6 @@ describe("listPublicCdnSeedObjects", () => {
     // The 302-era banner art left the shelf with the redesign; nothing seeds it.
     expect(keys.some((key) => key.startsWith("router/banners/"))).toBe(false);
     expect(keys).toContain("forge/product/forge-anvil.png");
-    expect(keys).toContain("pebble/assets/hero.jpg");
     expect(keys).toContain("brand/logo/logo-color.svg");
     expect(keys).toContain("brand/logo-compliant/logo-horizontal-en.svg");
   });

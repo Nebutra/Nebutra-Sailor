@@ -375,21 +375,48 @@
     "$description": "Spring presets. Only the physics is authored here — stiffness, damping, mass. The settle `duration` and the CSS `linear()` `easing` are derived from them at build time (scripts/spring.mjs), so the CSS curve and the JS parameters cannot drift. JS consumers (Motion, react-spring, WAAPI) read stiffness/damping/mass; CSS consumers read easing + duration.",
     "snappy": {
       "$description": "UI response: lands quickly with a hair of overshoot (damping ratio 0.75). Toggles, popovers, anything a finger just touched.",
-      "stiffness": { "$value": 400, "$type": "number" },
-      "damping": { "$value": 30, "$type": "number" },
-      "mass": { "$value": 1, "$type": "number" }
+      "stiffness": {
+        "$value": 400,
+        "$type": "number"
+      },
+      "damping": {
+        "$value": 30,
+        "$type": "number"
+      },
+      "mass": {
+        "$value": 1,
+        "$type": "number"
+      }
     },
     "smooth": {
       "$description": "No overshoot (damping ratio ~1): a long, even settle. Layout moves and shared-element travel, where a bounce would read as an error.",
-      "stiffness": { "$value": 170, "$type": "number" },
-      "damping": { "$value": 26, "$type": "number" },
-      "mass": { "$value": 1, "$type": "number" }
+      "stiffness": {
+        "$value": 170,
+        "$type": "number"
+      },
+      "damping": {
+        "$value": 26,
+        "$type": "number"
+      },
+      "mass": {
+        "$value": 1,
+        "$type": "number"
+      }
     },
     "bouncy": {
       "$description": "Visible overshoot of about 25% (damping ratio 0.40). Delight moments only: it asks to be noticed.",
-      "stiffness": { "$value": 300, "$type": "number" },
-      "damping": { "$value": 14, "$type": "number" },
-      "mass": { "$value": 1, "$type": "number" }
+      "stiffness": {
+        "$value": 300,
+        "$type": "number"
+      },
+      "damping": {
+        "$value": 14,
+        "$type": "number"
+      },
+      "mass": {
+        "$value": 1,
+        "$type": "number"
+      }
     }
   },
   "stagger": {
@@ -412,14 +439,26 @@
   },
   "distance": {
     "$description": "How far a moving element travels. Short travel reads as polish, long travel as an event; most UI motion is xs or sm.",
-    "xs": { "$value": "2px", "$type": "dimension", "$description": "Press sink, swap nudge" },
-    "sm": { "$value": "8px", "$type": "dimension", "$description": "Enter / exit rise" },
+    "xs": {
+      "$value": "2px",
+      "$type": "dimension",
+      "$description": "Press sink, swap nudge"
+    },
+    "sm": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$description": "Enter / exit rise"
+    },
     "md": {
       "$value": "16px",
       "$type": "dimension",
       "$description": "Shared-element and panel travel"
     },
-    "lg": { "$value": "32px", "$type": "dimension", "$description": "Hero entrance" }
+    "lg": {
+      "$value": "32px",
+      "$type": "dimension",
+      "$description": "Hero entrance"
+    }
   },
   "tracking": {
     "$description": "Letter-spacing tokens — 2026 SaaS hero typography (Vercel Geist consensus).",

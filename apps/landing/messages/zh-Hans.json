@@ -4792,7 +4792,6 @@
       "releaseNotes": "更新日志 →",
       "items": {
         "open": "开放平台上线 open.{domain}",
-        "kuanlan": "观澜接入平台：拍摄前先付款，用到人脸前先征得同意",
         "router": "Router：一个密钥，所有协议，外加带价格的账本",
         "tokens": "设计 token 只有一个来源，以及 House 设计语言",
         "database": "数据库只有一个来源：行级安全策略自动生成，部署先迁移",

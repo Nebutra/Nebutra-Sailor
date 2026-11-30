@@ -8,7 +8,7 @@ name: Deploy to Cloud VM (PM2 Manual Fallback)
 # Production is Fly Machines (deploy-fly.yml) + Cloudflare Workers gateway;
 # this VM is the China-forward / rollback path. Auto-CI on this VM (see
 # `on.push`) is limited to product edges + the api-gateway (forge, router,
-# pebble, api). All other apps stay manual via workflow_dispatch to protect
+# api). All other apps stay manual via workflow_dispatch to protect
 # the small disk and avoid cross-region SSH blast radius.
 #
 # REQUIRED REPOSITORY SECRETS (Settings → Secrets and variables → Actions):
@@ -44,7 +44,7 @@ on:
   workflow_dispatch:
     inputs:
       apps:
-        description: "Apps to deploy (space-separated subset of: landing web api idp auth design pebble sailor-docs router forge admin). Empty = auto-detect."
+        description: "Apps to deploy (space-separated subset of: landing web api idp auth design sailor-docs router forge admin). Empty = auto-detect."
         required: false
         default: ""
       reason:
@@ -69,7 +69,6 @@ on:
       # idp / admin / sailor-docs ship on Fly (deploy-fly.yml).
       # Keep the VM bundle as rollback via workflow_dispatch; do not auto-push
       # them here or a later main push will steal DNS back to Shanghai.
-      - "apps/pebble/**"
       - "backends/gateway/**"
       - "packages/ai/forge-runtime/**"
       - "packages/ai/forge-dns-leak/**"
@@ -77,11 +76,6 @@ on:
       - "infra/runtime/nginx/conf.d/*.nebutra.com.conf"
       - "infra/runtime/nginx/nginx.conf"
       - "infra/ops/scripts/ecs-deploy-remote.sh"
-      - "infra/ops/scripts/carina-codeploy.sh"
-      - "infra/ops/scripts/install-carina-daemon.sh"
-      - "infra/ops/scripts/configure-api-carina-env.sh"
-      - "infra/ops/scripts/carina-version.sh"
-      - "infra/ops/carina.pin"
       - ".github/workflows/deploy-ecs.yml"
 
 permissions:
@@ -115,7 +109,6 @@ jobs:
       idp:         ${{ steps.resolve.outputs.idp }}
       auth:        ${{ steps.resolve.outputs.auth }}
       design:      ${{ steps.resolve.outputs.design }}
-      pebble:      ${{ steps.resolve.outputs.pebble }}
       sailor-docs: ${{ steps.resolve.outputs['sailor-docs'] }}
       router:      ${{ steps.resolve.outputs.router }}
       forge:       ${{ steps.resolve.outputs.forge }}
@@ -161,21 +154,11 @@ jobs:
               - 'pnpm-lock.yaml'
               - 'infra/iac/ecs/**'
               - 'infra/ops/scripts/ecs-deploy-remote.sh'
-              - 'infra/ops/carina.pin'
-              - 'infra/ops/scripts/carina-*.sh'
-              - 'infra/ops/scripts/install-carina-daemon.sh'
-              - 'infra/ops/scripts/configure-api-carina-env.sh'
               - 'infra/runtime/nginx/**'
               - '.github/workflows/deploy-ecs.yml'
             # Tighter filter for main-push auto-CI (avoids packages/** fan-out).
-            # Include Carina pin/ops so upstream version bumps redeploy api-gateway
-            # and refresh /var/carina/bin (co-deploy only runs after api start).
             api-core:
               - 'backends/gateway/**'
-              - 'infra/ops/carina.pin'
-              - 'infra/ops/scripts/carina-*.sh'
-              - 'infra/ops/scripts/install-carina-daemon.sh'
-              - 'infra/ops/scripts/configure-api-carina-env.sh'
             idp:
               - 'apps/idp/**'
               - 'packages/iam/oauth-server/**'
@@ -219,9 +202,6 @@ jobs:
             # They are gone as of 2026-08-11, once the closure test could see the
             # dynamic matrix and check the renumbering. Deleting an enumeration
             # is worth more than guarding one.
-            pebble:
-              - 'apps/pebble/**'
-              - 'infra/runtime/nginx/**'
             sailor-docs:
               - 'apps/sailor-docs/**'
               - 'packages/**'
@@ -276,7 +256,6 @@ jobs:
           F_IDP:          ${{ steps.filter.outputs.idp }}
           F_AUTH:         ${{ steps.filter.outputs.auth }}
           F_DESIGN:       ${{ steps.filter.outputs.design }}
-          F_PEBBLE:       ${{ steps.filter.outputs.pebble }}
           F_SAILOR_DOCS:  ${{ steps.filter.outputs['sailor-docs'] }}
           F_ROUTER:       ${{ steps.filter.outputs.router }}
           F_FORGE:        ${{ steps.filter.outputs.forge }}
@@ -297,15 +276,14 @@ jobs:
           # Build dynamic Next matrix — only selected apps (no false-green skips).
           emit_next_matrix() {
             local landing="$1" web="$2" idp="$3" auth="$4"
-            local pebble="$5" sailor_docs="$6" router="$7" forge="$8" admin="$9"
-            local design="${10}"
+            local sailor_docs="$5" router="$6" forge="$7" admin="$8"
+            local design="$9"
             local items=()
             if [ "$landing" = "true" ]; then items+=('{"app":"landing","package":"@nebutra/landing","workspace":"apps/landing","kind":"next-standalone","build_command":"build","site_url":"https://nebutra.com"}'); fi
             if [ "$web" = "true" ]; then items+=('{"app":"web","package":"@nebutra/web","workspace":"apps/web","kind":"next-standalone","build_command":"build:next","site_url":"https://app.nebutra.com"}'); fi
             if [ "$idp" = "true" ]; then items+=('{"app":"idp","package":"@nebutra/idp","workspace":"apps/idp","kind":"next-standalone","build_command":"build","site_url":"https://sso.nebutra.com"}'); fi
             if [ "$auth" = "true" ]; then items+=('{"app":"auth","package":"@nebutra/auth-center","workspace":"apps/auth","kind":"next-standalone","build_command":"build","site_url":"https://auth.nebutra.com"}'); fi
             if [ "$design" = "true" ]; then items+=('{"app":"design","package":"@nebutra/design","workspace":"apps/design","kind":"next-standalone","build_command":"build","site_url":"https://design.nebutra.com"}'); fi
-            if [ "$pebble" = "true" ]; then items+=('{"app":"pebble","package":"@nebutra/pebble-site","workspace":"apps/pebble","kind":"next-standalone","build_command":"build","site_url":"https://pebble.nebutra.com"}'); fi
             if [ "$sailor_docs" = "true" ]; then items+=('{"app":"sailor-docs","package":"@nebutra/sailor-docs","workspace":"apps/sailor-docs","kind":"next-standalone","build_command":"build:vm","site_url":"https://nebutra.com/docs"}'); fi
             if [ "$router" = "true" ]; then items+=('{"app":"router","package":"@nebutra/router","workspace":"apps/router","kind":"next-standalone","build_command":"build","site_url":"https://router.nebutra.com"}'); fi
             if [ "$forge" = "true" ]; then items+=('{"app":"forge","package":"@nebutra/forge","workspace":"apps/forge","kind":"next-standalone","build_command":"build","site_url":"https://forge.nebutra.com"}'); fi
@@ -325,25 +303,24 @@ jobs:
 
           # main push auto-CI allowlist: product edges + api-gateway on this VM.
           # Use api-core (backends/gateway only) so packages/** does not fan out.
-          # Nginx-only edits still match forge/router/api/pebble filters via
+          # Nginx-only edits still match forge/router/api filters via
           # their shared infra/runtime/nginx/** paths — prefer forge as carrier
           # when no app source changed.
           if [ "${EVENT_NAME:-}" = "push" ]; then
             api="${F_API_CORE:-false}"
             forge="${F_FORGE:-false}"
             router="${F_ROUTER:-false}"
-            pebble="${F_PEBBLE:-false}"
             # design is on the push list because it is the acceptance surface for
             # the token pipeline: when a token or a component changes, the page
             # that renders them is the thing that should show it. Its filter
             # includes packages/design/**, so that is exactly when it fires.
             design="${F_DESIGN:-false}"
-            if [ "$api" != "true" ] && [ "$forge" != "true" ] && [ "$router" != "true" ] && [ "$pebble" != "true" ] && [ "$design" != "true" ]; then
+            if [ "$api" != "true" ] && [ "$forge" != "true" ] && [ "$router" != "true" ] && [ "$design" != "true" ]; then
               # Shared deploy/nginx/workflow-only change: ship via forge so vhosts update.
               forge=true
             fi
             any=false
-            if [ "$api" = "true" ] || [ "$forge" = "true" ] || [ "$router" = "true" ] || [ "$pebble" = "true" ] || [ "$design" = "true" ]; then
+            if [ "$api" = "true" ] || [ "$forge" = "true" ] || [ "$router" = "true" ] || [ "$design" = "true" ]; then
               any=true
             fi
             {
@@ -353,15 +330,14 @@ jobs:
               echo "idp=false"
               echo "auth=false"
               echo "design=$design"
-              echo "pebble=$pebble"
               echo "sailor-docs=false"
               echo "router=$router"
               echo "forge=$forge"
               echo "admin=false"
               echo "any=$any"
-              emit_next_matrix false false false false "$pebble" false "$router" "$forge" false "$design"
+              emit_next_matrix false false false false false "$router" "$forge" false "$design"
             } >> "$GITHUB_OUTPUT"
-            echo "Auto-CI push: api=$api forge=$forge router=$router pebble=$pebble design=$design any=$any"
+            echo "Auto-CI push: api=$api forge=$forge router=$router design=$design any=$any"
             exit 0
           fi
 
@@ -371,13 +347,13 @@ jobs:
             unknown_apps=""
             for app in $normalized_apps; do
               case "$app" in
-                landing|web|api|idp|auth|design|pebble|sailor-docs|router|forge|admin) ;;
+                landing|web|api|idp|auth|design|sailor-docs|router|forge|admin) ;;
                 *) unknown_apps="$unknown_apps $app" ;;
               esac
             done
 
             if [ -n "$unknown_apps" ]; then
-              echo "::error::Unsupported apps: $(echo "$unknown_apps" | xargs). Allowed: landing web api idp auth design pebble sailor-docs router forge admin"
+              echo "::error::Unsupported apps: $(echo "$unknown_apps" | xargs). Allowed: landing web api idp auth design sailor-docs router forge admin"
               exit 1
             fi
           fi
@@ -390,7 +366,6 @@ jobs:
               idp=$(contains_app "$normalized_apps" idp)
               auth=$(contains_app "$normalized_apps" auth)
               design=$(contains_app "$normalized_apps" design)
-              pebble=$(contains_app "$normalized_apps" pebble)
               sailor_docs=$(contains_app "$normalized_apps" sailor-docs)
               router=$(contains_app "$normalized_apps" router)
               forge=$(contains_app "$normalized_apps" forge)
@@ -401,13 +376,12 @@ jobs:
               echo "idp=$idp"
               echo "auth=$auth"
               echo "design=$design"
-              echo "pebble=$pebble"
               echo "sailor-docs=$sailor_docs"
               echo "router=$router"
               echo "forge=$forge"
               echo "admin=$admin"
               echo "any=true"
-              emit_next_matrix "$landing" "$web" "$idp" "$auth" "$pebble" "$sailor_docs" "$router" "$forge" "$admin" "$design"
+              emit_next_matrix "$landing" "$web" "$idp" "$auth" "$sailor_docs" "$router" "$forge" "$admin" "$design"
             else
               echo "landing=$F_LANDING"
               echo "web=$F_WEB"
@@ -415,13 +389,12 @@ jobs:
               echo "idp=$F_IDP"
               echo "auth=$F_AUTH"
               echo "design=$F_DESIGN"
-              echo "pebble=$F_PEBBLE"
               echo "sailor-docs=$F_SAILOR_DOCS"
               echo "router=$F_ROUTER"
               echo "forge=$F_FORGE"
               echo "admin=$F_ADMIN"
-              echo "any=$([[ "$F_LANDING" == "true" || "$F_WEB" == "true" || "$F_API" == "true" || "$F_IDP" == "true" || "$F_AUTH" == "true" || "$F_PEBBLE" == "true" || "$F_SAILOR_DOCS" == "true" || "$F_ROUTER" == "true" || "$F_FORGE" == "true" || "$F_ADMIN" == "true" ]] && echo true || echo false)"
-              emit_next_matrix "$F_LANDING" "$F_WEB" "$F_IDP" "$F_AUTH" "$F_PEBBLE" "$F_SAILOR_DOCS" "$F_ROUTER" "$F_FORGE" "$F_ADMIN" "$F_DESIGN"
+              echo "any=$([[ "$F_LANDING" == "true" || "$F_WEB" == "true" || "$F_API" == "true" || "$F_IDP" == "true" || "$F_AUTH" == "true" || "$F_DESIGN" == "true" || "$F_SAILOR_DOCS" == "true" || "$F_ROUTER" == "true" || "$F_FORGE" == "true" || "$F_ADMIN" == "true" ]] && echo true || echo false)"
+              emit_next_matrix "$F_LANDING" "$F_WEB" "$F_IDP" "$F_AUTH" "$F_SAILOR_DOCS" "$F_ROUTER" "$F_FORGE" "$F_ADMIN" "$F_DESIGN"
             fi
           } >> "$GITHUB_OUTPUT"
 
@@ -729,13 +702,6 @@ jobs:
           name: bundle-design
           path: ${{ runner.temp }}/bundles
 
-      - name: Download pebble bundle
-        if: needs.detect-changes.outputs.pebble == 'true'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: bundle-pebble
-          path: ${{ runner.temp }}/bundles
-
       - name: Download sailor-docs bundle
         if: needs.detect-changes.outputs['sailor-docs'] == 'true'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
@@ -825,7 +791,6 @@ jobs:
           if [ "${{ needs.detect-changes.outputs.idp }}" = "true" ]; then prune_apps="$prune_apps idp"; fi
           if [ "${{ needs.detect-changes.outputs.auth }}" = "true" ]; then prune_apps="$prune_apps auth"; fi
           if [ "${{ needs.detect-changes.outputs.design }}" = "true" ]; then prune_apps="$prune_apps design"; fi
-          if [ "${{ needs.detect-changes.outputs.pebble }}" = "true" ]; then prune_apps="$prune_apps pebble"; fi
           if [ "${{ needs.detect-changes.outputs['sailor-docs'] }}" = "true" ]; then prune_apps="$prune_apps sailor-docs"; fi
           if [ "${{ needs.detect-changes.outputs.router }}" = "true" ]; then prune_apps="$prune_apps router"; fi
           if [ "${{ needs.detect-changes.outputs.forge }}" = "true" ]; then prune_apps="$prune_apps forge"; fi
@@ -963,92 +928,6 @@ jobs:
           # Always re-upload the helper + runtime configs so the box stays in sync.
           scp "${SCP_OPTS[@]}" infra/ops/scripts/ecs-deploy-remote.sh \
             "${ECS_USER}@${ECS_HOST}:/tmp/ecs-deploy-remote.sh"
-          # Carina same-host co-deploy helpers (api-gateway post-start)
-          ssh -i ~/.ssh/id_deploy -p "${ECS_SSH_PORT}" \
-              -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
-              "${ECS_USER}@${ECS_HOST}" \
-              'mkdir -p /tmp/carina-ops'
-          scp "${SCP_OPTS[@]}" \
-            infra/ops/scripts/carina-codeploy.sh \
-            infra/ops/scripts/install-carina-daemon.sh \
-            infra/ops/scripts/configure-api-carina-env.sh \
-            infra/ops/scripts/carina-version.sh \
-            infra/ops/carina.pin \
-            "${ECS_USER}@${ECS_HOST}:/tmp/carina-ops/"
-          # Pre-stage carina-daemon on the GH runner (US) then scp — ECS cannot
-          # reliably pull GitHub Releases in reasonable time from CN.
-          # Version comes from infra/ops/carina.pin unless CARINA_VERSION is set.
-          if [ -z "${CARINA_VERSION:-}" ]; then
-            # shellcheck source=infra/ops/scripts/carina-version.sh
-            source infra/ops/scripts/carina-version.sh
-            CARINA_VERSION="$(carina_version_from_pin)"
-          fi
-          ARCH_TAG="linux_amd64"
-          ASSET="carina_${CARINA_VERSION}_${ARCH_TAG}.tar.gz"
-          URL="https://github.com/Nebutra/carina/releases/download/v${CARINA_VERSION}/${ASSET}"
-          echo "Pre-staging carina-daemon v${CARINA_VERSION} from $URL"
-          mkdir -p /tmp/carina-stage
-          # Prefer origin on GH runners; fall back to CN proxies if origin flakes.
-          ok=0
-          for try_url in \
-            "$URL" \
-            "https://ghfast.top/$URL" \
-            "https://ghproxy.net/$URL" \
-            "https://mirror.ghproxy.com/$URL"
-          do
-            echo "  try $try_url"
-            if curl -fsSL --connect-timeout 20 --max-time 180 --retry 1 \
-                "$try_url" -o "/tmp/carina-stage/$ASSET" \
-              && tar -tzf "/tmp/carina-stage/$ASSET" >/dev/null 2>&1; then
-              ok=1
-              break
-            fi
-            rm -f "/tmp/carina-stage/$ASSET"
-          done
-          if [ "$ok" != "1" ]; then
-            echo "::error::failed to download carina release (origin + mirrors)"
-            exit 1
-          fi
-          tar -xzf "/tmp/carina-stage/$ASSET" -C /tmp/carina-stage
-          BIN="$(find /tmp/carina-stage -type f -name carina-daemon | head -1)"
-          KERNEL="$(find /tmp/carina-stage -type f -name carina-kernel-service | head -1)"
-          printf '%s\n' "$CARINA_VERSION" > /tmp/carina-stage/VERSION
-          scp "${SCP_OPTS[@]}" /tmp/carina-stage/VERSION \
-            "${ECS_USER}@${ECS_HOST}:/tmp/carina-ops/VERSION" || true
-          if [ -z "$BIN" ]; then
-            echo "::warning::carina-daemon not found in release archive — VM will try network install"
-          else
-            scp "${SCP_OPTS[@]}" "$BIN" \
-              "${ECS_USER}@${ECS_HOST}:/tmp/carina-ops/carina-daemon"
-          fi
-          if [ -z "$KERNEL" ]; then
-            echo "::warning::carina-kernel-service not found in release archive — daemon will not start without it"
-          else
-            # Required child process of carina-daemon (capability kernel).
-            scp "${SCP_OPTS[@]}" "$KERNEL" \
-              "${ECS_USER}@${ECS_HOST}:/tmp/carina-ops/carina-kernel-service"
-          fi
-          # Optional zig native tools (carina-scan, carina-patch, …) next to daemon.
-          mkdir -p /tmp/carina-stage/tools-out
-          while IFS= read -r -d '' tool; do
-            base="$(basename "$tool")"
-            case "$base" in
-              carina-daemon|carina-kernel-service|carina|carina-cli|carina-worker|carina-tui|carina-ui) continue ;;
-            esac
-            cp "$tool" "/tmp/carina-stage/tools-out/$base"
-          done < <(find /tmp/carina-stage -type f -name 'carina-*' -print0 2>/dev/null || true)
-          if [ -n "$(ls -A /tmp/carina-stage/tools-out 2>/dev/null || true)" ]; then
-            ssh -i ~/.ssh/id_deploy -p "${ECS_SSH_PORT}" \
-                -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
-                "${ECS_USER}@${ECS_HOST}" \
-                'mkdir -p /tmp/carina-ops/tools'
-            scp "${SCP_OPTS[@]}" /tmp/carina-stage/tools-out/* \
-              "${ECS_USER}@${ECS_HOST}:/tmp/carina-ops/tools/" || true
-          fi
-          ssh -i ~/.ssh/id_deploy -p "${ECS_SSH_PORT}" \
-              -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
-              "${ECS_USER}@${ECS_HOST}" \
-              'chmod +x /tmp/carina-ops/*.sh /tmp/carina-ops/carina-daemon /tmp/carina-ops/carina-kernel-service /tmp/carina-ops/tools/* 2>/dev/null || chmod +x /tmp/carina-ops/*.sh'
           scp "${SCP_OPTS[@]}" infra/iac/ecs/ecosystem.config.cjs \
             "${ECS_USER}@${ECS_HOST}:${ECS_DEPLOY_ROOT}/ecosystem.config.cjs"
           scp "${SCP_OPTS[@]}" infra/runtime/nginx/nginx.conf \
@@ -1283,9 +1162,6 @@ jobs:
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
           INDEXNOW_HOST: ${{ vars.INDEXNOW_HOST }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          ROUTER_API_KEY: ${{ secrets.KUANLAN_ROUTER_API_KEY }}
-          IMAGE2_BASE_URL: ${{ vars.IMAGE2_BASE_URL || 'https://router.nebutra.com/v1' }}
-          IMAGE2_MODEL: ${{ vars.IMAGE2_MODEL || 'gpt-image-2' }}
           NEXT_PUBLIC_R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL || 'https://cdn.nebutra.com' }}
           NEW_API_BASE_URL: ${{ vars.NEW_API_BASE_URL || 'http://127.0.0.1:3301/v1' }}
           NEW_API_ACCESS_TOKEN: ${{ secrets.NEW_API_ACCESS_TOKEN }}
@@ -1298,7 +1174,6 @@ jobs:
           if [ "${{ needs.detect-changes.outputs.idp }}" = "true" ]; then APPS="$APPS idp"; fi
           if [ "${{ needs.detect-changes.outputs.auth }}" = "true" ]; then APPS="$APPS auth"; fi
           if [ "${{ needs.detect-changes.outputs.design }}" = "true" ]; then APPS="$APPS design"; fi
-          if [ "${{ needs.detect-changes.outputs.pebble }}" = "true" ]; then APPS="$APPS pebble"; fi
           if [ "${{ needs.detect-changes.outputs['sailor-docs'] }}" = "true" ]; then APPS="$APPS sailor-docs"; fi
           if [ "${{ needs.detect-changes.outputs.router }}" = "true" ]; then APPS="$APPS router"; fi
           if [ "${{ needs.detect-changes.outputs.forge }}" = "true" ]; then APPS="$APPS forge"; fi
@@ -1306,7 +1181,7 @@ jobs:
           APPS="$(echo "$APPS" | xargs)"
 
           # An empty APPS must not reach the remote script. Its own
-          # `APPS="${APPS:-landing web api idp auth design pebble sailor-docs
+          # `APPS="${APPS:-landing web api idp auth design sailor-docs
           # router forge}"` default then expands "deploy nothing" into "deploy
           # everything": it walks every app, logs `skip — no tarball` for
           # each because only the selected bundle was uploaded, and finishes with
@@ -1384,7 +1259,7 @@ jobs:
             SANITY_API_TOKEN NEXT_PUBLIC_SANITY_PROJECT_ID NEXT_PUBLIC_SANITY_DATASET NEXT_PUBLIC_SANITY_API_VERSION \
             SANITY_WEBHOOK_SECRET GOOGLE_SITE_VERIFICATION BING_SITE_VERIFICATION \
             INDEXNOW_KEY INDEXNOW_HOST \
-            CLOUDFLARE_ACCOUNT_ID ROUTER_API_KEY IMAGE2_BASE_URL IMAGE2_MODEL \
+            CLOUDFLARE_ACCOUNT_ID \
             NEXT_PUBLIC_R2_PUBLIC_URL NEW_API_BASE_URL NEW_API_ACCESS_TOKEN
           REMOTE_CMD="${REMOTE_CMD} bash /tmp/ecs-deploy-remote.sh"
           ssh -i ~/.ssh/id_deploy -p "${ECS_SSH_PORT}" \
@@ -1401,7 +1276,7 @@ jobs:
           ECS_USER: ${{ vars.VM_USER || vars.CLOUD_VM_USER || vars.ECS_USER }}
           ECS_SSH_PORT: ${{ vars.VM_SSH_PORT || vars.CLOUD_VM_SSH_PORT || vars.ECS_SSH_PORT || '22' }}
           ECS_DEPLOY_ROOT: ${{ vars.VM_DEPLOY_ROOT || vars.CLOUD_VM_DEPLOY_ROOT || vars.ECS_DEPLOY_ROOT || '/var/www/nebutra' }}
-          CHANNEL_302_KEY: ${{ secrets.KUANLAN_IMAGE2_API_KEY }}
+          CHANNEL_302_KEY: ${{ secrets.CHANNEL_302_KEY }}
         run: |
           set -euo pipefail
           SCP_OPTS=(-i ~/.ssh/id_deploy -P "${ECS_SSH_PORT}" -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes)
@@ -1431,7 +1306,6 @@ jobs:
           [ "${{ needs.detect-changes.outputs.idp }}"            = "true" ] && targets[idp]="https://sso.nebutra.com/.well-known/openid-configuration"
           [ "${{ needs.detect-changes.outputs.auth }}"           = "true" ] && targets[auth]="https://auth.nebutra.com/health"
           [ "${{ needs.detect-changes.outputs.design }}" = "true" ] && targets[design]="https://design.nebutra.com"
-          [ "${{ needs.detect-changes.outputs.pebble }}" = "true" ] && targets[pebble]="https://pebble.nebutra.com"
           [ "${{ needs.detect-changes.outputs['sailor-docs'] }}" = "true" ] && targets[sailor-docs]="https://nebutra.com/docs"
           [ "${{ needs.detect-changes.outputs.router }}"         = "true" ] && targets[router]="https://router.nebutra.com"
           [ "${{ needs.detect-changes.outputs.forge }}"          = "true" ] && targets[forge]="https://forge.nebutra.com"
@@ -1440,7 +1314,6 @@ jobs:
           declare -A origin_hosts=()
           [ "${{ needs.detect-changes.outputs.router }}" = "true" ] && origin_hosts[router]="router.nebutra.com"
           [ "${{ needs.detect-changes.outputs.forge }}"  = "true" ] && origin_hosts[forge]="forge.nebutra.com"
-          [ "${{ needs.detect-changes.outputs.pebble }}" = "true" ] && origin_hosts[pebble]="pebble.nebutra.com"
           ECS_ORIGIN_IP="${ECS_HOST:-${{ vars.ECS_HOST || vars.VM_HOST || '106.15.4.31' }}}"
           # Follow redirects and require the request to still be on the host it
           # was aimed at. Accepting a bare 301 as success is what made this smoke
@@ -1455,9 +1328,7 @@ jobs:
             url="${targets[$name]}"
             code=000
             ok=0
-            # New PM2 apps (pebble) need extra headroom before the first 200.
             retries=5
-            [ "$name" = "pebble" ] && retries=10
             for i in $(seq 1 "$retries"); do
               # The \n is load-bearing. curl -w emits no trailing newline, and
               # `read` returns 1 when it reaches EOF without one — under
@@ -1626,7 +1497,6 @@ jobs:
           [ "${{ needs.detect-changes.outputs.web }}"            = "true" ] && emit_deployment_verified web "https://app.nebutra.com"
           [ "${{ needs.detect-changes.outputs.api }}"            = "true" ] && emit_deployment_verified api "https://api.nebutra.com/api/misc/health"
           [ "${{ needs.detect-changes.outputs.idp }}"            = "true" ] && emit_deployment_verified idp "https://sso.nebutra.com/.well-known/openid-configuration"
-          [ "${{ needs.detect-changes.outputs.pebble }}" = "true" ] && emit_deployment_verified pebble "https://pebble.nebutra.com"
           [ "${{ needs.detect-changes.outputs['sailor-docs'] }}" = "true" ] && emit_deployment_verified sailor-docs "https://nebutra.com/docs"
 
       - name: Rollback Cloud VM on deploy or smoke failure
@@ -1646,7 +1516,6 @@ jobs:
           if [ "${{ needs.detect-changes.outputs.idp }}" = "true" ]; then APPS="$APPS idp"; fi
           if [ "${{ needs.detect-changes.outputs.auth }}" = "true" ]; then APPS="$APPS auth"; fi
           if [ "${{ needs.detect-changes.outputs.design }}" = "true" ]; then APPS="$APPS design"; fi
-          if [ "${{ needs.detect-changes.outputs.pebble }}" = "true" ]; then APPS="$APPS pebble"; fi
           if [ "${{ needs.detect-changes.outputs['sailor-docs'] }}" = "true" ]; then APPS="$APPS sailor-docs"; fi
           if [ "${{ needs.detect-changes.outputs.router }}" = "true" ]; then APPS="$APPS router"; fi
           if [ "${{ needs.detect-changes.outputs.forge }}" = "true" ]; then APPS="$APPS forge"; fi
@@ -1695,7 +1564,7 @@ jobs:
             echo "- Commit: \`${{ github.sha }}\`"
             echo "- Provider: ${VM_PROVIDER:-unknown}"
             echo "- **AUTH_DEPLOYED=${{ needs.detect-changes.outputs.auth }}** (true = this run built+uploaded auth; false = auth bundle untouched)"
-            echo "- Apps: landing=${{ needs.detect-changes.outputs.landing }} / web=${{ needs.detect-changes.outputs.web }} / api=${{ needs.detect-changes.outputs.api }} / auth=${{ needs.detect-changes.outputs.auth }} / idp=${{ needs.detect-changes.outputs.idp }} / forge=${{ needs.detect-changes.outputs.forge }} / router=${{ needs.detect-changes.outputs.router }} / sailor-docs=${{ needs.detect-changes.outputs['sailor-docs'] }} / pebble=${{ needs.detect-changes.outputs.pebble }} / admin=${{ needs.detect-changes.outputs.admin }}"
+            echo "- Apps: landing=${{ needs.detect-changes.outputs.landing }} / web=${{ needs.detect-changes.outputs.web }} / api=${{ needs.detect-changes.outputs.api }} / auth=${{ needs.detect-changes.outputs.auth }} / idp=${{ needs.detect-changes.outputs.idp }} / design=${{ needs.detect-changes.outputs.design }} / forge=${{ needs.detect-changes.outputs.forge }} / router=${{ needs.detect-changes.outputs.router }} / sailor-docs=${{ needs.detect-changes.outputs['sailor-docs'] }} / admin=${{ needs.detect-changes.outputs.admin }}"
             echo "- Triggered by: ${{ github.actor }} via ${{ github.event_name }}"
             if [ -n "$DEPLOY_REASON" ]; then
               printf '%s\n' "- Reason: $DEPLOY_REASON"

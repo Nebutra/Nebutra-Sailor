@@ -31,7 +31,7 @@ beforeAll(async () => {
     INSERT INTO credit_balances (id, tenant_id, balance, updated_at) VALUES
       ('b_k', 't_k', 900, now()), ('b_r', 't_r', 12.5, now()), ('b_x', 't_x', 3, now());
     INSERT INTO credit_transactions (id, credit_balance_id, type, amount, balance_after, metadata, created_at) VALUES
-      ('x1', 'b_k', 'USAGE', -100, 900, '{"app":"kuanlan","taskId":"t1"}', now() - interval '1 day'),
+      ('x1', 'b_k', 'USAGE', -100, 900, '{"app":"studio","taskId":"t1"}', now() - interval '1 day'),
       ('x2', 'b_k', 'BONUS', 1000, 1000, '{}', now()),
       ('x3', 'b_r', 'USAGE', -0.5, 12.5, '{"product":"router"}', now());
   `);
@@ -48,7 +48,7 @@ describe("product wallets migration", () => {
       "SELECT id, product, balance::text FROM credit_balances ORDER BY id",
     );
     expect(rows).toEqual([
-      { id: "b_k", product: "kuanlan", balance: "900.0000" },
+      { id: "b_k", product: "studio", balance: "900.0000" },
       { id: "b_r", product: "router", balance: "12.5000" },
       { id: "b_x", product: "router", balance: "3.0000" },
     ]);

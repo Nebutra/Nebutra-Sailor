@@ -29,18 +29,18 @@ describe("credits service", () => {
       currency: "USD",
     });
 
-    await expect(getCreditBalance("org_1", "kuanlan")).resolves.toEqual({
+    await expect(getCreditBalance("org_1", "para")).resolves.toEqual({
       organizationId: "org_1",
-      product: "kuanlan",
+      product: "para",
       balance: 0,
       currency: "USD",
     });
 
     expect(db.creditBalance.findUnique).toHaveBeenCalledWith({
-      where: { tenantId_product: { tenantId: "org_1", product: "kuanlan" } },
+      where: { tenantId_product: { tenantId: "org_1", product: "para" } },
     });
     expect(db.creditBalance.create).toHaveBeenCalledWith({
-      data: { tenantId: "org_1", product: "kuanlan", balance: 0, currency: "USD" },
+      data: { tenantId: "org_1", product: "para", balance: 0, currency: "USD" },
     });
   });
 
@@ -93,7 +93,7 @@ describe("credits service", () => {
     await expect(
       addCredits({
         organizationId: "org_1",
-        product: "kuanlan",
+        product: "para",
         amount: 50,
         type: "BONUS",
         description: "Bonus",
@@ -107,15 +107,15 @@ describe("credits service", () => {
     });
 
     expect(tx.creditBalance.upsert).toHaveBeenCalledWith({
-      where: { tenantId_product: { tenantId: "org_1", product: "kuanlan" } },
-      create: { tenantId: "org_1", product: "kuanlan", balance: 0, currency: "USD" },
+      where: { tenantId_product: { tenantId: "org_1", product: "para" } },
+      create: { tenantId: "org_1", product: "para", balance: 0, currency: "USD" },
       update: {},
     });
     expect(tx.creditTransaction.findFirst).toHaveBeenCalledWith({
       where: { creditBalanceId: "bal_1", relatedId: "bonus_1", type: "BONUS" },
     });
     expect(tx.creditBalance.update).toHaveBeenCalledWith({
-      where: { tenantId_product: { tenantId: "org_1", product: "kuanlan" } },
+      where: { tenantId_product: { tenantId: "org_1", product: "para" } },
       data: { balance: { increment: 50 } },
     });
 
@@ -148,7 +148,7 @@ describe("credits service", () => {
     await expect(
       deductCredits({
         organizationId: "org_1",
-        product: "kuanlan",
+        product: "para",
         amount: 25,
         description: "Agent run",
         relatedId: "run_1",
@@ -160,7 +160,7 @@ describe("credits service", () => {
     });
 
     expect(tx.creditBalance.updateMany).toHaveBeenCalledWith({
-      where: { tenantId: "org_1", product: "kuanlan", balance: { gte: 25 } },
+      where: { tenantId: "org_1", product: "para", balance: { gte: 25 } },
       data: { balance: { decrement: 25 } },
     });
   });
@@ -204,7 +204,7 @@ describe("credits service", () => {
     await expect(
       deductCredits({
         organizationId: "org_1",
-        product: "kuanlan",
+        product: "para",
         amount: 25,
         description: "Agent run",
         relatedId: "run_1",

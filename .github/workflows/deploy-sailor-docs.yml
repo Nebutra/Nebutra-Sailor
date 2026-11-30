@@ -255,7 +255,6 @@ jobs:
 
           # Informational only, against the CURRENT public path (still Fly until
           # DOCS_UPSTREAM_ORIGIN is switched to this deploy) — never gates the job.
-          for url in "https://nebutra.com/docs" "https://pebble.nebutra.com/docs"; do
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -L "$url" || echo 000)
-            echo "$url → $code (informational, current public origin)"
-          done
+          url="https://nebutra.com/docs"
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -L "$url" || echo 000)
+          echo "$url → $code (informational, current public origin)"

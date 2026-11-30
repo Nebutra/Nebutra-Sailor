@@ -24,16 +24,6 @@ const at = (id: string) => `${id}.${brand.domains.landing}`;
 
 export const PRODUCTS: readonly Product[] = [
   {
-    id: "kuanlan",
-    name: "Kuanlan 观澜",
-    line: "观你所见，澜起于心。",
-    what: "An AI studio for images, wardrobe and moments.",
-    whatZh: "图像、穿搭与瞬间的 AI 工作室。",
-    category: "Creative",
-    href: `https://${at("kuanlan")}`,
-    domain: at("kuanlan"),
-  },
-  {
     id: "router",
     name: "Router",
     line: "Match every need with the right AI.",

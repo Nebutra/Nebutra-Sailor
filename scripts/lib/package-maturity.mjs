@@ -27,14 +27,7 @@ const CORE_APP_DIRS = new Set([
   "backends/gateway",
 ]);
 
-const LABS_APP_DIRS = new Set([
-  "apps/design",
-  "apps/forge",
-  "apps/kuanlan",
-  "apps/pebble",
-  "apps/router",
-  "apps/sleptons",
-]);
+const LABS_APP_DIRS = new Set(["apps/design", "apps/forge", "apps/router", "apps/sleptons"]);
 
 const LABS_PACKAGE_NAMES = new Set([
   "@nebutra/3d-pipeline",

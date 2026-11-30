@@ -50,9 +50,6 @@ jobs:
           - app: admin
             fly_app: nebutra-admin
             host: admin
-          - app: carina
-            fly_app: nebutra-carina
-            host: carina
           - app: gateway
             fly_app: nebutra-gateway
             host: origin

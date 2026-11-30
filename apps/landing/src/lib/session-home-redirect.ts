@@ -1,6 +1,6 @@
 /**
  * Marketing `/` used to launch signed-in visitors into the dashboard.
- * A leftover 301 from kuanlan.nebutra.com → nebutra.com/ then dumped
+ * A leftover 301 from a product subdomain onto nebutra.com/ then dumped
  * people into app.nebutra.com/integrations. Stay on the page they opened.
  */
 

@@ -4,13 +4,11 @@ name: Ops — Cloud VM reclaim
 #
 # The box runs a 20 GB root at 95%. The deploy's own pre-flight cleanup prunes
 # releases of the apps it is deploying, which is the right scope for a deploy
-# and the wrong scope for the three things actually holding the space:
+# and the wrong scope for orphaned directories holdover from deleted apps:
 #
 #   design-docs   631 MB  the app was merged into apps/design and deleted from
 #                         the repo, so no deploy will ever touch its directory
 #                         again — it is unreachable by the normal cleanup.
-#   carina        4 extra releases; every other app holds 1. PRUNE_APPS only
-#                 lists apps being deployed, and carina is deployed elsewhere.
 #
 # Docker is NOT touched. The 813 MB looked reclaimable until the inventory came
 # back: pgvector and redis have been Up and healthy for three months and are
@@ -90,7 +88,7 @@ jobs:
             say
             say '── design-docs (app deleted from the repo, orphaned on the host)'
             # It listens on 127.0.0.1:3004 and appears in no nginx upstream —
-            # admin, auth, design, forge, pebble and router are all proxied,
+            # admin, auth, design, forge and router are all proxied,
             # design-docs is not. Nothing can reach it. `design` on 3109 is the
             # app that replaced it. So the pm2 entry is not evidence of use, and
             # stopping it is part of the removal rather than a reason to skip.
@@ -112,30 +110,9 @@ jobs:
             fi
 
             say
-            say '── carina: keep the newest release, drop the rest'
-            CR=\"\$DEPLOY_ROOT/carina/releases\"
-            if [ -d \"\$CR\" ]; then
-              CURRENT=\$(readlink -f \"\$DEPLOY_ROOT/carina/current\" 2>/dev/null || echo '')
-              say \"    current -> \${CURRENT:-<none>}\"
-              # Newest first; keep 1. Never touch whatever 'current' points at,
-              # even if mtime ordering disagrees — the symlink is the truth
-              # about what is being served.
-              EXTRA=\$(ls -1dt \"\$CR\"/*/ 2>/dev/null | tail -n +2)
-              if [ -z \"\$EXTRA\" ]; then say '    nothing to drop'; fi
-              for d in \$EXTRA; do
-                d=\${d%/}
-                if [ \"\$(readlink -f \"\$d\")\" = \"\$CURRENT\" ]; then say \"    SKIP (live): \$d\"; continue; fi
-                say \"    \$(du -xsh \"\$d\" 2>/dev/null | cut -f1)  \$d\"
-                do_rm \"\$d\"
-              done
-            else
-              say '    no carina releases dir'
-            fi
-
-            say
             say '── docker (left alone, deliberately)'
-            # Three containers are Up: pgvector/pgvector:pg16 and redis:7-alpine,
-            # both healthy for three months, plus carina-runtime. They are this
+            # Containers are Up: pgvector/pgvector:pg16 and redis:7-alpine,
+            # both healthy for three months. They are this
             # host's database and cache — the docker-proxy entries on 5432 and
             # 6379 are them.
             #

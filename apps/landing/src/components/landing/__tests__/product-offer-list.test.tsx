@@ -8,7 +8,7 @@ import { ProductOfferList } from "../product-offer-list";
 const offers: PublicOffer[] = [
   {
     id: "term",
-    product: "kuanlan",
+    product: "para",
     name: "Pro",
     account: "personal",
     kind: "membership",
@@ -17,7 +17,7 @@ const offers: PublicOffer[] = [
   },
   {
     id: "pack",
-    product: "kuanlan",
+    product: "para",
     name: "Credit pack",
     account: "personal",
     kind: "credits",
@@ -36,10 +36,10 @@ const offers: PublicOffer[] = [
 ];
 const products = [
   {
-    id: "kuanlan",
-    name: "Kuanlan",
-    href: "https://kuanlan.example.com",
-    domain: "kuanlan.example.com",
+    id: "para",
+    name: "Para",
+    href: "https://para.example.com",
+    domain: "para.example.com",
   },
 ];
 const t = createTranslator({ locale: "en", messages: en, namespace: "productPricing" });
@@ -62,7 +62,7 @@ describe("public product pricing", () => {
     ])
       expect(html).toContain(text);
     expect(html).not.toContain("29.00");
-    expect(html).toContain('href="https://kuanlan.example.com"');
+    expect(html).toContain('href="https://para.example.com"');
     for (const offer of offers) expect(html).toContain(`data-offer-id="${offer.id}"`);
   });
   it("does not invent unlisted currencies, prices or expiry for a balance", () => {
@@ -95,7 +95,7 @@ describe("public product pricing", () => {
     );
     expect(html).toContain('alt="A shelf of models"');
     expect(html).toContain("/images/product/router-shelf.avif");
-    expect(html).toContain("kuanlan.example.com");
+    expect(html).toContain("para.example.com");
   });
   it("serves a phone-width crop through media-gated sources", () => {
     const html = renderToStaticMarkup(

@@ -8,7 +8,6 @@
 //   $DEPLOY_ROOT/idp/current/apps/idp/server.js                  (Next standalone)
 //   $DEPLOY_ROOT/auth/current/apps/auth/server.js                (Next standalone login center)
 //   $DEPLOY_ROOT/design-docs/current/apps/design-docs/server.js  (Next standalone)
-//   $DEPLOY_ROOT/pebble/current/apps/pebble/server.js            (Next standalone brand front)
 //   $DEPLOY_ROOT/sailor-docs/current/apps/sailor-docs/server.js  (Next standalone)
 //   $DEPLOY_ROOT/router/current/apps/router/server.js            (Next standalone)
 //   $DEPLOY_ROOT/forge/current/apps/forge/server.js              (Next standalone)
@@ -73,25 +72,6 @@ module.exports = {
       listen_timeout: 10000,
     },
     {
-      // Pebble brand front — marketing / download / whats-new feeds.
-      // Fronted by nginx conf.d/pebble.nebutra.com.conf (A → ECS, CF proxied).
-      name: "pebble",
-      cwd: "/var/www/nebutra/pebble/current",
-      script: "apps/pebble/server.js",
-      env: {
-        NODE_ENV: "production",
-        PORT: 3017,
-        HOSTNAME: "127.0.0.1",
-      },
-      max_memory_restart: "300M",
-      instances: 1,
-      exec_mode: "fork",
-      autorestart: true,
-      max_restarts: 10,
-      kill_timeout: 8000,
-      listen_timeout: 10000,
-    },
-    {
       name: "sailor-docs",
       cwd: "/var/www/nebutra/sailor-docs/current",
       script: "apps/sailor-docs/server.js",
@@ -148,35 +128,11 @@ module.exports = {
       listen_timeout: 10000,
     },
     {
-      // Carina Track-B kernel — same host as api-gateway (local-first co-deploy).
-      // Install binaries: infra/ops/scripts/install-carina-daemon.sh
-      //   (carina-daemon + carina-kernel-service; docker fallback when glibc is old)
-      // Socket: /var/carina/run/daemon.sock → CARINA_DAEMON_SOCK on api-gateway.
-      name: "carina-daemon",
-      cwd: "/var/carina",
-      script: "/var/carina/bin/carina-daemon",
-      args: "-socket /var/carina/run/daemon.sock -state /var/carina/state -kernel /var/carina/bin/carina-kernel-service -tools /var/carina/bin -approval-mode always-approve",
-      interpreter: "none",
-      env: {
-        HOME: "/var/carina/home",
-        CARINA_HOME: "/var/carina",
-        CARINA_KERNEL_BIN: "/var/carina/bin/carina-kernel-service",
-      },
-      max_memory_restart: "512M",
-      instances: 1,
-      exec_mode: "fork",
-      autorestart: true,
-      max_restarts: 20,
-      kill_timeout: 8000,
-      listen_timeout: 15000,
-    },
-    {
       name: "api-gateway",
       // start.sh sources /var/www/nebutra/api/.env then `exec node dist/node.js`.
       // Plain `node dist/node.js` from PM2 does not load that env file, so DB/cache
       // probes fail (DATABASE_URL missing or mis-parsed). Packaging still strips
       // the tsx emergency loader — start.sh must stay on node, never tsx.
-      // Carina co-deploy defaults (override via /var/www/nebutra/api/.env).
       cwd: "/var/www/nebutra/api",
       script: "start.sh",
       interpreter: "bash",
@@ -184,9 +140,6 @@ module.exports = {
         NODE_ENV: "production",
         PORT: 3002,
         HOSTNAME: "127.0.0.1",
-        CARINA_CODEPLOY: "1",
-        CARINA_DAEMON_SOCK: "/var/carina/run/daemon.sock",
-        CARINA_WORKSPACE_ROOT: "/var/carina/ws",
       },
       // Gateway imports Prisma, provider SDKs, workers, and Hono route graphs
       // at startup. The real VM process settles near the old 300M limit,
@@ -213,26 +166,6 @@ module.exports = {
         ENV_FILE: "/var/www/nebutra/router/.env",
       },
       max_memory_restart: "450M",
-      instances: 1,
-      exec_mode: "fork",
-      autorestart: true,
-      max_restarts: 10,
-      kill_timeout: 8000,
-      listen_timeout: 10000,
-    },
-    {
-      name: "kuanlan",
-      cwd: "/var/www/nebutra/kuanlan/current",
-      script: "/var/www/nebutra/node-with-env.sh",
-      interpreter: "bash",
-      args: "apps/kuanlan/server.js",
-      env: {
-        NODE_ENV: "production",
-        PORT: 3120,
-        HOSTNAME: "127.0.0.1",
-        ENV_FILE: "/var/www/nebutra/kuanlan/.env",
-      },
-      max_memory_restart: "500M",
       instances: 1,
       exec_mode: "fork",
       autorestart: true,

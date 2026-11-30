@@ -119,7 +119,6 @@ Two ways in, decided by where the code runs:
 | `apps/sleptons` | **PlanetScale** (shared platform schema) | `@nebutra/db` `getSystemDb`; tables `sleptons_*` live IN the platform schema — no own schema |
 | `apps/idp`, `apps/landing`, `backends/python/ai` | **PlanetScale** | `@nebutra/db` / asyncpg; `DATABASE_URL` injected by the deploy env |
 | `backends/gateway` | **none** | The deployed entry is `wrangler.edge.toml`, which carries no Hyperdrive binding on purpose: it forwards every authenticated decision to the origin so it holds nothing worth stealing. `wrangler.toml` documents the full gateway and is not deployed |
-| `apps/kuanlan` | **none** | R2 only. Not an oversight to correct casually — see [the productization roadmap](../../../docs/plans/2026-09-03-kuanlan-productization-roadmap.md) |
 
 Every tenant transaction issues `SET LOCAL ROLE` with `APP_DB_ROLE` (`app_user`).
 If that role is unset or wrong the SET fails and the query runs as whatever the

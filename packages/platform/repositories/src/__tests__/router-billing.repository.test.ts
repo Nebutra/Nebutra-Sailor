@@ -43,7 +43,7 @@ describe("RouterBillingRepository (real Prisma over PGlite)", () => {
     await prisma.$executeRawUnsafe(
       `INSERT INTO credit_balances (id, tenant_id, product, balance) VALUES
          ('cb_1', '${TENANT}', 'router', 1.0000), ('cb_2', '${OTHER}', 'router', 50.0000),
-         ('cb_3', '${TENANT}', 'kuanlan', 900.0000)`,
+         ('cb_3', '${TENANT}', 'para', 900.0000)`,
     );
     await prisma.$executeRawUnsafe(
       `INSERT INTO api_keys (id, name, key_hash, key_prefix, tenant_id)
@@ -60,7 +60,7 @@ describe("RouterBillingRepository (real Prisma over PGlite)", () => {
   describe("getBalance", () => {
     it("reads the named product's balance fresh and never another product's", async () => {
       await expect(repository.getBalance(TENANT)).resolves.toEqual({ balance: 1, currency: "USD" });
-      await expect(repository.getBalance(TENANT, "kuanlan")).resolves.toEqual({
+      await expect(repository.getBalance(TENANT, "para")).resolves.toEqual({
         balance: 900,
         currency: "USD",
       });
@@ -82,15 +82,15 @@ describe("RouterBillingRepository (real Prisma over PGlite)", () => {
   }
 
   it("holds money from the Router balance only, never another product's", async () => {
-    // The tenant has $1 on Router and 900 on Kuanlan: a $5 hold must fail
-    // rather than reach into Kuanlan's balance.
+    // The tenant has $1 on Router and 900 on Para: a $5 hold must fail
+    // rather than reach into Para's balance.
     await expect(
       repository.reserve({ requestId: "req_other_product", tenantId: TENANT, amount: 5 }),
     ).resolves.toBe(false);
-    const kuanlan = await database.prisma.creditBalance.findUnique({
-      where: { tenantId_product: { tenantId: TENANT, product: "kuanlan" } },
+    const para = await database.prisma.creditBalance.findUnique({
+      where: { tenantId_product: { tenantId: TENANT, product: "para" } },
     });
-    expect(Number(kuanlan?.balance)).toBe(900);
+    expect(Number(para?.balance)).toBe(900);
   });
 
   describe("findPrice", () => {

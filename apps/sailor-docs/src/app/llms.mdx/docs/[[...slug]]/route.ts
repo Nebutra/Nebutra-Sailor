@@ -45,12 +45,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug?: 
  * writes its static output as a literal file named after the slug (unlike an
  * HTML page, which always gets an `index.html` inside a directory). A
  * section that has both an index page AND child pages — `content/docs/en/
- * pebble/index.mdx` alongside `content/docs/en/pebble/mobile.mdx` — needs a
- * file at `pebble` AND a directory at `pebble/` for its children, which
+ * getting-started/index.mdx` alongside `content/docs/en/getting-started/quickstart.mdx` — needs a
+ * file at `getting-started` AND a directory at `getting-started/` for its children, which
  * collides (`EISDIR`) and fails the whole export. Skipping the index-only
  * param for those sections is the narrow fix: the section's own rendered
- * HTML page (`/pebble`) is unaffected — only its raw-markdown mirror at
- * `/llms.mdx/docs/pebble` is dropped, in favor of every child page's mirror
+ * HTML page (`/getting-started`) is unaffected — only its raw-markdown mirror at
+ * `/llms.mdx/docs/getting-started` is dropped, in favor of every child page's mirror
  * still working.
  */
 function withoutIndexCollisions<T extends { slug?: string[]; lang?: string }>(params: T[]): T[] {

@@ -11,8 +11,8 @@ export const projects: Project[] = [
   },
   { id: "bamboo", name: "竹林问剑", updatedAt: "2026-09-06T21:10:00Z", coverAssetId: "a007" },
   {
-    id: "kuanlan-launch",
-    name: "观澜发布片",
+    id: "brand-launch",
+    name: "品牌发布片",
     updatedAt: "2026-09-05T09:00:00Z",
     coverAssetId: "a004",
   },
@@ -26,8 +26,8 @@ export const workspaces: Workspace[] = [
   { id: "ep02", projectId: "last-animal", name: "第二集", documentId: "doc-ep02" },
   { id: "trailer", projectId: "last-animal", name: "预告片", documentId: "doc-trailer" },
   { id: "poster", projectId: "last-animal", name: "海报", documentId: "doc-poster" },
-  { id: "hero", projectId: "kuanlan-launch", name: "主片", documentId: "doc-hero" },
-  { id: "stills", projectId: "kuanlan-launch", name: "剧照", documentId: "doc-stills" },
+  { id: "hero", projectId: "brand-launch", name: "主片", documentId: "doc-hero" },
+  { id: "stills", projectId: "brand-launch", name: "剧照", documentId: "doc-stills" },
   { id: "bamboo-1", projectId: "bamboo", name: "分镜", documentId: "doc-bamboo-1" },
   { id: "neon-1", projectId: "neon-rain", name: "街景", documentId: "doc-neon-1" },
   { id: "cut-a", projectId: "studio-reel", name: "粗剪 A", documentId: "doc-cut-a" },
@@ -104,9 +104,9 @@ export const assets: Asset[] = [
   made("a007", "video", "竹林光束", "16:9", "bamboo", "bamboo-1", "2026-09-06T21:00:00Z"),
   made("a008", "image", "沙丘远行", "1:1", "bamboo", "bamboo-1", "2026-09-06T20:40:00Z"),
   made("a009", "image", "雨夜红伞", "9:16", "neon-rain", "neon-1", "2026-09-02T12:20:00Z"),
-  made("a010", "video", "雪山航拍", "16:9", "kuanlan-launch", "hero", "2026-09-05T08:50:00Z"),
+  made("a010", "video", "雪山航拍", "16:9", "brand-launch", "hero", "2026-09-05T08:50:00Z"),
   made("a011", "image", "灯笼长街", "4:3", "neon-rain", "neon-1", "2026-09-02T12:00:00Z"),
-  made("a012", "video", "极光延时", "16:9", "kuanlan-launch", "stills", "2026-09-04T22:15:00Z"),
+  made("a012", "video", "极光延时", "16:9", "brand-launch", "stills", "2026-09-04T22:15:00Z"),
 ];
 
 export const subjects: Subject[] = [

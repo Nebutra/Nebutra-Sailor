@@ -116,15 +116,12 @@ const INSTANCE_DIRECTORIES = [
 /** Workflows hard-wired to Nebutra hosts, Fly apps, the ECS IP or the Vercel team. */
 const NEBUTRA_ONLY_WORKFLOWS = [
   "bootstrap-forge-dns-leak.yml",
-  "carina-upstream-sync.yml",
   "deploy-auth-cloudflare.yml",
   "deploy-ecs.yml",
   "deploy-fly-gateway.yml",
   "deploy-fly.yml",
   "deploy-gateway.yml",
   "deploy-kcq-fly.yml",
-  "deploy-kuanlan-nginx.yml",
-  "deploy-kuanlan-vercel.yml",
   "issue-fly-certs.yml",
   "ops-cloudflare-whoami.yml",
   "ops-sync-auth-vercel-db.yml",
@@ -132,7 +129,6 @@ const NEBUTRA_ONLY_WORKFLOWS = [
   "ops-vm-triage.yml",
   "point-design-dns.yml",
   "point-forge-dns.yml",
-  "point-kuanlan-dns.yml",
   "point-leak-dns.yml",
   "point-open-dns.yml",
   "point-status-dns.yml",
@@ -142,12 +138,10 @@ const NEBUTRA_ONLY_WORKFLOWS = [
 
 /**
  * Name patterns that mark a workflow as Nebutra-instance work even when it
- * carries no forbidden literal (ops-kuanlan-r2-uploads.yml shipped to the
- * mirror on 2026-09-02 that way). Anything matching must be listed in
+ * carries no forbidden literal. Anything matching must be listed in
  * .templateignore. A generic kit gets a generic name; instance work says so.
  */
-const INSTANCE_WORKFLOW_NAME_PATTERN =
-  /^(ops-|point-|bootstrap-|deploy-kuanlan|deploy-carina)|kcq|kuanlan|carina|forge|pebble|new-api|dns-leak/;
+const INSTANCE_WORKFLOW_NAME_PATTERN = /^(ops-|point-|bootstrap-)|kcq|forge|new-api|dns-leak/;
 
 /** Secret-free workflows a scaffolded project should keep. */
 const GENERIC_WORKFLOWS = [
@@ -486,13 +480,10 @@ describe("template boundary — the built template", () => {
     ).toEqual([]);
   });
 
-  it("ships no Fly manifest bound to Nebutra's org, nor the carina / dns-leak build files", () => {
-    const leaked = [
-      ...nebutraFlyManifests(),
-      "infra/fly/Dockerfile.carina",
-      "infra/fly/Dockerfile.dns-leak",
-      "infra/fly/carina.nginx.conf",
-    ].filter((p) => existsSync(join(out, p)));
+  it("ships no Fly manifest bound to Nebutra's org, nor the dns-leak build files", () => {
+    const leaked = [...nebutraFlyManifests(), "infra/fly/Dockerfile.dns-leak"].filter((p) =>
+      existsSync(join(out, p)),
+    );
     expect(leaked, `Nebutra Fly files in the built template: ${leaked.join(", ")}`).toEqual([]);
   });
 });

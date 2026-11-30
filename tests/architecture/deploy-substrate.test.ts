@@ -323,7 +323,7 @@ describe("Deploy substrate governance", () => {
     const certs = readFileSync(resolve(WORKFLOWS, "issue-fly-certs.yml"), "utf-8");
     expect(certs).toContain("flyctl certs add");
     expect(certs).toContain("nebutra-forge");
-    for (const app of ["forge", "router", "web", "pebble", "design", "auth"]) {
+    for (const app of ["forge", "router", "web", "design", "auth"]) {
       const toml = readFileSync(resolve(process.cwd(), "infra/fly", `${app}.toml`), "utf-8");
       expect(toml, app).toContain('primary_region = "sin"');
       expect(toml, app).toContain('HOSTNAME = "0.0.0.0"');

@@ -8,7 +8,6 @@ import { SELF_FRAMED_SOURCES, SELF_FRAMING_SOURCES } from "./src/lib/security/fr
 
 const cdnOrigin = getBrandOrigin("cdn");
 const apiOrigin = (process.env.NEXT_PUBLIC_API_URL ?? getBrandOrigin("api")).replace(/\/$/, "");
-const pebbleOrigin = getBrandOrigin("pebble");
 const landingHost = new URL(getBrandOrigin("landing")).host;
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
@@ -196,23 +195,11 @@ const nextConfig: NextConfig = {
   },
 
   /**
-   * The Pebble brand front lives on its own host; `/pebble` was a section of
-   * this site before the split. www canonicalises onto the apex so the two
-   * names do not serve the same page. Both moved here from vercel.json when
-   * the site left Vercel.
+   * www canonicalises onto the apex so the two names do not serve the same
+   * page. Moved here from vercel.json when the site left Vercel.
    */
   async redirects() {
     return [
-      {
-        source: "/pebble",
-        destination: pebbleOrigin,
-        permanent: true,
-      },
-      {
-        source: "/pebble/:path*",
-        destination: `${pebbleOrigin}/:path*`,
-        permanent: true,
-      },
       {
         source: "/:path*",
         has: [{ type: "host", value: `www.${landingHost}` }],

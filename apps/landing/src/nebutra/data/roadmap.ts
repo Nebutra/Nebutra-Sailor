@@ -108,7 +108,6 @@ export interface Landed {
 /** Oldest first: the timeline reads down, from what landed to what comes next. */
 export const LANDED = [
   { id: "open", month: "2026-08", serves: "l4", prs: [450] },
-  { id: "kuanlan", month: "2026-09", serves: "l6", prs: [469, 523, 533] },
   { id: "router", month: "2026-09", serves: "l4", prs: [545, 552] },
   { id: "tokens", month: "2026-09", serves: "l8", prs: [629, 634] },
   { id: "database", month: "2026-09", serves: "l3", prs: [640] },

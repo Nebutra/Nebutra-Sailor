@@ -511,9 +511,9 @@ const BARE_TOKEN_SET = new Set(BARE_TOKENS);
  * Names the file itself declares as something other than a channel triple.
  *
  * The global set is read from the shared token sheet, but a file that never
- * imports it can own the same name with a different representation — apps/pebble
- * declared `--border: rgba(45, 48, 51, 0.1)` in its own :root and got nine
- * reports for borders that paint correctly. A name-only match cannot tell those
+ * imports it can own the same name with a different representation — a standalone
+ * stylesheet declaring `--border: rgba(45, 48, 51, 0.1)` in its own :root would
+ * otherwise get reports for borders that paint correctly. A name-only match cannot tell those
  * apart, so resolve the declaration that is actually in scope: if this file
  * declares the token and the value is not a bare triple, the global entry does
  * not apply here.

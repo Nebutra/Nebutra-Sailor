@@ -60,21 +60,6 @@ export {
 // PaymentOrder
 export type { CreatePaymentOrderData } from "./payment-order.repository";
 export { PaymentOrderRepository } from "./payment-order.repository";
-export type {
-  OpenTicketData,
-  RecordFeedbackData,
-  StoreTicketData,
-} from "./pebble-support.repository";
-// Pebble support intake (diagnostics + feedback) — not tenant-scoped
-export {
-  DIAGNOSTIC_MAX_BYTES,
-  DIAGNOSTIC_RETENTION_DAYS,
-  getPebbleDiagnosticTicketRepository,
-  getPebbleFeedbackRepository,
-  PebbleDiagnosticTicketRepository,
-  PebbleFeedbackRepository,
-  retentionExpiryFrom,
-} from "./pebble-support.repository";
 // User
 export { PersonalTenantRepository } from "./personal-tenant.repository";
 // Platform staff

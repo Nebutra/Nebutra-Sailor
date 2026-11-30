@@ -138,40 +138,7 @@ try:
 except urllib.error.HTTPError:
     pass
 
-token_payload = req(
-    "POST",
-    "/api/token/",
-    {"name": "kuanlan", "remain_quota": -1, "unlimited_quota": True},
-    token,
-)
-user_token = (
-    (token_payload.get("data") or {}).get("key")
-    or (token_payload.get("data") or {}).get("token")
-    or ""
-)
-if not user_token:
-    raise SystemExit("no user token")
-
-env_path = f"{root}/kuanlan/.env"
-lines = []
-try:
-    with open(env_path, encoding="utf-8") as handle:
-        lines = handle.readlines()
-except FileNotFoundError:
-    pass
-written = False
-out = []
-for line in lines:
-    if line.startswith("ROUTER_API_KEY="):
-        out.append(f"ROUTER_API_KEY={user_token}\n")
-        written = True
-    else:
-        out.append(line)
-if not written:
-    out.append(f"ROUTER_API_KEY={user_token}\n")
-with open(env_path, "w", encoding="utf-8") as handle:
-    handle.writelines(out)
-print("seeded kuanlan ROUTER_API_KEY from New-API user token")
+print("seeded 302-image2 channel in New-API")
 PY
 seed_status=$?
 set -e
@@ -181,6 +148,5 @@ fi
 
 if command -v pm2 >/dev/null 2>&1; then
   pm2 reload router --update-env || pm2 restart router || true
-  pm2 reload kuanlan --update-env || pm2 restart kuanlan || true
 fi
 exit 0

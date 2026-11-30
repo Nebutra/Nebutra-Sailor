@@ -88,18 +88,16 @@ apps/web/src/lib/__tests__/audit-remediation.test.ts
 # Nebutra-owned apps (not reusable skeleton)
 # Community = Sleptons forum. tsekaluk-dev = personal site.
 # design-docs + docs-hub + studio are Nebutra-authored content systems.
-# Product lines (forge/router/pebble/design/admin/auth-center) ship
+# Product lines (forge/router/design/admin/auth-center) ship
 # only in the monorepo — customers get web + landing + idp + mail-preview.
 # ---------------------------------------------------------------------------
 apps/sleptons/
-apps/kuanlan/
 apps/tsekaluk-dev/
 apps/docs-hub/
 apps/studio/
 apps/docs/
 apps/forge/
 apps/router/
-apps/pebble/
 apps/design/
 apps/admin/
 apps/auth/
@@ -244,8 +242,6 @@ tests/load/
 # session. In a scaffold it would be red on every sync.
 .github/workflows/golden-e2e.yml
 # Product deploy targets + Nebutra DNS ops (secrets / account-bound)
-.github/workflows/deploy-carina-ecs.yml
-.github/workflows/deploy-carina-fly.yml
 .github/workflows/deploy-new-api-fly.yml
 .github/workflows/deploy-cliproxyapi-fly.yml
 .github/workflows/deploy-dns-leak-fly.yml
@@ -253,7 +249,6 @@ tests/load/
 .github/workflows/deploy-origin-ecs.yml
 .github/workflows/deploy-sailor-docs.yml
 .github/workflows/ops-auth-console-setup.yml
-.github/workflows/ops-configure-pebble-r2.yml
 .github/workflows/ops-db-inventory.yml
 .github/workflows/ops-service-secret-parity.yml
 infra/ops/scripts/check-service-secret-parity.sh
@@ -276,7 +271,6 @@ infra/nebutra-router/
 infra/platforms/
 
 # Product-only gateway routes (generic billing/auth/ai/webhooks stay)
-backends/gateway/src/routes/pebble/
 backends/gateway/src/routes/startup-os/
 backends/gateway/src/routes/agent-runtime/
 
@@ -317,18 +311,15 @@ docs/ops/nebutra/
 tests/architecture/nebutra/
 # Workflows hard-wired to Nebutra hosts, Fly apps, the ECS IP or the Vercel team
 .github/workflows/bootstrap-forge-dns-leak.yml
-.github/workflows/carina-upstream-sync.yml
 .github/workflows/deploy-auth-cloudflare.yml
 .github/workflows/deploy-fly-gateway.yml
 .github/workflows/deploy-fly.yml
 .github/workflows/deploy-acme.yml
 .github/workflows/deploy-redis-fly.yml
-.github/workflows/deploy-kuanlan-nginx.yml
 .github/workflows/issue-fly-certs.yml
 .github/workflows/ops-cloudflare-whoami.yml
 .github/workflows/ops-vm-reclaim.yml
 .github/workflows/ops-vm-triage.yml
-.github/workflows/ops-kuanlan-database-url.yml
 .github/workflows/ops-issue-router-key.yml
 .github/workflows/ops-db-role-check.yml
 .github/workflows/ops-db-role-grant.yml
@@ -337,22 +328,18 @@ tests/architecture/nebutra/
 .github/workflows/ops-email-dns.yml
 infra/ops/email/
 .github/workflows/ops-database-migrate.yml
-.github/workflows/ops-kuanlan-r2-uploads.yml
 .github/workflows/ops-origin-r2-uploads.yml
 .github/workflows/point-design-dns.yml
-.github/workflows/point-kuanlan-dns.yml
 .github/workflows/point-leak-dns.yml
 .github/workflows/point-open-dns.yml
 .github/workflows/point-status-dns.yml
 # Fly manifests: every `app = "nebutra-…"` names an app in Nebutra's Fly org.
 # Brand replacement does not rewrite Fly app names, so none is a template
-# default. The two Dockerfiles and the nginx conf exist only for carina /
-# dns-leak, whose deploy workflows are stripped above.
+# default.
 infra/fly/acme.toml
 infra/fly/admin.toml
 infra/fly/ai.toml
 infra/fly/auth.toml
-infra/fly/carina.toml
 infra/fly/cliproxyapi.toml
 infra/fly/design.toml
 infra/fly/dns-leak.toml
@@ -360,18 +347,14 @@ infra/fly/forge.toml
 infra/fly/gateway.toml
 infra/fly/idp.toml
 infra/fly/inngest.toml
-infra/fly/kuanlan.toml
 infra/fly/landing.toml
 infra/fly/new-api.toml
 infra/fly/para.toml
-infra/fly/pebble.toml
 infra/fly/redis.toml
 infra/fly/router.toml
 infra/fly/sailor-docs.toml
 infra/fly/web.toml
-infra/fly/Dockerfile.carina
 infra/fly/Dockerfile.dns-leak
-infra/fly/carina.nginx.conf
 infra/fly/Dockerfile.redis
 infra/fly/redis-start.sh
 # Dormant deploy kits — not part of the default topology (ADR 2026-06-04);
@@ -383,11 +366,7 @@ infra/iac/railway/
 infra/ops/scripts/point-*
 infra/ops/scripts/bootstrap-inngest.sh
 infra/ops/scripts/verify-inngest-sync.sh
-infra/ops/scripts/install-kuanlan-nginx-vhost.sh
 infra/ops/scripts/install-router-v1-nginx.sh
-infra/ops/scripts/seed-kuanlan-router-key.sh
-infra/ops/scripts/seed-kuanlan-router-key.remote.py
-infra/ops/scripts/deploy-carina-docs-ecs.sh
 # Nebutra-instance access script (Cloudflare Access team id baked in)
 scripts/provision-admin-access.ts
 # Source-repo-only guards: they read paths stripped above (Fly manifests,

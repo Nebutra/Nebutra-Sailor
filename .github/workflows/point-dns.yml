@@ -9,7 +9,7 @@ name: Point DNS
 #   auth      cloudflare-worker (production) | ecs (China fallback)
 #   design, forge, router   ecs
 #   landing   fly            apex + www/status/open → nebutra-landing.fly.dev
-#   carina, open, pebble, status   fly   proxied CNAME → <app>.fly.dev
+#   open, status            fly   proxied CNAME → <app>.fly.dev
 #                            (open/status are landing host aliases; fly certs add first)
 #   www       apex           CNAME www → nebutra.com
 #   leak      authoritative  NS delegation + glue → ECS authoritative forge-dns-leak (DNS-only,
@@ -27,13 +27,11 @@ on:
         type: choice
         options:
           - auth
-          - carina
           - design
           - forge
           - landing
           - leak
           - open
-          - pebble
           - router
           - status
           - www
@@ -78,9 +76,7 @@ jobs:
             auth/cloudflare-worker) script=point-auth-dns-cloudflare-worker.sh ;;
             auth/ecs)               script=point-auth-dns-ecs.sh ;;
             landing/fly)            script=point-landing-dns-fly.sh; fly_app=nebutra-landing ;;
-            carina/fly)             script=point-fly-dns.sh; fly_app=nebutra-carina ;;
             open/fly)               script=point-fly-dns.sh; fly_app=nebutra-landing ;;
-            pebble/fly)             script=point-fly-dns.sh; fly_app=nebutra-pebble ;;
             status/fly)             script=point-fly-dns.sh; fly_app=nebutra-landing ;;
             design/ecs)             script=point-design-dns-ecs.sh ;;
             forge/ecs)              script=point-forge-dns-ecs.sh ;;
@@ -92,7 +88,7 @@ jobs:
                 auth) supported="cloudflare-worker ecs" ;;
                 design|forge|router) supported="ecs" ;;
                 landing) supported="fly" ;;
-                carina|open|pebble|status) supported="fly" ;;
+                open|status) supported="fly" ;;
                 www) supported="apex" ;;
                 leak) supported="authoritative" ;;
                 *) supported="(none)" ;;
@@ -181,22 +177,6 @@ jobs:
               done
               echo "::warning::health ok but google probe not pair_ok yet"
               exit 0
-              ;;
-            carina|pebble)
-              # Best-effort until the origin is attached (Fly cert + Machine).
-              for i in 1 2 3 4 5 6; do
-                code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "https://${DNS_HOST}.nebutra.com/" || echo 000)
-                echo "attempt $i ${DNS_HOST}=$code"
-                # 200 after deploy; 404/502 still prove DNS+TLS is live
-                if [ "$code" != "000" ] && [ "$code" != "000000" ]; then
-                  case "$code" in
-                    200|301|302|307|308|404|502|503) exit 0 ;;
-                  esac
-                fi
-                sleep 15
-              done
-              echo "${DNS_HOST} still unreachable after retries (DNS prop?)"
-              exit 1
               ;;
             design|open|status)
               # Must answer 200 and stay on its own host (no 301 to apex).

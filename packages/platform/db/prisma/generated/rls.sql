@@ -603,12 +603,6 @@ ALTER TABLE "public"."agent_rollout_lines" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "agent_rollout_lines_rls" ON "public"."agent_rollout_lines";
 CREATE POLICY "agent_rollout_lines_rls" ON "public"."agent_rollout_lines" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
 
--- PebbleDiagnosticTicket
-ALTER TABLE "public"."pebble_diagnostic_tickets" DISABLE ROW LEVEL SECURITY;
-
--- PebbleFeedback
-ALTER TABLE "public"."pebble_feedback" DISABLE ROW LEVEL SECURITY;
-
 -- DocsFeedback
 ALTER TABLE "public"."docs_feedback" ENABLE ROW LEVEL SECURITY;
 

@@ -9,7 +9,6 @@ import { describe, expect, it } from "vitest";
 describe("router nginx /v1 consume", () => {
   const conf = join(process.cwd(), "infra/runtime/nginx/conf.d/router.nebutra.com.conf");
   const install = join(process.cwd(), "infra/ops/scripts/install-router-v1-nginx.sh");
-  const seed = join(process.cwd(), "infra/ops/scripts/seed-kuanlan-router-key.sh");
 
   it("proxies /v1 to localhost New-API and leaves / on the router UI", () => {
     expect(existsSync(conf), conf).toBe(true);
@@ -29,14 +28,5 @@ describe("router nginx /v1 consume", () => {
     expect(body).toContain("router.nebutra.com.conf");
     expect(body).toContain("nebutra_new_api");
     expect(body).not.toMatch(/scp .*nginx\.conf/);
-  });
-
-  it("issues a New-API user token into kuanlan, not the 302 channel key", () => {
-    expect(existsSync(seed), seed).toBe(true);
-    const body = readFileSync(seed, "utf-8");
-    expect(body).toContain("ROUTER_API_KEY");
-    expect(body).toContain("seed-kuanlan-router-key.remote.py");
-    expect(body).not.toContain("IMAGE2_API_KEY=");
-    expect(body).not.toMatch(/echo "\$CHANNEL_302_KEY"/);
   });
 });

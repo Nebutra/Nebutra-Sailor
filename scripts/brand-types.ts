@@ -226,8 +226,8 @@ export interface BrandConfig {
     sso: string;
     /**
      * No `docs` host. Documentation is a path on the product it documents —
-     * nebutra.com/docs, pebble.nebutra.com/docs, carina.nebutra.com/docs —
-     * rather than one shared subdomain serving everyone's docs under prefixes.
+     * nebutra.com/docs, <product>.nebutra.com/docs — rather than one shared
+     * subdomain serving everyone's docs under prefixes.
      *
      * The old shape had a product's docs living at docs.<domain>/<product>/*
      * while <product>.<domain>/docs/* redirected to them, so a product's own
@@ -264,22 +264,6 @@ export interface BrandConfig {
      * one the edge actually fetches from.
      */
     origin: string;
-    /**
-     * Pebble brand front (landing / download / docs redirect). Backends stay on
-     * the platform hosts — feedback + diagnostics live under `api` at
-     * `/pebble/v1/*`, status under `status`. See docs/DOMAINS.md.
-     */
-    pebble: string;
-    /**
-     * Carina product docs (Astro + Starlight in Nebutra/carina `apps/docs`).
-     * Local-first runtime — no `api.carina.*` origin. See docs/DOMAINS.md.
-     */
-    carina: string;
-    /**
-     * KUANLAN 观澜 product origin. Auth RP; stills on `cdn`. Consume goes
-     * through `router`. Production is Fly Singapore, not the app workspace.
-     */
-    kuanlan: string;
     /**
      * KCQ (KLineChartQuant) product origin: `/app` workbench plus the indexed
      * `/home` and `/benchmark` pages. Auth RP; one Fly Singapore Machine.
@@ -385,9 +369,6 @@ export const DEFAULT_BRAND: BrandConfig = {
     open: "open.nebutra.com",
     admin: "admin.nebutra.com",
     analytics: "analytics.nebutra.com",
-    pebble: "pebble.nebutra.com",
-    carina: "carina.nebutra.com",
-    kuanlan: "kuanlan.nebutra.com",
     kcq: "kcq.nebutra.com",
     origin: "origin.nebutra.com",
   },

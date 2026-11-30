@@ -44,7 +44,7 @@ export interface AmountRange {
 /**
  * Whose account an offer is bought for — which tenant's balance it feeds.
  *
- * - `personal`: the buyer's own account. Consumer products (Kuanlan, like 剪映).
+ * - `personal`: the buyer's own account. Consumer products (individual packs, like 剪映).
  * - `organization`: the active organization; buying needs billing rights there.
  * - `workspace`: the active organization when there is one, else the buyer's
  *   own account. Router's rule: an API key belongs to whichever is active.

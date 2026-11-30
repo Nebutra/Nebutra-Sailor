@@ -76,12 +76,12 @@ export function missingPublicUrlMessage(name: string): string {
  *
  * There is no `docs` entry in `brand.domains` — deliberately. A single docs
  * subdomain meant a product's own host was never where its documentation
- * lived: pebble's docs sat at docs.<domain>/pebble/* while
- * pebble.<domain>/docs/* redirected to them. One value cannot express "each
+ * lived: a product's docs sat at docs.<domain>/<product>/* while
+ * <product>.<domain>/docs/* redirected to them. One value cannot express "each
  * product serves its own", so the key is gone and the path is derived.
  *
  * Defaults to the marketing site, which carries the product docs. Pass a
- * service to get that product's: getDocsUrl("pebble") → https://pebble.…/docs.
+ * service to get that product's: getDocsUrl("kcq") → https://kcq.…/docs.
  */
 export function getDocsUrl(service: BrandService = "landing", path = ""): string {
   const suffix = path.replace(/^\/+/, "");
@@ -178,8 +178,6 @@ export function getBrandPublicUrls() {
     studioUrl: getBrandOrigin("studio"),
     cdnUrl: getBrandOrigin("cdn"),
     analyticsUrl: getBrandOrigin("analytics"),
-    pebbleUrl: getBrandOrigin("pebble"),
-    carinaUrl: getBrandOrigin("carina"),
     cookieDomain: getBrandCookieDomain(),
   } as const;
 }
