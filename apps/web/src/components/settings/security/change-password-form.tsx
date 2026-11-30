@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { SettingsSection, SettingsSectionFooter } from "@nebutra/ui/layout";
 import {
   Button,
+  Checkbox,
   Form,
   FormControl,
   FormField,
@@ -254,19 +255,20 @@ export function ChangePasswordForm({
             )}
           />
 
-          <label
-            className="flex items-center gap-2 text-sm text-muted-foreground"
-            htmlFor="change-password-revoke"
-          >
-            <input
-              data-allow-native
-              className="size-4 rounded border-border text-primary"
-              id="change-password-revoke"
-              type="checkbox"
-              {...form.register("revokeOtherSessions")}
-            />
-            {t("revokeOtherSessions")}
-          </label>
+          <FormField
+            control={form.control}
+            name="revokeOtherSessions"
+            render={({ field }) => (
+              <Checkbox
+                id="change-password-revoke"
+                checked={Boolean(field.value)}
+                onCheckedChange={(checked) => field.onChange(checked)}
+                className="text-sm text-muted-foreground"
+              >
+                {t("revokeOtherSessions")}
+              </Checkbox>
+            )}
+          />
 
           {errorMessage && (
             <p className="text-sm text-destructive-strong" id={errorId} role="alert">

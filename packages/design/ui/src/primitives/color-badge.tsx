@@ -42,7 +42,7 @@ const colorBadgeVariants = {
 } as const;
 
 const colorBadgeSizes = {
-  sm: "text-[11px] h-5 px-1.5 tracking-[0.2px] gap-[3px]",
+  sm: "text-[11px] h-5 px-1.5 tracking-[0.2px] gap-1",
   md: "text-[12px] h-6 px-2.5 tracking-normal gap-1",
   lg: "text-[14px] h-8 px-3 tracking-normal gap-1.5",
 } as const;

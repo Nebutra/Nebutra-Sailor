@@ -11,7 +11,14 @@ import {
   Key,
   MagnifyingGlass,
 } from "@nebutra/icons";
-import { Input } from "@nebutra/ui/primitives";
+import { AppShell } from "@nebutra/ui/layout";
+import {
+  SidebarLogoPlate,
+  SidebarNav,
+  type SidebarNavItem,
+  type SidebarNavRenderLinkProps,
+} from "@nebutra/ui/patterns";
+import { Input, Tooltip, TooltipContent, TooltipTrigger } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -194,6 +201,27 @@ function MarketShell({ pathname, children }: { pathname: string; children: React
   );
 }
 
+function renderAdminLink({
+  href,
+  children,
+  className,
+  "aria-current": ariaCurrent,
+  "aria-label": ariaLabel,
+  onClick,
+}: SidebarNavRenderLinkProps) {
+  return (
+    <Link
+      href={href}
+      {...(className ? { className } : {})}
+      {...(ariaCurrent ? { "aria-current": ariaCurrent } : {})}
+      {...(ariaLabel ? { "aria-label": ariaLabel } : {})}
+      {...(onClick ? { onClick } : {})}
+    >
+      {children}
+    </Link>
+  );
+}
+
 function AdminShell({
   pathname,
   initialCollapsed,
@@ -207,79 +235,121 @@ function AdminShell({
   const tChrome = useTranslations("chrome");
   const [isCollapsed, setCollapsed] = useState(initialCollapsed);
 
+  const updateCollapsed = (next: boolean) => {
+    setCollapsed(next);
+    // biome-ignore lint/suspicious/noDocumentCookie: the width must be on the request, so the server can render it collapsed
+    document.cookie = `${SIDEBAR_COOKIE}=${next ? "1" : "0"}; path=/; max-age=31536000; samesite=lax`;
+  };
+
+  const navItems: SidebarNavItem[] = ADMIN_NAV.map(({ href, key, icon }) => ({
+    id: key,
+    label: t(key),
+    href,
+    icon,
+    isActive: pathname === href || pathname.startsWith(`${href}/`),
+  }));
+
+  const brandLink = (
+    <Link
+      href="/dashboard"
+      aria-label={isCollapsed ? t("title") : undefined}
+      className={cn(
+        "flex min-w-0 items-center gap-2 rounded-[var(--radius-md)] text-sidebar-foreground transition-colors duration-micro ease-out hover:bg-sidebar-accent/70",
+        isCollapsed ? "size-8 justify-center" : "h-8 w-full px-1.5",
+      )}
+    >
+      <SidebarLogoPlate logo={<BrandLogo variant="mark" className="size-4" />} name={t("title")} />
+      {isCollapsed ? null : (
+        <span className="min-w-0 truncate font-semibold text-sm">{t("title")}</span>
+      )}
+    </Link>
+  );
+
+  const sidebarHeader = isCollapsed ? (
+    <Tooltip>
+      <TooltipTrigger asChild>{brandLink}</TooltipTrigger>
+      <TooltipContent side="inline-end" sideOffset={8}>
+        {t("title")}
+      </TooltipContent>
+    </Tooltip>
+  ) : (
+    brandLink
+  );
+
+  const toggleLabel = isCollapsed ? tChrome("expandSidebar") : tChrome("collapseSidebar");
+  const sidebarFooter = (
+    <div className={cn("flex", isCollapsed ? "justify-center" : "justify-end")}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button
+            type="button"
+            onClick={() => updateCollapsed(!isCollapsed)}
+            aria-label={toggleLabel}
+            className="relative inline-flex size-8 items-center justify-center rounded-[var(--radius-md)] text-sidebar-foreground/70 transition-colors duration-micro ease-out after:absolute after:-inset-1 after:content-[''] hover:bg-sidebar-accent/70 hover:text-sidebar-foreground"
+          >
+            {isCollapsed ? (
+              <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+            ) : (
+              <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
+            )}
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side={isCollapsed ? "inline-end" : "top"} sideOffset={6}>
+          {toggleLabel}
+        </TooltipContent>
+      </Tooltip>
+    </div>
+  );
+
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-[var(--layer-nav)] border-b border-border bg-background/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-3 px-4 md:px-6">
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <BrandLogo variant="mark" className="h-6 w-6" />
-            <span className="text-sm font-semibold">{t("title")}</span>
+    <AppShell
+      surface="inset"
+      sidebarWidth={224}
+      collapsed={isCollapsed}
+      onCollapsedChange={updateCollapsed}
+      primaryNavLabel={t("title")}
+      collapseNavigationLabel={tChrome("collapseSidebar")}
+      openNavigationMenuLabel={tChrome("expandSidebar")}
+      contentClassName="p-0 sm:p-0 md:p-0 2xl:p-0"
+      header={
+        <>
+          <Link href="/dashboard" className="flex min-w-0 items-center gap-2 md:hidden">
+            <BrandLogo variant="mark" className="size-5 shrink-0" />
+            <span className="truncate font-semibold text-sm">{t("title")}</span>
           </Link>
-          <div className="ml-auto flex items-center gap-2 text-xs text-neutral-11 sm:gap-3">
+          <div className="ms-auto flex items-center gap-2 text-muted-foreground text-xs sm:gap-3">
             <LocaleSwitcher className="[&_button]:min-h-8 [&_button]:px-1.5 [&_button]:py-0.5 [&_button]:text-xs" />
             <ThemeToggle />
-            <Link href="/" className="hover:text-neutral-12">
+            <Link
+              href="/"
+              className="shrink-0 whitespace-nowrap transition-colors duration-micro ease-out hover:text-foreground"
+            >
               {t("backToMarket")}
             </Link>
-            <Link href="/use" className="hover:text-neutral-12">
+            <Link
+              href="/use"
+              className="shrink-0 whitespace-nowrap transition-colors duration-micro ease-out hover:text-foreground"
+            >
               {t("quickUse")}
             </Link>
           </div>
-        </div>
-      </header>
-      <div className="mx-auto flex w-full max-w-[1280px] flex-1">
-        <aside
-          className={cn(
-            "sticky hidden h-[calc(100vh-3.5rem)] top-14 shrink-0 border-r border-neutral-6 md:flex md:flex-col",
-            isCollapsed ? "w-12" : "w-[200px]",
-          )}
-        >
-          <nav className="flex flex-1 flex-col gap-0.5 p-2">
-            {ADMIN_NAV.map(({ href, key, icon: Icon }) => {
-              const label = t(key);
-              const active = pathname === href || pathname.startsWith(`${href}/`);
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  title={label}
-                  className={cn(
-                    "flex h-8 items-center rounded-lg text-sm font-medium",
-                    isCollapsed ? "justify-center" : "gap-2 px-2",
-                    active ? "bg-neutral-3 text-neutral-12" : "text-neutral-11 hover:bg-neutral-2",
-                  )}
-                >
-                  <Icon className="h-3.5 w-3.5" aria-hidden />
-                  {!isCollapsed ? label : null}
-                </Link>
-              );
-            })}
-          </nav>
-          <button
-            type="button"
-            className="m-2 flex h-8 items-center justify-center rounded-lg text-neutral-11 hover:bg-neutral-2"
-            onClick={() => {
-              setCollapsed((c) => {
-                const next = !c;
-                // biome-ignore lint/suspicious/noDocumentCookie: the width must be on the request, so the server can render it collapsed
-                document.cookie = `${SIDEBAR_COOKIE}=${next ? "1" : "0"}; path=/; max-age=31536000; samesite=lax`;
-                return next;
-              });
-            }}
-            aria-label={isCollapsed ? tChrome("expandSidebar") : tChrome("collapseSidebar")}
-          >
-            {isCollapsed ? (
-              <ChevronRight className="h-3.5 w-3.5" />
-            ) : (
-              <ChevronLeft className="h-3.5 w-3.5" />
-            )}
-          </button>
-        </aside>
-        <main id="main" className="min-w-0 flex-1">
-          {children}
-        </main>
+        </>
+      }
+      sidebar={
+        <SidebarNav
+          navLabel={t("title")}
+          sections={[{ id: "admin", items: navItems }]}
+          collapsed={isCollapsed}
+          header={sidebarHeader}
+          footer={sidebarFooter}
+          renderLink={renderAdminLink}
+        />
+      }
+    >
+      <div id="main" className="min-w-0">
+        {children}
       </div>
-    </div>
+    </AppShell>
   );
 }
 

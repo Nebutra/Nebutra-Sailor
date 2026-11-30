@@ -5,6 +5,7 @@ import {
   ThumbDown as ThumbsDown,
   ThumbUp as ThumbsUp,
 } from "@nebutra/icons";
+import { Textarea } from "@nebutra/ui/primitives";
 import { cva } from "class-variance-authority";
 import type { FeedbackBlockProps } from "fumadocs-core/mdx-plugins/remark-feedback-block";
 import { usePathname } from "next/navigation";
@@ -216,12 +217,14 @@ export function Feedback({
           </div>
         ) : (
           <form className="flex flex-col gap-3" onSubmit={submit}>
-            <textarea
+            <Textarea
+              ref={textareaRef}
               required
+              aria-label="Leave your feedback"
+              className="resize-none bg-fd-secondary text-fd-secondary-foreground placeholder:text-fd-muted-foreground"
+              placeholder="Leave your feedback..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="border rounded-lg bg-fd-secondary text-fd-secondary-foreground p-3 resize-none placeholder:text-fd-muted-foreground"
-              placeholder="Leave your feedback..."
               onKeyDown={(e) => {
                 if (!e.shiftKey && e.key === "Enter") {
                   submit(e);
@@ -375,12 +378,14 @@ export function FeedbackBlock({
           </div>
         ) : (
           <form className="flex flex-col gap-2" onSubmit={submit}>
-            <textarea
+            <Textarea
+              ref={textareaRef}
               required
+              aria-label="Leave your feedback"
+              className="resize-none bg-fd-secondary text-fd-secondary-foreground placeholder:text-fd-muted-foreground"
+              placeholder="Leave your feedback..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="border rounded-lg bg-fd-secondary text-fd-secondary-foreground p-3 resize-none placeholder:text-fd-muted-foreground"
-              placeholder="Leave your feedback..."
               onKeyDown={(e) => {
                 if (!e.shiftKey && e.key === "Enter") {
                   submit(e);

@@ -94,7 +94,12 @@ const starsLabel = computed(() =>
         />
       </nav>
       <div class="site-tools">
-        <a class="button button-quiet site-github" :href="facts.upstream" rel="noopener" :title="starsLabel">
+        <a
+          class="button button-quiet site-github"
+          :href="facts.upstream"
+          rel="noopener"
+          :data-tooltip="starsLabel"
+        >
           {{ t("nav.github") }}
           <span class="site-stars t-num" aria-hidden="true">
             <KcqIcon name="star" :size="12" />{{ activity.stars }}
@@ -220,9 +225,48 @@ const starsLabel = computed(() =>
   padding-inline: var(--klc-space-12);
 }
 .site-github {
+  position: relative;
   display: none;
   gap: var(--klc-space-8);
   padding-right: var(--klc-space-4);
+}
+.site-github::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + var(--klc-space-8));
+  right: 0;
+  z-index: var(--klc-z-index-sticky);
+  pointer-events: none;
+  white-space: nowrap;
+  padding: var(--klc-space-4) var(--klc-space-8);
+  border-radius: var(--klc-radius-sm);
+  border: 1px solid var(--kcq-rule);
+  background: var(--kcq-raised);
+  color: var(--kcq-ink);
+  font-size: var(--klc-text-12-font-size);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: scale(0.96);
+  transform-origin: top right;
+  transition:
+    opacity var(--klc-motion-dur-fast) var(--klc-motion-ease-out),
+    transform var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
+}
+.site-github:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-github:hover::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-github::after {
+    transition: opacity var(--klc-motion-dur-fast) linear;
+  }
 }
 /* The count pill follows the button: it lifts to the hover fill and the full ink on hover. */
 .site-stars {

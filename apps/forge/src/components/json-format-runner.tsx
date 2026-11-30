@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, CopyButton, Textarea } from "@nebutra/ui/primitives";
+import { Button, Checkbox, CopyButton, Textarea } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RunnerError, RunnerNote, RunnerSelect } from "@/components/runner-ui";
@@ -162,16 +162,9 @@ export function JsonFormatRunner({ toolId }: { toolId: string }) {
             </option>
           ))}
         </RunnerSelect>
-        <label className="flex h-9 items-center gap-2 text-sm text-neutral-11">
-          <input
-            data-allow-native
-            type="checkbox"
-            checked={sortKeys}
-            onChange={(e) => setSortKeys(e.target.checked)}
-            className="size-4 accent-primary"
-          />
+        <Checkbox checked={sortKeys} onCheckedChange={setSortKeys} className="h-9">
           {t("jsonFormat.sortKeys")}
-        </label>
+        </Checkbox>
         <Button
           type="button"
           variant="ink"

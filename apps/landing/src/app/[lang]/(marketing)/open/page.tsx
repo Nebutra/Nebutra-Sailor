@@ -98,7 +98,7 @@ export default async function OpenPlatformPage({ params }: { params: Promise<{ l
 
   return (
     <main id="main-content" className="mx-auto w-full max-w-wide px-4 pb-24 pt-32 sm:px-6 flex-1">
-      <AnimateIn preset="fadeUp">
+      <AnimateIn preset="fadeUp" ssrSafe>
         <div className="text-center">
           <p className="mb-3 text-sm font-medium text-neutral-11">{t("eyebrow")}</p>
           <h1 className="text-4xl tracking-tight text-neutral-12 sm:text-5xl">{t("title")}</h1>

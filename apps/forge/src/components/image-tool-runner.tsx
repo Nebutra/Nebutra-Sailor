@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, NumberField } from "@nebutra/ui/primitives";
+import { Button, Dropzone, NumberField, Slider } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useCallback, useState } from "react";
 import { BatchQueue, imageFileToBatchInput } from "@/components/batch-queue";
@@ -163,18 +163,15 @@ export function ImageToolRunner({
               <option value="jpeg">jpeg</option>
               <option value="png">png</option>
             </RunnerSelect>
-            <label className="flex flex-col gap-1.5 text-sm text-neutral-11">
-              <span className="text-xs font-medium">{t("imageTool.quality", { n: quality })}</span>
-              <input
-                data-allow-native
-                type="range"
-                min={1}
-                max={100}
-                value={quality}
-                onChange={(e) => setQuality(Number(e.target.value))}
-                className="mt-2 w-full accent-primary"
-              />
-            </label>
+            <Slider
+              id="image-quality-batch"
+              label={t("imageTool.quality", { n: quality })}
+              showValue={false}
+              min={1}
+              max={100}
+              value={quality}
+              onValueChange={setQuality}
+            />
           </div>
           <BatchQueue
             toolId={toolId}
@@ -196,31 +193,19 @@ export function ImageToolRunner({
 
       {workspace === "single" || !batchEnabled ? (
         <>
-          {/* biome-ignore lint/a11y/noStaticElementInteractions: drop zone wraps native file input */}
-          <div
-            className="flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-background p-6 text-sm text-muted-foreground"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              onFile(e.dataTransfer.files?.[0] ?? null);
-            }}
-          >
-            <input
-              type="file"
-              accept="image/*"
-              data-allow-native
-              className="mb-2 text-sm"
-              onChange={(e) => onFile(e.target.files?.[0] ?? null)}
-            />
-            <p>
-              {fileName
+          <Dropzone
+            accept="image/*"
+            paste
+            label={
+              fileName
                 ? t("imageTool.selected", {
                     name: fileName,
                     kb: (inputBytes / 1024).toFixed(1),
                   })
-                : t("imageTool.drop")}
-            </p>
-          </div>
+                : t("imageTool.drop")
+            }
+            onFiles={([file]) => onFile(file ?? null)}
+          />
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <RunnerSelect
@@ -233,18 +218,15 @@ export function ImageToolRunner({
               <option value="jpeg">jpeg</option>
               <option value="png">png</option>
             </RunnerSelect>
-            <label className="flex flex-col gap-1.5 text-sm text-neutral-11">
-              <span className="text-xs font-medium">{t("imageTool.quality", { n: quality })}</span>
-              <input
-                data-allow-native
-                type="range"
-                min={1}
-                max={100}
-                value={quality}
-                onChange={(e) => setQuality(Number(e.target.value))}
-                className="mt-2 w-full accent-primary"
-              />
-            </label>
+            <Slider
+              id="image-quality"
+              label={t("imageTool.quality", { n: quality })}
+              showValue={false}
+              min={1}
+              max={100}
+              value={quality}
+              onValueChange={setQuality}
+            />
             <NumberField
               label={t("imageTool.maxW")}
               id="image-width"

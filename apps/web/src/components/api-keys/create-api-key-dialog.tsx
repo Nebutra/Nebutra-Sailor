@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Button,
+  Checkbox,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -237,22 +238,17 @@ export function CreateApiKeyDialog({
                       </legend>
                       <div className="grid grid-cols-2 gap-2">
                         {availableScopes.map((scope) => (
-                          <label
+                          <Checkbox
                             key={scope}
-                            className="flex items-center gap-2 rounded-[var(--radius-md)] border border-border px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
+                            name="scopes"
+                            value={scope}
+                            checked={field.value.includes(scope)}
+                            onCheckedChange={() => toggleScope(scope, field.value)}
+                            disabled={submitting}
+                            className="rounded-[var(--radius-md)] border border-border px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
                           >
-                            <input
-                              data-allow-native
-                              type="checkbox"
-                              name="scopes"
-                              value={scope}
-                              checked={field.value.includes(scope)}
-                              onChange={() => toggleScope(scope, field.value)}
-                              disabled={submitting}
-                              className="h-4 w-4 rounded border-border text-primary"
-                            />
-                            <span>{scope}</span>
-                          </label>
+                            {scope}
+                          </Checkbox>
                         ))}
                       </div>
                     </fieldset>

@@ -5,7 +5,7 @@ import { controlFocusVisibleClassName } from "./form-control";
 // Keyboard focus is the shared recipe in form-control.ts.
 export const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap",
     "rounded-[var(--btn-default-radius,var(--radius-md))]",
     "text-[length:var(--control-font-size-md,0.875rem)] font-[number:var(--font-weight-medium,500)]",
     // `transform` is in the property list on purpose: without it the

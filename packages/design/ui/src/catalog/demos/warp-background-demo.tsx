@@ -10,7 +10,7 @@ export function WarpBackgroundDemo() {
         perspective={200}
         className="max-w-3xl flex min-h-[400px] w-full items-center justify-center"
       >
-        <div className="backdrop-blur-md p-8 max-w-md rounded-2xl border bg-background/80 text-center shadow-xl">
+        <div className="backdrop-blur-md p-8 max-w-md rounded-[var(--radius-card)] border bg-background/80 text-center shadow-ambient-lg">
           <h2 className="text-3xl tracking-tight mb-4">Warp Speed</h2>
           <p className="mb-6 text-muted-foreground">
             Engage your users with immersive 3D perspective grids and animated data beams. Build

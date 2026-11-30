@@ -1,6 +1,6 @@
 "use client";
 
-import { Table } from "@nebutra/ui/primitives";
+import { Button, Checkbox, Input, Table } from "@nebutra/ui/primitives";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
@@ -121,21 +121,16 @@ export function AdminDirectoryPanel({
               value={String(normalizedPageSize)}
             />
           ) : null}
-          <input
-            data-allow-native
-            aria-label={tc("searchUsersAndOrganizations")}
-            className="min-w-0 flex-1 rounded-[var(--radius-xl)] border border-border bg-card px-3 py-2 text-sm text-foreground outline-none transition focus:border-[color:hsl(var(--primary))] /20"
-            name="q"
-            type="search"
-            defaultValue={query}
-            placeholder={tc("nameEmailOrgSlug")}
-          />
-          <button
-            type="submit"
-            className="rounded-[var(--radius-xl)] bg-[color:hsl(var(--primary))] px-4 py-2 font-medium text-background text-sm transition-[background-color] hover:bg-[color:hsl(var(--primary)/0.9)]"
-          >
-            {tc("search")}
-          </button>
+          <div className="min-w-0 flex-1">
+            <Input
+              aria-label={tc("searchUsersAndOrganizations")}
+              name="q"
+              type="search"
+              defaultValue={query}
+              placeholder={tc("nameEmailOrgSlug")}
+            />
+          </div>
+          <Button type="submit">{tc("search")}</Button>
         </form>
       </div>
 
@@ -341,70 +336,47 @@ function DirectoryTableRow({ row }: { row: DirectoryRow }) {
           <Table.Cell alignment="start" colSpan={3} className="py-4">
             <form onSubmit={handleSubmit} className="grid gap-3 md:grid-cols-3">
               <label className="text-xs font-medium text-muted-foreground">
-                {row.kind === "user" ? tCopy("userName") : tCopy("organizationName")}
-                <input
-                  data-allow-native
-                  name="name"
-                  defaultValue={row.label}
-                  className="mt-1 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm text-foreground"
-                />
+                <span className="mb-1 block">
+                  {row.kind === "user" ? tCopy("userName") : tCopy("organizationName")}
+                </span>
+                <Input name="name" defaultValue={row.label} />
               </label>
               {row.kind === "user" ? (
                 <>
                   <label className="text-xs font-medium text-muted-foreground">
-                    {tc("userEmail")}
-                    <input
-                      data-allow-native
-                      name="email"
-                      type="email"
-                      defaultValue={row.meta}
-                      className="mt-1 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm text-foreground"
-                    />
+                    <span className="mb-1 block">{tc("userEmail")}</span>
+                    <Input name="email" type="email" defaultValue={row.meta} />
                   </label>
-                  <label className="flex items-end gap-2 pb-2 text-xs font-medium text-muted-foreground">
-                    <input
-                      data-allow-native
+                  <div className="flex items-end pb-2">
+                    <Checkbox
                       name="emailVerified"
-                      type="checkbox"
-                      defaultChecked={row.emailVerified}
-                    />
-                    {tc("emailVerified")}
-                  </label>
+                      defaultChecked={Boolean(row.emailVerified)}
+                      className="text-xs font-medium text-muted-foreground"
+                    >
+                      {tc("emailVerified")}
+                    </Checkbox>
+                  </div>
                 </>
               ) : (
                 <>
                   <label className="text-xs font-medium text-muted-foreground">
-                    {tc("organizationSlug")}
-                    <input
-                      data-allow-native
-                      name="slug"
-                      defaultValue={row.slug}
-                      className="mt-1 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm text-foreground"
-                    />
+                    <span className="mb-1 block">{tc("organizationSlug")}</span>
+                    <Input name="slug" defaultValue={row.slug} />
                   </label>
                   <label className="text-xs font-medium text-muted-foreground">
-                    {tc("plan")}
-                    <input
-                      data-allow-native
-                      name="plan"
-                      defaultValue={row.planName}
-                      className="mt-1 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm text-foreground"
-                    />
+                    <span className="mb-1 block">{tc("plan")}</span>
+                    <Input name="plan" defaultValue={row.planName} />
                   </label>
                 </>
               )}
               <div className="flex items-center gap-3 md:col-span-3">
-                <button
-                  type="submit"
-                  disabled={pending}
-                  className="rounded-[var(--radius-lg)] bg-[color:hsl(var(--primary))] px-3 py-2 font-medium text-background text-sm disabled:opacity-50"
-                >
+                <Button type="submit" size="sm" disabled={pending}>
                   {pending
                     ? "Saving…"
                     : row.kind === "user"
                       ? tCopy("saveUser")
                       : tCopy("saveOrganization")}
-                </button>
+                </Button>
                 {message ? (
                   <p role="status" className="text-sm text-muted-foreground">
                     {message}

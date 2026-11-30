@@ -74,7 +74,7 @@ export default async function ShowcasePage({ params }: { params: Promise<{ lang:
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-24 pt-32 sm:px-6 flex-1">
-      <AnimateIn preset="fadeUp">
+      <AnimateIn preset="fadeUp" ssrSafe>
         <div className="text-center">
           <h1 className="text-4xl tracking-tight text-neutral-12 sm:text-5xl">{t("title")}</h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-11">{t("lead")}</p>
@@ -82,7 +82,7 @@ export default async function ShowcasePage({ params }: { params: Promise<{ lang:
       </AnimateIn>
 
       {projects.length === 0 ? (
-        <AnimateIn preset="fadeUp">
+        <AnimateIn preset="fadeUp" ssrSafe>
           <div className="mt-16 rounded-[var(--radius-xl)] border border-neutral-7 bg-neutral-2 p-12 text-center">
             <p className="text-lg font-medium text-neutral-12">{t("comingSoon.title")}</p>
             <p className="mt-2 text-sm text-neutral-11">{t("comingSoon.body")}</p>

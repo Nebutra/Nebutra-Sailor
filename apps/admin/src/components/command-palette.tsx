@@ -1,7 +1,14 @@
 "use client";
 
-import { MagnifyingGlass } from "@nebutra/icons";
-import { Dialog, DialogContent, DialogTitle } from "@nebutra/ui/primitives";
+import { SidebarSearchButton } from "@nebutra/ui/patterns";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@nebutra/ui/primitives";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { ConsoleTab } from "./console-tabs";
@@ -10,7 +17,13 @@ import type { ConsoleTab } from "./console-tabs";
  * ⌘K. Batch 1 jumps between the tabs; finding a tenant and running an action
  * from here arrive with the MCP surface (model.md step 6).
  */
-export function CommandPalette({ tabs }: { tabs: ConsoleTab[] }) {
+export function CommandPalette({
+  tabs,
+  collapsed = false,
+}: {
+  tabs: ConsoleTab[];
+  collapsed?: boolean | undefined;
+}) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const targets = tabs;
@@ -31,17 +44,27 @@ export function CommandPalette({ tabs }: { tabs: ConsoleTab[] }) {
     router.push(href);
   };
 
+  const trigger = (
+    <SidebarSearchButton
+      label="Jump to…"
+      shortcutKey="K"
+      collapsed={collapsed}
+      onClick={() => setOpen(true)}
+    />
+  );
+
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="flex h-8 w-[260px] items-center gap-2 rounded-md border border-border bg-background px-2.5 text-muted-foreground text-sm hover:border-muted-foreground/40"
-      >
-        <MagnifyingGlass className="size-3.5 shrink-0" aria-hidden />
-        <span className="flex-1 text-left">Jump to…</span>
-        <kbd className="rounded border border-border px-1.5 font-mono text-xs leading-4">⌘K</kbd>
-      </button>
+      {collapsed ? (
+        <Tooltip>
+          <TooltipTrigger asChild>{trigger}</TooltipTrigger>
+          <TooltipContent side="right" sideOffset={8}>
+            Jump to… (⌘K)
+          </TooltipContent>
+        </Tooltip>
+      ) : (
+        trigger
+      )}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md p-0">
           <DialogTitle className="border-border border-b px-4 py-3 font-medium text-sm">
@@ -53,11 +76,13 @@ export function CommandPalette({ tabs }: { tabs: ConsoleTab[] }) {
                 <button
                   type="button"
                   onClick={() => jump(tab.href)}
-                  className="flex h-9 w-full items-center justify-between rounded-md px-2.5 text-left text-sm hover:bg-muted"
+                  className="flex h-9 w-full items-center justify-between rounded-md px-2.5 text-start text-sm transition-colors duration-micro ease-out hover:bg-muted"
                 >
-                  <span>{tab.label}</span>
+                  <span className="min-w-0 truncate">{tab.label}</span>
                   {tab.count !== undefined ? (
-                    <span className="text-muted-foreground text-xs">{tab.count}</span>
+                    <span className="shrink-0 text-muted-foreground text-xs tabular-nums">
+                      {tab.count}
+                    </span>
                   ) : null}
                 </button>
               </li>

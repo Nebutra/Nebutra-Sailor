@@ -184,11 +184,13 @@ export function SiteHeader({ brandName, mailto }: { brandName: string; mailto: s
 
       {/* The drawer: out of the layout entirely, so pages always get the full width.
           The scrim fades with it (hover included) so the page recedes instead of being cut. */}
-      <div
+      <button
+        type="button"
+        tabIndex={-1}
         aria-hidden
         onClick={close}
         className={cn(
-          "fixed inset-0 z-[calc(var(--layer-drawer)-10)] bg-background/60 backdrop-blur-[2px] motion-safe:transition-opacity motion-safe:[transition-duration:var(--duration-reveal)] motion-safe:ease-brand",
+          "fixed inset-0 z-[calc(var(--layer-drawer)-10)] appearance-none border-0 bg-background/60 p-0 backdrop-blur-[2px] motion-safe:transition-opacity motion-safe:[transition-duration:var(--duration-reveal)] motion-safe:ease-brand",
           open ? "opacity-100" : "opacity-0",
           open === "pinned" ? "" : "pointer-events-none",
         )}

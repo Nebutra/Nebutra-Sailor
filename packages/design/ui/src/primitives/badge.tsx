@@ -67,14 +67,15 @@ const badgeVariants = cva(
         new: "border-transparent bg-primary/10 text-primary",
         owner: "border-border bg-transparent text-foreground",
         featured: "badge-brand-default border [text-shadow:0_0_1px_hsl(var(--background)/0.2)]",
-        "coming-soon": "border-transparent bg-muted/60 text-muted-foreground italic",
+        "coming-soon":
+          "border-transparent bg-muted/60 text-muted-foreground [:not(:lang(zh)):not(:lang(ja)):not(:lang(ko))]:italic",
       },
       /**
        * Sets the badge height, text size, padding and decorative icon size.
        * @default "md"
        */
       size: {
-        sm: "text-[11px] h-5 px-1.5 tracking-[0.2px] gap-[3px] [&_svg]:h-[11px] [&_svg]:w-[11px]",
+        sm: "text-[11px] h-5 px-1.5 tracking-[0.2px] gap-1 [&_svg]:h-[11px] [&_svg]:w-[11px]",
         md: "text-[12px] h-6 px-2.5 tracking-normal gap-1 [&_svg]:h-[14px] [&_svg]:w-[14px]",
         lg: "text-[14px] h-8 px-3 tracking-normal gap-1.5 [&_svg]:h-[16px] [&_svg]:w-[16px]",
       },

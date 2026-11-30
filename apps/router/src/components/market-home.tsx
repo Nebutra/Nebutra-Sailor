@@ -74,7 +74,7 @@ export function MarketHome({
       <section className="router-glow">
         <div aria-hidden className="router-grid pointer-events-none absolute inset-0 -z-10" />
         <div className="router-market-shell grid gap-12 pt-16 pb-14 md:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-center lg:gap-16">
-          <AnimateIn preset="emerge">
+          <AnimateIn preset="emerge" ssrSafe>
             <Link
               href="/models"
               className="group inline-flex h-7 items-center gap-2 rounded-full border border-border bg-background/70 pr-3 pl-2.5 text-xs text-muted-foreground shadow-glass-sm backdrop-blur transition-colors hover:text-foreground"
@@ -104,7 +104,7 @@ export function MarketHome({
               </Button>
             </div>
           </AnimateIn>
-          <AnimateIn preset="emerge" delay={0.12}>
+          <AnimateIn preset="emerge" delay={0.12} ssrSafe>
             <RequestPreview baseUrl={baseUrl} samples={samples} reply={t("preview.reply")} />
           </AnimateIn>
         </div>

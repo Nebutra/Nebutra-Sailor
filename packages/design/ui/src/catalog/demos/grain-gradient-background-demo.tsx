@@ -5,7 +5,7 @@ import { GrainGradientBackground } from "@nebutra/ui/primitives";
 export function GrainGradientBackgroundDemo() {
   return (
     <div className="gap-8 max-w-4xl p-4 mx-auto flex min-h-[500px] w-full flex-col items-center justify-center">
-      <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden rounded-2xl border shadow-lg">
+      <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden rounded-[var(--radius-panel)] border shadow-ambient-md">
         <GrainGradientBackground
           colors={["#a855f7", "#ec4899", "#f59e0b", "#3b82f6"]}
           softness={0.8}
@@ -15,7 +15,7 @@ export function GrainGradientBackgroundDemo() {
         />
 
         {/* allow-palette: frosted-glass highlight edge over a randomly-coloured WebGL gradient — needs a literal light edge regardless of theme */}
-        <div className="backdrop-blur-md p-8 max-w-md border-white/20 relative z-10 rounded-2xl border bg-background/50 text-center shadow-xl">
+        <div className="backdrop-blur-md p-8 max-w-md border-white/20 relative z-10 rounded-[var(--radius-card)] border bg-background/50 text-center shadow-ambient-lg">
           <h2 className="text-3xl tracking-tight mb-4">Dreamy Gradients</h2>
           <p className="mb-6 text-foreground/80">
             A beautiful, animated grain gradient background powered by WebGL shaders. Perfect for

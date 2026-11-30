@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown } from "@nebutra/icons";
-import { Button, CopyButton, Input, Textarea } from "@nebutra/ui/primitives";
+import { Button, Checkbox, CopyButton, Dropzone, Input, Textarea } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { downloadBase64, downloadText, PdfResultPanel } from "@/components/result-panels";
@@ -207,32 +207,27 @@ export function GenericInvokeRunner({
         }
         if (f.kind === "boolean") {
           return (
-            <label key={f.key} className="flex items-center gap-2 text-sm">
-              <input
-                data-allow-native
-                type="checkbox"
-                checked={Boolean(values[f.key])}
-                onChange={(e) => setField(f.key, e.target.checked)}
-              />
+            <Checkbox
+              key={f.key}
+              id={`field-${f.key}`}
+              checked={Boolean(values[f.key])}
+              onCheckedChange={(checked) => setField(f.key, checked)}
+            >
               {f.label}
-            </label>
+            </Checkbox>
           );
         }
         if (f.kind === "file-base64") {
           return (
-            <div key={f.key} className="space-y-1">
-              <p className="text-sm font-medium text-neutral-12">{f.label}</p>
-              <input
-                data-allow-native
-                type="file"
-                accept={f.accept ?? "*/*"}
-                className="block w-full text-sm"
-                onChange={(e) => void onFile(f.key, e.target.files?.[0] ?? null)}
-              />
-              {values[f.key] ? (
-                <p className="text-xs text-neutral-11">{t("base64Loaded")}</p>
-              ) : null}
-            </div>
+            <Dropzone
+              key={f.key}
+              id={`field-${f.key}`}
+              size="sm"
+              label={f.label}
+              {...(values[f.key] ? { description: t("base64Loaded") } : {})}
+              {...(f.accept && f.accept !== "*/*" ? { accept: f.accept } : {})}
+              onFiles={([file]) => void onFile(f.key, file ?? null)}
+            />
           );
         }
         if (f.kind === "textarea") {

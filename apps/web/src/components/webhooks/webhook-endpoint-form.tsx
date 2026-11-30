@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Button,
+  Checkbox,
   Form,
   FormControl,
   FormField,
@@ -142,19 +143,14 @@ export function WebhookEndpointForm({
                   {STANDARD_WEBHOOK_EVENTS.map((eventDef) => {
                     const checked = field.value.includes(eventDef.id);
                     return (
-                      <label
+                      <Checkbox
                         key={eventDef.id}
-                        className="flex items-center gap-2 text-sm text-foreground"
+                        name="events"
+                        value={eventDef.id}
+                        checked={checked}
+                        onCheckedChange={() => toggleEvent(eventDef.id, field.value)}
+                        className="text-sm text-foreground"
                       >
-                        <input
-                          data-allow-native
-                          type="checkbox"
-                          name="events"
-                          value={eventDef.id}
-                          checked={checked}
-                          onChange={() => toggleEvent(eventDef.id, field.value)}
-                          className="h-4 w-4 rounded border-border"
-                        />
                         <span>
                           <span className="font-mono text-xs text-muted-foreground">
                             {eventDef.id}
@@ -163,7 +159,7 @@ export function WebhookEndpointForm({
                             {tc(`eventLabels.${eventDef.id.replace(".", "_")}`)}
                           </span>
                         </span>
-                      </label>
+                      </Checkbox>
                     );
                   })}
                 </div>

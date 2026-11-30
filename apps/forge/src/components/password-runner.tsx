@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, CopyButton } from "@nebutra/ui/primitives";
+import { Button, Checkbox, CopyButton, Slider } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { RunnerError, RunnerNote, RunnerOutput } from "@/components/runner-ui";
@@ -48,30 +48,20 @@ export function PasswordRunner({ toolId }: { toolId: string }) {
 
   return (
     <div className="space-y-4">
-      <label className="block text-sm text-neutral-11">
-        {t("common.length", { n: length })}
-        <input
-          data-allow-native
-          type="range"
-          min={4}
-          max={64}
-          value={length}
-          onChange={(e) => setLength(Number(e.target.value))}
-          className="mt-2 w-full accent-primary"
-        />
-      </label>
+      <Slider
+        id="password-length"
+        label={t("common.length", { n: length })}
+        showValue={false}
+        min={4}
+        max={64}
+        value={length}
+        onValueChange={setLength}
+      />
       <div className="flex flex-wrap gap-4 text-sm text-neutral-11">
         {options.map(({ key, label, checked, set }) => (
-          <label key={key} className="inline-flex items-center gap-2">
-            <input
-              data-allow-native
-              type="checkbox"
-              checked={checked}
-              onChange={(e) => set(e.target.checked)}
-              className="size-4 accent-primary"
-            />
+          <Checkbox key={key} checked={checked} onCheckedChange={set} className="inline-flex">
             {label}
-          </label>
+          </Checkbox>
         ))}
       </div>
       <div className="flex flex-wrap gap-2">

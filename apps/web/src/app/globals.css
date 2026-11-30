@@ -125,11 +125,15 @@
   /* User-supplied font family stacks (--user-ui-font / --user-code-font) are
      read by the shared base sheet (@nebutra/design-tokens static/base.css). */
 
-  /* Pointer cursor on interactive elements when user opts in. */
+  /* Pointer cursor is the shared base default (base.css); honour explicit opt-out. */
   html.cursor-pointer-interactive button:not(:disabled),
   html.cursor-pointer-interactive [role="button"]:not([aria-disabled="true"]),
   html.cursor-pointer-interactive a[href] {
     cursor: pointer;
+  }
+  html.cursor-default-interactive button:not(:disabled),
+  html.cursor-default-interactive [role="button"]:not([aria-disabled="true"]) {
+    cursor: default;
   }
 
   /* macOS-style font smoothing opt-in (body already sets antialiased by default; this scopes the toggle for consistency). */

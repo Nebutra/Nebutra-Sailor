@@ -5,7 +5,15 @@
  * P2 specialized runners — unit convert, codec/text leftovers, CN/life, image helpers.
  * @see https://github.com/Nebutra/Nebutra-Sailor/issues/256
  */
-import { Button, CopyButton, Dropzone, Input, NumberField, Textarea } from "@nebutra/ui/primitives";
+import {
+  Button,
+  Checkbox,
+  CopyButton,
+  Dropzone,
+  Input,
+  NumberField,
+  Textarea,
+} from "@nebutra/ui/primitives";
 import { type ChangeEvent, useCallback, useMemo, useState } from "react";
 import {
   RunnerError,
@@ -576,16 +584,9 @@ export function TextReplaceRunner({ toolId }: { toolId: string }) {
         />
       </div>
       <div className="flex flex-wrap items-end gap-4">
-        <label className="inline-flex items-center gap-2 text-sm text-neutral-11">
-          <input
-            data-allow-native
-            type="checkbox"
-            checked={regex}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setRegex(e.target.checked)}
-            className="size-4 accent-primary"
-          />
+        <Checkbox checked={regex} onCheckedChange={setRegex} className="inline-flex">
           正则
-        </label>
+        </Checkbox>
         {regex ? (
           <Input
             label="flags"
@@ -676,16 +677,9 @@ export function LinePrefixSuffixRunner({ toolId }: { toolId: string }) {
           className="font-mono"
         />
       </div>
-      <label className="inline-flex items-center gap-2 text-sm text-neutral-11">
-        <input
-          data-allow-native
-          type="checkbox"
-          checked={skipEmpty}
-          onChange={(e: ChangeEvent<HTMLInputElement>) => setSkipEmpty(e.target.checked)}
-          className="size-4 accent-primary"
-        />
+      <Checkbox checked={skipEmpty} onCheckedChange={setSkipEmpty} className="inline-flex">
         跳过空行
-      </label>
+      </Checkbox>
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="ink" disabled={loading} onClick={() => void run()}>
           {loading ? "处理中…" : "应用"}
@@ -1059,16 +1053,9 @@ export function LunarRunner({ toolId }: { toolId: string }) {
         />
       </div>
       {mode === "lunar_to_solar" ? (
-        <label className="inline-flex items-center gap-2 text-sm text-neutral-11">
-          <input
-            data-allow-native
-            type="checkbox"
-            checked={isLeap}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setIsLeap(e.target.checked)}
-            className="size-4 accent-primary"
-          />
+        <Checkbox checked={isLeap} onCheckedChange={setIsLeap} className="inline-flex">
           农历闰月
-        </label>
+        </Checkbox>
       ) : null}
       <Button type="button" variant="ink" disabled={loading} onClick={() => void run()}>
         {loading ? "转换中…" : "转换"}

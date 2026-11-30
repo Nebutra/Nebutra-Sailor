@@ -146,8 +146,8 @@ export function ConsentCheckbox({
             disabled={disabled || isPersisting}
             required={required}
             className={`
-              h-4 w-4 rounded border-gray-300 dark:border-gray-600
-              text-primary-600 focus:ring-primary-600
+              h-4 w-4 rounded border-border accent-primary
+              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--ring))]
               disabled:opacity-50 disabled:cursor-not-allowed
               ${error ? "border-red-500" : ""}
             `}
@@ -291,8 +291,8 @@ export function MultiConsentCheckbox({
             disabled={disabled || isPersisting}
             required={documents.some((d) => d.required !== false)}
             className={`
-              h-4 w-4 rounded border-gray-300 dark:border-gray-600
-              text-primary-600 focus:ring-primary-600
+              h-4 w-4 rounded border-border accent-primary
+              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--ring))]
               disabled:opacity-50 disabled:cursor-not-allowed
               ${error ? "border-red-500" : ""}
             `}

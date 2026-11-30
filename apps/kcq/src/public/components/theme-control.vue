@@ -36,7 +36,7 @@ function onKey(event: KeyboardEvent) {
     type="button"
     class="theme-cycle"
     :aria-label="cycleLabel"
-    :title="cycleLabel"
+    :data-tooltip="cycleLabel"
     @click="choose(next)"
   >
     <KcqIcon :name="preference" />
@@ -49,8 +49,9 @@ function onKey(event: KeyboardEvent) {
       role="radio"
       class="theme-option"
       :aria-checked="preference === item"
+      :aria-label="t(`nav.themes.${item}`)"
+      :data-tooltip="t(`nav.themes.${item}`)"
       :tabindex="preference === item ? 0 : -1"
-      :title="t(`nav.themes.${item}`)"
       @click="choose(item)"
     >
       <KcqIcon :name="item" />
@@ -61,6 +62,7 @@ function onKey(event: KeyboardEvent) {
 <style scoped>
 .theme-cycle,
 .theme-option {
+  position: relative;
   display: inline-grid;
   place-items: center;
   width: var(--klc-density-comfortable);
@@ -74,6 +76,54 @@ function onKey(event: KeyboardEvent) {
   transition-property: color, background-color, transform;
   transition-duration: var(--klc-motion-dur-fast);
   transition-timing-function: var(--klc-motion-ease-out);
+}
+.theme-cycle::after,
+.theme-option::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  z-index: var(--klc-z-index-sticky);
+  pointer-events: none;
+  white-space: nowrap;
+  padding: var(--klc-space-4) var(--klc-space-8);
+  border-radius: var(--klc-radius-sm);
+  border: 1px solid var(--kcq-rule);
+  background: var(--kcq-raised);
+  color: var(--kcq-ink);
+  font-size: var(--klc-text-12-font-size);
+  line-height: 1.4;
+  opacity: 0;
+  transition:
+    opacity var(--klc-motion-dur-fast) var(--klc-motion-ease-out),
+    transform var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
+}
+.theme-cycle::after {
+  top: calc(100% + var(--klc-space-8));
+  transform: translateX(-50%) scale(0.96);
+  transform-origin: top center;
+}
+.theme-option::after {
+  bottom: calc(100% + var(--klc-space-8));
+  transform: translateX(-50%) scale(0.96);
+  transform-origin: bottom center;
+}
+.theme-cycle:focus-visible::after,
+.theme-option:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .theme-cycle:hover::after,
+  .theme-option:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-cycle::after,
+  .theme-option::after {
+    transition: opacity var(--klc-motion-dur-fast) linear;
+  }
 }
 .theme-cycle:active,
 .theme-option:active {

@@ -48,10 +48,10 @@ function InboxRow({ item, role, now }: { item: InboxItem; role: string; now: num
           {item.reading.detail ?? (unknown ? "probe failed" : item.signal.label)}
         </div>
       </div>
-      <span className="rounded-full bg-muted px-2 text-xs text-muted-foreground leading-4">
+      <span className="shrink-0 rounded-full bg-muted px-2 text-xs text-muted-foreground leading-4 whitespace-nowrap">
         {item.productLabel}
       </span>
-      <span className="whitespace-nowrap text-muted-foreground text-xs">
+      <span className="whitespace-nowrap text-muted-foreground text-xs tabular-nums">
         {relativeTime(item.reading.probedAt, now)}
       </span>
       {action ? (
@@ -96,7 +96,7 @@ export default async function InboxPage() {
         title="Needs attention"
         count={inbox.items.length}
         aside={
-          <span className="text-muted-foreground text-xs">
+          <span className="text-muted-foreground text-xs tabular-nums">
             probed {relativeTime(inbox.probedAt, now)}
           </span>
         }
@@ -152,10 +152,13 @@ export default async function InboxPage() {
         count={`${fleet.length}${drift ? ` · ${drift} drift` : ""}`}
         aside={
           <>
-            <span className="text-muted-foreground text-xs">
+            <span className="text-muted-foreground text-xs tabular-nums">
               {latestProbe ? `probed ${relativeTime(latestProbe, now)}` : "not probed"}
             </span>
-            <Link href="/fleet" className="text-muted-foreground text-xs hover:text-foreground">
+            <Link
+              href="/fleet"
+              className="text-muted-foreground text-xs tabular-nums transition-colors duration-micro ease-out hover:text-foreground"
+            >
               All {fleet.length} services →
             </Link>
           </>
