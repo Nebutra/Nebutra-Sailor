@@ -2,9 +2,10 @@ import type { CSSProperties } from "react";
 import brand from "@/generated/brand.json";
 
 /**
- * The KCQ lockup: the candle glyph in Cobalt and the KLineChartQuant wordmark (Outfit 600,
- * ADR 0001) as vector outlines generated from the font. The outline is one cached SVG drawn as a
- * CSS mask in currentColor, so it follows the theme and no display face loads. Never translated.
+ * The KCQ lockup: frameless monochrome Candle-Chevron K glyph and KLineChartQuant wordmark
+ * (Outfit 600, Edition 02 Brand VI) as vector outlines generated from the font. The outline is one
+ * cached SVG drawn as a CSS mask in currentColor, so it follows the theme and no display face
+ * loads. Never translated.
  */
 export function BrandMark() {
   const word = {

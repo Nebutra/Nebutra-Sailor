@@ -1,8 +1,8 @@
 <!--
-  The lockup: candle glyph in Cobalt + the `KLineChartQuant` wordmark in Outfit 600 (ADR 0001,
-  design §2.1–2.2). The name is never translated. `endorsed` adds "by" + the Nebutra wordmark (the
-  official mark, never typed text), which appears only outside workspace chrome (Sailor ADR
-  kcq-brand-architecture).
+  The lockup: frameless monochrome Candle-Chevron K glyph + the `KLineChartQuant` wordmark in
+  Outfit 600 (Edition 02 Brand VI, ADR 0001). The name is never translated. `endorsed` adds "by" +
+  the Nebutra wordmark (the official mark, never typed text), which appears only outside workspace
+  chrome (Sailor ADR kcq-brand-architecture).
 -->
 <script setup lang="ts">
 import { brand } from "@nebutra/brand/metadata";
@@ -39,7 +39,7 @@ const path = glyphPath();
   color: var(--kcq-ink);
 }
 .brand-glyph {
-  fill: var(--kcq-accent);
+  fill: currentColor;
 }
 .brand-word {
   font-family: var(--kcq-font-display);

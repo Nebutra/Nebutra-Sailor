@@ -91,8 +91,9 @@ export function glyphOnly(width: number, height: number, palette: FieldPalette):
 }
 
 /**
- * The unfold: every candle starts as the glyph and travels to its place, the ones nearest the
- * mark first, so at `progress` 0 the field is exactly the glyph and at 1 exactly the chart.
+ * The unfold: every candle starts from the candlestick monolith of the glyph and travels to its
+ * place, while the two chevron arm emitters dissolve smoothly over the opening 45% of the morph —
+ * so at `progress` 0 the field is the complete Candle-Chevron K and at 1 exactly the chart.
  */
 export function unfold(
   geometry: ChartGeometry,
@@ -101,12 +102,13 @@ export function unfold(
   palette: FieldPalette,
   progress: number,
 ): LitShape[] {
-  const [wick, body] = glyphOnly(width, height, palette) as [LitShape, LitShape];
+  const [wick, body, ...arms] = glyphOnly(width, height, palette);
+  if (!wick || !body) return [];
   const { centre } = glyphFrame(width, height);
   const reach = Math.max(1, width / 2);
   const shapes: LitShape[] = [];
   for (const candle of geometry.candles) {
-    const delay = (Math.min(1, Math.abs(candle.x - centre[0]) / reach) * 0.45);
+    const delay = Math.min(1, Math.abs(candle.x - centre[0]) / reach) * 0.45;
     const p = easeInOut((progress - delay) / 0.55);
     const color = mixRgb(palette.accent, candle.up ? palette.up : palette.down, p);
     const intensity = mix(RADIANCE.glyph, RADIANCE.candle, p);
@@ -131,6 +133,19 @@ export function unfold(
       intensity,
       occludes: 1,
     });
+  }
+  if (progress < 0.45) {
+    const fade = easeInOut(progress / 0.45);
+    const armIntensity = mix(RADIANCE.glyph, 0, fade);
+    if (armIntensity > 0.01) {
+      for (const arm of arms) {
+        shapes.push({
+          ...arm,
+          radius: mix(arm.radius, 0.5, fade),
+          intensity: armIntensity,
+        });
+      }
+    }
   }
   if (geometry.lastPriceY !== null && progress > 0.75) {
     const t = (progress - 0.75) / 0.25;
