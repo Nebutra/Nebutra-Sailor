@@ -36,7 +36,8 @@ describe("light field emitters", () => {
     const start = unfold(geometry, 800, 400, palette, 0);
     const glyph = glyphOnly(800, 400, palette);
     expect(start[0]).toMatchObject({ a: glyph[0]!.a, b: glyph[0]!.b, color: palette.accent });
-    expect(start).toHaveLength(4);
+    // 2 candles × (wick + body) + 2 dissolving chevron arms at t=0
+    expect(start).toHaveLength(6);
     const end = unfold(geometry, 800, 400, palette, 1);
     const near = (actual: readonly number[], expected: readonly number[]) =>
       actual.forEach((value, index) => expect(value).toBeCloseTo(expected[index]!, 9));
@@ -45,6 +46,8 @@ describe("light field emitters", () => {
     expect(end[1]).toMatchObject({ kind: "box", a: [96, 150], b: [104, 200] });
     near(end[3]!.color, palette.down);
     expect(end.at(-1)).toMatchObject({ a: [0, 180], b: [800, 180], color: palette.accent });
+    // Arms have fully dissolved by t=1: 2 candles × 2 + 1 lastPrice = 5 emitters
+    expect(end).toHaveLength(5);
   });
 
   it("eases in and out, from 0 to 1", () => {
@@ -57,8 +60,8 @@ describe("light field emitters", () => {
   it("packs shapes into the storage layout, scaled to field texels", () => {
     const shapes = glyphShapes([10, 10], 16).map((shape) => ({ ...shape, color: [1, 0, 0] as const, intensity: 2, occludes: 1 }));
     const { data, count } = packShapes(shapes, 0.5);
-    expect(count).toBe(2);
+    expect(count).toBe(4);
     expect(data.length).toBe(MAX_SHAPES * SHAPE_STRIDE * 4);
-    expect(Array.from(data.slice(12, 24))).toEqual([1, 0, 1, 0, 3, 3, 7, 7, 1, 0, 0, 2]);
+    expect(Array.from(data.slice(12, 24))).toEqual([1, 0, 1, 0, 1.375, 3.0625, 4.5, 6.9375, 1, 0, 0, 2]);
   });
 });
