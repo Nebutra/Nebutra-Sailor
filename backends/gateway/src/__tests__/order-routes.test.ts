@@ -220,7 +220,7 @@ describe("whose account pays", () => {
   const offersModule = () => import("../../../../packages/commerce/billing/src/offers/index.js");
   const SHOT = {
     id: "shots",
-    product: "kuanlan",
+    product: "kcq",
     account: "personal" as const,
     name: "Shots",
     prices: { CNY: 68 },
@@ -338,7 +338,7 @@ describe("GET /orders across accounts", () => {
     const row = (id: string, at: string) => ({
       id,
       offerId: "x",
-      product: "kuanlan",
+      product: "kcq",
       status: "PAID",
       fulfilledAt: null,
       amountMinor: 1,

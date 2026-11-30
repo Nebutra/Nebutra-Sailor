@@ -172,7 +172,7 @@ describe("per-app robots posture", () => {
    * was deleted rather than the route.
    */
   // tsekaluk-dev extracted 2026-07-27 → github.com/TsekaLuk/tsekaluk-dev
-  const INDEXABLE = ["landing", "forge", "router", "pebble"];
+  const INDEXABLE = ["landing", "forge", "router"];
 
   /**
    * Indexable content that is NOT its own origin: a Next.js zone mounted on a
@@ -202,7 +202,6 @@ describe("per-app robots posture", () => {
     "auth",
     "design",
     "idp",
-    "kuanlan",
     "mail-preview",
     "para",
     "sleptons",

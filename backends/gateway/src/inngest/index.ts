@@ -6,7 +6,6 @@ import { automationScheduler } from "./functions/automationScheduler.js";
 import { processBillingEvent } from "./functions/billingSync.js";
 import { processGdprDeletion } from "./functions/gdprDeletion.js";
 import { paymentOrderReconcile } from "./functions/paymentOrderReconcile.js";
-import { pebbleDiagnosticsRetention } from "./functions/pebbleDiagnosticsRetention.js";
 import { requestLogRetention } from "./functions/requestLogRetention.js";
 import { routerReservationSweep } from "./functions/routerReservationSweep.js";
 import { supplyBootstrap } from "./functions/supplyBootstrap.js";
@@ -26,7 +25,6 @@ export const inngestFunctions: InngestFunction.Any[] = [
   automationScheduler,
   automationRunner,
   workflowRunner,
-  pebbleDiagnosticsRetention,
   routerReservationSweep,
   requestLogRetention,
   paymentOrderReconcile,

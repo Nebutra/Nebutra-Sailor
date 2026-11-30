@@ -220,11 +220,6 @@ function greenWorld(): World {
       "nebutra-web": { resourceConfig: fixed, commandForIgnoringBuildStep: "exit 0", link },
       "nebutra-auth": { resourceConfig: fixed, commandForIgnoringBuildStep: "exit 0", link },
       docs: { resourceConfig: fixed, commandForIgnoringBuildStep: "bash ignore.sh" },
-      "nebutra-kuanlan": {
-        resourceConfig: fixed,
-        commandForIgnoringBuildStep: "bash ../../scripts/vercel-ignore-build.sh apps/kuanlan",
-        link,
-      },
     },
     envs: {
       "nebutra-landing": [

@@ -77,7 +77,6 @@ const MUST_STRIP = [
   // Product lines — must never ship in create-sailor output
   "apps/forge",
   "apps/router",
-  "apps/pebble",
   "apps/design",
   "apps/admin",
   "apps/auth",
@@ -86,7 +85,6 @@ const MUST_STRIP = [
   "backends/go",
   "backends/rust",
   "infra/nebutra-router",
-  "backends/gateway/src/routes/pebble",
   "backends/gateway/src/routes/startup-os",
   "docs/plans",
   "docs/DOMAINS.md",
@@ -112,8 +110,6 @@ const MUST_STRIP = [
   "apps/landing/public/og",
   // Product deploy / DNS (sample — globs cover the rest in .templateignore)
   ".github/workflows/point-dns.yml",
-  ".github/workflows/deploy-carina-ecs.yml",
-  ".github/workflows/deploy-carina-fly.yml",
   ".github/workflows/deploy-new-api-fly.yml",
   ".github/workflows/deploy-dns-leak-fly.yml",
   ".github/workflows/sync-subrepo-mirrors.yml",

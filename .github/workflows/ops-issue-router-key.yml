@@ -4,15 +4,15 @@ name: Ops — Issue a Router consume key
 # ROUTER_API_KEY. The plaintext never reaches the log: the script prints it on
 # a single `KEY=` line which is masked as a secret the moment it is read.
 #
-# Needed because the /v1 edge has one credential source now. A consumer still
-# holding a New-API token — kuanlan does — is rejected with invalid_api_key, so
+# Needed because the /v1 edge has one credential source now. Any consumer still
+# holding a legacy New-API token is rejected with invalid_api_key, so
 # every consumer needs a key from here before the legacy /v1 bypass is removed.
 
 on:
   workflow_dispatch:
     inputs:
       name:
-        description: "What the key is called in the console (e.g. kuanlan image2)"
+        description: "What the key is called in the console (e.g. para worker)"
         required: true
         type: string
       fly_app:

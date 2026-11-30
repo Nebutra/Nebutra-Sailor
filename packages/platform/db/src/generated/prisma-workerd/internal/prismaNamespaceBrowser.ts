@@ -154,8 +154,6 @@ export const ModelName = {
   AuthDeviceCode: 'AuthDeviceCode',
   AtelierCanvas: 'AtelierCanvas',
   AgentRolloutLine: 'AgentRolloutLine',
-  PebbleDiagnosticTicket: 'PebbleDiagnosticTicket',
-  PebbleFeedback: 'PebbleFeedback',
   DocsFeedback: 'DocsFeedback',
   PlatformStaff: 'PlatformStaff',
   UserIdentityLink: 'UserIdentityLink',
@@ -1956,42 +1954,6 @@ export const AgentRolloutLineScalarFieldEnum = {
 } as const
 
 export type AgentRolloutLineScalarFieldEnum = (typeof AgentRolloutLineScalarFieldEnum)[keyof typeof AgentRolloutLineScalarFieldEnum]
-
-
-export const PebbleDiagnosticTicketScalarFieldEnum = {
-  id: 'id',
-  bundleSubmissionId: 'bundleSubmissionId',
-  status: 'status',
-  declaredBytes: 'declaredBytes',
-  storedBytes: 'storedBytes',
-  bucket: 'bucket',
-  objectKey: 'objectKey',
-  checksumSha256: 'checksumSha256',
-  appVersion: 'appVersion',
-  platform: 'platform',
-  expiresAt: 'expiresAt',
-  storedAt: 'storedAt',
-  deletedAt: 'deletedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PebbleDiagnosticTicketScalarFieldEnum = (typeof PebbleDiagnosticTicketScalarFieldEnum)[keyof typeof PebbleDiagnosticTicketScalarFieldEnum]
-
-
-export const PebbleFeedbackScalarFieldEnum = {
-  id: 'id',
-  submissionId: 'submissionId',
-  kind: 'kind',
-  message: 'message',
-  contactEmail: 'contactEmail',
-  appVersion: 'appVersion',
-  platform: 'platform',
-  locale: 'locale',
-  createdAt: 'createdAt'
-} as const
-
-export type PebbleFeedbackScalarFieldEnum = (typeof PebbleFeedbackScalarFieldEnum)[keyof typeof PebbleFeedbackScalarFieldEnum]
 
 
 export const DocsFeedbackScalarFieldEnum = {

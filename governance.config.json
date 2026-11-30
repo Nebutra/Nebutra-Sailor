@@ -1505,10 +1505,6 @@
         "count": 5
       },
       {
-        "file": "apps/kuanlan/src/components/IdPhotoStudio.tsx",
-        "count": 4
-      },
-      {
         "file": "apps/landing/src/components/landing/blog-share-actions.tsx",
         "count": 4
       },
@@ -1519,14 +1515,6 @@
       {
         "file": "apps/web/src/components/webhooks/webhooks-list.tsx",
         "count": 4
-      },
-      {
-        "file": "apps/kuanlan/src/components/ConsentControl.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/kuanlan/src/components/MomentTile.tsx",
-        "count": 3
       },
       {
         "file": "apps/landing/src/components/landing/solutions/vc/VcDirectory.tsx",
@@ -1562,10 +1550,6 @@
       },
       {
         "file": "apps/idp/src/app/oauth/authorize/consent-form.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/kuanlan/src/components/AuthActions.tsx",
         "count": 2
       },
       {
@@ -1662,18 +1646,6 @@
       },
       {
         "file": "apps/forge/src/components/w3-license-chooser-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/kuanlan/src/app/error.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/kuanlan/src/app/global-error.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/kuanlan/src/components/FaceNotice.tsx",
         "count": 1
       },
       {
@@ -2418,10 +2390,6 @@
         "count": 1
       },
       {
-        "file": "apps/kuanlan/src/components/IdPhotoStudio.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/landing/src/components/landing/footer-status.tsx",
         "count": 1
       },
@@ -2511,10 +2479,6 @@
       },
       {
         "file": "apps/forge/src/components/w3-image-rotate-flip-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/kuanlan/src/components/IdPhotoStudio.tsx",
         "count": 1
       },
       {
@@ -2867,10 +2831,6 @@
         "count": 1
       },
       {
-        "file": "apps/kuanlan/src/app/globals.css",
-        "count": 4
-      },
-      {
         "file": "apps/landing/src/app/[lang]/(marketing)/about/global/page.tsx",
         "count": 1
       },
@@ -2971,10 +2931,6 @@
         "count": 2
       },
       {
-        "file": "apps/pebble/src/app/globals.css",
-        "count": 7
-      },
-      {
         "file": "apps/sailor-docs/src/components/feedback/client.tsx",
         "count": 2
       },
@@ -3045,10 +3001,6 @@
       },
       {
         "file": "apps/idp/src/lib/oidc-config.ts",
-        "count": 1
-      },
-      {
-        "file": "apps/kuanlan/src/lib/auth-urls.ts",
         "count": 1
       },
       {
@@ -3228,8 +3180,7 @@
     "$comment": "scripts/lint-font-pipeline.mjs — one font pipeline (2026-10-16 frontend foundation audit). familyLiteral and headingWeight are shrink-only.",
     "loaderExempt": {
       "apps/kcq/": "KCQ is an independent Vite product with its own font build (kcq-docs shares it); it does not consume @nebutra/tokens.",
-      "apps/kcq-docs/": "Ships the KCQ font pipeline (scripts/lib/brand.mjs generates its @font-face); independent product.",
-      "apps/pebble/": "Pebble (溪石) is a standalone product site on a system stack; it imports no Nebutra tokens."
+      "apps/kcq-docs/": "Ships the KCQ font pipeline (scripts/lib/brand.mjs generates its @font-face); independent product."
     },
     "familyLiteral": [
       {

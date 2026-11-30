@@ -146,8 +146,6 @@ jobs:
             ".github/workflows/sync-subrepo-mirrors.yml",
             ".github/workflows/deploy-ecs.yml",
             ".github/workflows/deploy.yml",
-            ".github/workflows/deploy-carina-ecs.yml",
-            ".github/workflows/deploy-carina-fly.yml",
             ".github/workflows/deploy-new-api-fly.yml",
             ".github/workflows/deploy-dns-leak-fly.yml",
             ".github/workflows/point-dns.yml",
@@ -164,7 +162,6 @@ jobs:
             ".github/workflows/visual-acceptance.yml",
             "apps/forge",
             "apps/router",
-            "apps/pebble",
             "apps/design",
             "apps/admin",
             "apps/auth",
@@ -173,7 +170,6 @@ jobs:
             "backends/go",
             "backends/rust",
             "infra/nebutra-router",
-            "backends/gateway/src/routes/pebble",
             "backends/gateway/src/routes/startup-os",
           ];
           for (const file of forbidden) {
@@ -560,7 +556,7 @@ jobs:
           # Labs / sidecar apps are pulled in by token diffs and fail this job
           # on their own seams (Google fonts, brand:sync). They keep their
           # dedicated deploy workflows.
-          for app in apps/sailor-docs apps/storybook apps/studio apps/router apps/forge apps/pebble apps/design apps/sleptons; do
+          for app in apps/sailor-docs apps/storybook apps/studio apps/router apps/forge apps/design apps/sleptons; do
             if [ -d "$app" ]; then
               filters+=(--filter="!./$app")
             fi
@@ -840,7 +836,7 @@ jobs:
           filters=(--filter="...[${TURBO_BASE_REF}]...")
           # Same labs sidecars as Build: token diffs pull them in, and several
           # have no test files (vitest exits 1) or Google-font / brand:sync seams.
-          for app in apps/sailor-docs apps/storybook apps/studio apps/router apps/forge apps/pebble apps/design apps/sleptons; do
+          for app in apps/sailor-docs apps/storybook apps/studio apps/router apps/forge apps/design apps/sleptons; do
             if [ -d "$app" ]; then
               filters+=(--filter="!./$app")
             fi

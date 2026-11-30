@@ -95,7 +95,7 @@ contact form, Forge's tool workspace).
 
 - **KCQ** (Vue, fork product): its own en/zh public locale table per its fork
   ADRs; the authenticated app is Chinese.
-- **Para, Kuanlan**: Chinese-only products (`lang="zh-CN"`).
+- **Para**: Chinese-only product (`lang="zh-CN"`).
 - **sailor-docs**: content authored in en and zh (Fumadocs), static export.
 - **Blog**: posts are authored in en or zh; post UI follows the post's language.
 - **Forge tool registry** (`packages/ai/forge-runtime`): titles and

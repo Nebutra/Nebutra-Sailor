@@ -2,8 +2,8 @@
  * The tools a PARA agent turn can call, and the rule that decides which of them need a human.
  *
  * Every tool here is a first-party call against our own data — read the document, append a node,
- * submit a generation job. There is no untrusted code, which is why Carina's `ExternalSandbox`
- * stays unwired for PARA (ADR 2026-08-03: dock, do not replace).
+ * submit a generation job. There is no untrusted code, which is why `ExternalSandbox`
+ * stays unwired for PARA.
  *
  * Tools take a plain context rather than a request: the runner executes them from a background
  * worker, so nothing here may reach for a Hono context or a browser session.

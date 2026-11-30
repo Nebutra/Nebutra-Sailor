@@ -32,11 +32,11 @@ my-app/ contains only the reusable skeleton
 
 - **Marketing / legal** — landing marketing + legal routes and brand assets
 - **Dashboard business pages** — admin, billing, tenants, chat, feature-flags, …
-- **Nebutra product apps** — `forge`, `router`, `pebble`, `design`, `admin`,
-  `auth` (auth-center), `sleptons`, `studio`, `sailor-docs`
+- **Nebutra product apps** — `forge`, `router`, `design`, `admin`, `kcq`,
+  `para`, `auth` (auth-center), `sleptons`, `studio`, `sailor-docs`
 - **Product backends / infra** — `backends/go`, `backends/rust`,
-  `infra/nebutra-router`, gateway routes for pebble / startup-os
-- **Product CI / DNS** — `deploy-pebble*`, `deploy-carina*`, `point-*-dns`, …
+  `infra/nebutra-router`, gateway routes for startup-os / agent-runtime
+- **Product CI / DNS** — `deploy-kcq*`, `point-dns`, …
 - **Press / PR** — `marketing/`, `changelog/`
 - **Internal planning / governance** — `docs/plans/`, `governance/*.current.json`
 - **Build artifacts** — `artifacts/`, `playwright-report/`, `test-results/`

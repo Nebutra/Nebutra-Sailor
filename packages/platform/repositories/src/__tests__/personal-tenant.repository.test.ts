@@ -1,8 +1,8 @@
 /**
  * `PersonalTenantRepository` against a real Prisma client. The gateway bills a
- * personal offer (a Kuanlan pack) to this tenant and Kuanlan spends from it, so
- * both must land on the same row, however often and however concurrently the
- * first purchase and the first shoot ask for it.
+ * personal offer to this tenant and consumer products spend from it, so both
+ * must land on the same row, however often and however concurrently the first
+ * purchase and the first spend ask for it.
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

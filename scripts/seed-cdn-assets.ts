@@ -111,7 +111,6 @@ async function seedWithWrangler(objects: readonly CdnSeedObject[]) {
 
 async function main() {
   loadEnvFile(join(repoRoot, ".env.local"));
-  loadEnvFile(join(repoRoot, "apps/kuanlan/.env.local"));
 
   const objects = listPublicCdnSeedObjects(repoRoot);
   process.stdout.write(`seeding ${objects.length} objects\n`);

@@ -56,13 +56,13 @@ describe("pnpm dev — the local preview", () => {
 
   it("the gateway reaches product-line routes only through the product-routes seam", () => {
     const app = read("backends/gateway/src/app.ts");
-    for (const dir of ["startup-os", "agent-runtime", "pebble"]) {
+    for (const dir of ["startup-os", "agent-runtime", "kcq"]) {
       expect(app).not.toContain(`./routes/${dir}/`);
     }
     // Where product routes are mounted, a template variant must stand in for
     // them (template-build 2c) — a scaffold, which has the variant in place, passes.
     const seam = read("backends/gateway/src/routes/product-routes.ts");
-    if (/from "\.\/(startup-os|agent-runtime|pebble)\//.test(seam)) {
+    if (/from "\.\/(startup-os|agent-runtime|kcq)\//.test(seam)) {
       expect(
         existsSync(path.join(ROOT, "backends/gateway/src/routes/product-routes.for-template.ts")),
       ).toBe(true);

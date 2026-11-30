@@ -40,20 +40,14 @@ describe("remaining Next edges on Fly", () => {
     expect(sailorDocsWf).not.toContain("opennextjs-cloudflare build");
     expect(sailorDocsWf).not.toContain("DEPLOY_TARGET_SAILOR_DOCS");
 
-    expect(fly).toContain("want_carina");
     expect(fly).toContain("want_new_api");
     expect(fly).not.toContain("want_dns_leak");
-    expect(fly).toContain("nebutra-carina");
     expect(fly).toContain("nebutra-new-api.internal:3000/v1");
     const idp = readFileSync(resolve(ROOT, "infra/fly/idp.toml"), "utf-8");
     expect(idp).toContain("https://sso.nebutra.com");
   });
 
-  it("carina and New-API have their own Fly apps; forge-dns-leak is embedded in forge", () => {
-    const carina = readFileSync(resolve(ROOT, "infra/fly/carina.toml"), "utf-8");
-    expect(carina).toContain('app = "nebutra-carina"');
-    expect(carina).toContain('primary_region = "sin"');
-
+  it("New-API has its own Fly app; forge-dns-leak is embedded in forge", () => {
     const newApi = readFileSync(resolve(ROOT, "infra/fly/new-api.toml"), "utf-8");
     expect(newApi).toContain('app = "nebutra-new-api"');
     expect(newApi).toContain("calciumion/new-api:v0.8.7.4");
@@ -83,11 +77,6 @@ describe("remaining Next edges on Fly", () => {
     expect(standaloneDockerfile).toContain("ENABLE_FORGE_DNS_LEAK");
     expect(standaloneDockerfile).toContain("forge-dns-leak/src/cli.ts");
 
-    const carinaWf = readFileSync(
-      resolve(ROOT, ".github/workflows/deploy-carina-fly.yml"),
-      "utf-8",
-    );
-    expect(carinaWf).toContain("nebutra-carina");
     const newApiWf = readFileSync(
       resolve(ROOT, ".github/workflows/deploy-new-api-fly.yml"),
       "utf-8",
@@ -101,8 +90,6 @@ describe("remaining Next edges on Fly", () => {
     expect(fly).toContain("ENABLE_NET_BIND_CAP");
 
     const certs = readFileSync(resolve(ROOT, ".github/workflows/issue-fly-certs.yml"), "utf-8");
-    expect(certs).toContain("nebutra-carina");
-    expect(certs).toContain("host: carina");
     expect(certs).toContain("nebutra-design");
 
     const topo = readFileSync(resolve(ROOT, "infra/ops/dns/topology.defaults.yaml"), "utf-8");

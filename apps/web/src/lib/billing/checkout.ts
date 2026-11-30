@@ -34,7 +34,6 @@ export interface LiveMethod {
 /** Product names are proper names: shown as written, in every language. */
 const PRODUCT_NAMES: Record<string, string> = {
   router: "Router",
-  kuanlan: "观澜 Kuanlan",
   para: "Para",
   forge: "Forge",
   kcq: "KCQ",

@@ -52,7 +52,6 @@ const VALID_APPS = [
   "design",
   "forge",
   "router",
-  "pebble",
   "sailor-docs",
   "studio",
   "sleptons",

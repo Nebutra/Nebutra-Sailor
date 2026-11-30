@@ -200,8 +200,8 @@ export default function proxy(request: NextRequest): NextResponse {
   }
 
   // Do not launch the dashboard from marketing `/`. A cached 301 from a
-  // product host (kuanlan) onto the apex used to dump signed-in visitors
-  // into app.nebutra.com/integrations.
+  // product host onto the apex used to dump signed-in visitors into
+  // app.nebutra.com/integrations.
   //
   // The response is intentionally `Cache-Control: private, no-store` because the
   // body varies per-cookie — never cache at the edge.

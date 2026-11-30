@@ -93,7 +93,7 @@ describe("fleet inventory", () => {
 
   it("reports hosts in the domain SSOT that no service claims", () => {
     const unclaimed = unclaimedHosts();
-    // cdn / status / analytics / pebble are infrastructure or external fronts,
+    // cdn / status / analytics are infrastructure or external fronts,
     // not apps in this repo — they are expected to be unclaimed.
     expect(unclaimed).toContain(brand.domains.cdn);
     expect(unclaimed).not.toContain(brand.domains.admin);

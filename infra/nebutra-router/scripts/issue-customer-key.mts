@@ -3,19 +3,18 @@
 /**
  * Issue a Router consume key in *our* key store.
  *
- * The old `seed-kuanlan-router-key.sh` minted a New-API user token, which
- * worked only while `/v1` still reached New-API directly. The edge now has one
- * credential source — the shared `APIKey` table — so a New-API token is
- * rejected with `invalid_api_key`, and every consumer needs a key issued here
- * before the legacy bypass can be removed.
+ * Legacy New-API user tokens worked only while `/v1` still reached New-API
+ * directly. The edge now has one credential source — the shared `APIKey`
+ * table — so a New-API token is rejected with `invalid_api_key`, and every
+ * consumer needs a key issued here before the legacy bypass can be removed.
  *
  * The plaintext key is printed once, on its own line, prefixed with `KEY=` so a
  * caller can capture it into a secret store without it appearing in any other
  * output. Nothing else ever prints it; the row stores only its SHA-256.
  *
  * Usage:
- *   TENANT_ID=... NAME="kuanlan image2" tsx issue-customer-key.mts
- *   NAME="kuanlan image2" GRANT_USD=25 tsx issue-customer-key.mts   # makes a tenant
+ *   TENANT_ID=... NAME="para worker" tsx issue-customer-key.mts
+ *   NAME="para worker" GRANT_USD=25 tsx issue-customer-key.mts   # makes a tenant
  *
  * Env: DATABASE_URL. Optional TENANT_ID (reuse), GRANT_USD (top up to at least
  * this balance), DRY_RUN=1.

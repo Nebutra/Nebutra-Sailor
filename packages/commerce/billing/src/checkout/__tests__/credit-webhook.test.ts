@@ -74,7 +74,7 @@ describe("handleCreditPurchaseWebhook", () => {
       metadata: {
         type: CREDIT_PURCHASE_METADATA_TYPE,
         organizationId: "org_123",
-        product: "kuanlan",
+        product: "para",
       },
     });
 
@@ -89,7 +89,7 @@ describe("handleCreditPurchaseWebhook", () => {
       metadata: {
         type: CREDIT_PURCHASE_METADATA_TYPE,
         organizationId: "org_123",
-        product: "kuanlan",
+        product: "para",
         creditAmount: "not-a-number",
       },
     });
@@ -105,7 +105,7 @@ describe("handleCreditPurchaseWebhook", () => {
       metadata: {
         type: CREDIT_PURCHASE_METADATA_TYPE,
         organizationId: "org_123",
-        product: "kuanlan",
+        product: "para",
         creditAmount: "0",
       },
     });
@@ -130,7 +130,7 @@ describe("handleCreditPurchaseWebhook", () => {
       metadata: {
         type: CREDIT_PURCHASE_METADATA_TYPE,
         organizationId: "org_123",
-        product: "kuanlan",
+        product: "para",
         creditAmount: "500",
         referenceId: "ref_xyz",
       },
@@ -171,7 +171,7 @@ describe("handleCreditPurchaseWebhook", () => {
       metadata: {
         type: CREDIT_PURCHASE_METADATA_TYPE,
         organizationId: "org_123",
-        product: "kuanlan",
+        product: "para",
         creditAmount: "500",
       },
     });
@@ -193,7 +193,7 @@ describe("handleCreditPurchaseWebhook", () => {
       metadata: {
         type: CREDIT_PURCHASE_METADATA_TYPE,
         organizationId: "org_123",
-        product: "kuanlan",
+        product: "para",
         creditAmount: "500",
       },
     });
@@ -210,7 +210,7 @@ describe("handleCreditPurchaseWebhook", () => {
       metadata: {
         type: CREDIT_PURCHASE_METADATA_TYPE,
         organizationId: "org_123",
-        product: "kuanlan",
+        product: "para",
         creditAmount: "500",
       },
     });
@@ -228,7 +228,7 @@ describe("handleCreditPurchaseWebhook", () => {
         metadata: {
           type: CREDIT_PURCHASE_METADATA_TYPE,
           organizationId: "org_123",
-          product: "kuanlan",
+          product: "para",
           creditAmount: "500",
         },
       }),

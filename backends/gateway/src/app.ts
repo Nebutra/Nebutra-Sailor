@@ -238,31 +238,16 @@ export async function createGatewayApp(options: CreateGatewayAppOptions = {}): P
       credentials: true,
     }),
   );
-  // Pebble diagnostic bundles are capped at 4 MiB by contract, which is above the
-  // default body limit. Give that one route its own ceiling rather than raising
-  // the limit for every endpoint in the gateway.
   const DEFAULT_BODY_LIMIT_BYTES = 1 * 1024 * 1024;
-  const PEBBLE_DIAGNOSTIC_BODY_LIMIT_BYTES = 4 * 1024 * 1024;
-
   const onBodyLimitExceeded = (c: Context) => c.json({ error: "Request body too large" }, 413);
 
-  const defaultBodyLimit = bodyLimit({
-    maxSize: DEFAULT_BODY_LIMIT_BYTES,
-    onError: onBodyLimitExceeded,
-  });
-  const pebbleDiagnosticBodyLimit = bodyLimit({
-    maxSize: PEBBLE_DIAGNOSTIC_BODY_LIMIT_BYTES,
-    onError: onBodyLimitExceeded,
-  });
-
-  app.use("*", (c, next) => {
-    const path = new URL(c.req.url).pathname;
-    const isPebbleDiagnosticUpload =
-      path === "/pebble/diagnostics/upload" || path === "/api/pebble/diagnostics/upload";
-    return isPebbleDiagnosticUpload
-      ? pebbleDiagnosticBodyLimit(c, next)
-      : defaultBodyLimit(c, next);
-  });
+  app.use(
+    "*",
+    bodyLimit({
+      maxSize: DEFAULT_BODY_LIMIT_BYTES,
+      onError: onBodyLimitExceeded,
+    }),
+  );
 
   // Tenant context extraction (before rate limiting)
   app.use("*", tenantContextMiddleware);
@@ -327,7 +312,7 @@ export async function createGatewayApp(options: CreateGatewayAppOptions = {}): P
   app.route("/api/v1/para/agent", paraAgentRoutes);
   app.route("/api/v1/para", paraRoutes);
 
-  // Product-line routes (agent runtime, Startup OS, Pebble) live behind one
+  // Product-line routes (agent runtime, Startup OS, KCQ) live behind one
   // seam: the template ships routes/product-routes.for-template.ts in its place,
   // so stripping a product's route directory never leaves a dangling import.
   mountProductRoutes(app);

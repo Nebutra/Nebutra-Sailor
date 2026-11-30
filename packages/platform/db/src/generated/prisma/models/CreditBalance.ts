@@ -16,7 +16,7 @@ import type * as Prisma from "../internal/prismaNamespace"
  * Model CreditBalance
  * @conditional(billing-mode=credits)
  * One balance per organization per product (ADR 2026-09-27 product wallets):
- * Router's never pays for a Kuanlan shoot.
+ * Router's never pays for a Para run.
  */
 export type CreditBalanceModel = runtime.Types.Result.DefaultSelection<Prisma.$CreditBalancePayload>
 
@@ -793,7 +793,7 @@ export type $CreditBalancePayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     tenantId: string
     /**
-     * The product this balance belongs to, e.g. "router", "kuanlan", "para".
+     * The product this balance belongs to, e.g. "router", "kcq", "para".
      */
     product: string
     balance: runtime.Decimal

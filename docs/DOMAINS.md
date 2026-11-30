@@ -20,8 +20,7 @@
 | `forge.nebutra.com` | forge | **Nebutra Forge** — tool station + Agent tool API (Fly `nebutra-forge`; ECS PM2 fallback :3105) |
 | `leak.nebutra.com` | forge-dns-leak (embedded in `nebutra-forge`) | **DNS leak authority zone** — NS → `ns1.leak.nebutra.com` (UDP/TCP 53 on a dedicated Fly IPv4 attached to `nebutra-forge`; DNS-only glue). No longer a separate Fly app — see docs/ops/nebutra/2026-09-29-fly-machine-shrink.md |
 | `admin.nebutra.com` | admin | **Ecosystem control plane** — staff-only (Cloudflare Access + `sso` OIDC + platform-staff role). Never tenant-visible. See [PRD](./plans/2026-07-28-nebutra-admin-control-plane-design.md) |
-| `pebble.nebutra.com` | `apps/pebble` + external repo `Nebutra/pebble` | **Pebble brand front** — landing / download / feeds on the Fly Machine `nebutra-pebble`; product API on shared gateway |
-| `carina.nebutra.com` | (external repo `Nebutra/carina` → `apps/docs`) | **Carina product docs** — Astro + Starlight static site. No backend of its own. |
+| `kcq.nebutra.com` | kcq | **KCQ** — open-source charting engine and quant workstation (Fly `nebutra-kcq`) |
 
 > Router/Forge: product hosts; supply engines (New-API, CLIProxyAPI, Sub2API) stay **internal** — see `infra/nebutra-router/`.
 
@@ -40,65 +39,6 @@ Do not add `apps/open`, `api.open.*`, or a second landing origin. Bring-up: land
 
 Sign-in-with-Nebutra client registration is **not** self-serve yet. The catalog links the existing OIDC issuer and docs.
 
-### Pebble — brand front, platform backend
-
-Pebble is a separate repo but is **not** allowed a parallel origin stack. Only the
-brand front gets a host; everything transactional runs on the shared platform hosts.
-
-| Capability | Host + path |
-|---|---|
-| Landing / download | `pebble.nebutra.com` (CF CNAME → Fly `nebutra-pebble`) |
-| Docs | `pebble.nebutra.com/docs/*` — served by the pebble app itself; no docs subdomain exists |
-| Feedback | `POST api.nebutra.com/pebble/v1/feedback` |
-| Diagnostics | `POST api.nebutra.com/pebble/diagnostics/{token,upload,delete/:ticketId}` |
-| Status | `status.nebutra.com` |
-| Staging | **no host** — env / project isolation only |
-
-Handlers live in `backends/gateway/src/routes/pebble/`. They are unauthenticated
-by design — Pebble users have no Nebutra account — and bounded by per-IP rate
-limits, exact-size body caps, and single-use 10-minute upload tokens instead of
-identity. Baseline policy: 4 MiB cap, 30-day retention, swept hourly by the
-`pebble-diagnostics-retention` Inngest function.
-
-Config: `PEBBLE_DIAGNOSTICS_TOKEN_SECRET` (falls back to `SERVICE_SECRET`) and
-`PEBBLE_DIAGNOSTICS_BUCKET` (defaults to `nebutra-pebble-diagnostics`).
-
-**Frozen decision (2026-07-27):** the API namespace is **prefixed**, not flat.
-`api.nebutra.com` is shared across every product, so `/v1/*` stays unclaimed and
-each product owns `/<product>/v1/*`. Do not add `api.pebble.*`, `status.pebble.*`,
-or `staging.pebble.*`. Client-side origins are build-time configurable
-(`DOCS_ORIGIN` / `API_ORIGIN` / `STATUS_ORIGIN`) — see the Pebble repo's
-`docs/reference/infra-index.md`.
-
-### Carina — product docs front, local-first runtime
-
-Carina is a separate repo (`Nebutra/carina`). The public host is **docs only**
-(Astro + Starlight under `apps/docs`). The runtime itself stays local-first;
-identity/cloud boundaries are documented in Carina's `docs/nebutra-cloud-boundary.md`
-and do **not** get a parallel `api.carina.*` origin.
-
-| Capability | Host + path |
-|---|---|
-| Product docs / LLM surface | `carina.nebutra.com` (**CF CNAME → Fly** `nebutra-carina`, proxied) |
-| Skills / catalog URLs | `carina.nebutra.com/llms.txt`, `/data/rpc-catalog-*.json` |
-| Agent **execution** (Track B) | **Not this host.** Self-deployed Carina daemon; Sailor docks via private JSON-RPC (`CARINA_JSONRPC_URL`). See ADR 2026-08-03 + issue #384 |
-| Staging | **no host** — preview deploys / project isolation only |
-
-**Owner topology (2026-09-01):** DNS is a proxied CNAME to the Fly unique
-host for `nebutra-carina` (static nginx, `sin`). Do **not** point carina
-at Vercel. The ECS nginx vhost + rsync script stay as
-`rollback-carina-ecs` only.
-
-**Deploy:** `deploy-carina-fly.yml` (checks out `Nebutra/carina`, builds
-`apps/docs`, ships `dist/` as `infra/fly/Dockerfile.carina`).
-
-Legacy Vercel experiment (`deploy-vercel.yml` `app=carina`, dispatch only)
-and ECS rsync (`deploy-carina-ecs.yml`) are superseded.
-
-**Bring-up order:** (1) Fly Machine healthy on `nebutra-carina.fly.dev`
-(2) `fly certs add carina.nebutra.com` + ACME CNAME (3) grey CNAME then
-orange-cloud (4) smoke `/` + `/llms.txt` (must not 301 to apex).
-
 ## Production truth (as of 2026-07-22)
 
 Single source of truth for *where traffic lands today*. Do not invent a second story in other docs without updating this table.
@@ -116,8 +56,6 @@ Single source of truth for *where traffic lands today*. Do not invent a second s
 | `ns1.leak.nebutra.com` | A Fly dedicated IPv4 **DNS only** | **Fly** `nebutra-forge` (dedicated IPv4, embedded process — no longer `nebutra-dns-leak`) | Glue for leak zone — never orange-cloud |
 | `leak.nebutra.com` | NS → `ns1.leak.nebutra.com` | **Fly** `nebutra-forge`, authoritative | Session probes `{n}.{sid}.s.leak.nebutra.com`; see `packages/ai/forge-dns-leak/README.md` |
 | `admin.nebutra.com` | CNAME → Fly unique host **proxied** | **Fly** `nebutra-admin` | Staff-only: Cloudflare Access in front of the Machine |
-| `pebble.nebutra.com` | CNAME → Fly unique host **proxied** | **Fly** `nebutra-pebble` | Brand front. Deploy: `deploy-fly.yml` app=`pebble`. Legacy `POST /v1/feedback` + `/diagnostics/*` reverse-proxy to api-gateway `/pebble/*`. |
-| `carina.nebutra.com` | CNAME → Fly unique host **proxied** | **Fly** `nebutra-carina` nginx static | Product docs (Astro) from `Nebutra/carina` `apps/docs`. Deploy: `deploy-carina-fly.yml`. ECS rsync is `rollback-carina-ecs` only. |
 | `status.nebutra.com` | CNAME `nebutra-landing.fly.dev` **proxied** | **Fly landing** host alias | `point-dns.yml` host=`status` target=`fly`. Rewrite `/` → `/status` (no 301 to apex). |
 | `open.nebutra.com` | CNAME `nebutra-landing.fly.dev` **proxied** | **Fly landing** host alias | `point-dns.yml` host=`open` target=`fly`. Rewrite `/` → `/open`. Console: `https://app.nebutra.com/settings/developers`. Do not add `apps/open` or `api.open.*`. |
 | `design.nebutra.com` | A `106.15.4.31` proxied | **ECS PM2** `design-docs` :3004 | nginx `conf.d/design.nebutra.com.conf`. Deploy: `deploy-ecs.yml` apps=`design-docs`. Without PM2 → CF 502; without vhost → 301 apex. DNS: `point-design-dns-ecs.sh`. |
@@ -127,7 +65,7 @@ Single source of truth for *where traffic lands today*. Do not invent a second s
 | Layer | Role | Apps |
 |-------|------|------|
 | **Cloudflare** | DNS, CDN, WAF, edge Workers | All public hostnames; gateway Workers for edge API |
-| **Fly (sin)** | Product edges as Machines | landing, web, auth (private origin), router, forge (embeds forge-dns-leak), design, pebble, kuanlan, admin, sso, para, carina |
+| **Fly (sin)** | Product edges as Machines | landing, web, auth (private origin), router, forge (embeds forge-dns-leak), design, kcq, admin, sso, para |
 | **ECS (slim)** | Origin processes | web*, auth*, api, sso/idp |
 
 The Vercel deploy surface was retired on 2026-09-22; every product edge ships through [deploy-fly.yml](../../.github/workflows/deploy-fly.yml). See [fly-origin.md](./ops/nebutra/fly-origin.md) for the Machine map and secrets, and [fly-global-china-ecs-origin.md](./architecture/2026-08-31-fly-global-china-ecs-origin.md) for what stays on ECS.
@@ -168,8 +106,6 @@ A       router    106.15.4.31              ✅           ECS PM2 @nebutra/router
 A       forge     106.15.4.31              ✅           ECS PM2 @nebutra/forge
 CNAME   admin     w00nrye.nebutra-admin.fly.dev ✅      Fly staff control plane (Access)
 (no docs record — nebutra.com/docs is a landing-proxy rewrite to the Cloudflare Worker `nebutra-sailor-docs`, not a DNS host)
-CNAME   pebble    nebutra-pebble.fly.dev  ✅           Pebble brand front (Fly Machine)
-CNAME   carina    nebutra-carina.fly.dev   ✅           Carina product docs (Fly static)
 CNAME   open      nebutra-landing.fly.dev  ✅           Landing host alias (fly cert add open.nebutra.com)
 ```
 

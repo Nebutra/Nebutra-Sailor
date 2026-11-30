@@ -112,29 +112,23 @@ backend. Nothing else changes.
 
 ```ts
 import {
-  createCarinaSandbox,
+  createHttpSandbox,
   REFUSING_SANDBOX,
   type ExternalSandbox,
 } from "@nebutra/agent-runtime/sandbox";
 
 // Default: refuses. That is correct — a multi-tenant web process must not
-// execute untrusted code. Product Track B = self-deployed Carina:
-const sandbox: ExternalSandbox = process.env.CARINA_JSONRPC_URL
-  ? createCarinaSandbox({
-      baseUrl: process.env.CARINA_JSONRPC_URL,
-      token: process.env.CARINA_JSONRPC_TOKEN,
-    })
+// execute untrusted code. Delegate to an external sandbox service when configured:
+const sandbox: ExternalSandbox = process.env.SANDBOX_EXEC_URL
+  ? createHttpSandbox(process.env.SANDBOX_EXEC_URL)
   : REFUSING_SANDBOX;
 
 const result = await sandbox.exec({ tenantId, threadId, command, capabilityPolicy });
 ```
 
-This is the seam where **Carina** (upstream kernel) plugs in over the public
-JSON-RPC catalog. Your web tier never gains the ability to run arbitrary code;
-it only gains the ability to *ask the self-deployed daemon to*. Host still must
-ensure a Carina session exists before `command.exec` (see #384).
-
-ADR: `docs/architecture/2026-08-03-carina-track-b-upstream.md`.
+This is the seam where an external isolator plugs in. Your web tier never gains
+the ability to run arbitrary code; it only delegates execution over a typed
+request/result contract and fails closed when no isolator is configured.
 
 ## What you did NOT have to build
 

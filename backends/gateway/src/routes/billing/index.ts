@@ -33,8 +33,8 @@ import { billingServiceBreaker, CircuitOpenError } from "../../services/circuitB
 export const billingRoutes = new OpenAPIHono();
 // Scoped to this file's own paths, never "*": several routers share the
 // /api/v1/billing mount, and a "*" here ran in front of all of them — it made
-// the public offer catalog require a session, and a personal purchase (a
-// Kuanlan pack) require an organization the buyer does not have.
+// the public offer catalog require a session, and a personal purchase require
+// an organization the buyer does not have.
 billingRoutes.use("/checkout", requireAuth, requireOrganization);
 billingRoutes.use("/provider-status", requireAuth, requireOrganization);
 billingRoutes.use("/portal", requireAuth, requireOrganization);

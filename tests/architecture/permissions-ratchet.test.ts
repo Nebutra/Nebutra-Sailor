@@ -85,7 +85,7 @@ const MUTATION_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
  * in the source repo. A scaffold has no `.templateignore` (it is stripped
  * too), so its absence is how a scaffold is recognised.
  */
-const TEMPLATE_STRIPPED_ROUTE_DIRS: readonly string[] = ["agent-runtime", "pebble", "startup-os"];
+const TEMPLATE_STRIPPED_ROUTE_DIRS: readonly string[] = ["agent-runtime", "startup-os"];
 const IS_SCAFFOLD = !existsSync(join(ROOT, ".templateignore"));
 
 /** True in a scaffold for an entry whose (template-stripped) route directory is absent. */
@@ -114,12 +114,6 @@ interface KnownUnguarded {
  * gains a guard (or is removed); never add one.
  */
 const KNOWN_UNGUARDED: readonly KnownUnguarded[] = [
-  {
-    file: "agent-runtime/index.ts",
-    method: "POST",
-    path: "/carina/approvals",
-    identity: "requireAuth",
-  },
   { file: "agent-runtime/index.ts", method: "POST", path: "/turns", identity: "requireAuth" },
   { file: "agents/index.ts", method: "POST", path: "/chat", identity: "requireAuth" },
   {
@@ -441,16 +435,6 @@ const STRUCTURAL_EXEMPTIONS: readonly Exemption[] = [
   // No health/readiness rule: misc/health.ts and system/status.ts register no
   // mutation route. If a probe-shaped POST ever appears it fails (a) and gets
   // a deliberate, path-scoped rule here — not a pre-approved file.
-  {
-    id: "pebble-public-intake",
-    applies: (r, _f, chain) =>
-      r.file.startsWith("pebble/") && /\bcreateIpRateLimit\s*\(/.test(chain),
-    // pebble/index.ts: "deliberately unauthenticated: Pebble is a desktop app
-    // whose users have no platform account". Abuse is bounded by per-IP rate
-    // limits (required by this rule), exact-size body caps, and single-use
-    // upload tokens (diagnostics.ts verifies the Bearer token on /upload).
-    why: "public desktop support intake — no account exists to authorize; per-IP rate-limited",
-  },
   {
     id: "personal-owner-scoped",
     // studio/presets.ts: a person's own Sailor Studio presets. There is no role
@@ -1182,16 +1166,6 @@ describe("permissions ratchet (gateway mutation routes)", () => {
         exemption: "auth-endpoint",
       });
     });
-
-    it.skipIf(IS_SCAFFOLD)(
-      "applies the pebble intake exemption only with a per-IP rate limit",
-      () => {
-        expect(anchor("pebble/feedback.ts", "POST", "/")).toMatchObject({
-          status: "exempt",
-          exemption: "pebble-public-intake",
-        });
-      },
-    );
 
     it("reports identity-only chains as unguarded", () => {
       expect(anchor("tasks/index.ts", "POST", "/")).toMatchObject({

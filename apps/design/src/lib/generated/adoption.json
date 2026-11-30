@@ -23,11 +23,11 @@
     ]
   },
   "totals": {
-    "apps": 18,
-    "tsxFiles": 1121,
-    "uiFiles": 675,
-    "uiRatio": 0.6021,
-    "hardcodedHex": 95,
+    "apps": 16,
+    "tsxFiles": 1141,
+    "uiFiles": 731,
+    "uiRatio": 0.6407,
+    "hardcodedHex": 89,
     "arbitraryFontSizes": 855
   },
   "apps": [
@@ -55,9 +55,9 @@
       "name": "design",
       "status": "wip",
       "graph": "labs",
-      "tsxFiles": 161,
-      "uiFiles": 121,
-      "uiRatio": 0.7516,
+      "tsxFiles": 217,
+      "uiFiles": 177,
+      "uiRatio": 0.8157,
       "hardcodedHex": 6,
       "arbitraryFontSizes": 109
     },
@@ -102,16 +102,6 @@
       "arbitraryFontSizes": 0
     },
     {
-      "name": "kuanlan",
-      "status": "wip",
-      "graph": "labs",
-      "tsxFiles": 22,
-      "uiFiles": 0,
-      "uiRatio": 0,
-      "hardcodedHex": 6,
-      "arbitraryFontSizes": 0
-    },
-    {
       "name": "landing",
       "status": "foundation",
       "graph": "core",
@@ -138,16 +128,6 @@
       "tsxFiles": 54,
       "uiFiles": 24,
       "uiRatio": 0.4444,
-      "hardcodedHex": 0,
-      "arbitraryFontSizes": 0
-    },
-    {
-      "name": "pebble",
-      "status": "wip",
-      "graph": "labs",
-      "tsxFiles": 14,
-      "uiFiles": 0,
-      "uiRatio": 0,
       "hardcodedHex": 0,
       "arbitraryFontSizes": 0
     },

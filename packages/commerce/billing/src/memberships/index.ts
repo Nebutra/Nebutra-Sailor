@@ -6,11 +6,11 @@ import { BillingError } from "../types";
 // =============================================================================
 // Memberships — a product's paid tier for a period
 // =============================================================================
-// ADR 2026-09-27 product wallets. Kuanlan and Para sell a membership the way
-// 剪映 and LibTV do: a tier for a period, which unlocks features and grants
-// credits every month; the credits die at the end of their month. For now a
-// period is bought outright (a 月卡 / 年卡); auto-renew comes with Creem
-// subscriptions and, later, Alipay / WeChat recurring deduction.
+// ADR 2026-09-27 product wallets. Creative products such as Para sell a
+// membership the way 剪映 and LibTV do: a tier for a period, which unlocks
+// features and grants credits every month; the credits die at the end of their
+// month. For now a period is bought outright (a 月卡 / 年卡); auto-renew comes
+// with Creem subscriptions and, later, Alipay / WeChat recurring deduction.
 //
 // One row per organization per product. Buying the tier you already hold
 // extends it; buying another tier replaces it from now.

@@ -1,7 +1,7 @@
 # tests/architecture/nebutra — invariants of the Nebutra instance
 
 Every test here asserts a fact about **Nebutra's deployment** of Sailor, not
-about Sailor: which Fly app serves `kuanlan.nebutra.com`, which nginx vhost the
+about Sailor: which Fly app serves `kcq.nebutra.com`, which nginx vhost the
 ECS host carries, which DNS record `open.nebutra.com` points at, whether the
 Nebutra Vercel env patches dogfood the brand config.
 

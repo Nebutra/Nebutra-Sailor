@@ -4335,7 +4335,6 @@
       "releaseNotes": "更新日誌 →",
       "items": {
         "open": "開放平臺上線 open.{domain}",
-        "kuanlan": "觀瀾接入平臺：拍攝前先付款，用到人臉前先徵得同意",
         "router": "Router：一個密鑰，所有協議，外加帶價格的賬本",
         "tokens": "設計 token 只有一個來源，以及 House 設計語言",
         "database": "數據庫只有一個來源：行級安全策略自動生成，部署先遷移",

@@ -1784,11 +1784,11 @@ model UsageLedgerEntry {
 // Credits System
 /// @conditional(billing-mode=credits)
 /// One balance per organization per product (ADR 2026-09-27 product wallets):
-/// Router's never pays for a Kuanlan shoot.
+/// Router's never pays for a Para run.
 model CreditBalance {
   id        String   @id @default(cuid())
   tenantId  String   @map("tenant_id")
-  /// The product this balance belongs to, e.g. "router", "kuanlan", "para".
+  /// The product this balance belongs to, e.g. "router", "kcq", "para".
   product   String   @db.VarChar(32)
   balance   Decimal  @default(0) @db.Decimal(10, 4)
   currency  String   @default("USD") @db.VarChar(3)
@@ -1834,9 +1834,10 @@ model CreditLot {
   @@schema("public")
 }
 
-/// A product's paid tier for a period (ADR 2026-09-27): Kuanlan and Para sell
-/// 月卡 / 年卡 memberships that grant credits monthly. One row per organization
-/// per product; the orders that bought it are recorded so a replay is a no-op.
+/// A product's paid tier for a period (ADR 2026-09-27): creative products such
+/// as Para sell 月卡 / 年卡 memberships that grant credits monthly. One row per
+/// organization per product; the orders that bought it are recorded so a replay
+/// is a no-op.
 model Membership {
   id             String    @id @default(cuid())
   tenantId       String    @map("tenant_id")
@@ -3478,92 +3479,6 @@ model AgentRolloutLine {
   @@unique([tenantId, threadId, seq])
   @@index([tenantId, threadId, seq])
   @@map("agent_rollout_lines")
-  @@schema("public")
-}
-
-// ─── Pebble support intake ────────────────────────────────────────────────────
-// Private support data submitted by anonymous desktop clients, so these tables
-// are deliberately NOT tenant-scoped: there is no signed-in Nebutra tenant at
-// submission time. Access is service-role only; nothing here is addressable by
-// ticket id alone. Contract: pebble/docs/reference/infra-index.md.
-
-enum PebbleDiagnosticStatus {
-  // Token issued, bytes not yet received. Expires without ever storing an object.
-  PENDING_UPLOAD
-  STORED
-  // Tombstone. Kept so a support agent can verify a deletion actually happened;
-  // carries no object key and no payload.
-  DELETED
-
-  @@schema("public")
-}
-
-/// @rls off
-model PebbleDiagnosticTicket {
-  id String @id @default(cuid())
-
-  // Client-generated, one bundle per submission. Unique so a retried token
-  // request rebinds to the same ticket instead of orphaning storage.
-  bundleSubmissionId String @unique @map("bundle_submission_id") @db.VarChar(191)
-
-  status PebbleDiagnosticStatus @default(PENDING_UPLOAD)
-
-  // Byte count the token was issued for. The upload is rejected unless
-  // Content-Length matches exactly, so a token cannot be replayed for a
-  // larger body than it was minted for.
-  declaredBytes Int  @map("declared_bytes")
-  storedBytes   Int? @map("stored_bytes")
-
-  bucket         String? @db.VarChar(191)
-  objectKey      String? @map("object_key") @db.VarChar(255)
-  checksumSha256 String? @map("checksum_sha256") @db.VarChar(64)
-
-  appVersion String? @map("app_version") @db.VarChar(64)
-  platform   String? @db.VarChar(32)
-
-  // Retention horizon (baseline 30 days). The sweeper deletes the object and
-  // tombstones the row; object lifecycle rules must not outlive this.
-  expiresAt DateTime  @map("expires_at")
-  storedAt  DateTime? @map("stored_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  @@index([status, expiresAt])
-  @@map("pebble_diagnostic_tickets")
-  @@schema("public")
-}
-
-enum PebbleFeedbackKind {
-  FEEDBACK
-  // Legacy crash compatibility. New reviewed crashes go straight to Sentry;
-  // this exists for one release cycle of older clients.
-  CRASH
-
-  @@schema("public")
-}
-
-/// @rls off
-model PebbleFeedback {
-  id String @id @default(cuid())
-
-  submissionId String             @unique @map("submission_id") @db.VarChar(191)
-  kind         PebbleFeedbackKind @default(FEEDBACK)
-
-  message      String  @db.Text
-  // Optional and user-supplied. Private support data — never mirrored into
-  // issue trackers, analytics, or access logs.
-  contactEmail String? @map("contact_email") @db.VarChar(320)
-
-  appVersion String? @map("app_version") @db.VarChar(64)
-  platform   String? @db.VarChar(32)
-  locale     String? @db.VarChar(35)
-
-  createdAt DateTime @default(now()) @map("created_at")
-
-  @@index([kind, createdAt(sort: Desc)])
-  @@map("pebble_feedback")
   @@schema("public")
 }
 

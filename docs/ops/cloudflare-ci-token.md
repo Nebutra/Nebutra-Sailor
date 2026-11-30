@@ -107,4 +107,3 @@ The Vercel fallback was retired on 2026-09-22.
 |------|--------|
 | `nebutra.com/docs` Worker | Workers Scripts **Edit** + Assets |
 | `point-dns.yml` / DNS scripts | Zone DNS **Edit** |
-| Pebble brand front | Already on **ECS** (`A` → origin); no Workers token required |

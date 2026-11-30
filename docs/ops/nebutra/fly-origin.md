@@ -1,7 +1,7 @@
 # Fly origin (product edges + Hono gateway)
 
 ECS PM2 is no longer the intended home for `landing` / `forge` / `router` /
-`web` / `pebble` / `design` / `kuanlan` / `idp` / `admin` / `sailor-docs` /
+`web` / `design` / `idp` / `admin` / `sailor-docs` /
 the auth UI / the Node api-gateway. Product edges ship as standalone Machines
 in `sin` via
 [`.github/workflows/deploy-fly.yml`](../../../.github/workflows/deploy-fly.yml).
@@ -12,8 +12,7 @@ because it is not a Next standalone image.
 Landing (`nebutra.com`, the apex plus `www` / `status` / `open`) moved from
 Vercel to the `nebutra-landing` Machine on 2026-09-22. Cloudflare Workers
 (gateway-edge + auth-edge) stay put.
-`sso` / `admin` / `docs` ship as Fly Next Machines. Carina is a static
-nginx Machine (`deploy-carina-fly.yml`). New-API is a private Machine
+`sso` / `admin` / `docs` ship as Fly Next Machines. New-API is a private Machine
 with no public IP (`deploy-new-api-fly.yml`); Router reaches it at
 `http://nebutra-new-api.internal:3000/v1`. CLIProxyAPI (account relay) is
 another private Machine (`deploy-cliproxyapi-fly.yml`); New-API reaches it at
@@ -25,7 +24,7 @@ the rollback.
 ## Live traffic
 
 `nebutra.com` (apex, plus `www` / `status` / `open`), `forge` / `router` /
-`app` / `pebble` / `design` / `kuanlan` / `sso` / `admin` / `docs` / `carina`
+`app` / `design` / `kcq` / `sso` / `admin` / `docs`
 are proxied CNAMEs to Fly Machines in `sin` (Let's Encrypt certs issued).
 Confirm with `via: 1.1 fly.io` on the product hostname. The apex is a CNAME
 at the zone root (Cloudflare CNAME flattening) — `point-landing-dns-fly.sh`

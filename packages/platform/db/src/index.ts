@@ -44,11 +44,6 @@ export type {
   ParaWorkspace,
   PaymentOrder,
   PaymentOrderStatus,
-  // Pebble support intake (not tenant-scoped — anonymous desktop clients)
-  PebbleDiagnosticStatus,
-  PebbleDiagnosticTicket,
-  PebbleFeedback,
-  PebbleFeedbackKind,
   Plan,
   PlatformStaff,
   PlatformStaffRole,

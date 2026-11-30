@@ -2,7 +2,7 @@
  * RFC 8628 device authorization (`nebutra login`) — Better Auth's built-in
  * `deviceAuthorization` plugin, mounted ONLY when the caller opts in via
  * `AuthConfig.options.deviceAuthorization`. Every app in this repo
- * (`apps/web`, `apps/forge`, `apps/kuanlan`, …) constructs its own Better
+ * (`apps/web`, `apps/forge`, `apps/router`, …) constructs its own Better
  * Auth instance from this same provider factory against the same database —
  * mounting the plugin unconditionally would expose `/api/auth/device/*` on
  * every one of them. Only `apps/auth`'s Next route passes the flag, per

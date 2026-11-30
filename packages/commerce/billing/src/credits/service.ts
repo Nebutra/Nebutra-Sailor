@@ -8,7 +8,7 @@ import { BillingError } from "../types";
 // ============================================
 
 /**
- * Which product a balance belongs to, e.g. "router", "kuanlan", "para".
+ * Which product a balance belongs to, e.g. "router", "kcq", "para".
  * Balances never cross products (ADR 2026-09-27 product wallets), so every
  * read and write names one.
  */

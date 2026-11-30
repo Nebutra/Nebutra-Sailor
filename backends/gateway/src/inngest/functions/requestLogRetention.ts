@@ -23,7 +23,7 @@ import { inngest } from "../client.js";
 
 // AUDIT(no-tenant): a cross-tenant retention pass. There is no request tenant,
 // and scoping it to one would leave every other tenant's logs past their
-// horizon. Same posture as pebbleDiagnosticsRetention.
+// horizon.
 const systemDb = getSystemDb();
 
 /** Ceiling per run; the hourly cadence drains any backlog within a day. */

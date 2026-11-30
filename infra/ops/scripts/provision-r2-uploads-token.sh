@@ -9,14 +9,13 @@
 #
 # Callers are thin wrappers, one per app, so the app's identity lives in a file
 # rather than in whoever remembers to export the right variable:
-#   provision-kuanlan-r2-uploads-token.sh   Moments — List/Get
 #   provision-origin-r2-uploads-token.sh    python-ai origin — List/Get/Put
 #
 # Inputs:
 #   FLY_APP               required — Fly app to stage the key onto
 #   R2_TOKEN_NAME         optional — Cloudflare token name (default: $FLY_APP-uploads)
 #   R2_VERIFY_PUT         optional — "1" to also verify PutObject/DeleteObject
-#   R2_GH_SECRET_PREFIX   optional — e.g. R2_KUANLAN, to also record GitHub secrets
+#   R2_GH_SECRET_PREFIX   optional — e.g. R2_ORIGIN, to also record GitHub secrets
 #
 # Prerequisites:
 #   CLOUDFLARE_API_TOKEN  — User/Account API Tokens Edit (Create additional tokens)

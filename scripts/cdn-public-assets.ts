@@ -47,11 +47,6 @@ export const PUBLIC_CDN_TREES: readonly SeedTree[] = [
     include: ["product/forge-anvil.png", "product/forge-empty.png", "product/router-repeater.png"],
   },
   {
-    keyPrefix: "pebble",
-    root: "apps/pebble/public",
-    include: ["assets/hero.jpg", "assets/mark.png", "assets/logo.svg"],
-  },
-  {
     keyPrefix: "brand",
     root: "packages/design/brand/assets",
     include: ["logo", "logo-compliant"],

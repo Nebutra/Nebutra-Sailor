@@ -25,7 +25,6 @@ const ROOT_LAYOUTS: Record<string, string> = {
   design: "apps/design/src/app/layout.tsx",
   forge: "apps/forge/src/app/layout.tsx",
   idp: "apps/idp/src/app/layout.tsx",
-  kuanlan: "apps/kuanlan/src/app/layout.tsx",
   landing: "apps/landing/src/app/[lang]/layout.tsx",
   "mail-preview": "apps/mail-preview/src/app/layout.tsx",
   para: "apps/para/src/app/layout.tsx",

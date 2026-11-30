@@ -26,7 +26,7 @@ describe("shouldBounceSignedInVisitorToApp", () => {
   });
 
   it("never bounces a product host leftover onto the apex", () => {
-    expect(shouldBounceSignedInVisitorToApp({ ...base, host: "kuanlan.nebutra.com" })).toBe(false);
+    expect(shouldBounceSignedInVisitorToApp({ ...base, host: "kcq.nebutra.com" })).toBe(false);
   });
 
   it("keeps marketing when ?home is present", () => {

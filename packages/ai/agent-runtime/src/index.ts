@@ -7,13 +7,11 @@
  * Sailor's grammar: TypeScript, multi-tenant, no infra changes, no in-process
  * untrusted-code execution.
  *
- * Track A (this package): policy + protocol + model + rollout, all tenant-scoped.
- * Track B (Carina upstream): self-deployed kernel docked via {@link createCarinaSandbox};
- * product wire (gateway inject / session / command_exec) tracked in Nebutra-Sailor#384.
+ * Policy + protocol + model + rollout are tenant-scoped; untrusted command
+ * execution delegates fail-closed through {@link ExternalSandbox}.
  */
 
 export * from "./artifact-stream";
-export * from "./carina-ndjson";
 export * from "./channel-gateway";
 export * from "./code-review";
 export * from "./command-exec";

@@ -34,7 +34,6 @@ export const MULTI_APP_SSO_DEFAULT_ORIGINS = [
   "https://auth.nebutra.com",
   "https://forge.nebutra.com",
   "https://router.nebutra.com",
-  "https://kuanlan.nebutra.com",
   "https://kcq.nebutra.com",
   "http://localhost:3130",
   "http://localhost:3000",
@@ -43,7 +42,6 @@ export const MULTI_APP_SSO_DEFAULT_ORIGINS = [
   "http://localhost:3101",
   "http://localhost:3105",
   "http://localhost:3106",
-  "http://localhost:3120",
 ] as const;
 
 function collectEnvOrigins(): string[] {
