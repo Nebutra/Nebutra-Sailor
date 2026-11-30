@@ -71,7 +71,7 @@ describe("theme-init and the CSP", () => {
     // @ts-expect-error: plain ESM build helper without types.
     const { THEME_INIT_CSP } = await import("../../scripts/landing-plugin.mjs");
     const { readFileSync } = await import("node:fs");
-    const headers = readFileSync(new URL("../../../../infra/fly/kcq.security-headers.conf", import.meta.url), "utf8");
+    const headers = readFileSync(new URL("../../../../infra/kcq/kcq.security-headers.conf", import.meta.url), "utf8");
     expect(headers).toMatch(new RegExp(`script-src 'self' ${THEME_INIT_CSP.replace(/[.*+?^${}()|[\]\\/=]/g, "\\$&")} `));
   });
 });

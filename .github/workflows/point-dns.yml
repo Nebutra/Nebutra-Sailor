@@ -1,22 +1,17 @@
 name: Point DNS
 
-# One parameterized DNS cutover for every nebutra.com host this monorepo owns.
-# Replaces the twelve one-shot point-<host>-dns.yml workflows. Each supported
-# (host, target) pair dispatches to the same infra/ops/scripts/point-*.sh the
-# one-shots called; nothing else is rewritten.
+# One parameterized DNS cutover for every nebutra.com host this monorepo cuts
+# over via script. Replaces the per-host point-<host>-dns.yml workflows.
 #
 # Support matrix (anything else fails fast in the resolve step):
 #   auth      cloudflare-worker (production) | ecs (China fallback)
 #   design, forge, router   ecs
-#   landing   fly            apex + www/status/open → nebutra-landing.fly.dev
-#   open, status            fly   proxied CNAME → <app>.fly.dev
-#                            (open/status are landing host aliases; fly certs add first)
 #   www       apex           CNAME www → nebutra.com
-#   leak      authoritative  NS delegation + glue → ECS authoritative forge-dns-leak (DNS-only,
+#   leak      authoritative  NS delegation + glue → authoritative forge-dns-leak (DNS-only,
 #                            never orange-cloud ns1.leak — that hides recursive source IPs)
 #
-# The Vercel targets were retired on 2026-09-22 with the rest of the Vercel
-# deploy surface; every product host now points at Fly or ECS.
+# Vercel targets were retired on 2026-09-22 and Fly targets were retired on
+# 2026-11-30; Xiaojiyun hosts bind via Cloudflare Tunnel (`nebutra-xiaojiyun`).
 
 on:
   workflow_dispatch:
@@ -29,11 +24,8 @@ on:
           - auth
           - design
           - forge
-          - landing
           - leak
-          - open
           - router
-          - status
           - www
       target:
         description: "DNS target — see the support matrix at the top of point-dns.yml"
@@ -42,11 +34,10 @@ on:
         options:
           - cloudflare-worker
           - ecs
-          - fly
           - apex
           - authoritative
       origin_ip:
-        description: "leak only — IPv4 for ns1.leak glue (default: vars.ECS_HOST). forge's dedicated IPv4 since dns-leak moved into nebutra-forge."
+        description: "leak only — IPv4 for ns1.leak glue (default: vars.ECS_HOST)."
         required: false
         type: string
 
@@ -71,13 +62,9 @@ jobs:
         id: resolve
         run: |
           set -euo pipefail
-          fly_app=""
           case "${DNS_HOST}/${DNS_TARGET}" in
             auth/cloudflare-worker) script=point-auth-dns-cloudflare-worker.sh ;;
             auth/ecs)               script=point-auth-dns-ecs.sh ;;
-            landing/fly)            script=point-landing-dns-fly.sh; fly_app=nebutra-landing ;;
-            open/fly)               script=point-fly-dns.sh; fly_app=nebutra-landing ;;
-            status/fly)             script=point-fly-dns.sh; fly_app=nebutra-landing ;;
             design/ecs)             script=point-design-dns-ecs.sh ;;
             forge/ecs)              script=point-forge-dns-ecs.sh ;;
             leak/authoritative)     script=point-leak-zone-dns.sh ;;
@@ -87,8 +74,6 @@ jobs:
               case "$DNS_HOST" in
                 auth) supported="cloudflare-worker ecs" ;;
                 design|forge|router) supported="ecs" ;;
-                landing) supported="fly" ;;
-                open|status) supported="fly" ;;
                 www) supported="apex" ;;
                 leak) supported="authoritative" ;;
                 *) supported="(none)" ;;
@@ -99,26 +84,18 @@ jobs:
           esac
           test -f "infra/ops/scripts/${script}" || { echo "::error::infra/ops/scripts/${script} not found"; exit 1; }
           echo "script=infra/ops/scripts/${script}" >> "$GITHUB_OUTPUT"
-          echo "fly_app=${fly_app}" >> "$GITHUB_OUTPUT"
           echo "${DNS_HOST}.nebutra.com -> ${DNS_TARGET} via infra/ops/scripts/${script}"
 
       - name: Point ${{ inputs.host }}.nebutra.com → ${{ inputs.target }}
         env:
-          # auth alone may fall back to the Workers token (its one-shot did); every
-          # other host requires the Zone DNS Edit token by name.
           CLOUDFLARE_API_TOKEN: ${{ (inputs.host == 'auth' && (secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_WORKERS_API_TOKEN)) || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
           CF_ZONE_ID: ${{ vars.CF_ZONE_ID || '' }}
           ECS_HOST: ${{ vars.ECS_HOST || vars.VM_HOST || '106.15.4.31' }}
-          # leak only — point-leak-zone-dns.sh reads these two; every other script
-          # assigns its own ZONE_NAME / ORIGIN_IP and ignores them.
           ZONE_NAME: nebutra.com
           ORIGIN_IP: ${{ inputs.origin_ip || vars.ECS_HOST || vars.VM_HOST || '106.15.4.31' }}
           SCRIPT: ${{ steps.resolve.outputs.script }}
-          # point-fly-dns.sh and point-landing-dns-fly.sh read DNS_HOST /
-          # FLY_APP; every per-host script hardcodes its own and ignores them.
           DNS_HOST: ${{ inputs.host }}
-          FLY_APP: ${{ steps.resolve.outputs.fly_app }}
         run: |
           set -euo pipefail
           test -n "${CLOUDFLARE_API_TOKEN:-}" || { echo "::error::CLOUDFLARE_API_TOKEN secret missing"; exit 1; }
@@ -178,8 +155,7 @@ jobs:
               echo "::warning::health ok but google probe not pair_ok yet"
               exit 0
               ;;
-            design|open|status)
-              # Must answer 200 and stay on its own host (no 301 to apex).
+            design)
               for i in 1 2 3 4 5 6 7 8; do
                 read -r code final < <(curl -sSL -o /tmp/alias.html \
                   -w '%{http_code} %{url_effective}\n' --max-time 25 "https://${DNS_HOST}.nebutra.com/" 2>/dev/null || echo "000 -")
@@ -193,11 +169,7 @@ jobs:
                 fi
                 sleep 12
               done
-              if [ "$DNS_HOST" = "design" ]; then
-                echo "::warning::DNS may be set but design-docs PM2 not healthy yet — deploy apps=design-docs"
-              else
-                echo "::warning::DNS may be set but the Fly cert / Machine is not answering yet"
-              fi
+              echo "::warning::DNS may be set but design-docs PM2 not healthy yet — deploy apps=design-docs"
               curl -sSI --max-time 15 "https://${DNS_HOST}.nebutra.com/" || true
               exit 0
               ;;
@@ -223,24 +195,7 @@ jobs:
               echo "=== SOA @origin (may fail until forge-dns-leak listens on :53) ==="
               dig @"$ORIGIN_IP" SOA leak.nebutra.com +norecurse +time=3 || true
               ;;
-            landing)
-              # Apex plus the host aliases that share the landing Machine.
-              for i in 1 2 3 4 5 6; do
-                apex=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 25 "https://nebutra.com/api/e2e/health" || echo 000)
-                alias=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 25 "https://status.nebutra.com/" || echo 000)
-                echo "attempt $i apex=$apex status=$alias"
-                if [ "$apex" = "200" ] && [ "$alias" = "200" ]; then
-                  exit 0
-                fi
-                sleep 15
-              done
-              echo "nebutra.com / status.nebutra.com not healthy after retries (DNS prop or cert?)"
-              exit 1
-              ;;
             www)
-              # www is a 308 onto the apex by design (apps/landing/next.config.ts
-              # canonicalises it), so the smoke follows the redirect and asserts
-              # the visitor lands on nebutra.com with 200.
               for i in 1 2 3 4 5; do
                 read -r code final < <(curl -sSL -o /dev/null -w '%{http_code} %{url_effective}\n' --max-time 25 "https://www.nebutra.com/" 2>/dev/null || echo "000 -")
                 refer=$(curl -sSL -o /dev/null -w '%{http_code}' --max-time 20 'https://www.nebutra.com/refer?code=smoke' || echo 000)

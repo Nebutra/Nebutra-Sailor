@@ -83,12 +83,14 @@ describe("generated inputs", () => {
 
   it("emits zero-FOUC boot shell tokens and reduced-motion rules from the pinned source", () => {
     const boot: string = buildBootStyleCss(source);
+    const lightBg = css("theme.pro.light.css").get("--klc-color-ui-background");
+    const darkBg = css("theme.pro.dark.css").get("--klc-color-ui-background");
     expect(boot).toContain("[data-theme='dark'] {");
     expect(boot).toContain("@media (prefers-color-scheme: dark)");
     expect(boot).toContain("@media (prefers-reduced-motion: reduce)");
     expect(boot).toMatch(/--klc-brand-accent: [^;]+;/);
-    expect(boot).toContain("--klc-color-ui-background: #F5F5F7");
-    expect(boot).toContain("--klc-color-ui-background: #151619");
+    expect(boot).toContain(`--klc-color-ui-background: ${lightBg}`);
+    expect(boot).toContain(`--klc-color-ui-background: ${darkBg}`);
     expect(boot).not.toContain("--klc-color-ma-ma5");
   });
 

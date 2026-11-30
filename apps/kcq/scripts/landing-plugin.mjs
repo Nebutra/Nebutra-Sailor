@@ -63,7 +63,7 @@ export const THEME_INIT_SCRIPT =
   "var t=p==='light'||p==='dark'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';" +
   "d.setAttribute('data-theme',t)}catch(e){}})();";
 
-/** CSP source for the inline script; infra/fly/kcq.security-headers.conf allows exactly this. */
+/** CSP source for the inline script; infra/kcq/kcq.security-headers.conf allows exactly this. */
 export const THEME_INIT_CSP = `'sha256-${createHash("sha256").update(THEME_INIT_SCRIPT).digest("base64")}'`;
 
 export function kcqLandingPlugin({ root, source }) {

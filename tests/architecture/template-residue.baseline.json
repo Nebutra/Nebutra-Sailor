@@ -269,18 +269,13 @@
     "scripts/brand-types.ts",
     "scripts/check-public-urls.mjs"
   ],
-  "nebutra-*.fly.dev": [
-    "backends/gateway/src/worker-edge.test.ts",
-    "backends/gateway/wrangler.edge.toml",
-    "docs/architecture/2026-08-31-fly-global-china-ecs-origin.md"
-  ],
+  "nebutra-*.fly.dev": ["docs/architecture/2026-08-31-fly-global-china-ecs-origin.md"],
   "nebutra-gateway": [
     "backends/gateway/.env.example",
     "backends/gateway/src/routes/ai/index.test.ts",
     "backends/gateway/src/routes/ai/origin-headers.ts",
     "backends/gateway/src/routes/tasks/index.test.ts",
     "backends/gateway/src/routes/uploads/index.test.ts",
-    "backends/gateway/src/worker-edge.test.ts",
     "backends/gateway/wrangler.edge.toml",
     "backends/gateway/wrangler.retention.toml",
     "backends/gateway/wrangler.toml",

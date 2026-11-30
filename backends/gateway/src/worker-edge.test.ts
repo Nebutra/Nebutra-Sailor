@@ -32,7 +32,7 @@ describe("gateway-edge fetch", () => {
   it("forwards to ORIGIN_URL without a Host that would loop back into this Worker", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-      expect(url).toBe("https://nebutra-gateway.fly.dev/api/misc/health");
+      expect(url).toBe("https://origin.nebutra.com/api/misc/health");
       return new Response(JSON.stringify({ status: "ok" }), {
         status: 200,
         headers: { "content-type": "application/json" },
@@ -44,7 +44,7 @@ describe("gateway-edge fetch", () => {
       new Request("https://api.nebutra.com/api/misc/health", {
         headers: { host: "api.nebutra.com" },
       }),
-      { ORIGIN_URL: "https://nebutra-gateway.fly.dev" },
+      { ORIGIN_URL: "https://origin.nebutra.com" },
     );
 
     expect(response.status).toBe(200);
@@ -63,7 +63,7 @@ describe("gateway-edge fetch", () => {
 });
 
 describe("gateway-edge per-IP flood limit", () => {
-  const origin = "https://nebutra-gateway.fly.dev";
+  const origin = "https://origin.nebutra.com";
   const fromIp = (ip: string) =>
     new Request("https://api.nebutra.com/api/v1/things", {
       headers: { "cf-connecting-ip": ip },

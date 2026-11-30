@@ -36,7 +36,7 @@ const { publicBoundary } = await import(
 const { appPreload } = await import(pathToFileURL(resolve(root, "scripts/app-preload.mjs")).href);
 const vueRuntime = upstream.resolve("vue/dist/vue.runtime.esm-bundler.js");
 
-/** Dev only: mirror nginx (`/` → `/app`, public paths → public.html; see infra/fly/kcq.nginx.conf). */
+/** Dev only: mirror nginx (`/` → `/app`, public paths → public.html; see infra/kcq/kcq.nginx.conf). */
 function devRoutes() {
   return {
     name: "kcq-dev-routes",

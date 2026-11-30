@@ -12,35 +12,19 @@ type DomainKey = keyof BrandConfig["domains"];
 
 interface Topology {
   ecs_host: string;
-  /**
-   * The landing Fly Machine target for the apex/www CNAMEs. Not declared in
-   * the topology file: the Fly app name is instance content (it is stripped
-   * from the public template), so it is read from infra/fly/landing.toml or
-   * DNS_LANDING_CNAME at render time.
-   */
+  /** Optional landing CNAME target (`DNS_LANDING_CNAME`) for apex/www CNAMEs. */
   landing_cname?: string;
   mail?: { provider: string; records: Record<string, string> };
   ecs_surfaces: DomainKey[];
-  /** Brand fronts served by Fly — CNAME to `landing_cname`, no ECS origin. */
-  fly_surfaces?: DomainKey[];
+  /** Optional brand fronts CNAMEd to `landing_cname`. */
+  cname_surfaces?: DomainKey[];
   proxy: { proxied: string[]; dns_only: string[] };
 }
 
-/** Resolve the landing target from env, then the Fly manifest, else skip. */
+/** Resolve the landing target from env when set. */
 function resolveLandingCname(): string | undefined {
   const fromEnv = process.env.DNS_LANDING_CNAME?.trim();
-  if (fromEnv) return fromEnv;
-  const manifest = path.join(ROOT, "infra", "fly", "landing.toml");
-  if (!fs.existsSync(manifest)) return undefined;
-  const app = fs
-    .readFileSync(manifest, "utf-8")
-    .split("\n")
-    .find((line) => line.trimStart().startsWith("app ="));
-  const name = app
-    ?.split("=")[1]
-    ?.trim()
-    .replace(/^["']|["']$/g, "");
-  return name ? `${name}.fly.dev` : undefined;
+  return fromEnv || undefined;
 }
 
 async function loadBrand(): Promise<BrandConfig> {
@@ -81,7 +65,7 @@ function build(brand: BrandConfig, topo: Topology) {
     if (!host || !topo.ecs_host) continue;
     out.push({ name: rel(host, zone), type: "A", content: topo.ecs_host });
   }
-  for (const s of topo.fly_surfaces ?? []) {
+  for (const s of topo.cname_surfaces ?? []) {
     const host = brand.domains[s];
     if (!host || !landingCname) continue;
     out.push({ name: rel(host, zone), type: "CNAME", content: landingCname });

@@ -1,11 +1,11 @@
-"""Run nginx and the KCQ market connectors in one Machine.
+"""Run nginx and the KCQ market connectors in one container namespace.
 
 Each child restarts independently with capped backoff, so one connector
 crashing never takes the public proxy or the other connectors down. Output is
-forwarded line by line with a `[name]` prefix, which keeps `flyctl logs`
-attributable. Nginx is the Machine's reason to exist: if it cannot stay up
-(repeated rapid exits) the supervisor exits non-zero and Fly replaces the
-Machine. SIGTERM is forwarded to every child.
+forwarded line by line with a `[name]` prefix, which keeps service logs
+attributable. Nginx is the runtime's reason to exist: if it cannot stay up
+(repeated rapid exits) the supervisor exits non-zero so systemd restarts the
+unit. SIGTERM is forwarded to every child.
 """
 import os
 import signal
@@ -41,7 +41,7 @@ SERVICES = {
     },
     "binance": {
         "argv": ["kcq-binance"],
-        # The canonical V1 connector defaults to a developer proxy; Fly uses direct egress.
+        # The canonical V1 connector defaults to a developer proxy; production uses direct egress.
         "env": {
             "BINANCE_LISTEN": "127.0.0.1:" + PORTS["binance"],
             "BINANCE_PROXY": "direct",
@@ -109,7 +109,7 @@ def run(name: str, spec: dict) -> None:
         else:
             rapid += 1
         if name == "nginx" and rapid >= NGINX_RAPID_EXITS:
-            log("supervisor", "nginx cannot stay up; exiting so Fly replaces the Machine")
+            log("supervisor", "nginx cannot stay up; exiting so service manager restarts the runtime")
             fatal.set()
             stopping.set()
             return

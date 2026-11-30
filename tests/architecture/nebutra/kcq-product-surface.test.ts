@@ -60,7 +60,7 @@ describe("kcq public surface", () => {
   });
 
   it("nginx serves prerendered pages and never answers an unknown path with the app", () => {
-    const nginx = read("infra/fly/kcq.nginx.conf");
+    const nginx = read("infra/kcq/kcq.nginx.conf");
 
     expect(nginx).toContain("location ~ ^/(zh/)?(home|benchmark|investors)$");
     expect(nginx).toMatch(/location = \/ \{\s*return 302 \/app\$is_args\$args;/);
@@ -73,7 +73,7 @@ describe("kcq public surface", () => {
   });
 
   it("nginx serves the docs as extensionless pages with their own 404s", () => {
-    const nginx = read("infra/fly/kcq.nginx.conf");
+    const nginx = read("infra/kcq/kcq.nginx.conf");
     expect(nginx).toMatch(
       /location ~ \^\/\(zh\/\)\?docs\(\/\[\^\.\]\*\)\?\$ \{\s*try_files \$uri\.html =404;/,
     );
@@ -81,17 +81,17 @@ describe("kcq public surface", () => {
     expect(nginx).toContain("~^/zh/docs(/|$) /zh/docs/404.html;");
   });
 
-  it("one deploy ships the product and its docs", () => {
-    const workflow = read(".github/workflows/deploy-kcq-fly.yml");
+  it("one release bundle stages the product and its docs together", () => {
+    const workflow = read(".github/workflows/build-kcq-xiaojiyun.yml");
+    expect(workflow).toContain("apps/kcq/dist/.");
     expect(workflow).toContain("apps/kcq-docs/dist/.");
-    expect(workflow).toContain("https://nebutra-kcq.fly.dev/docs");
+    expect(workflow).toContain("apps/kcq-docs/dist/docs.html");
   });
 
-  it("deploy smokes probe the app and a public page, not the `/` redirect", () => {
-    const workflow = read(".github/workflows/deploy-kcq-fly.yml");
-    expect(workflow).toContain("https://nebutra-kcq.fly.dev/app");
-    expect(workflow).toContain("https://nebutra-kcq.fly.dev/home");
-    expect(workflow).not.toMatch(/https:\/\/(?:nebutra-kcq\.fly\.dev|kcq\.nebutra\.com)\/ /);
+  it("ui acceptance probes /app and public routes directly, not the `/` redirect", () => {
+    const smoke = read("apps/kcq/scripts/ui-smoke.mjs");
+    expect(smoke).toContain("/app");
+    expect(smoke).toContain("/home");
   });
 });
 

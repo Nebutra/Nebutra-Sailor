@@ -1,9 +1,9 @@
-# One Machine for the whole KCQ surface: nginx (public, 8080) plus the GOTDX,
+# One runtime image for the whole KCQ surface: nginx (public, 8080) plus the GOTDX,
 # Binance V1 and TradingView connectors on loopback-adjacent ports, under a
 # supervisor that restarts each independently. See
 # docs/ops/nebutra/2026-10-09-kcq-consolidation.md.
 #
-# Build context (staged by deploy-kcq-fly.yml):
+# Build context (staged by build-kcq-xiaojiyun.yml):
 #   html/ gotdx/ binance/ python/ nginx.conf security-headers.conf kcq-supervisor.py kcq-python-entrypoint.py smoke-kcq-connector.sh
 
 FROM golang:1.27-alpine AS gotdx

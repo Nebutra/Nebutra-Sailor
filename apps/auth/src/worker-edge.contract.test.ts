@@ -59,7 +59,7 @@ describe("auth-edge worker contract", () => {
   });
 
   it("keeps UI pass-through on a dedicated auth origin", () => {
-    expect(edgeConfig).toContain('"ORIGIN_URL": "https://nebutra-auth.fly.dev"');
+    expect(edgeConfig).toContain('"ORIGIN_URL": "https://auth-origin.nebutra.com"');
     expect(edgeConfig).not.toMatch(/"ORIGIN_URL"\s*:\s*"https:\/\/origin\.nebutra\.com"/u);
     expect(source).not.toContain("brand.domains.origin");
   });

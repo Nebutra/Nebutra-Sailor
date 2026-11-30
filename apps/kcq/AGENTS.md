@@ -8,7 +8,7 @@ provider SDK directly into the app or create another identity store.
 Public pages (`src/public/`, `public.html`) are a separate entry: never import
 auth, chart persistence, the workbench, Agent providers or React islands there
 (the build enforces this). Add public paths in `src/public/routes.ts` and keep
-`public/robots.txt`, `public/sitemap.xml`, `infra/fly/kcq.nginx.conf` and the
+`public/robots.txt`, `public/sitemap.xml`, `infra/kcq/kcq.nginx.conf` and the
 SEO closure test in step.
 
 Preserve browser persistence initialization before dynamic chart imports.

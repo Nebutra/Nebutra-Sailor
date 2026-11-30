@@ -1,8 +1,8 @@
 /** Vue workbench story for the product chrome, separate from library demos. */
 
 import { createAuthCenterBrowserClient } from "@nebutra/auth/browser";
-import { createWorkbenchMarketHost } from "./market-connectors";
 import { createMarketConnections } from "./market-connections";
+import { createWorkbenchMarketHost } from "./market-connectors";
 import Workbench from "./workbench.vue";
 export default { title: "Products/KCQ/Workbench", component: Workbench };
 const marketHost = createWorkbenchMarketHost("https://kcq.nebutra.com");

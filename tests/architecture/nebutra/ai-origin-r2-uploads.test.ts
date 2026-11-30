@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -7,36 +7,23 @@ const ROOT = process.cwd();
 /**
  * The python-ai origin persists generated images to nebutra-uploads. The shared GitHub `R2_*`
  * pair is the *assets seeder*: it can read nebutra-assets but holds no Object Write on uploads.
- * Staging it onto nebutra-ai is what made every generation fail at persist time while /health
- * stayed green and the deploy stayed green — the worst shape of failure this repo has shipped.
- *
- * So the origin owns its own minted key, and the deploy must never stage the shared pair over it.
+ * The origin owns its own minted key through `ops-origin-r2-uploads.yml`, and Fly staging has
+ * been retired.
  */
 describe("python-ai origin uploads credentials", () => {
-  const deploy = readFileSync(resolve(ROOT, ".github/workflows/deploy-ai-origin-fly.yml"), "utf-8");
-
-  it("never stages the shared assets-seeder object key onto nebutra-ai", () => {
-    expect(
-      deploy.includes("secrets.R2_ACCESS_KEY_ID"),
-      "the shared R2_* pair cannot write nebutra-uploads; let ops-origin-r2-uploads.yml own it",
-    ).toBe(false);
-    expect(deploy.includes("secrets.R2_SECRET_ACCESS_KEY")).toBe(false);
-    // The account id is not a credential and stays CI-owned.
-    expect(deploy).toContain("secrets.R2_ACCOUNT_ID");
+  it("keeps the retired Fly AI origin deployer absent", () => {
+    expect(existsSync(resolve(ROOT, ".github/workflows/deploy-ai-origin-fly.yml"))).toBe(false);
   });
 
-  it("warns on deploy when the origin holds no uploads key of its own", () => {
-    expect(deploy).toContain("Check the origin holds its own uploads key");
-    expect(deploy).toContain("ops-origin-r2-uploads.yml");
-  });
-
-  it("mints the origin key through the one canonical provisioning script", () => {
+  it("mints the origin key through the one canonical provisioning script without flyctl", () => {
     const mint = readFileSync(
       resolve(ROOT, ".github/workflows/ops-origin-r2-uploads.yml"),
       "utf-8",
     );
     expect(mint).toContain("provision-origin-r2-uploads-token.sh");
     expect(mint).toContain("CLOUDFLARE_API_TOKEN");
+    expect(mint).not.toContain("FLY_API_TOKEN");
+    expect(mint).not.toContain("setup-flyctl");
 
     const wrapper = readFileSync(
       resolve(ROOT, "infra/ops/scripts/provision-origin-r2-uploads-token.sh"),
@@ -58,5 +45,6 @@ describe("python-ai origin uploads credentials", () => {
     expect(script).toContain('step("delete", "DELETE"');
     expect(script).not.toContain('echo "$ACCESS_KEY_ID"');
     expect(script).not.toContain('echo "$SECRET_ACCESS_KEY"');
+    expect(script).not.toContain("flyctl");
   });
 });
