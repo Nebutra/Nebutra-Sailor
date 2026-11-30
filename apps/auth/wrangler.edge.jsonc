@@ -42,9 +42,9 @@
     // and auth has not run on Vercel since it moved behind this Worker, so it
     // was never in effect. Adding a product host here is part of shipping it.
     "AUTH_RETURN_ALLOWED_HOSTS": "router.nebutra.com,forge.nebutra.com,admin.nebutra.com,kuanlan.nebutra.com,kcq.nebutra.com,www.nebutra.com",
-    // Dedicated Next UI origin. Do not reuse origin.nebutra.com: that hostname
-    // belongs to the Hono gateway and does not serve /sign-in.
-    "ORIGIN_URL": "https://nebutra-auth.fly.dev",
+    // Dedicated Next UI origin on Xiaojiyun Tunnel. Do not reuse origin.nebutra.com:
+    // that hostname belongs to the Hono gateway and does not serve /sign-in.
+    "ORIGIN_URL": "https://auth-origin.nebutra.com",
     "DEPLOY_TARGET_AUTH": "cloudflare-workers"
   },
   // Secrets: BETTER_AUTH_SECRET, GOOGLE_*, GITHUB_*, optional DATABASE_URL fallback.

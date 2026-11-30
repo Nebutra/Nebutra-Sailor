@@ -7,7 +7,7 @@
 # ListObjects is 403 again.
 set -euo pipefail
 
-export FLY_APP="${FLY_APP:-nebutra-kuanlan}"
+export R2_APP_ID="${R2_APP_ID:-nebutra-kuanlan}"
 export R2_TOKEN_NAME="${R2_TOKEN_NAME:-nebutra-kuanlan-moments}"
 export R2_GH_SECRET_PREFIX="${R2_GH_SECRET_PREFIX:-R2_KUANLAN}"
 

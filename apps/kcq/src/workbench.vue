@@ -1,6 +1,10 @@
 <!-- Host navigation shares the canonical toolbar; the chart owns the viewport. -->
 <script setup lang="ts">
-import { AlertNotificationStack, KlineWorkbench, provideBrowserAppRuntime } from "@363045841yyt/klinechart";
+import {
+  AlertNotificationStack,
+  KlineWorkbench,
+  provideBrowserAppRuntime,
+} from "@363045841yyt/klinechart";
 import { onMounted } from "vue";
 import BalanceNoticeSurface from "./balance-notice-surface.vue";
 import EmptySurface from "./empty-surface.vue";

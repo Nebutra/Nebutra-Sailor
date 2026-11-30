@@ -147,9 +147,7 @@ jobs:
             ".github/workflows/deploy-ecs.yml",
             ".github/workflows/deploy.yml",
             ".github/workflows/deploy-carina-ecs.yml",
-            ".github/workflows/deploy-carina-fly.yml",
-            ".github/workflows/deploy-new-api-fly.yml",
-            ".github/workflows/deploy-dns-leak-fly.yml",
+            ".github/workflows/build-kcq-xiaojiyun.yml",
             ".github/workflows/point-dns.yml",
             // Nebutra-instance homes and dormant kits (TEMPLATE.md "Instance vs product").
             "ops",
@@ -157,8 +155,8 @@ jobs:
             "tests/architecture/nebutra",
             "infra/iac/k8s",
             "infra/iac/railway",
-            "infra/fly/gateway.toml",
-            ".github/workflows/deploy-fly-gateway.yml",
+            "infra/kcq",
+            "infra/carina",
             ".github/workflows/ops-vm-triage.yml",
             ".github/workflows/chromatic.yml",
             ".github/workflows/visual-acceptance.yml",
@@ -1057,7 +1055,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-  # Deploys live in their own workflows (deploy-fly.yml and friends), not here.
+  # Deploys live in their own workflows (deploy-gateway.yml, deploy-ecs.yml and friends), not here.
   #
   # Lighthouse left per-PR CI on 2026-09-28: a 10-minute landing rebuild on
   # every PR that had not failed once in its last 20 runs. The same

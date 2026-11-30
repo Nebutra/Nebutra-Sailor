@@ -30,7 +30,7 @@ export const HERO_QUERY = {
   limit: 120,
 } as const;
 
-/** Same-origin, read-only connector route (infra/fly/kcq.nginx.conf `/market/tdx`). */
+/** Same-origin, read-only connector route (infra/kcq/kcq.nginx.conf `/market/tdx`). */
 export const HERO_FEED_PATH = "/market/tdx";
 
 export const CACHED_BARS: readonly Bar[] = cached.bars.map(

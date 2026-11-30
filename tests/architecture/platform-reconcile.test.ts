@@ -146,7 +146,7 @@ const SECRET_VALUE = "sk_live_value_must_never_print";
 const DIGEST = "digest_must_never_print";
 
 const GITHUB_VARS = JSON.stringify({
-  DEPLOY_TARGET_SAILOR_DOCS: "fly",
+  DEPLOY_TARGET_AUTH: "cloudflare-workers",
   DEPLOY_TARGET_GATEWAY: "cloudflare-workers",
   UNRELATED: "ignored",
 });
@@ -208,7 +208,27 @@ const MAIN_RULE: BranchRule = {
 };
 
 function withMainRule(doc: Declaration): Declaration {
-  return { ...doc, github: { ...doc.github, branchProtection: [MAIN_RULE] } };
+  return {
+    ...doc,
+    fly: {
+      apps: [
+        {
+          name: "nebutra-gateway",
+          secretsPresent: [
+            "QSTASH_TOKEN",
+            "QSTASH_CURRENT_SIGNING_KEY",
+            "QSTASH_NEXT_SIGNING_KEY",
+            "QUEUE_PROVIDER",
+            "QSTASH_CALLBACK_BASE_URL",
+            "UPSTASH_REDIS_REST_URL",
+            "UPSTASH_REDIS_REST_TOKEN",
+          ],
+          secretsAbsent: ["CACHE_BACKEND", "REDIS_URL", "ALLOW_MEMORY_QUEUE_IN_PRODUCTION"],
+        },
+      ],
+    },
+    github: { ...doc.github, branchProtection: [MAIN_RULE] },
+  };
 }
 
 function greenWorld(): World {
@@ -345,37 +365,21 @@ describe("platform-reconcile: expectations files", () => {
     const { loadExpectations } = await loadEngine();
     const doc = loadExpectations(nebutraPath) as {
       vercel?: unknown;
-      fly: { apps: Array<{ name: string; secretsPresent: string[]; secretsAbsent: string[] }> };
+      fly?: unknown;
       github: { repo: string; variables: Record<string, string>; branchProtection?: BranchRule[] };
       cloudflare: {
         workers: Array<{ name: string; bindings: Array<{ name: string; type?: string }> }>;
       };
     };
 
-    // The Vercel provider was retired with the deploy surface on 2026-09-22;
-    // a reappearing `vercel` section would send the daily run back to a
-    // dashboard nobody owns.
+    // Vercel (2026-09-22) and Fly (2026-11-30) were retired for Nebutra;
+    // a reappearing section would send the daily run back to a dashboard nobody owns.
     expect(doc.vercel).toBeUndefined();
-
-    const gateway = doc.fly.apps.find((app) => app.name === "nebutra-gateway");
-    expect(gateway?.secretsPresent).toEqual(
-      expect.arrayContaining([
-        "QSTASH_TOKEN",
-        "QSTASH_CURRENT_SIGNING_KEY",
-        "QSTASH_NEXT_SIGNING_KEY",
-        "QUEUE_PROVIDER",
-        "QSTASH_CALLBACK_BASE_URL",
-        "UPSTASH_REDIS_REST_URL",
-        "UPSTASH_REDIS_REST_TOKEN",
-      ]),
-    );
-    expect(gateway?.secretsAbsent).toEqual(
-      expect.arrayContaining(["CACHE_BACKEND", "REDIS_URL", "ALLOW_MEMORY_QUEUE_IN_PRODUCTION"]),
-    );
+    expect(doc.fly).toBeUndefined();
 
     expect(doc.github.repo).toBe("Nebutra/Nebutra-Sailor");
     expect(doc.github.variables).toEqual({
-      DEPLOY_TARGET_SAILOR_DOCS: "fly",
+      DEPLOY_TARGET_AUTH: "cloudflare-workers",
       DEPLOY_TARGET_GATEWAY: "cloudflare-workers",
     });
     // The branch rule for main is pinned by the workflow tests below: it may
@@ -575,7 +579,7 @@ describe("platform-reconcile: engine", () => {
     const { results, summary } = await reconcile(withMainRule(loadExpectations(nebutraPath)), {
       env: {
         ...TOKENS,
-        PLATFORM_RECONCILE_GITHUB_VARS: JSON.stringify({ DEPLOY_TARGET_SAILOR_DOCS: "ecs" }),
+        PLATFORM_RECONCILE_GITHUB_VARS: JSON.stringify({ DEPLOY_TARGET_AUTH: "ecs" }),
       },
       fetch: providers.fetch,
       exec: providers.exec,
@@ -593,10 +597,10 @@ describe("platform-reconcile: engine", () => {
     });
 
     expect(
-      find(results, "github", "Nebutra/Nebutra-Sailor", "variable DEPLOY_TARGET_SAILOR_DOCS"),
+      find(results, "github", "Nebutra/Nebutra-Sailor", "variable DEPLOY_TARGET_AUTH"),
     ).toMatchObject({
       status: STATUS.drift,
-      expected: "fly",
+      expected: "cloudflare-workers",
       actual: "ecs",
     });
     expect(
@@ -625,7 +629,7 @@ describe("platform-reconcile: engine", () => {
       [
         "fly nebutra-gateway secret QSTASH_TOKEN",
         "fly nebutra-gateway secret REDIS_URL",
-        "github Nebutra/Nebutra-Sailor variable DEPLOY_TARGET_SAILOR_DOCS",
+        "github Nebutra/Nebutra-Sailor variable DEPLOY_TARGET_AUTH",
         "github Nebutra/Nebutra-Sailor variable DEPLOY_TARGET_GATEWAY",
         "cloudflare nebutra-gateway-edge binding IP_LIMITER",
       ].sort(),
@@ -1180,18 +1184,17 @@ describe("platform-reconcile: daily workflow and docs", () => {
     );
   });
 
-  it("uses the shared setup action, the pinned flyctl action, and the secrets deploys already hold", () => {
+  it("uses the shared setup action and the secrets live providers hold, without retired tokens", () => {
     expect(workflow).toContain("uses: ./.github/actions/setup-node");
-    expect(workflow).toContain(
-      "uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1",
-    );
-    for (const secret of ["FLY_API_TOKEN", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"]) {
+    for (const secret of ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"]) {
       expect(workflow).toContain(`secrets.${secret}`);
     }
-    // The Vercel provider was retired on 2026-09-22; the daily run must not
-    // hold a token for a dashboard nobody owns.
+    // Vercel (2026-09-22) and Fly (2026-11-30) were retired; the daily run must
+    // not hold tokens or CLIs for dashboards nobody owns.
     expect(workflow).not.toContain("VERCEL_TOKEN");
     expect(workflow).not.toContain("VERCEL_ORG_ID");
+    expect(workflow).not.toContain("FLY_API_TOKEN");
+    expect(workflow).not.toContain("setup-flyctl");
     // Repository variables reach the engine from the workflow's own context, so
     // the job needs no token that can read the Variables API.
     expect(workflow).toMatch(/^\s+PLATFORM_RECONCILE_GITHUB_VARS: \$\{\{ toJSON\(vars\) \}\}$/m);

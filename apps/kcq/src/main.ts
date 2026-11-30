@@ -81,6 +81,6 @@ async function boot() {
 function showError(error: unknown) {
   const root = document.getElementById("app");
   if (!root) return;
-  renderBootError(root, error);
+  renderBootError(root, error, { onRetry: () => window.location.reload() });
 }
 void boot().catch(showError);

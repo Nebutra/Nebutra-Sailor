@@ -113,19 +113,16 @@ const INSTANCE_DIRECTORIES = [
   "infra/iac/railway",
 ];
 
-/** Workflows hard-wired to Nebutra hosts, Fly apps, the ECS IP or the Vercel team. */
+/** Workflows hard-wired to Nebutra hosts, Xiaojiyun bundles, the ECS IP or the Vercel team. */
 const NEBUTRA_ONLY_WORKFLOWS = [
   "bootstrap-forge-dns-leak.yml",
+  "build-kcq-xiaojiyun.yml",
   "carina-upstream-sync.yml",
   "deploy-auth-cloudflare.yml",
   "deploy-ecs.yml",
-  "deploy-fly-gateway.yml",
-  "deploy-fly.yml",
   "deploy-gateway.yml",
-  "deploy-kcq-fly.yml",
   "deploy-kuanlan-nginx.yml",
   "deploy-kuanlan-vercel.yml",
-  "issue-fly-certs.yml",
   "ops-cloudflare-whoami.yml",
   "ops-sync-auth-vercel-db.yml",
   "ops-vm-reclaim.yml",
@@ -317,15 +314,6 @@ function readBaseline(): Baseline {
   return JSON.parse(readFileSync(BASELINE_PATH, "utf8")) as Baseline;
 }
 
-function nebutraFlyManifests(): string[] {
-  const dir = join(REPO_ROOT, "infra/fly");
-  return readdirSync(dir)
-    .filter((name) => name.endsWith(".toml"))
-    .filter((name) => /^app\s*=\s*"nebutra-/m.test(readFileSync(join(dir, name), "utf8")))
-    .map((name) => `infra/fly/${name}`)
-    .sort();
-}
-
 beforeAll(() => {
   out = mkdtempSync(join(tmpdir(), "sailor-template-boundary-"));
   try {
@@ -364,19 +352,10 @@ describe("template boundary — .templateignore declares it", () => {
     expect(ignore, "an unanchored `ops/` rule would strip packages/ops/").not.toContain("ops/");
   });
 
-  it("lists every Fly manifest whose app is in Nebutra's org, so a new one must be classified", () => {
-    const manifests = nebutraFlyManifests();
-    expect(
-      manifests.length,
-      "no infra/fly/*.toml with app = nebutra-… — probe is broken",
-    ).toBeGreaterThan(5);
-    const missing = manifests.filter((m) => !ignore.includes(m));
-    expect(
-      missing,
-      `Fly manifests bound to Nebutra's org that .templateignore does not list:\n${missing
-        .map((m) => `  - ${m}`)
-        .join("\n")}`,
-    ).toEqual([]);
+  it("lists Nebutra instance container directories in .templateignore", () => {
+    for (const dir of ["infra/kcq/", "infra/carina/"]) {
+      expect(ignore, `.templateignore lost the directory rule \`${dir}\``).toContain(dir);
+    }
   });
 
   it("points at homes that exist, so the rules are not dead", () => {
@@ -486,14 +465,18 @@ describe("template boundary — the built template", () => {
     ).toEqual([]);
   });
 
-  it("ships no Fly manifest bound to Nebutra's org, nor the carina / dns-leak build files", () => {
+  it("ships no Nebutra KCQ or Carina container runtime files", () => {
     const leaked = [
-      ...nebutraFlyManifests(),
-      "infra/fly/Dockerfile.carina",
-      "infra/fly/Dockerfile.dns-leak",
-      "infra/fly/carina.nginx.conf",
+      "infra/kcq",
+      "infra/carina",
+      "infra/kcq/Dockerfile",
+      "infra/kcq/kcq.nginx.conf",
+      "infra/carina/Dockerfile",
+      "infra/carina/carina.nginx.conf",
     ].filter((p) => existsSync(join(out, p)));
-    expect(leaked, `Nebutra Fly files in the built template: ${leaked.join(", ")}`).toEqual([]);
+    expect(leaked, `Nebutra container files in the built template: ${leaked.join(", ")}`).toEqual(
+      [],
+    );
   });
 });
 

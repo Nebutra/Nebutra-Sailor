@@ -1032,12 +1032,12 @@ The template's default scaffold also mounts the Hono gateway (`backends/gateway`
 inside `apps/web` at `app/api/[[...route]]/route.ts` — one process, one origin
 — controlled by `GATEWAY_MODE` (`embedded` default; `external` 404s unmatched
 `/api/*` and mounts nothing). Nebutra's own deploy sets `GATEWAY_MODE=external`
-in `infra/fly/web.toml`, since the gateway below runs standalone.
+in its standalone service environment, since the gateway below runs standalone.
 
-Nebutra production topology (Vercel retired 2026-09-22):
+Nebutra production topology (Vercel retired 2026-09-22, Fly retired 2026-11-30):
 
 ```text
-Fly Machines (landing + product edges) -> Cloudflare Workers gateway -> Fly/ECS Origin -> PlanetScale Postgres / Upstash / R2 or OSS
+Xiaojiyun (landing + product edges via Cloudflare Tunnel) -> Cloudflare Workers gateway -> Xiaojiyun/ECS Origin -> PlanetScale Postgres / Upstash / R2 or OSS
 ```
 
 This is provider-switchable, not provider-locked. Use the per-service selectors
@@ -1045,10 +1045,10 @@ from `@nebutra/preset/deploy-target`; this deployment sets:
 
 | Service | Active | Selector |
 |---|---|---|
-| `web` | `fly` | `DEPLOY_TARGET_WEB` |
-| `landing` | `fly` | `DEPLOY_TARGET_LANDING` |
+| `web` | `standalone` | `DEPLOY_TARGET_WEB` |
+| `landing` | `standalone` | `DEPLOY_TARGET_LANDING` |
 | `gateway` | `cloudflare-workers` | `DEPLOY_TARGET_GATEWAY` |
-| `python-ai` | `fly` | `DEPLOY_TARGET_PYTHON_AI` |
+| `python-ai` | `ecs-docker` | `DEPLOY_TARGET_PYTHON_AI` |
 
 Frontends may switch to `standalone`, `cloudflare-pages`, or `railway` when an
 adapter is intentionally selected. Gateway may switch to `ecs-docker`, `k8s`,

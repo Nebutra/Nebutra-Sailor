@@ -119,7 +119,7 @@ describe("Deploy substrate governance", () => {
   it("no workflow deploys to Kubernetes on an automatic trigger", () => {
     // The trigger extractor must actually see something, or the loop below is
     // vacuously green.
-    expect(triggers(read("deploy-fly.yml"))).toContain("workflow_dispatch");
+    expect(triggers(read("deploy-ecs.yml"))).toContain("workflow_dispatch");
     expect(triggers(read("ci.yml")).length).toBeGreaterThan(0);
 
     expect(
@@ -306,172 +306,45 @@ describe("Deploy substrate governance", () => {
     }
   });
 
-  it("Fly origin workflow requires a token and does not cut DNS on push", () => {
-    const yml = read("deploy-fly.yml");
-    expect(yml).toContain("FLY_API_TOKEN");
-    expect(yml).toContain("Set repository secret FLY_API_TOKEN");
-    expect(yml).toContain("$GITHUB_WORKSPACE/infra/fly/${" + "{ matrix.app }}.toml");
-    expect(yml).toContain("point-host-dns-fly.sh");
-    expect(yml).toContain("github.event.inputs.cutover == 'true'");
-    expect(yml).toContain("uses: ./.github/actions/setup-node-pnpm");
-    expect(yml).toContain('pnpm turbo build --filter="${' + '{ matrix.package }}^..."');
-    expect(yml).toContain("resolve-fly-org.sh");
-    expect(yml).toContain(
-      'flyctl apps create "${' + '{ matrix.fly_app }}" --machines --org "$org" --yes',
-    );
-    expect(yml.indexOf("Setup flyctl")).toBeLessThan(yml.indexOf("Setup Node and pnpm"));
-    const certs = readFileSync(resolve(WORKFLOWS, "issue-fly-certs.yml"), "utf-8");
-    expect(certs).toContain("flyctl certs add");
-    expect(certs).toContain("nebutra-forge");
-    for (const app of ["forge", "router", "web", "pebble", "design", "auth"]) {
-      const toml = readFileSync(resolve(process.cwd(), "infra/fly", `${app}.toml`), "utf-8");
-      expect(toml, app).toContain('primary_region = "sin"');
-      expect(toml, app).toContain('HOSTNAME = "0.0.0.0"');
-      expect(toml, app).toContain('PORT = "8080"');
-      expect(toml, app).not.toContain("hkg");
+  it("keeps Fly workflows retired while preserving standalone, gateway, and Inngest runtime contracts", () => {
+    for (const retired of [
+      "deploy-fly.yml",
+      "deploy-fly-gateway.yml",
+      "issue-fly-certs.yml",
+      "deploy-vercel.yml",
+    ]) {
+      expect(existsSync(resolve(WORKFLOWS, retired)), retired).toBe(false);
     }
-  });
 
-  it("Hono origin has its own Fly workflow, not the Next standalone path", () => {
-    const yml = read("deploy-fly-gateway.yml");
-    expect(yml).toContain("FLY_API_TOKEN");
-    expect(yml).toContain("infra/runtime/docker/Dockerfile.gateway");
-    expect(yml).toContain("infra/fly/gateway.toml");
-    expect(yml).toContain("prepare-pnpm-deploy-node-runtime.mjs");
-    expect(yml).toContain("materialize-pnpm-deploy-bundle.sh");
-    expect(yml).toContain("packages/design/ui/dist");
-    expect(yml).toContain("nebutra-gateway");
-    expect(yml).toContain("/var/www/nebutra/api/.env");
-    expect(yml).toContain("https://nebutra-gateway.fly.dev/api/misc/health");
-    expect(yml).toContain("point-origin-dns-fly.sh");
-    expect(yml).toContain("github.event.inputs.cutover == 'true'");
-    expect(yml).not.toContain("assemble-next-standalone.sh");
-    expect(yml).not.toContain("Dockerfile.standalone");
-
-    const nextYml = read("deploy-fly.yml");
-    expect(nextYml).toContain("want_gateway");
-    expect(nextYml).toContain("want_cache");
-    expect(nextYml).toContain("UPSTASH_REDIS_REST_URL");
-    expect(nextYml).toContain("UPSTASH_REDIS_REST_TOKEN");
-    expect(nextYml).toContain("infra/runtime/docker/Dockerfile.gateway");
-    expect(nextYml).toContain("assemble-next-standalone.sh");
-    expect(nextYml.indexOf("assemble-next-standalone.sh")).toBeLessThan(
-      nextYml.indexOf("infra/runtime/docker/Dockerfile.gateway"),
-    );
     const assembleNext = readFileSync(
       resolve(process.cwd(), "infra/ops/scripts/assemble-next-standalone.sh"),
       "utf-8",
     );
     expect(assembleNext).toContain('cp -a "$WS/.next/standalone/." "$STAGE/"');
 
-    const toml = readFileSync(resolve(process.cwd(), "infra/fly/gateway.toml"), "utf-8");
-    expect(toml).toContain('primary_region = "sin"');
-    expect(toml).toContain('HOST = "0.0.0.0"');
-    expect(toml).toContain('PORT = "8080"');
-    expect(toml).toContain('path = "/api/misc/health"');
     const gatewayDocker = readFileSync(
       resolve(process.cwd(), "infra/runtime/docker/Dockerfile.gateway"),
       "utf-8",
     );
     expect(gatewayDocker).toContain("COPY --chown=appuser:nodejs deps ./node_modules");
     expect(gatewayDocker).toContain("COPY --chown=appuser:nodejs app-dist ./dist");
-    expect(toml).not.toContain("hkg");
 
     const wrangler = readFileSync(
       resolve(process.cwd(), "backends/gateway/wrangler.edge.toml"),
       "utf-8",
     );
-    expect(wrangler).toContain('ORIGIN_URL = "https://nebutra-gateway.fly.dev"');
+    expect(wrangler).toContain('ORIGIN_URL = "https://origin.nebutra.com"');
     expect(wrangler).not.toContain('ORIGIN_URL = "https://api.nebutra.com"');
-    expect(wrangler).not.toContain('ORIGIN_URL = "https://origin.nebutra.com"');
+    expect(wrangler).not.toContain("fly.dev");
 
-    const originDns = readFileSync(
-      resolve(process.cwd(), "infra/ops/scripts/point-origin-dns-fly.sh"),
-      "utf-8",
-    );
-    expect(originDns).toContain("'proxied':False");
-    expect(originDns).toContain("origin");
-
-    const certs = readFileSync(resolve(WORKFLOWS, "issue-fly-certs.yml"), "utf-8");
-    expect(certs).toContain("nebutra-gateway");
-    expect(certs).toContain("host: origin");
-  });
-
-  it("ships web and auth as Fly Machines, not through a Vercel workflow", () => {
-    // The Vercel path was retired on 2026-09-22. web and auth are Fly Machines
-    // (deploy-fly.yml) behind the edge Workers; a reintroduced Vercel workflow
-    // would be a second, unmetered deploy path.
-    expect(existsSync(resolve(WORKFLOWS, "deploy-vercel.yml"))).toBe(false);
-    const yml = read("deploy-fly.yml");
-    for (const row of [
-      { app: "web", flyApp: "nebutra-web" },
-      { app: "auth", flyApp: "nebutra-auth" },
-    ]) {
-      expect(yml).toContain(`"app":"${row.app}"`);
-      expect(yml).toContain(`"fly_app":"${row.flyApp}"`);
-    }
-  });
-
-  it("self-hosted Inngest: server is private and pinned, gateway keeps its URL, deploys guard registration", () => {
-    // ADR 2026-10-02. In production GET /api/inngest was a 500 (no signing key)
-    // behind a green health check, so no Inngest function ever ran.
-    const gateway = readFileSync(resolve(process.cwd(), "infra/fly/gateway.toml"), "utf-8");
-    expect(gateway).toContain('INNGEST_BASE_URL = "http://nebutra-inngest.internal:8288"');
-
-    const server = readFileSync(resolve(process.cwd(), "infra/fly/inngest.toml"), "utf-8");
-    expect(server).toContain('app = "nebutra-inngest"');
-    expect(server).toContain('primary_region = "sin"');
-    // pinned by tag AND digest, never :latest
-    expect(server).toMatch(/image = "inngest\/inngest:v\d+\.\d+\.\d+@sha256:[0-9a-f]{64}"/);
-    expect(server).toContain('app = "inngest start"');
-    // dual-stack bind: .internal resolves to IPv6 only
-    expect(server).toContain('INNGEST_HOST = "[::]"');
-    expect(server).toContain('INNGEST_SQLITE_DIR = "/data/sqlite"');
-    expect(server).toContain('source = "inngest_data"');
-    // private: no published port, no public http service
-    expect(server).not.toMatch(/^\s*\[http_service\]/m);
-    expect(server).not.toContain("[[services.ports]]");
-    // secrets are Fly secrets, never literals in the manifest
-    expect(server).not.toMatch(/^\s*INNGEST_(EVENT_KEY|SIGNING_KEY|REDIS_URI)\s*=/m);
-
-    // 2026-10-16: nebutra-redis restarted, inngest crash-looped on its Redis URI,
-    // spent the default on-failure budget (10 tries) in under two minutes and
-    // stayed stopped for a week. .internal does not wake a stopped Machine, so
-    // every gateway sync failed with "fetch failed". Both keep restarting.
-    const redis = readFileSync(resolve(process.cwd(), "infra/fly/redis.toml"), "utf-8");
-    for (const [name, toml] of [
-      ["inngest.toml", server],
-      ["redis.toml", redis],
-    ] as const) {
-      expect(toml, name).toMatch(
-        /^\[\[restart\]\]\s*\n\s*policy = "always"\s*\n\s*processes = \["app"\]/m,
-      );
-    }
-
-    const nextYml = read("deploy-fly.yml");
-    expect(nextYml).toContain("want_inngest");
-    expect(nextYml).toContain("deploy-inngest:");
-    expect(nextYml).toContain("infra/fly/inngest.toml");
-    // both gateway deploys register and require functions
-    for (const yml of [nextYml, read("deploy-fly-gateway.yml")]) {
-      expect(yml).toContain("verify-inngest-sync.sh https://nebutra-gateway.fly.dev");
-    }
     const guard = readFileSync(
       resolve(process.cwd(), "infra/ops/scripts/verify-inngest-sync.sh"),
       "utf-8",
     );
-    expect(guard).toContain("function_count");
     expect(guard).toContain("-X PUT");
-    // a "fetch failed" sync points at the server Machine, not at the gateway keys
-    expect(guard).toContain("flyctl machines list -a nebutra-inngest");
+    expect(guard).not.toContain("flyctl");
 
     const ignore = readFileSync(resolve(process.cwd(), ".templateignore"), "utf-8");
-    for (const f of [
-      "infra/fly/inngest.toml",
-      "infra/ops/scripts/bootstrap-inngest.sh",
-      "infra/ops/scripts/verify-inngest-sync.sh",
-    ]) {
-      expect(ignore, f).toContain(f);
-    }
+    expect(ignore).toContain("infra/ops/scripts/verify-inngest-sync.sh");
   });
 });

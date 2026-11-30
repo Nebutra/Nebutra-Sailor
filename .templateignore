@@ -344,36 +344,8 @@ infra/ops/email/
 .github/workflows/point-leak-dns.yml
 .github/workflows/point-open-dns.yml
 .github/workflows/point-status-dns.yml
-# Fly manifests: every `app = "nebutra-…"` names an app in Nebutra's Fly org.
-# Brand replacement does not rewrite Fly app names, so none is a template
-# default. The two Dockerfiles and the nginx conf exist only for carina /
-# dns-leak, whose deploy workflows are stripped above.
-infra/fly/acme.toml
-infra/fly/admin.toml
-infra/fly/ai.toml
-infra/fly/auth.toml
-infra/fly/carina.toml
-infra/fly/cliproxyapi.toml
-infra/fly/design.toml
-infra/fly/dns-leak.toml
-infra/fly/forge.toml
-infra/fly/gateway.toml
-infra/fly/idp.toml
-infra/fly/inngest.toml
-infra/fly/kuanlan.toml
-infra/fly/landing.toml
-infra/fly/new-api.toml
-infra/fly/para.toml
-infra/fly/pebble.toml
-infra/fly/redis.toml
-infra/fly/router.toml
-infra/fly/sailor-docs.toml
-infra/fly/web.toml
-infra/fly/Dockerfile.carina
-infra/fly/Dockerfile.dns-leak
-infra/fly/carina.nginx.conf
-infra/fly/Dockerfile.redis
-infra/fly/redis-start.sh
+# Carina static docs container config (Nebutra-instance only).
+infra/carina/
 # Dormant deploy kits — not part of the default topology (ADR 2026-06-04);
 # the k8s configmaps and ingress carry nebutra.com hosts.
 infra/iac/k8s/
@@ -405,6 +377,7 @@ tests/architecture/sailor-version.test.ts
 
 # Trellis task workspace — local development workflow state, never part of the template.
 .trellis/
+.nebutra/
 
 # ---------------------------------------------------------------------------
 # Weight — reference material nobody scaffolding a SaaS needs
@@ -475,14 +448,7 @@ CHANGELOG.md
 # KCQ is a first-party Nebutra product, not a Sailor scaffold surface.
 apps/kcq/
 apps/kcq-docs/
-infra/fly/kcq.toml
-infra/fly/Dockerfile.kcq
-infra/fly/kcq.nginx.conf
-infra/fly/kcq-supervisor.py
-infra/fly/kcq-python-entrypoint.py
-infra/fly/smoke-kcq-connector.sh
-infra/fly/test_kcq_supervisor.py
-infra/fly/kcq.security-headers.conf
+infra/kcq/
 infra/ops/scripts/*-kcq-edge-cache.sh
 # nebutra.com / acme.nebutra.com edge cache: Nebutra's zone, hosts and deploy wiring. The origin
 # side (apps/landing/src/lib/edge-cache.ts) ships; a project points its own CDN at those headers.
@@ -495,7 +461,7 @@ infra/ops/scripts/apply-r2-guardrails.sh
 infra/iac/cloudflare/r2/lifecycle/
 docs/architecture/2026-10-09-kcq-product-surface.md
 docs/architecture/2026-10-09-kcq-brand-architecture.md
-.github/workflows/deploy-kcq-fly.yml
+.github/workflows/build-kcq-xiaojiyun.yml
 
 # Instance-only KCQ upstream/product compatibility gate
 .github/workflows/kcq-compatibility.yml

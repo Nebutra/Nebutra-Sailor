@@ -79,25 +79,12 @@ and do **not** get a parallel `api.carina.*` origin.
 
 | Capability | Host + path |
 |---|---|
-| Product docs / LLM surface | `carina.nebutra.com` (**CF CNAME → Fly** `nebutra-carina`, proxied) |
+| Product docs / LLM surface | `carina.nebutra.com` (**Cloudflare proxied** static nginx, `infra/carina/carina.nginx.conf`) |
 | Skills / catalog URLs | `carina.nebutra.com/llms.txt`, `/data/rpc-catalog-*.json` |
 | Agent **execution** (Track B) | **Not this host.** Self-deployed Carina daemon; Sailor docks via private JSON-RPC (`CARINA_JSONRPC_URL`). See ADR 2026-08-03 + issue #384 |
 | Staging | **no host** — preview deploys / project isolation only |
 
-**Owner topology (2026-09-01):** DNS is a proxied CNAME to the Fly unique
-host for `nebutra-carina` (static nginx, `sin`). Do **not** point carina
-at Vercel. The ECS nginx vhost + rsync script stay as
-`rollback-carina-ecs` only.
-
-**Deploy:** `deploy-carina-fly.yml` (checks out `Nebutra/carina`, builds
-`apps/docs`, ships `dist/` as `infra/fly/Dockerfile.carina`).
-
-Legacy Vercel experiment (`deploy-vercel.yml` `app=carina`, dispatch only)
-and ECS rsync (`deploy-carina-ecs.yml`) are superseded.
-
-**Bring-up order:** (1) Fly Machine healthy on `nebutra-carina.fly.dev`
-(2) `fly certs add carina.nebutra.com` + ACME CNAME (3) grey CNAME then
-orange-cloud (4) smoke `/` + `/llms.txt` (must not 301 to apex).
+**Owner topology (2026-11-30):** Vercel (retired 2026-09-22) and Fly (retired 2026-11-30) are closed; Carina docs build from `Nebutra/carina` `apps/docs` using `infra/carina/` or `deploy-carina-ecs.yml`, with no parallel `api.carina.*` origin.
 
 ## Production truth (as of 2026-07-22)
 

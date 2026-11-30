@@ -11,7 +11,7 @@
 # R2_VERIFY_PUT=1 because listing is not the capability this app needs.
 set -euo pipefail
 
-export FLY_APP="${FLY_APP:-nebutra-ai}"
+export R2_APP_ID="${R2_APP_ID:-nebutra-ai}"
 export R2_TOKEN_NAME="${R2_TOKEN_NAME:-nebutra-ai-origin-uploads}"
 export R2_VERIFY_PUT=1
 export R2_GH_SECRET_PREFIX="${R2_GH_SECRET_PREFIX:-R2_ORIGIN}"

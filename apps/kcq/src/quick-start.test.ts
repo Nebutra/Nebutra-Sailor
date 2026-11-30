@@ -1,7 +1,7 @@
 import type { ChartController, SymbolSpec } from "@363045841yyt/klinechart-core";
 import {
-  InstrumentType,
   type InstrumentDescriptor,
+  InstrumentType,
 } from "@363045841yyt/klinechart-core/market-data";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createQuickStart } from "./quick-start";

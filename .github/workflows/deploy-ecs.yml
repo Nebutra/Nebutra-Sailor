@@ -5,7 +5,7 @@ name: Deploy to Cloud VM (PM2 Manual Fallback)
 # with AWS EC2, Alibaba Cloud ECS, Tencent Cloud CVM, GCP Compute Engine, or
 # any equivalent VM with SSH + Node.js + PM2.
 #
-# Production is Fly Machines (deploy-fly.yml) + Cloudflare Workers gateway;
+# Production runs on Xiaojiyun + Cloudflare Workers gateway;
 # this VM is the China-forward / rollback path. Auto-CI on this VM (see
 # `on.push`) is limited to product edges + the api-gateway (forge, router,
 # pebble, api). All other apps stay manual via workflow_dispatch to protect
@@ -66,7 +66,7 @@ on:
       - "packages/design/**"
       - "apps/forge/**"
       - "apps/router/**"
-      # idp / admin / sailor-docs ship on Fly (deploy-fly.yml).
+      # idp / admin / sailor-docs ship outside this PM2 fleet.
       # Keep the VM bundle as rollback via workflow_dispatch; do not auto-push
       # them here or a later main push will steal DNS back to Shanghai.
       - "apps/pebble/**"

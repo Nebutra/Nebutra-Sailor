@@ -82,7 +82,7 @@ export function renderBootError(root: HTMLElement, error: unknown, options: Boot
   retry.type = "button";
   retry.className = `${buttonVariants({ size: "sm" })} boot-retry`;
   retry.textContent = "重新加载";
-  retry.onclick = options.onRetry ?? (() => doc.defaultView?.location.reload());
+  if (options.onRetry) retry.onclick = options.onRetry;
 
   const home = doc.createElement("a");
   home.href = "/home";

@@ -47,16 +47,6 @@ describe("Vercel deploy surface is retired", () => {
     }
   });
 
-  it("ships landing as a Fly Machine with the apex cutover wired", () => {
-    const fly = readText(".github/workflows/deploy-fly.yml");
-    expect(fly).toContain('"app":"landing"');
-    expect(fly).toContain('"fly_app":"nebutra-landing"');
-    expect(fly).toContain("point-landing-dns-fly.sh");
-    const toml = readText("infra/fly/landing.toml");
-    expect(toml).toContain('app = "nebutra-landing"');
-    expect(toml).toContain('primary_region = "sin"');
-  });
-
   it("has no Vercel DNS target left in point-dns.yml", () => {
     const pointDns = readText(".github/workflows/point-dns.yml");
     expect(pointDns).not.toMatch(/^\s+- vercel$/m);

@@ -9,8 +9,9 @@ import {
 import { DEFAULT_BRAND } from "../../../scripts/brand-types";
 
 /**
- * Contract lock for carina.nebutra.com — product docs on Fly (static nginx
- * Machine in sin). ECS rsync stays rollback-only.
+ * Contract lock for carina.nebutra.com — static Astro docs with no parallel
+ * `api.carina.*` origin. Fly was retired on 2026-11-30; container/nginx config
+ * lives under `infra/carina/` and ECS rsync stays available as rollback.
  */
 describe("carina domain closure", () => {
   it("brand SSOT carries carina.nebutra.com", () => {
@@ -25,47 +26,34 @@ describe("carina domain closure", () => {
     const ecsLine = raw.split("\n").find((l) => l.startsWith("ecs_surfaces:"));
     expect(ecsLine ?? "").not.toMatch(/carina/);
     expect(raw).toMatch(/^\s*carina,/m);
-    const flyLine = raw.split("\n").find((l) => l.startsWith("fly_surfaces:"));
-    expect(flyLine ?? "").not.toMatch(/carina/);
   });
 
-  it("DOMAINS.md documents Fly and no parallel origin", () => {
+  it("DOMAINS.md documents Carina docs and forbids a parallel api.carina.* origin", () => {
     const domains = readFileSync("docs/DOMAINS.md", "utf-8");
     expect(domains).toContain("carina.nebutra.com");
-    expect(domains).toContain("deploy-carina-fly");
     expect(domains).toMatch(/api\.carina\.\*/);
     expect(domains).toContain("Nebutra/carina");
-    expect(domains).toMatch(/Fly|fly\.dev/i);
+    expect(domains).toContain("infra/carina/");
   });
 
-  it("Fly nginx + deploy workflow exist; ECS files stay as rollback", () => {
-    const flyConf = join(process.cwd(), "infra/fly/carina.nginx.conf");
-    const flyToml = join(process.cwd(), "infra/fly/carina.toml");
-    const flyWf = join(process.cwd(), ".github/workflows/deploy-carina-fly.yml");
+  it("keeps static nginx under infra/carina/ and ECS rollback files intact while retiring Fly", () => {
+    const carinaConf = join(process.cwd(), "infra/carina/carina.nginx.conf");
+    const carinaDocker = join(process.cwd(), "infra/carina/Dockerfile");
     const ecsConf = join(process.cwd(), "infra/runtime/nginx/conf.d/carina.nebutra.com.conf");
     const ecsScript = join(process.cwd(), "infra/ops/scripts/deploy-carina-docs-ecs.sh");
     const ecsWf = join(process.cwd(), ".github/workflows/deploy-carina-ecs.yml");
 
-    expect(existsSync(flyConf), flyConf).toBe(true);
-    expect(existsSync(flyToml), flyToml).toBe(true);
-    expect(existsSync(flyWf), flyWf).toBe(true);
+    expect(existsSync(carinaConf), carinaConf).toBe(true);
+    expect(existsSync(carinaDocker), carinaDocker).toBe(true);
     expect(existsSync(ecsConf), ecsConf).toBe(true);
     expect(existsSync(ecsScript), ecsScript).toBe(true);
     expect(existsSync(ecsWf), ecsWf).toBe(true);
+    expect(existsSync(join(process.cwd(), "infra/fly/carina.toml"))).toBe(false);
+    expect(existsSync(join(process.cwd(), ".github/workflows/deploy-carina-fly.yml"))).toBe(false);
 
-    const flyBody = readFileSync(flyConf, "utf-8");
-    expect(flyBody).toContain("listen 8080");
-    expect(flyBody).not.toMatch(/return 301 https:\/\/nebutra\.com/);
-
-    const toml = readFileSync(flyToml, "utf-8");
-    expect(toml).toContain('app = "nebutra-carina"');
-    expect(toml).toContain('primary_region = "sin"');
-
-    const deploy = readFileSync(flyWf, "utf-8");
-    expect(deploy).toContain("Nebutra/carina");
-    expect(deploy).toContain("nebutra-carina");
-    expect(deploy).toContain("/var/www/nebutra/carina/current");
-    expect(deploy).toContain("FLY_API_TOKEN");
+    const nginxBody = readFileSync(carinaConf, "utf-8");
+    expect(nginxBody).toContain("listen 8080");
+    expect(nginxBody).not.toMatch(/return 301 https:\/\/nebutra\.com/);
 
     const ecsDeploy = readFileSync(ecsWf, "utf-8");
     expect(ecsDeploy).toContain("rollback-carina-ecs");

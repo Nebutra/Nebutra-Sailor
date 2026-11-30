@@ -35,14 +35,10 @@ jobs:
       - name: Setup Node
         uses: ./.github/actions/setup-node
 
-      - name: Setup flyctl
-        uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1
-
       - name: Reconcile
         env:
-          # No VERCEL_* here: the expectations doc stopped declaring Vercel
-          # projects when the deploy surface moved to Fly (2026-09-22).
-          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          # No VERCEL_* or FLY_* here: Vercel was retired on 2026-09-22 and Fly
+          # was retired on 2026-11-30 when workloads moved to Xiaojiyun.
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
           # The workflow already sees every repository variable. Hand them to the

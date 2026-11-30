@@ -1,0 +1,137 @@
+name: Build KCQ Xiaojiyun release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-kcq-xiaojiyun-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout Nebutra deployment files
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Resolve canonical library revision
+        id: chart
+        run: node -e 'const s=require("./apps/kcq/chart-source.json"); if(!/^[a-f0-9]{40}$/.test(s.commit)) throw new Error("Expected immutable KCQ SHA"); require("fs").appendFileSync(process.env.GITHUB_OUTPUT, "commit="+s.commit+"\nrepository="+new URL(s.repository).pathname.replace(/^\//, "").replace(/\.git$/, "")+"\n")'
+
+      - name: Checkout KCQ
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ steps.chart.outputs.repository }}
+          ref: ${{ steps.chart.outputs.commit }}
+          path: kcq-source
+
+      - name: Resolve immutable connector sources
+        id: connectors
+        run: |
+          node -e 'const s=require("./apps/kcq/connector-sources.json"); const o=[]; for (const k of ["gotdx","python","binance"]) { if(!/^[a-f0-9]{40}$/.test(s[k].commit)) throw Error("Expected immutable SHA for "+k); o.push(k+"_repository="+s[k].repository, k+"_commit="+s[k].commit); } require("fs").appendFileSync(process.env.GITHUB_OUTPUT, o.join("\n")+"\n");'
+
+      - name: Checkout GOTDX connector
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ steps.connectors.outputs.gotdx_repository }}
+          ref: ${{ steps.connectors.outputs.gotdx_commit }}
+          path: connector-gotdx
+
+      - name: Checkout TradingView connector
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ steps.connectors.outputs.python_repository }}
+          ref: ${{ steps.connectors.outputs.python_commit }}
+          path: connector-python
+
+      - name: Checkout Binance V1 connector
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ steps.connectors.outputs.binance_repository }}
+          ref: ${{ steps.connectors.outputs.binance_commit }}
+          path: connector-binance
+
+      - name: Setup product toolchain
+        uses: ./.github/actions/setup-node-pnpm
+        with:
+          node-version: "26.4.0"
+          install-command: pnpm install --frozen-lockfile --filter @nebutra/kcq... --filter @nebutra/kcq-docs...
+
+      - name: Refresh community activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node apps/kcq/scripts/refresh-community.mjs
+
+      - name: Validate library and product compatibility
+        env:
+          VITE_PUBLIC_POSTHOG_KEY: ${{ vars.NEXT_PUBLIC_POSTHOG_KEY || secrets.NEXT_PUBLIC_POSTHOG_KEY }}
+          VITE_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST || 'https://analytics.nebutra.com' }}
+          KCQ_UI_SERVE: "true"
+          KCQ_UI_BROWSER: chrome
+        run: |
+          set -euo pipefail
+          export KCQ_SOURCE_DIR="$GITHUB_WORKSPACE/kcq-source"
+          node --test apps/kcq/scripts/upstream.test.mjs
+          node apps/kcq/scripts/verify.mjs
+          grep -q 'KCQ · Nebutra' apps/kcq/dist/index.html
+          google-chrome --version
+          node apps/kcq/scripts/ui-smoke.mjs
+
+      - name: Build documentation
+        run: |
+          set -euo pipefail
+          export KCQ_SOURCE_DIR="$GITHUB_WORKSPACE/kcq-source"
+          pnpm turbo run build --filter=@nebutra/kcq-docs^...
+          pnpm --filter @nebutra/kcq-docs build
+          test -f apps/kcq-docs/dist/docs.html
+          test -f apps/kcq-docs/dist/zh/docs.html
+
+      - name: Stage image (static product, nginx and connectors)
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/stage-kcq"
+          rm -rf "$stage"
+          mkdir -p "$stage/html"
+          cp -R apps/kcq/dist/. "$stage/html/"
+          cp -R apps/kcq-docs/dist/. "$stage/html/"
+          cp -R connector-gotdx "$stage/gotdx"
+          cp -R connector-python "$stage/python"
+          cp -R connector-binance "$stage/binance"
+          rm -rf "$stage/gotdx/.git" "$stage/python/.git" "$stage/binance/.git"
+          cp infra/kcq/Dockerfile "$stage/Dockerfile"
+          cp infra/kcq/kcq.nginx.conf "$stage/nginx.conf"
+          cp infra/kcq/kcq.security-headers.conf "$stage/security-headers.conf"
+          cp infra/kcq/kcq-supervisor.py infra/kcq/kcq-python-entrypoint.py infra/kcq/smoke-kcq-connector.sh "$stage/"
+          printf '.git\n.venv\n__pycache__\n' > "$stage/.dockerignore"
+          echo "STAGE=$stage" >> "$GITHUB_ENV"
+
+      - name: Validate market proxy configuration
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s infra/kcq -p 'test_kcq_*.py'
+          docker run --rm -v "$STAGE/nginx.conf:/etc/nginx/conf.d/default.conf:ro" -v "$STAGE/security-headers.conf:/etc/nginx/snippets/kcq-security-headers.conf:ro" nginx:1.27-alpine nginx -t
+          python3 -m py_compile infra/kcq/kcq-supervisor.py infra/kcq/kcq-python-entrypoint.py
+
+      - name: Build image from the pinned sources
+        run: |
+          set -euo pipefail
+          docker build --platform linux/amd64 -t nebutra-kcq-release "$STAGE"
+          container=$(docker create nebutra-kcq-release)
+          trap 'docker rm "$container" >/dev/null' EXIT
+          docker export "$container" | gzip -1 > "$RUNNER_TEMP/kcq-rootfs.tar.gz"
+          gzip -t "$RUNNER_TEMP/kcq-rootfs.tar.gz"
+
+      - name: Upload KCQ runtime
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: bundle-kcq
+          path: ${{ runner.temp }}/kcq-rootfs.tar.gz
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error

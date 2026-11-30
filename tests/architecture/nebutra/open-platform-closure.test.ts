@@ -34,18 +34,11 @@ describe("open platform closure", () => {
     ).toBe(true);
   });
 
-  it("points open.nebutra.com at the landing Fly Machine", () => {
-    expect(existsSync(join(process.cwd(), "infra/ops/scripts/point-fly-dns.sh"))).toBe(true);
-    const pointDns = readFileSync(join(process.cwd(), ".github/workflows/point-dns.yml"), "utf-8");
-    expect(pointDns).toContain("open/fly)");
-    expect(pointDns).toContain("point-fly-dns.sh; fly_app=nebutra-landing");
-  });
-
-  it("is a Fly landing alias, not an ECS surface", () => {
+  it("is a landing host alias, not an ECS surface", () => {
     const raw = readFileSync("infra/ops/dns/topology.defaults.yaml", "utf-8");
-    expect(raw).toMatch(/fly_surfaces:.*\bopen\b/);
     const ecsLine = raw.split("\n").find((line) => line.startsWith("ecs_surfaces:"));
     expect(ecsLine ?? "").not.toMatch(/\bopen\b/);
+    expect(raw).toMatch(/^\s*open,/m);
   });
 
   it("documents the host as a landing alias with the console on app", () => {

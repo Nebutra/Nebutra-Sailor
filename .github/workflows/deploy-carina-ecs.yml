@@ -1,6 +1,6 @@
 name: Deploy Carina docs (ECS)
 
-# Rollback only. Live carina.nebutra.com is Fly (deploy-carina-fly.yml).
+# Rollback / Shanghai ECS rsync for carina.nebutra.com.
 # Dispatch this to refresh the Shanghai nginx copy; it does not steal DNS
 # unless you also flip the A record by hand.
 

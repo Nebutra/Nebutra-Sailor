@@ -113,21 +113,17 @@ const MUST_STRIP = [
   // Product deploy / DNS (sample — globs cover the rest in .templateignore)
   ".github/workflows/point-dns.yml",
   ".github/workflows/deploy-carina-ecs.yml",
-  ".github/workflows/deploy-carina-fly.yml",
-  ".github/workflows/deploy-new-api-fly.yml",
-  ".github/workflows/deploy-dns-leak-fly.yml",
+  ".github/workflows/build-kcq-xiaojiyun.yml",
   ".github/workflows/sync-subrepo-mirrors.yml",
   // Nebutra-instance ops vs Sailor-product boundary (TEMPLATE.md) — the three
-  // declared homes plus samples of the listed workflows / Fly manifests.
+  // declared homes plus samples of the listed workflows / instance infra.
   "ops",
   "docs/ops/nebutra",
   "tests/architecture/nebutra",
   "infra/iac/k8s",
   "infra/iac/railway",
-  "infra/fly/gateway.toml",
-  "infra/fly/web.toml",
-  ".github/workflows/deploy-fly-gateway.yml",
-  ".github/workflows/deploy-fly.yml",
+  "infra/kcq",
+  "infra/carina",
   ".github/workflows/ops-vm-triage.yml",
   "tests/architecture/template-boundary.test.ts",
   // Declared provider state + its daily reconcile name Nebutra's projects/apps
