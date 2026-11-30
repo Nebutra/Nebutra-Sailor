@@ -1,16 +1,8 @@
 import { brand } from "@nebutra/brand/metadata";
 /** Account/workspace actions are separate from chart presentation. */
 
-import { KlineChart } from "@363045841yyt/klinechart";
-import {
-  AgentWorkbenchShell,
-  BrowserAgentBridge,
-  createAgentPanelWidthStorage,
-  createBrowserRuntimeSessions,
-  ReadOnlyProviderCredentialStore,
-} from "@363045841yyt/klinechart/agent";
+import type { PersistedMarketDataHost } from "@363045841yyt/klinechart";
 import type { ChartController } from "@363045841yyt/klinechart-core";
-import { scopedPersistenceName } from "@363045841yyt/klinechart-core/persistence-scope";
 import {
   type BrowserAuthContext,
   buildAuthCenterSignInUrl,
@@ -19,25 +11,19 @@ import {
 import { computed, onBeforeUnmount, onMounted, shallowRef } from "vue";
 import { createActivationAnalytics } from "./activation";
 import { APP_PATH } from "./main-route";
-import {
-  createManagedAiClient,
-  MANAGED_AI_CREDENTIAL,
-  MANAGED_AI_MODEL,
-  MANAGED_AI_NAME,
-  MANAGED_AI_OUTPUT_TOKENS,
-  managedAiFetch,
-} from "./managed-ai";
+import { createManagedAiClient } from "./managed-ai";
 import type { MarketConnections } from "./market-connections";
 import { createQuickStart, MARKET_SHORTCUTS } from "./quick-start";
 import type { WalletState } from "./wallet";
-import { collectRunMilestones, type HelpSection } from "./workbench-support";
+import { configureWorkbenchAgent, watchManagedBalance } from "./workbench-agent";
+import type { HelpSection } from "./workbench-support";
 
-export { AgentWorkbenchShell, KlineChart };
 export interface WorkbenchProps {
   context: BrowserAuthContext | null;
   auth: ReturnType<typeof createAuthCenterBrowserClient>;
   scope: string;
   marketConnections: MarketConnections;
+  marketHost: PersistedMarketDataHost;
 }
 export function useWorkbench(props: WorkbenchProps) {
   const busy = shallowRef(false);
@@ -74,9 +60,9 @@ export function useWorkbench(props: WorkbenchProps) {
   const analyticsConsent = shallowRef(analytics.getConsent());
   const quickStart = createQuickStart({
     getController: () => controller.value,
+    getProvider: (id) => props.marketHost.context.registry.get(id),
     track: analytics.track,
   });
-  const collectRuns = collectRunMilestones(Date.now());
   let chartLoaded = false;
   const diagnostics = computed(() => ({
     chartRevision: __KCQ_CHART_REVISION__,
@@ -98,7 +84,11 @@ export function useWorkbench(props: WorkbenchProps) {
   function retryChart() {
     const chart = controller.value;
     const spec = chart?.symbols.peek()[0];
-    if (chart && spec && !dataLoading.value) chart.setSymbols([spec]);
+    if (chart && spec && !dataLoading.value) {
+      void chart.setPrimaryMarket(spec).catch(() => {
+        error.value = "行情暂不可用，请重试。";
+      });
+    }
   }
   let unsubscribeData: (() => void)[] = [];
   // The workspace named here is the one whose KCQ wallet pays for Agent calls and the one
@@ -124,31 +114,10 @@ export function useWorkbench(props: WorkbenchProps) {
   function onWalletFocus() {
     if (document.visibilityState === "visible") void refreshWallet();
   }
-  const bridge = new BrowserAgentBridge({
-    managedProvider: {
-      name: MANAGED_AI_NAME,
-      baseUrl: managedAi.baseUrl,
-      model: { id: MANAGED_AI_MODEL, maxOutputTokens: MANAGED_AI_OUTPUT_TOKENS },
-      credentials: new ReadOnlyProviderCredentialStore(MANAGED_AI_CREDENTIAL),
-      fetch: managedAiFetch(undefined, workspace, {
-        // The library only sees a failed request; the shell offers the way forward.
-        onInsufficientBalance: () => {
-          lowBalance.value = true;
-          void refreshWallet();
-        },
-      }),
-    },
-    getChartAgent: () => controller.value?.agent,
-    createSessions: (redaction) =>
-      createBrowserRuntimeSessions({
-        databaseName: scopedPersistenceName("agent-sessions"),
-        redaction,
-      }),
-  });
-  const panelWidthStorage = createAgentPanelWidthStorage();
-  const unsubscribeAgent = bridge.subscribe((event) => {
-    if (event.type !== "session.snapshot") return;
-    for (const action of collectRuns(event.snapshot.runs)) void analytics.track({ action });
+  configureWorkbenchAgent(props.scope, workspace);
+  const unwatchBalance = watchManagedBalance(props.scope, () => {
+    lowBalance.value = true;
+    void refreshWallet();
   });
   const signInUrl = buildAuthCenterSignInUrl(window.location.origin + APP_PATH, {
     NEXT_PUBLIC_AUTH_URL: `https://${brand.domains.auth}`,
@@ -160,7 +129,6 @@ export function useWorkbench(props: WorkbenchProps) {
     error.value = "";
     try {
       await props.auth.selectWorkspace(id);
-      await bridge.close();
       window.location.reload();
     } catch (cause) {
       error.value = cause instanceof Error ? cause.message : "工作区切换失败，请重试。";
@@ -173,7 +141,6 @@ export function useWorkbench(props: WorkbenchProps) {
     error.value = "";
     try {
       await props.auth.signOut();
-      await bridge.close();
       window.location.reload();
     } catch (cause) {
       error.value = cause instanceof Error ? cause.message : "退出失败，请重试。";
@@ -189,7 +156,9 @@ export function useWorkbench(props: WorkbenchProps) {
     chartReady.value = true;
     const updateDataState = () => {
       hasData.value = value.data.peek().length > 0;
-      hasSelection.value = value.symbols.peek().some((spec) => Boolean(spec.symbol.trim()));
+      hasSelection.value = value.symbols
+        .peek()
+        .some((spec) => Boolean(spec.instrument.symbol.trim()));
       if (hasSelection.value && (quickStart.loading.value || quickStart.error.value))
         quickStart.cancel();
       dataLoading.value = value.dataLoading.peek();
@@ -203,7 +172,6 @@ export function useWorkbench(props: WorkbenchProps) {
     unsubscribeData = [value.data, value.dataLoading, value.dataError, value.symbols].map(
       (signal) => signal.subscribe(updateDataState),
     );
-    bridge.bindChartAgent(value.agent);
     onThemeChange(value.theme.peek());
   }
   function onThemeChange(theme: "light" | "dark") {
@@ -218,13 +186,12 @@ export function useWorkbench(props: WorkbenchProps) {
   onBeforeUnmount(() => {
     quickStart.cancel();
     controller.value = null;
-    unsubscribeAgent();
+    unwatchBalance();
     walletRequest?.abort();
     window.removeEventListener("focus", onWalletFocus);
     unsubscribeData.forEach((unsubscribe) => {
       unsubscribe();
     });
-    void bridge.close();
   });
   return {
     busy,
@@ -246,8 +213,6 @@ export function useWorkbench(props: WorkbenchProps) {
     setAnalyticsConsent,
     diagnostics,
     error,
-    bridge,
-    panelWidthStorage,
     signInUrl,
     switchWorkspace,
     signOut,

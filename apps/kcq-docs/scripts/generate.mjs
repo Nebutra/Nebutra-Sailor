@@ -120,7 +120,7 @@ write(
   `${JSON.stringify(
     {
       commit: pin.commit,
-      source: links.blob("packages/core/src/foundation/agent/chartToolRegistry.ts"),
+      source: links.blob("packages/core/src/features/agent/tools/impl/catalog.ts"),
       tools: tools.map(
         ({
           name,

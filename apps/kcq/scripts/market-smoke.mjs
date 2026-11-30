@@ -99,8 +99,8 @@ try {
       await page.keyboard.press("Escape");
       await feedback.waitFor({ state: "hidden" });
       if (zoomSteps) {
-        await page.getByTestId("agent-panel-open").click();
-        await page.getByTestId("agent-panel").waitFor();
+        await page.getByRole("button", { name: "Agent", exact: true }).click();
+        await page.getByRole("complementary", { name: "Agent", exact: true }).waitFor();
         const previous = bars.length;
         for (let step = 0; step < zoomSteps; step++) {
           await page.getByRole("button", { name: "缩小", exact: true }).click();
@@ -124,8 +124,8 @@ try {
         `${id}: history must not be truncated to one page`,
       );
       await page.getByRole("button", { name: "默认布局", exact: true }).click();
-      await page.getByRole("menuitem", { name: "保存布局", exact: true }).click();
-      await page.getByRole("status", { name: "布局保存成功", exact: true }).waitFor();
+      await page.getByText("保存布局", { exact: true }).click();
+      await page.getByText("布局已保存", { exact: true }).waitFor();
       await page.keyboard.press("Escape");
       const previous = bars.length;
       await page.reload({ waitUntil: "domcontentloaded" });

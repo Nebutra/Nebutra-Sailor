@@ -34,9 +34,6 @@ const { publicBoundary } = await import(
   pathToFileURL(resolve(root, "scripts/public-boundary.mjs")).href
 );
 const { appPreload } = await import(pathToFileURL(resolve(root, "scripts/app-preload.mjs")).href);
-const { indicatorEntrypointsPlugin } = await import(
-  pathToFileURL(resolve(source, "scripts/indicator-entrypoints-plugin.mjs")).href
-);
 const vueRuntime = upstream.resolve("vue/dist/vue.runtime.esm-bundler.js");
 
 /** Dev only: mirror nginx (`/` → `/app`, public paths → public.html; see infra/fly/kcq.nginx.conf). */
@@ -103,7 +100,6 @@ export default ({ isSsrBuild }) => ({
     ...(isSsrBuild ? [] : [appPreload()]),
     tailwindcss(),
     contractResourcesPlugin(),
-    indicatorEntrypointsPlugin(),
     babel({
       include: [/\/src\/.*\.ts$/],
       exclude: [/node_modules/],
@@ -186,6 +182,10 @@ export default ({ isSsrBuild }) => ({
       {
         find: /^@vue-src\//,
         replacement: `${resolve(source, "packages/vue/src")}/`,
+      },
+      {
+        find: /^@363045841yyt\/klinechart-script\/worker$/,
+        replacement: resolve(source, "packages/script/dist/worker/index.js"),
       },
       ...createCoreSourceAliases(resolve(source, "packages/core/src")),
       ...createWorkspaceSourceAliases(source, {

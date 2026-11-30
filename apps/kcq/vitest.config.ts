@@ -8,6 +8,10 @@ const source = resolveChartSource(fileURLToPath(new URL(".", import.meta.url)));
 export default defineConfig({
   resolve: {
     alias: {
+      "@kcq-test/browser-market": resolve(
+        source,
+        "packages/vue/src/features/market/impl/persisted-market-data-host.ts",
+      ),
       "@363045841yyt/klinechart/agent": resolve(source, "packages/vue/dist/agent.js"),
       "@363045841yyt/klinechart": resolve(source, "packages/vue/dist/index.js"),
       "@363045841yyt/klinechart-agent-runtime/browser": resolve(

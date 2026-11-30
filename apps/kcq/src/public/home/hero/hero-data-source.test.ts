@@ -3,7 +3,7 @@ import { CACHED_BARS, HERO_INSTRUMENT, HERO_QUERY } from "./bars";
 import { createHeroDataSource } from "./hero-data-source";
 
 describe("landing chart data source", () => {
-  it("serves bounded history and invalidates existing subscriptions when the snapshot changes", async () => {
+  it("serves bounded history and publishes snapshots and releases closed streams", async () => {
     const initial = CACHED_BARS.slice(-4);
     const { source, setBars } = createHeroDataSource(initial);
     const signal = new AbortController().signal;
@@ -16,19 +16,27 @@ describe("landing chart data source", () => {
     expect(bars).toEqual(initial.slice(1, 3));
     expect(olderData).toBe("available");
 
-    const invalidate = vi.fn();
-    const unsubscribe = source.bars.subscribe!(request, {
-      invalidate,
-      update: vi.fn(),
-      status: vi.fn(),
-      error: vi.fn(),
-    });
+    const onFrame = vi.fn();
+    const stream = source.stream!({
+      source: source.id,
+      channel: "bars",
+      instrumentIds: [instrument.id],
+      period: HERO_QUERY.period,
+      adjustment: HERO_QUERY.adjustment,
+      barAggregation: HERO_QUERY.barAggregation,
+    }, { onFrame, onOpen: vi.fn(), onClose: vi.fn() });
+    stream.open();
+    expect(onFrame).toHaveBeenCalledTimes(2);
     const updated = CACHED_BARS.slice(-2);
     setBars(updated);
-    expect(invalidate).toHaveBeenCalledOnce();
+    expect(onFrame).toHaveBeenLastCalledWith(expect.objectContaining({
+      type: "snapshot",
+      instrumentId: instrument.id,
+      bars: updated,
+    }));
     expect(await source.bars.fetch(request)).toEqual({ bars: updated, olderData: "exhausted" });
-    unsubscribe();
+    stream.close();
     setBars(initial);
-    expect(invalidate).toHaveBeenCalledOnce();
+    expect(onFrame).toHaveBeenCalledTimes(3);
   });
 });

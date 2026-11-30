@@ -14,8 +14,9 @@ const T = {
   en: {
     toolsTitle: "Tool reference",
     toolsDescription:
-      "Every tool the agent can call, generated from the chart's @Tool registry at the pinned commit.",
+      "Every tool the agent can call, generated from the chart's tool catalog at the pinned commit.",
     groups: {
+      scripts: ["Scripts", "Read, author and validate indicator scripts."],
       panes: ["Panes", "Create, arrange and fill indicator panes."],
       drawings: ["Drawings", "Read, create, copy, update and delete drawings on the chart."],
       comparisons: ["Comparisons", "Overlay other instruments on the main chart."],
@@ -60,8 +61,9 @@ const T = {
   },
   zh: {
     toolsTitle: "工具参考",
-    toolsDescription: "Agent 可调用的全部工具，由固定提交中图表的 @Tool 注册表生成。",
+    toolsDescription: "Agent 可调用的全部工具，由固定提交中图表的工具目录生成。",
     groups: {
+      scripts: ["脚本", "读取、编写与验证指标脚本。"],
       panes: ["窗格", "创建、排列和填充指标窗格。"],
       drawings: ["画线", "读取、创建、复制、修改和删除图表上的画线。"],
       comparisons: ["对比", "在主图上叠加其他品种。"],
@@ -128,8 +130,8 @@ export function toolPages(tools, { source, links, pin }) {
     );
     const intro =
       lang === "en"
-        ? `The agent operates the chart through **${tools.length} tools**: ${tools.length - readOnly} change the chart, ${readOnly} only read. Chart tools are ordinary chart methods annotated with \`@Tool\`, so the agent and the interface call the same code. A read-only agent session receives only the read-only tools.`
-        : `Agent 通过 **${tools.length} 个工具**操作图表：${tools.length - readOnly} 个会修改图表，${readOnly} 个只读。图表工具就是标注了 \`@Tool\` 的普通图表方法，Agent 与界面调用同一份代码。只读会话只会拿到只读工具。`;
+        ? `The agent operates the chart through **${tools.length} tools**: ${tools.length - readOnly} change the chart, ${readOnly} only read. The Agent executes the same chart capabilities as the interface. A read-only agent session receives only the read-only tools.`
+        : `Agent 通过 **${tools.length} 个工具**操作图表：${tools.length - readOnly} 个会修改图表，${readOnly} 个只读。Agent 与界面共享图表能力。只读会话只会拿到只读工具。`;
     const runtimeNote =
       lang === "en"
         ? "At run time the browser registry appends the live `sourceId` and `paneId` values to the descriptions of the market-data, comparison and drawing tools, so the model only picks values that exist."
@@ -495,7 +497,7 @@ export function packagePages(source, { links }) {
 
 /* ── Live bars SSE contract ──────────────────────────────────────────────── */
 
-const LIVE_TYPES = "packages/core/src/data/live/types.ts";
+const LIVE_TYPES = "packages/core/src/data/stream/types.ts";
 const PROTOCOL = "packages/core/src/data/provider/protocol/types.ts";
 
 export function readLiveContract(source) {
@@ -506,141 +508,96 @@ export function readLiveContract(source) {
     sf.statements.find(
       (s) => (ts.isTypeAliasDeclaration(s) || ts.isInterfaceDeclaration(s)) && s.name.text === name,
     );
-  const frameAlias = find("LiveBarsFrame");
+  const fieldsOf = (members) =>
+    members.filter(ts.isPropertySignature).map((m) => ({
+      name: text(m.name),
+      type: m.type ? text(m.type) : "unknown",
+      optional: Boolean(m.questionToken),
+    }));
+  const frameAlias = find("StreamFrame");
   if (!frameAlias || !ts.isUnionTypeNode(frameAlias.type))
-    throw new Error("LiveBarsFrame union missing");
+    throw new Error("StreamFrame union missing");
+  const envelope = fieldsOf(find("FrameEnvelope").members);
   const frames = frameAlias.type.types.map((member) => {
-    const fields = member.members.filter(ts.isPropertySignature).map((m) => ({
-      name: text(m.name),
-      type: m.type ? text(m.type) : "unknown",
-      optional: Boolean(m.questionToken),
-    }));
+    const node = ts.isParenthesizedTypeNode(member) ? member.type : member;
+    if (!ts.isIntersectionTypeNode(node)) throw new Error("Stream frame envelope missing");
+    const shape = node.types.find(ts.isTypeLiteralNode);
+    if (!shape) throw new Error("Stream frame fields missing");
+    const fields = fieldsOf(shape.members);
     const type = fields.find((f) => f.name === "type")?.type.replace(/'/g, "");
-    return { type, fields: fields.filter((f) => f.name !== "type") };
+    return { type, fields: [...envelope, ...fields.filter((f) => f.name !== "type")] };
   });
-  const bar = find("LiveBar")
-    .members.filter(ts.isPropertySignature)
-    .map((m) => ({
-      name: text(m.name),
-      type: m.type ? text(m.type) : "unknown",
-      optional: Boolean(m.questionToken),
-    }));
-  const status = text(find("LiveBarsStatus").type).replace(/'/g, "").split(" | ");
-  const request = find("LiveBarsRequest")
-    .members.filter(ts.isPropertySignature)
-    .map((m) => ({
-      name: text(m.name),
-      optional: Boolean(m.questionToken),
-    }));
+  const bar = fieldsOf(find("StreamBar").members);
+  const statusSet = code.match(/const STREAM_STATUS = \{([\s\S]*?)\} as const/);
+  if (!statusSet) throw new Error("Stream statuses missing");
+  const status = [...statusSet[1].matchAll(/'([^']+)'/g)].map((match) => match[1]);
   const protocol = readFileSync(resolve(source, PROTOCOL), "utf8");
   const base = protocol.match(/const V1_API_BASE = '([^']+)'/)?.[1];
   if (!base) throw new Error("V1_API_BASE missing");
-  return { frames, bar, status, request, endpoint: `${base}/sources/{sourceId}/stream` };
+  return { frames, bar, status, base };
 }
 
-const FRAME_TEXT = {
-  snapshot: {
-    en: "The full tail of the series. Sent first and after a reconnect; the chart writes it in one batch and drops any pending closed bar.",
-    zh: "序列尾部全量。首帧和重连后发送；图表整批写入，并清空暂存的收线。",
-  },
-  forming: {
-    en: "The bar that is still forming. Written together with a pending closed bar as one atomic update.",
-    zh: "正在形成的 K 线。与暂存的收线合并为一次原子写入。",
-  },
-  closed: {
-    en: "A bar's final values. Held until the next forming bar arrives (or the stream stops), then written with it.",
-    zh: "某根 K 线的终值。暂存到下一根 forming 到达（或断流）时一起写入。",
-  },
-  status: {
-    en: "Connector state for the subscription, with optional detail. It does not change bars.",
-    zh: "该订阅的连接器状态，可附 detail，不修改 K 线。",
-  },
-};
-
 export function liveBarsPages(contract, { links }) {
-  const out = [];
-  for (const lang of ["en", "zh"]) {
+  return ["en", "zh"].map((lang) => {
     const en = lang === "en";
     const body = [
-      `<Callout>${en ? "Generated from" : "生成自"} [\`${LIVE_TYPES}\`](${links.blob(LIVE_TYPES)}) ${en ? "and" : "与"} [\`barsLive.ts\`](${links.blob("packages/core/src/data/live/impl/barsLive.ts")}).</Callout>`,
+      `<Callout>` +
+        (en ? "Generated from" : "生成自") +
+        ` [\`${LIVE_TYPES}\`](${links.blob(LIVE_TYPES)}).</Callout>`,
       "",
       en
-        ? "A connector streams live K-lines to the chart over Server-Sent Events. One connection carries one series: a source, a symbol, a period and a bar aggregation. Changing any of them closes the stream and opens a new one."
-        : "连接器通过 Server-Sent Events 向图表推送实时 K 线。一条连接只承载一个序列：数据源、代码、周期与 K 线聚合方式。任一维度变化都会关闭旧流、建立新流。",
+        ? "A V1.1 Server-Sent Events connection multiplexes resolved instruments from one source with the same period, adjustment and aggregation."
+        : "V1.1 Server-Sent Events 在一条连接中订阅同一来源的多个已解析品种。周期、复权与聚合方式由这条连接共用。",
       "",
       "## Endpoint",
       "",
       "```http",
-      `GET ${contract.endpoint}?${contract.request.map((f) => `${f.name}=…`).join("&")}`,
+      `GET ${contract.base}/sources/{sourceId}/stream?instruments=tradingview%3ANASDAQ%3AAAPL&period=daily&adjustment=none&barAggregation=original`,
       "Accept: text/event-stream",
       "```",
       "",
-      `| ${en ? "Query" : "查询参数"} | ${en ? "Required" : "必填"} |`,
-      "| --- | --- |",
-      ...contract.request.map(
-        (f) => `| ${mdxCode(f.name)} | ${f.optional ? "—" : en ? "Yes" : "是"} |`,
-      ),
+      en
+        ? "Pass comma-separated stable IDs in `instruments`. The `barAggregation` parameter is optional. The separate `/sources/{sourceId}/quotes` endpoint uses the same IDs for sources that advertise quotes."
+        : "查询参数 `instruments` 接收逗号分隔的稳定品种 ID，`barAggregation` 为选填。支持报价的数据源通过独立的 `/sources/{sourceId}/quotes` 端点接受同一组 ID。",
       "",
       en
-        ? "`instrumentId` is the resolved instrument's stable id. It is sent only when known, so a bare code that exists on two exchanges still reaches the right one."
-        : "`instrumentId` 是已解析品种的稳定 id，仅在已知时发送，用于区分在两个交易所同名的裸代码。",
+        ? "The first data frame is `hello`. A fresh connection uses a fresh snapshot. The chart connection manager owns reconnection."
+        : "首个数据帧为 `hello`。新连接重新获取快照，由图表连接管理器负责重连。",
       "",
       `## ${en ? "Frames" : "帧"}`,
       "",
-      en
-        ? "Each SSE `data:` line is one JSON frame. Comment lines (`:` keep-alives) and empty data are ignored."
-        : "每个 SSE `data:` 行是一个 JSON 帧。注释行（`:` 心跳）和空数据会被忽略。",
-      "",
-      `| \`type\` | ${en ? "Fields" : "字段"} | ${en ? "Meaning" : "含义"} |`,
-      "| --- | --- | --- |",
+      `| \`type\` | ${en ? "Fields" : "字段"} |`,
+      "| --- | --- |",
       ...contract.frames.map(
         (frame) =>
-          `| ${mdxCode(frame.type)} | ${frame.fields.map((f) => mdxCode(`${f.name}${f.optional ? "?" : ""}: ${f.type}`)).join(" ")} | ${FRAME_TEXT[frame.type]?.[lang] ?? ""} |`,
+          `| ${mdxCode(frame.type)} | ${frame.fields
+            .map((field) => mdxCode(field.name + (field.optional ? "?" : "") + ": " + field.type))
+            .join(" ")} |`,
       ),
       "",
-      `### LiveBar`,
+      "### StreamBar",
       "",
-      `| ${en ? "Field" : "字段"} | ${en ? "Type" : "类型"} | ${en ? "Required" : "必填"} |`,
-      "| --- | --- | --- |",
+      `| ${en ? "Field" : "字段"} | ${en ? "Type" : "类型"} |`,
+      "| --- | --- |",
       ...contract.bar.map(
-        (f) =>
-          `| ${mdxCode(f.name)} | ${mdxCode(f.type)} | ${f.optional ? "—" : en ? "Yes" : "是"} |`,
+        (field) =>
+          `| ${mdxCode(field.name + (field.optional ? "?" : ""))} | ${mdxCode(field.type)} |`,
       ),
       "",
-      en
-        ? "`timestamp` is UTC milliseconds. Missing `volume` and `turnover` are written as 0."
-        : "`timestamp` 为 UTC 毫秒。缺省的 `volume` 与 `turnover` 写为 0。",
-      "",
-      "```text",
-      'data: {"type":"snapshot","symbol":"600519","period":"1min","bars":[…]}',
-      "",
-      'data: {"type":"forming","symbol":"600519","period":"1min","bar":{"timestamp":…,"open":…,"high":…,"low":…,"close":…}}',
-      "",
-      'data: {"type":"closed","symbol":"600519","period":"1min","bar":{…}}',
-      "```",
-      "",
-      `## ${en ? "Connection state" : "连接状态"}`,
-      "",
-      en
-        ? `The stream reports ${contract.status.map((s) => `\`${s}\``).join(", ")}. The browser's EventSource reconnects on its own; a connector can replay missed frames from \`Last-Event-ID\`.`
-        : `流会报告 ${contract.status.map((s) => `\`${s}\``).join("、")}。浏览器的 EventSource 会自动重连；连接器可凭 \`Last-Event-ID\` 补发错过的帧。`,
-      "",
+      (en ? "Instrument status values: " : "品种状态：") +
+        contract.status.map(mdxCode).join(", ") +
+        ".",
     ];
-    out.push(
-      page(
-        lang,
-        "market-data/live-bars",
-        {
-          title: en ? "Live bars (SSE)" : "实时 K 线（SSE）",
-          description: en
-            ? "The Server-Sent Events contract for live K-lines: snapshot, forming, closed and status frames."
-            : "实时 K 线的 SSE 契约：snapshot、forming、closed 与 status 帧。",
-        },
-        body.join("\n"),
-      ),
+    return page(
+      lang,
+      "market-data/live-bars",
+      {
+        title: en ? "Live bars (SSE)" : "实时 K 线（SSE）",
+        description: en ? "The V1.1 streaming contract." : "V1.1 行情流协议。",
+      },
+      body.join("\n"),
     );
-  }
-  return out;
+  });
 }
 
 /* ── HTTP API (OpenAPI) ──────────────────────────────────────────────────── */

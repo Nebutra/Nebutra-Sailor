@@ -66,6 +66,9 @@ if (mode === "typecheck") {
             "@363045841yyt/klinechart-agent-runtime/browser": [
               resolve(upstream, "packages/agent-runtime/dist/browser.d.ts"),
             ],
+            "@363045841yyt/klinechart-agent-runtime/browser-host": [
+              resolve(upstream, "packages/agent-runtime/dist/browser-host.d.ts"),
+            ],
             "@nebutra/auth/browser": [resolve(root, "../../packages/iam/auth/src/browser.ts")],
           },
         },

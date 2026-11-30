@@ -75,3 +75,8 @@ interface ImportMeta {
     readonly VITE_PUBLIC_POSTHOG_HOST?: string;
   };
 }
+
+declare module "*?sharedworker&url" {
+  const url: string;
+  export default url;
+}

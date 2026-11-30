@@ -30,13 +30,13 @@ const lastClose = CACHED_BARS.at(-1)?.close ?? 0;
 
 /** Every name must exist in the registry; developer-snippets.test.ts checks them against the source. */
 const CALLS = [
-  { tool: "panes_list", input: {} },
+  { tool: "drawings_list", input: {} },
   {
-    tool: "drawing_create",
-    input: { kind: "horizontal-line", paneId: "main", anchors: [{ price: lastClose }], style: { stroke: presets.pro.light.accent } },
+    tool: "drawings_write",
+    input: { action: "create", kind: "horizontal-line", row: 0, anchors: [{ price: lastClose }], style: { stroke: presets.pro.light.accent } },
   },
-  { tool: "instruments_query_name", input: { symbol: "000300" } },
-  { tool: "comparison_create", input: { symbol: "000300", source: "gotdx", assetClass: "index" } },
+  { tool: "instruments_query", input: { symbol: "000300" } },
+  { tool: "comparisons_write", input: { action: "create", symbol: "000300", source: "gotdx", instrumentType: "index" } },
 ] as const;
 const registered = new Set(facts.tools.names);
 const calls = CALLS.filter((call) => registered.has(call.tool)).map((call) => ({
