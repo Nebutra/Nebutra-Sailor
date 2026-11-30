@@ -19,6 +19,7 @@ describe("pinned chart contracts", () => {
       expect(page.content).toContain("@363045841yyt/klinechart-script-chart");
       expect(page.content).toContain("AGPL-3.0-or-later");
       expect(page.content).toContain("Apache-2.0");
+      expect(page.content).not.toContain("pnpm add @363045841yyt/klinechart-script-chart");
     }
   });
 });

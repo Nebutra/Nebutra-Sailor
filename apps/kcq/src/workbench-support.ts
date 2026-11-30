@@ -1,4 +1,4 @@
-import type { AgentRunView } from "@363045841yyt/klinechart";
+import type { AgentRunView } from "@363045841yyt/klinechart/agent";
 import type { KcqActivationPayload } from "@nebutra/analytics/events";
 import { brand } from "@nebutra/brand/metadata";
 

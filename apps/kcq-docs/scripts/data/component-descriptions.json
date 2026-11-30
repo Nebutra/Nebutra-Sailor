@@ -14,6 +14,9 @@
     "marketDataContext": {
       "en": "Market-data management context selected at mount. Its lifecycle belongs to the host."
     },
+    "scriptsEnabled": {
+      "en": "Enables the script controls and script indicators for this chart."
+    },
     "yPaddingPx": {
       "en": "Vertical padding inside the price pane, in CSS pixels.",
       "zh": "价格区上下留白（CSS 像素）。"

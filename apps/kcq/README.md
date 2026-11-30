@@ -126,9 +126,9 @@ account/workspace persistence and before mounting the chart. It provides the
 same service to the editor and disposes its worker on unmount. Script editor
 assets and workspace aliases come from upstream's build plugins. The CSP
 permits native compilation and QuickJS/WASM only in the dedicated script
-worker; page scripts retain their existing policy. Core and framework packages
-use Apache-2.0; the script packages use AGPL-3.0-or-later. The generated
-package reference records each package's source license.
+worker; page scripts retain their existing policy. The complete Vue product is
+distributed under AGPL-3.0-or-later. The generated package reference records
+the individual source modules' licenses.
 
 From the repository root, run `node apps/kcq/scripts/verify.mjs` for the same
 library tests, product tests, typecheck and production build used by CI and Fly
@@ -138,15 +138,19 @@ Check an upstream release with
 `node apps/kcq/scripts/upstream.mjs --ref main` (or an immutable SHA/tag).
 The script uses a new isolated checkout under ignored `.nebutra/kcq-candidates`,
 fetches the canonical upstream, resolves its SHA, and runs the full gate.
+Use `--source fork` with `--ref` to check an integration branch in the
+configured product fork. The preflight lists every missing contract together.
 It does not change the production pin or deploy. A missing product contract is
 an upgrade blocker, even when the upstream demo builds successfully.
 
 After a successful check, `node apps/kcq/scripts/upstream.mjs --ref <SHA> --apply`
 prepares a pin change only if validation passes and the pin was not concurrently
-edited. Review/commit the change on Nebutra main, wait for compatibility CI, then
-dispatch `deploy-kcq-fly.yml`. The workflow uses this same gate before deploying.
-For a remote check, dispatch `kcq-compatibility.yml` with `candidate_ref`; no
-deployment secrets or production changes are involved.
+edited. Review the change and wait for compatibility CI before releasing the
+artifact. The [Xiaojiyun rollout](../../docs/ops/nebutra/2026-11-30-kcq-upstream.md#xiaojiyun-rollout)
+describes how Nebutra builds and activates that artifact.
+For a remote check, dispatch `kcq-compatibility.yml` with `candidate_ref` and,
+for an integration branch, `candidate_source=fork`. Node 26 is required for
+this chart and its detached editor build.
 
 Chart/public API changes belong in a KCQ PR. Product auth, tenant access,
 credential vault, billing and hosting belong in Nebutra. Connector revisions

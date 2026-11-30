@@ -39,6 +39,7 @@ if (mode === "typecheck") {
           allowImportingTsExtensions: true,
           paths: {
             "@363045841yyt/klinechart": [resolve(upstream, "packages/vue/dist/index.d.ts")],
+            "@363045841yyt/klinechart/agent": [resolve(upstream, "packages/vue/dist/agent.d.ts")],
             "@363045841yyt/klinechart-script-chart": [
               resolve(upstream, "packages/script-chart/dist/index.d.ts"),
             ],

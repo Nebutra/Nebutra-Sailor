@@ -1,14 +1,14 @@
 import { brand } from "@nebutra/brand/metadata";
 /** Account/workspace actions are separate from chart presentation. */
 
+import { KlineChart } from "@363045841yyt/klinechart";
 import {
   AgentWorkbenchShell,
   BrowserAgentBridge,
   createAgentPanelWidthStorage,
-  KlineChart,
-} from "@363045841yyt/klinechart";
-import { ReadOnlyProviderCredentialStore } from "@363045841yyt/klinechart-agent-runtime";
-import { createBrowserRuntimeSessions } from "@363045841yyt/klinechart-agent-runtime/browser";
+  createBrowserRuntimeSessions,
+  ReadOnlyProviderCredentialStore,
+} from "@363045841yyt/klinechart/agent";
 import type { ChartController } from "@363045841yyt/klinechart-core";
 import { scopedPersistenceName } from "@363045841yyt/klinechart-core/persistence-scope";
 import {
@@ -98,7 +98,7 @@ export function useWorkbench(props: WorkbenchProps) {
   function retryChart() {
     const chart = controller.value;
     const spec = chart?.symbols.peek()[0];
-    if (chart && spec && !dataLoading.value) chart.resetToFetcher(spec);
+    if (chart && spec && !dataLoading.value) chart.setSymbols([spec]);
   }
   let unsubscribeData: (() => void)[] = [];
   // The workspace named here is the one whose KCQ wallet pays for Agent calls and the one
