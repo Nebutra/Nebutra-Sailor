@@ -20,8 +20,12 @@ vi.mock("./activation", () => ({
 }));
 vi.mock("@363045841yyt/klinechart", () => ({
   KlineChart: {},
+}));
+vi.mock("@363045841yyt/klinechart/agent", () => ({
   AgentWorkbenchShell: {},
   createAgentPanelWidthStorage: () => ({}),
+  createBrowserRuntimeSessions: vi.fn(),
+  ReadOnlyProviderCredentialStore: class {},
   BrowserAgentBridge: class {
     bindChartAgent = mocks.bindChartAgent;
     close = mocks.close;
@@ -30,12 +34,6 @@ vi.mock("@363045841yyt/klinechart", () => ({
       return mocks.unsubscribeAgent;
     }
   },
-}));
-vi.mock("@363045841yyt/klinechart-agent-runtime", () => ({
-  ReadOnlyProviderCredentialStore: class {},
-}));
-vi.mock("@363045841yyt/klinechart-agent-runtime/browser", () => ({
-  createBrowserRuntimeSessions: vi.fn(),
 }));
 
 function signal<T>(initial: T) {
@@ -65,7 +63,7 @@ describe("workbench activation lifecycle", () => {
     const symbols = signal([{ symbol: "BTCUSDT", market: "crypto" }]);
     const dataLoading = signal(false);
     const dataError = signal<string | null>(null);
-    const resetToFetcher = vi.fn();
+    const setSymbols = vi.fn();
     let workbench!: ReturnType<typeof useWorkbench>;
     const app = createApp({
       setup: function WorkbenchHarness() {
@@ -82,11 +80,14 @@ describe("workbench activation lifecycle", () => {
       dataError,
       theme: signal("dark"),
       agent: {},
-      resetToFetcher,
+      setSymbols,
     } as unknown as ChartController);
     expect(workbench.hasSelection.value).toBe(true);
     workbench.retryChart();
-    expect(resetToFetcher).toHaveBeenCalledWith(symbols.peek()[0]);
+    expect(setSymbols).toHaveBeenCalledWith([symbols.peek()[0]]);
+    dataLoading.set(true);
+    workbench.retryChart();
+    expect(setSymbols).toHaveBeenCalledOnce();
     data.set([{}]);
     data.set([{}, {}]);
     expect(

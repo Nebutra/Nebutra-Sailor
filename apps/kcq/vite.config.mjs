@@ -24,9 +24,6 @@ const { createCoreSourceAliases } = await import(
 const { createWorkspaceSourceAliases } = await import(
   pathToFileURL(resolve(source, "scripts/package-source-aliases.mjs")).href
 );
-const { scriptEditorPagePlugin } = await import(
-  pathToFileURL(resolve(source, "packages/vue/scripts/script-editor-page-plugin.mjs")).href
-);
 const { contractResourcesPlugin } = await import(
   pathToFileURL(resolve(source, "packages/script/scripts/contract-resources-plugin.mjs")).href
 );
@@ -105,7 +102,6 @@ export default ({ isSsrBuild }) => ({
     ...(isSsrBuild ? [] : [publicBoundary()]),
     ...(isSsrBuild ? [] : [appPreload()]),
     tailwindcss(),
-    scriptEditorPagePlugin(),
     contractResourcesPlugin(),
     indicatorEntrypointsPlugin(),
     babel({
@@ -178,6 +174,14 @@ export default ({ isSsrBuild }) => ({
       {
         find: /^@363045841yyt\/klinechart$/,
         replacement: resolve(source, "packages/vue/src/index.ts"),
+      },
+      {
+        find: /^@363045841yyt\/klinechart\/agent$/,
+        replacement: resolve(source, "packages/vue/src/agent.ts"),
+      },
+      {
+        find: /^@363045841yyt\/klinechart-script-editor$/,
+        replacement: resolve(source, "packages/script-editor/dist/index.js"),
       },
       {
         find: /^@vue-src\//,

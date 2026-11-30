@@ -10,7 +10,7 @@ import ts from "typescript";
 
 export const VUE_COMPONENT = "packages/vue/src/components/chart/KLineChart.vue";
 export const REACT_COMPONENT = "packages/react/src/KLineChartWC.tsx";
-export const WEB_COMPONENT = "packages/vue/src/web-component.ts";
+export const WEB_COMPONENT = "packages/web-component/src/index.ts";
 
 function scriptSetup(file) {
   const text = readFileSync(file, "utf8");

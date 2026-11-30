@@ -403,11 +403,13 @@ const PACKAGES = [
   "packages/react",
   "packages/angular",
   "packages/agent-runtime",
+  "packages/web-component",
   "packages/ui-schema",
   "packages/plot-contracts",
   "packages/script",
   "packages/script-server",
   "packages/script-chart",
+  "packages/script-editor",
 ];
 
 export function packagePages(source, { links }) {
@@ -419,12 +421,12 @@ export function packagePages(source, { links }) {
     } catch {
       continue;
     }
-    if (manifest.private) continue;
     rows.push({
       name: manifest.name,
       version: manifest.version,
       description: manifest.description ?? "",
       license: manifest.license,
+      private: manifest.private === true,
       entries: Object.keys(manifest.exports ?? {}).filter((k) => k !== "./package.json"),
       dir,
     });
@@ -438,7 +440,7 @@ export function packagePages(source, { links }) {
         : "已发布的包及其入口，读取自固定提交中各包的 `package.json`。",
       "",
     ];
-    for (const pkg of rows) {
+    for (const pkg of rows.filter((row) => !row.private)) {
       body.push(`## ${pkg.name}`, "");
       body.push(
         `<PackageMeta version="${pkg.version}" npm="https://www.npmjs.com/package/${pkg.name}" source="${links.tree(pkg.dir)}" />`,
@@ -458,6 +460,23 @@ export function packagePages(source, { links }) {
           "",
         );
       }
+    }
+    const internal = rows.filter((row) => row.private && row.license);
+    if (internal.length) {
+      body.push(
+        en ? "## Source modules" : "## 源码模块",
+        "",
+        en
+          ? "The following workspace modules are built from source."
+          : "以下工作区模块从源码构建。",
+        "",
+        en ? "| Module | License |" : "| 模块 | 许可证 |",
+        "| --- | --- |",
+        ...internal.map(
+          (pkg) => `| [${mdxCode(pkg.name)}](${links.tree(pkg.dir)}) | ${mdxCode(pkg.license)} |`,
+        ),
+        "",
+      );
     }
     out.push(
       page(

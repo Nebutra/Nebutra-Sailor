@@ -9,10 +9,13 @@
 import {
   type ChartController,
   createChartController,
-  type KLineData,
 } from "@363045841yyt/klinechart-core/controllers";
-import { createHttpMarketDataTransport } from "@363045841yyt/klinechart-core/market-data";
+import {
+  createHttpMarketDataTransport,
+  createMarketDataHost,
+} from "@363045841yyt/klinechart-core/market-data";
 import { type Bar, HERO_FEED_PATH, HERO_INSTRUMENT, HERO_QUERY } from "./bars";
+import { createHeroDataSource } from "./hero-data-source";
 
 /** Read the hero bars; rejects on any transport or protocol failure (the caller falls back). */
 export async function fetchLiveBars(origin: string, signal?: AbortSignal): Promise<Bar[]> {
@@ -64,9 +67,6 @@ export interface HeroChart {
   dispose(): Promise<void>;
 }
 
-const toKLine = (bars: readonly Bar[]): KLineData[] =>
-  bars.map((bar) => ({ ...bar, symbol: HERO_INSTRUMENT.symbol }));
-
 const MIN_K_WIDTH = 1;
 const MAX_K_WIDTH = 24;
 
@@ -96,12 +96,26 @@ export async function mountHeroChart(
   scroller.append(content);
   container.append(scroller, rightAxisLayer);
 
+  const feed = createHeroDataSource(options.bars);
+  const marketDataContext = createMarketDataHost();
+  marketDataContext.registerDataSource(feed.source);
+  const instrument = await marketDataContext.resolveInstrument(feed.source.id, HERO_INSTRUMENT.id);
   const controller = await createChartController({
     container: scroller,
     canvasLayer,
     rightAxisLayer,
     xAxisCanvas,
-    data: toKLine(options.bars),
+    marketDataContext,
+    symbols: [{
+      id: instrument.id,
+      instrument,
+      symbol: instrument.symbol,
+      market: instrument.sessionId ?? "CN",
+      exchange: instrument.exchange,
+      source: feed.source.id,
+      period: HERO_QUERY.period,
+      adjust: HERO_QUERY.adjustment,
+    }],
     theme: options.mode,
     rightAxisWidth: 0,
     minKWidth: MIN_K_WIDTH,
@@ -119,6 +133,11 @@ export async function mountHeroChart(
       mainLeftAxisDisplaySetting: "none",
       isAsiaMarket: true,
     },
+  }).catch((error: unknown) => {
+    marketDataContext.dispose();
+    scroller.remove();
+    rightAxisLayer.remove();
+    throw error;
   });
 
   /** Fit every bar into the plot: kWidth + its 0.6 gap per bar (engine zoom.ts mapping). */
@@ -181,14 +200,17 @@ export async function mountHeroChart(
       for (const listener of listeners) listener(next);
     });
   };
-  const unsubscribe = [controller.viewport.subscribe(notify), controller.data.subscribe(notify)];
+  const unsubscribe = [
+    controller.viewport.subscribe(notify),
+    controller.data.subscribe(() => {
+      fit();
+      notify();
+    }),
+  ];
 
   return {
     controller,
-    setBars(bars) {
-      controller.setData(toKLine(bars));
-      fit();
-    },
+    setBars: feed.setBars,
     setMode(mode) {
       controller.setTheme(mode);
     },
@@ -210,9 +232,13 @@ export async function mountHeroChart(
       for (const stop of unsubscribe) stop();
       for (const type of POINTER_EVENTS) scroller.removeEventListener(type, forward);
       scroller.removeEventListener("scroll", onScroll);
-      await controller.dispose();
-      scroller.remove();
-      rightAxisLayer.remove();
+      try {
+        await controller.dispose();
+      } finally {
+        marketDataContext.dispose();
+        scroller.remove();
+        rightAxisLayer.remove();
+      }
     },
   };
 }

@@ -37,6 +37,11 @@ on:
         type: string
         default: ""
         required: false
+      candidate_source:
+        description: "Repository for the candidate ref"
+        type: choice
+        options: [canonical, fork]
+        default: canonical
 
 permissions:
   contents: read
@@ -57,7 +62,7 @@ jobs:
       - name: Setup product toolchain
         uses: ./.github/actions/setup-node-pnpm
         with:
-          node-version: "22.23.2"
+          node-version: "26.4.0"
           install-command: pnpm install --frozen-lockfile --filter @nebutra/kcq... --filter @nebutra/kcq-docs...
       - name: Test KCQ Machine supervisor and proxy contract
         run: python3 -m unittest discover -s infra/fly -p 'test_kcq_*.py'
@@ -100,4 +105,5 @@ jobs:
         if: inputs.candidate_ref != ''
         env:
           KCQ_CANDIDATE_REF: ${{ inputs.candidate_ref }}
+          KCQ_CANDIDATE_SOURCE: ${{ inputs.candidate_source }}
         run: node apps/kcq/scripts/upstream.mjs

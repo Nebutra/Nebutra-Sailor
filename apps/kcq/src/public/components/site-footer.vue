@@ -44,6 +44,7 @@ const columns = computed<{ heading: string; links: Link[] }[]>(() => [
     links: [
       { label: t("footer.readme"), href: docsPath(props.locale) },
       { label: t("footer.architecture"), href: docsPath(props.locale, "architecture") },
+      { label: t("footer.releaseSource"), href: LINKS.commit, external: true },
       { label: "npm", href: LINKS.npm, external: true },
     ],
   },
