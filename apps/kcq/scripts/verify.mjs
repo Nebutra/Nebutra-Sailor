@@ -35,6 +35,7 @@ run(
     "src/data/provider/protocol/__tests__/provider.test.ts",
     "src/engine/data/__tests__",
     "src/data/stream/__tests__",
+    "src/data/service/__tests__/createMarketDataService.test.ts",
     "src/engine/layout/__tests__",
   ],
   source,
