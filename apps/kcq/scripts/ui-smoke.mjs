@@ -375,6 +375,17 @@ async function publicPages(page, id) {
   }
 }
 
+async function detachedEditor(page) {
+  await page.getByRole("button", { name: "代码编辑器", exact: true }).click();
+  await page.locator(".cm-editor").waitFor({ state: "visible" });
+  const [editor] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.getByRole("button", { name: "在新窗口打开", exact: true }).click(),
+  ]);
+  await editor.locator(".cm-editor").waitFor({ state: "visible", timeout: 20_000 });
+  await editor.close();
+}
+
 try {
   for (const viewport of viewports) {
     const id = `${viewport.width}x${viewport.height}-${viewport.colorScheme}`;
@@ -397,6 +408,7 @@ try {
     await fixture(page);
     try {
       await workbench(page, id, viewport.colorScheme);
+      if (viewport.width === 1440) await detachedEditor(page);
       await publicPages(page, id);
       assert.deepEqual(errors, []);
       results.push({ id, workbench: "passed", publicPages: 8, errors });
