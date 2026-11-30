@@ -22,7 +22,7 @@ export function WaveAnimationDemo() {
       />
 
       {/* Content on top */}
-      <div className="gap-6 p-6 bg-black/40 backdrop-blur-sm border-white/10 relative z-10 flex flex-col items-center rounded-2xl border text-center shadow-2xl">
+      <div className="gap-6 p-6 bg-black/40 backdrop-blur-sm border-white/10 relative z-10 flex flex-col items-center rounded-[var(--radius-card)] border text-center shadow-ambient-lg">
         <div className="gap-3 flex items-center">
           <div className="p-3 bg-indigo-500/20 text-indigo-400 rounded-full">
             <Activity className="w-6 h-6" />

@@ -2,6 +2,7 @@
 
 import {
   Button,
+  Checkbox,
   Drawer,
   DrawerBody,
   DrawerClose,
@@ -32,7 +33,7 @@ export function DrawerDemo() {
                 className="flex items-center justify-between rounded-[var(--radius-md)] border bg-card px-3 py-2 text-sm"
               >
                 <span>{option}</span>
-                <input type="checkbox" className="size-4 accent-primary" />
+                <Checkbox />
               </label>
             ))}
           </div>

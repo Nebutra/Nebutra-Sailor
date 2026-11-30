@@ -2,7 +2,13 @@
 // @copy-exempt: the fallback can render above or instead of the intl provider, so it cannot call t(); last-resort English.
 
 import { brand } from "@nebutra/brand/metadata";
-import { Button } from "@nebutra/ui/primitives";
+import {
+  Button,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@nebutra/ui/primitives";
 import Link from "next/link";
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
@@ -109,9 +115,14 @@ export class ErrorBoundary extends Component<Props, State> {
                 <span aria-hidden="true">→</span>
               </a>
               {digest ? (
-                <span className="select-all opacity-70" title="Send this ID to support">
-                  {digest}
-                </span>
+                <TooltipProvider delayDuration={200}>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <span className="select-all opacity-70">{digest}</span>
+                    </TooltipTrigger>
+                    <TooltipContent>Send this ID to support</TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
               ) : null}
             </div>
           </div>

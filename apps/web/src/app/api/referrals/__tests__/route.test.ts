@@ -38,7 +38,7 @@ function referralRow(overrides: Record<string, unknown> = {}) {
     status: "pending",
     rewardCredits: 0,
     level: 0,
-    expiresAt: new Date("2026-11-18T00:00:00.000Z"),
+    expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
     claimedAt: null,
     createdAt: NOW,
     ...overrides,

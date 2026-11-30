@@ -790,9 +790,9 @@ export function CodeBlock(props: CodeBlockProps) {
             >
               {copied ? (
                 <motion.div
-                  initial={shouldReduceMotion ? { opacity: 0 } : { scale: 0 }}
-                  animate={shouldReduceMotion ? { opacity: 1 } : { scale: 1 }}
-                  exit={shouldReduceMotion ? { opacity: 0 } : { scale: 0 }}
+                  initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+                  animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
                   transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
                 >
                   <Check className="h-4 w-4" />

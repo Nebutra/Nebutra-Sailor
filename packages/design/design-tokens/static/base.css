@@ -113,12 +113,14 @@
 }
 
 :root {
+  color-scheme: light;
   --edge-faint: rgb(0 0 0 / 0.04);
   --edge-soft: rgb(0 0 0 / 0.07);
   --edge-medium: rgb(0 0 0 / 0.12);
   --halo-faint: rgb(0 0 0 / 0.03);
 }
 .dark {
+  color-scheme: dark;
   --edge-faint: rgb(255 255 255 / 0.04);
   --edge-soft: rgb(255 255 255 / 0.06);
   --edge-medium: rgb(255 255 255 / 0.1);
@@ -200,6 +202,56 @@
   :where(:lang(zh), :lang(ja), :lang(ko)) :where(h1, h2, h3, h4, h5, h6) {
     letter-spacing: 0;
     line-height: 1.35;
+  }
+
+  /* ─── Browser-native sub-control & pointer hygiene (2026 craft) ─────────
+     Layered in `base` so explicit component utilities (e.g. `resize-y` when a
+     Textarea opts into `resizable={true}`, or `cursor-default`) still win. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  textarea:not(.resize-y):not(.resize)::-webkit-resizer {
+    display: none;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input:-webkit-autofill,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: inherit;
+    transition: background-color 99999s ease-out 0s;
   }
 }
 
@@ -283,6 +335,16 @@ body {
 @keyframes spinner {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* SSR-safe transform-only micro-entrance (keeps opacity: 1 before JS hydration) */
+@keyframes ssr-rise {
+  from {
+    transform: translateY(3px);
+  }
+  to {
+    transform: translateY(0);
   }
 }
 

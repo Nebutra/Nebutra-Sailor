@@ -15,11 +15,10 @@
  */
 
 import { MagnifyingGlass } from "@nebutra/icons";
-import { Kbd } from "@nebutra/ui/primitives";
+import { Dialog, DialogContent, DialogTitle, Input, Kbd } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import { useRouter } from "next/navigation";
 import * as React from "react";
-import { createPortal } from "react-dom";
 import { type CommandEntry, rank } from "@/lib/command-rank";
 
 export type { CommandEntry };
@@ -43,13 +42,27 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
       .map((row) => row.entry);
   }, [entries, query]);
 
+  const handleOpenChange = React.useCallback((nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (nextOpen) {
+      setQuery("");
+      setActive(0);
+    }
+  }, []);
+
   React.useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((value) => !value);
+        setOpen((prev) => {
+          const next = !prev;
+          if (next) {
+            setQuery("");
+            setActive(0);
+          }
+          return next;
+        });
       }
-      if (event.key === "Escape") setOpen(false);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -57,9 +70,7 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
 
   React.useEffect(() => {
     if (open) {
-      setQuery("");
-      setActive(0);
-      // The input mounts with the dialog, so focus has to wait a frame.
+      // Ensure input receives focus when the dialog mounts.
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   }, [open]);
@@ -78,7 +89,7 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
         aria-keyshortcuts="Meta+K Control+K"
         aria-label="Search the design system"
         className="flex h-9 items-center gap-2 rounded-[min(var(--radius-lg),0.5rem)] text-muted-foreground transition-[background-color,border-color,color] duration-micro ease-out hover:text-foreground max-lg:w-8 max-lg:justify-center max-lg:hover:bg-muted lg:w-full lg:border lg:border-transparent lg:bg-muted/50 lg:pe-1.5 lg:ps-2.5 lg:hover:border-hairline/30 lg:hover:bg-card"
-        onClick={() => setOpen(true)}
+        onClick={() => handleOpenChange(true)}
         type="button"
       >
         <MagnifyingGlass aria-hidden className="size-4 shrink-0" />
@@ -94,86 +105,67 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
         </Kbd>
       </button>
 
-      {/* Portalled to <body>: the header carries backdrop-filter, which makes it
-          the containing block for fixed descendants, so an inline scrim only
-          covered the header's own 64px. */}
-      {open && typeof document !== "undefined"
-        ? createPortal(
-            // biome-ignore lint/a11y/useKeyWithClickEvents: the backdrop is a dismiss affordance; Escape is handled globally above.
-            <div
-              /* A fixed wash, not a themed one. The foreground-tinted overlay is correct in
-             light mode — near-black over a light page — and inverts in a dark
-             skin, where --foreground is near-white and the scrim became a 20%
-             white veil laid over dark content. That is the haze: measured at
-             oklab(0.999994 … / 0.2) under Raycast. A scrim is shadow rather
-             than surface; it darkens in both modes or it is not a scrim. */
-              className="fixed inset-0 z-[var(--layer-modal)] flex items-start justify-center bg-[oklch(0_0_0/0.45)] p-4 pt-[12vh] backdrop-blur-sm"
-              onClick={(event) => {
-                if (event.target === event.currentTarget) setOpen(false);
+      <Dialog onOpenChange={handleOpenChange} open={open}>
+        <DialogContent
+          className="top-[12vh] max-w-xl translate-y-0 gap-0 overflow-hidden rounded-[var(--radius-lg)] bg-popover p-0 shadow-ambient-lg ring-1 ring-hairline"
+          initialFocus={inputRef}
+        >
+          <DialogTitle className="sr-only">Search the design system</DialogTitle>
+          <div className="flex items-center border-hairline border-b ps-4 pe-10">
+            <MagnifyingGlass aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+            <Input
+              aria-label="Search tokens, components, patterns"
+              className="h-12 rounded-none px-2.5 text-base focus-visible:outline-none"
+              onKeyDown={(event) => {
+                if (event.key === "ArrowDown") {
+                  event.preventDefault();
+                  setActive((value) => Math.min(value + 1, results.length - 1));
+                }
+                if (event.key === "ArrowUp") {
+                  event.preventDefault();
+                  setActive((value) => Math.max(value - 1, 0));
+                }
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  go(results[active]);
+                }
               }}
-            >
-              <div
-                aria-label="Search the design system"
-                aria-modal="true"
-                className="w-full max-w-xl overflow-hidden rounded-[var(--radius-lg)] bg-popover shadow-ambient-lg ring-1 ring-hairline"
-                role="dialog"
-              >
-                <input
-                  className="w-full border-hairline border-b bg-transparent px-4 py-3.5 text-base text-foreground outline-none placeholder:text-muted-foreground"
-                  data-allow-native
-                  onChange={(event) => {
-                    setQuery(event.target.value);
-                    setActive(0);
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === "ArrowDown") {
-                      event.preventDefault();
-                      setActive((value) => Math.min(value + 1, results.length - 1));
-                    }
-                    if (event.key === "ArrowUp") {
-                      event.preventDefault();
-                      setActive((value) => Math.max(value - 1, 0));
-                    }
-                    if (event.key === "Enter") {
-                      event.preventDefault();
-                      go(results[active]);
-                    }
-                  }}
-                  placeholder="Search tokens, components, patterns…"
-                  ref={inputRef}
-                  value={query}
-                />
+              onValueChange={(next) => {
+                setQuery(next);
+                setActive(0);
+              }}
+              placeholder="Search tokens, components, patterns…"
+              ref={inputRef}
+              tone="bare"
+              value={query}
+            />
+          </div>
 
-                <div className="max-h-[52vh] overflow-y-auto p-1.5">
-                  {results.length === 0 ? (
-                    <p className="px-3 py-6 text-center text-ui text-muted-foreground">
-                      Nothing matches “{query}”.
-                    </p>
-                  ) : (
-                    results.map((entry, index) => (
-                      <button
-                        className={cn(
-                          "flex w-full items-baseline justify-between gap-4 rounded-[var(--radius-md)] px-3 py-2 text-start transition-colors",
-                          index === active ? "bg-muted text-foreground" : "text-muted-foreground",
-                        )}
-                        key={`${entry.group}/${entry.label}`}
-                        onClick={() => go(entry)}
-                        onMouseEnter={() => setActive(index)}
-                        type="button"
-                      >
-                        <span className="text-sm">{entry.label}</span>
-                        <span className="shrink-0 text-muted-foreground text-xs">
-                          {entry.group}
-                        </span>
-                      </button>
-                    ))
+          <div className="max-h-[52vh] overflow-y-auto p-1.5">
+            {results.length === 0 ? (
+              <p className="px-3 py-6 text-center text-muted-foreground text-ui">
+                Nothing matches “{query}”.
+              </p>
+            ) : (
+              results.map((entry, index) => (
+                <button
+                  className={cn(
+                    "flex w-full items-baseline justify-between gap-4 rounded-[var(--radius-md)] px-3 py-2 text-start transition-colors",
+                    index === active ? "bg-muted text-foreground" : "text-muted-foreground",
                   )}
-                </div>
-              </div>
-            </div>,
-            document.body,
-          )
-        : null}
+                  key={`${entry.group}/${entry.label}`}
+                  onClick={() => go(entry)}
+                  onMouseEnter={() => setActive(index)}
+                  type="button"
+                >
+                  <span className="text-sm">{entry.label}</span>
+                  <span className="shrink-0 text-muted-foreground text-xs">{entry.group}</span>
+                </button>
+              ))
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

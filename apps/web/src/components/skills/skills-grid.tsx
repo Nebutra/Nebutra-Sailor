@@ -8,7 +8,7 @@ import {
   SettingsSlider as Settings2,
   Sparkles,
 } from "@nebutra/icons";
-import { Button, Input } from "@nebutra/ui/primitives";
+import { Button, Checkbox, Input } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
@@ -99,28 +99,27 @@ export function SkillsGrid({ skills, onToggle, onAddCustom }: Props) {
     <section className="space-y-4">
       {/* Toolbar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-10" />
+        <div className="min-w-0 flex-1">
           <Input
             type="search"
+            prefix={<Search className="h-3.5 w-3.5" />}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={tc("searchSkills")}
           />
         </div>
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-neutral-7 bg-neutral-1 px-3 py-1.5 text-xs font-medium text-neutral-11">
-          <BadgeCheck
-            className={`h-3.5 w-3.5 ${officialOnly ? "text-primary" : "text-neutral-10"}`}
-          />
-          {tc("officialOnly")}
-          <input
-            data-allow-native
-            type="checkbox"
-            checked={officialOnly}
-            onChange={(e) => setOfficialOnly(e.target.checked)}
-            className="ml-1 h-3 w-3 rounded border-neutral-7 text-primary"
-          />
-        </label>
+        <Checkbox
+          checked={officialOnly}
+          onCheckedChange={(checked) => setOfficialOnly(checked)}
+          className="rounded-full border border-neutral-7 bg-neutral-1 px-3 py-1.5 text-xs font-medium text-neutral-11"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <BadgeCheck
+              className={`h-3.5 w-3.5 ${officialOnly ? "text-primary" : "text-neutral-10"}`}
+            />
+            {tc("officialOnly")}
+          </span>
+        </Checkbox>
       </div>
 
       {/* Add custom skill — full-width card */}
@@ -130,16 +129,18 @@ export function SkillsGrid({ skills, onToggle, onAddCustom }: Props) {
           onClick={onAddCustom}
           className="group flex w-full items-center justify-between gap-3 rounded-[var(--radius-xl)] border border-dashed border-neutral-7 bg-neutral-1 p-4 text-left transition-colors hover:border-neutral-9 hover:bg-neutral-2"
         >
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-xl)] bg-primary text-primary-foreground">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-primary text-primary-foreground">
               <Plus className="h-4 w-4" />
             </div>
-            <div>
-              <p className="text-sm font-semibold text-neutral-12">{tc("addACustomSkill")}</p>
-              <p className="text-xs text-neutral-10">{tc("authorYourOwnCapability")}</p>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-neutral-12">
+                {tc("addACustomSkill")}
+              </p>
+              <p className="truncate text-xs text-neutral-10">{tc("authorYourOwnCapability")}</p>
             </div>
           </div>
-          <span className="text-xs font-medium text-primary group-hover:text-primary dark:text-primary dark:group-hover:text-primary">
+          <span className="shrink-0 whitespace-nowrap text-xs font-medium text-primary">
             {tc("getStarted")}
           </span>
         </button>
@@ -147,7 +148,7 @@ export function SkillsGrid({ skills, onToggle, onAddCustom }: Props) {
 
       {/* Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-[var(--radius-xl)] border border-dashed border-neutral-7 bg-neutral-1 px-6 py-10 text-center/[0.02]">
+        <div className="rounded-[var(--radius-xl)] border border-dashed border-neutral-7 bg-neutral-1 px-6 py-10 text-center">
           <Sparkles className="mx-auto h-6 w-6 text-neutral-9" />
           <p className="mt-3 text-sm font-medium text-neutral-12">{tc("noSkillsMatch")}</p>
           <p className="mt-1 text-xs text-neutral-10">{tc("tryADifferentSearch")}</p>
@@ -162,7 +163,7 @@ export function SkillsGrid({ skills, onToggle, onAddCustom }: Props) {
                 key={skill.id}
                 className={`flex h-full flex-col rounded-[var(--radius-xl)] border p-4 transition-colors ${
                   enabled
-                    ? "border-primary/25 bg-primary/5/30 dark:border-primary/40 dark:bg-primary/10"
+                    ? "border-primary/25 bg-primary/5 dark:border-primary/40 dark:bg-primary/10"
                     : "border-neutral-6 bg-neutral-1"
                 } ${isBusy ? "opacity-60" : ""}`}
               >

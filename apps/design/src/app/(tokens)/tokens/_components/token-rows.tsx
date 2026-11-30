@@ -6,9 +6,36 @@
  * values of their own.
  */
 
+import { Tooltip, TooltipContent, TooltipTrigger } from "@nebutra/ui/primitives";
+import type { ReactNode } from "react";
 import type { MeasuredColor, Pairing, SimpleToken, Token } from "@/lib/tokens";
 import { formatRatio, TIER_LABEL } from "@/lib/tokens";
 import { Chip, Mono, Td, Th, Tr, VarName } from "./primitives";
+
+function ChipWithTooltip({
+  tone = "neutral",
+  tooltip,
+  children,
+}: {
+  tone?: Parameters<typeof Chip>[0]["tone"];
+  tooltip: string;
+  children: ReactNode;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: a tooltip trigger has to be reachable by keyboard
+          tabIndex={0}
+          className="inline-flex rounded-sm"
+        >
+          <Chip tone={tone}>{children}</Chip>
+        </span>
+      </TooltipTrigger>
+      <TooltipContent className="max-w-xs text-xs">{tooltip}</TooltipContent>
+    </Tooltip>
+  );
+}
 
 /** A colour chip painted with the token's own resolved value. */
 export function Swatch({
@@ -21,20 +48,24 @@ export function Swatch({
   title?: string;
 }) {
   const dimension = size === "lg" ? "h-14 w-14" : size === "sm" ? "h-5 w-5" : "h-9 w-9";
-  if (hex === null) {
-    return (
-      <div
-        className={`${dimension} shrink-0 rounded-md bg-muted`}
-        title="value resolves at runtime — cannot be painted at build time"
-      />
-    );
-  }
+  const tooltipLabel =
+    hex === null ? "Value resolves at runtime — cannot be painted at build time" : (title ?? hex);
   return (
-    <div
-      className={`${dimension} shrink-0 rounded-md shadow-ambient-sm`}
-      style={{ backgroundColor: hex }}
-      title={title ?? hex}
-    />
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <div
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: a tooltip trigger has to be reachable by keyboard
+          tabIndex={0}
+          className={
+            hex === null
+              ? `${dimension} shrink-0 rounded-md bg-muted`
+              : `${dimension} shrink-0 rounded-md shadow-ambient-sm`
+          }
+          style={hex === null ? undefined : { backgroundColor: hex }}
+        />
+      </TooltipTrigger>
+      <TooltipContent className="text-xs">{tooltipLabel}</TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -71,13 +102,13 @@ export function PairingChip({ pairing }: { pairing: Pairing }) {
       ? " · clears the 3:1 large-text bar"
       : "";
   return (
-    <Chip
+    <ChipWithTooltip
       tone={verdictTone(pairing)}
-      title={`vs --${pairing.backdrop.cssVar}: ${pairing.basis}${large}`}
+      tooltip={`vs --${pairing.backdrop.cssVar}: ${pairing.basis}${large}`}
     >
       {verdictLabel(pairing)}
       <span className="font-normal opacity-70">on --{pairing.backdrop.cssVar}</span>
-    </Chip>
+    </ChipWithTooltip>
   );
 }
 
@@ -102,37 +133,37 @@ export function PairingList({ entry }: { entry: MeasuredColor }) {
 export function Provenance({ token }: { token: Token }) {
   return (
     <span className="flex flex-wrap items-center gap-1">
-      <Chip
+      <ChipWithTooltip
         tone="neutral"
-        title={`declared in tokens/${token.source === "core" || token.source === "semantic" ? "" : "themes/"}${token.source}.json`}
+        tooltip={`Declared in tokens/${token.source === "core" || token.source === "semantic" ? "" : "themes/"}${token.source}.json`}
       >
         {token.source}.json
-      </Chip>
+      </ChipWithTooltip>
       {token.derivation ? (
-        <Chip
+        <ChipWithTooltip
           tone="accent"
-          title={`computed at build time by scripts/derive-border-tier.mjs in ${token.derivation.space} — this value is not written anywhere in the source`}
+          tooltip={`Computed at build time by scripts/derive-border-tier.mjs in ${token.derivation.space} — this value is not written anywhere in the source`}
         >
           computed
-        </Chip>
+        </ChipWithTooltip>
       ) : null}
       {token.isAlias && !token.derivation ? (
-        <Chip tone="neutral" title={`alias of {${token.aliasTarget}}`}>
+        <ChipWithTooltip tone="neutral" tooltip={`Alias of {${token.aliasTarget}}`}>
           → {token.aliasTarget}
-        </Chip>
+        </ChipWithTooltip>
       ) : null}
       {token.overrides.length > 0 ? (
-        <Chip
+        <ChipWithTooltip
           tone="warn"
-          title={`also declared in ${token.overrides.join(", ")} — this mode's declaration wins`}
+          tooltip={`Also declared in ${token.overrides.join(", ")} — this mode’s declaration wins`}
         >
           overrides {token.overrides.join("+")}
-        </Chip>
+        </ChipWithTooltip>
       ) : null}
       {token.runtimeOnly ? (
-        <Chip tone="neutral" title="value contains var() — resolves in the browser">
+        <ChipWithTooltip tone="neutral" tooltip="Value contains var() — resolves in the browser">
           runtime var()
-        </Chip>
+        </ChipWithTooltip>
       ) : null}
     </span>
   );
@@ -170,12 +201,20 @@ export function ColorRow({ entry, index }: { entry: MeasuredColor; index: number
       <Td>
         <Mono>{token.resolved}</Mono>
         {entry.alpha < 1 ? (
-          <span
-            className="block text-[11px] text-muted-foreground"
-            title="composited over the page background before measuring"
-          >
-            α {entry.alpha} · over --background
-          </span>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span
+                // biome-ignore lint/a11y/noNoninteractiveTabindex: a tooltip trigger has to be reachable by keyboard
+                tabIndex={0}
+                className="block w-fit text-[11px] text-muted-foreground"
+              >
+                α {entry.alpha} · over --background
+              </span>
+            </TooltipTrigger>
+            <TooltipContent className="text-xs">
+              Composited over the page background before measuring
+            </TooltipContent>
+          </Tooltip>
         ) : null}
       </Td>
       <Td>
@@ -199,12 +238,21 @@ export function DescriptionRow({ entry, index }: { entry: MeasuredColor; index: 
       <td colSpan={5} className="pb-3 ps-3">
         <p className="max-w-4xl text-[12px] text-muted-foreground leading-relaxed">
           {entry.token.slotDescriptionBorrowed ? (
-            <span
-              className="me-1.5 font-mono text-[11px] uppercase"
-              title="this mode's declaration carries no description; the slot is documented in the other mode"
-            >
-              slot:
-            </span>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span
+                  // biome-ignore lint/a11y/noNoninteractiveTabindex: a tooltip trigger has to be reachable by keyboard
+                  tabIndex={0}
+                  className="me-1.5 font-mono text-[11px] uppercase"
+                >
+                  slot:
+                </span>
+              </TooltipTrigger>
+              <TooltipContent className="max-w-xs text-xs">
+                This mode’s declaration carries no description; the slot is documented in the other
+                mode
+              </TooltipContent>
+            </Tooltip>
           ) : null}
           {entry.token.slotDescription}
         </p>
@@ -229,12 +277,20 @@ export function SimpleRow({ item, index }: { item: SimpleToken; index: number })
         ) : (
           <span className="flex flex-col gap-0.5">
             <Mono>{item.use.fallback}</Mono>
-            <span
-              className="text-[11px] text-muted-foreground"
-              title={`no utility: ${item.use.requires} is not declared in an @theme block`}
-            >
-              no Tailwind utility
-            </span>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span
+                  // biome-ignore lint/a11y/noNoninteractiveTabindex: a tooltip trigger has to be reachable by keyboard
+                  tabIndex={0}
+                  className="w-fit text-[11px] text-muted-foreground"
+                >
+                  no Tailwind utility
+                </span>
+              </TooltipTrigger>
+              <TooltipContent className="max-w-xs text-xs">
+                {`No utility: ${item.use.requires} is not declared in an @theme block`}
+              </TooltipContent>
+            </Tooltip>
           </span>
         )}
       </Td>

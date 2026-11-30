@@ -230,7 +230,7 @@ export function W3BusinessDayShiftRunner({ toolId }: { toolId: string }) {
         aria-label={t("businessDayShift.modeLabel")}
       >
         {(["shift", "countBetween"] as const).map((id) => (
-          // biome-ignore lint/a11y/useSemanticElements: raw <input type="radio"> is banned in apps/** — button + radio role is the DS-compliant path
+          // biome-ignore lint/a11y/useSemanticElements: raw native radio inputs are banned in apps/** — button + radio role is the DS-compliant path
           <button
             key={id}
             type="button"

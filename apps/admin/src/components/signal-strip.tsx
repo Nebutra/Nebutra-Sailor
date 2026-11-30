@@ -60,7 +60,7 @@ export async function SignalStrip({
                 ? `Unknown · ${reading.detail ?? "probe failed"}`
                 : (reading.detail ?? "Raised")}
           </p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground tabular-nums">
             probed {relativeTime(reading.probedAt, now)}
           </p>
         </div>

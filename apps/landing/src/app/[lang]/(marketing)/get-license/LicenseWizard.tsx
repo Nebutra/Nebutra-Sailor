@@ -8,7 +8,10 @@ import {
 } from "@nebutra/icons";
 import { AnimateIn } from "@nebutra/ui/components";
 import {
+  Checkbox,
   Input,
+  RadioGroup,
+  RadioGroupItem,
   Select,
   SelectContent,
   SelectItem,
@@ -451,7 +454,7 @@ export function LicenseWizard({
 
   return (
     <section className="mx-auto max-w-2xl px-4 py-16">
-      <AnimateIn preset="emerge">
+      <AnimateIn preset="emerge" ssrSafe>
         {/* Progress bar */}
         <div className="mb-12">
           <ProgressBar currentStep={currentStep} totalSteps={4} label={t("progressLabel")} />
@@ -485,33 +488,24 @@ export function LicenseWizard({
               </fieldset>
 
               {/* Team size field */}
-              <fieldset>
-                <legend className="mb-4 block text-sm font-semibold text-foreground">
-                  {t("step1.teamLegend")}
-                </legend>
-                <div className="space-y-3">
-                  {TEAM_SIZE_OPTIONS.map((size) => (
-                    <label key={size} className="flex items-center gap-3 cursor-pointer">
-                      <input
-                        data-allow-native
-                        type="radio"
-                        name="teamSize"
-                        value={size}
-                        checked={step1.teamSize === size}
-                        onChange={() => setStep1((prev) => ({ ...prev, teamSize: size }))}
-                        className="h-4 w-4"
-                      />
-                      <span className="text-foreground">
-                        {size === "1"
-                          ? t("step1.teamSizes.one")
-                          : size === "50+"
-                            ? t("step1.teamSizes.large")
-                            : t("step1.teamSizes.range", { size })}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
+              <RadioGroup
+                name="teamSize"
+                label={t("step1.teamLegend")}
+                value={step1.teamSize ?? ""}
+                onValueChange={(size) =>
+                  setStep1((prev) => ({ ...prev, teamSize: size as TeamSize }))
+                }
+              >
+                {TEAM_SIZE_OPTIONS.map((size) => (
+                  <RadioGroupItem key={size} value={size}>
+                    {size === "1"
+                      ? t("step1.teamSizes.one")
+                      : size === "50+"
+                        ? t("step1.teamSizes.large")
+                        : t("step1.teamSizes.range", { size })}
+                  </RadioGroupItem>
+                ))}
+              </RadioGroup>
 
               {/* Navigation */}
               <div className="flex justify-end gap-3 pt-6">
@@ -705,28 +699,22 @@ export function LicenseWizard({
                     </p>
                     <div className="grid grid-cols-2 gap-2">
                       {LOOKING_FOR_OPTIONS.map((opt) => (
-                        <label
+                        <Checkbox
                           key={opt.value}
-                          htmlFor={`looking-for-${opt.value}`}
-                          className="flex cursor-pointer items-center gap-2"
+                          id={`looking-for-${opt.value}`}
+                          value={opt.value}
+                          checked={step3.lookingFor.includes(opt.value)}
+                          onCheckedChange={(checked) => {
+                            setStep3((prev) => ({
+                              ...prev,
+                              lookingFor: checked
+                                ? [...prev.lookingFor, opt.value]
+                                : prev.lookingFor.filter((v) => v !== opt.value),
+                            }));
+                          }}
                         >
-                          <input
-                            id={`looking-for-${opt.value}`}
-                            type="checkbox"
-                            value={opt.value}
-                            checked={step3.lookingFor.includes(opt.value)}
-                            onChange={(e) => {
-                              setStep3((prev) => ({
-                                ...prev,
-                                lookingFor: e.target.checked
-                                  ? [...prev.lookingFor, opt.value]
-                                  : prev.lookingFor.filter((v) => v !== opt.value),
-                              }));
-                            }}
-                            className="h-4 w-4 rounded-[var(--radius-sm)]"
-                          />
-                          <span className="text-sm text-foreground">{t(opt.labelKey)}</span>
-                        </label>
+                          {t(opt.labelKey)}
+                        </Checkbox>
                       ))}
                     </div>
                   </div>

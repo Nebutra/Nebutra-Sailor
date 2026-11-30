@@ -88,7 +88,7 @@ export default async function SecurityPage({ params }: { params: Promise<{ lang:
       <AuroraBackground variant="subtle" position="top" intensity={0.4} />
       <section className="container mx-auto max-w-[1100px] px-4 py-32 relative">
         {/* Hero */}
-        <AnimateIn preset="emerge" className="mb-20 max-w-3xl">
+        <AnimateIn preset="emerge" ssrSafe className="mb-20 max-w-3xl">
           <p className="mb-4 text-sm text-primary">{t("hero.eyebrow")}</p>
           <h1
             className="text-4xl sm:text-5xl md:text-6xl mb-6 text-balance"

@@ -75,8 +75,8 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     layout: "wide",
     sourceStats: {
       unitCount: 42,
-      sourceFiles: 319,
-      testFiles: 162,
+      sourceFiles: 318,
+      testFiles: 161,
       readmes: 37,
     },
     signature: {
@@ -137,7 +137,7 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     layout: "standard",
     sourceStats: {
       unitCount: 21,
-      sourceFiles: 377,
+      sourceFiles: 372,
       testFiles: 82,
       readmes: 15,
     },
@@ -247,8 +247,8 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     layout: "standard",
     sourceStats: {
       unitCount: 8,
-      sourceFiles: 1508,
-      testFiles: 113,
+      sourceFiles: 1509,
+      testFiles: 114,
       readmes: 12,
     },
     signature: {
@@ -411,8 +411,8 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     layout: "full",
     sourceStats: {
       unitCount: 1,
-      sourceFiles: 140,
-      testFiles: 73,
+      sourceFiles: 131,
+      testFiles: 70,
       readmes: 0,
     },
     signature: {

@@ -41,7 +41,7 @@ export const APPEARANCE_DEFAULTS: AppearanceState = {
   uiFontSize: "theme",
   codeFontSize: "theme",
   motion: "system",
-  pointerCursor: false,
+  pointerCursor: true,
   diffMarkers: "color",
   fontSmoothing: true,
 };

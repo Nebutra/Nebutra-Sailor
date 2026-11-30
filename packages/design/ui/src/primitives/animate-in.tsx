@@ -146,6 +146,12 @@ export interface AnimateInProps extends ForwardedDivProps {
   duration?: number;
   /** Start once when the element enters the viewport rather than on mount. */
   inView?: boolean;
+  /**
+   * SSR-safe mode for above-the-fold server-rendered hero/page roots: skips
+   * `initial={{ opacity: 0 }}` so initial HTML paints at `opacity: 1` without a
+   * pre-hydration blank flash, using a CSS transform-only micro-rise instead.
+   */
+  ssrSafe?: boolean;
   /** Classes applied to the animated div; use these for static styling. */
   className?: string;
 }
@@ -170,11 +176,26 @@ export function AnimateIn(props: AnimateInProps) {
     delay = 0,
     duration,
     inView = false,
+    ssrSafe = false,
     className,
     ...rest
   } = props;
   const shouldReduce = useFramerReducedMotion();
   const base = PRESETS[preset] || PRESETS.fade;
+
+  if (ssrSafe && !inView) {
+    const ssrClassName = [
+      "motion-safe:animate-[ssr-rise_180ms_var(--motion-ease-out,cubic-bezier(0.16,1,0.3,1))_both]",
+      className,
+    ]
+      .filter(Boolean)
+      .join(" ");
+    return (
+      <MotionDiv {...rest} className={ssrClassName} initial={false}>
+        {children}
+      </MotionDiv>
+    );
+  }
 
   // Accessibility: honour prefers-reduced-motion
   const initial = (shouldReduce ? { opacity: 0 } : base.initial) as MotionInitial;

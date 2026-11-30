@@ -8,6 +8,7 @@ import {
 } from "@nebutra/icons";
 import { AnimateIn, AnimateInGroup } from "@nebutra/ui/components";
 import { DashboardPanel } from "@nebutra/ui/patterns";
+import { Progress } from "@nebutra/ui/primitives";
 import { getTranslations } from "next-intl/server";
 import { ViewTransitionLink } from "@/components/navigation/view-transition-link";
 import { getAuth } from "@/lib/auth";
@@ -112,13 +113,13 @@ export async function GettingStarted() {
       description={t("description", { done: doneCount, total })}
       meta={
         <div className="flex shrink-0 items-center gap-2">
-          <progress className="sr-only" value={percent} max={100} aria-label={t("progressLabel")} />
-          <div className="h-1.5 w-24 overflow-hidden rounded-full bg-neutral-3" aria-hidden="true">
-            <div
-              className="h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none"
-              style={{ width: `${percent}%`, background: "hsl(var(--primary))" }}
-            />
-          </div>
+          <Progress
+            value={doneCount}
+            max={total}
+            size="sm"
+            aria-label={t("progressLabel")}
+            className="w-24"
+          />
           <span className="text-xs font-medium tabular-nums text-neutral-11">{percent}%</span>
         </div>
       }

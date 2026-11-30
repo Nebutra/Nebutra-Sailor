@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
 
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import type React from "react";
+import {
+  createContext,
+  createElement,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type TextareaHTMLAttributes,
+  useContext,
+} from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { emitBrowserEvent } from "@/lib/analytics/emit";
 import { LicenseWizard } from "./LicenseWizard";
@@ -40,34 +47,106 @@ vi.mock("@nebutra/icons", () => {
 });
 
 vi.mock("@nebutra/ui/components", () => ({
-  AnimateIn: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  AnimateIn: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 
-vi.mock("@nebutra/ui/primitives", () => ({
-  Input: (props: React.InputHTMLAttributes<HTMLInputElement>) => <input {...props} />,
-  Textarea: (props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => <textarea {...props} />,
-  Select: ({
-    children,
-    value,
-    onValueChange,
-  }: {
-    children: React.ReactNode;
-    value: string;
-    onValueChange: (value: string) => void;
-  }) => (
-    <select value={value} onChange={(event) => onValueChange(event.currentTarget.value)}>
-      {children}
-    </select>
-  ),
-  SelectTrigger: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  SelectValue: ({ placeholder }: { placeholder: string }) => (
-    <option value="">{placeholder}</option>
-  ),
-  SelectContent: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  SelectItem: ({ children, value }: { children: React.ReactNode; value: string }) => (
-    <option value={value}>{children}</option>
-  ),
-}));
+vi.mock("@nebutra/ui/primitives", () => {
+  const RadioCtx = createContext<{
+    name?: string | undefined;
+    value?: string | undefined;
+    onValueChange?: ((value: string) => void) | undefined;
+  }>({});
+
+  return {
+    Checkbox: ({
+      children,
+      checked,
+      onCheckedChange,
+      id,
+      value,
+    }: {
+      children?: ReactNode;
+      checked?: boolean;
+      onCheckedChange?: (checked: boolean) => void;
+      id?: string;
+      value?: string;
+    }) =>
+      createElement(
+        "label",
+        { htmlFor: id },
+        createElement("input", {
+          id,
+          type: "checkbox",
+          value,
+          checked,
+          onChange: (event: { currentTarget: HTMLInputElement }) =>
+            onCheckedChange?.(event.currentTarget.checked),
+        }),
+        children,
+      ),
+    RadioGroup: ({
+      children,
+      label,
+      name,
+      value,
+      onValueChange,
+    }: {
+      children: ReactNode;
+      label?: ReactNode;
+      name?: string;
+      value?: string;
+      onValueChange?: (value: string) => void;
+    }) =>
+      createElement(
+        "fieldset",
+        null,
+        label ? createElement("legend", null, label) : null,
+        createElement(RadioCtx.Provider, { value: { name, value, onValueChange } }, children),
+      ),
+    RadioGroupItem: ({ children, value }: { children?: ReactNode; value: string }) => {
+      const ctx = useContext(RadioCtx);
+      return createElement(
+        "label",
+        null,
+        createElement("input", {
+          type: "radio",
+          name: ctx.name,
+          value,
+          checked: ctx.value === value,
+          onChange: () => ctx.onValueChange?.(value),
+        }),
+        children,
+      );
+    },
+    Input: (props: InputHTMLAttributes<HTMLInputElement>) => createElement("input", props),
+    Textarea: (props: TextareaHTMLAttributes<HTMLTextAreaElement>) =>
+      createElement("textarea", props),
+    Select: ({
+      children,
+      value,
+      onValueChange,
+    }: {
+      children: ReactNode;
+      value: string;
+      onValueChange: (value: string) => void;
+    }) =>
+      createElement(
+        "select",
+        {
+          value,
+          onChange: (event: { currentTarget: HTMLSelectElement }) =>
+            onValueChange(event.currentTarget.value),
+        },
+        children,
+      ),
+    SelectTrigger: ({ children }: { children: ReactNode }) => <>{children}</>,
+    SelectValue: ({ placeholder }: { placeholder: string }) =>
+      createElement("option", { value: "" }, placeholder),
+    SelectContent: ({ children }: { children: ReactNode }) => <>{children}</>,
+    SelectItem: ({ children, value }: { children: ReactNode; value: string }) =>
+      createElement("option", { value }, children),
+  };
+});
 
 describe("LicenseWizard", () => {
   const fetchMock = vi.fn();

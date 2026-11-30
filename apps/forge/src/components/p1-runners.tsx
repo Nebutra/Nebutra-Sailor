@@ -7,7 +7,7 @@
  * @see https://github.com/Nebutra/Nebutra-Sailor/issues/255
  */
 import { DEFAULT_PUBLIC_MODEL, frontierSelectOptions } from "@nebutra/ai-providers/frontier";
-import { Button, CopyButton, Input, NumberField, Textarea } from "@nebutra/ui/primitives";
+import { Button, Checkbox, CopyButton, Input, NumberField, Textarea } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { type ChangeEvent, type DragEvent, useMemo, useRef, useState } from "react";
 import {
@@ -89,16 +89,9 @@ export function MarkdownPreviewRunner({
   return (
     <div className="space-y-4">
       {mode === "html" ? (
-        <label className="inline-flex items-center gap-2 text-sm text-neutral-11">
-          <input
-            data-allow-native
-            type="checkbox"
-            checked={gfm}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setGfm(e.target.checked)}
-            className="size-4 accent-primary"
-          />
+        <Checkbox checked={gfm} onCheckedChange={setGfm} className="inline-flex">
           GFM
-        </label>
+        </Checkbox>
       ) : null}
       <div className="grid gap-4 lg:grid-cols-2">
         <Textarea
@@ -629,18 +622,14 @@ export function FileChecksumRunner({ toolId }: { toolId: string }) {
         <p className="text-xs font-medium text-neutral-11">{t("fileChecksum.algorithms")}</p>
         <div className="flex flex-wrap gap-4 text-sm text-neutral-11">
           {CHECKSUM_ALGOS.map((algo) => (
-            <label key={algo} className="inline-flex items-center gap-2">
-              <input
-                data-allow-native
-                type="checkbox"
-                checked={Boolean(algos[algo])}
-                onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                  setAlgos((a) => ({ ...a, [algo]: e.target.checked }))
-                }
-                className="size-4 accent-primary"
-              />
+            <Checkbox
+              key={algo}
+              checked={Boolean(algos[algo])}
+              onCheckedChange={(checked) => setAlgos((a) => ({ ...a, [algo]: checked }))}
+              className="inline-flex"
+            >
               <span className="font-mono uppercase">{algo}</span>
-            </label>
+            </Checkbox>
           ))}
         </div>
       </div>

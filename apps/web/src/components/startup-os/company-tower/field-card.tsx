@@ -7,7 +7,14 @@ import type {
   FieldValue,
   LayerId,
 } from "@nebutra/startup-os/company-context/model";
-import { Badge, Button } from "@nebutra/ui/primitives";
+import {
+  Badge,
+  Button,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import { useTranslations } from "next-intl";
 import { ProvenanceBadge } from "./provenance-badge";
@@ -179,63 +186,75 @@ export function FieldCard({
   const locked = value?.status === "locked";
 
   return (
-    <div className={cn("group/field flex items-start gap-3 py-2", className)}>
-      {/* Key column — fixed, mono; a tiny dot marks filled vs empty. */}
-      <div className="flex w-36 shrink-0 items-center gap-1.5 pt-px">
-        <span
-          aria-hidden="true"
-          className={cn("size-1.5 rounded-full", filled ? "bg-primary" : "bg-neutral-6")}
-        />
-        <span className="truncate font-mono text-xs text-neutral-11" title={definition.label}>
-          {fieldKey}
-        </span>
-        {definition.required ? (
-          <span className="font-mono text-xs text-neutral-8" title="required">
-            *
-          </span>
-        ) : null}
-      </div>
-
-      {/* Value — inline, flex. */}
-      <div className="min-w-0 flex-1 pt-px">
-        <FieldValueRender definition={definition} value={value} />
-      </div>
-
-      {/* Meta + actions. */}
-      <div className="flex shrink-0 items-center gap-1">
-        {filled && value ? <ProvenanceBadge provenance={value.provenance} /> : null}
-        {locked ? (
+    <TooltipProvider delayDuration={200}>
+      <div className={cn("group/field flex items-start gap-3 py-2", className)}>
+        {/* Key column — fixed, mono; a tiny dot marks filled vs empty. */}
+        <div className="flex w-36 shrink-0 items-center gap-1.5 pt-px">
           <span
-            className="inline-flex items-center px-1 text-neutral-9"
-            title={tc("lockedHumanApproved")}
-          >
-            <LockClosed aria-hidden="true" className="size-3.5" />
-            <span className="sr-only">{tc("locked")}</span>
-          </span>
-        ) : (
-          <div className="flex items-center opacity-0 transition-opacity focus-within:opacity-100 group-hover/field:opacity-100">
-            <RowAction
-              icon={Sparkles}
-              label={`Generate ${definition.label}`}
-              disabled={onGenerateField === undefined}
-              onClick={() => onGenerateField?.(layerId, fieldKey)}
-            />
-            <RowAction
-              icon={ArrowUp}
-              label={`Upload ${definition.label}`}
-              disabled={onUploadField === undefined}
-              onClick={() => onUploadField?.(layerId, fieldKey)}
-            />
-            <RowAction
-              icon={Pencil}
-              label={`Edit ${definition.label}`}
-              disabled={onEditField === undefined}
-              onClick={() => onEditField?.(layerId, fieldKey)}
-            />
-          </div>
-        )}
+            aria-hidden="true"
+            className={cn("size-1.5 rounded-full", filled ? "bg-primary" : "bg-neutral-6")}
+          />
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span className="truncate font-mono text-xs text-neutral-11">{fieldKey}</span>
+            </TooltipTrigger>
+            <TooltipContent>{definition.label}</TooltipContent>
+          </Tooltip>
+          {definition.required ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="font-mono text-xs text-neutral-8" aria-label="required">
+                  *
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>required</TooltipContent>
+            </Tooltip>
+          ) : null}
+        </div>
+
+        {/* Value — inline, flex. */}
+        <div className="min-w-0 flex-1 pt-px">
+          <FieldValueRender definition={definition} value={value} />
+        </div>
+
+        {/* Meta + actions. */}
+        <div className="flex shrink-0 items-center gap-1">
+          {filled && value ? <ProvenanceBadge provenance={value.provenance} /> : null}
+          {locked ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="inline-flex items-center px-1 text-neutral-9">
+                  <LockClosed aria-hidden="true" className="size-3.5" />
+                  <span className="sr-only">{tc("locked")}</span>
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>{tc("lockedHumanApproved")}</TooltipContent>
+            </Tooltip>
+          ) : (
+            <div className="flex items-center opacity-0 transition-opacity focus-within:opacity-100 group-hover/field:opacity-100">
+              <RowAction
+                icon={Sparkles}
+                label={`Generate ${definition.label}`}
+                disabled={onGenerateField === undefined}
+                onClick={() => onGenerateField?.(layerId, fieldKey)}
+              />
+              <RowAction
+                icon={ArrowUp}
+                label={`Upload ${definition.label}`}
+                disabled={onUploadField === undefined}
+                onClick={() => onUploadField?.(layerId, fieldKey)}
+              />
+              <RowAction
+                icon={Pencil}
+                label={`Edit ${definition.label}`}
+                disabled={onEditField === undefined}
+                onClick={() => onEditField?.(layerId, fieldKey)}
+              />
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </TooltipProvider>
   );
 }
 

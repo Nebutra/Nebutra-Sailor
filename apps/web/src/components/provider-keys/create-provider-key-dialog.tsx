@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Button,
+  Checkbox,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -205,22 +206,19 @@ export function CreateProviderKeyDialog({
               name="alwaysUse"
               render={({ field }) => (
                 <FormItem className="space-y-0">
-                  <label className="flex items-start gap-2 rounded-[var(--radius-md)] border border-border px-3 py-2 text-sm text-foreground">
-                    <input
-                      data-allow-native
-                      type="checkbox"
-                      checked={field.value}
-                      onChange={(e) => field.onChange(e.target.checked)}
-                      disabled={submitting}
-                      className="mt-0.5 h-4 w-4 rounded border-border text-primary"
-                    />
+                  <Checkbox
+                    checked={field.value}
+                    onCheckedChange={(checked) => field.onChange(checked)}
+                    disabled={submitting}
+                    className="items-start rounded-[var(--radius-md)] border border-border px-3 py-2 text-sm text-foreground"
+                  >
                     <span>
                       {tc("alwaysUseThisKey")}
                       <span className="mt-0.5 block text-xs text-muted-foreground">
                         {tc("neverFallBackTo")}
                       </span>
                     </span>
-                  </label>
+                  </Checkbox>
                   <FormMessage />
                 </FormItem>
               )}

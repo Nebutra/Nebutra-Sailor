@@ -4,7 +4,7 @@
  * Processor batch surface UI — shared by tools with `batch` metadata.
  * Polls GET /api/v1/batches/:id; never inlines sibling failure isolation.
  */
-import { Button, Dropzone } from "@nebutra/ui/primitives";
+import { Button, Dropzone, Textarea } from "@nebutra/ui/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RunnerError, RunnerNote, RunnerPanel } from "@/components/runner-ui";
 
@@ -265,9 +265,9 @@ export function BatchQueue({
         </RunnerPanel>
       ) : (
         <RunnerPanel title="Lines">
-          <textarea
-            data-allow-native
-            className="min-h-[140px] w-full rounded-[var(--radius-lg)] border border-neutral-6 bg-neutral-1 p-3 font-mono text-sm"
+          <Textarea
+            aria-label="Lines"
+            className="min-h-[140px] resize-none font-mono text-sm"
             value={paste}
             onChange={(e) => setPaste(e.target.value)}
             placeholder="One item per line"

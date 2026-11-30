@@ -60,7 +60,7 @@ function CountdownDisplay({ countdown }: { countdown: CountdownTime }) {
   }
   const TimeUnit = ({ value, label }: { value: number; label: string }) => (
     <div className="flex flex-col items-center">
-      <span className="font-mono text-lg font-bold leading-none sm:text-xl">
+      <span className="font-mono text-lg font-bold tabular-nums leading-none sm:text-xl">
         {String(value).padStart(2, "0")}
       </span>
       <span className="text-[10px] uppercase opacity-80">{label}</span>
@@ -93,7 +93,7 @@ function CloseButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="ml-4 rounded-full p-1 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-white/50"
+      className="relative ml-4 rounded-full p-1 opacity-70 transition-opacity after:absolute after:-inset-1.5 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80"
       aria-label="Dismiss banner"
     >
       <svg

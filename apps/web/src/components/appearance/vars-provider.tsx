@@ -43,6 +43,7 @@ export default function AppearanceVarsProvider(): null {
     }
 
     root.classList.toggle("cursor-pointer-interactive", state.pointerCursor);
+    root.classList.toggle("cursor-default-interactive", !state.pointerCursor);
     root.classList.toggle("font-smoothing-mac", state.fontSmoothing);
     root.classList.toggle("diff-markers-plusminus", state.diffMarkers === "plusminus");
 

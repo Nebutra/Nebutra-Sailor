@@ -34,6 +34,7 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
+  Textarea,
 } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
@@ -155,19 +156,14 @@ export function StartupBuilderHome({
 
             {/* The composer: one lit card — hairline, lit top edge, one ambient step. */}
             <div className="mx-auto mt-8 overflow-hidden rounded-2xl border border-border bg-card text-left shadow-glass-md transition-[border-color] duration-flow focus-within:border-ring/50">
-              {/* Chromeless native textarea: the @nebutra/ui Textarea primitive is a
- bordered "field" (own border/shadow + inline radius) that leaves a
- seam inside this unified box. data-allow-native is the sanctioned
- opt-out for a genuinely seamless prompt surface (same as the file
- input below). */}
-              <textarea
-                data-allow-native
+              <Textarea
+                tone="bare"
                 aria-label={tc("startupProposition")}
                 value={thesis}
                 onChange={(event) => onThesisChange(event.target.value)}
                 disabled={disabled || isLoading}
                 placeholder={tc("describeTheStartupProposition")}
-                className="block min-h-[150px] w-full resize-none border-0 bg-transparent p-5 text-lg leading-7 text-neutral-12 outline-none placeholder:text-neutral-10 disabled:cursor-not-allowed disabled:opacity-60 sm:p-6"
+                className="min-h-[150px] p-5 text-lg leading-7 text-neutral-12 outline-none placeholder:text-neutral-10 sm:p-6"
               />
               <div className="flex flex-col gap-3 px-4 pb-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex min-w-0 items-center gap-2">

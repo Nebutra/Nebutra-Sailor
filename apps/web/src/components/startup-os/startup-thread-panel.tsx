@@ -23,6 +23,10 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
 } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { StartupChatPanel } from "./startup-chat-panel";
@@ -202,22 +206,28 @@ function StartupThreadHeader({
 
   return (
     <div className="flex h-14 min-w-0 shrink-0 items-center gap-2 px-4">
-      <Button
-        type="button"
-        variant="ghost"
-        shape="square"
-        size="icon"
-        onClick={onToggleNav}
-        aria-label={tc("toggleNavigation")}
-        title={tc("toggleNavigation")}
-      >
-        <SidebarLeft className="size-4" aria-hidden="true" />
-      </Button>
+      <TooltipProvider delayDuration={200}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              shape="square"
+              size="icon"
+              onClick={onToggleNav}
+              aria-label={tc("toggleNavigation")}
+            >
+              <SidebarLeft className="size-4" aria-hidden="true" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{tc("toggleNavigation")}</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            className="inline-flex min-w-0 flex-1 items-center gap-1 rounded-[var(--radius-md)] px-1.5 py-0.5 text-sm font-semibold tracking-tight text-neutral-12 outline-none transition-colors hover:bg-neutral-2"
+            className="inline-flex min-w-0 flex-1 items-center gap-1 rounded-[var(--radius-md)] px-1.5 py-0.5 text-sm font-semibold tracking-tight text-neutral-12 transition-colors hover:bg-neutral-2"
           >
             <span className="truncate">{companyName(project.companyContext)}</span>
             <ChevronDown className="size-3.5 shrink-0 text-neutral-10" aria-hidden="true" />

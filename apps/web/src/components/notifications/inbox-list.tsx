@@ -8,7 +8,7 @@ import {
   Star,
   Trash as Trash2,
 } from "@nebutra/icons";
-import { GhostPreview } from "@nebutra/ui/primitives";
+import { Checkbox, GhostPreview } from "@nebutra/ui/primitives";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 
@@ -134,13 +134,11 @@ export function InboxList({
             } hover:bg-muted`}
           >
             {selectable ? (
-              <input
-                data-allow-native
-                type="checkbox"
+              <Checkbox
                 aria-label={`Select notification ${item.title}`}
                 checked={checked}
-                onChange={() => onToggleSelect?.(item.id)}
-                className="mt-1 size-4 cursor-pointer accent-primary"
+                onCheckedChange={() => onToggleSelect?.(item.id)}
+                className="mt-1"
                 onClick={(e) => e.stopPropagation()}
               />
             ) : null}

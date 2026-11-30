@@ -2,7 +2,7 @@
 
 /**
  * Forge runner select — DS compound listbox (styled popup), not native OS chrome.
- * Drop-in for the former native <select data-allow-native> RunnerSelect API.
+ * Drop-in for the former native HTML select RunnerSelect API.
  */
 import {
   Select,

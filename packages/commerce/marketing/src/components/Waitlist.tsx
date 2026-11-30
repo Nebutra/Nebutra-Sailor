@@ -1,6 +1,6 @@
 "use client";
 
-import { Input } from "@nebutra/ui/primitives";
+import { Button, Input } from "@nebutra/ui/primitives";
 import Image from "next/image";
 import type React from "react";
 import { useState } from "react";
@@ -65,14 +65,15 @@ export function Waitlist({
           onChange={(e) => setEmail(e.target.value)}
           disabled={status !== "idle"}
         />
-        <div className="mt-3 rounded-md sm:mt-0 sm:ml-3 sm:flex-shrink-0">
-          <button
+        <div className="mt-3 sm:mt-0 sm:ml-3 sm:shrink-0">
+          <Button
             type="submit"
+            size="lg"
             disabled={status !== "idle"}
-            className="flex w-full items-center justify-center rounded-lg border border-transparent bg-blue-600 px-5 py-3 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 disabled:opacity-75 sm:w-auto"
+            className="w-full min-w-32 sm:w-auto"
           >
             {status === "loading" ? loadingText : status === "success" ? successText : buttonText}
-          </button>
+          </Button>
         </div>
       </form>
 
@@ -96,7 +97,7 @@ export function Waitlist({
         </div>
         <p>
           {socialProofPrefix}{" "}
-          <strong className="text-slate-900 dark:text-white">
+          <strong className="tabular-nums text-slate-900 dark:text-white">
             {socialProofCount.toLocaleString()}+
           </strong>{" "}
           {socialProofSuffix}
