@@ -38,13 +38,16 @@ function hslOf(hex: string) {
   return { h: Math.round((h * 60 + 360) % 360), s: Math.round(s * 100), l: Math.round(l * 100) };
 }
 
-/** `linear-gradient(135deg, #a 0%, #b 50%, #c 100%)` → its stops; the 50% stop is the OKLab midpoint. */
+/** Extract `#RRGGBB NN%` stops from a gradient CSS value; annotates Glacier Silk cushion & midpoint stops. */
 function stopsOf(css: string) {
-  return [...css.matchAll(/(#[0-9a-fA-F]{6})\s+(\d+)%/g)].map(([, color, position]) =>
-    Number(position) === 50
-      ? { color: color as string, position: 50, note: "OKLab midpoint" }
-      : { color: color as string, position: Number(position) },
-  );
+  return [...css.matchAll(/(#[0-9a-fA-F]{6})\s+(\d+)%/g)].map(([, color, position]) => {
+    const pos = Number(position);
+    if (pos === 50) return { color: color as string, position: 50, note: "Glacier Silk midpoint" };
+    if (pos === 14 || pos === 86) {
+      return { color: color as string, position: pos, note: "Silk cushion" };
+    }
+    return { color: color as string, position: pos };
+  });
 }
 
 /**
@@ -98,42 +101,52 @@ export const nebutraCyan = {
 } as const;
 
 /**
- * Brand Gradient - 品牌渐变
+ * Brand Gradient - 品牌丝绸琉璃弥散渐变
  *
- * 色彩上使用清新明快的蓝绿渐变，通过线性渐变与角度渐变的方式填充，
- * 让整体更具未来感与科技的锋芒。
+ * 首尾锁死云毓蓝 (#0033FE) 与云毓青 (#0BF1C3) 历史商标锚点，中段 72% 经温润冰川丝绸色带
+ * (#2B7EF5 → #33ACEA → #2BD0DA) 平滑过渡，并叠加斜向冷白折光天窗与深海蓝宝石锚定层，
+ * 消除传统高饱和线性渐变的荧光刺眼与断层感。
  */
 export const brandGradient = {
-  /** Primary gradient (135°) - Logo标准渐变；中点为 OKLab 感知中点，控中段避免脏灰 */
+  /** Primary Silk-Refraction diffuse gradient (135°) - VI 标准弥散渐变 */
   primary: {
     css: colors.gradient.primary,
     angle: 135,
     stops: stopsOf(colors.gradient.primary),
-    usage: "Logo、Hero区域、VI 品牌资产（产品 CTA 用 solid primary）",
+    usage: "Hero 弥散氛围、品牌展示色板、VI 视觉延展（产品 CTA 按钮统一使用 solid primary）",
   },
 
-  /** Reverse gradient */
+  /** Reverse Silk-Refraction gradient */
   reverse: {
     css: colors.gradient.primaryReverse,
     angle: 135,
     stops: stopsOf(colors.gradient.primaryReverse),
-    usage: "次要元素、hover状态",
+    usage: "对称展示面、反向视觉延展",
   },
 
-  /** Vertical gradient */
+  /** Vertical Silk-Refraction gradient */
   vertical: {
     css: colors.gradient.primaryVertical,
     angle: 180,
     stops: stopsOf(colors.gradient.primaryVertical),
-    usage: "垂直布局元素、页面分割",
+    usage: "纵向品牌分割与背景过渡",
   },
 
-  /** Radial gradient */
+  /** Radial Silk-Refraction gradient */
   radial: {
     css: colors.gradient.primaryRadial,
     type: "radial",
     stops: stopsOf(colors.gradient.primaryRadial),
-    usage: "背景光晕、焦点效果",
+    usage: "局部柔光光晕、焦点氛围",
+  },
+
+  /** Dark-mode signature accent gradient (5%–10% local highlight on #0B0C0D obsidian surfaces) */
+  signature: {
+    css: "linear-gradient(120deg, #4A82FF 0%, #33B6F2 50%, #2EE6CE 100%)",
+    angle: 120,
+    stops: stopsOf("linear-gradient(120deg, #4A82FF 0%, #33B6F2 50%, #2EE6CE 100%)"),
+    usage:
+      "暗色模式 (#0B0C0D) 标题点睛词 (.signature) 与 1px–2.5px 进度细线（严禁铺满暗色卡片背景）",
   },
 } as const;
 
@@ -173,49 +186,68 @@ export const colorProhibitedUses = [
     id: "high-brightness-overlay",
     name: "明度过高的重叠颜色",
     description: "禁用明度过高的重叠颜色，避免影响内容的识别性",
-    example: "不要将浅色品牌色放在浅色背景上",
+    example: "不要将浅色品牌色放在浅色背景上（或将白色小字排在青色浅端）",
+  },
+  {
+    id: "muddy-darkened-cyan-surface",
+    name: "暗色模式压暗青绿铺底",
+    description:
+      "严禁压暗云毓青或叠加半透明青绿雾面作为暗色背景（低明度青色在 sRGB 下彩度坍塌发脏）；暗色表面须保持 #0B0C0D 纯黑曜石无彩色底，仅用 5%–10% 明亮品牌渐变做局部点睛",
+    example: "暗色卡片保持 #0B0C0D 纯净底色，点睛渐变仅用于关键词或细线",
   },
   {
     id: "modify-brand-colors",
     name: "修改品牌标准色",
-    description: "禁止调整品牌色的色相、饱和度或明度",
-    example: "不要将云毓蓝调成紫色或浅蓝",
+    description: "禁止篡改云毓蓝 (#0033FE) 与云毓青 (#0BF1C3) 双端标准锚点色值",
+    example: "不要将云毓蓝调成紫色或偏离标准色相走廊",
   },
   {
     id: "non-brand-gradient",
-    name: "非品牌渐变",
-    description: "禁止使用非品牌标准的渐变组合",
-    example: "不要将云毓蓝与其他非品牌色进行渐变",
+    name: "非品牌渐变或双色硬拉",
+    description: "禁止脱离冰川丝绸中段缓冲直接做生硬双色直拉或混入非品牌杂色",
+    example: "不要跳过 #2B7EF5 → #33ACEA → #2BD0DA 缓冲色带直接两色硬拉",
   },
 ] as const;
 
 /**
- * Allowed Color Combinations - 允许使用的色彩组合
+ * Allowed Color Combinations - 允许使用的色彩组合（附实测 WCAG 2.1 对比度）
  */
 export const allowedColorCombinations = [
   {
-    name: "品牌渐变背景 + 白色文字",
+    name: "品牌弥散渐变 + 大号标题反白（限蓝端落字）",
     background: brandGradient.primary.css,
     foreground: "#FFFFFF",
-    contrast: "AAA",
+    contrast: "Decorative · 蓝端 ≥ 4.5:1（青端禁排白小字）",
   },
   {
-    name: "白色背景 + 云毓蓝文字",
+    name: "纯白背景 + 云毓蓝文字",
     background: "#FFFFFF",
     foreground: "#0033FE",
-    contrast: "AAA",
+    contrast: "AAA · 7.23:1",
   },
   {
-    name: "深色背景 + 云毓青强调",
-    background: "#000000",
-    foreground: "#0BF1C3",
-    contrast: "AAA",
-  },
-  {
-    name: "云毓蓝背景 + 白色文字",
+    name: "云毓蓝背景 + 纯白文字",
     background: "#0033FE",
     foreground: "#FFFFFF",
-    contrast: "AAA",
+    contrast: "AAA · 7.23:1",
+  },
+  {
+    name: "黑曜石暗底 + 纯净亮白主文",
+    background: colors.neutral[950],
+    foreground: colors.neutral[50],
+    contrast: "AAA · 18.73:1",
+  },
+  {
+    name: "黑曜石暗底 + 冰川天青点睛",
+    background: colors.neutral[950],
+    foreground: "#33B6F2",
+    contrast: "AAA · 8.50:1",
+  },
+  {
+    name: "黑曜石暗底 + 云毓青强调",
+    background: colors.neutral[950],
+    foreground: "#0BF1C3",
+    contrast: "AAA · 13.41:1",
   },
 ] as const;
 

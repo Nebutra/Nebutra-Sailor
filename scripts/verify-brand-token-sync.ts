@@ -453,24 +453,20 @@ if (!tokensCss.includes("--gradient-brand:")) {
 
   const logo = semantic.brand.gradient.logo.$value.toLowerCase();
   const logoStops = extractHexStops(logo);
-  // Mid stop #00a2e9 = OKLab perceptual midpoint (anti-muddy mid control for VI path).
-  if (logoStops.length < 2) {
+  // Silk-Refraction VI gradient: #0033fe / #0bf1c3 anchors + 72% Glacier Silk cushion (#2b7ef5 → #33acea → #2bd0da).
+  const expectedLogoStops = ["#0033fe", "#2b7ef5", "#33acea", "#2bd0da", "#0bf1c3"];
+  if (logoStops.length !== expectedLogoStops.length) {
     fail(
       "semantic.brand.gradient.logo",
-      `Logo gradient must keep multi-stop VI hex stops, got: ${semantic.brand.gradient.logo.$value}`,
+      `Logo gradient must keep 5-stop Glacier Silk VI hex stops, got: ${semantic.brand.gradient.logo.$value}`,
     );
-  } else if (logoStops[0] !== "#0033fe" || logoStops.at(-1) !== "#0bf1c3") {
+  } else if (logoStops.some((stop, idx) => stop !== expectedLogoStops[idx])) {
     fail(
       "semantic.brand.gradient.logo",
-      `Expected #0033fe → #0bf1c3, got ${logoStops[0]} → ${logoStops.at(-1)}`,
-    );
-  } else if (!logoStops.includes("#00a2e9")) {
-    fail(
-      "semantic.brand.gradient.logo",
-      `Expected OKLab mid stop #00a2e9 in logo gradient, got stops: ${logoStops.join(" → ")}`,
+      `Expected ${expectedLogoStops.join(" → ")}, got ${logoStops.join(" → ")}`,
     );
   } else {
-    ok("semantic.brand.gradient.logo is 云毓蓝→#00a2e9→云毓青 (OKLab mid)");
+    ok("semantic.brand.gradient.logo is 云毓蓝→温润丝绸冰川青(#2b7ef5→#33acea→#2bd0da)→云毓青");
   }
 
   const runtimeBrandGradient = extractCssCustomPropertyValues(tokensCss, "--brand-gradient");

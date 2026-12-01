@@ -74,7 +74,7 @@ console.log(brand.domains.app); // "app.nebutra.com"
 // Colors - 云毓蓝 & 云毓青
 const primary = colors.primary[500]; // "#0033FE" 云毓蓝
 const accent = colors.accent[500];   // "#0BF1C3" 云毓青
-const gradient = colors.gradient.primary; // "linear-gradient(135deg, #0033FE 0%, #00A2E9 50%, #0BF1C3 100%)"
+const gradient = colors.gradient.primary; // Silk-Refraction diffuse gradient (#0033FE → #2B7EF5 → #33ACEA → #2BD0DA → #0BF1C3)
 
 // Typography
 const fontCn = typography.fontFamily.cn; // MiSans
@@ -156,9 +156,11 @@ assets/
 - **RGB:** 11, 241, 195
 - **寓意:** 象征信息的清晰与算法的灵动
 
-### 品牌渐变 (Brand Gradient)
+### 品牌渐变 (Brand Silk-Refraction Gradient)
 ```css
-linear-gradient(135deg, #0033FE 0%, #00A2E9 50%, #0BF1C3 100%)
+radial-gradient(90% 140% at 74% 8%, rgb(255 255 255 / 0.38) 0%, rgb(186 245 255 / 0.18) 45%, transparent 75%),
+radial-gradient(72% 115% at 14% 92%, rgb(30 78 242 / 0.34) 0%, transparent 70%),
+linear-gradient(135deg, #0033FE 0%, #2B7EF5 14%, #33ACEA 50%, #2BD0DA 86%, #0BF1C3 100%)
 ```
 
 ### Semantic

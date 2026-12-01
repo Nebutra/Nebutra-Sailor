@@ -1,7 +1,7 @@
 // Decoupled nav logo: VI color mark (light) / mono mark (dark) + independent wordmark.
 
 import { LogomarkSVG, WordmarkEnSVG } from "@nebutra/brand";
-import logoColorMark from "@nebutra/brand/assets/logo/logo-color.svg";
+import logoColorMark from "@nebutra/brand/assets/logo/logo-app.svg";
 import { brand } from "@nebutra/brand/metadata";
 import { FontFaces, fontClassName } from "@nebutra/tokens/fonts";
 import type * as PageTree from "fumadocs-core/page-tree";

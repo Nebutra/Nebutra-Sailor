@@ -22,6 +22,7 @@ function inlineFill(variant: string, inverted: boolean): string {
 
 export type LogoVariant =
   | "color"
+  | "app"
   | "inverse"
   | "mono"
   | "en"
@@ -37,20 +38,13 @@ export type LogoVariant =
   | "vertical-zh-mono";
 
 /**
- * Logo edition: classic (v1.0) or compliant (v2.0)
+ * Logo edition (retained for backwards compatibility).
  *
- * - classic: 经典版，"毓"字更美观，用于用户体验场景 (App/网站/产品)
- * - compliant: 合规版，"毓"字符合商标规范，用于商务场景 (法律/商标/正式文件)
+ * All active surfaces now converge onto the v2.0 standard compliant edition
+ * (standard `毓` glyph in `assets/logo/`). Legacy v1.0 classic files are archived
+ * in `assets/archive/logo-v1-classic/`.
  */
 export type LogoEdition = "classic" | "compliant";
-
-/** Variants that only exist in the compliant edition */
-const COMPLIANT_ONLY_VARIANTS: ReadonlySet<LogoVariant> = new Set([
-  "horizontal-en-mono",
-  "horizontal-zh-mono",
-  "vertical-en-mono",
-  "vertical-zh-mono",
-]);
 
 export interface LogoProps {
   /**
@@ -60,12 +54,8 @@ export interface LogoProps {
   variant?: LogoVariant;
 
   /**
-   * Logo edition
-   * - "classic" (default): v1.0 经典版，更美观
-   * - "compliant": v2.0 合规版，符合商标规范
-   *
-   * Mono combination variants automatically use compliant edition.
-   * @default "classic"
+   * Logo edition (both resolve to the unified standard compliant set in `brand/logo`).
+   * @default "compliant"
    */
   edition?: LogoEdition;
 
@@ -90,16 +80,12 @@ export interface LogoProps {
 }
 
 /**
- * Resolve the CDN object for a logo variant + edition combination.
- * Mono combination variants always route to the compliant directory.
+ * Resolve the CDN object for a logo variant.
+ * All variants (including `*-mono` lockups) now live in the unified `brand/logo` set.
  * `public/` copies from `pnpm brand:sync` stay as seed, not consumption.
  */
-export function logoPublicSrc(variant: LogoVariant, edition: LogoEdition): string {
-  const dir =
-    edition === "compliant" || COMPLIANT_ONLY_VARIANTS.has(variant)
-      ? "brand/logo-compliant"
-      : "brand/logo";
-  return publicAssetUrl(`${dir}/logo-${variant}.svg`);
+export function logoPublicSrc(variant: LogoVariant, _edition: LogoEdition = "compliant"): string {
+  return publicAssetUrl(`brand/logo/logo-${variant}.svg`);
 }
 
 /**
@@ -107,7 +93,8 @@ export function logoPublicSrc(variant: LogoVariant, edition: LogoEdition): strin
  * width:height ratio (e.g. 5.25 means width is 5.25x height)
  */
 const ASPECT_RATIOS: Record<LogoVariant, number> = {
-  color: 1.07, // 535.71 x 500 ≈ 1.07
+  color: 1.07, // 800 x 746.67 ≈ 1.07
+  app: 1.07, // 800 x 746.67 ≈ 1.07 (App-side Penrose 3D variant)
   inverse: 1.07, // 535.71 x 500 ≈ 1.07
   mono: 1.07, // Same as color/inverse
   en: 5.25, // 544.21 x 103.74 ≈ 5.25 (horizontal text)
@@ -254,7 +241,7 @@ export function Logomark({
 }: {
   size?: number;
   className?: string;
-  variant?: "color" | "inverse" | "mono";
+  variant?: "color" | "app" | "inverse" | "mono";
   edition?: LogoEdition;
   inverted?: boolean;
 }) {

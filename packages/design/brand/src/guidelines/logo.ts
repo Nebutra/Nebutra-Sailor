@@ -97,7 +97,8 @@ export const logoVariants = {
  */
 export const productChromeLogoRule = {
   decoupleMarkAndWordmark: true,
-  lightMark: "logo-color",
+  brandStandardMark: "logo-color",
+  lightMark: "logo-app",
   darkMark: "LogomarkSVG + text-white",
   wordmark: "WordmarkEnSVG + theme text token",
   avoid: [
@@ -110,24 +111,25 @@ export const productChromeLogoRule = {
 /**
  * Logo Editions (品牌标志版本)
  *
- * v1.0 经典版与 v2.0 合规版的区别在于中文"毓"字的写法。
+ * 全场景已统一收敛为规范版（标准「毓」字形，位于 `assets/logo/`）；
+ * 旧版 v1.0 艺术字形版本已归档至 `assets/archive/logo-v1-classic/`。
  */
 export const logoEditions = {
-  classic: {
-    version: "1.0",
-    name: "经典版",
-    nameEn: "Classic",
-    description: "原始设计版本，'毓'字更美观流畅",
-    useCases: ["App界面", "网站", "产品内嵌", "营销物料", "社交媒体"],
-    directory: "logo",
-  },
   compliant: {
     version: "2.0",
-    name: "合规版",
-    nameEn: "Compliant",
-    description: "商标合规版本，'毓'字符合标准字形规范",
-    useCases: ["法律文件", "商标注册", "正式合同", "政府报备", "发票/收据"],
-    directory: "logo-compliant",
+    name: "标准规范版（现行唯一正标）",
+    nameEn: "Standard Compliant",
+    description: "中文「毓」字采用标准规范字形，全场景（产品界面、官网、商务与商标文件）统一使用",
+    useCases: ["App界面", "网站", "产品内嵌", "营销物料", "法律文件", "商标与正式合同"],
+    directory: "logo",
+  },
+  classic: {
+    version: "1.0",
+    name: "早期经典版（已归档）",
+    nameEn: "Archived Classic",
+    description: "早期艺术化「毓」字历史版本，仅供品牌演进留档，新物料不再使用",
+    useCases: ["历史留档"],
+    directory: "archive/logo-v1-classic",
   },
 } as const;
 

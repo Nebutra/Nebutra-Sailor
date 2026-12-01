@@ -23,8 +23,8 @@ html[data-brand="nebutra-site"] .site-hero-glow {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(900px 620px at 78% 18%, hsl(223 87.3% 69% / 0.22), transparent 62%),
-    radial-gradient(700px 520px at 96% 62%, hsl(168 91.3% 49.4% / 0.1), transparent 60%);
+    radial-gradient(900px 620px at 78% 18%, rgb(74 130 255 / 0.16), transparent 62%),
+    radial-gradient(700px 520px at 96% 58%, rgb(51 182 242 / 0.08), transparent 60%);
 }
 html[data-brand="nebutra-site"] .hero-motion-video {
   opacity: 0.66;

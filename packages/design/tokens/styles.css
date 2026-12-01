@@ -349,18 +349,24 @@
   --brand-gradient-reverse: hsl(var(--primary)); /** Legacy alias of --primary. */
   --brand-gradient-vertical: hsl(var(--primary)); /** Legacy alias of --primary. */
   --brand-gradient-radial: hsl(var(--primary)); /** Legacy alias of --primary. */
-  --brand-gradient-logo: linear-gradient(
-    135deg,
-    #0033fe 0%,
-    #00a2e9 50%,
-    #0bf1c3 100%
-  ); /** Logo/VI gradient (云毓蓝→云毓青). Mid stop #00a2e9 is the OKLab perceptual midpoint (avoids sRGB mid-path soft spots). Brand assets only — not product CTAs. */
-  --brand-gradient-logo-reverse: linear-gradient(
-    135deg,
-    #0bf1c3 0%,
-    #00a2e9 50%,
-    #0033fe 100%
-  ); /** Logo/VI reverse gradient with same OKLab mid stop. */
+  --brand-gradient-logo:
+    radial-gradient(
+      90% 140% at 74% 8%,
+      rgb(255 255 255 / 0.38) 0%,
+      rgb(186 245 255 / 0.18) 45%,
+      transparent 75%
+    ),
+    radial-gradient(72% 115% at 14% 92%, rgb(30 78 242 / 0.34) 0%, transparent 70%),
+    linear-gradient(135deg, #0033fe 0%, #2b7ef5 14%, #33acea 50%, #2bd0da 86%, #0bf1c3 100%); /** Brand VI Silk-Refraction diffuse gradient (云毓蓝→温润丝绸冰川青→云毓青). Keeps #0033fe/#0bf1c3 anchors at corners while 72% Glacier Silk center (#2b7ef5 → #33acea → #2bd0da) + oblique skylight eliminates harsh neon banding. Brand VI assets only — not product CTAs. */
+  --brand-gradient-logo-reverse:
+    radial-gradient(
+      90% 140% at 26% 92%,
+      rgb(255 255 255 / 0.38) 0%,
+      rgb(186 245 255 / 0.18) 45%,
+      transparent 75%
+    ),
+    radial-gradient(72% 115% at 86% 8%, rgb(30 78 242 / 0.34) 0%, transparent 70%),
+    linear-gradient(135deg, #0bf1c3 0%, #2bd0da 14%, #33acea 50%, #2b7ef5 86%, #0033fe 100%); /** Brand VI reverse Silk-Refraction gradient with symmetric 72% Glacier Silk cushion. */
   --status-danger: #ef4444;
   --status-warning: #f59e0b;
   --status-success: #22c55e;
@@ -917,18 +923,24 @@
   --brand-gradient-reverse: hsl(var(--primary)); /** Legacy alias of --primary. */
   --brand-gradient-vertical: hsl(var(--primary)); /** Legacy alias of --primary. */
   --brand-gradient-radial: hsl(var(--primary)); /** Legacy alias of --primary. */
-  --brand-gradient-logo: linear-gradient(
-    135deg,
-    #0033fe 0%,
-    #00a2e9 50%,
-    #0bf1c3 100%
-  ); /** Logo/VI gradient (云毓蓝→云毓青). Mid stop #00a2e9 is the OKLab perceptual midpoint (avoids sRGB mid-path soft spots). Brand assets only — not product CTAs. */
-  --brand-gradient-logo-reverse: linear-gradient(
-    135deg,
-    #0bf1c3 0%,
-    #00a2e9 50%,
-    #0033fe 100%
-  ); /** Logo/VI reverse gradient with same OKLab mid stop. */
+  --brand-gradient-logo:
+    radial-gradient(
+      90% 140% at 74% 8%,
+      rgb(255 255 255 / 0.38) 0%,
+      rgb(186 245 255 / 0.18) 45%,
+      transparent 75%
+    ),
+    radial-gradient(72% 115% at 14% 92%, rgb(30 78 242 / 0.34) 0%, transparent 70%),
+    linear-gradient(135deg, #0033fe 0%, #2b7ef5 14%, #33acea 50%, #2bd0da 86%, #0bf1c3 100%); /** Brand VI Silk-Refraction diffuse gradient (云毓蓝→温润丝绸冰川青→云毓青). Keeps #0033fe/#0bf1c3 anchors at corners while 72% Glacier Silk center (#2b7ef5 → #33acea → #2bd0da) + oblique skylight eliminates harsh neon banding. Brand VI assets only — not product CTAs. */
+  --brand-gradient-logo-reverse:
+    radial-gradient(
+      90% 140% at 26% 92%,
+      rgb(255 255 255 / 0.38) 0%,
+      rgb(186 245 255 / 0.18) 45%,
+      transparent 75%
+    ),
+    radial-gradient(72% 115% at 86% 8%, rgb(30 78 242 / 0.34) 0%, transparent 70%),
+    linear-gradient(135deg, #0bf1c3 0%, #2bd0da 14%, #33acea 50%, #2b7ef5 86%, #0033fe 100%); /** Brand VI reverse Silk-Refraction gradient with symmetric 72% Glacier Silk cushion. */
   --status-danger: #ef4444;
   --status-warning: #f59e0b;
   --status-success: #22c55e;

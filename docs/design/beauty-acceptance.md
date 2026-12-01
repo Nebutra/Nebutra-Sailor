@@ -322,8 +322,8 @@ in `--ds-*`, whose maximum is `0.3008` at `--ds-purple-700`) needs a reason.
 **C-8 — A gradient on a product surface.**
 `--brand-gradient` and its `--gradient-brand-*` aliases all resolve to a flat
 `hsl(var(--primary))`. The only real gradients are `--brand-gradient-logo` /
-`-logo-reverse` (`#0033fe → #00a2e9 → #0bf1c3`, mid stop is the OKLab perceptual
-midpoint), and they are **brand assets only, not product CTAs**. A gradient CTA in a
+`-logo-reverse` (Silk-Refraction diffuse `#0033fe → #2b7ef5 → #33acea → #2bd0da → #0bf1c3`),
+and they are **brand assets only, not product CTAs**. A gradient CTA in a
 dashboard screenshot needs a justification naming which of those it is.
 
 **C-9 — A fourth colour family.**

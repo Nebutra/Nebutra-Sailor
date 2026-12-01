@@ -113,6 +113,8 @@ export interface BrandTypographyConfig {
 export interface LogoEditionPaths {
   default: string;
   color: string;
+  /** App-side 3D vector mark variant (S2 + Penrose 3D well) for product chrome & favicons. */
+  app?: string;
   inverse: string;
   mono: string;
   en: string;
@@ -432,11 +434,17 @@ export const DEFAULT_BRAND: BrandConfig = {
     white: "#FFFFFF",
     black: "#000000",
     gradient: {
-      // Mid #00A2E9 = OKLab midpoint of brand blue↔cyan (anti-muddy mid control)
-      primary: "linear-gradient(135deg, #0033FE 0%, #00A2E9 50%, #0BF1C3 100%)",
-      primaryReverse: "linear-gradient(135deg, #0BF1C3 0%, #00A2E9 50%, #0033FE 100%)",
-      primaryVertical: "linear-gradient(180deg, #0033FE 0%, #00A2E9 50%, #0BF1C3 100%)",
-      primaryRadial: "radial-gradient(circle, #0BF1C3 0%, #00A2E9 50%, #0033FE 100%)",
+      // Silk-Refraction diffuse VI gradient: preserves #0033FE / #0BF1C3 corner anchors
+      // while buffering 72% of the center through Glacier Silk (#2B7EF5 → #33ACEA → #2BD0DA)
+      // with oblique cool-white skylight + deep sapphire anchor.
+      primary:
+        "radial-gradient(90% 140% at 74% 8%, rgb(255 255 255 / 0.38) 0%, rgb(186 245 255 / 0.18) 45%, transparent 75%), radial-gradient(72% 115% at 14% 92%, rgb(30 78 242 / 0.34) 0%, transparent 70%), linear-gradient(135deg, #0033FE 0%, #2B7EF5 14%, #33ACEA 50%, #2BD0DA 86%, #0BF1C3 100%)",
+      primaryReverse:
+        "radial-gradient(90% 140% at 26% 92%, rgb(255 255 255 / 0.38) 0%, rgb(186 245 255 / 0.18) 45%, transparent 75%), radial-gradient(72% 115% at 86% 8%, rgb(30 78 242 / 0.34) 0%, transparent 70%), linear-gradient(135deg, #0BF1C3 0%, #2BD0DA 14%, #33ACEA 50%, #2B7EF5 86%, #0033FE 100%)",
+      primaryVertical:
+        "radial-gradient(120% 80% at 74% 12%, rgb(255 255 255 / 0.34) 0%, rgb(186 245 255 / 0.16) 45%, transparent 75%), linear-gradient(180deg, #0033FE 0%, #2B7EF5 14%, #33ACEA 50%, #2BD0DA 86%, #0BF1C3 100%)",
+      primaryRadial:
+        "radial-gradient(circle at 68% 28%, #0BF1C3 0%, #2BD0DA 22%, #33ACEA 54%, #2B7EF5 84%, #0033FE 100%)",
     },
     // Display-P3 wide-gamut overrides — must exactly match the $extensions in
     // packages/design/design-tokens/tokens/core.json (lines 16 and 36).
@@ -480,9 +488,12 @@ export const DEFAULT_BRAND: BrandConfig = {
     },
   },
   logoAssets: {
+    // Unified onto v2.0 standard compliant edition ("毓" standard glyph) in assets/logo/.
+    // Legacy v1.0 classic set is archived in assets/archive/logo-v1-classic/.
     classic: {
       default: "assets/logo/logo-color.svg",
       color: "assets/logo/logo-color.svg",
+      app: "assets/logo/logo-app.svg",
       inverse: "assets/logo/logo-inverse.svg",
       mono: "assets/logo/logo-mono.svg",
       en: "assets/logo/logo-en.svg",
@@ -492,23 +503,28 @@ export const DEFAULT_BRAND: BrandConfig = {
       horizontalZh: "assets/logo/logo-horizontal-zh.svg",
       verticalEn: "assets/logo/logo-vertical-en.svg",
       verticalZh: "assets/logo/logo-vertical-zh.svg",
+      horizontalEnMono: "assets/logo/logo-horizontal-en-mono.svg",
+      horizontalZhMono: "assets/logo/logo-horizontal-zh-mono.svg",
+      verticalEnMono: "assets/logo/logo-vertical-en-mono.svg",
+      verticalZhMono: "assets/logo/logo-vertical-zh-mono.svg",
     },
     compliant: {
-      default: "assets/logo-compliant/logo-color.svg",
-      color: "assets/logo-compliant/logo-color.svg",
-      inverse: "assets/logo-compliant/logo-inverse.svg",
-      mono: "assets/logo-compliant/logo-mono.svg",
-      en: "assets/logo-compliant/logo-en.svg",
-      zh: "assets/logo-compliant/logo-zh.svg",
-      zhEn: "assets/logo-compliant/logo-zh-en.svg",
-      horizontalEn: "assets/logo-compliant/logo-horizontal-en.svg",
-      horizontalZh: "assets/logo-compliant/logo-horizontal-zh.svg",
-      verticalEn: "assets/logo-compliant/logo-vertical-en.svg",
-      verticalZh: "assets/logo-compliant/logo-vertical-zh.svg",
-      horizontalEnMono: "assets/logo-compliant/logo-horizontal-en-mono.svg",
-      horizontalZhMono: "assets/logo-compliant/logo-horizontal-zh-mono.svg",
-      verticalEnMono: "assets/logo-compliant/logo-vertical-en-mono.svg",
-      verticalZhMono: "assets/logo-compliant/logo-vertical-zh-mono.svg",
+      default: "assets/logo/logo-color.svg",
+      color: "assets/logo/logo-color.svg",
+      app: "assets/logo/logo-app.svg",
+      inverse: "assets/logo/logo-inverse.svg",
+      mono: "assets/logo/logo-mono.svg",
+      en: "assets/logo/logo-en.svg",
+      zh: "assets/logo/logo-zh.svg",
+      zhEn: "assets/logo/logo-zh-en.svg",
+      horizontalEn: "assets/logo/logo-horizontal-en.svg",
+      horizontalZh: "assets/logo/logo-horizontal-zh.svg",
+      verticalEn: "assets/logo/logo-vertical-en.svg",
+      verticalZh: "assets/logo/logo-vertical-zh.svg",
+      horizontalEnMono: "assets/logo/logo-horizontal-en-mono.svg",
+      horizontalZhMono: "assets/logo/logo-horizontal-zh-mono.svg",
+      verticalEnMono: "assets/logo/logo-vertical-en-mono.svg",
+      verticalZhMono: "assets/logo/logo-vertical-zh-mono.svg",
     },
   },
   fontAssets: {

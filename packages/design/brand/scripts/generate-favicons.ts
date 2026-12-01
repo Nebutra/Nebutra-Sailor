@@ -142,16 +142,18 @@ async function renderTile(svg: string, { size, fill, paper }: TileOptions): Prom
  */
 export async function generateFavicons(assetsDir: string): Promise<void> {
   const faviconDir = join(assetsDir, "favicon");
+  const logoAppPath = join(assetsDir, "logo", "logo-app.svg");
   const logoColorPath = join(assetsDir, "logo", "logo-color.svg");
+  const sourceLogoPath = existsSync(logoAppPath) ? logoAppPath : logoColorPath;
 
-  if (!existsSync(logoColorPath)) {
+  if (!existsSync(sourceLogoPath)) {
     warn(`logo-color.svg not found at ${logoColorPath} — skipping favicon generation`);
     return;
   }
 
   mkdirSync(faviconDir, { recursive: true });
 
-  const svg = readFileSync(logoColorPath, "utf-8");
+  const svg = readFileSync(sourceLogoPath, "utf-8");
 
   // ── 1. favicon.svg — the symbol itself is raster-backed artwork, so wrap a render ──
   const svgPng = await renderTile(svg, { size: 128, fill: 1, paper: false });

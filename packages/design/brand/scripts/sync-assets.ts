@@ -27,11 +27,8 @@ const assetMappings = [
   { src: "assets/favicon/android-chrome-192x192.png", dest: "public/android-chrome-192x192.png" },
   { src: "assets/favicon/android-chrome-512x512.png", dest: "public/android-chrome-512x512.png" },
 
-  // Logo folder (v1.0 classic)
+  // Unified standard compliant logo set (all 14 variants in assets/logo)
   { src: "assets/logo", dest: "public/brand", isDir: true },
-
-  // Logo folder (v2.0 compliant)
-  { src: "assets/logo-compliant", dest: "public/brand-compliant", isDir: true },
 ];
 
 function md5File(filePath: string): string {

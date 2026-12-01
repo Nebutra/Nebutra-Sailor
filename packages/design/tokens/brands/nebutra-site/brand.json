@@ -98,7 +98,7 @@
       "Light mode 2026-09-29: Linear's measured light surfaces, House ink primary and House blue ring; dark stays the measured void. The site defaults to dark."
     ],
     "decorative": {
-      "signature": "linear-gradient(120deg, hsl(223 87.3% 69%) 0%, hsl(168 91.3% 49.4%) 100%)"
+      "signature": "linear-gradient(120deg, #4A82FF 0%, #33B6F2 50%, #2EE6CE 100%)"
     }
   },
   "modes": {

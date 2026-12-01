@@ -22,6 +22,7 @@ const LOGO_DIR = join(process.cwd(), "..", "..", "packages", "design", "brand", 
 
 export type LogoAsset =
   | "logo-color"
+  | "logo-app"
   | "logo-horizontal-en"
   | "logo-horizontal-zh"
   | "logo-mono"
@@ -82,6 +83,7 @@ export function logoMarkup(asset: LogoAsset, height: number): string | null {
       // `currentColor`, so the page decides which of the manual's two inks it is showing.
       // Gradients (`fill:url(#…)`) are the colour symbol and stay exactly as drawn.
       .replace(/fill:\s*#(?:060307|ffffff|fff)\b/gi, "fill:currentColor")
+      .replace(/fill="#(?:060307|ffffff|fff)"/gi, 'fill="currentColor"')
       .replace(/<svg([^>]*)>/, (_match, attrs: string) => {
         const viewBox = /viewBox="[^"]*"/.exec(attrs)?.[0] ?? "";
         return `<svg ${viewBox} height="${height}" style="height:${height}px;width:auto" role="img" aria-hidden="true">`;
