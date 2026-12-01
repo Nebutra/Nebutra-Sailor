@@ -49,7 +49,7 @@ export const PUBLIC_CDN_TREES: readonly SeedTree[] = [
   {
     keyPrefix: "brand",
     root: "packages/design/brand/assets",
-    include: ["logo", "logo-compliant"],
+    include: ["logo"],
   },
 ];
 

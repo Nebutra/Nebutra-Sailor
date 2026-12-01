@@ -291,18 +291,9 @@ See [Component Library Policy](docs/COMPONENT-LIBRARY-POLICY.md) for governance 
 
 Some elements require manual updates:
 
-### Hero Banners
-
-The README uses hero banners from `packages/brand/assets/hero/`. Create your own:
-
-- `hero-light.svg` (1200×420)
-- `hero-dark.svg` (1200×420)
-- `hero-zh-light.svg` (Chinese, 1200×420)
-- `hero-zh-dark.svg` (Chinese, 1200×420)
-
 ### Feature Icons
 
-Custom icons in `packages/brand/assets/icons/`:
+Custom icons in `packages/design/brand/assets/icons/`:
 
 - `ai.svg`
 - `tenants.svg`

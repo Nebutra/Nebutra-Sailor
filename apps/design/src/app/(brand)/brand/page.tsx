@@ -118,10 +118,17 @@ export default function BrandPage() {
         }
         title="Logo"
       >
-        <div className="mb-8 flex min-h-[160px] items-center justify-center rounded-[var(--radius-lg)] bg-card p-10 shadow-ambient-sm">
-          <span className="text-foreground">
-            <Asset asset="logo-horizontal-en" height={64} />
-          </span>
+        <div className="mb-8 grid gap-3 sm:grid-cols-2">
+          <div className="flex min-h-[160px] items-center justify-center rounded-[var(--radius-lg)] bg-card p-8 shadow-ambient-sm">
+            <span className="text-foreground">
+              <Asset asset="logo-horizontal-en" height={56} />
+            </span>
+          </div>
+          <div className="flex min-h-[160px] items-center justify-center rounded-[var(--radius-lg)] bg-card p-8 shadow-ambient-sm">
+            <span className="text-foreground">
+              <Asset asset="logo-horizontal-zh" height={56} />
+            </span>
+          </div>
         </div>
 
         {/* The trap, stated where it was fallen into. */}
@@ -132,7 +139,18 @@ export default function BrandPage() {
           everything except the identity.
         </p>
 
-        <div className="mb-8 grid gap-3 sm:grid-cols-2">
+        <div className="mb-8 grid gap-3 sm:grid-cols-3">
+          <div className="flex min-h-[150px] flex-col items-center justify-center gap-4 rounded-[var(--radius-lg)] bg-card p-6 shadow-ambient-sm">
+            <span className="text-foreground">
+              <Asset asset="logo-app" height={52} />
+            </span>
+            <div className="text-center">
+              <Mono>logo-app</Mono>
+              <p className="mt-1 text-[12px] text-muted-foreground">
+                应用侧变体（S2 + 彭罗斯三阶内井纯矢量，用于产品导航栏与 Favicon）
+              </p>
+            </div>
+          </div>
           <div className="flex min-h-[150px] flex-col items-center justify-center gap-4 rounded-[var(--radius-lg)] bg-card p-6 shadow-ambient-sm">
             <span className="text-foreground">
               <Asset asset="logo-mono" height={52} />
@@ -226,9 +244,11 @@ export default function BrandPage() {
       <Section
         note={
           <p>
-            The stops are the source of the gradient, and the midpoint is placed at the OKLab
-            perceptual middle rather than at the numeric one — that is what keeps the centre from
-            going muddy.
+            The Silk-Refraction gradient keeps the trademark anchors (<Mono>#0033FE</Mono> and{" "}
+            <Mono>#0BF1C3</Mono>) locked in the corners while buffering 72% of the centre through
+            Glacier Silk (<Mono>#2B7EF5 → #33ACEA → #2BD0DA</Mono>) under an oblique cool-white
+            skylight. Dark surfaces stay pure achromatic <Mono>#0B0C0D</Mono> and carry{" "}
+            <Mono>brandGradient.signature</Mono> only on local keywords and hairlines.
           </p>
         }
         title="Gradient"
@@ -238,11 +258,13 @@ export default function BrandPage() {
           style={{ background: brandGradient.primary.css }}
         >
           {/* allow-palette: ink pinned to read on an arbitrary computed brand gradient swatch */}
-          <span className="font-medium text-[13px] text-white">{brandGradient.primary.angle}°</span>
+          <span className="font-medium text-[13px] text-white">
+            {brandGradient.primary.angle}° · Silk-Refraction
+          </span>
         </div>
         <div className="flex flex-wrap gap-4">
           {brandGradient.primary.stops.map((stop) => (
-            <div className="flex items-center gap-2" key={stop.color}>
+            <div className="flex items-center gap-2" key={`${stop.color}-${stop.position}`}>
               <span
                 className="size-6 rounded-[var(--radius-sm)]"
                 style={{ backgroundColor: stop.color }}
@@ -257,6 +279,35 @@ export default function BrandPage() {
         <p className="mt-4 max-w-2xl text-[13px] text-muted-foreground leading-relaxed">
           {brandGradient.primary.usage}
         </p>
+
+        {/* allow-palette: canonical #0B0C0D obsidian specimen demonstrating dark signature accent */}
+        <div
+          className="mt-6 flex flex-col justify-between gap-3 rounded-[var(--radius-lg)] p-5"
+          style={{ backgroundColor: colors.neutral[950], color: colors.neutral[50] }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
+            <span className="font-mono opacity-70">
+              brandGradient.signature · {brandGradient.signature.angle}° on {colors.neutral[950]}
+            </span>
+            <span className="font-mono opacity-60">5%–10% local highlight · 0% surface tint</span>
+          </div>
+          <p className="font-semibold text-[18px] tracking-tight">
+            Ship{" "}
+            <span
+              className="bg-clip-text text-transparent"
+              style={{ backgroundImage: brandGradient.signature.css }}
+            >
+              AI products
+            </span>
+            , not boilerplate.
+          </p>
+          <div className="h-[2.5px] w-full overflow-hidden rounded-full bg-white/10">
+            <div
+              className="h-full w-2/3 rounded-full"
+              style={{ backgroundImage: brandGradient.signature.css }}
+            />
+          </div>
+        </div>
       </Section>
 
       <Section

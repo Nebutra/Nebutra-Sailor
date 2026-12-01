@@ -9,7 +9,7 @@
  */
 
 import { LogomarkSVG, WordmarkEnSVG } from "@nebutra/brand";
-import logoColorMark from "@nebutra/brand/assets/logo/logo-color.svg";
+import logoColorMark from "@nebutra/brand/assets/logo/logo-app.svg";
 import { cn } from "@nebutra/ui/utils";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -21,12 +21,12 @@ const logoColorMarkSrc =
 export const webBrandAssets = {
   source: "@nebutra/brand",
   mark: {
-    src: "logo-color.svg + LogomarkSVG",
-    width: 550,
-    height: 513,
+    src: "logo-app.svg + LogomarkSVG",
+    width: 800,
+    height: 747,
   },
   horizontal: {
-    src: "logo-color + WordmarkEnSVG",
+    src: "logo-app + WordmarkEnSVG",
     width: 1062,
     height: 208,
   },

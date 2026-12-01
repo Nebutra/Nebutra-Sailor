@@ -192,7 +192,7 @@ describe("UI/UX audit remediation invariants", () => {
     expect(brandAssets).toContain('from "@nebutra/brand"');
     expect(brandAssets).toContain("LogomarkSVG");
     expect(brandAssets).toContain("WordmarkEnSVG");
-    expect(brandAssets).toContain("logo-color.svg");
+    expect(brandAssets).toContain("logo-app.svg");
     expect(brandAssets).toContain("data-brand-source={webBrandAssets.source}");
     // Must not paint nav logo as mono solid brand-mark blue
     expect(brandAssets).not.toContain("LogoEnSVG");

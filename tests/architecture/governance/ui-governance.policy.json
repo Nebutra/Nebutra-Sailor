@@ -212,7 +212,7 @@
           "from \"@nebutra/brand\"",
           "WordmarkEnSVG",
           "LogomarkSVG",
-          "logo-color.svg",
+          "logo-app.svg",
           "data-brand-source={webBrandAssets.source}",
           "alt=\"\""
         ],

@@ -147,11 +147,7 @@ html[data-brand="nebutra-site"] {
   --space-source-2xl: 3rem;
 
   /* Taxonomy / decorative (not product CTA) */
-  --brand-decorative-signature: linear-gradient(
-    120deg,
-    hsl(223 87.3% 69%) 0%,
-    hsl(168 91.3% 49.4%) 100%
-  );
+  --brand-decorative-signature: linear-gradient(120deg, #4a82ff 0%, #33b6f2 50%, #2ee6ce 100%);
 }
 
 .dark,

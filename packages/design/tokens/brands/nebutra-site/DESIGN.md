@@ -42,9 +42,9 @@ In this package that role belongs to the Nebutra VI.
 The owner compared four candidates on the running page (mono, cyan accent,
 gradient signature, lifted blue) and picked **the gradient signature**:
 
-- `--brand-decorative-signature`: `linear-gradient(120deg, #6B93F5 → #0BF1C3)`,
-  VI blue lifted for the void into VI cyan. It is used as text fill on **one
-  keyword per screen** (the `.signature` class), never as a surface, a button or
+- `--brand-decorative-signature`: `linear-gradient(120deg, #4A82FF 0%, #33B6F2 50%, #2EE6CE 100%)`,
+  VI blue lifted for the `#0B0C0D` void through Glacier Silk `#33B6F2` into soft silk cyan `#2EE6CE` (WCAG ≥ 5.53:1 across every stop). It is used as text fill on **one
+  keyword per screen** (the `.signature` class) and 1px timeline beams, never as a surface, a button or
   a border.
 - Ring: `#6B93F5`, the House dark ring, which is VI blue lifted to read on the void.
 - Brand role: VI blue `#0033FE`, used for the mark only.

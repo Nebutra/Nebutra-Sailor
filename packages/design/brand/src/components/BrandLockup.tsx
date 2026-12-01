@@ -23,7 +23,7 @@ export function BrandMark({ size = 32, className }: { size?: number; className?:
       data-brand-asset="mark"
     >
       <img
-        src={logoPublicSrc("color", "classic")}
+        src={logoPublicSrc("app")}
         alt=""
         aria-hidden
         width={size}

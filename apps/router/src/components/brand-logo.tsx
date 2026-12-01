@@ -11,7 +11,7 @@
  */
 
 import { LogomarkSVG, WordmarkEnSVG } from "@nebutra/brand";
-import logoColorMark from "@nebutra/brand/assets/logo/logo-color.svg";
+import logoColorMark from "@nebutra/brand/assets/logo/logo-app.svg";
 import { cn } from "@nebutra/ui/utils";
 import Image from "next/image";
 

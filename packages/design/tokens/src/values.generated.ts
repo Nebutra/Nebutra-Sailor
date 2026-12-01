@@ -30,10 +30,12 @@ export const TOKEN_VALUES = {
   "--brand-gradient": { light: "hsl(var(--primary))" },
   "--brand-gradient-end": { light: "hsl(var(--primary))" },
   "--brand-gradient-logo": {
-    light: "linear-gradient(135deg, #0033fe 0%, #00a2e9 50%, #0bf1c3 100%)",
+    light:
+      "radial-gradient(90% 140% at 74% 8%, rgb(255 255 255 / 0.38) 0%, rgb(186 245 255 / 0.18) 45%, transparent 75%), radial-gradient(72% 115% at 14% 92%, rgb(30 78 242 / 0.34) 0%, transparent 70%), linear-gradient(135deg, #0033fe 0%, #2b7ef5 14%, #33acea 50%, #2bd0da 86%, #0bf1c3 100%)",
   },
   "--brand-gradient-logo-reverse": {
-    light: "linear-gradient(135deg, #0bf1c3 0%, #00a2e9 50%, #0033fe 100%)",
+    light:
+      "radial-gradient(90% 140% at 26% 92%, rgb(255 255 255 / 0.38) 0%, rgb(186 245 255 / 0.18) 45%, transparent 75%), radial-gradient(72% 115% at 86% 8%, rgb(30 78 242 / 0.34) 0%, transparent 70%), linear-gradient(135deg, #0bf1c3 0%, #2bd0da 14%, #33acea 50%, #2b7ef5 86%, #0033fe 100%)",
   },
   "--brand-gradient-radial": { light: "hsl(var(--primary))" },
   "--brand-gradient-reverse": { light: "hsl(var(--primary))" },

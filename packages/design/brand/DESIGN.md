@@ -59,34 +59,36 @@ These are **TS source primitives**. The runtime equivalent lives in `@nebutra/to
 
 > Note: `packages/design/brand/src/guidelines/color.ts` exports a 50–950 scale per anchor. The accent scale uses slightly different green-bias values than the runtime `@nebutra/tokens` cyan scale; the **runtime tokens**, sourced from the `@nebutra/design-tokens` DTCG JSON (`packages/design/design-tokens/tokens/*.json`), are the source of truth for what ships in apps — `packages/design/tokens/styles.css` is the generated CSS those tokens compile to, not itself editable. The brand `guidelines/color.ts` is the **design data** for VI / print / Figma.
 
-### 2.2 Brand gradient
+### 2.2 Brand gradient (Silk-Refraction diffuse system)
 
 ```css
-linear-gradient(135deg, #0033FE 0%, #00A2E9 50%, #0BF1C3 100%)
+radial-gradient(90% 140% at 74% 8%, rgb(255 255 255 / 0.38) 0%, rgb(186 245 255 / 0.18) 45%, transparent 75%),
+radial-gradient(72% 115% at 14% 92%, rgb(30 78 242 / 0.34) 0%, transparent 70%),
+linear-gradient(135deg, #0033FE 0%, #2B7EF5 14%, #33ACEA 50%, #2BD0DA 86%, #0BF1C3 100%)
 ```
 
-Direction (135°), color anchors, and mid stop are **locked**.
+Direction (135°), trademark corner anchors (`#0033FE` / `#0BF1C3`), and the 72% Glacier Silk cushion (`#2B7EF5 → #33ACEA → #2BD0DA`) are **locked**.
 
 | Stop | Hex | Role |
 |------|-----|------|
-| 0% | `#0033FE` | 云毓蓝 |
-| 50% | `#00A2E9` | OKLab perceptual midpoint (anti-muddy mid control) |
-| 100% | `#0BF1C3` | 云毓青 |
+| 0% | `#0033FE` | 云毓蓝（历史主色锚点） |
+| 14% | `#2B7EF5` | 温润丝绸缓冲起（压缩高饱和深蓝面积） |
+| 50% | `#33ACEA` | 冰川天青中点（柔和折射中轴，消除荧光刺眼感） |
+| 86% | `#2BD0DA` | 温润丝绸缓冲收（柔化荧光青尾） |
+| 100% | `#0BF1C3` | 云毓青（历史辅色锚点） |
 
-Reverse / vertical / radial variants use the same three anchors (see `colors.gradient` in `metadata.ts`).
+- **Dark mode (`.signature` / `brandGradient.signature`)**: Dark surfaces MUST remain pure achromatic `#0B0C0D` (zero darkened cyan surface tint). Brand gradient appears only at 5%–10% proportion on single keywords or 1px–2.5px progress beams via `linear-gradient(120deg, #4A82FF 0%, #33B6F2 50%, #2EE6CE 100%)` (WCAG ≥ 5.53:1 AA across all stops on `#0B0C0D`).
+- **Logo dual-role discipline (`logo-color.svg` vs `logo-app.svg`)**:
+  - **Brand Standard (`assets/logo/logo-color.svg` & `logo-horizontal-*` / `logo-vertical-*`)**: Preserves the original VI Brand Manual mark fill and unifies onto the v2.0 standard `毓` compliant glyph (legacy v1.0 classic `毓` archived in `assets/archive/logo-v1-classic/`).
+  - **App-side Variant (`assets/logo/logo-app.svg`)**: Uses pure-vector **S2 + 彭罗斯三阶内井** concentric 3D radial gradients (`#052CF5 → #1952F5 → #2D8EF2 → #3AC6ED → #42E0DF` + Escher under-tuck ambient occlusion) for product app chrome (`web`, `router`, `forge`, `sailor-docs`) and browser favicons, with 0px silhouette modification.
 
-#### Dirty gradients（脏渐变）— when to intervene
-
-sRGB `linear-gradient` mixes in device RGB. When **hue span is large** (e.g. yellow↔blue, orange↔blue), the mid path can collapse toward gray (“muddy mid”).
+#### Anti-harshness & dark-surface discipline
 
 | Situation | Action |
 |-----------|--------|
-| **Logo/VI blue→cyan** (this brand) | Always use the **three-stop** formula above. Mid `#00A2E9` is the OKLab midpoint of the endpoints — do not drop back to two stops. |
-| **Adjacent / close hues** (e.g. blue→sky, green→lime) | Two stops are usually fine. |
-| **Large hue span marketing art** | Add a mid stop: sample the muddy mid, **lift lightness**, nudge hue toward one end (or a soft purple for “dreamy” yellow→blue). Prefer `color-mix(in oklab, …)` for soft washes. |
+| **VI diffuse surfaces** (Hero / brand swatches) | Always use the 5-stop Glacier Silk formula + skylight refraction above (`colors.gradient.primary`). Never drop back to a raw 2-stop or harsh 3-stop neon ramp. |
+| **Dark mode surfaces** | Keep surfaces pure `#0B0C0D` obsidian; **never** darken cyan (`#0BF1C3`) or smear translucent teal over dark cards (low-`L*` cyan collapses in sRGB chroma and looks muddy). Use `brandGradient.signature` on keywords/hairlines only. |
 | **Product CTAs / buttons** | **Never** multi-stop brand fill. Use solid `--primary` / `Button` / `bg-primary`. Runtime `--brand-gradient` aliases solid primary on purpose. |
-
-Do **not** rely on CSS `in oklab` alone for the locked logo token: SVG assets and older engines need explicit hex mid stops. Prefer three locked hex stops so CSS and brand assets stay identical.
 
 ### 2.3 Motion language (`packages/design/brand/src/motion.ts`)
 

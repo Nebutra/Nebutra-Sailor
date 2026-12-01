@@ -12,12 +12,13 @@ describe("logoPublicSrc", () => {
     );
   });
 
-  it("routes compliant and mono-only variants to logo-compliant", () => {
+  it("routes compliant, app, and mono-only variants to the unified brand/logo directory", () => {
     expect(logoPublicSrc("color", "compliant")).toBe(
-      `https://${brand.domains.cdn}/brand/logo-compliant/logo-color.svg`,
+      `https://${brand.domains.cdn}/brand/logo/logo-color.svg`,
     );
+    expect(logoPublicSrc("app")).toBe(`https://${brand.domains.cdn}/brand/logo/logo-app.svg`);
     expect(logoPublicSrc("horizontal-en-mono", "classic")).toBe(
-      `https://${brand.domains.cdn}/brand/logo-compliant/logo-horizontal-en-mono.svg`,
+      `https://${brand.domains.cdn}/brand/logo/logo-horizontal-en-mono.svg`,
     );
   });
 });
