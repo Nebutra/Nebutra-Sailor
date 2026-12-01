@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-10-22T18:31:23.782Z",
+  "generatedAt": "2026-12-01T03:31:33.288Z",
   "source": "scripts/lint-inert-dimensions.mjs",
   "knownInert": [],
   "dimensions": [
     {
       "id": "colour",
       "declared": true,
-      "consumers": 188,
+      "consumers": 189,
       "status": "live"
     },
     {
       "id": "radius",
       "declared": true,
-      "consumers": 534,
+      "consumers": 550,
       "status": "live"
     },
     {
@@ -24,13 +24,13 @@
     {
       "id": "typography",
       "declared": true,
-      "consumers": 14,
+      "consumers": 12,
       "status": "live"
     },
     {
       "id": "motion",
       "declared": true,
-      "consumers": 149,
+      "consumers": 171,
       "status": "live"
     },
     {

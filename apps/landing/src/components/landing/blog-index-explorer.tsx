@@ -2,6 +2,7 @@
 
 import { Box, Calendar, Menu, MagnifyingGlass as Search } from "@nebutra/icons";
 import { Input } from "@nebutra/ui/primitives";
+import { LayoutGroup, MotionConfig, motion } from "@nebutra/ui/shared/animation/motion";
 import { cn } from "@nebutra/ui/utils";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -231,7 +232,7 @@ export function BlogIndexExplorer({ posts, isZh }: BlogIndexExplorerProps) {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {copy.archive}
           </p>
-          <p className="mt-2 text-sm text-muted-foreground">{copy.count}</p>
+          <p className="mt-2 text-sm tabular-nums text-muted-foreground">{copy.count}</p>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -250,29 +251,39 @@ export function BlogIndexExplorer({ posts, isZh }: BlogIndexExplorerProps) {
             />
           </label>
 
-          <fieldset className="inline-flex h-11 w-fit rounded-[var(--radius-md)] border border-border bg-muted p-1">
-            <legend className="sr-only">{copy.view}</legend>
-            {(["grid", "list"] as const).map((mode) => {
-              const active = viewMode === mode;
-              const Icon = mode === "grid" ? Box : Menu;
-              return (
-                <button
-                  key={mode}
-                  type="button"
-                  aria-pressed={active}
-                  aria-label={mode === "grid" ? copy.grid : copy.list}
-                  onClick={() => setViewMode(mode)}
-                  className={`inline-flex h-9 w-10 items-center justify-center rounded-[calc(var(--radius-md)-4px)] transition-colors ${
-                    active
-                      ? "bg-background text-foreground shadow-sm"
-                      : "text-muted-foreground hover:bg-background hover:text-foreground"
-                  }`}
-                >
-                  <Icon className="size-4" aria-hidden />
-                </button>
-              );
-            })}
-          </fieldset>
+          <MotionConfig reducedMotion="user">
+            <LayoutGroup id="blog-index-view-mode">
+              <fieldset className="inline-flex h-11 w-fit rounded-[var(--radius-md)] border border-border bg-muted p-1">
+                <legend className="sr-only">{copy.view}</legend>
+                {(["grid", "list"] as const).map((mode) => {
+                  const active = viewMode === mode;
+                  const Icon = mode === "grid" ? Box : Menu;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      aria-pressed={active}
+                      aria-label={mode === "grid" ? copy.grid : copy.list}
+                      onClick={() => setViewMode(mode)}
+                      className={`relative inline-flex h-9 w-10 items-center justify-center rounded-[calc(var(--radius-md)-4px)] transition-[color,transform,scale] duration-micro ease-out active:scale-[0.96] motion-reduce:transform-none motion-reduce:active:scale-100 ${
+                        active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {active ? (
+                        <motion.span
+                          layoutId="blog-view-mode-active"
+                          aria-hidden="true"
+                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                          className="pointer-events-none absolute inset-0 rounded-[calc(var(--radius-md)-4px)] bg-background shadow-sm"
+                        />
+                      ) : null}
+                      <Icon className="relative z-10 size-4" aria-hidden />
+                    </button>
+                  );
+                })}
+              </fieldset>
+            </LayoutGroup>
+          </MotionConfig>
         </div>
       </div>
 

@@ -191,7 +191,7 @@ export function NumberField({
           "flex h-[var(--input-height)] w-full items-stretch overflow-hidden rounded-[var(--input-radius)]",
           "border border-input bg-background text-foreground",
           "transition-[border-color,box-shadow] duration-micro ease-out",
-          "focus-within:border-ring focus-within:ring-[length:var(--input-focus-ring-width)] focus-within:ring-ring/30",
+          "focus-within:border-ring focus-within:ring-[length:var(--input-focus-ring-width)] focus-within:ring-ring/18",
           "data-[invalid]:border-destructive/60 data-[invalid]:focus-within:border-destructive data-[invalid]:focus-within:ring-destructive/20",
           "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
           groupClassName,

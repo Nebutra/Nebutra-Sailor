@@ -217,7 +217,7 @@ import { X } from "@nebutra/icons";
 
 No ring classes needed: the global `:focus-visible` rule in
 `packages/design/design-tokens/static/base.css` already outlines every focusable element
-(`outline: 2px solid hsl(var(--ring) / 0.5)`, 2px offset) on keyboard focus, so mouse users don't see
+(`1px` crisp inner ring + `3px` diffused outer halo via `--shadow-focus` with `140ms` smooth bloom) on keyboard focus, so mouse users don't see
 it and keyboard users always do. A component-level focus ring class doubles that outline, and one
 built from the brand-blue token additionally leaks the VI identity-lock color onto a component
 surface, which CLAUDE.md forbids outright.

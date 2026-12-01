@@ -10,6 +10,7 @@ import {
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { CopyField } from "@/components/copy-field";
+import { DocsSnippetsTabs } from "@/components/docs-snippets-tabs";
 import { PageFrame } from "@/components/page-frame";
 import { getListedModelIds } from "@/lib/listing-catalog";
 import { getBaseUrlHint } from "@/lib/model-routes";
@@ -20,17 +21,6 @@ export async function generateMetadata() {
 }
 
 const mono = (chunks: ReactNode) => <span className="font-mono">{chunks}</span>;
-
-function Snippet({ title, code }: { title: string; code: string }) {
-  return (
-    <section className="overflow-hidden rounded-[var(--radius-md)] border border-neutral-6">
-      <div className="border-b border-neutral-6 bg-neutral-2/50 px-3 py-1.5 text-xs font-semibold">
-        {title}
-      </div>
-      <pre className="overflow-x-auto p-3 font-mono text-xs leading-relaxed">{code}</pre>
-    </section>
-  );
-}
 
 export default async function DocsPage() {
   const t = await getTranslations("console.docs");
@@ -109,14 +99,16 @@ const r = await client.responses.create({
         <CopyField label={t("sampleModel")} value={sampleModel} />
       </div>
 
-      <div className="mt-3 grid gap-3 lg:grid-cols-2">
-        <Snippet title="TypeScript · openai SDK" code={openaiSdk} />
-        <Snippet title="curl" code={curl} />
-        <Snippet title="TypeScript · @anthropic-ai/sdk" code={anthropicSdk} />
-        <Snippet title="Claude Code" code={claudeCode} />
-        <Snippet title="Codex CLI · Responses API" code={codex} />
-        <Snippet title={t("images")} code={images} />
-      </div>
+      <DocsSnippetsTabs
+        items={[
+          { id: "curl", title: "curl", code: curl },
+          { id: "openai", title: "TypeScript · openai SDK", code: openaiSdk },
+          { id: "anthropic", title: "TypeScript · @anthropic-ai/sdk", code: anthropicSdk },
+          { id: "claude-code", title: "Claude Code", code: claudeCode },
+          { id: "codex", title: "Codex CLI · Responses API", code: codex },
+          { id: "images", title: t("images"), code: images },
+        ]}
+      />
 
       <section className="mt-3 rounded-[var(--radius-md)] border border-neutral-6 p-3 text-xs leading-relaxed text-neutral-11">
         <h2 className="mb-1 text-sm font-semibold text-neutral-12">{t("limits.title")}</h2>

@@ -2,6 +2,7 @@
 import { brand } from "@nebutra/brand/metadata";
 import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
 import { ButtonLink } from "@nebutra/ui/primitives";
+import { LayoutGroup, MotionConfig, motion } from "@nebutra/ui/shared/animation/motion";
 import { cn } from "@nebutra/ui/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -41,29 +42,42 @@ export function SiteHeader({ signInHref, signUpHref }: SiteHeaderProps = {}) {
           <ForgeMark className="h-6 w-6 sm:h-7 sm:w-7" />
           <span className="sr-only">Forge</span>
         </Link>
-        <nav
-          aria-label={t("main")}
-          className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-1"
-        >
-          {NAV_KEYS.map(({ href, key }) => {
-            const active =
-              href === "/"
-                ? pathname === "/" || pathname.startsWith("/t/")
-                : pathname === href || pathname.startsWith(`${href}/`);
-            return (
-              <Link
-                key={href}
-                href={href}
-                className={cn(
-                  "shrink-0 rounded-[var(--radius-md)] px-2 py-2 text-[13px] sm:px-3",
-                  active ? "text-neutral-12" : "text-neutral-11",
-                )}
-              >
-                {t(key)}
-              </Link>
-            );
-          })}
-        </nav>
+        <MotionConfig reducedMotion="user">
+          <LayoutGroup id="forge-site-header-nav">
+            <nav
+              aria-label={t("main")}
+              className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-1"
+            >
+              {NAV_KEYS.map(({ href, key }) => {
+                const active =
+                  href === "/"
+                    ? pathname === "/" || pathname.startsWith("/t/")
+                    : pathname === href || pathname.startsWith(`${href}/`);
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative shrink-0 rounded-[var(--radius-md)] px-2.5 py-1.5 font-medium text-[13px] transition-[color,transform,scale] duration-micro ease-out active:scale-[0.98] motion-reduce:transform-none motion-reduce:active:scale-100 sm:px-3",
+                      active ? "text-neutral-12" : "text-neutral-11 hover:text-neutral-12",
+                    )}
+                  >
+                    {active ? (
+                      <motion.span
+                        layoutId="forge-site-nav-active"
+                        aria-hidden="true"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="pointer-events-none absolute inset-0 rounded-[var(--radius-md)] bg-neutral-3"
+                      />
+                    ) : null}
+                    <span className="relative z-10">{t(key)}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+          </LayoutGroup>
+        </MotionConfig>
         <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
           <LocaleSwitcher />
           <ButtonLink

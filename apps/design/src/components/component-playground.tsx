@@ -4,20 +4,24 @@
  * Live playground: knobs drive a real component and the code beside it.
  *
  * One state object feeds both `render` and `code`, so the snippet cannot say
- * something the preview is not doing. The component page supplies the knobs
- * (their options come from the library's own variant maps, not from a list
- * typed here), a render function, and a code function built on `jsx()`.
- *
- * Layout: one workbench, one frame. Stage and code stack on the left, the props
- * inspector sits on the right at `lg`, and hairlines — not boxes — divide them.
- * The stage is a dot matrix canvas. Below `lg` the order is preview, props,
- * code: the knobs belong next to what they move.
+ * something the preview is not doing. The stage mounts `WorkbenchStageToolbar`
+ * at its top edge so readers can test Light/Dark isolation, `0.25x` slow-motion
+ * micro-physics, and the L0 double-layer optical focus halo directly in place.
  */
 
 import { RefreshCounterClockwise } from "@nebutra/icons";
 import { Button, Input, Select, Toggle } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
+import { PortalContainerProvider } from "@nebutra/ui/utils/portal-container";
 import * as React from "react";
+import { useDesignLocale } from "@/components/locale-provider";
+import {
+  getStageMotionVars,
+  type StageMotionSpeed,
+  type StageThemeMode,
+  useLightStageVars,
+  WorkbenchStageToolbar,
+} from "@/components/workbench-stage-toolbar";
 import { CodeBlock } from "./component-code";
 import { Segmented } from "./segmented";
 
@@ -63,32 +67,62 @@ export function ComponentPlayground({
   /** What the stage is showing when that is not obvious. */
   caption?: React.ReactNode;
 }) {
+  const { t } = useDesignLocale();
   const [values, setValues] = React.useState<KnobValues>(() => defaultsOf(knobs));
+  const [stageTheme, setStageTheme] = React.useState<StageThemeMode>("auto");
+  const [speed, setSpeed] = React.useState<StageMotionSpeed>("1x");
+  const [focusInspect, setFocusInspect] = React.useState(false);
+  const [stageHost, setStageHost] = React.useState<HTMLDivElement | null>(null);
+
   const set = (name: string, value: KnobValue) => setValues((prev) => ({ ...prev, [name]: value }));
   const dirty = knobs.some((knob) => values[knob.name] !== knob.defaultValue);
+
+  const lightVars = useLightStageVars(stageTheme === "light");
+  const motionVars = getStageMotionVars(speed);
+  const stageStyle = lightVars || motionVars ? { ...lightVars, ...motionVars } : undefined;
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <div className="overflow-hidden rounded-card border border-hairline bg-card shadow-xs">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[1fr_auto]">
-          {/* biome-ignore lint/a11y/useSemanticElements: a labelled stage, not a form fieldset */}
-          <div
-            aria-label="Preview"
-            className={cn(
-              "bg-dot-matrix flex min-h-56 min-w-0 items-center justify-center overflow-auto p-6 lg:col-start-1",
-              stageClassName,
-            )}
-            role="group"
-          >
-            <div className="min-w-0 max-w-full">{render(values)}</div>
+          <div className="flex min-w-0 flex-col lg:col-start-1">
+            <WorkbenchStageToolbar
+              focusInspect={focusInspect}
+              onFocusInspectChange={setFocusInspect}
+              onSpeedChange={setSpeed}
+              onStageThemeChange={setStageTheme}
+              speed={speed}
+              stageTheme={stageTheme}
+            />
+            <PortalContainerProvider container={stageHost}>
+              {/* biome-ignore lint/a11y/useSemanticElements: a labelled stage, not a form fieldset */}
+              <div
+                aria-label={t("Preview", "实时预览")}
+                className={cn(
+                  "bg-dot-matrix flex min-h-56 min-w-0 flex-1 items-center justify-center overflow-auto p-6",
+                  stageTheme === "dark" && "dark bg-background text-foreground [color-scheme:dark]",
+                  stageTheme === "light" &&
+                    "light bg-background text-foreground [color-scheme:light]",
+                  stageClassName,
+                )}
+                data-focus-inspect={focusInspect ? "true" : undefined}
+                ref={setStageHost}
+                role="group"
+                style={stageStyle}
+              >
+                <div className="min-w-0 max-w-full">{render(values)}</div>
+              </div>
+            </PortalContainerProvider>
           </div>
 
           <aside
-            aria-label="Props"
-            className="flex min-w-0 flex-col border-hairline border-t lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[40rem] lg:border-t-0 lg:border-s"
+            aria-label={t("Props", "属性配置")}
+            className="flex min-w-0 flex-col border-hairline border-t lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[42rem] lg:border-t-0 lg:border-s"
           >
             <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 border-hairline border-b bg-muted/40 py-1 pe-2 ps-3">
-              <span className="font-medium text-muted-foreground text-xs">Props</span>
+              <span className="font-medium text-muted-foreground text-xs">
+                {t("Props", "属性面板")}
+              </span>
               <Button
                 className="text-muted-foreground"
                 disabled={!dirty}
@@ -97,7 +131,7 @@ export function ComponentPlayground({
                 variant="ghost"
               >
                 <RefreshCounterClockwise aria-hidden className="size-3.5" />
-                Reset
+                {t("Reset", "重置")}
               </Button>
             </div>
             <div className="flex min-h-0 flex-col gap-4 overflow-y-auto p-4">
@@ -116,7 +150,7 @@ export function ComponentPlayground({
             bare
             className="border-hairline border-t lg:col-start-1"
             code={code(values)}
-            label="Code"
+            label={t("Code", "实时代码")}
           />
         </div>
       </div>

@@ -62,14 +62,15 @@
   --radius-badge: var(--radius-chip);
   --radius-pill: 9999px;
 
-  /* ── Focus ring: 2px ring, 2px gap ────────────────────────────────
-   * The widths are constants. The colour and the composed --shadow-focus are
-   * declared further down under `:root, .dark` so they re-resolve inside a
-   * nested `.dark` subtree instead of inheriting the light value computed at the
-   * html element.
+  /* ── Focus halo: 1px inner ring + 3px diffused outer aura, 1px breather ──
+   * Optical double-layer focus recipe (2026 Geist / Linear language):
+   *   1px background breather -> 1px crisp inner ring -> 3px soft outer halo.
+   * Declared under `:root, .dark` below so nested `.dark` subtrees re-resolve
+   * their own `--ring`, `--background`, and mode-adjusted alpha.
    */
-  --focus-ring-width: 2px;
-  --focus-ring-offset: 2px;
+  --focus-ring-width: 1px;
+  --focus-ring-halo-width: 3px;
+  --focus-ring-offset: 1px;
 
   /* ── Control density (factory = Geist ladder; brands may override) ─ */
   --control-height-tiny: 1.5rem; /* 24 */
@@ -482,12 +483,16 @@
 :where(:root) {
   --hairline-alpha: 8%;
   --hairline-alpha-hover: 14%;
+  --focus-ring-inner-alpha: 0.52;
+  --focus-ring-halo-alpha: 0.15;
 }
 
-/* Dark needs a little more lift for the same line to read. */
+/* Dark needs a little more lift for the same line and halo to read. */
 :where(.dark) {
   --hairline-alpha: 12%;
   --hairline-alpha-hover: 20%;
+  --focus-ring-inner-alpha: 0.62;
+  --focus-ring-halo-alpha: 0.22;
 }
 
 :where(:root, .dark) {
@@ -518,19 +523,20 @@
   --dot-matrix-color: color-mix(in oklab, hsl(var(--foreground)) 22%, transparent);
 }
 
-/* Focus: one recipe. Plain `:root, .dark` (not :where) because --focus-ring is
- * also declared by the generated sheet, and this has to win it by source order. */
+/* Focus: one double-layer optical halo recipe. Plain `:root, .dark` (not :where)
+ * because --focus-ring is also declared by the generated sheet, and this wins
+ * by source order. */
 :root,
 .dark {
-  /* The ring colour is the language's --ring. */
-  --focus-ring-color: hsl(var(--ring));
-  /* Gap in the page colour, then the ring: `box-shadow: var(--shadow-focus)`.
-   * The gap is what makes the ring read on a filled control. */
+  /* Crisp 1px inner ring + soft 3px translucent diffused outer halo. */
+  --focus-ring-color: hsl(var(--ring) / var(--focus-ring-inner-alpha, 0.52));
+  --focus-ring-halo-color: hsl(var(--ring) / var(--focus-ring-halo-alpha, 0.15));
+  /* Page-colour breather, 1px inner ring, 3px soft outer halo. */
   --shadow-focus:
     0 0 0 var(--focus-ring-offset) hsl(var(--background)),
-    0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--focus-ring-color);
-  /* The legacy composite, now the same recipe. It used to be a 40%-translucent
-   * gap-less 2px ring that nothing consumed. */
+    0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--focus-ring-color),
+    0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width) + var(--focus-ring-halo-width))
+    var(--focus-ring-halo-color);
   --focus-ring: var(--shadow-focus);
 }
 

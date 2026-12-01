@@ -1,6 +1,14 @@
 "use client";
 
-import { Button, Dropzone, NumberField, Slider } from "@nebutra/ui/primitives";
+import {
+  Button,
+  Dropzone,
+  NumberField,
+  Slider,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+} from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useCallback, useState } from "react";
 import { BatchQueue, imageFileToBatchInput } from "@/components/batch-queue";
@@ -130,24 +138,16 @@ export function ImageToolRunner({
   return (
     <div className="space-y-4">
       {batchEnabled ? (
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            size="sm"
-            variant={workspace === "single" ? "ink" : "outline"}
-            onClick={() => setWorkspace("single")}
-          >
-            Single
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant={workspace === "batch" ? "ink" : "outline"}
-            onClick={() => setWorkspace("batch")}
-          >
-            Batch (up to 20)
-          </Button>
-        </div>
+        <Tabs
+          value={workspace}
+          onValueChange={(next) => setWorkspace(next as "single" | "batch")}
+          size="sm"
+        >
+          <TabsList>
+            <TabsTrigger value="single">Single</TabsTrigger>
+            <TabsTrigger value="batch">Batch (up to 20)</TabsTrigger>
+          </TabsList>
+        </Tabs>
       ) : null}
 
       {batchEnabled && workspace === "batch" ? (

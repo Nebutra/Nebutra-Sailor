@@ -13,6 +13,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Toggle,
 } from "@nebutra/ui/primitives";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -608,17 +609,16 @@ function KeyEditor({
         onChange={(event) => setExpires(event.target.value)}
         {...(errors.expires ? { error: errors.expires } : {})}
       />
-      <div className="flex flex-wrap items-center gap-2 sm:col-span-5">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="h-7"
-          aria-pressed={saveLogs}
-          onClick={() => setSaveLogs((value) => !value)}
+      <div className="flex flex-wrap items-center gap-3 sm:col-span-5">
+        <Toggle
+          size="small"
+          direction="switch-first"
+          labelCasing="normal"
+          checked={saveLogs}
+          onCheckedChange={(checked) => setSaveLogs(checked)}
         >
           {t("saveLogs", { on: String(saveLogs) })}
-        </Button>
+        </Toggle>
         <span className="text-xs text-muted-foreground">{t("saveLogsHint")}</span>
         <div className="ml-auto flex gap-2">
           <Button type="button" variant="ghost" size="sm" className="h-7" onClick={onCancel}>

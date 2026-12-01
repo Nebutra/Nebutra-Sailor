@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
+import { LocaleText } from "@/components/locale-provider";
 import {
   aliases,
   assertStillMissing,
@@ -66,6 +68,42 @@ const PAGES = [
   },
 ];
 
+function splitTokenSourcePath(path: string): { dir: string; file: string } {
+  const marker = "tokens/";
+  const idx = path.indexOf(marker);
+  if (idx !== -1) {
+    const splitAt = idx + marker.length;
+    return {
+      dir: path.slice(0, splitAt),
+      file: path.slice(splitAt),
+    };
+  }
+  const lastSlash = path.lastIndexOf("/");
+  if (lastSlash === -1) return { dir: "", file: path };
+  return {
+    dir: path.slice(0, lastSlash + 1),
+    file: path.slice(lastSlash + 1),
+  };
+}
+
+function SlashBreakPath({ value }: { value: string }) {
+  const parts = value.split("/");
+  return (
+    <>
+      {parts.map((part, i) => (
+        <Fragment key={`${part}-${i}`}>
+          {part}
+          {i < parts.length - 1 ? (
+            <>
+              /<wbr />
+            </>
+          ) : null}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
 export default function TokensIndexPage() {
   assertStillMissing("light");
 
@@ -91,31 +129,58 @@ export default function TokensIndexPage() {
     <div>
       <PageHeader eyebrow="tokens" title="Tokens">
         <p>
-          {light.tokens.length} tokens per mode, read from four JSON files at build time and
-          rendered here with nothing typed in between. If a token is added to{" "}
-          <Mono>packages/design/design-tokens/tokens/**</Mono>, it appears on these pages at the
-          next build with no edit to this app. If one is renamed, the name changes here too — the
-          site and the token build import the <em>same</em> namer.
+          <LocaleText
+            en={
+              <>
+                {light.tokens.length} tokens per mode, read from four JSON files at build time and
+                rendered here with nothing typed in between. If a token is added to{" "}
+                <Mono>packages/design/design-tokens/tokens/**</Mono>, it appears on these pages at
+                the next build with no edit to this app. If one is renamed, the name changes here
+                too — the site and the token build import the <em>same</em> namer.
+              </>
+            }
+            zh={
+              <>
+                每个模式包含 {light.tokens.length} 个设计令牌，构建期直接读取下方四个 DTCG JSON
+                源文件并实时计算，中间零手写硬编码。向{" "}
+                <Mono>packages/design/design-tokens/tokens/**</Mono>{" "}
+                新增或重命名任意令牌后，下一次构建自动同步至此页面。
+              </>
+            }
+          />
         </p>
         <p>
-          The point is not documentation. It is that a change to the design system has somewhere it
-          becomes visible: a contrast ratio that drops below its bar shows up as a finding, and a
-          shadow that stops resolving stops rendering on the elevation page.
+          <LocaleText
+            en="The point is not documentation. It is that a change to the design system has somewhere it becomes visible: a contrast ratio that drops below its bar shows up as a finding, and a shadow that stops resolving stops rendering on the elevation page."
+            zh="这里不仅是静态说明文档，更是设计系统的可视化验真台：任何跌破对比度门限的色彩配对都会作为告警浮现，任何失效的阴影变量都会在阴影页直观暴露。"
+          />
         </p>
       </PageHeader>
 
       <Section title="Where the numbers come from">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Object.entries(SOURCE_FILES).map(([key, path]) => (
-            <Panel key={key}>
-              <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest">
-                {key}
-              </p>
-              <p className="mt-2 break-all">
-                <Mono>{path}</Mono>
-              </p>
-            </Panel>
-          ))}
+          {Object.entries(SOURCE_FILES).map(([key, path]) => {
+            const { dir, file } = splitTokenSourcePath(path);
+            return (
+              <Panel className="flex flex-col justify-between gap-2" key={key}>
+                <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest">
+                  {key}
+                </p>
+                <div className="mt-1 flex min-w-0 flex-col gap-1">
+                  {dir ? (
+                    <p className="m-0 font-mono text-2xs text-muted-foreground leading-snug">
+                      <SlashBreakPath value={dir} />
+                    </p>
+                  ) : null}
+                  <p className="m-0">
+                    <Mono className="font-medium text-foreground">
+                      <SlashBreakPath value={file} />
+                    </Mono>
+                  </p>
+                </div>
+              </Panel>
+            );
+          })}
         </div>
         <div className="mt-4">
           <Note>

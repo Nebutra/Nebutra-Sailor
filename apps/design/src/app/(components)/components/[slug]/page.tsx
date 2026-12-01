@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import type * as React from "react";
+import { AgentConsumeBar, type AgentSpecAxis } from "@/components/agent-consume-bar";
 import { ApiBlocks } from "@/components/component-api-table";
 import { InstallCard } from "@/components/component-code";
 import { A11yList, DoDont, KeyboardTable } from "@/components/component-guidance";
 import { ComponentMaintainers } from "@/components/component-maintainers";
 import { ComponentSection } from "@/components/component-section";
 import { UsedBy } from "@/components/component-used-by";
+import { LocaleText } from "@/components/locale-provider";
 import { apiForEntry } from "@/lib/components/api-docs";
 import { mergeCva } from "@/lib/components/api-merge";
 import { importLine } from "@/lib/components/code-gen";
@@ -130,6 +132,13 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
     ...Object.entries(derived.axes).map(([name, values]) => ({ name, count: values.length })),
   ];
 
+  const specAxes: AgentSpecAxis[] = [
+    ...Object.values(derived.cva).flatMap((spec) =>
+      Object.entries(spec.variants).map(([name, values]) => ({ name, values })),
+    ),
+    ...Object.entries(derived.axes).map(([name, values]) => ({ name, values })),
+  ];
+
   return (
     <div className="flex flex-col">
       <PageHeader eyebrow={`components / ${entry.slug}`} title={entry.name}>
@@ -138,14 +147,28 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
       <div className="-mt-4 mb-12 max-w-3xl">
         <InstallCard importLine={importLine} />
+        <AgentConsumeBar
+          axes={specAxes}
+          blurb={entry.blurb}
+          covers={entry.covers}
+          importLine={importLine}
+          name={entry.name}
+          slug={entry.slug}
+          sourceFile={derived.sourceFile}
+          {...(guidance?.a11y
+            ? { a11y: guidance.a11y.map((item) => `${item.title}: ${item.body}`) }
+            : {})}
+        />
       </div>
 
       {live ? (
         <ComponentSection
           note={
             <p>
-              Change a prop and the component and the code beside it change together. Copy the code
-              when it looks right.
+              <LocaleText
+                en="Change a prop and the component and the code beside it change together. Use the stage toolbar to test light/dark isolation, 0.25x slow-motion, or the optical focus halo."
+                zh="调整右侧属性时，左侧实时组件与下方代码同步更新。顶部舞台工具栏支持独立切换浅色/深色局部舞台、0.25x 慢动作物理检视与光学焦点光晕常亮。"
+              />
             </p>
           }
           title="Playground"

@@ -1,5 +1,6 @@
 "use client";
 
+import { LayoutGroup, MotionConfig, motion } from "@nebutra/ui/shared/animation/motion";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import {
@@ -71,36 +72,50 @@ export function ModePills() {
       data-tour-id="mode-pills"
       className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
-      <div className="flex w-max items-center gap-2 sm:w-full sm:flex-wrap sm:justify-center">
-        {MODES.map((meta, index) => {
-          const Icon = meta.icon;
-          const isActive = mode === meta.id;
-          return (
-            // biome-ignore lint/a11y/useSemanticElements: visual pill group — input[type=radio] cannot host icon+label children and styled focus ring
-            <button
-              key={meta.id}
-              ref={(el) => {
-                buttonsRef.current[index] = el;
-              }}
-              type="button"
-              role="radio"
-              aria-checked={isActive}
-              tabIndex={isActive ? 0 : -1}
-              title={meta.description}
-              onClick={() => setMode(meta.id)}
-              onKeyDown={(event) => handleKeyDown(event, index)}
-              className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-[background-color,border-color,box-shadow,color] duration-150 ${
-                isActive
-                  ? ACCENT_ACTIVE_CLASSES[meta.accent]
-                  : "border-neutral-6 bg-neutral-1 text-neutral-11 hover:bg-neutral-2 hover:text-neutral-12"
-              }`}
-            >
-              <Icon className="h-3 w-3" />
-              {meta.label}
-            </button>
-          );
-        })}
-      </div>
+      <MotionConfig reducedMotion="user">
+        <LayoutGroup id="web-command-mode-pills">
+          <div className="flex w-max items-center gap-2 sm:w-full sm:flex-wrap sm:justify-center">
+            {MODES.map((meta, index) => {
+              const Icon = meta.icon;
+              const isActive = mode === meta.id;
+              return (
+                // biome-ignore lint/a11y/useSemanticElements: visual pill group — input[type=radio] cannot host icon+label children and styled focus ring
+                <button
+                  key={meta.id}
+                  ref={(el) => {
+                    buttonsRef.current[index] = el;
+                  }}
+                  type="button"
+                  role="radio"
+                  aria-checked={isActive}
+                  tabIndex={isActive ? 0 : -1}
+                  title={meta.description}
+                  onClick={() => setMode(meta.id)}
+                  onKeyDown={(event) => handleKeyDown(event, index)}
+                  className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-[background-color,border-color,box-shadow,color,transform,scale] duration-150 active:scale-[0.97] motion-reduce:transform-none motion-reduce:active:scale-100 ${
+                    isActive
+                      ? "border-transparent text-foreground"
+                      : "border-neutral-6 bg-neutral-1 text-neutral-11 hover:bg-neutral-2 hover:text-neutral-12"
+                  }`}
+                >
+                  {isActive ? (
+                    <motion.span
+                      layoutId="web-command-mode-active"
+                      aria-hidden="true"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className={`pointer-events-none absolute inset-0 rounded-full border ${ACCENT_ACTIVE_CLASSES[meta.accent]}`}
+                    />
+                  ) : null}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <Icon className="h-3 w-3" />
+                    {meta.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
+      </MotionConfig>
     </div>
   );
 }

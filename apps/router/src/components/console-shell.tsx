@@ -19,6 +19,7 @@ import {
   type SidebarNavRenderLinkProps,
 } from "@nebutra/ui/patterns";
 import { Input, Tooltip, TooltipContent, TooltipTrigger } from "@nebutra/ui/primitives";
+import { LayoutGroup, MotionConfig, motion } from "@nebutra/ui/shared/animation/motion";
 import { cn } from "@nebutra/ui/utils";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -125,7 +126,7 @@ function MarketShell({ pathname, children }: { pathname: string; children: React
     router.push(query ? `/models?q=${encodeURIComponent(query)}` : "/models");
   };
 
-  const navLink = (href: string, label: string) => {
+  const navLink = (href: string, label: string, indicatorId: string) => {
     const active = pathname === href || pathname.startsWith(`${href}/`);
     return (
       <Link
@@ -133,65 +134,83 @@ function MarketShell({ pathname, children }: { pathname: string; children: React
         href={href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "inline-flex h-8 shrink-0 items-center rounded-[var(--radius-md)] px-2.5 text-sm font-medium transition-colors",
+          "relative inline-flex h-8 shrink-0 items-center rounded-[var(--radius-md)] px-2.5 text-sm font-medium transition-[background-color,color,transform,scale] duration-micro ease-out active:scale-[0.98] motion-reduce:transform-none motion-reduce:active:scale-100",
           active
-            ? "bg-muted text-foreground"
-            : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+            ? "text-foreground"
+            : "text-muted-foreground hover:bg-accent/70 hover:text-accent-foreground",
         )}
       >
-        {label}
+        {active ? (
+          <motion.span
+            layoutId={indicatorId}
+            aria-hidden="true"
+            transition={{ type: "spring", stiffness: 420, damping: 34 }}
+            className="pointer-events-none absolute inset-0 rounded-[var(--radius-md)] bg-muted"
+          />
+        ) : null}
+        <span className="relative z-10">{label}</span>
       </Link>
     );
   };
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-[var(--layer-nav)] border-b border-border bg-background/85 backdrop-blur-md">
-        <div className="router-market-shell flex h-14 items-center gap-2 md:gap-4">
-          <Link
-            href="/"
-            className="flex shrink-0 items-center gap-2"
-            aria-label={`${brand.name} Router`}
-          >
-            <BrandLogo variant="mark" className="h-6 w-6" />
-            <span className="text-sm font-semibold">Router</span>
-          </Link>
-          <nav aria-label={tNav("label")} className="hidden items-center md:flex">
-            {MARKET_NAV.map((item) => navLink(item.href, tNav(item.key)))}
-          </nav>
-          <search className="ml-auto hidden w-full max-w-xs lg:block">
-            <form onSubmit={onSearch}>
-              <label className="relative block">
-                <span className="sr-only">{t("search")}</span>
-                <MagnifyingGlass
-                  className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-                  aria-hidden
-                />
-                <Input
-                  key={seededQuery}
-                  name="q"
-                  defaultValue={seededQuery}
-                  placeholder={tNav("searchPlaceholder")}
-                  className="h-8 pl-8 text-sm"
-                />
-              </label>
-            </form>
-          </search>
-          <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
-            <LocaleSwitcher className="[&_button]:min-h-8 [&_button]:px-1.5 [&_button]:py-0.5 [&_button]:text-xs" />
-            <ThemeToggle />
-            <AuthActions variant="header" />
+      <MotionConfig reducedMotion="user">
+        <header className="sticky top-0 z-[var(--layer-nav)] border-b border-border bg-background/85 backdrop-blur-md">
+          <div className="router-market-shell flex h-14 items-center gap-2 md:gap-4">
+            <Link
+              href="/"
+              className="flex shrink-0 items-center gap-2"
+              aria-label={`${brand.name} Router`}
+            >
+              <BrandLogo variant="mark" className="h-6 w-6" />
+              <span className="text-sm font-semibold">Router</span>
+            </Link>
+            <LayoutGroup id="router-market-nav-desktop">
+              <nav aria-label={tNav("label")} className="hidden items-center gap-0.5 md:flex">
+                {MARKET_NAV.map((item) =>
+                  navLink(item.href, tNav(item.key), "router-market-nav-desktop-pill"),
+                )}
+              </nav>
+            </LayoutGroup>
+            <search className="ml-auto hidden w-full max-w-xs lg:block">
+              <form onSubmit={onSearch}>
+                <label className="relative block">
+                  <span className="sr-only">{t("search")}</span>
+                  <MagnifyingGlass
+                    className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden
+                  />
+                  <Input
+                    key={seededQuery}
+                    name="q"
+                    defaultValue={seededQuery}
+                    placeholder={tNav("searchPlaceholder")}
+                    className="h-8 pl-8 text-sm"
+                  />
+                </label>
+              </form>
+            </search>
+            <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
+              <LocaleSwitcher className="[&_button]:min-h-8 [&_button]:px-1.5 [&_button]:py-0.5 [&_button]:text-xs" />
+              <ThemeToggle />
+              <AuthActions variant="header" />
+            </div>
           </div>
-        </div>
-        {/* Below md the destinations move to a scrollable second row rather than
-            a menu: four links fit, and nothing hides behind a tap. */}
-        <nav
-          aria-label={tNav("label")}
-          className="router-market-shell flex h-10 items-center gap-1 overflow-x-auto [scrollbar-width:none] md:hidden"
-        >
-          {MARKET_NAV.map((item) => navLink(item.href, tNav(item.key)))}
-        </nav>
-      </header>
+          {/* Below md the destinations move to a scrollable second row rather than
+              a menu: four links fit, and nothing hides behind a tap. */}
+          <LayoutGroup id="router-market-nav-mobile">
+            <nav
+              aria-label={tNav("label")}
+              className="router-market-shell flex h-10 items-center gap-1 overflow-x-auto [scrollbar-width:none] md:hidden"
+            >
+              {MARKET_NAV.map((item) =>
+                navLink(item.href, tNav(item.key), "router-market-nav-mobile-pill"),
+              )}
+            </nav>
+          </LayoutGroup>
+        </header>
+      </MotionConfig>
 
       <main id="main" className="flex-1">
         {children}

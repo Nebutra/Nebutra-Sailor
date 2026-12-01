@@ -20,7 +20,7 @@
  *    the configuration survives a typo (§9.1 step 6).
  */
 import { Stopwatch, Warning } from "@nebutra/icons";
-import { Button, Checkbox, NumberField } from "@nebutra/ui/primitives";
+import { Checkbox, NumberField, ToggleGroup, ToggleGroupItem } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useId, useMemo, useState } from "react";
 import {
@@ -388,20 +388,21 @@ export function W3RetryBackoffScheduleRunner({ toolId }: { toolId: string }) {
         <legend className="text-xs font-medium text-neutral-11">
           {t("retryBackoff.strategy")}
         </legend>
-        <div className="flex flex-wrap gap-1.5">
+        <ToggleGroup
+          type="single"
+          size="sm"
+          value={strategy}
+          onValueChange={(next) => {
+            if (typeof next === "string" && next) setStrategy(next as (typeof STRATEGIES)[number]);
+          }}
+          aria-label={t("retryBackoff.strategy")}
+        >
           {STRATEGIES.map((id) => (
-            <Button
-              key={id}
-              type="button"
-              variant={strategy === id ? "secondary" : "ghost"}
-              size="sm"
-              aria-pressed={strategy === id}
-              onClick={() => setStrategy(id)}
-            >
+            <ToggleGroupItem key={id} value={id}>
               {t(`retryBackoff.strategy.${id}`)}
-            </Button>
+            </ToggleGroupItem>
           ))}
-        </div>
+        </ToggleGroup>
       </fieldset>
 
       <div className="flex flex-wrap gap-3">

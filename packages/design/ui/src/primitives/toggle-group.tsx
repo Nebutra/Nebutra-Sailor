@@ -3,7 +3,8 @@
 import type { VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { cn } from "../utils/cn";
-import { readElementDirection } from "../utils/direction";
+import { mergeRefs, readElementDirection } from "../utils/direction";
+import { useSlidingIndicator } from "../utils/use-sliding-indicator";
 import { controlFocusVisibleClassName } from "./form-control";
 import { toggleGroupItemVariants, toggleGroupVariants } from "./toggle-group-variants";
 
@@ -100,6 +101,13 @@ const ToggleGroup = ({
 
   const isControlled = controlledValue !== undefined;
   const value = isControlled ? controlledValue : uncontrolledValue;
+  const rootRef = React.useRef<HTMLDivElement | null>(null);
+  const mergedRef = React.useMemo(() => mergeRefs(rootRef, ref), [ref]);
+  const indicator = useSlidingIndicator(
+    rootRef,
+    type === "single" ? '[data-toggle-item][data-state="on"]' : "[data-never-match]",
+    [type, value, size, variant],
+  );
 
   function changeToggleGroupValue(newValue: ToggleGroupValue) {
     if (!isControlled) {
@@ -110,12 +118,37 @@ const ToggleGroup = ({
 
   return (
     <div
-      ref={ref}
+      ref={mergedRef}
       role={type === "single" ? "radiogroup" : "group"}
       data-toggle-group-root=""
+      data-indicator-ready={type === "single" && indicator.ready ? "true" : undefined}
       className={cn(toggleGroupVariants({ variant }), className)}
       {...props}
     >
+      {type === "single" && indicator.ready ? (
+        <span
+          aria-hidden="true"
+          data-slot="toggle-group-indicator"
+          className={cn(
+            "pointer-events-none absolute start-0 top-0 z-0 h-[var(--sliding-h)] w-[var(--sliding-w)] [transform:translate3d(var(--sliding-x),var(--sliding-y),0)]",
+            variant === "pill"
+              ? "rounded-full bg-primary/10"
+              : variant === "outline"
+                ? "rounded-[var(--radius-md)] bg-accent"
+                : "rounded-[var(--radius-md)] bg-background shadow-[0_1px_2px_rgb(0_0_0/0.06),0_0_0_1px_var(--edge-soft)]",
+            indicator.animated &&
+              "transition-[transform,width,height,opacity] duration-flow ease-out motion-reduce:transition-none",
+          )}
+          style={
+            {
+              "--sliding-w": `${indicator.width}px`,
+              "--sliding-h": `${indicator.height}px`,
+              "--sliding-x": `${indicator.left}px`,
+              "--sliding-y": `${indicator.top}px`,
+            } as React.CSSProperties
+          }
+        />
+      ) : null}
       <ToggleGroupTypeContext.Provider value={type}>
         <ToggleGroupValueContext.Provider value={value}>
           <ToggleGroupChangeContext.Provider value={changeToggleGroupValue}>

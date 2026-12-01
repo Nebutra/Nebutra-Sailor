@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../utils/cn";
+import { controlFocusVisibleClassName } from "./form-control";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -43,8 +44,10 @@ export type FilterPillsProps = FilterPillsSingleProps | FilterPillsMultipleProps
 
 // ─── Style helpers ────────────────────────────────────────────────────────────
 
-const pillBaseClass =
-  "inline-flex items-center justify-center shrink-0 whitespace-nowrap rounded-full font-medium border cursor-pointer select-none transition-[background-color,border-color,color,transform] duration-micro ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none motion-reduce:transform-none";
+const pillBaseClass = cn(
+  "inline-flex items-center justify-center shrink-0 whitespace-nowrap rounded-full font-medium border cursor-pointer select-none transition-[background-color,border-color,box-shadow,color,outline-color,transform] duration-micro ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:transform-none",
+  controlFocusVisibleClassName,
+);
 
 const pillSizeClass: Record<FilterPillsSize, string> = {
   sm: "h-8 px-3 text-xs gap-1.5",

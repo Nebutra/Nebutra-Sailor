@@ -15,6 +15,7 @@
  */
 import { ArrowRight, Calendar } from "@nebutra/icons";
 import { Button, Checkbox, DatePicker, NumberField, Textarea } from "@nebutra/ui/primitives";
+import { LayoutGroup, MotionConfig, motion } from "@nebutra/ui/shared/animation/motion";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import {
@@ -224,29 +225,41 @@ export function W3BusinessDayShiftRunner({ toolId }: { toolId: string }) {
         );
       }}
     >
-      <div
-        className="flex flex-wrap gap-1.5"
-        role="radiogroup"
-        aria-label={t("businessDayShift.modeLabel")}
-      >
-        {(["shift", "countBetween"] as const).map((id) => (
-          // biome-ignore lint/a11y/useSemanticElements: raw native radio inputs are banned in apps/** — button + radio role is the DS-compliant path
-          <button
-            key={id}
-            type="button"
-            role="radio"
-            aria-checked={mode === id}
-            onClick={() => setMode(id)}
-            className={`rounded-full px-3 py-1 text-xs transition-colors ${
-              mode === id
-                ? "bg-blue-3 text-neutral-12"
-                : "bg-neutral-3 text-neutral-11 hover:bg-neutral-4"
-            }`}
+      <MotionConfig reducedMotion="user">
+        <LayoutGroup id={`${uid}-bday-mode`}>
+          <div
+            className="flex flex-wrap gap-1.5"
+            role="radiogroup"
+            aria-label={t("businessDayShift.modeLabel")}
           >
-            {t(`businessDayShift.mode.${id}`)}
-          </button>
-        ))}
-      </div>
+            {(["shift", "countBetween"] as const).map((id) => (
+              // biome-ignore lint/a11y/useSemanticElements: raw native radio inputs are banned in apps/** — button + radio role is the DS-compliant path
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={mode === id}
+                onClick={() => setMode(id)}
+                className={`relative rounded-full px-3 py-1 text-xs transition-[background-color,color,transform,scale] duration-micro ease-out active:scale-[0.98] motion-reduce:transform-none motion-reduce:active:scale-100 ${
+                  mode === id
+                    ? "text-neutral-12"
+                    : "bg-neutral-3 text-neutral-11 hover:bg-neutral-4"
+                }`}
+              >
+                {mode === id ? (
+                  <motion.span
+                    layoutId={`${uid}-bday-mode-pill`}
+                    aria-hidden="true"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="pointer-events-none absolute inset-0 rounded-full bg-blue-3"
+                  />
+                ) : null}
+                <span className="relative z-10">{t(`businessDayShift.mode.${id}`)}</span>
+              </button>
+            ))}
+          </div>
+        </LayoutGroup>
+      </MotionConfig>
 
       <div className="flex flex-wrap items-end gap-3">
         <DatePicker

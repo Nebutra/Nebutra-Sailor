@@ -3,6 +3,7 @@
 import { ArrowUpRight, MagnifyingGlass } from "@nebutra/icons";
 import { EmptyState } from "@nebutra/ui/layout";
 import { Badge, Button, Input } from "@nebutra/ui/primitives";
+import { LayoutGroup, MotionConfig, motion } from "@nebutra/ui/shared/animation/motion";
 import { cn } from "@nebutra/ui/utils";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -40,26 +41,39 @@ type LocalizedHref = Parameters<typeof Link>[0]["href"];
 
 function Chip({
   active,
+  indicatorLayoutId,
   onClick,
   children,
 }: {
   active: boolean;
+  indicatorLayoutId?: string;
   onClick: () => void;
   children: React.ReactNode;
 }) {
+  const animated = Boolean(indicatorLayoutId);
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+        "relative rounded-full border px-3 py-1 text-xs font-medium transition-[background-color,border-color,color,transform,scale] duration-micro ease-out active:scale-[0.98] motion-reduce:transform-none motion-reduce:active:scale-100",
         active
-          ? "border-transparent bg-[color:hsl(var(--foreground))] text-[color:hsl(var(--background))]"
+          ? animated
+            ? "border-transparent text-[color:hsl(var(--background))]"
+            : "border-transparent bg-[color:hsl(var(--foreground))] text-[color:hsl(var(--background))]"
           : "border-border/60 text-neutral-11 hover:border-foreground/40 hover:text-neutral-12",
       )}
     >
-      {children}
+      {animated && active ? (
+        <motion.span
+          layoutId={indicatorLayoutId}
+          aria-hidden="true"
+          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+          className="pointer-events-none absolute inset-0 rounded-full bg-[color:hsl(var(--foreground))]"
+        />
+      ) : null}
+      <span className="relative z-10">{children}</span>
     </button>
   );
 }
@@ -282,14 +296,23 @@ export function VcDirectory({ orgs, sectors, types, variant, hrefBase }: VcDirec
         <span className="text-sm font-medium text-neutral-12">
           {t("results", { count: filtered.length })}
         </span>
-        <div className="ml-auto flex items-center gap-1.5">
-          <span className="text-xs text-muted-foreground">{c.sortLabel}</span>
-          {sortOptions.map(([key, label]) => (
-            <Chip key={key} active={sort === key} onClick={() => setSort(key)}>
-              {label}
-            </Chip>
-          ))}
-        </div>
+        <MotionConfig reducedMotion="user">
+          <LayoutGroup id={`vc-sort-${variant}`}>
+            <div className="ml-auto flex items-center gap-1.5">
+              <span className="text-xs text-muted-foreground">{c.sortLabel}</span>
+              {sortOptions.map(([key, label]) => (
+                <Chip
+                  key={key}
+                  active={sort === key}
+                  indicatorLayoutId={`vc-sort-pill-${variant}`}
+                  onClick={() => setSort(key)}
+                >
+                  {label}
+                </Chip>
+              ))}
+            </div>
+          </LayoutGroup>
+        </MotionConfig>
         {hasFilters ? (
           <button
             type="button"

@@ -3,25 +3,11 @@
 /**
  * The persistent index of the whole system.
  *
- * Before this existed the site had five links in a header, so every page was
- * reached from a top-level list and no page told you what else the system
- * contained. The sidebar puts the full inventory — every foundation page and
- * every documented export — on screen at all times, and marks where you are.
- *
  * The site has four groups — Design, Develop, Ecosystem, Resources — and the
  * rail shows the pages of the group the current URL belongs to; the header tabs
- * (`TopNav`) move between groups. The home page has no rail: it is the front
- * door, and the tabs are its navigation.
- *
- * The tree is built on the server from the same registry the pages read and
- * passed down as data. Nothing here is hand-maintained: a component that gains
- * a page appears in this list on the next build.
- *
- * The design-language control is not here: it is the last crumb of the header
- * breadcrumb, on every layout, so the rail starts directly at the inventory.
- *
- * Narrow screens get the same tree in a sheet, opened from the header, with the
- * four groups as tabs above it — the header tabs are hidden at that width.
+ * (`TopNav`) move between groups. Both `TopNav` and `SiteNav` measure the active
+ * link via `useSlidingIndicator` so switching tabs or pages glides a shared pill
+ * across items while preserving SSR-safe `bg-muted text-foreground` fallbacks.
  */
 
 import { ArrowUpRight, Menu } from "@nebutra/icons";
@@ -30,7 +16,10 @@ import { cn } from "@nebutra/ui/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
+import { useDesignLocale } from "@/components/locale-provider";
+import { translateNavGroup, translateNavItemLabel, translateSectionLabel } from "@/lib/i18n-labels";
 import { groupForPath, NAV_GROUPS, type NavGroupId } from "@/lib/nav-groups";
+import { useSlidingIndicator } from "@/lib/use-sliding-indicator";
 
 export interface NavItem {
   href: string;
@@ -62,7 +51,11 @@ function Section({
   pathname: string;
   onNavigate?: (() => void) | undefined;
 }) {
+  const { isZh } = useDesignLocale();
   const nested = section.level === 2;
+  const listRef = React.useRef<HTMLUListElement | null>(null);
+  const indicator = useSlidingIndicator(listRef, 'a[aria-current="page"]', [pathname, isZh]);
+
   return (
     <div className={cn("flex flex-col", nested ? "pt-5" : "pt-8 first:pt-0")}>
       <div className="flex h-8 items-center justify-between gap-2 px-3">
@@ -72,36 +65,55 @@ function Section({
             nested ? "text-muted-foreground text-xs" : "text-foreground text-sm",
           )}
         >
-          {section.label}
+          {translateSectionLabel(section.label, isZh)}
         </span>
         {section.meta ? (
           <span className="text-muted-foreground text-xs tabular-nums">{section.meta}</span>
         ) : null}
       </div>
-      <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+      <ul
+        className="group relative m-0 flex list-none flex-col gap-0.5 p-0"
+        data-indicator-ready={indicator.ready ? "true" : undefined}
+        ref={listRef}
+      >
+        {indicator.ready ? (
+          <li
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute start-0 top-0 z-0 rounded-[var(--radius-md)] bg-muted",
+              indicator.animated &&
+                "transition-[transform,width,height,opacity] duration-flow ease-out motion-reduce:transition-none",
+            )}
+            data-slot="sitenav-indicator"
+            style={{
+              width: `${indicator.width}px`,
+              height: `${indicator.height}px`,
+              transform: `translate3d(${indicator.left}px, ${indicator.top}px, 0)`,
+            }}
+          />
+        ) : null}
         {section.items.map((item) => {
           const active = pathname === item.href;
+          const displayLabel = nested ? item.label : translateNavItemLabel(item.label, isZh);
           const className = cn(
-            // Geist's rail: 14px items in the secondary ink (not the
-            // tertiary grey — a whole column of 45% grey is what made the
-            // old rail read washed out), a 6px tinted row and full ink
-            // for the current page. Colour only: weight would reflow it.
-            "flex h-8 items-center justify-between gap-2 rounded-[var(--radius-md)] px-3 text-sm no-underline transition-colors duration-micro",
+            // Geist's rail: 14px items in the secondary ink, a 6px tinted row
+            // and full ink for the current page. When the sliding indicator is
+            // measured in the browser, individual active rows yield their fill
+            // to the gliding pill without losing the SSR fallback class.
+            "relative z-10 flex h-8 items-center justify-between gap-2 rounded-[var(--radius-md)] px-3 text-sm no-underline transition-colors duration-micro",
             active
-              ? "bg-muted text-foreground"
-              : "text-neutral-11 hover:bg-muted hover:text-foreground",
+              ? "bg-muted text-foreground group-data-[indicator-ready=true]:bg-transparent"
+              : "text-neutral-11 hover:bg-muted/60 hover:text-foreground",
           );
           return (
             <li key={item.href}>
               {item.kind ? (
-                // Not routed by the app, so a plain anchor: a Link would
-                // prefetch it as a page.
                 <a
                   className={className}
                   href={item.href}
                   {...(item.kind === "external" ? { rel: "noreferrer", target: "_blank" } : {})}
                 >
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate">{displayLabel}</span>
                   <ArrowUpRight aria-hidden className="size-3 shrink-0 text-muted-foreground" />
                 </a>
               ) : (
@@ -111,7 +123,7 @@ function Section({
                   href={item.href}
                   {...(onNavigate ? { onClick: onNavigate } : {})}
                 >
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate">{displayLabel}</span>
                 </Link>
               )}
             </li>
@@ -147,22 +159,48 @@ function Tree({
 
 /** The four groups as header tabs, from `lg` up; narrower screens use the sheet. */
 export function TopNav() {
-  const active = groupForPath(usePathname())?.id;
+  const pathname = usePathname();
+  const active = groupForPath(pathname)?.id;
+  const { isZh, t } = useDesignLocale();
+  const navRef = React.useRef<HTMLElement | null>(null);
+  const indicator = useSlidingIndicator(navRef, 'a[aria-current="page"]', [active, isZh]);
+
   return (
-    <nav aria-label="Sections" className="ms-4 hidden items-center gap-0.5 lg:flex">
+    <nav
+      aria-label={t("Sections", "主导航分区")}
+      className="group relative ms-4 hidden items-center gap-0.5 lg:flex"
+      data-indicator-ready={indicator.ready ? "true" : undefined}
+      ref={navRef}
+    >
+      {indicator.ready ? (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute start-0 top-0 z-0 rounded-[var(--radius-md)] bg-muted",
+            indicator.animated &&
+              "transition-[transform,width,height,opacity] duration-flow ease-out motion-reduce:transition-none",
+          )}
+          data-slot="topnav-indicator"
+          style={{
+            width: `${indicator.width}px`,
+            height: `${indicator.height}px`,
+            transform: `translate3d(${indicator.left}px, ${indicator.top}px, 0)`,
+          }}
+        />
+      ) : null}
       {NAV_GROUPS.map((group) => (
         <Link
           aria-current={group.id === active ? "page" : undefined}
           className={cn(
-            "inline-flex h-8 items-center rounded-[var(--radius-md)] px-3 text-sm no-underline transition-colors duration-micro",
+            "relative z-10 inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-[var(--radius-md)] px-3 text-sm no-underline transition-colors duration-micro",
             group.id === active
-              ? "bg-muted text-foreground"
-              : "text-neutral-11 hover:bg-muted hover:text-foreground",
+              ? "bg-muted text-foreground group-data-[indicator-ready=true]:bg-transparent"
+              : "text-neutral-11 hover:bg-muted/60 hover:text-foreground",
           )}
           href={group.href}
           key={group.id}
         >
-          {group.label}
+          {translateNavGroup(group.id, group.label, isZh)}
         </Link>
       ))}
     </nav>
@@ -172,12 +210,13 @@ export function TopNav() {
 /** Desktop rail. Sticky: the inventory is what you navigate by. */
 export function SiteNav({ sections }: { sections: NavSection[] }) {
   const pathname = usePathname();
+  const { t } = useDesignLocale();
   // The home page is the front door, not a place inside one group.
   if (!groupForPath(pathname)) return null;
   return (
     <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 flex-col border-hairline border-e lg:flex">
       <nav
-        aria-label="Design system"
+        aria-label={t("Design system", "设计系统目录")}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-8 pb-12"
       >
         <Tree sections={sections} />
@@ -191,11 +230,12 @@ export function SiteNavSheet({ sections }: { sections: NavSection[] }) {
   const [open, setOpen] = React.useState(false);
   const close = React.useCallback(() => setOpen(false), []);
   const active = groupForPath(usePathname())?.id;
+  const { isZh, t } = useDesignLocale();
   return (
     <Sheet onOpenChange={setOpen} open={open}>
       <SheetTrigger asChild>
         <Button
-          aria-label="Open navigation"
+          aria-label={t("Open navigation", "打开导航菜单")}
           className="-ms-1 text-muted-foreground lg:hidden"
           iconSize="sm"
           shape="square"
@@ -205,8 +245,8 @@ export function SiteNavSheet({ sections }: { sections: NavSection[] }) {
         </Button>
       </SheetTrigger>
       <SheetContent className="flex flex-col gap-0 p-0" side="start">
-        <SheetTitle className="px-7 pt-6 pb-4 text-sm">Design system</SheetTitle>
-        <nav aria-label="Sections" className="grid grid-cols-2 gap-2 px-4 pb-4">
+        <SheetTitle className="px-7 pt-6 pb-4 text-sm">{t("Design system", "设计系统")}</SheetTitle>
+        <nav aria-label={t("Sections", "主导航分区")} className="grid grid-cols-2 gap-2 px-4 pb-4">
           {NAV_GROUPS.map((group) => (
             <Link
               aria-current={group.id === active ? "page" : undefined}
@@ -220,12 +260,12 @@ export function SiteNavSheet({ sections }: { sections: NavSection[] }) {
               key={group.id}
               onClick={close}
             >
-              {group.label}
+              {translateNavGroup(group.id, group.label, isZh)}
             </Link>
           ))}
         </nav>
         <nav
-          aria-label="Design system"
+          aria-label={t("Design system", "设计系统目录")}
           className="min-h-0 flex-1 overflow-y-auto border-hairline border-t px-4 pt-4 pb-10"
         >
           <Tree onNavigate={close} sections={sections} />
@@ -241,14 +281,20 @@ export function SiteNavSheet({ sections }: { sections: NavSection[] }) {
  */
 export function MobilePageBar({ sections }: { sections: NavSection[] }) {
   const pathname = usePathname();
+  const { isZh, t } = useDesignLocale();
   const here = React.useMemo(() => {
     const group = groupForPath(pathname);
     if (!group) return null;
-    const item = sectionsFor(sections, pathname)
-      .flatMap((section) => section.items)
-      .find((entry) => entry.href === pathname);
-    return { section: group.label, label: item?.label ?? "Overview" };
-  }, [pathname, sections]);
+    const matchedSection = sectionsFor(sections, pathname).find((section) =>
+      section.items.some((entry) => entry.href === pathname),
+    );
+    const item = matchedSection?.items.find((entry) => entry.href === pathname);
+    const rawItemLabel = item?.label ?? "Overview";
+    return {
+      section: translateNavGroup(group.id, group.label, isZh),
+      label: matchedSection?.level === 2 ? rawItemLabel : translateNavItemLabel(rawItemLabel, isZh),
+    };
+  }, [isZh, pathname, sections]);
 
   return (
     <div className="sticky top-16 z-20 flex h-12 items-center justify-between gap-3 border-hairline border-b bg-background/80 px-4 backdrop-blur-md md:px-6 lg:hidden">
@@ -262,7 +308,7 @@ export function MobilePageBar({ sections }: { sections: NavSection[] }) {
             <span className="font-medium text-foreground">{here.label}</span>
           </>
         ) : (
-          <span className="font-medium text-foreground">Home</span>
+          <span className="font-medium text-foreground">{t("Home", "首页")}</span>
         )}
       </p>
     </div>
