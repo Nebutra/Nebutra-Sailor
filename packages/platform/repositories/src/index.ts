@@ -37,26 +37,6 @@ export type { UpsertMemberData } from "./organization-member.repository";
 // OrganizationMember
 export { OrganizationMemberRepository } from "./organization-member.repository";
 export type { CursorPaginationParams, CursorPaginationResult } from "./pagination";
-export {
-  ApprovalAlreadyDecidedError,
-  type CreateRunData,
-  getParaAgentRepository,
-  ParaAgentRepository,
-  type RunWithThread,
-} from "./para-agent.repository";
-// ── PARA (apps/para) ─────────────────────────────────────────────────────────
-export {
-  type CreateParaAssetData,
-  getParaAssetRepository,
-  type ListParaAssetsParams,
-  ParaAssetRepository,
-} from "./para-asset.repository";
-export {
-  DocumentVersionConflictError,
-  getParaWorkspaceRepository,
-  ParaWorkspaceRepository,
-  type PutDocumentResult,
-} from "./para-workspace.repository";
 // PaymentOrder
 export type { CreatePaymentOrderData } from "./payment-order.repository";
 export { PaymentOrderRepository } from "./payment-order.repository";

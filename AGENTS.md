@@ -73,7 +73,7 @@ packages/
    product apps are allowed (labs/wip, README states the honesty layer); new
    packages only with a real consumer in the same PR. Keep one canonical
    implementation per domain, ship security invariants with failing +
-   regression cases, and keep the full done-chain. PARA information
+   regression cases, and keep the full done-chain. Product information
    architecture stays Exploration until the cartography gate in `research/`
    is met. Canonical text:
    [docs/architecture/2026-09-08-product-intelligence-phase.md](docs/architecture/2026-09-08-product-intelligence-phase.md).

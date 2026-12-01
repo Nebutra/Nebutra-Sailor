@@ -127,16 +127,16 @@ describe("product wallet ledger (real Prisma over PGlite)", () => {
   });
 
   it("takes back what an expired lot still holds, once, with a ledger row saying so", async () => {
-    await addCredits({ organizationId: ORG, product: "para", amount: 100, type: "BONUS" });
+    await addCredits({ organizationId: ORG, product: "app", amount: 100, type: "BONUS" });
     await addCredits({
       organizationId: ORG,
-      product: "para",
+      product: "app",
       amount: 300,
       type: "PURCHASE",
       relatedId: "month",
       lot: { source: "SUBSCRIPTION", expiresAt: new Date(Date.now() + DAY) },
     });
-    await deductCredits({ organizationId: ORG, product: "para", amount: 120 });
+    await deductCredits({ organizationId: ORG, product: "app", amount: 120 });
 
     const later = new Date(Date.now() + 2 * DAY);
     expect(await expireCreditLots(database.prisma, { now: later })).toEqual({
@@ -149,7 +149,7 @@ describe("product wallet ledger (real Prisma over PGlite)", () => {
     });
 
     // 300 granted, 120 spent from it: 180 expires, the 100 that never expires stays.
-    expect(await balance("para")).toBe(100);
+    expect(await balance("app")).toBe(100);
     const rows = await database.prisma.creditTransaction.findMany({
       where: { type: "EXPIRATION" },
     });

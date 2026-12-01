@@ -126,7 +126,6 @@
     "e2e:ci": "playwright test --config=e2e/playwright.config.ts --reporter=github",
     "e2e:golden": "playwright test --config=e2e/playwright.golden.config.ts",
     "e2e:golden:list": "playwright test --config=e2e/playwright.golden.config.ts --list",
-    "e2e:sleptons": "playwright test --config=e2e/playwright.sleptons.config.ts",
     "visual": "pnpm visual:landing",
     "visual:ci": "pnpm visual:landing:ci",
     "visual:landing": "VISUAL_SCOPE=landing playwright test --config=e2e/playwright.visual.config.ts e2e/visual/landing-feature-showcase.visual.spec.ts",

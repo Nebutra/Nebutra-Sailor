@@ -291,7 +291,7 @@ describe("CLAUDE.md — paths", () => {
   });
 
   it("counts the playwright configs in e2e/ correctly", () => {
-    // "e2e/  # smoke/ + golden/ + sleptons/ + 3 playwright configs" — a
+    // "e2e/  # smoke/ + golden/ + design/ + 4 playwright configs" — a
     // hand-typed number next to a hand-typed list is two chances to be wrong.
     const line = source
       .split("\n")

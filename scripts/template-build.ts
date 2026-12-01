@@ -348,13 +348,13 @@ function main(): void {
   process.stdout.write(`  pruned ${pruned} landing modules only Nebutra's pages used\n`);
   pruneEmptyDirs(out);
 
-  // Step 3 used to strip Nebutra-only Prisma models (Sleptons*, CommunityProfile)
-  // from schema.prisma. Since the database became one generated source (ADR
-  // 2026-09-25) the checksum-pinned baseline migration, the generated rls.sql
-  // and the committed Prisma client all carry those tables, so a schema without
-  // them is drift: `db:deploy` — and the preview database built by it — refused
-  // every fresh project. The schema ships whole; removing those tables is a
-  // migration, not a text edit.
+  // Step 3 used to strip Nebutra-only Prisma models from schema.prisma. Since
+  // the database became one generated source (ADR 2026-09-25) the
+  // checksum-pinned baseline migration, the generated rls.sql and the committed
+  // Prisma client all carry every historical table, so a schema without them is
+  // drift: `db:deploy` — and the preview database built by it — refused every
+  // fresh project. The schema ships whole; removing tables is a migration, not
+  // a text edit.
   process.stdout.write("Step 3/5: schema.prisma ships whole (it must match its migrations)\n");
 
   process.stdout.write("Step 4/5: checking license & writing template marker…\n");
@@ -382,11 +382,11 @@ function main(): void {
 /**
  * Drop pnpm settings that exist only for apps the template strips.
  *
- * `@clerk/*` is used by apps/sleptons alone; its security-floor overrides and
- * the `@clerk/shared` build approval would otherwise sit in every scaffold's
- * pnpm-workspace.yaml for a dependency nothing installs. The same override
- * lines come out of pnpm-lock.yaml so the lockfile's recorded overrides still
- * match the workspace (a mismatch fails `pnpm install --frozen-lockfile`).
+ * `@clerk/*` security-floor overrides and the `@clerk/shared` build approval
+ * would otherwise sit in every scaffold's pnpm-workspace.yaml for a dependency
+ * nothing installs. The same override lines come out of pnpm-lock.yaml so the
+ * lockfile's recorded overrides still match the workspace (a mismatch fails
+ * `pnpm install --frozen-lockfile`).
  */
 const NEBUTRA_ONLY_PNPM_PACKAGE = /^\s+(?:-\s+)?["']@clerk\/[^"']+["'](?::.*)?$/;
 

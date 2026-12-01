@@ -71,12 +71,6 @@ export const ModelName = {
   TenantProviderKey: 'TenantProviderKey',
   Automation: 'Automation',
   AutomationRun: 'AutomationRun',
-  ParaProject: 'ParaProject',
-  ParaWorkspace: 'ParaWorkspace',
-  ParaAsset: 'ParaAsset',
-  ParaThread: 'ParaThread',
-  ParaRun: 'ParaRun',
-  ParaApproval: 'ParaApproval',
   WorkflowDefinition: 'WorkflowDefinition',
   WorkflowRun: 'WorkflowRun',
   ModelConfig: 'ModelConfig',
@@ -142,11 +136,6 @@ export const ModelName = {
   AuthVerification: 'AuthVerification',
   CommunityProfile: 'CommunityProfile',
   License: 'License',
-  SleptonsaMemberProfile: 'SleptonsaMemberProfile',
-  SleptonsProduct: 'SleptonsProduct',
-  SleptonsUpvote: 'SleptonsUpvote',
-  SleptonsConnection: 'SleptonsConnection',
-  SleptonsResume: 'SleptonsResume',
   BAOrganization: 'BAOrganization',
   BAMember: 'BAMember',
   BAInvitation: 'BAInvitation',
@@ -499,98 +488,6 @@ export const AutomationRunScalarFieldEnum = {
 } as const
 
 export type AutomationRunScalarFieldEnum = (typeof AutomationRunScalarFieldEnum)[keyof typeof AutomationRunScalarFieldEnum]
-
-
-export const ParaProjectScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  name: 'name',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ParaProjectScalarFieldEnum = (typeof ParaProjectScalarFieldEnum)[keyof typeof ParaProjectScalarFieldEnum]
-
-
-export const ParaWorkspaceScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  projectId: 'projectId',
-  name: 'name',
-  document: 'document',
-  documentVersion: 'documentVersion',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ParaWorkspaceScalarFieldEnum = (typeof ParaWorkspaceScalarFieldEnum)[keyof typeof ParaWorkspaceScalarFieldEnum]
-
-
-export const ParaAssetScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  type: 'type',
-  origin: 'origin',
-  scope: 'scope',
-  url: 'url',
-  label: 'label',
-  aspect: 'aspect',
-  jobId: 'jobId',
-  workspaceId: 'workspaceId',
-  projectId: 'projectId',
-  favorite: 'favorite',
-  createdAt: 'createdAt'
-} as const
-
-export type ParaAssetScalarFieldEnum = (typeof ParaAssetScalarFieldEnum)[keyof typeof ParaAssetScalarFieldEnum]
-
-
-export const ParaThreadScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  projectId: 'projectId',
-  title: 'title',
-  autonomy: 'autonomy',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ParaThreadScalarFieldEnum = (typeof ParaThreadScalarFieldEnum)[keyof typeof ParaThreadScalarFieldEnum]
-
-
-export const ParaRunScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  threadId: 'threadId',
-  workspaceId: 'workspaceId',
-  input: 'input',
-  contextNodeIds: 'contextNodeIds',
-  status: 'status',
-  error: 'error',
-  startedAt: 'startedAt',
-  finishedAt: 'finishedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ParaRunScalarFieldEnum = (typeof ParaRunScalarFieldEnum)[keyof typeof ParaRunScalarFieldEnum]
-
-
-export const ParaApprovalScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  runId: 'runId',
-  toolName: 'toolName',
-  args: 'args',
-  estimatedCost: 'estimatedCost',
-  status: 'status',
-  decidedBy: 'decidedBy',
-  decidedAt: 'decidedAt',
-  resultJobId: 'resultJobId',
-  createdAt: 'createdAt'
-} as const
-
-export type ParaApprovalScalarFieldEnum = (typeof ParaApprovalScalarFieldEnum)[keyof typeof ParaApprovalScalarFieldEnum]
 
 
 export const WorkflowDefinitionScalarFieldEnum = {
@@ -1772,89 +1669,6 @@ export const LicenseScalarFieldEnum = {
 } as const
 
 export type LicenseScalarFieldEnum = (typeof LicenseScalarFieldEnum)[keyof typeof LicenseScalarFieldEnum]
-
-
-export const SleptonsaMemberProfileScalarFieldEnum = {
-  id: 'id',
-  member_number: 'member_number',
-  user_id: 'user_id',
-  license_id: 'license_id',
-  slug: 'slug',
-  display_name: 'display_name',
-  bio: 'bio',
-  avatar_url: 'avatar_url',
-  product_name: 'product_name',
-  product_url: 'product_url',
-  product_tagline: 'product_tagline',
-  tech_stack: 'tech_stack',
-  looking_for: 'looking_for',
-  tier: 'tier',
-  is_public: 'is_public',
-  github_handle: 'github_handle',
-  github_data: 'github_data',
-  github_refreshed_at: 'github_refreshed_at',
-  created_at: 'created_at',
-  updated_at: 'updated_at'
-} as const
-
-export type SleptonsaMemberProfileScalarFieldEnum = (typeof SleptonsaMemberProfileScalarFieldEnum)[keyof typeof SleptonsaMemberProfileScalarFieldEnum]
-
-
-export const SleptonsProductScalarFieldEnum = {
-  id: 'id',
-  member_id: 'member_id',
-  name: 'name',
-  tagline: 'tagline',
-  description: 'description',
-  url: 'url',
-  github_url: 'github_url',
-  thumbnail_url: 'thumbnail_url',
-  stage: 'stage',
-  is_featured: 'is_featured',
-  featured_at: 'featured_at',
-  featured_week: 'featured_week',
-  created_at: 'created_at'
-} as const
-
-export type SleptonsProductScalarFieldEnum = (typeof SleptonsProductScalarFieldEnum)[keyof typeof SleptonsProductScalarFieldEnum]
-
-
-export const SleptonsUpvoteScalarFieldEnum = {
-  member_id: 'member_id',
-  product_id: 'product_id',
-  created_at: 'created_at'
-} as const
-
-export type SleptonsUpvoteScalarFieldEnum = (typeof SleptonsUpvoteScalarFieldEnum)[keyof typeof SleptonsUpvoteScalarFieldEnum]
-
-
-export const SleptonsConnectionScalarFieldEnum = {
-  follower_id: 'follower_id',
-  following_id: 'following_id',
-  created_at: 'created_at'
-} as const
-
-export type SleptonsConnectionScalarFieldEnum = (typeof SleptonsConnectionScalarFieldEnum)[keyof typeof SleptonsConnectionScalarFieldEnum]
-
-
-export const SleptonsResumeScalarFieldEnum = {
-  id: 'id',
-  member_id: 'member_id',
-  content: 'content',
-  schema_version: 'schema_version',
-  headline: 'headline',
-  skills_flat: 'skills_flat',
-  highlights: 'highlights',
-  years_active: 'years_active',
-  completeness: 'completeness',
-  is_public: 'is_public',
-  language: 'language',
-  last_exported_at: 'last_exported_at',
-  created_at: 'created_at',
-  updated_at: 'updated_at'
-} as const
-
-export type SleptonsResumeScalarFieldEnum = (typeof SleptonsResumeScalarFieldEnum)[keyof typeof SleptonsResumeScalarFieldEnum]
 
 
 export const BAOrganizationScalarFieldEnum = {

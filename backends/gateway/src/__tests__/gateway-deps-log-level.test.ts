@@ -16,11 +16,6 @@ vi.mock("../lib/gateway-deps.js", () => ({
   }),
 }));
 
-vi.mock("../lib/para-agent-worker.js", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../lib/para-agent-worker.js")>();
-  return { ...actual, registerParaAgentWorker: vi.fn() };
-});
-
 vi.mock("@nebutra/gateway-core", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@nebutra/gateway-core")>();
   return { ...actual, registerCompletionWorker: vi.fn() };

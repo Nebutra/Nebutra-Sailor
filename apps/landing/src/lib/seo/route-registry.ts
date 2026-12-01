@@ -157,7 +157,6 @@ const ALL_SEO_ROUTES: ReadonlyArray<SeoRouteEntry> = [
     priority: 0.6,
     localization: "content",
   },
-  { pattern: "/sleptons", changeFrequency: "weekly", priority: 0.6, localization: "content" },
   { pattern: "/building", changeFrequency: "weekly", priority: 0.6, localization: "content" },
   { pattern: "/careers", changeFrequency: "weekly", priority: 0.6, localization: "ui" },
   { pattern: "/investors", changeFrequency: "monthly", priority: 0.6, localization: "ui" },

@@ -197,17 +197,7 @@ describe("per-app robots posture", () => {
   const MIXED = ["kcq"];
 
   /** Everything else: internal tooling or authenticated product surfaces. */
-  const DISALLOWED = [
-    "admin",
-    "auth",
-    "design",
-    "idp",
-    "mail-preview",
-    "para",
-    "sleptons",
-    "studio",
-    "web",
-  ];
+  const DISALLOWED = ["admin", "auth", "design", "idp", "mail-preview", "studio", "web"];
 
   /**
    * Apps with no static asset root to serve /robots.txt from. apps/storybook

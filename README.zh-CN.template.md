@@ -131,8 +131,7 @@ Sailor 的每个领域**只有一个供应商**（[ADR 2026-09-24](docs/architec
 │   ├── sailor-docs/       # 公开产品文档 (nebutra.com/docs)
 │   ├── idp/               # 身份认证服务 (OAuth 2.0 / OIDC)
 │   ├── storybook/         # 组件 Playground
-│   ├── mail-preview/      # 邮件模板预览
-│   ├── sleptons/          # Sleptons 配套应用
+│   └── mail-preview/      # 邮件模板预览
 ├── packages/                  # 共享 TS 库（W3b 已分类）
 │   ├── ai/                # 42 个 — 例如 agents、agent-runtime、ai-providers、startup-os、knowledge-rag、mcp
 │   ├── commerce/          # 9 个 — 例如 billing、metering、contracts、license、access-gate、waitlist
@@ -155,7 +154,7 @@ Sailor 的每个领域**只有一个供应商**（[ADR 2026-09-24](docs/architec
 ├── workflows/                 # 事件驱动业务流（W2.3 抽离）
 │   ├── inngest/           # Serverless 后台任务 + 定时
 │   └── pusher/            # 实时消息粘合层
-├── e2e/                       # Playwright E2E 测试 (smoke / golden / sleptons)
+├── e2e/                       # Playwright E2E 测试 (smoke / golden / visual)
 ├── tests/                     # 架构不变量 + 压测 + UI 治理
 └── docs/                      # 架构文档
 ```

@@ -2117,7 +2117,7 @@
         "cta": "The nine layers"
       },
       "later": {
-        "line": "Further out, we write about Sleptons, a network for builders, and the company planner coming to Sailor. Both are early, and the essays are in the Journal.",
+        "line": "Further out, we write about the founder OS and the company planner coming to Sailor. Both are early, and the essays are in the Journal.",
         "cta": "What we're building"
       }
     },
@@ -2254,32 +2254,6 @@
         "report": "Report a correction"
       }
     },
-    "sleptons": {
-      "hero": {
-        "lead": "Where people, ideas, needs and capital find each other — earlier than they would have alone.",
-        "cn": "让潜能流动起来。"
-      },
-      "parts": {
-        "ideas": {
-          "title": "Ideas",
-          "titleCn": "创意与需求",
-          "body": "Write down what you wish existed, or what you need. The ideas and needs people post are where the network starts.",
-          "cta": "Post an idea"
-        },
-        "capital": {
-          "title": "Capital",
-          "titleCn": "资本",
-          "body": "The investor directory we keep today — Chinese and global funds, each with what they back.",
-          "cta": "Browse investors"
-        },
-        "network": {
-          "title": "The network",
-          "titleCn": "网络",
-          "body": "Describe the person you wish existed; an AI-native network finds them. In development.",
-          "cta": "Read the plan"
-        }
-      }
-    },
     "building": {
       "hero": {
         "title": "What we're building",
@@ -2372,7 +2346,7 @@
     "aboutProducts": {
       "hero": {
         "title": "The founder OS",
-        "lead": "Everything {brandName} makes is one system for starting a company: a production layer to build on, a network to find people and needs, and an OS that runs the company from one context.",
+        "lead": "Everything {brandName} makes is one system for starting a company: a production layer to build on, and an OS that runs the company from one context.",
         "cn": "创始人操作系统：一套从想法走到公司的系统。"
       },
       "layers": {
@@ -2382,13 +2356,6 @@
           "cn": "给 AI 写出来的产品铺好上线的路。",
           "status": "Usable today",
           "cta": "Sailor"
-        },
-        "sleptons": {
-          "line": "Where people, ideas, needs and capital find each other.",
-          "body": "The network around the platform: Ideas, the open board of ideas and needs, and the people and resources that pick them up.",
-          "cn": "人、想法、需求与资本彼此找到的地方。",
-          "status": "Open",
-          "cta": "Sleptons"
         },
         "os": {
           "line": "One sentence, a whole company.",
@@ -2597,10 +2564,6 @@
         "title": "Sailor",
         "is": "Skip to production. The open-source (Apache-2.0) production layer for agent-built software — auth, global + China billing, multi-tenancy and an AI gateway in one command."
       },
-      "sleptons": {
-        "title": "Sleptons",
-        "is": "Where people, ideas, needs and capital find each other — including Ideas, the UGC of ideas and needs."
-      },
       "building": {
         "title": "Building",
         "is": "The founder OS, and the products grown on the platform along the way."
@@ -2696,9 +2659,6 @@
       },
       "refer": {
         "title": "Refer"
-      },
-      "sleptons": {
-        "title": "Sleptons"
       },
       "ideas": {
         "title": "Ideas"
@@ -5077,10 +5037,6 @@
       "ecosystem": {
         "title": "From tool to ecosystem",
         "what": "In the short term, {brandName} is a tool. In the medium term, it is an ecosystem. In the long term, it is a redefinition."
-      },
-      "teams": {
-        "title": "Teams, then companies",
-        "what": "Sleptons' long route: year one is people and creativity, year two is teams, year three is companies."
       }
     },
     "landed": {
@@ -5501,7 +5457,6 @@
         "heading": "The AI-Native Convergence",
         "intro": "{brandName} is not a collage of fragmented tools. It brings scaffolding, runtime integrations, governance, and delivery paths into one verifiable platform layer teams can evolve against a shared baseline.",
         "builderEyebrow": "L0 · Engineering Foundation",
-        "sleptonsEyebrow": "L1 · Trust & Matching",
         "highlightsKicker": "Core Capabilities"
       },
       "sectionIV": {
@@ -5575,29 +5530,6 @@
             "delivery": {
               "title": "Enterprise Delivery",
               "desc": "Month-to-week cycle · Verifiable output · Auditable process"
-            }
-          }
-        },
-        "sleptons": {
-          "name": "Sleptons · Talent & Resource Matching Engine",
-          "tagline": "Multi-dimensional semantic matching based on code graphs, stack composition, and execution curves",
-          "description": "Sleptons overturns the rigid \"intermediary matching\" and \"JD-CV\" logic of traditional hiring markets. Built on Proof-of-Contribution, it establishes traceable equity through Slicing Pie dynamic contracts and Decentralized Identity (DID). The Launchpad submodule directs algorithmic capital based on objective business metrics — MRR, code iteration density, cold-start validation — eliminating the PPT overhead of traditional VC.",
-          "highlights": {
-            "proof": {
-              "title": "Proof-of-Contribution",
-              "desc": "Code graphs · Stack composition · Execution curves"
-            },
-            "equity": {
-              "title": "Dynamic Equity",
-              "desc": "Slicing Pie model · Automatic contribution settlement"
-            },
-            "identity": {
-              "title": "Decentralized Identity",
-              "desc": "DID cross-platform credential · Portable reputation"
-            },
-            "launchpad": {
-              "title": "The Launchpad Submodule",
-              "desc": "MRR / code density → algorithmic capital routing"
             }
           }
         }

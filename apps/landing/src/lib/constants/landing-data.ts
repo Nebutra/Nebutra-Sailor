@@ -197,18 +197,11 @@ const packageGroups = [
 ] as const;
 
 /**
- * First-party product surfaces (forge, kcq, para, router, sleptons) ship from
+ * First-party product surfaces (forge, kcq, router) ship from
  * this monorepo but are not Sailor kit apps. Keep them off the landing
  * explorer — they have their own origins.
  */
-export const SAILOR_EXCLUDED_PRODUCT_APPS = [
-  "forge",
-  "kcq",
-  "kcq-docs",
-  "para",
-  "router",
-  "sleptons",
-] as const;
+export const SAILOR_EXCLUDED_PRODUCT_APPS = ["forge", "kcq", "kcq-docs", "router"] as const;
 
 export const TREE_DATA: FileNode[] = [
   {

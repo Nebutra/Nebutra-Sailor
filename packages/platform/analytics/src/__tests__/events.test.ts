@@ -8,7 +8,6 @@ import {
   LicenseCliEvent,
   LicenseWizardEvent,
   ScaffoldCompletedEvent,
-  SleptonsEvent,
 } from "../events";
 
 describe("Event contracts", () => {
@@ -69,11 +68,6 @@ describe("Event contracts", () => {
     ).not.toThrow();
   });
 
-  it("SleptonsEvent restricts action to known values", () => {
-    expect(() => SleptonsEvent.parse({ action: "profile_viewed" })).not.toThrow();
-    expect(() => SleptonsEvent.parse({ action: "delete_account" })).toThrow();
-  });
-
   it("DocsSearchEvent requires query and result_count", () => {
     expect(() => DocsSearchEvent.parse({ query: "rbac", result_count: 4 })).not.toThrow();
     expect(() => DocsSearchEvent.parse({ query: "rbac" })).toThrow();
@@ -131,15 +125,15 @@ describe("Event contracts", () => {
     ).not.toThrow();
   });
 
-  it("EVENT_SCHEMAS has all 8 event contracts defined", () => {
-    expect(Object.keys(EVENT_SCHEMAS)).toHaveLength(8);
+  it("EVENT_SCHEMAS has all 7 event contracts defined", () => {
+    expect(Object.keys(EVENT_SCHEMAS)).toHaveLength(7);
     expect(EVENT_SCHEMAS["scaffold.completed"]).toBeDefined();
     expect(EVENT_SCHEMAS["license.wizard"]).toBeDefined();
     expect(EVENT_SCHEMAS["license.cli"]).toBeDefined();
-    expect(EVENT_SCHEMAS.sleptons).toBeDefined();
     expect(EVENT_SCHEMAS["docs.search_query"]).toBeDefined();
     expect(EVENT_SCHEMAS.checkout).toBeDefined();
     expect(EVENT_SCHEMAS["deployment.verified"]).toBeDefined();
+    expect(EVENT_SCHEMAS["kcq.activation"]).toBeDefined();
   });
 
   it("KCQ activation accepts steps but rejects personal data and arbitrary content", () => {
@@ -177,7 +171,6 @@ describe("Event contracts", () => {
     expect(() =>
       LicenseCliEvent.parse({ action: "activated", cli_version: "1.0.0" }),
     ).not.toThrow();
-    expect(() => SleptonsEvent.parse({ action: "showcase_posted" })).not.toThrow();
     expect(() => DocsSearchEvent.parse({ query: "q", result_count: 0 })).not.toThrow();
     expect(() => CheckoutEvent.parse({ action: "abandoned", tier: "OPC" })).not.toThrow();
     expect(() =>

@@ -38,11 +38,6 @@ vi.mock("../lib/gateway-deps.js", () => ({
   buildGatewayDeps: vi.fn(async () => fakeDeps),
 }));
 
-vi.mock("../lib/para-agent-worker.js", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../lib/para-agent-worker.js")>();
-  return { ...actual, registerParaAgentWorker: vi.fn() };
-});
-
 vi.mock("@nebutra/gateway-core", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@nebutra/gateway-core")>();
   return { ...actual, registerCompletionWorker: vi.fn() };
@@ -64,13 +59,11 @@ afterAll(() => {
 // 5s default on CI runners), so the suite gets an explicit budget.
 describe("createGatewayApp", { timeout: 60_000 }, () => {
   it("startWorkers: false does not register background workers, but still serves routes", async () => {
-    const { registerParaAgentWorker } = await import("../lib/para-agent-worker.js");
     const { registerCompletionWorker } = await import("@nebutra/gateway-core");
     const { createGatewayApp } = await import("../app.js");
 
     const { app, areGatewayDepsInitialized } = await createGatewayApp({ startWorkers: false });
 
-    expect(registerParaAgentWorker).not.toHaveBeenCalled();
     expect(registerCompletionWorker).not.toHaveBeenCalled();
     // gatewayDepsInitialized only flips true once the completion worker is
     // registered — with workers skipped it must stay false.
@@ -84,13 +77,11 @@ describe("createGatewayApp", { timeout: 60_000 }, () => {
   });
 
   it("defaults to startWorkers: true (standalone-entry behavior, unchanged)", async () => {
-    const { registerParaAgentWorker } = await import("../lib/para-agent-worker.js");
     const { registerCompletionWorker } = await import("@nebutra/gateway-core");
     const { createGatewayApp } = await import("../app.js");
 
     const { areGatewayDepsInitialized } = await createGatewayApp();
 
-    expect(registerParaAgentWorker).toHaveBeenCalledTimes(1);
     expect(registerCompletionWorker).toHaveBeenCalledTimes(1);
     expect(areGatewayDepsInitialized()).toBe(true);
   });

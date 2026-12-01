@@ -13,8 +13,8 @@
  * output. Nothing else ever prints it; the row stores only its SHA-256.
  *
  * Usage:
- *   TENANT_ID=... NAME="para worker" tsx issue-customer-key.mts
- *   NAME="para worker" GRANT_USD=25 tsx issue-customer-key.mts   # makes a tenant
+ *   TENANT_ID=... NAME="background worker" tsx issue-customer-key.mts
+ *   NAME="background worker" GRANT_USD=25 tsx issue-customer-key.mts   # makes a tenant
  *
  * Env: DATABASE_URL. Optional TENANT_ID (reuse), GRANT_USD (top up to at least
  * this balance), DRY_RUN=1.

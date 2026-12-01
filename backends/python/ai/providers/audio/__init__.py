@@ -1,4 +1,4 @@
-"""Speech synthesis seat (PARA `para.generate`, audio mode).
+"""Speech synthesis seat (DashScope Qwen3-TTS).
 
 DashScope Qwen3-TTS-Flash (`qwen3-tts-flash`), non-streaming HTTP. Docs: Bailian
 "非实时语音合成(Qwen-TTS)API参考"

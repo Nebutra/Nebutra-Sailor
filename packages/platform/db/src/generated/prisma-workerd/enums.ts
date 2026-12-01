@@ -59,26 +59,6 @@ export const IntegrationType = {
 export type IntegrationType = (typeof IntegrationType)[keyof typeof IntegrationType]
 
 
-export const SleptonsTier = {
-  V0: 'V0',
-  V1: 'V1',
-  V2: 'V2',
-  V_INFINITY: 'V_INFINITY'
-} as const
-
-export type SleptonsTier = (typeof SleptonsTier)[keyof typeof SleptonsTier]
-
-
-export const ProductStage = {
-  IDEA: 'IDEA',
-  BUILDING: 'BUILDING',
-  LAUNCHED: 'LAUNCHED',
-  SCALING: 'SCALING'
-} as const
-
-export type ProductStage = (typeof ProductStage)[keyof typeof ProductStage]
-
-
 export const AccessInviteScope = {
   PLATFORM: 'PLATFORM',
   TENANT: 'TENANT'
@@ -326,59 +306,6 @@ export const WorkflowRunStatus = {
 export type WorkflowRunStatus = (typeof WorkflowRunStatus)[keyof typeof WorkflowRunStatus]
 
 
-export const ParaAssetType = {
-  IMAGE: 'IMAGE',
-  VIDEO: 'VIDEO',
-  AUDIO: 'AUDIO'
-} as const
-
-export type ParaAssetType = (typeof ParaAssetType)[keyof typeof ParaAssetType]
-
-
-export const ParaAssetOrigin = {
-  UPLOAD: 'UPLOAD',
-  GENERATED: 'GENERATED'
-} as const
-
-export type ParaAssetOrigin = (typeof ParaAssetOrigin)[keyof typeof ParaAssetOrigin]
-
-
-export const ParaAssetScope = {
-  ACCOUNT: 'ACCOUNT',
-  TEAM: 'TEAM'
-} as const
-
-export type ParaAssetScope = (typeof ParaAssetScope)[keyof typeof ParaAssetScope]
-
-
-export const ParaAutonomy = {
-  ASK: 'ASK',
-  ACT: 'ACT'
-} as const
-
-export type ParaAutonomy = (typeof ParaAutonomy)[keyof typeof ParaAutonomy]
-
-
-export const ParaRunStatus = {
-  QUEUED: 'QUEUED',
-  RUNNING: 'RUNNING',
-  AWAITING_APPROVAL: 'AWAITING_APPROVAL',
-  COMPLETED: 'COMPLETED',
-  FAILED: 'FAILED'
-} as const
-
-export type ParaRunStatus = (typeof ParaRunStatus)[keyof typeof ParaRunStatus]
-
-
-export const ParaApprovalStatus = {
-  PENDING: 'PENDING',
-  APPROVED: 'APPROVED',
-  DENIED: 'DENIED'
-} as const
-
-export type ParaApprovalStatus = (typeof ParaApprovalStatus)[keyof typeof ParaApprovalStatus]
-
-
 export const AIProvider = {
   OPENAI: 'OPENAI',
   ANTHROPIC: 'ANTHROPIC',
@@ -571,15 +498,6 @@ export const LicenseType = {
 } as const
 
 export type LicenseType = (typeof LicenseType)[keyof typeof LicenseType]
-
-
-export const ResumeLang = {
-  ZH: 'ZH',
-  EN: 'EN',
-  MIX: 'MIX'
-} as const
-
-export type ResumeLang = (typeof ResumeLang)[keyof typeof ResumeLang]
 
 
 export const PlatformStaffRole = {

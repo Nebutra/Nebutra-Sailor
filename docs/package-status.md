@@ -26,7 +26,7 @@ and `productionReady: true`. Undeclared packages are classified as
 | --------- | ------- | ---------------- | -------------------------------------------------------- |
 | `core`    | Product, platform, and create-sailor infrastructure | Install, types, tests, and build must pass; compatibility is protected | Yes |
 | `runtime` | Agent / MCP / sandbox execution kernel | Real integration tests pass; runtime and failure behavior are documented | Yes |
-| `labs`    | Experimental apps and plays (forge, sleptons, cinema, …) | Usable; API may change; README must say experimental | No |
+| `labs`    | Experimental apps and plays (forge, cinema, …) | Usable; API may change; README must say experimental | No |
 
 Labs stay in `pnpm-workspace.yaml` so workspace imports keep resolving.
 `pnpm build` still builds the full workspace. The release graph is

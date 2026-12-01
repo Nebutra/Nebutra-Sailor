@@ -6,7 +6,7 @@ import { BillingError } from "../types";
 // =============================================================================
 // Memberships — a product's paid tier for a period
 // =============================================================================
-// ADR 2026-09-27 product wallets. Creative products such as Para sell a
+// ADR 2026-09-27 product wallets. Subscription products sell a
 // membership the way 剪映 and LibTV do: a tier for a period, which unlocks
 // features and grants credits every month; the credits die at the end of their
 // month. For now a period is bought outright (a 月卡 / 年卡); auto-renew comes

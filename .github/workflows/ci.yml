@@ -95,7 +95,6 @@ jobs:
               - 'e2e/**'
               - 'backends/gateway/**'
               - 'apps/landing/**'
-              - 'apps/sleptons/**'
               - 'apps/web/**'
               - 'package.json'
               - 'pnpm-lock.yaml'
@@ -165,7 +164,6 @@ jobs:
             "apps/design",
             "apps/admin",
             "apps/auth",
-            "apps/sleptons",
             "apps/studio",
             "backends/go",
             "backends/rust",
@@ -556,7 +554,7 @@ jobs:
           # Labs / sidecar apps are pulled in by token diffs and fail this job
           # on their own seams (Google fonts, brand:sync). They keep their
           # dedicated deploy workflows.
-          for app in apps/sailor-docs apps/storybook apps/studio apps/router apps/forge apps/design apps/sleptons; do
+          for app in apps/sailor-docs apps/storybook apps/studio apps/router apps/forge apps/design; do
             if [ -d "$app" ]; then
               filters+=(--filter="!./$app")
             fi
@@ -836,7 +834,7 @@ jobs:
           filters=(--filter="...[${TURBO_BASE_REF}]...")
           # Same labs sidecars as Build: token diffs pull them in, and several
           # have no test files (vitest exits 1) or Google-font / brand:sync seams.
-          for app in apps/sailor-docs apps/storybook apps/studio apps/router apps/forge apps/design apps/sleptons; do
+          for app in apps/sailor-docs apps/storybook apps/studio apps/router apps/forge apps/design; do
             if [ -d "$app" ]; then
               filters+=(--filter="!./$app")
             fi
@@ -1103,11 +1101,9 @@ jobs:
           PLAYWRIGHT_BASE_URL: "http://127.0.0.1:3100"
           APP_BASE_URL: "http://127.0.0.1:3101"
           API_BASE_URL: "http://127.0.0.1:3102"
-          SLEPTONS_BASE_URL: "http://127.0.0.1:3103"
           E2E_LANDING_PORT: "3100"
           E2E_WEB_PORT: "3101"
           E2E_API_PORT: "3102"
-          E2E_SLEPTONS_PORT: "3103"
           E2E_AUTH_SMOKE: "0"
 
       - name: Run E2E tests (shard ${{ matrix.shard }}/4)
@@ -1117,11 +1113,9 @@ jobs:
           PLAYWRIGHT_BASE_URL: "http://127.0.0.1:3100"
           APP_BASE_URL: "http://127.0.0.1:3101"
           API_BASE_URL: "http://127.0.0.1:3102"
-          SLEPTONS_BASE_URL: "http://127.0.0.1:3103"
           E2E_LANDING_PORT: "3100"
           E2E_WEB_PORT: "3101"
           E2E_API_PORT: "3102"
-          E2E_SLEPTONS_PORT: "3103"
           E2E_AUTH_SMOKE: "0"
           SKIP_ENV_VALIDATION: "true"
           AUTH_PROVIDER: "better-auth"

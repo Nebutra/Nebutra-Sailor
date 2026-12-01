@@ -1,7 +1,7 @@
 -- 01: Scaffold → License funnel
 -- ------------------------------------------------------------------
 -- Question: Of users who scaffold, how many complete the license
---           wizard, activate a CLI key, and land in Sleptons?
+--           wizard and activate a CLI key?
 -- Window:   Last 30 days (rolling)
 -- Source:   analytics_events (PostHog replay)
 -- Steps:
@@ -9,7 +9,6 @@
 --   2. license.wizard (action=started)
 --   3. license.wizard (action=submitted)
 --   4. license.cli   (action=activated)
---   5. sleptons      (action=profile_viewed)
 -- ------------------------------------------------------------------
 
 WITH step_events AS (
@@ -23,12 +22,11 @@ WITH step_events AS (
       WHEN event = 'license.wizard' AND properties->>'step' = 'started' THEN 2
       WHEN event = 'license.wizard' AND properties->>'step' = 'submitted' THEN 3
       WHEN event = 'license.cli' AND properties->>'action' = 'activated' THEN 4
-      WHEN event = 'sleptons' AND properties->>'action' = 'profile_viewed' THEN 5
       ELSE NULL
     END AS step
   FROM analytics_events
   WHERE timestamp >= NOW() - INTERVAL '30 days'
-    AND event IN ('scaffold.completed', 'license.wizard', 'license.cli', 'sleptons')
+    AND event IN ('scaffold.completed', 'license.wizard', 'license.cli')
 ),
 user_steps AS (
   SELECT
@@ -46,8 +44,6 @@ funnel AS (
   SELECT 3,             'license.wizard.submitted'              FROM user_steps WHERE max_step_reached >= 3
   UNION ALL
   SELECT 4,             'license.cli.activated'                 FROM user_steps WHERE max_step_reached >= 4
-  UNION ALL
-  SELECT 5,             'sleptons.first_action'                 FROM user_steps WHERE max_step_reached >= 5
 ),
 counted AS (
   SELECT

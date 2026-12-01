@@ -160,16 +160,10 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ hasLicense: false, tier: null });
     }
 
-    const [license, sleptonsProfile] = await Promise.all([
-      prisma.license.findFirst({
-        where: { userId, isActive: true },
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.sleptonsaMemberProfile.findUnique({
-        where: { user_id: userId },
-        select: { member_number: true },
-      }),
-    ]);
+    const license = await prisma.license.findFirst({
+      where: { userId, isActive: true },
+      orderBy: { createdAt: "desc" },
+    });
 
     if (!license) {
       return NextResponse.json({ hasLicense: false, tier: null });
@@ -183,7 +177,6 @@ export async function GET(req: NextRequest) {
       type: license.type,
       licenseKey: license.licenseKey,
       expiresAt: license.expiresAt,
-      memberNumber: sleptonsProfile?.member_number ?? null,
     });
   } catch (error) {
     logger.error("[GET /api/license]", error);

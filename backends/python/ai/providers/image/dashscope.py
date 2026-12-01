@@ -24,7 +24,7 @@ DEFAULT_BASE_URL = "https://dashscope.aliyuncs.com"
 DEFAULT_T2I_MODEL = "qwen-image-2.0"
 DEFAULT_EDIT_MODEL = "qwen-image-edit-plus"
 
-# PARA aspect → DashScope size. Qwen-Image accepts width*height strings.
+# Aspect → DashScope size. Qwen-Image accepts width*height strings.
 SIZE_BY_ASPECT: dict[str, str] = {
     "16:9": "1664*928",
     "9:16": "928*1664",

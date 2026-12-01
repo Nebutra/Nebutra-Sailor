@@ -3,7 +3,7 @@
 // CI guard: an interactive control in a product app comes from the design system,
 // not from a raw <button> restyled at the call site.
 //
-// Why this exists: apps/para carried 42 raw <button> elements against 6 Button
+// Why this exists: an audited app carried 42 raw <button> elements against 6 Button
 // imports, and had zero uses of Card, Badge, Skeleton, Tooltip or Field. Nobody
 // decided to stop reusing the library — the "check for an existing component"
 // step was a habit rather than a gate, so it was skipped one file at a time. This

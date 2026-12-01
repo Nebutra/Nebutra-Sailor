@@ -54,7 +54,6 @@ const VALID_APPS = [
   "router",
   "sailor-docs",
   "studio",
-  "sleptons",
 ];
 
 /**

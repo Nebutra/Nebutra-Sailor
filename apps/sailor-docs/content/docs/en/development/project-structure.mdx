@@ -14,7 +14,7 @@ nebutra-sailor/
 ├── packages/            Shared TypeScript libraries — categorized by domain
 ├── infra/               iac/ + runtime/ + data/ + ops/  (Wave 2.2)
 ├── workflows/           inngest/ + pusher/        (Wave 2.3)
-├── e2e/                 smoke/ + golden/ + sleptons/     (Wave 2.1)
+├── e2e/                 smoke/ + golden/ + visual/       (Wave 2.1)
 ├── tests/               architecture/ + load/            (vitest + k6)
 ├── docs/                Internal architecture ADRs (source repo only)
 ├── scripts/             Repo-level utility scripts
@@ -38,8 +38,7 @@ nebutra-sailor/
 | `apps/studio` | Sanity Studio v4 | CMS — content management |
 | `apps/idp` | Next.js | Self-hosted identity provider |
 | `apps/mail-preview` | Next.js | React Email template preview |
-| `apps/forge`, `apps/kcq`, `apps/kcq-docs`, `apps/para`, `apps/router` | — | Distinct Nebutra products, each documented under its own section |
-| `apps/sleptons` | — | Auxiliary product surface |
+| `apps/forge`, `apps/kcq`, `apps/kcq-docs`, `apps/router` | — | Distinct Nebutra products, each documented under its own section |
 
 ## `backends/` — non-UI services
 
@@ -109,10 +108,8 @@ workflows/
 e2e/
 ├── smoke/               Critical-path smoke tests
 ├── golden/              Golden-path visual regressions
-├── sleptons/            Sleptons product flows
 ├── playwright.config.ts
-├── playwright.golden.config.ts
-└── playwright.sleptons.config.ts
+└── playwright.golden.config.ts
 
 tests/
 ├── architecture/        Architecture conformance tests (vitest)

@@ -65,7 +65,6 @@ export async function SiteFooter({ lang }: { lang?: string }) {
       k: t("more"),
       links: [
         ...MORE_PRODUCTS.map((p) => ({ label: p.name, href: p.href })),
-        { label: "Sleptons", href: ROUTES.sleptons },
         { label: t("whatWeAreBuilding"), href: ROUTES.building },
         { label: t("openPlatform"), href: "/open" },
         { label: t("designSystem"), href: getBrandOrigin("design") },

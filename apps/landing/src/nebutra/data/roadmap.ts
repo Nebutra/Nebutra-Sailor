@@ -45,13 +45,12 @@ export const DIRECTION_ESSAY = "/blog/why-we-build-nebutra";
 export const NINE_LAYERS_ESSAY = "/blog/founder-top-design-nine-layers";
 
 /**
- * Two essays publish their Chinese edition under a slug of its own; the rest
+ * Essays that publish their Chinese edition under a slug of its own; the rest
  * serve both languages from one slug. A Chinese reader is sent to the Chinese
  * edition directly.
  */
 const ZH_EDITION: Readonly<Record<string, string>> = {
   [DIRECTION_ESSAY]: "/blog/why-we-build-nebutra-zh",
-  "/blog/sleptons-project": "/blog/sleptons-project-zh",
 };
 
 export const essayHref = (href: string, zh: boolean) => (zh ? (ZH_EDITION[href] ?? href) : href);
@@ -90,7 +89,6 @@ export const BETS = [
   { id: "template", horizon: "now", serves: "l1" },
   { id: "wallet", horizon: "now", serves: "l2" },
   { id: "ecosystem", horizon: "later", serves: "l2" },
-  { id: "teams", horizon: "later", serves: "l6", href: "/blog/sleptons-project" },
 ] as const satisfies readonly Bet[];
 
 export type BetId = (typeof BETS)[number]["id"];

@@ -394,7 +394,6 @@
       "backends/gateway/src/routes/webhooks/clerk.ts",
       "backends/gateway/src/routes/webhooks/stripe.ts",
       "packages/ai/agent-runtime/src/adapters/prisma-rollout.ts",
-      "packages/commerce/license/src/handlers/on-license-issued.ts",
       "packages/commerce/license/src/issue-license.ts",
       "packages/commerce/license/src/validate-license.ts",
       "packages/iam/audit/src/index.ts",
@@ -917,10 +916,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/navbar/MobileDrawer.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/sleptons/src/features/resume/render/ResumeDocument.tsx",
         "count": 4
       },
       {
@@ -1577,10 +1572,6 @@
         "count": 2
       },
       {
-        "file": "apps/sleptons/src/features/resume/editor/ResumeEditor.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/web/src/app/(app)/settings/api-keys/CreateApiKeyForm.tsx",
         "count": 2
       },
@@ -1717,15 +1708,7 @@
         "count": 1
       },
       {
-        "file": "apps/para/src/components/shell/profile-button.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/router/src/components/console-shell.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/sleptons/src/features/resume/editor/FieldControl.tsx",
         "count": 1
       },
       {
@@ -2422,14 +2405,6 @@
         "count": 1
       },
       {
-        "file": "apps/para/src/components/shell/credits-chip.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/para/src/components/shell/workspace-page.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/web/src/app/(app)/cofounder/page.tsx",
         "count": 1
       },
@@ -2482,10 +2457,6 @@
         "count": 1
       },
       {
-        "file": "apps/para/src/components/canvas/add-node-menu.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/web/src/components/account/avatar-upload-form.tsx",
         "count": 1
       },
@@ -2535,10 +2506,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/blog-share-actions.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/para/src/components/home/launch-hero.tsx",
         "count": 2
       },
       {
@@ -2599,22 +2566,6 @@
       },
       {
         "file": "apps/landing/src/nebutra/home/sailor-cli.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/para/src/components/canvas/node-config.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/para/src/components/canvas/para-node.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/para/src/components/home/agent-composer.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/para/src/components/shell/app-sidebar.tsx",
         "count": 1
       },
       {
@@ -2875,38 +2826,6 @@
         "count": 1
       },
       {
-        "file": "apps/para/src/components/home/asset-gallery.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/para/src/components/home/launch-hero.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/para/src/components/home/project-card.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/para/src/components/home/projects-list.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/para/src/components/home/recent-projects.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/para/src/components/overlays/agent-panel.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/para/src/components/shell/app-sidebar.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/para/src/styles/shell.css",
-        "count": 2
-      },
-      {
         "file": "apps/sailor-docs/src/components/feedback/client.tsx",
         "count": 2
       },
@@ -2993,10 +2912,6 @@
       },
       {
         "file": "apps/landing/src/nebutra/home/sailor-cli.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/para/src/lib/auth-urls.ts",
         "count": 1
       },
       {
@@ -3108,9 +3023,6 @@
       "apps/landing/src/app/[lang]/(marketing)/playbook/page.tsx": 2,
       "apps/landing/src/app/[lang]/(marketing)/showcase/page.tsx": 2,
       "apps/landing/src/components/landing/HeroInstallPill.tsx": 1,
-      "apps/para/src/components/canvas/media-node.tsx": 1,
-      "apps/para/src/components/canvas/storyboard-view.tsx": 1,
-      "apps/para/src/components/shell/command-menu.tsx": 1,
       "apps/web/src/app/(app)/admin/page.tsx": 2,
       "apps/web/src/app/(app)/cofounder/page.tsx": 2,
       "apps/web/src/app/(app)/integrations/page.tsx": 3,

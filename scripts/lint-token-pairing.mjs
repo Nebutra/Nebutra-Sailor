@@ -5,7 +5,7 @@
  * `bg-primary text-white` reads correctly only while --primary happens to be a
  * dark colour. When the House primary became ink (near-white in dark mode) and
  * whenever a Brand Package retunes a role, every literal foreground on a token
- * fill goes invisible — the sign-in button and PARA's Generate chip both did.
+ * fill goes invisible — the sign-in button and primary action chips both did.
  * Use the fill's `-foreground` token instead (bg-primary → text-primary-foreground).
  *
  * Scans className strings in apps/** and packages/** for a token fill and a

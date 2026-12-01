@@ -5,7 +5,7 @@ import { type SectionId, sectionOf } from "@/site-map";
  * Where each section of the Nebutra site lives: its site-map path.
  */
 export const SECTION_PATH = Object.fromEntries(
-  (["home", "journal", "sailor", "sleptons", "building", "company"] as const).map((id) => [
+  (["home", "journal", "sailor", "building", "company"] as const).map((id) => [
     id,
     sectionOf(id).path,
   ]),

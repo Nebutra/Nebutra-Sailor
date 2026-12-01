@@ -16,11 +16,10 @@ mature and least copyable thing Nebutra has.
 - **Sailor** is the platform, usable today. The old landing's home tells Sailor's
   story, so its sections become the Sailor page. The template keeps that same
   content as its own home.
-- **Sleptons** is the ecosystem where people, ideas, needs and capital meet.
-  **Ideas**, the UGC of ideas and needs, belongs here. It is not the essays.
-- **Building** covers Nebutra OS and the products grown on the platform. They are
-  listed plainly, not shown off as a portfolio. They are early, and the site
-  does not pretend otherwise by staging them as wins.
+- **Building** covers Nebutra OS, Ideas (the open board of ideas and needs),
+  and the products grown on the platform. Products are listed plainly, not
+  shown off as a portfolio. They are early, and the site does not pretend
+  otherwise by staging them as wins.
 - **Company** covers who we are, how we work, contact and legal.
 
 References:

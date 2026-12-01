@@ -6,7 +6,7 @@ Read it in full before writing any code.
 > **Current phase:** product intelligence. Canonical contract:
 > [docs/architecture/2026-09-08-product-intelligence-phase.md](docs/architecture/2026-09-08-product-intelligence-phase.md).
 > Closure is rescinded; its repo-trust rules carry over (one canonical implementation
-> per domain, honesty layers, full done-chain). PARA UI decisions are Exploration until
+> per domain, honesty layers, full done-chain). Product UI decisions stay Exploration until
 > the cartography gate in `research/` is met. Docs naming: [docs/CONVENTIONS.md](docs/CONVENTIONS.md).
 
 ---
@@ -49,7 +49,7 @@ apps/                  # User-facing apps (Next.js / Hono)
   storybook/           # Component library documentation (Storybook 8.x)
   studio/              # Sanity Studio v4 — content management
   sailor-docs/         # Public product docs (Fumadocs)
-  sleptons/  idp/  mail-preview/
+  idp/  mail-preview/
 
 backends/              # No-UI backends (split by language à la vercel/vercel)
   gateway/             # TypeScript / Hono — BFF, auth, tenancy, rate-limit, routing — DEFAULT for new backend work
@@ -107,7 +107,7 @@ packages/              # Shared TypeScript libraries — categorized layout: <ca
 ops/                   # nebutra/ — Nebutra-instance-only config; stripped from the template (TEMPLATE.md)
 infra/                 # iac/ + runtime/ + data/ + ops/  (W2.2)
 workflows/             # inngest/ + pusher/  (W2.3)
-e2e/                   # smoke/ + golden/ + design/ + sleptons/ + 5 playwright configs  (W2.1)
+e2e/                   # smoke/ + golden/ + design/ + 4 playwright configs  (W2.1)
 tests/                 # architecture/ + load/  (vitest + k6)
 ```
 

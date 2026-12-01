@@ -1,7 +1,6 @@
 # Self-Hosted Analytics Stack
 
-PostHog CE + Umami + Metabase, wired to a shared Postgres instance. Follows the ADR
-`docs/architecture/2026-04-18-license-sleptons-cli-closed-loop.md` §10 Q1 decision — no
+PostHog CE + Umami + Metabase, wired to a shared Postgres instance — no
 paid SaaS, no Vercel/GA dependencies, CN-friendly (ad-blocker immune where possible).
 
 ## Services

@@ -81,8 +81,9 @@ describe("ProductAnalyticsClient", () => {
   });
 
   it("track sends correct PostHog API payload structure", async () => {
-    await client.track("sleptons", {
-      action: "profile_viewed",
+    await client.track("docs.search_query", {
+      query: "rbac",
+      result_count: 3,
       userId: "user_123",
     });
     const [url, options] = mockFetch.mock.calls[0];
@@ -90,10 +91,10 @@ describe("ProductAnalyticsClient", () => {
     const body = JSON.parse(options.body);
     expect(body).toMatchObject({
       api_key: "phc_test",
-      event: "sleptons",
+      event: "docs.search_query",
       distinct_id: "user_123",
     });
-    expect(body.properties).toMatchObject({ action: "profile_viewed" });
+    expect(body.properties).toMatchObject({ query: "rbac", result_count: 3 });
     expect(body.timestamp).toBeDefined();
   });
 

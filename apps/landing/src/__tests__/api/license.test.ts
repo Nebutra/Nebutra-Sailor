@@ -24,7 +24,6 @@ vi.mock("@/lib/auth", () => ({
 const mockPrisma = {
   communityProfile: { upsert: vi.fn().mockResolvedValue({}) },
   license: { findFirst: vi.fn().mockResolvedValue(null) },
-  sleptonsaMemberProfile: { findUnique: vi.fn().mockResolvedValue(null) },
 };
 vi.mock("@nebutra/db", () => ({
   getSystemDb: () => mockPrisma,

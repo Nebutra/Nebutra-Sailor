@@ -4,7 +4,7 @@ Prompt + optional first-frame reference in, one hosted video URL out. Every vide
 vendor we use is asynchronous, so an adapter owns its submit → poll loop, reports
 progress through a callback and gives up after a bounded total wait. Adapters raise
 VideoGenerationError with a machine-readable `code`; the task envelope turns it into a
-terminal error payload (fal-shaped `error_type`, docs/product-intelligence/jobs.md).
+terminal error payload.
 
 Which models exist, what each one accepts and which vendor serves it lives in
 registry.py; adapters only speak their vendor's wire protocol.
@@ -24,7 +24,7 @@ ProgressFn = Callable[[int], Awaitable[None]]
 
 @dataclass(frozen=True)
 class VideoModelSpec:
-    """One PARA video model: what it accepts and which vendor model serves it.
+    """One video model: what it accepts and which vendor model serves it.
 
     Lives in the contract rather than the registry so adapters can type against it
     without importing the registry that imports them (py/unsafe-cyclic-import).
@@ -46,7 +46,7 @@ class VideoModelSpec:
     i2v_model: str = ""
     text_to_video: bool = True
     image_to_video: bool = True
-    # Vendor's own name for a PARA resolution tier, when it differs.
+    # Vendor's own name for a resolution tier, when it differs.
     resolution_names: tuple[tuple[str, str], ...] = ()
 
     def vendor_resolution(self, tier: str) -> str:
@@ -72,7 +72,7 @@ DEFAULT_POLL_INTERVAL_SECONDS = 10.0
 
 
 def max_wait_seconds() -> float:
-    raw = os.environ.get("PARA_VIDEO_MAX_WAIT_SECONDS")
+    raw = os.environ.get("VIDEO_MAX_WAIT_SECONDS")
     try:
         return float(raw) if raw else float(DEFAULT_MAX_WAIT_SECONDS)
     except ValueError:
@@ -92,7 +92,7 @@ class VideoGenerationRequest:
 
     prompt: str
     aspect: str = "16:9"
-    # PARA resolution tier: "480P" | "720P" | "1080P".
+    # Resolution tier: "480P" | "720P" | "1080P".
     resolution: str = "720P"
     duration_seconds: int = 5
     negative_prompt: str | None = None

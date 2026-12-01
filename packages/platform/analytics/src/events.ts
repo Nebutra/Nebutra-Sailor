@@ -54,13 +54,6 @@ export const LicenseCliEvent = BaseEventProps.extend({
   error_code: z.string().optional(),
 });
 
-export const SleptonsEvent = BaseEventProps.extend({
-  action: z.enum(["profile_viewed", "showcase_posted", "ideas_voted", "connection_made"]),
-  target_user_id: z.string().optional(),
-  showcase_id: z.string().optional(),
-  idea_id: z.string().optional(),
-});
-
 export const DocsSearchEvent = BaseEventProps.extend({
   query: z.string(),
   result_count: z.number(),
@@ -113,7 +106,6 @@ export type EventName =
   | "scaffold.completed"
   | "license.wizard"
   | "license.cli"
-  | "sleptons"
   | "docs.search_query"
   | "checkout"
   | "deployment.verified"
@@ -123,7 +115,6 @@ export const EVENT_SCHEMAS = {
   "scaffold.completed": ScaffoldCompletedEvent,
   "license.wizard": LicenseWizardEvent,
   "license.cli": LicenseCliEvent,
-  sleptons: SleptonsEvent,
   "docs.search_query": DocsSearchEvent,
   checkout: CheckoutEvent,
   "deployment.verified": DeploymentVerifiedEvent,
@@ -134,7 +125,6 @@ export const EVENT_SCHEMAS = {
 export type ScaffoldCompletedPayload = z.infer<typeof ScaffoldCompletedEvent>;
 export type LicenseWizardPayload = z.infer<typeof LicenseWizardEvent>;
 export type LicenseCliPayload = z.infer<typeof LicenseCliEvent>;
-export type SleptonsPayload = z.infer<typeof SleptonsEvent>;
 export type DocsSearchPayload = z.infer<typeof DocsSearchEvent>;
 export type CheckoutPayload = z.infer<typeof CheckoutEvent>;
 export type DeploymentVerifiedPayload = z.infer<typeof DeploymentVerifiedEvent>;

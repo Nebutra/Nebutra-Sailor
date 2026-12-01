@@ -36,12 +36,6 @@ BEGIN
     ('public', 'tenant_provider_keys', 'tenant_provider_keys_rls'),
     ('public', 'automations', 'automations_rls'),
     ('public', 'automation_runs', 'automation_runs_rls'),
-    ('public', 'para_projects', 'para_projects_rls'),
-    ('public', 'para_workspaces', 'para_workspaces_rls'),
-    ('public', 'para_assets', 'para_assets_rls'),
-    ('public', 'para_threads', 'para_threads_rls'),
-    ('public', 'para_runs', 'para_runs_rls'),
-    ('public', 'para_approvals', 'para_approvals_rls'),
     ('public', 'workflow_definitions', 'workflow_definitions_rls'),
     ('public', 'workflow_runs', 'workflow_runs_rls'),
     ('public', 'model_configs', 'model_configs_rls'),
@@ -99,10 +93,6 @@ BEGIN
     ('public', 'auth_verifications', 'auth_verifications_rls'),
     ('public', 'community_profiles', 'community_profiles_rls'),
     ('public', 'licenses', 'licenses_rls'),
-    ('public', 'sleptons_member_profiles', 'sleptons_member_profiles_rls'),
-    ('public', 'sleptons_products', 'sleptons_products_rls'),
-    ('public', 'sleptons_upvotes', 'sleptons_upvotes_rls'),
-    ('public', 'sleptons_connections', 'sleptons_connections_rls'),
     ('public', 'auth_device_codes', 'auth_device_codes_rls'),
     ('public', 'atelier_canvas', 'atelier_canvas_rls'),
     ('public', 'agent_rollout_lines', 'agent_rollout_lines_rls')
@@ -213,36 +203,6 @@ CREATE POLICY "automations_rls" ON "public"."automations" FOR ALL USING ("tenant
 ALTER TABLE "public"."automation_runs" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "automation_runs_rls" ON "public"."automation_runs";
 CREATE POLICY "automation_runs_rls" ON "public"."automation_runs" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- ParaProject
-ALTER TABLE "public"."para_projects" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "para_projects_rls" ON "public"."para_projects";
-CREATE POLICY "para_projects_rls" ON "public"."para_projects" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- ParaWorkspace
-ALTER TABLE "public"."para_workspaces" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "para_workspaces_rls" ON "public"."para_workspaces";
-CREATE POLICY "para_workspaces_rls" ON "public"."para_workspaces" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- ParaAsset
-ALTER TABLE "public"."para_assets" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "para_assets_rls" ON "public"."para_assets";
-CREATE POLICY "para_assets_rls" ON "public"."para_assets" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- ParaThread
-ALTER TABLE "public"."para_threads" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "para_threads_rls" ON "public"."para_threads";
-CREATE POLICY "para_threads_rls" ON "public"."para_threads" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- ParaRun
-ALTER TABLE "public"."para_runs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "para_runs_rls" ON "public"."para_runs";
-CREATE POLICY "para_runs_rls" ON "public"."para_runs" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- ParaApproval
-ALTER TABLE "public"."para_approvals" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "para_approvals_rls" ON "public"."para_approvals";
-CREATE POLICY "para_approvals_rls" ON "public"."para_approvals" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
 
 -- WorkflowDefinition
 ALTER TABLE "public"."workflow_definitions" ENABLE ROW LEVEL SECURITY;
@@ -552,29 +512,6 @@ CREATE POLICY "community_profiles_rls" ON "public"."community_profiles" FOR ALL 
 ALTER TABLE "public"."licenses" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "licenses_rls" ON "public"."licenses";
 CREATE POLICY "licenses_rls" ON "public"."licenses" FOR ALL USING ("stripe_customer_id" IN (SELECT "stripe_id" FROM "public"."stripe_customers" WHERE "tenant_id" = public.current_tenant_id())) WITH CHECK ("stripe_customer_id" IN (SELECT "stripe_id" FROM "public"."stripe_customers" WHERE "tenant_id" = public.current_tenant_id()));
-
--- SleptonsaMemberProfile
-ALTER TABLE "public"."sleptons_member_profiles" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "sleptons_member_profiles_rls" ON "public"."sleptons_member_profiles";
-CREATE POLICY "sleptons_member_profiles_rls" ON "public"."sleptons_member_profiles" FOR ALL USING (true) WITH CHECK (true);
-
--- SleptonsProduct
-ALTER TABLE "public"."sleptons_products" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "sleptons_products_rls" ON "public"."sleptons_products";
-CREATE POLICY "sleptons_products_rls" ON "public"."sleptons_products" FOR ALL USING (true) WITH CHECK (true);
-
--- SleptonsUpvote
-ALTER TABLE "public"."sleptons_upvotes" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "sleptons_upvotes_rls" ON "public"."sleptons_upvotes";
-CREATE POLICY "sleptons_upvotes_rls" ON "public"."sleptons_upvotes" FOR ALL USING (true) WITH CHECK (true);
-
--- SleptonsConnection
-ALTER TABLE "public"."sleptons_connections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "sleptons_connections_rls" ON "public"."sleptons_connections";
-CREATE POLICY "sleptons_connections_rls" ON "public"."sleptons_connections" FOR ALL USING (true) WITH CHECK (true);
-
--- SleptonsResume
-ALTER TABLE "public"."sleptons_resumes" DISABLE ROW LEVEL SECURITY;
 
 -- BAOrganization
 ALTER TABLE "better_auth"."organization" DISABLE ROW LEVEL SECURITY;

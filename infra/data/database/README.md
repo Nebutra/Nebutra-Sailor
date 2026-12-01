@@ -116,7 +116,6 @@ Two ways in, decided by where the code runs:
 |---|---|---|
 | `apps/web` | **PlanetScale** (`packages/platform/db` schema) | `@nebutra/db` (Prisma, `getTenantDb`/`getSystemDb`) |
 | `apps/auth` | **PlanetScale** | Hyperdrive binding in `wrangler.edge.jsonc`; falls back to `DATABASE_URL` when the binding is absent |
-| `apps/sleptons` | **PlanetScale** (shared platform schema) | `@nebutra/db` `getSystemDb`; tables `sleptons_*` live IN the platform schema — no own schema |
 | `apps/idp`, `apps/landing`, `backends/python/ai` | **PlanetScale** | `@nebutra/db` / asyncpg; `DATABASE_URL` injected by the deploy env |
 | `backends/gateway` | **none** | The deployed entry is `wrangler.edge.toml`, which carries no Hyperdrive binding on purpose: it forwards every authenticated decision to the origin so it holds nothing worth stealing. `wrangler.toml` documents the full gateway and is not deployed |
 
@@ -125,7 +124,7 @@ If that role is unset or wrong the SET fails and the query runs as whatever the
 connection is, which is the one thing tenant isolation cannot afford to get
 wrong.
 
-Never point a platform app at Neon — `apps/sleptons` drifted that way once (it shared the Neon `apps/web` later migrated off) and was repointed 2026-06-06. Each app's `.env.example` documents its intended provider.
+Never point a platform app at Neon — every platform app runs against PlanetScale. Each app's `.env.example` documents its intended provider.
 
 `.github/workflows/ops-db-inventory.yml` answers "where is this app's database
 actually pointing" against the live boxes, which is the only answer this file

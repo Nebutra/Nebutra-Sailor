@@ -62,26 +62,6 @@ describe("Nebutra offer catalog", () => {
     expect(topup?.customAmount?.USD?.min).toBe(5);
   });
 
-  it("sells Para as memberships plus credit packs, like 剪映 and LibTV", () => {
-    for (const product of ["para"]) {
-      const mine = offers.filter((o) => o.product === product);
-      const memberships = mine.filter((o) => o.fulfillment.type === "membership");
-      const packs = mine.filter((o) => o.fulfillment.type === "credits");
-      expect(memberships.length, product).toBeGreaterThan(0);
-      expect(packs.length, product).toBeGreaterThan(0);
-      for (const m of memberships) {
-        const { tier, days, monthlyCredits } = m.fulfillment.params as Record<string, unknown>;
-        expect(typeof tier, m.id).toBe("string");
-        expect([30, 365], m.id).toContain(days);
-        expect(monthlyCredits, m.id).toSatisfy(
-          (n: unknown) => Number.isInteger(n) && (n as number) > 0,
-        );
-      }
-      // Purchased credits last two years at 剪映, CapCut and 即梦.
-      for (const p of packs) expect(p.fulfillment.params.expiresInDays, p.id).toBe(730);
-    }
-  });
-
   it("prices every fixed offer in both currencies, so neither rail is left out", () => {
     for (const offer of offers.filter((o) => o.prices)) {
       expect(Object.keys(offer.prices ?? {}).sort(), offer.id).toEqual(["CNY", "USD"]);
@@ -89,11 +69,10 @@ describe("Nebutra offer catalog", () => {
   });
 
   it("bills each product to the account its benchmark does", () => {
-    // Para is a team workspace. A Router key and KCQ's managed AI belong to
-    // whichever account is active (the workspace the caller names).
+    // A Router key and KCQ's managed AI belong to whichever account is active
+    // (the workspace the caller names).
     const expected: Record<string, string> = {
       kcq: "workspace",
-      para: "organization",
       router: "workspace",
     };
     for (const offer of offers) {

@@ -9,10 +9,6 @@
 > `src/providers/better-auth.ts`. `create-sailor` has no `--auth` flag — the
 > scaffold ships Better Auth only; runtime behavior is controlled via
 > `AUTH_PROVIDER` / `NEXT_PUBLIC_AUTH_PROVIDER`.
->
-> `apps/sleptons` is a documented exception: it is Nebutra's own product,
-> stripped from the template, and keeps a direct `@clerk/nextjs` integration
-> that does not go through this package.
 
 ## Installation
 
@@ -103,7 +99,3 @@ end-to-end support (product returns `501 AUTH_CAPABILITY_UNSUPPORTED`).
 | Provider | Required Environment Variables |
 |----------|-------------------------------|
 | Better Auth | Database connection (via `@nebutra/db`) |
-
-`apps/sleptons`'s direct Clerk integration configures itself independently
-(`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`) and is out of scope
-for this package.

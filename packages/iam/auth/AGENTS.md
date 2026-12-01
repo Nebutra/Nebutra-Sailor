@@ -16,10 +16,6 @@ deleted, not demoted. `AuthProviderId` is `"better-auth" | "dev"`
 `better-auth` directly outside allowlisted adapter paths (architecture test +
 allowlist for known exceptions).
 
-`apps/sleptons` is the one exception, and it does not go through this
-package: it is Nebutra's own product, stripped from the template, and keeps a
-direct `@clerk/nextjs` integration on purpose.
-
 Two capability layers must both pass before UI exposes a feature:
 
 1. **Declared matrix** — `src/provider-matrix.ts` (`AUTH_PROVIDER_MATRIX`, tiers)
@@ -66,8 +62,8 @@ implements it end-to-end — no half-cookie product path.
 - Better Auth is the only production adapter this package implements (plus
   `dev` for local synthetic sessions). Do not reintroduce a Clerk, NextAuth, or
   Supabase adapter here — that surface was deleted per ADR 2026-09-24. A
-  consumer that genuinely needs a different provider (e.g. `apps/sleptons`'s
-  direct Clerk integration) integrates it directly, outside this package.
+  consumer that genuinely needs a different provider integrates it directly,
+  outside this package.
 - Keep React normalization inside `src/react/`. Hooks and UI components should
   consume the shared auth context, not reach into provider modules directly.
   Provider-specific React wrappers belong under `src/react/providers/`.

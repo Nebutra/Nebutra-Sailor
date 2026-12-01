@@ -1,18 +1,14 @@
-"""PARA's video model registry — model-democratic, keyed by PARA model id.
+"""Video model registry — model-democratic, keyed by canonical model id.
 
-Callers pick a PARA id ("wan-2.7", "seedance-2.5") or "Auto"; the registry decides which
+Callers pick a model id ("wan-2.7", "seedance-2.5") or "Auto"; the registry decides which
 vendor adapter runs it and with which vendor model id. Adding a vendor is one adapter in
 factory.py plus pointing entries here at it — callers never change.
 
 Two kinds of entry:
 - `available`: an adapter exists. Live only when its vendor key is in the env — keys
   decide what is live. Available-but-keyless models are not listed at all.
-- `planned`: shown in the model list as coming soon (live=false) so the canvas can say
-  so, never runnable. No adapter, no price. The gateway refuses them before charging.
-
-Capabilities mirror the price table in packages/commerce/billing/src/prices/index.ts
-(`PARA_VIDEO_MODELS`): the gateway charges from that table, the origin generates from
-this one, and tests/test_para_video.py fails when they disagree. Change them together.
+- `planned`: shown in the model list as coming soon (live=false), never runnable. No
+  adapter, no price.
 
 Wan 2.7 (available, DashScope): Bailian docs "万相2.7-文生视频/图生视频API参考",
 read 2026-09-28 — see dashscope.py. t2v resolution 720P|1080P, ratio
@@ -115,9 +111,7 @@ MODELS: tuple[VideoModelSpec, ...] = (
 )
 
 # "Auto" = the first live model in this order. Only Wan can be live today, so Auto is
-# Wan; the others slot in ahead of it as their adapters land. Keep in step with
-# PARA_VIDEO_AUTO_ORDER in @nebutra/billing/prices (the gateway resolves Auto there
-# before charging).
+# Wan; the others slot in ahead of it as their adapters land.
 AUTO_PREFERENCE: tuple[str, ...] = (
     "seedance-2.5",
     "kling-3",

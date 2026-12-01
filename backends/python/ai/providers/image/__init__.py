@@ -1,4 +1,4 @@
-"""Provider-switchable image generation seat (PARA `para.generate`, image mode)."""
+"""Provider-switchable image generation seat."""
 
 from providers.image.base import (
     ImageGenerationError,

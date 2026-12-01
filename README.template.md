@@ -131,8 +131,7 @@ Sailor ships **one provider per domain** ([ADR 2026-09-24](docs/architecture/202
 │   ├── sailor-docs/       # Public product docs (nebutra.com/docs)
 │   ├── idp/               # Identity provider service (OAuth 2.0 / OIDC)
 │   ├── storybook/         # Component playground
-│   ├── mail-preview/      # Email template preview
-│   ├── sleptons/          # Sleptons companion app
+│   └── mail-preview/      # Email template preview
 ├── packages/                  # Shared TS libraries (categorized in W3b)
 │   ├── ai/                # 42 pkgs — e.g. agents, agent-runtime, ai-providers, startup-os, knowledge-rag, mcp
 │   ├── commerce/          # 9 pkgs — e.g. billing, metering, contracts, license, access-gate, waitlist
@@ -155,7 +154,7 @@ Sailor ships **one provider per domain** ([ADR 2026-09-24](docs/architecture/202
 ├── workflows/                 # Event-driven business workflows (extracted in W2.3)
 │   ├── inngest/               # Serverless background jobs + cron
 │   └── pusher/                # Real-time messaging glue
-├── e2e/                       # Playwright E2E tests (smoke / golden / sleptons)
+├── e2e/                       # Playwright E2E tests (smoke / golden / visual)
 ├── tests/                     # Architecture invariants + load tests + UI governance
 └── docs/                      # Architecture documentation
 ```

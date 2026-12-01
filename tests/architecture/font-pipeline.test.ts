@@ -27,10 +27,8 @@ const ROOT_LAYOUTS: Record<string, string> = {
   idp: "apps/idp/src/app/layout.tsx",
   landing: "apps/landing/src/app/[lang]/layout.tsx",
   "mail-preview": "apps/mail-preview/src/app/layout.tsx",
-  para: "apps/para/src/app/layout.tsx",
   router: "apps/router/src/app/layout.tsx",
   "sailor-docs": "apps/sailor-docs/src/app/[lang]/layout.tsx",
-  sleptons: "apps/sleptons/src/app/layout.tsx",
   web: "apps/web/src/app/layout.tsx",
 };
 

@@ -1,7 +1,7 @@
 -- 02: Cohort retention by scaffold cohort
 -- ------------------------------------------------------------------
 -- Question: For users who first scaffold on day X, how many return
---           at D1 / D7 / D30 to do a licensing or Sleptons action?
+--           at D1 / D7 / D30 to do a licensing action?
 -- Window:   Cohorts from the last 90 days
 -- Source:   analytics_events (PostHog replay)
 -- Notes:    d0_users = same-day activity; d1/d7/d30 are cumulative
@@ -21,7 +21,7 @@ activities AS (
     distinct_id,
     DATE_TRUNC('day', timestamp) AS activity_day
   FROM analytics_events
-  WHERE event IN ('license.wizard', 'license.cli', 'sleptons')
+  WHERE event IN ('license.wizard', 'license.cli')
     AND timestamp >= NOW() - INTERVAL '90 days'
   GROUP BY distinct_id, DATE_TRUNC('day', timestamp)
 ),

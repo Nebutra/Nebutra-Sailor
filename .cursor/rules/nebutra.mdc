@@ -20,7 +20,7 @@ alwaysApply: true
 ```
 apps/                            # User-facing apps
   landing/ web/ storybook/ studio/ docs/
-  sleptons/ idp/ mail-preview/ sailor-docs/ tsekaluk-dev/
+  idp/ mail-preview/ sailor-docs/ tsekaluk-dev/
 
 backends/                        # No-UI backends, split by language
   gateway/                       # TS / Hono — BFF, auth, tenancy, rate-limit
@@ -39,7 +39,7 @@ packages/                        # categorized: <category>/<name>
 
 infra/      iac/ + runtime/ + data/ + ops/
 workflows/  inngest/ + pusher/
-e2e/        smoke/ + golden/ + sleptons/
+e2e/        smoke/ + golden/ + visual/
 tests/      architecture/ + load/
 ```
 
