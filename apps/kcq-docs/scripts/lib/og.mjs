@@ -133,7 +133,7 @@ export function card({ title, description, lang, wordmark, colors }) {
   );
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${colors.ground}"/>
-  <g transform="translate(${PAD} 82) scale(2.1)"><path d="${wordmark.glyph}" fill="${colors.accent}"/></g>
+  <g transform="translate(${PAD} 82) scale(2.1)"><path d="${wordmark.glyph}" fill="${colors.ink}"/></g>
   <g transform="translate(${wordX} 112) scale(${scale})"><path d="${wordmark.d}" fill="${colors.ink}"/></g>
   <rect x="${divider}" y="84" width="1.5" height="34" fill="${colors.rule}"/>
   <path d="${labelPath}" fill="${colors.muted}"/>
