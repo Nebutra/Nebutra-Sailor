@@ -61,9 +61,6 @@ interface WizardStep4 {
 
 interface LicenseApiResponse {
   error?: string;
-  community?: {
-    memberNumber?: number | string;
-  };
   requireCheckout?: boolean;
   sessionId?: string;
   url?: string;
@@ -427,11 +424,6 @@ export function LicenseWizard({
     if (!licenseKey) {
       failSubmission(t("errors.invalidResponse"));
       return;
-    }
-
-    // Store member number for the community welcome overlay
-    if (data.community?.memberNumber) {
-      localStorage.setItem("sleptons_member_number", String(data.community.memberNumber));
     }
 
     setStep4({ licenseKey });

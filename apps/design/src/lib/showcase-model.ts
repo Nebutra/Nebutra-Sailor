@@ -168,8 +168,8 @@ export const EXPRESSIVE_AUDIT: Record<string, GraduationAudit> = {
     reducedMotion: true,
     budget: true,
     staticFallback: true,
-    consumers: 5,
-    note: "Presets come from @nebutra/brand; reduced motion falls back to a 0.15s fade; transform and opacity only. Used by landing, router, web, para, design-sync.",
+    consumers: 4,
+    note: "Presets come from @nebutra/brand; reduced motion falls back to a 0.15s fade; transform and opacity only. Used by landing, router, web, design-sync.",
   },
   "aurora-background": {
     tokens: true,

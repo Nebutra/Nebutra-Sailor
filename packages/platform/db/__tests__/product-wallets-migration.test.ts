@@ -56,11 +56,11 @@ describe("product wallets migration", () => {
 
   it("lets a tenant hold a second balance for another product, but not two for one", async () => {
     await db.exec(
-      "INSERT INTO credit_balances (id, tenant_id, product, updated_at) VALUES ('b_k2', 't_k', 'para', now())",
+      "INSERT INTO credit_balances (id, tenant_id, product, updated_at) VALUES ('b_k2', 't_k', 'app', now())",
     );
     await expect(
       db.exec(
-        "INSERT INTO credit_balances (id, tenant_id, product, updated_at) VALUES ('b_k3', 't_k', 'para', now())",
+        "INSERT INTO credit_balances (id, tenant_id, product, updated_at) VALUES ('b_k3', 't_k', 'app', now())",
       ),
     ).rejects.toThrow(/duplicate key/);
   });

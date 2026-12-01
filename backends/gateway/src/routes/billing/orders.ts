@@ -11,7 +11,7 @@
  * server prices the offer from the catalog and locks it on the order.
  *
  * Nor does it say whose account pays. The offer does (ADR 2026-09-27): a
- * personal pack is the buyer's own, a Para plan the active organization's, a
+ * personal pack is the buyer's own, a team plan the active organization's, a
  * Router top-up the organization's when one is active. The server resolves the
  * paying tenant from the session and the offer, never from the request.
  */

@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       name:
-        description: "What the key is called in the console (e.g. para worker)"
+        description: "What the key is called in the console (e.g. background worker)"
         required: true
         type: string
       fly_app:

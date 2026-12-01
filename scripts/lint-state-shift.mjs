@@ -3,7 +3,7 @@
  * A state change may recolour an element; it may not resize it.
  *
  * `isActive ? "font-semibold" : "font-medium"` makes the label wider when it
- * becomes active, so everything after it moves: PARA's selected segment and
+ * becomes active, so everything after it moves: segmented tabs and
  * the onboarding stepper both jumped this way. State branches may change
  * colour, background, opacity and shadow — never font weight/size, padding,
  * letter-spacing or border width. Keep those in the base class.

@@ -11,11 +11,6 @@ const mockPrisma = {
     create: (...args: unknown[]) => mockLicenseCreate(...args),
     findFirst: (...args: unknown[]) => mockLicenseFindFirst(...args),
   },
-  sleptonsaMemberProfile: {
-    findUnique: vi.fn(),
-    create: vi.fn(),
-    update: vi.fn(),
-  },
 };
 
 const mockEnqueue = vi

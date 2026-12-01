@@ -20,11 +20,6 @@ export interface LicenseDb {
     }): Promise<LicenseRecord | null>;
     create(args: { data: Record<string, unknown> }): Promise<LicenseRecord>;
   };
-  sleptonsaMemberProfile: {
-    findUnique(args: { where: { user_id: string } }): Promise<{ id: string } | null>;
-    create(args: { data: Record<string, unknown> }): Promise<{ id: string; member_number: number }>;
-    update(args: { where: { id: string }; data: Record<string, unknown> }): Promise<unknown>;
-  };
 }
 
 let getter: (() => LicenseDb) | undefined;

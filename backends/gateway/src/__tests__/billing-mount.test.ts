@@ -64,7 +64,7 @@ vi.mock("@nebutra/billing", async () => {
   offers.configureOffers([
     {
       id: "shots",
-      product: "para",
+      product: "kcq",
       account: "personal",
       name: "Shots",
       prices: { CNY: 68 },
@@ -100,7 +100,7 @@ function mounted() {
 describe("the /api/v1/billing mount", () => {
   it("serves the offer catalog to a visitor who is not signed in", async () => {
     session.signedIn = false;
-    const res = await mounted().request("/api/v1/billing/offers?product=para");
+    const res = await mounted().request("/api/v1/billing/offers?product=kcq");
     expect(res.status).toBe(200);
   });
 

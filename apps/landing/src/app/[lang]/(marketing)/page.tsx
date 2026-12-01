@@ -28,7 +28,7 @@ async function Latest() {
  * nebutra.com — the company in one line, then what it offers today: the two
  * businesses (Sailor, Consulting) with a real artifact each, and KCQ, incubated
  * on Sailor. The nine layers are how we decide, named under every offering.
- * The Journal follows; the vision (Nebutra OS, Sleptons) is one line at the end.
+ * The Journal follows; the vision (Nebutra OS) is one line at the end.
  */
 export default async function SiteHome({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

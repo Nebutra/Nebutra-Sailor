@@ -53,8 +53,8 @@ to appear in the data browser before continuing.
 
 ## 4. Add the **Nebutra App** database
 
-Same screen, a second connection, so queries can join licenses / users /
-sleptons profiles with analytics events via Metabase models.
+Same screen, a second connection, so queries can join licenses and users
+with analytics events via Metabase models.
 
 | Field | Value |
 |-------|-------|
@@ -85,11 +85,10 @@ For every file in `docs/analytics/dashboards/*.sql`:
 ## 6. Assemble the dashboard
 
 1. **+ New → Dashboard**, name it **Phase 0 Funnel**.
-2. Add all six cards. Suggested layout:
+2. Add the Phase 0 cards. Suggested layout:
    - Row 1 (full width): `01-funnel-scaffold-to-license` (bar chart).
    - Row 2: `02-cohort-retention` (line chart) | `04-payment-funnel-drop-off` (table).
    - Row 3: `03-channel-attribution` (table) | `05-docs-pain-map` (table).
-   - Row 4 (full width): `06-sleptons-engagement` (leaderboard table).
 3. Set dashboard auto-refresh to **1 hour** (override to 5 minutes for the
    funnel and payment cards during launch windows).
 

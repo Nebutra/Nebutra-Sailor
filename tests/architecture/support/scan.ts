@@ -8,7 +8,7 @@
  *   - container-contract asserts its result list is EMPTY, so zero files read
  *     like a clean tree. It reported green for the container-width contract
  *     while verifying nothing.
- *   - para-async-surfaces asserts its result list is NON-empty, so zero files
+ *   - a non-empty guard asserts its result list is NON-empty, so zero files
  *     failed the assertion — which is the only reason anyone noticed, and it
  *     had main red for three days.
  *

@@ -9,26 +9,22 @@ import { Band, Intro, More } from "@/nebutra/ui/page";
 
 /**
  * The founder OS, layer by layer. Every claim here is one the rest of the
- * site already makes — Sailor's line, Sleptons' job, the product list — so
- * this page cannot drift into a second story. It replaced the 2026-05
- * "Builder Core × Sleptons, two flagships" page, whose product names, the
- * Launchpad submodule and a row of dead links no longer described anything.
+ * site already makes — Sailor's line, Nebutra OS, the product list — so
+ * this page cannot drift into a second story.
  */
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   return buildPageMetadata(await sitePageMeta(lang, "/about/products"));
 }
 
-const LAYER_KEYS = ["sailor", "sleptons", "os"] as const;
+const LAYER_KEYS = ["sailor", "os"] as const;
 type LayerKey = (typeof LAYER_KEYS)[number];
 const LAYER_NAMES: Record<LayerKey, string> = {
   sailor: "Sailor",
-  sleptons: "Sleptons",
   os: `${brand.name} OS`,
 };
 const LAYER_HREFS: Record<LayerKey, string> = {
   sailor: "/sailor",
-  sleptons: "/sleptons",
   os: "/blog/why-we-build-nebutra",
 };
 

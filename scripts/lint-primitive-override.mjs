@@ -3,7 +3,7 @@
  * Don't fight a shared primitive through className — use (or add) its variant.
  *
  * `<Textarea className="border-0 bg-transparent shadow-none">` strips the
- * frame but not the focus ring (PARA's box-in-a-box); seventeen landing cards
+ * frame but not the focus ring (box-in-a-box); seventeen landing cards
  * typed `border-border/60 shadow-none`; every auth input retyped
  * `h-12 … shadow-none`. Each is a variant the primitive either had
  * (Input/Textarea tone="bare", size="lg", Button variant="ghost") or should

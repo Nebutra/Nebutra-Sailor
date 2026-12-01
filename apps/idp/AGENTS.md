@@ -42,7 +42,7 @@ Do not treat `.next/` output as implementation truth.
 ## Out Of Scope (Complexity Cap)
 
 This app and `@nebutra/oauth` exist to serve the **internal needs** of
-`apps/sleptons`, `apps/web`, and `apps/landing` — not to compete with
+`apps/web` and `apps/landing` — not to compete with
 Auth0 / Ory Hydra / Authentik. Building an OIDC-Certified server is an
 explicit non-goal: it's a 6+ engineer-year effort with no product return at
 the current stage.
@@ -59,7 +59,7 @@ otherwise (and is documented in a follow-up ADR):
 - **Grant types beyond `authorization_code` + `refresh_token`** — no
   `client_credentials`, no `device_code`, no `password`, no `implicit`
 - **Custom scope vocabulary** — the scope list is frozen at what
-  `apps/sleptons` and `apps/web` currently consume
+  `apps/web` currently consumes
 - **JWT signing algorithms beyond RS256** — no ES256, no EdDSA, no HS\*
 - **Federated / social login flows inside this app** — those live in
   `@nebutra/auth` (Better Auth providers), not here

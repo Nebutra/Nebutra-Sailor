@@ -11,12 +11,11 @@ repo keeps analytics changes in the same PR flow as product changes.
 
 | File | Question it answers | Primary data source |
 |------|---------------------|---------------------|
-| `01-funnel-scaffold-to-license.sql` | Of users who scaffold, how many finish the license wizard, activate a CLI key, and land in the Sleptons community? Where do they drop off? | PostHog events (replayed into `analytics_events`) |
+| `01-funnel-scaffold-to-license.sql` | Of users who scaffold, how many finish the license wizard and activate a CLI key? Where do they drop off? | PostHog events (replayed into `analytics_events`) |
 | `02-cohort-retention.sql` | For a given scaffold cohort (day X), what share come back on D1 / D7 / D30? | PostHog events |
 | `03-channel-attribution.sql` | Which `utm_source` / `utm_medium` combinations convert scaffold → activated license best? | PostHog events |
 | `04-payment-funnel-drop-off.sql` | By payment method (WeChat / Alipay / Stripe / Lemon Squeezy), what is the started → completed rate? Which abandons most? | PostHog events |
 | `05-docs-pain-map.sql` | Top 20 documentation searches returning zero results — i.e. gaps that the content team must fill next. | PostHog events |
-| `06-sleptons-engagement.sql` | Who are the most engaged Sleptons community members (profiles viewed / showcases posted / votes / connections)? | PostHog events |
 | `07-positioning-paid-wall-validation.sql` | For STARTUP-eligible 2–50 teams, what share reaches Stripe checkout and paid completion within 30 days, with ECS smoke-proven deploy evidence beside the cohort? | PostHog events |
 | `08-paid-wall-data-quality.sql` | Are the paid-wall events complete and joinable enough to trust the positioning validation query? | PostHog events |
 
@@ -34,9 +33,8 @@ For every `*.sql` file in this folder:
    - Queries that read `analytics_events` → **Nebutra Analytics Events**
      (the Postgres replay of the PostHog event stream, or the ClickHouse
      warehouse exposed via Metabase's PostHog integration).
-   - Queries that join Nebutra app tables (users, licenses, sleptons
-     profiles) → also add the **Nebutra App** Postgres connection and use
-     the Metabase model join UI.
+   - Queries that join Nebutra app tables (users, licenses) → also add the
+     **Nebutra App** Postgres connection and use the Metabase model join UI.
 3. Paste the SQL **verbatim** (including the leading comment block — it
    becomes the card description).
 4. Save the card with the filename as the card name

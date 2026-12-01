@@ -49,8 +49,8 @@ export const Default: Story = {
                   href="#"
                   className="block rounded-[var(--radius-md)] p-2 text-sm hover:bg-accent"
                 >
-                  <span className="font-medium text-foreground">Sleptons</span>
-                  <p className="text-xs text-muted-foreground">Automation runtime</p>
+                  <span className="font-medium text-foreground">Router</span>
+                  <p className="text-xs text-muted-foreground">Unified AI model gateway</p>
                 </NavigationMenuLink>
               </li>
             </ul>

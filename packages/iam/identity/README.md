@@ -10,12 +10,9 @@ This package defines an `IdentityAdapter` interface and an `IdentityAdapterRegis
 ADR 2026-09-24 (Sailor Convergence); the built-in `clerk` and `authjs`
 adapters here are not that backend and are not currently wired to any caller
 in this monorepo — they exist for a consumer that talks to Clerk or Auth.js
-directly and needs to normalize its claims into the same canonical shape (for
-example, a future integration point for `apps/sleptons`'s own direct Clerk
-usage, which Nebutra keeps intentionally as its own product, stripped from
-the template). Swapping which adapter a given consumer uses requires only
-registering a new `IdentityAdapter`; none of this is a scaffold-time or
-`create-sailor` choice.
+directly and needs to normalize its claims into the same canonical shape.
+Swapping which adapter a given consumer uses requires only registering a new
+`IdentityAdapter`; none of this is a scaffold-time or `create-sailor` choice.
 
 ## Usage
 

@@ -3,9 +3,9 @@
 FastAPI service plus the Celery worker that drains its task envelope. One image, two roles.
 
 **Status: active.** It is the only Python backend in this repo (ADR 2026-05-10 keeps new backend
-work in TypeScript unless batch, ML, or a Python-only library justifies otherwise). It exists for
-the generation pipeline: `para.generate` calls image models and persists their output, which is
-long-running work that does not belong in an edge runtime.
+work in TypeScript unless batch, ML, or a Python-only library justifies otherwise). It runs
+queued generation, embedding, translation, and media persistence tasks that do not belong in an
+edge runtime.
 
 ## Layout
 

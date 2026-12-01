@@ -485,7 +485,6 @@ describe("ci harness dependency closure", () => {
       [
         "apps/landing/src/app/api/e2e/health/route.ts",
         "apps/web/src/app/api/e2e/health/route.ts",
-        "apps/sleptons/src/app/api/e2e/health/route.ts",
       ].map((file) => readFile(join(process.cwd(), file), "utf8")),
     );
   });

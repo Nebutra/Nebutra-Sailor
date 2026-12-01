@@ -76,8 +76,8 @@ describe("site map", () => {
     }
   });
 
-  it("Ideas belongs to Sleptons — it is the UGC of ideas and needs, not the essays", () => {
-    expect(listed.get("/ideas")?.section).toBe("sleptons");
+  it("Ideas belongs to Building — it is the open board of ideas and needs, not the essays", () => {
+    expect(listed.get("/ideas")?.section).toBe("building");
     expect(SECTIONS.find((s) => s.id === "journal")?.path).toBe("/blog");
   });
 });

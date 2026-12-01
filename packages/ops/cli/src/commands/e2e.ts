@@ -8,14 +8,13 @@ import { ExitCode } from "../utils/exit-codes";
 import { logger } from "../utils/logger";
 import { dryRunOutput } from "../utils/output";
 
-type E2ESuite = "smoke" | "golden" | "sleptons";
+type E2ESuite = "smoke" | "golden";
 
-const VALID_SUITES: readonly E2ESuite[] = ["smoke", "golden", "sleptons"];
+const VALID_SUITES: readonly E2ESuite[] = ["smoke", "golden"];
 
 const SUITE_CONFIG: Record<E2ESuite, { config: string; suiteDir: string }> = {
   smoke: { config: "e2e/playwright.config.ts", suiteDir: "e2e/smoke" },
   golden: { config: "e2e/playwright.golden.config.ts", suiteDir: "e2e/golden" },
-  sleptons: { config: "e2e/playwright.sleptons.config.ts", suiteDir: "e2e/sleptons" },
 };
 
 interface E2EOptions {

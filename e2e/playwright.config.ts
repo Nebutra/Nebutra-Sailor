@@ -1,31 +1,26 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Smoke suite — CI default. Spawns 4 dev servers and runs e2e/smoke/*.spec.ts.
- * Sister configs in this directory: playwright.golden.config.ts (post-deploy
- * verification, no webServer) and playwright.sleptons.config.ts (sleptons-only).
+ * Smoke suite — CI default. Spawns 3 dev servers and runs e2e/smoke/*.spec.ts.
+ * Sister config in this directory: playwright.golden.config.ts (post-deploy
+ * verification, no webServer).
  */
 const e2ePorts = {
   landing: process.env.E2E_LANDING_PORT ?? "3100",
   web: process.env.E2E_WEB_PORT ?? "3101",
   api: process.env.E2E_API_PORT ?? "3102",
-  sleptons: process.env.E2E_SLEPTONS_PORT ?? "3103",
 };
 
 const landingBaseUrl = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${e2ePorts.landing}`;
 const appBaseUrl = process.env.APP_BASE_URL ?? `http://127.0.0.1:${e2ePorts.web}`;
 const apiBaseUrl = process.env.API_BASE_URL ?? `http://127.0.0.1:${e2ePorts.api}`;
-const sleptonsBaseUrl = process.env.SLEPTONS_BASE_URL ?? `http://127.0.0.1:${e2ePorts.sleptons}`;
-const corsOrigins = [landingBaseUrl, appBaseUrl, sleptonsBaseUrl].join(",");
+const corsOrigins = [landingBaseUrl, appBaseUrl].join(",");
 const e2eHealthPath = "/api/e2e/health";
 const webServerTimeout = 240_000;
 const nextDevWatcherEnv = {
   WATCHPACK_POLLING: "true",
   CHOKIDAR_USEPOLLING: "true",
 };
-const hasSleptonsApp = existsSync(path.join(process.cwd(), "apps/sleptons/package.json"));
 const envOr = (value: string | undefined, fallback: string) => (value?.trim() ? value : fallback);
 
 process.env.PLAYWRIGHT_BASE_URL ??= landingBaseUrl;
@@ -111,21 +106,5 @@ export default defineConfig({
         UPSTASH_REDIS_REST_TOKEN: envOr(process.env.UPSTASH_REDIS_REST_TOKEN, "placeholder_token"),
       },
     },
-    ...(hasSleptonsApp
-      ? [
-          {
-            command: `pnpm --filter @nebutra/sleptons exec next dev --webpack --port ${e2ePorts.sleptons}`,
-            url: `${sleptonsBaseUrl}${e2eHealthPath}`,
-            reuseExistingServer: !process.env.CI,
-            timeout: webServerTimeout,
-            env: {
-              ...nextDevWatcherEnv,
-              SKIP_ENV_VALIDATION: "true",
-              NEXT_PUBLIC_SITE_URL: landingBaseUrl,
-              NEXT_PUBLIC_APP_URL: appBaseUrl,
-            },
-          },
-        ]
-      : []),
   ],
 });

@@ -86,12 +86,11 @@ apps/web/src/lib/__tests__/audit-remediation.test.ts
 
 # ---------------------------------------------------------------------------
 # Nebutra-owned apps (not reusable skeleton)
-# Community = Sleptons forum. tsekaluk-dev = personal site.
+# tsekaluk-dev = personal site.
 # design-docs + docs-hub + studio are Nebutra-authored content systems.
 # Product lines (forge/router/design/admin/auth-center) ship
 # only in the monorepo — customers get web + landing + idp + mail-preview.
 # ---------------------------------------------------------------------------
-apps/sleptons/
 apps/tsekaluk-dev/
 apps/docs-hub/
 apps/studio/
@@ -101,8 +100,6 @@ apps/router/
 apps/design/
 apps/admin/
 apps/auth/
-# Para is a Nebutra product (storyboard canvas); its gateway routes stay generic.
-apps/para/
 
 # ---------------------------------------------------------------------------
 # Marketing, PR, and changelog content
@@ -136,9 +133,9 @@ node_modules/
 
 # ---------------------------------------------------------------------------
 # Nebutra-business glue inside otherwise-generic packages
-# on-license-issued.ts creates Sleptons community profiles — that's Nebutra-
-# specific orchestration, not generic license-issuance logic. The rest of
-# @nebutra/license (issue/validate/types) stays in the template.
+# on-license-issued.ts runs Nebutra-specific post-issuance orchestration rather
+# than generic license-issuance logic. The rest of @nebutra/license
+# (issue/validate/types) stays in the template.
 # ---------------------------------------------------------------------------
 packages/commerce/license/src/handlers/
 
@@ -203,10 +200,6 @@ scripts/lint-repository-seam.mjs
 # ---------------------------------------------------------------------------
 e2e/changelog.spec.ts
 e2e/showcase.spec.ts
-e2e/sleptons-flow.spec.ts
-# Sleptons community suite — apps/sleptons is stripped above.
-e2e/sleptons/
-e2e/playwright.sleptons.config.ts
 tests/load/
 
 # ---------------------------------------------------------------------------
@@ -349,7 +342,6 @@ infra/fly/idp.toml
 infra/fly/inngest.toml
 infra/fly/landing.toml
 infra/fly/new-api.toml
-infra/fly/para.toml
 infra/fly/redis.toml
 infra/fly/router.toml
 infra/fly/sailor-docs.toml

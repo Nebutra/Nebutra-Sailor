@@ -23,7 +23,7 @@ import { getFulfillment } from "../index";
 const ctx = {
   orderId: "order_1",
   organizationId: "org_1",
-  product: "para",
+  product: "app",
   params: { credits: 10_000 },
   amountMinor: 6800,
   currency: "CNY",
@@ -41,7 +41,7 @@ describe("credits fulfillment", () => {
     expect(addCreditsMock).toHaveBeenCalledWith(
       expect.objectContaining({
         organizationId: "org_1",
-        product: "para",
+        product: "app",
         amount: 10_000,
         type: "PURCHASE",
         relatedId: "order_1",
@@ -66,7 +66,7 @@ describe("credits fulfillment", () => {
     expect(deductCreditsMock).toHaveBeenCalledWith(
       expect.objectContaining({
         organizationId: "org_1",
-        product: "para",
+        product: "app",
         amount: 5_000,
         relatedId: "refund:r1",
       }),
@@ -161,7 +161,7 @@ describe("membership fulfillment", () => {
   const order = {
     orderId: "order_m",
     organizationId: "org_1",
-    product: "para",
+    product: "app",
     params: { tier: "pro", days: 30, monthlyCredits: 3200 },
     amountMinor: 7900,
     currency: "CNY",
@@ -178,7 +178,7 @@ describe("membership fulfillment", () => {
     expect(applyMock).toHaveBeenCalledWith({
       orderId: "order_m",
       organizationId: "org_1",
-      product: "para",
+      product: "app",
       tier: "pro",
       days: 30,
       monthlyCredits: 3200,
@@ -203,7 +203,7 @@ describe("membership fulfillment", () => {
       expect.objectContaining({ orderId: "order_m", days: 30, ratio: 1 }),
     );
     expect(deductCreditsMock).toHaveBeenCalledWith(
-      expect.objectContaining({ product: "para", amount: 3200, relatedId: "refund:r1" }),
+      expect.objectContaining({ product: "app", amount: 3200, relatedId: "refund:r1" }),
     );
     expect(result).toEqual({ revoked: true });
   });

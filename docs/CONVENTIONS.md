@@ -29,7 +29,6 @@ state. They carry a `Last reviewed:` line instead of a date in the name.
 | `docs/design-system/`, `docs/microcopy/`, `docs/security/`, `docs/ops/`, `docs/i18n/`, `docs/seo/`, `docs/legal/` | Governance and how-to |
 | `docs/capabilities/<name>/` | Per-capability living docs |
 | `docs/plans/tools/` | Forge tool briefs (one per tool slug, living) |
-| `docs/product-intelligence/` | PARA decision pack, living, cites `research/` |
 | `docs/tech-debt/`, `docs/design/` | Baselines and studies |
 
 A governance rule is a living reference, so it does not belong in `docs/architecture/` even when an

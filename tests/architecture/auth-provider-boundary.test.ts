@@ -79,7 +79,6 @@ describe("auth provider boundary", () => {
      *
      * Intentional standalone apps (NOT product debt — permanent exception):
      *   - tsekaluk-dev: extracted to github.com/TsekaLuk/tsekaluk-dev
-     *   - sleptons: demo shell with direct Clerk (not a Sailor product app)
      *
      * Product apps (web/auth/etc.) must go through @nebutra/auth only.
      * Closed product debt: clerk-enterprise-sso-handoff, google-one-tap.
@@ -101,7 +100,6 @@ describe("auth provider boundary", () => {
      * putting off, so it belongs here and not in PENDING_DECISION.
      */
     const STANDALONE_APP_PATH_SNIPPETS = [
-      "/sleptons/",
       "/apps/auth/src/worker-edge.ts",
       // Regression harness for the standalone Worker: uses the provider's
       // memory adapter to prove real organization membership enforcement.

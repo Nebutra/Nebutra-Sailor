@@ -3,7 +3,7 @@
  * ownership are decided.
  *
  * Every naming drift so far ("Ideas" used for the essays, when Ideas is the
- * Sleptons UGC of ideas and needs; products presented as a portfolio) came
+ * open board of ideas and needs; products presented as a portfolio) came
  * from these decisions living in conversation instead of in code. Navigation,
  * footer, sitemap.xml and the template's strip rules read this list; a test
  * fails when a page exists that is not listed here, or a listed live page
@@ -27,7 +27,7 @@ import { SITE_ID } from "./site.config";
 /** Which site a build is — see site.config.ts. */
 export type SiteId = "nebutra" | "template";
 
-export type SectionId = "home" | "journal" | "sailor" | "sleptons" | "building" | "company";
+export type SectionId = "home" | "journal" | "sailor" | "building" | "company";
 
 export interface Section {
   id: SectionId;
@@ -53,13 +53,8 @@ export const SECTIONS: readonly Section[] = [
     path: "/sailor",
     nav: true,
   },
-  // Sleptons and Building are the vision: reached from the footer's "More" and
+  // Building is the vision: reached from the footer's "More" and
   // the Journal, not the navigation (owner, 2026-10-10).
-  {
-    id: "sleptons",
-    path: "/sleptons",
-    nav: false,
-  },
   {
     id: "building",
     path: "/building",
@@ -329,18 +324,18 @@ export const SITE_MAP: readonly SitePage[] = [
     template: false,
   },
 
-  // Sleptons — the ecosystem. Ideas is its UGC of ideas and needs (today a feedback board).
+  // Building — Nebutra OS, products, roadmap, Ideas (the open board of ideas and needs), and Solutions.
   {
-    path: "/sleptons",
-    section: "sleptons",
-    key: "sleptons",
+    path: "/building",
+    section: "building",
+    key: "building",
     status: "live",
     template: false,
   },
   {
     path: "/ideas",
     rail: true,
-    section: "sleptons",
+    section: "building",
     key: "ideas",
     status: "live",
     template: false,
@@ -348,38 +343,29 @@ export const SITE_MAP: readonly SitePage[] = [
   {
     path: "/solutions",
     rail: true,
-    section: "sleptons",
+    section: "building",
     key: "solutions",
     status: "live",
     template: false,
   },
   {
     path: "/solutions/[slug]",
-    section: "sleptons",
+    section: "building",
     key: "solutions.slug",
     status: "live",
     template: false,
   },
   {
     path: "/solutions/china-vc/[id]",
-    section: "sleptons",
+    section: "building",
     key: "solutions.chinaVc.id",
     status: "live",
     template: false,
   },
   {
     path: "/solutions/global-vc/[id]",
-    section: "sleptons",
-    key: "solutions.globalVc.id",
-    status: "live",
-    template: false,
-  },
-
-  // Building
-  {
-    path: "/building",
     section: "building",
-    key: "building",
+    key: "solutions.globalVc.id",
     status: "live",
     template: false,
   },

@@ -5,10 +5,10 @@
  *
  * Usage:
  *   SANITY_API_TOKEN=... node apps/studio/scripts/patch-figure-sentinels.mjs \
- *     --assets apps/studio/content/blog/assets/sleptons-project \
- *     --alt-map apps/studio/content/blog/assets/sleptons-project/alt.json \
- *     --doc post-sleptons-project-en --language en \
- *     --doc post-sleptons-project-zh --language zh \
+ *     --assets apps/studio/content/blog/assets/<post-slug> \
+ *     --alt-map apps/studio/content/blog/assets/<post-slug>/alt.json \
+ *     --doc post-<post-slug>-en --language en \
+ *     --doc post-<post-slug>-zh --language zh \
  *     [--site-url https://nebutra.com] [--no-revalidate] [--dry-run]
  */
 

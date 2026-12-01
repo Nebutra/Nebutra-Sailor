@@ -3,9 +3,9 @@
 // CI guard: type in product apps comes from the app's type ladder, not from a
 // number typed into a className.
 //
-// Why this exists: PARA's visual language decided four sizes (display 20 / body
-// 14 / label 12 / meta 11, visual-language.md §6) and the decision lived only in
-// prose. Seven sizes were in use before anyone noticed, and the two smallest were
+// Why this exists: a product app's visual language decided four sizes (display
+// 20 / body 14 / label 12 / meta 11) and the decision lived only in prose.
+// Seven sizes were in use before anyone noticed, and the two smallest were
 // arbitrary values — invisible to review because nothing named them. Fixing the
 // thirteen was easy; stopping the fourteenth is the point.
 //
@@ -35,9 +35,9 @@ import { resolve } from "node:path";
 import { stripComments as blankSourceComments } from "./lib/strip-comments.mjs";
 
 // Repo-wide. Every app already has a ladder to comply with — Tailwind's own scale
-// (text-xs … text-5xl) at minimum, and apps/para additionally names its four roles in
-// src/styles/shell.css. The rule is not "use PARA's ladder", it is "do not type a raw
-// length into a className", which every app can satisfy today.
+// (text-xs … text-5xl) at minimum, plus semantic typography roles in @nebutra/tokens.
+// The rule is "do not type a raw length into a className", which every app can
+// satisfy today.
 //
 // Same scope as lint-no-forbidden-containers.mjs, and for the same reason it grew to
 // include packages/design: a size baked into a library component reaches every page
@@ -134,9 +134,9 @@ if (newViolations.length === 0 && staleEntries.length === 0) {
 if (newViolations.length > 0) {
   process.stderr.write(
     `\n❌ ${newViolations.length} file(s) set type with an arbitrary value.\n` +
-      `   Use the app's type ladder — for apps/para that is text-display / text-body /\n` +
-      `   text-label / text-meta, defined in src/styles/shell.css. If the size you need is not\n` +
-      `   on the ladder, add the ROLE there and argue for it, rather than typing a number here.\n\n`,
+      `   Use the app's type ladder (Tailwind text-* scale or semantic role tokens).\n` +
+      `   If the size you need is not on the ladder, add the ROLE to the token layer\n` +
+      `   rather than typing a number here.\n\n`,
   );
   for (const v of newViolations) {
     process.stderr.write(`  ${v.file}: ${v.count} found, ${v.allowedCount} allowed\n`);

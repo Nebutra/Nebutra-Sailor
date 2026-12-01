@@ -152,42 +152,6 @@ export type Automation = Prisma.AutomationModel
  */
 export type AutomationRun = Prisma.AutomationRunModel
 /**
- * Model ParaProject
- * 
- */
-export type ParaProject = Prisma.ParaProjectModel
-/**
- * Model ParaWorkspace
- * 
- */
-export type ParaWorkspace = Prisma.ParaWorkspaceModel
-/**
- * Model ParaAsset
- * 
- */
-export type ParaAsset = Prisma.ParaAssetModel
-/**
- * Model ParaThread
- * An agent conversation, scoped to a project so it is visible from any of its workspaces.
- * The turn trace itself lives in `agent_rollout_lines` (@nebutra/agent-runtime); this row holds
- * only what the rollout does not know: the project and the autonomy setting.
- */
-export type ParaThread = Prisma.ParaThreadModel
-/**
- * Model ParaRun
- * One agent turn as a durable server-side object. A run advances in a worker, never inside the
- * request that asked for it, so closing the browser cannot stop it and any client can attach to
- * its trace later. AWAITING_APPROVAL is a real resting state: the run stops there having spent
- * nothing, and resolving the approval re-enqueues it.
- */
-export type ParaRun = Prisma.ParaRunModel
-/**
- * Model ParaApproval
- * A spending tool call the run reached while its thread was in ASK mode. The run records it and
- * parks; approving it is what executes the call and resumes the run.
- */
-export type ParaApproval = Prisma.ParaApprovalModel
-/**
  * Model WorkflowDefinition
  * 
  */
@@ -302,7 +266,7 @@ export type UsageLedgerEntry = Prisma.UsageLedgerEntryModel
  * Model CreditBalance
  * @conditional(billing-mode=credits)
  * One balance per organization per product (ADR 2026-09-27 product wallets):
- * Router's never pays for a Para run.
+ * one product's balance never pays for another product's usage.
  */
 export type CreditBalance = Prisma.CreditBalanceModel
 /**
@@ -315,8 +279,8 @@ export type CreditBalance = Prisma.CreditBalanceModel
 export type CreditLot = Prisma.CreditLotModel
 /**
  * Model Membership
- * A product's paid tier for a period (ADR 2026-09-27): creative products such
- * as Para sell 月卡 / 年卡 memberships that grant credits monthly. One row per
+ * A product's paid tier for a period (ADR 2026-09-27): subscription products
+ * sell 月卡 / 年卡 memberships that grant credits monthly. One row per
  * organization per product; the orders that bought it are recorded so a replay
  * is a no-op.
  */
@@ -584,31 +548,6 @@ export type CommunityProfile = Prisma.CommunityProfileModel
  * @rls using("stripe_customer_id" IN (SELECT "stripe_id" FROM "public"."stripe_customers" WHERE "tenant_id" = public.current_tenant_id()))
  */
 export type License = Prisma.LicenseModel
-/**
- * Model SleptonsaMemberProfile
- * @rls global
- */
-export type SleptonsaMemberProfile = Prisma.SleptonsaMemberProfileModel
-/**
- * Model SleptonsProduct
- * @rls global
- */
-export type SleptonsProduct = Prisma.SleptonsProductModel
-/**
- * Model SleptonsUpvote
- * @rls global
- */
-export type SleptonsUpvote = Prisma.SleptonsUpvoteModel
-/**
- * Model SleptonsConnection
- * @rls global
- */
-export type SleptonsConnection = Prisma.SleptonsConnectionModel
-/**
- * Model SleptonsResume
- * @rls off
- */
-export type SleptonsResume = Prisma.SleptonsResumeModel
 /**
  * Model BAOrganization
  * @conditional(auth=betterauth)

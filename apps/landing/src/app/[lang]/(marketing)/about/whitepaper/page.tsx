@@ -32,7 +32,6 @@ const TOC = [
 const FACTORS = ["substance", "trust", "drive"] as const;
 
 const BUILDER_HIGHLIGHTS = ["core", "services", "harness", "delivery"] as const;
-const SLEPTONS_HIGHLIGHTS = ["proof", "equity", "identity", "launchpad"] as const;
 
 // ─── Metadata ────────────────────────────────────────────────────────────────
 
@@ -80,15 +79,6 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ lan
     highlights: BUILDER_HIGHLIGHTS.map((key) => ({
       title: t(`products.builderCore.highlights.${key}.title`),
       desc: t(`products.builderCore.highlights.${key}.desc`),
-    })),
-  };
-  const sleptons = {
-    name: t("products.sleptons.name"),
-    tagline: t("products.sleptons.tagline"),
-    description: t("products.sleptons.description"),
-    highlights: SLEPTONS_HIGHLIGHTS.map((key) => ({
-      title: t(`products.sleptons.highlights.${key}.title`),
-      desc: t(`products.sleptons.highlights.${key}.desc`),
     })),
   };
 
@@ -321,107 +311,55 @@ export default async function WhitepaperPage({ params }: { params: Promise<{ lan
           </div>
         </div>
 
-        {/* Dual product deep-dive */}
-        <div className="container mx-auto px-4 max-w-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-            {/* Builder Core */}
-            <article className="h-full rounded-[var(--radius-card)] border border-border/60 bg-background p-8 md:p-10 flex flex-col">
-              <div className="flex items-center gap-3 mb-6">
-                <Layers className="h-4 w-4 text-foreground" strokeWidth={1.5} aria-hidden />
-                <span className="text-sm text-muted-foreground">
-                  {t("sectionIII.builderEyebrow")}
-                </span>
-              </div>
-              <h3
-                className="text-2xl md:text-3xl text-foreground mb-4"
-                style={{
-                  letterSpacing: "var(--tracking-heading)",
-                  lineHeight: "var(--leading-heading)",
-                }}
-              >
-                {builder.name}
-              </h3>
-              <p className="text-base md:text-lg font-medium text-foreground/90 leading-relaxed mb-6">
-                {builder.tagline}
-              </p>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-8">
-                {builder.description}
-              </p>
-
-              <span className="text-sm text-muted-foreground mb-4 block">
-                {t("sectionIII.highlightsKicker")}
+        {/* Product deep-dive */}
+        <div className="container mx-auto px-4 max-w-4xl">
+          <article className="h-full rounded-[var(--radius-card)] border border-border/60 bg-background p-8 md:p-10 flex flex-col">
+            <div className="flex items-center gap-3 mb-6">
+              <Layers className="h-4 w-4 text-foreground" strokeWidth={1.5} aria-hidden />
+              <span className="text-sm text-muted-foreground">
+                {t("sectionIII.builderEyebrow")}
               </span>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-auto">
-                {builder.highlights.map((h, idx) => (
-                  <li
-                    key={h.title}
-                    className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/20 p-4"
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-muted-foreground">
-                        B{String(idx + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <h4 className="text-sm md:text-base font-bold text-foreground mb-1.5">
-                      {h.title}
-                    </h4>
-                    <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-                      {h.desc}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </article>
+            </div>
+            <h3
+              className="text-2xl md:text-3xl text-foreground mb-4"
+              style={{
+                letterSpacing: "var(--tracking-heading)",
+                lineHeight: "var(--leading-heading)",
+              }}
+            >
+              {builder.name}
+            </h3>
+            <p className="text-base md:text-lg font-medium text-foreground/90 leading-relaxed mb-6">
+              {builder.tagline}
+            </p>
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-8">
+              {builder.description}
+            </p>
 
-            {/* Sleptons */}
-            <article className="h-full rounded-[var(--radius-card)] border border-border/60 bg-background p-8 md:p-10 flex flex-col">
-              <div className="flex items-center gap-3 mb-6">
-                <Network className="h-4 w-4 text-foreground" strokeWidth={1.5} aria-hidden />
-                <span className="text-sm text-muted-foreground">
-                  {t("sectionIII.sleptonsEyebrow")}
-                </span>
-              </div>
-              <h3
-                className="text-2xl md:text-3xl text-foreground mb-4"
-                style={{
-                  letterSpacing: "var(--tracking-heading)",
-                  lineHeight: "var(--leading-heading)",
-                }}
-              >
-                {sleptons.name}
-              </h3>
-              <p className="text-base md:text-lg font-medium text-foreground/90 leading-relaxed mb-6">
-                {sleptons.tagline}
-              </p>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-8">
-                {sleptons.description}
-              </p>
-
-              <span className="text-sm text-muted-foreground mb-4 block">
-                {t("sectionIII.highlightsKicker")}
-              </span>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-auto">
-                {sleptons.highlights.map((h, idx) => (
-                  <li
-                    key={h.title}
-                    className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/20 p-4"
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-muted-foreground">
-                        S{String(idx + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <h4 className="text-sm md:text-base font-bold text-foreground mb-1.5">
-                      {h.title}
-                    </h4>
-                    <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-                      {h.desc}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </div>
+            <span className="text-sm text-muted-foreground mb-4 block">
+              {t("sectionIII.highlightsKicker")}
+            </span>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-auto">
+              {builder.highlights.map((h, idx) => (
+                <li
+                  key={h.title}
+                  className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/20 p-4"
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm text-muted-foreground">
+                      B{String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h4 className="text-sm md:text-base font-bold text-foreground mb-1.5">
+                    {h.title}
+                  </h4>
+                  <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
+                    {h.desc}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
       </section>
 

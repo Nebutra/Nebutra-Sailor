@@ -226,7 +226,7 @@ describe("whose account pays", () => {
     prices: { CNY: 68 },
     fulfillment: { type: "credits", params: { credits: 1000 } },
   };
-  const PLAN = { ...SHOT, id: "plan", product: "para", account: "organization" as const };
+  const PLAN = { ...SHOT, id: "plan", product: "app", account: "organization" as const };
   const TOPUP = { ...SHOT, id: "topup", product: "router", account: "workspace" as const };
 
   beforeEach(async () => {

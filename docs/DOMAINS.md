@@ -65,7 +65,7 @@ Single source of truth for *where traffic lands today*. Do not invent a second s
 | Layer | Role | Apps |
 |-------|------|------|
 | **Cloudflare** | DNS, CDN, WAF, edge Workers | All public hostnames; gateway Workers for edge API |
-| **Fly (sin)** | Product edges as Machines | landing, web, auth (private origin), router, forge (embeds forge-dns-leak), design, kcq, admin, sso, para |
+| **Fly (sin)** | Product edges as Machines | landing, web, auth (private origin), router, forge (embeds forge-dns-leak), design, kcq, admin, sso |
 | **ECS (slim)** | Origin processes | web*, auth*, api, sso/idp |
 
 The Vercel deploy surface was retired on 2026-09-22; every product edge ships through [deploy-fly.yml](../../.github/workflows/deploy-fly.yml). See [fly-origin.md](./ops/nebutra/fly-origin.md) for the Machine map and secrets, and [fly-global-china-ecs-origin.md](./architecture/2026-08-31-fly-global-china-ecs-origin.md) for what stays on ECS.

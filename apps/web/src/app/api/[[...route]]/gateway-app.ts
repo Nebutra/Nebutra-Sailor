@@ -32,7 +32,7 @@ export interface MountedGatewayApp {
  * once-per-process import semantics).
  *
  * `startWorkers: false` — see backends/gateway/src/app.ts. This Next
- * process must not host the queue-backed completion/para-agent workers;
+ * process must not host the queue-backed completion worker;
  * queued/background work in embedded mode flows through the QStash webhook
  * delivery route (backends/gateway/src/routes/queue/delivery.ts), which is
  * mounted by this same app and processes one job per HTTP delivery.

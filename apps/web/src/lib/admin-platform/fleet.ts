@@ -199,12 +199,6 @@ export const FLEET: readonly FleetServiceDefinition[] = [
     health: null,
     note: "Canonical host is nebutra.sanity.studio.",
   },
-  {
-    id: "@nebutra/sleptons",
-    label: "Sleptons",
-    runtime: "unpublished",
-    health: null,
-  },
 ];
 
 export interface FleetRow extends FleetServiceDefinition {

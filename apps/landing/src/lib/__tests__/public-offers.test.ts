@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadPublicOffers } from "../public-offers";
 
 const offer = {
-  id: "para_pro_month",
-  product: "para",
+  id: "kcq_pro_month",
+  product: "kcq",
   name: "Pro · 1 month",
   account: "personal",
   kind: "membership",

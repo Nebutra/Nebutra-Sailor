@@ -54,7 +54,6 @@ import { captureRequestError, initSentry } from "./config/sentry.js";
 import { inngestHandler } from "./inngest/index.js";
 import { createAiGatewayIngestUsage } from "./lib/ai-gateway-metering.js";
 import { AI_GATEWAY_WALLET_PRODUCT, buildGatewayDeps } from "./lib/gateway-deps.js";
-import { registerParaAgentWorker } from "./lib/para-agent-worker.js";
 import { requestContext, runWithContext } from "./lib/requestContext.js";
 import { apiVersionMiddleware } from "./middlewares/apiVersion.js";
 import { auditMutationMiddleware } from "./middlewares/auditMutation.js";
@@ -83,8 +82,6 @@ import { supplyEventsRoutes } from "./routes/internal/supply-events.js";
 import { consentRoutes } from "./routes/legal/consent.js";
 import { healthRoutes } from "./routes/misc/health.js";
 import { notificationRoutes } from "./routes/notifications/index.js";
-import { paraAgentRoutes } from "./routes/para/agent.js";
-import { paraRoutes } from "./routes/para/index.js";
 import { platformStaffRoutes } from "./routes/platform/staff.js";
 import { mountProductRoutes } from "./routes/product-routes.js";
 import { queueDeliveryRoutes } from "./routes/queue/delivery.js";
@@ -115,8 +112,8 @@ if (registeredChannels.length > 0) {
 
 export interface CreateGatewayAppOptions {
   /**
-   * Register queue-backed background workers (completion worker, para-agent
-   * worker) while building the app.
+   * Register queue-backed background workers (completion worker) while
+   * building the app.
    *
    * The standalone server entry (src/node.ts) needs this — it is a
    * long-lived process whose job includes draining those queues. An app
@@ -309,8 +306,6 @@ export async function createGatewayApp(options: CreateGatewayAppOptions = {}): P
   app.route("/api/v1/ai", aiRoutes);
   app.route("/api/v1/tasks", taskRoutes);
   app.route("/api/v1/uploads", uploadRoutes);
-  app.route("/api/v1/para/agent", paraAgentRoutes);
-  app.route("/api/v1/para", paraRoutes);
 
   // Product-line routes (agent runtime, Startup OS, KCQ) live behind one
   // seam: the template ships routes/product-routes.for-template.ts in its place,
@@ -334,7 +329,6 @@ export async function createGatewayApp(options: CreateGatewayAppOptions = {}): P
 
     if (startWorkers) {
       try {
-        registerParaAgentWorker(gatewayDeps.queue as never);
         registerCompletionWorker(gatewayDeps.queue as never, {
           prisma: gatewayDeps.prisma as never,
           redis: gatewayDeps.redis,

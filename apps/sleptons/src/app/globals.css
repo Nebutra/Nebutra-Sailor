@@ -1,9 +1,0 @@
-/**
- * Sleptons — design-system consumption via SSOT package entry.
- */
-@import "@nebutra/ui/styles/preset.css";
-
-/* Canvas, ink, face, smoothing: the shared base sheet in @nebutra/tokens. */
-body {
-  min-height: 100vh;
-}

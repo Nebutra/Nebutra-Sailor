@@ -14,8 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Membership
- * A product's paid tier for a period (ADR 2026-09-27): creative products such
- * as Para sell 月卡 / 年卡 memberships that grant credits monthly. One row per
+ * A product's paid tier for a period (ADR 2026-09-27): subscription products
+ * sell 月卡 / 年卡 memberships that grant credits monthly. One row per
  * organization per product; the orders that bought it are recorded so a replay
  * is a no-op.
  */

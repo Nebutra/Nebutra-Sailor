@@ -1,4 +1,4 @@
-"""Model-democratic video generation seat (PARA `para.generate`, video mode)."""
+"""Model-democratic video generation seat."""
 
 from providers.video.base import (
     VideoAdapter,

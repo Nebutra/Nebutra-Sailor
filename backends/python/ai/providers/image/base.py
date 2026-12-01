@@ -2,8 +2,7 @@
 
 Kept deliberately small: prompt + optional reference images in, hosted image URLs
 out. Providers must raise ImageGenerationError with a machine-readable `code` — the
-task envelope turns it into a terminal error payload (fal-shaped `error_type`, see
-docs/product-intelligence/jobs.md).
+task envelope turns it into a terminal error payload.
 """
 
 from __future__ import annotations
@@ -23,7 +22,7 @@ class ImageGenerationError(RuntimeError):
 class ImageGenerationRequest:
     prompt: str
     model: str | None = None
-    # PARA aspect tokens: "16:9" | "1:1" | "9:16" | "4:3"
+    # Aspect tokens: "16:9" | "1:1" | "9:16" | "4:3"
     aspect: str = "16:9"
     n: int = 1
     negative_prompt: str | None = None

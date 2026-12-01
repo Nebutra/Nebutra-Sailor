@@ -1712,16 +1712,6 @@
     "plannedHint": "Rozhraní přejde na angličtinu, dokud nebude tento jazyk vydán"
   },
   "sitePages": {
-    "sleptons": {
-      "parts": {
-        "capital": {
-          "titleCn": "资本"
-        },
-        "network": {
-          "titleCn": "网络"
-        }
-      }
-    },
     "aboutProducts": {
       "layers": {
         "sailor": {

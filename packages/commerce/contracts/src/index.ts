@@ -4,4 +4,3 @@ export * from "./events";
 export * from "./identity";
 export * from "./market";
 export * from "./notifications";
-export * from "./sleptons";

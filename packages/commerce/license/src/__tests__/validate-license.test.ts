@@ -6,11 +6,6 @@ const mockPrisma = {
   license: {
     findFirst: (...args: unknown[]) => mockFindFirst(...args),
   },
-  sleptonsaMemberProfile: {
-    findUnique: vi.fn(),
-    create: vi.fn(),
-    update: vi.fn(),
-  },
 };
 
 describe("validateLicense", () => {

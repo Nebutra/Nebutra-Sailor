@@ -11,7 +11,7 @@ from app.workers.celery_app import celery_app
 
 # Time limits. Celery sets none by default, so a hung vendor call would hold one of the
 # worker's two slots forever. Video is the long pole: the adapter's own bounded wait
-# (PARA_VIDEO_MAX_WAIT_SECONDS, default 20 min) fails the task with a typed
+# (VIDEO_MAX_WAIT_SECONDS, default 20 min) fails the task with a typed
 # `provider_timeout` first; these are the backstop above it, soft then hard. Both stay
 # below the Redis broker's visibility timeout (celery_app.py), or an unacked late-ack
 # task would be redelivered and generated — and paid for at the vendor — twice.

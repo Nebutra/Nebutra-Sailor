@@ -6,7 +6,7 @@ import { brand } from "@nebutra/brand/metadata";
  *
  * Each `line` is the one the product itself leads with.
  */
-export type ProductCategory = "Creative" | "Infrastructure" | "Developer";
+export type ProductCategory = "Infrastructure" | "Developer";
 
 export interface Product {
   id: string;
@@ -53,16 +53,6 @@ export const PRODUCTS: readonly Product[] = [
     href: `https://${at("kcq")}`,
     domain: at("kcq"),
   },
-  {
-    id: "para",
-    name: "Para",
-    line: "What are you making?",
-    what: "A creative canvas for ideas, objects and AI.",
-    whatZh: "承载想法、物件与 AI 的创作画布。",
-    category: "Creative",
-    href: `https://${at("para")}`,
-    domain: at("para"),
-  },
 ];
 
-export const CATEGORIES: readonly ProductCategory[] = ["Creative", "Infrastructure", "Developer"];
+export const CATEGORIES: readonly ProductCategory[] = ["Infrastructure", "Developer"];
