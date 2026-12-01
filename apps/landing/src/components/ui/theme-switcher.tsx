@@ -23,8 +23,8 @@ function ThemeOption({
       type="button"
       className={cn(
         // 44px touch target on phones; footer-sized on a pointer device.
-        "flex size-11 cursor-pointer items-center justify-center rounded-full transition-[background-color,color] md:size-7 [&_svg]:size-4 md:[&_svg]:size-3.5",
-        isActive ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground",
+        "relative z-10 flex size-11 cursor-pointer items-center justify-center rounded-full transition-[color,transform,scale] duration-micro ease-out active:scale-[0.96] motion-reduce:transform-none motion-reduce:active:scale-100 md:size-7 [&_svg]:size-4 md:[&_svg]:size-3.5",
+        isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
       )}
       role="radio"
       aria-checked={isActive}
@@ -47,12 +47,21 @@ function ThemeSwitcher() {
   if (!isMounted) {
     return <div className="h-12 w-34 md:h-8 md:w-22" />;
   }
+  const activeIndex = Math.max(
+    0,
+    THEME_OPTIONS.findIndex((option) => option.value === currentTheme),
+  );
   return (
     <div
-      className="inline-flex items-center rounded-full p-0.5 ring-1 ring-border ring-inset"
+      className="relative inline-flex items-center rounded-full p-0.5 ring-1 ring-border ring-inset"
       role="radiogroup"
       aria-label="Select color theme"
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0.5 left-0.5 size-11 rounded-full bg-muted shadow-xs transition-transform duration-flow ease-brand motion-reduce:transition-none md:size-7"
+        style={{ transform: `translateX(${activeIndex * 100}%)` }}
+      />
       {THEME_OPTIONS.map((option) => (
         <ThemeOption
           key={option.value}

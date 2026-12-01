@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/brand-marks";
+import { CatalogViewSwitch } from "@/components/catalog-view-switch";
 import { ModelList, ModelTable, type ShelfSort } from "@/components/model-table";
 import { SearchForm } from "@/components/search-form";
 import {
@@ -372,26 +373,15 @@ export function ModelsCatalog({
                   </>
                 ) : null}
               </p>
-              <nav
-                aria-label={t("view.label")}
-                className="flex items-center gap-1 rounded-[var(--radius-lg)] bg-muted p-1"
-              >
-                {(["table", "list"] as const).map((v) => (
-                  <Link
-                    key={v}
-                    href={href({ ...f, view: v })}
-                    aria-current={f.view === v ? "true" : undefined}
-                    className={cn(
-                      "inline-flex h-8 items-center rounded-[var(--radius-md)] px-2.5 text-xs font-medium transition-colors",
-                      f.view === v
-                        ? "bg-background text-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {t(`view.${v}`)}
-                  </Link>
-                ))}
-              </nav>
+              <CatalogViewSwitch
+                ariaLabel={t("view.label")}
+                activeView={f.view}
+                items={(["table", "list"] as const).map((v) => ({
+                  value: v,
+                  label: t(`view.${v}`),
+                  href: href({ ...f, view: v }),
+                }))}
+              />
             </div>
 
             {list.length === 0 ? (

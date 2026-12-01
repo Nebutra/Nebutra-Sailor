@@ -11,6 +11,7 @@ import {
 } from "../tokens/components/theme-switcher";
 import { cn } from "../utils/cn";
 import { asPlainStyle } from "../utils/primitive-props";
+import { useSlidingIndicator } from "../utils/use-sliding-indicator";
 
 export type ThemeSwitcherValue = "system" | "light" | "dark";
 
@@ -108,6 +109,11 @@ export const ThemeSwitcher = ({
   const providerTheme = isThemeSwitcherValue(theme) ? theme : "system";
   const selectedTheme = forcedTheme ?? value ?? (isProviderBound ? providerTheme : fallbackValue);
   const isReadOnly = disabled || forcedTheme !== undefined;
+  const trackRef = React.useRef<HTMLDivElement | null>(null);
+  const indicator = useSlidingIndicator(trackRef, 'label[data-checked="true"]', [
+    selectedTheme,
+    size,
+  ]);
 
   function handleChange(nextTheme: ThemeSwitcherValue) {
     if (isReadOnly) return;
@@ -128,17 +134,42 @@ export const ThemeSwitcher = ({
       <legend className="text-[length:var(--theme-switcher-font-size)] font-medium text-foreground">
         Select a display theme:
       </legend>
-      <div className="inline-flex h-[var(--theme-switcher-height)] items-center gap-[var(--theme-switcher-gap)] rounded-[var(--theme-switcher-radius)] border border-border bg-muted p-[var(--theme-switcher-padding)] text-muted-foreground">
+      <div
+        ref={trackRef}
+        data-indicator-ready={indicator.ready ? "true" : undefined}
+        className="group/ts relative isolate inline-flex h-[var(--theme-switcher-height)] items-center gap-[var(--theme-switcher-gap)] rounded-[var(--theme-switcher-radius)] border border-border bg-muted p-[var(--theme-switcher-padding)] text-muted-foreground"
+      >
+        {indicator.ready ? (
+          <span
+            aria-hidden="true"
+            data-slot="theme-switcher-indicator"
+            className={cn(
+              "pointer-events-none absolute start-0 top-0 z-0 h-[var(--sliding-h)] w-[var(--sliding-w)] rounded-[var(--theme-switcher-option-radius)] bg-background shadow-[0_1px_2px_rgb(0_0_0/0.06),0_0_0_1px_var(--edge-soft)] [transform:translate3d(var(--sliding-x),var(--sliding-y),0)]",
+              indicator.animated &&
+                "transition-[transform,width,height,opacity] duration-[var(--theme-switcher-duration)] ease-[var(--theme-switcher-easing)] motion-reduce:transition-none",
+            )}
+            style={
+              {
+                "--sliding-w": `${indicator.width}px`,
+                "--sliding-h": `${indicator.height}px`,
+                "--sliding-x": `${indicator.left}px`,
+                "--sliding-y": `${indicator.top}px`,
+              } as React.CSSProperties
+            }
+          />
+        ) : null}
         {THEME_OPTIONS.map(({ value: optionValue, label, icon: Icon }) => {
           const checked = selectedTheme === optionValue;
 
           return (
             <label
               key={optionValue}
+              data-checked={checked ? "true" : undefined}
               className={cn(
-                "relative inline-flex h-full min-w-[var(--theme-switcher-option-min-width)] cursor-pointer items-center justify-center gap-[var(--theme-switcher-gap)] rounded-[var(--theme-switcher-option-radius)] px-[var(--theme-switcher-option-padding-x)] text-[length:var(--theme-switcher-font-size)] font-medium transition-[background-color,box-shadow,color,opacity] duration-[var(--theme-switcher-duration)] ease-[var(--theme-switcher-easing)]",
-                "hover:text-foreground has-[:focus-visible]:ring-[length:var(--theme-switcher-focus-ring-width)] has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-[length:var(--theme-switcher-focus-ring-offset)] has-[:focus-visible]:ring-offset-background",
-                checked && "bg-background text-foreground shadow-xs",
+                "relative z-10 inline-flex h-full min-w-[var(--theme-switcher-option-min-width)] cursor-pointer items-center justify-center gap-[var(--theme-switcher-gap)] rounded-[var(--theme-switcher-option-radius)] px-[var(--theme-switcher-option-padding-x)] text-[length:var(--theme-switcher-font-size)] font-medium transition-[background-color,box-shadow,color,opacity,outline-color,transform,scale] duration-[var(--theme-switcher-duration)] ease-[var(--theme-switcher-easing)] active:scale-[0.97] motion-reduce:transform-none motion-reduce:active:scale-100",
+                "hover:text-foreground has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-[var(--focus-ring-color,hsl(var(--ring)/0.52))] has-[:focus-visible]:shadow-[var(--shadow-focus)]",
+                checked &&
+                  "bg-background text-foreground shadow-xs group-data-[indicator-ready=true]/ts:bg-transparent group-data-[indicator-ready=true]/ts:shadow-none",
                 isReadOnly && "cursor-not-allowed opacity-60",
               )}
             >

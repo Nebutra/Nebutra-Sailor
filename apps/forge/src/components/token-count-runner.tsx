@@ -1,7 +1,7 @@
 "use client";
 
 import { brand } from "@nebutra/brand/metadata";
-import { Button, Textarea } from "@nebutra/ui/primitives";
+import { Button, Tabs, Textarea } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { invokeForge, useDebouncedCallback } from "@/components/result-panels";
@@ -78,20 +78,18 @@ export function TokenCountRunner({ toolId }: { toolId: string }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
-        {ENCODINGS.map((e) => (
-          <Button
-            key={e.id}
-            type="button"
-            size="sm"
-            variant={encoding === e.id ? "ink" : "outline"}
-            onClick={() => setEncoding(e.id)}
-            title={e.hint}
-          >
-            {e.label}
-          </Button>
-        ))}
-      </div>
+      <Tabs
+        value={encoding}
+        onValueChange={(next) => setEncoding(next as (typeof ENCODINGS)[number]["id"])}
+        size="sm"
+        variant="button"
+        shape="pill"
+        tabs={ENCODINGS.map((e) => ({
+          value: e.id,
+          title: e.label,
+          tooltip: e.hint,
+        }))}
+      />
       <Textarea
         label={t("common.text")}
         id="token-count-input"

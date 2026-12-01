@@ -13,11 +13,11 @@ type FormControlSlot = "input" | "textarea" | "select";
 
 export const formControlFocusClassNames = {
   input:
-    "outline-none focus:border-ring focus:ring-[length:var(--input-focus-ring-width)] focus:ring-ring/30",
+    "outline-none focus:border-ring focus:ring-[length:var(--input-focus-ring-width)] focus:ring-ring/18",
   textarea:
-    "outline-none focus:border-ring focus:ring-[length:var(--textarea-focus-ring-width)] focus:ring-ring/30",
+    "outline-none focus:border-ring focus:ring-[length:var(--textarea-focus-ring-width)] focus:ring-ring/18",
   select:
-    "outline-none focus:border-ring focus:ring-[length:var(--select-focus-ring-width)] focus:ring-ring/30",
+    "outline-none focus:border-ring focus:ring-[length:var(--select-focus-ring-width)] focus:ring-ring/18",
 } as const satisfies Record<FormControlSlot, string>;
 
 export const formControlInvalidClassNames = {
@@ -32,32 +32,24 @@ export const formControlInvalidClassNames = {
 /**
  * Keyboard focus for controls drawn by a proxy: checkbox, radio, switch, toggle.
  *
- * Those controls hide the real <input> (`peer sr-only`) and paint a sibling
- * span. The global :focus-visible outline in design-tokens/static/base.css
- * lands on the hidden input, which is 1px and clipped — so keyboard focus was
- * invisible on every one of them (the radio even set peer-focus-visible:
- * outline-none). This paints the same outline — 2px, --ring, 2px offset — on
- * the proxy instead. Not a second ring: the input's own outline is invisible.
+ * Paints the 2026 double-layer optical halo (1px crisp inner ring + 3px diffused
+ * translucent outer aura via `--shadow-focus`) on the visible proxy span.
  */
 export const controlFocusProxyClassName =
-  "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[hsl(var(--ring))]";
+  "peer-focus-visible:outline-1 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-[var(--focus-ring-color,hsl(var(--ring)/0.52))] peer-focus-visible:shadow-[var(--shadow-focus)]";
 
 /**
  * Keyboard focus for a non-text control that is itself the focusable element:
- * button, combobox trigger, option cards, toggle-group items. Same outline as
- * the proxy recipe above (2px, --ring, 2px offset) but on :focus-visible, so
- * the control keeps its own corner radius and mouse focus draws nothing.
+ * button, combobox trigger, option cards, toggle-group items.
+ * 1px crisp inner ring + 3px soft outer halo, blooming smoothly on `:focus-visible`.
  */
 export const controlFocusVisibleClassName =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--ring))]";
+  "focus-visible:outline-1 focus-visible:outline-offset-1 focus-visible:outline-[var(--focus-ring-color,hsl(var(--ring)/0.52))] focus-visible:shadow-[var(--shadow-focus)]";
 
 /**
- * Keyboard focus for a native range input. The global :focus-visible rule
- * excludes `input`, and the thumb is a pseudo-element, so a focused slider
- * showed nothing at all (7 of 7 on the design site). Same outline as the
- * global rule, drawn on the thumb.
+ * Keyboard focus for a native range input thumb.
  */
 export const rangeThumbFocusClassName = [
-  "focus-visible:[&::-webkit-slider-thumb]:outline-2 focus-visible:[&::-webkit-slider-thumb]:outline-offset-2 focus-visible:[&::-webkit-slider-thumb]:outline-[hsl(var(--ring))]",
-  "focus-visible:[&::-moz-range-thumb]:outline-2 focus-visible:[&::-moz-range-thumb]:outline-offset-2 focus-visible:[&::-moz-range-thumb]:outline-[hsl(var(--ring))]",
+  "focus-visible:[&::-webkit-slider-thumb]:outline-1 focus-visible:[&::-webkit-slider-thumb]:outline-offset-1 focus-visible:[&::-webkit-slider-thumb]:outline-[var(--focus-ring-color,hsl(var(--ring)/0.52))] focus-visible:[&::-webkit-slider-thumb]:shadow-[var(--shadow-focus)]",
+  "focus-visible:[&::-moz-range-thumb]:outline-1 focus-visible:[&::-moz-range-thumb]:outline-offset-1 focus-visible:[&::-moz-range-thumb]:outline-[var(--focus-ring-color,hsl(var(--ring)/0.52))] focus-visible:[&::-moz-range-thumb]:shadow-[var(--shadow-focus)]",
 ].join(" ");

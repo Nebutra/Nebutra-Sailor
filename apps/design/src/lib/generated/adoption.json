@@ -24,10 +24,10 @@
   },
   "totals": {
     "apps": 14,
-    "tsxFiles": 1068,
-    "uiFiles": 703,
-    "uiRatio": 0.6582,
-    "hardcodedHex": 89,
+    "tsxFiles": 1076,
+    "uiFiles": 710,
+    "uiRatio": 0.6599,
+    "hardcodedHex": 90,
     "arbitraryFontSizes": 853
   },
   "apps": [
@@ -55,10 +55,10 @@
       "name": "design",
       "status": "wip",
       "graph": "labs",
-      "tsxFiles": 217,
-      "uiFiles": 178,
-      "uiRatio": 0.8203,
-      "hardcodedHex": 6,
+      "tsxFiles": 223,
+      "uiFiles": 181,
+      "uiRatio": 0.8117,
+      "hardcodedHex": 7,
       "arbitraryFontSizes": 109
     },
     {
@@ -125,9 +125,9 @@
       "name": "router",
       "status": "wip",
       "graph": "labs",
-      "tsxFiles": 39,
-      "uiFiles": 24,
-      "uiRatio": 0.6154,
+      "tsxFiles": 41,
+      "uiFiles": 26,
+      "uiRatio": 0.6341,
       "hardcodedHex": 13,
       "arbitraryFontSizes": 0
     },
@@ -166,8 +166,8 @@
       "status": "foundation",
       "graph": "core",
       "tsxFiles": 267,
-      "uiFiles": 170,
-      "uiRatio": 0.6367,
+      "uiFiles": 172,
+      "uiRatio": 0.6442,
       "hardcodedHex": 5,
       "arbitraryFontSizes": 38
     }

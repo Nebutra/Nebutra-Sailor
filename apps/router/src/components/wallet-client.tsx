@@ -2,7 +2,7 @@
 
 import { checkoutLink } from "@nebutra/billing/links";
 import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
-import { Button, NumberField } from "@nebutra/ui/primitives";
+import { Button, NumberField, ToggleGroup, ToggleGroupItem } from "@nebutra/ui/primitives";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -93,29 +93,31 @@ export function WalletClient() {
 
       <div className="rounded-[var(--radius-md)] border border-neutral-6 p-3">
         <p className="mb-2 text-xs font-semibold">{t("topUp")}</p>
-        <div className="mb-2 flex flex-wrap gap-1.5">
-          {PRESETS.map((preset) => {
-            const active = amount === String(preset);
-            return (
-              <Button
+        <div className="mb-2">
+          <ToggleGroup
+            type="single"
+            size="sm"
+            variant="pill"
+            aria-label={t("topUp")}
+            value={PRESETS.some((preset) => String(preset) === amount) ? amount : ""}
+            onValueChange={(next) => {
+              if (typeof next === "string" && next) {
+                setAmount(next);
+                setFieldError(null);
+              }
+            }}
+          >
+            {PRESETS.map((preset) => (
+              <ToggleGroupItem
                 key={preset}
-                type="button"
-                variant="outline"
-                size="sm"
-                aria-pressed={active}
-                onClick={() => {
-                  setAmount(String(preset));
-                  setFieldError(null);
-                }}
-                className={[
-                  "h-7 rounded-full px-2.5 text-xs font-medium tabular-nums",
-                  active ? "border-neutral-8 bg-neutral-3" : "border-neutral-6 text-neutral-11",
-                ].join(" ")}
+                value={String(preset)}
+                variant="pill"
+                className="tabular-nums"
               >
                 +{preset}
-              </Button>
-            );
-          })}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
         </div>
         <div className="flex flex-wrap items-end gap-2">
           <div className="w-32">

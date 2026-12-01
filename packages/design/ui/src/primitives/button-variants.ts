@@ -12,7 +12,7 @@ export const buttonVariants = cva(
     // active:scale-[0.97] press snapped instantly and the button felt dead
     // under the finger. Micro rail + ease-out, like every other form control;
     // motion governance pins them (primitives/__tests__/motion-governance.test.ts).
-    "transition-[background-color,border-color,box-shadow,color,transform] duration-micro ease-out",
+    "transition-[background-color,border-color,box-shadow,color,outline-color,transform,scale] duration-micro ease-out",
     "active:scale-[0.97] motion-reduce:transform-none motion-reduce:active:scale-100 motion-reduce:transition-none",
     controlFocusVisibleClassName,
     "disabled:pointer-events-none disabled:opacity-50",

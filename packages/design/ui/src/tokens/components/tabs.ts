@@ -72,6 +72,6 @@ export const tabsTokens = {
   focusRingOffset: primitiveFocusRing.offset,
   motion: {
     duration: primitiveTransition.duration.flow,
-    easing: primitiveTransition.easing.inOut,
+    easing: primitiveTransition.easing.default,
   },
 } as const;

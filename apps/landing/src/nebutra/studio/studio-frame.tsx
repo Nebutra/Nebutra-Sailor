@@ -2,7 +2,16 @@
 
 import { CATALOG, CATALOG_CATEGORIES, type CatalogEntry } from "@nebutra/ui/catalog";
 import { loadDemo } from "@nebutra/ui/catalog/loaders";
-import { Badge, Button, CodeBlock, CopyButton } from "@nebutra/ui/primitives";
+import {
+  Badge,
+  Button,
+  CodeBlock,
+  CopyButton,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import {
   Component,
@@ -268,10 +277,15 @@ function DemoCode({ id }: { id: string }) {
 }
 
 function DemoPanel({ id }: { id: string }) {
-  const [showCode, setShowCode] = useState(false);
+  const [view, setView] = useState<"preview" | "code">("preview");
   const install = `npx shadcn@latest add ${window.location.origin}/r/${id}.json`;
   return (
-    <section className="overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card">
+    <Tabs
+      value={view}
+      onValueChange={(next) => setView(next as "preview" | "code")}
+      size="xs"
+      className="gap-0 overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card"
+    >
       <header className="flex flex-wrap items-center justify-between gap-2 border-border border-b px-4 py-2.5">
         <h3 className="font-mono text-muted-foreground text-xs">{id}</h3>
         <div className="flex items-center gap-2">
@@ -282,19 +296,21 @@ function DemoPanel({ id }: { id: string }) {
             size="tiny"
             showToast={false}
           />
-          <Button type="button" variant="outline" size="sm" onClick={() => setShowCode((v) => !v)}>
-            {showCode ? "Preview" : "Code"}
-          </Button>
+          <TabsList>
+            <TabsTrigger value="preview">Preview</TabsTrigger>
+            <TabsTrigger value="code">Code</TabsTrigger>
+          </TabsList>
         </div>
       </header>
-      {showCode ? (
-        <DemoCode id={id} />
-      ) : (
+      <TabsContent value="preview" className="mt-0">
         <div className="flex min-h-56 items-center justify-center bg-background p-6">
           <LazyDemo id={id} />
         </div>
-      )}
-    </section>
+      </TabsContent>
+      <TabsContent value="code" className="mt-0">
+        <DemoCode id={id} />
+      </TabsContent>
+    </Tabs>
   );
 }
 

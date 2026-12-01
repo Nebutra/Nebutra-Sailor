@@ -1,5 +1,6 @@
 "use client";
 
+import { LayoutGroup, MotionConfig, motion } from "@nebutra/ui/shared/animation/motion";
 import { cn } from "@nebutra/ui/utils";
 import {
   type InfiniteData,
@@ -446,21 +447,29 @@ function NotificationsToolbar({
   const tc = useTranslations("copy.notificationsNotificationsPageClient");
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-      <div role="tablist" aria-label={tc("notificationFilter")} className="flex gap-1">
-        <FilterTabButton
-          active={filter === "all"}
-          onClick={() => onFilterChange("all")}
-          label={allLabel}
-          disabled={loading}
-        />
-        <FilterTabButton
-          active={filter === "unread"}
-          onClick={() => onFilterChange("unread")}
-          label={unreadLabel}
-          count={unreadCount}
-          disabled={loading}
-        />
-      </div>
+      <MotionConfig reducedMotion="user">
+        <LayoutGroup id="web-notifications-filter-tabs">
+          <div
+            role="tablist"
+            aria-label={tc("notificationFilter")}
+            className="inline-flex items-center gap-1 rounded-[var(--radius-lg)] bg-muted/60 p-1"
+          >
+            <FilterTabButton
+              active={filter === "all"}
+              onClick={() => onFilterChange("all")}
+              label={allLabel}
+              disabled={loading}
+            />
+            <FilterTabButton
+              active={filter === "unread"}
+              onClick={() => onFilterChange("unread")}
+              label={unreadLabel}
+              count={unreadCount}
+              disabled={loading}
+            />
+          </div>
+        </LayoutGroup>
+      </MotionConfig>
       <button
         type="button"
         onClick={() => void onMarkAllRead()}
@@ -615,18 +624,26 @@ function FilterTabButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "rounded-[var(--radius-md)] px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-        active
-          ? "bg-muted text-foreground"
-          : "text-muted-foreground hover:bg-muted hover:text-foreground",
+        "relative rounded-[var(--radius-md)] px-3 py-1.5 text-sm font-medium transition-[color,opacity,transform,scale] duration-micro ease-out active:scale-[0.98] motion-reduce:transform-none motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-50",
+        active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
       )}
     >
-      {label}
-      {typeof count === "number" && count > 0 ? (
-        <span className="ml-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-semibold text-background">
-          {count > 99 ? "99+" : count}
-        </span>
+      {active ? (
+        <motion.span
+          layoutId="web-notifications-filter-pill"
+          aria-hidden="true"
+          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+          className="pointer-events-none absolute inset-0 rounded-[var(--radius-md)] bg-background shadow-xs ring-1 ring-inset ring-[var(--edge-soft)]"
+        />
       ) : null}
+      <span className="relative z-10 inline-flex items-center">
+        {label}
+        {typeof count === "number" && count > 0 ? (
+          <span className="ml-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-semibold tabular-nums text-background">
+            {count > 99 ? "99+" : count}
+          </span>
+        ) : null}
+      </span>
     </button>
   );
 }

@@ -8,7 +8,9 @@ import {
 } from "../tokens/components/control-ladder";
 import { type SwitchSize, switchSizes, switchTokens } from "../tokens/components/switch";
 import { cn } from "../utils/cn";
+import { mergeRefs } from "../utils/direction";
 import { asPlainStyle } from "../utils/primitive-props";
+import { useSlidingIndicator } from "../utils/use-sliding-indicator";
 import { controlFocusProxyClassName } from "./form-control";
 
 type SwitchCssVar =
@@ -134,32 +136,67 @@ const SwitchRoot = function SwitchRoot({
 }: SwitchProps & { ref?: React.Ref<HTMLDivElement> | undefined }) {
   const generatedName = React.useId();
   const resolvedName = name ?? generatedName;
+  const rootRef = React.useRef<HTMLDivElement | null>(null);
+  const mergedRef = React.useMemo(() => mergeRefs(rootRef, ref), [ref]);
+  const [internalTick, setInternalTick] = React.useState(0);
+  const handleGroupChange = React.useCallback(
+    (next: string) => {
+      setInternalTick((t) => t + 1);
+      onValueChange?.(next);
+    },
+    [onValueChange],
+  );
+  const indicator = useSlidingIndicator(
+    rootRef,
+    '[data-slot="switch-control"]:has(input:checked)',
+    [value, defaultValue, size, internalTick],
+  );
   const context = React.useMemo<SwitchContextValue>(
     () => ({
       defaultValue,
       disabled,
       name: resolvedName,
-      onValueChange,
+      onValueChange: handleGroupChange,
       size,
       value,
     }),
-    [defaultValue, disabled, onValueChange, resolvedName, size, value],
+    [defaultValue, disabled, handleGroupChange, resolvedName, size, value],
   );
 
   return (
     <SwitchContext.Provider value={context}>
       <div
-        ref={ref}
+        ref={mergedRef}
         data-slot="switch"
+        data-indicator-ready={indicator.ready ? "true" : undefined}
         role="radiogroup"
         className={cn(
-          "inline-flex h-[var(--switch-height)] items-center gap-[var(--switch-gap)] rounded-[var(--switch-radius)] border border-border bg-muted p-[calc(var(--switch-padding)-1px)] text-muted-foreground",
+          "group/sw relative isolate inline-flex h-[var(--switch-height)] items-center gap-[var(--switch-gap)] rounded-[var(--switch-radius)] border border-border bg-muted p-[calc(var(--switch-padding)-1px)] text-muted-foreground",
           disabled && "cursor-not-allowed opacity-60",
           className,
         )}
         style={getSwitchStyle(size, style)}
         {...props}
       >
+        {indicator.ready ? (
+          <span
+            aria-hidden="true"
+            data-slot="switch-indicator"
+            className={cn(
+              "pointer-events-none absolute start-0 top-0 z-0 h-[var(--sliding-h)] w-[var(--sliding-w)] rounded-[var(--switch-control-radius)] bg-background shadow-[0_1px_2px_rgb(0_0_0/0.06),0_0_0_1px_var(--edge-soft)] [transform:translate3d(var(--sliding-x),var(--sliding-y),0)]",
+              indicator.animated &&
+                "transition-[transform,width,height,opacity] duration-[var(--switch-duration)] ease-[var(--switch-easing)] motion-reduce:transition-none",
+            )}
+            style={
+              {
+                "--sliding-w": `${indicator.width}px`,
+                "--sliding-h": `${indicator.height}px`,
+                "--sliding-x": `${indicator.left}px`,
+                "--sliding-y": `${indicator.top}px`,
+              } as React.CSSProperties
+            }
+          />
+        ) : null}
         {children}
       </div>
     </SwitchContext.Provider>
@@ -249,9 +286,9 @@ const SwitchControl = function SwitchControl({
       <span
         aria-hidden={icon ? true : undefined}
         className={cn(
-          "inline-flex h-full w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--switch-control-radius)] px-[var(--switch-control-padding-x)] font-medium text-[length:var(--switch-font-size)]",
-          "text-muted-foreground transition-[background-color,box-shadow,color] duration-[var(--switch-duration)] ease-[var(--switch-easing)]",
-          "peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm",
+          "relative z-10 inline-flex h-full w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--switch-control-radius)] px-[var(--switch-control-padding-x)] font-medium text-[length:var(--switch-font-size)]",
+          "text-muted-foreground transition-[background-color,box-shadow,color,outline-color,transform,scale] duration-[var(--switch-duration)] ease-[var(--switch-easing)] active:scale-[0.98] motion-reduce:transform-none motion-reduce:active:scale-100",
+          "peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm group-data-[indicator-ready=true]/sw:peer-checked:bg-transparent group-data-[indicator-ready=true]/sw:peer-checked:shadow-none",
           controlFocusProxyClassName,
           "",
           "peer-disabled:pointer-events-none peer-disabled:text-muted-foreground/60",

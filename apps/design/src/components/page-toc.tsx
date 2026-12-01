@@ -3,44 +3,71 @@
 /**
  * On-this-page, read out of the rendered article.
  *
- * The colour page is sixteen screens tall and had no way through it but the
- * scrollbar. A table of contents is the obvious fix, and the obvious way to
- * build it — pass each page's sections in as data — is the wrong one: it puts
- * the list and the headings in two places, and they drift the first time
- * somebody renames a section without remembering there is a second copy.
- *
- * So it reads the DOM. Every `Section` gives its heading an id derived from its
- * own title, this finds them after mount, and a page with fewer than two
- * sections renders no rail at all rather than a list of one.
+ * Every `Section` gives its heading an id derived from its own title, this
+ * finds them after mount, separates any trailing numeric count badge (`<span>`)
+ * so `"Core"` and `"38"` never concatenate into `"Core38"`, and hides on pages
+ * with fewer than two sections.
  */
 
 import { cn } from "@nebutra/ui/utils";
 import { usePathname } from "next/navigation";
 import * as React from "react";
+import { useDesignLocale } from "@/components/locale-provider";
 
 interface Heading {
   id: string;
   text: string;
+  count?: string;
+}
+
+export function extractHeading(node: HTMLElement): Heading {
+  const id = node.parentElement?.id ?? "";
+  const directSpans = [...node.querySelectorAll<HTMLElement>(":scope > span")];
+  const lastSpan = directSpans[directSpans.length - 1];
+  const trailingCount = lastSpan?.textContent?.trim() ?? "";
+
+  if (lastSpan && /^\d+$/.test(trailingCount)) {
+    const clone = node.cloneNode(true) as HTMLElement;
+    const cloneSpans = clone.querySelectorAll(":scope > span");
+    cloneSpans[cloneSpans.length - 1]?.remove();
+    return {
+      id,
+      text: clone.textContent?.trim() ?? "",
+      count: trailingCount,
+    };
+  }
+
+  return {
+    id,
+    text: node.textContent?.trim() ?? "",
+  };
 }
 
 export function PageToc() {
   const pathname = usePathname();
+  const { locale, t } = useDesignLocale();
   const [headings, setHeadings] = React.useState<Heading[]>([]);
   const [active, setActive] = React.useState<string>("");
 
-  // Keyed on pathname: the app router keeps this mounted across routes, so a
-  // one-shot read on mount would leave the previous page's sections in the rail.
+  // Keyed on pathname and locale: re-reads headings when routes or language change.
   React.useEffect(() => {
-    const found = [...document.querySelectorAll<HTMLElement>("main section[id] > h2")].map(
-      (node) => ({
-        id: node.parentElement?.id ?? "",
-        text: node.textContent?.trim() ?? "",
-      }),
-    );
-    const usable = found.filter((heading) => heading.id && heading.text);
-    setHeadings(usable);
-    setActive(usable[0]?.id ?? "");
-  }, [pathname]);
+    const routeKey = `${pathname}:${locale}`;
+    const scan = () => {
+      if (!routeKey) return;
+      const found = [...document.querySelectorAll<HTMLElement>("main section[id] > h2")].map(
+        extractHeading,
+      );
+      const usable = found.filter((heading) => heading.id && heading.text);
+      setHeadings(usable);
+      setActive((current) =>
+        usable.some((heading) => heading.id === current) ? current : (usable[0]?.id ?? ""),
+      );
+    };
+
+    scan();
+    const frame = window.requestAnimationFrame(scan);
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname, locale]);
 
   React.useEffect(() => {
     if (headings.length === 0) return;
@@ -66,26 +93,31 @@ export function PageToc() {
 
   return (
     <nav
-      aria-label="On this page"
+      aria-label={t("On this page", "本页目录")}
       className="sticky top-16 hidden max-h-[calc(100dvh-4rem)] w-56 shrink-0 flex-col self-start overflow-y-auto py-12 pe-6 xl:flex"
     >
-      <span className="pb-3 font-medium text-foreground text-sm">On this page</span>
-      {/* A hairline rail with the current section marked on it — position in
-          the article, not a second menu competing with the sidebar. */}
+      <span className="pb-3 font-medium text-foreground text-sm">
+        {t("On this page", "本页目录")}
+      </span>
       <ul className="m-0 flex list-none flex-col border-hairline border-s p-0">
         {headings.map((heading) => (
           <li key={heading.id}>
             <a
               aria-current={active === heading.id ? "location" : undefined}
               className={cn(
-                "-ms-px block border-s-2 py-1.5 ps-3 text-ui no-underline transition-colors duration-micro",
+                "-ms-px flex items-baseline justify-between gap-2 border-s-2 py-1.5 ps-3 text-ui no-underline transition-colors duration-micro",
                 active === heading.id
                   ? "border-primary text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground",
               )}
               href={`#${heading.id}`}
             >
-              {heading.text}
+              <span className="min-w-0 truncate">{heading.text}</span>
+              {heading.count ? (
+                <span className="shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
+                  {heading.count}
+                </span>
+              ) : null}
             </a>
           </li>
         ))}

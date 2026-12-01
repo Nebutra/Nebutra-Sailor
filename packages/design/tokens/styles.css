@@ -1803,10 +1803,34 @@ body {
  * unlayered, `.outline-none` emits inside `@layer components;@layer utilities`.
  */
 :focus-visible:not(
-    :where(input, textarea, select, [cmdk-input], [role="textbox"], [contenteditable="true"])
+    :where(
+        input,
+        textarea,
+        select,
+        [cmdk-input],
+        [role="textbox"],
+        [role="combobox"],
+        [data-slot="select-trigger"],
+        [contenteditable="true"]
+      )
   ) {
-  outline: 2px solid hsl(var(--ring));
-  outline-offset: 2px;
+  outline: 1px solid hsl(var(--ring) / var(--focus-ring-inner-alpha, 0.52));
+  outline-offset: 1px;
+  box-shadow: var(
+    --shadow-focus,
+    0 0 0 1px hsl(var(--background)),
+    0 0 0 2px hsl(var(--ring) / var(--focus-ring-inner-alpha, 0.52)),
+    0 0 0 5px hsl(var(--ring) / var(--focus-ring-halo-alpha, 0.15))
+  );
+  transition:
+    box-shadow 140ms var(--motion-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    outline-color 140ms var(--motion-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :focus-visible {
+    transition: none;
+  }
 }
 
 ::selection {
@@ -1831,6 +1855,29 @@ body {
   }
   to {
     transform: translateY(0);
+  }
+}
+
+/* Directional tab/panel micro-transitions (2026 spatial continuity) */
+@keyframes tabs-panel-from-end {
+  from {
+    opacity: 0.45;
+    transform: translate3d(6px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tabs-panel-from-start {
+  from {
+    opacity: 0.45;
+    transform: translate3d(-6px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 

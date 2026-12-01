@@ -93,7 +93,7 @@ function CloseButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="relative ml-4 rounded-full p-1 opacity-70 transition-opacity after:absolute after:-inset-1.5 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80"
+      className="relative ml-4 rounded-full p-1 opacity-70 transition-opacity after:absolute after:-inset-1.5 hover:opacity-100 focus-visible:outline-1 focus-visible:outline-offset-1 focus-visible:outline-white/60 focus-visible:shadow-[0_0_0_3px_rgb(255_255_255/0.2)]"
       aria-label="Dismiss banner"
     >
       <svg

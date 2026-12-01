@@ -1,6 +1,13 @@
 "use client";
 
-import { Button, Card, ChoiceboxGroup, Input } from "@nebutra/ui/primitives";
+import {
+  Button,
+  Card,
+  ChoiceboxGroup,
+  Input,
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@nebutra/ui/primitives";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -296,24 +303,39 @@ export function CheckoutPanel({
 
       {range && currency ? (
         <div className="mt-6">
-          <div className="mb-2 flex flex-wrap gap-2">
-            {PRESETS[currency]
-              .filter((p) => p >= range.min && p <= range.max)
-              .map((preset) => (
-                <Button
-                  key={preset}
-                  type="button"
-                  size="sm"
-                  variant={amount === String(preset) ? "secondary" : "outline"}
-                  aria-pressed={amount === String(preset)}
-                  onClick={() => {
-                    setAmount(String(preset));
-                    setProblem(null);
-                  }}
-                >
-                  {money(preset, currency)}
-                </Button>
-              ))}
+          <div className="mb-3">
+            <ToggleGroup
+              type="single"
+              size="sm"
+              variant="pill"
+              aria-label={t("amount.label", { currency })}
+              value={
+                PRESETS[currency].some(
+                  (p) => p >= range.min && p <= range.max && String(p) === amount,
+                )
+                  ? amount
+                  : ""
+              }
+              onValueChange={(next) => {
+                if (typeof next === "string" && next) {
+                  setAmount(next);
+                  setProblem(null);
+                }
+              }}
+            >
+              {PRESETS[currency]
+                .filter((p) => p >= range.min && p <= range.max)
+                .map((preset) => (
+                  <ToggleGroupItem
+                    key={preset}
+                    value={String(preset)}
+                    variant="pill"
+                    className="tabular-nums"
+                  >
+                    {money(preset, currency)}
+                  </ToggleGroupItem>
+                ))}
+            </ToggleGroup>
           </div>
           <Input
             id="checkout-amount"

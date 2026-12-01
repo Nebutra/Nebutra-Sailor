@@ -38,6 +38,26 @@
   }
 }
 
+/* Focus-ring inspector for the component playground stage: surfaces the L0
+   double-layer optical focus halo on the primary rendered control. */
+[data-focus-inspect="true"]
+  :is(
+    button,
+    input:not(.sr-only),
+    textarea,
+    select,
+    a[href],
+    [role="combobox"],
+    [role="switch"],
+    [role="slider"],
+    [tabindex]:not([tabindex="-1"])
+  ):first-of-type,
+[data-focus-inspect="true"] input.sr-only:first-of-type + span {
+  outline: 1px solid var(--focus-ring-color, hsl(var(--ring) / 0.52));
+  outline-offset: 1px;
+  box-shadow: var(--shadow-focus);
+}
+
 /* Hand-written transitions on this site are all micro-feedback; honour the
    user's preference once, here, instead of per element. */
 @media (prefers-reduced-motion: reduce) {

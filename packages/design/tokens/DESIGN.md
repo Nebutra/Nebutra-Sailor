@@ -220,9 +220,9 @@ Factory 6, Notion 6, Raycast 6, Stripe 4, Vanta pill, Vercel 6.
 | `--border-hairline`, `--border-hairline-hover` | Complete hairline colours (not channels) |
 | `--border-strong` | The language's heavy stroke, declared per skin (Vanta carbon ink lives here) |
 | `--border-default` | "This language's outline": the hairline, or the ink when `recipe.outline = "ink"` |
-| `--focus-ring-width` / `--focus-ring-offset` | 2px ring, 2px gap |
-| `--focus-ring-color` | `hsl(var(--ring))` |
-| `--shadow-focus` | Page-colour gap, then the ring. `--focus-ring` is the same recipe |
+| `--focus-ring-width` / `--focus-ring-halo-width` / `--focus-ring-offset` | 1px inner ring, 3px diffused outer halo, 1px breather |
+| `--focus-ring-color` / `--focus-ring-halo-color` | `hsl(var(--ring) / var(--focus-ring-inner-alpha))` + diffused outer aura |
+| `--shadow-focus` | Page-colour breather, 1px crisp inner ring, 3px soft halo. `--focus-ring` is the same recipe |
 | `--dot-matrix-color` / `-size` / `-image` | The dot grid behind stages and previews |
 
 Tailwind: `shadow-border`, `shadow-border-hover`, `shadow-border-strong`

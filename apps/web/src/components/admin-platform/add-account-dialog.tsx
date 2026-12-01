@@ -12,6 +12,7 @@ import {
   Field,
   Input,
 } from "@nebutra/ui/primitives";
+import { LayoutGroup, MotionConfig, motion } from "@nebutra/ui/shared/animation/motion";
 import { cn } from "@nebutra/ui/utils";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -259,33 +260,45 @@ export function AddAccountDialog({ serviceId, syncAction, className }: AddAccoun
               <p className="px-4 pt-3 pb-1.5 font-medium text-muted-foreground text-xs">
                 {tc("provider")}
               </p>
-              <ul className="pb-2" aria-label={tc("provider2")}>
-                {LOGIN_PROVIDER_OPTIONS.map((option) => {
-                  const active = option.id === provider;
-                  return (
-                    <li key={option.id}>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        aria-pressed={active}
-                        disabled={step !== "provider"}
-                        onClick={() => setProvider(option.id)}
-                        className={cn(
-                          "h-auto w-full flex-col items-start gap-0.5 whitespace-normal rounded-none px-4 py-2 text-left font-normal hover:text-foreground active:scale-100 disabled:cursor-default disabled:opacity-100",
-                          active
-                            ? "bg-muted hover:bg-muted"
-                            : "hover:bg-muted/60 disabled:hover:bg-transparent",
-                        )}
-                      >
-                        <span className="font-medium leading-5">{option.label}</span>
-                        <span className="text-muted-foreground text-xs leading-4">
-                          {option.hint}
-                        </span>
-                      </Button>
-                    </li>
-                  );
-                })}
-              </ul>
+              <MotionConfig reducedMotion="user">
+                <LayoutGroup id="web-add-account-provider-list">
+                  <ul className="pb-2" aria-label={tc("provider2")}>
+                    {LOGIN_PROVIDER_OPTIONS.map((option) => {
+                      const active = option.id === provider;
+                      return (
+                        <li key={option.id}>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            aria-pressed={active}
+                            disabled={step !== "provider"}
+                            onClick={() => setProvider(option.id)}
+                            className={cn(
+                              "relative h-auto w-full flex-col items-start gap-0.5 whitespace-normal rounded-none px-4 py-2 text-left font-normal hover:bg-transparent hover:text-foreground active:scale-100 disabled:cursor-default disabled:opacity-100",
+                              !active && "hover:bg-muted/60 disabled:hover:bg-transparent",
+                            )}
+                          >
+                            {active ? (
+                              <motion.span
+                                layoutId="web-add-account-provider-active"
+                                aria-hidden="true"
+                                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                className="pointer-events-none absolute inset-0 bg-muted"
+                              />
+                            ) : null}
+                            <span className="relative z-10 font-medium leading-5">
+                              {option.label}
+                            </span>
+                            <span className="relative z-10 text-muted-foreground text-xs leading-4">
+                              {option.hint}
+                            </span>
+                          </Button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </LayoutGroup>
+              </MotionConfig>
             </div>
 
             {/* Right: sign-in panel */}

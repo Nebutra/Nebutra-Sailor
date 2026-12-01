@@ -19,6 +19,7 @@ import { Dialog, DialogContent, DialogTitle, Input, Kbd } from "@nebutra/ui/prim
 import { cn } from "@nebutra/ui/utils";
 import { useRouter } from "next/navigation";
 import * as React from "react";
+import { useDesignLocale } from "@/components/locale-provider";
 import { type CommandEntry, rank } from "@/lib/command-rank";
 
 export type { CommandEntry };
@@ -27,6 +28,7 @@ const MAX_RESULTS = 12;
 
 export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
   const router = useRouter();
+  const { t } = useDesignLocale();
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [active, setActive] = React.useState(0);
@@ -87,14 +89,14 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
     <>
       <button
         aria-keyshortcuts="Meta+K Control+K"
-        aria-label="Search the design system"
+        aria-label={t("Search the design system", "搜索设计系统")}
         className="flex h-9 items-center gap-2 rounded-[min(var(--radius-lg),0.5rem)] text-muted-foreground transition-[background-color,border-color,color] duration-micro ease-out hover:text-foreground max-lg:w-8 max-lg:justify-center max-lg:hover:bg-muted lg:w-full lg:border lg:border-transparent lg:bg-muted/50 lg:pe-1.5 lg:ps-2.5 lg:hover:border-hairline/30 lg:hover:bg-card"
         onClick={() => handleOpenChange(true)}
         type="button"
       >
         <MagnifyingGlass aria-hidden className="size-4 shrink-0" />
         <span className="hidden min-w-0 flex-1 truncate whitespace-nowrap text-start text-ui lg:inline">
-          Search documentation…
+          {t("Search documentation…", "搜索文档与组件…")}
         </span>
         <Kbd
           className="hidden shrink-0 border-hairline/20 bg-background/70 text-2xs lg:inline-flex"
@@ -110,11 +112,13 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
           className="top-[12vh] max-w-xl translate-y-0 gap-0 overflow-hidden rounded-[var(--radius-lg)] bg-popover p-0 shadow-ambient-lg ring-1 ring-hairline"
           initialFocus={inputRef}
         >
-          <DialogTitle className="sr-only">Search the design system</DialogTitle>
+          <DialogTitle className="sr-only">
+            {t("Search the design system", "搜索设计系统")}
+          </DialogTitle>
           <div className="flex items-center border-hairline border-b ps-4 pe-10">
             <MagnifyingGlass aria-hidden className="size-4 shrink-0 text-muted-foreground" />
             <Input
-              aria-label="Search tokens, components, patterns"
+              aria-label={t("Search tokens, components, patterns", "搜索设计令牌、组件与模式")}
               className="h-12 rounded-none px-2.5 text-base focus-visible:outline-none"
               onKeyDown={(event) => {
                 if (event.key === "ArrowDown") {
@@ -134,7 +138,10 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
                 setQuery(next);
                 setActive(0);
               }}
-              placeholder="Search tokens, components, patterns…"
+              placeholder={t(
+                "Search tokens, components, patterns…",
+                "搜索设计令牌、组件、设计模式…",
+              )}
               ref={inputRef}
               tone="bare"
               value={query}
@@ -144,7 +151,7 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
           <div className="max-h-[52vh] overflow-y-auto p-1.5">
             {results.length === 0 ? (
               <p className="px-3 py-6 text-center text-muted-foreground text-ui">
-                Nothing matches “{query}”.
+                {t(`Nothing matches “${query}”.`, `未找到匹配“${query}”的结果。`)}
               </p>
             ) : (
               results.map((entry, index) => (

@@ -59,7 +59,7 @@ describe("form primitive focus governance", () => {
     expect(formControlFocusClassNames[slot]).toContain(
       `focus:ring-[length:var(--${slot}-focus-ring-width)]`,
     );
-    expect(formControlFocusClassNames[slot]).toMatch(/\bfocus:ring-ring\/30\b/u);
+    expect(formControlFocusClassNames[slot]).toMatch(/\bfocus:ring-ring\/18\b/u);
     expect(formControlFocusClassNames[slot]).not.toMatch(/\bfocus-visible:/u);
     expect(formControlInvalidClassNames[slot]).toMatch(/\baria-invalid:border-destructive\/60\b/u);
     expect(formControlInvalidClassNames[slot]).toMatch(
@@ -118,9 +118,16 @@ describe("form primitive focus governance", () => {
     const source = readFileSync(file, "utf8");
 
     expect(source).toContain(":focus-visible:not(");
-    expect(source).toContain(
-      ':where(input, textarea, select, [cmdk-input], [role="textbox"], [contenteditable="true"])',
-    );
+    for (const excluded of [
+      "input,",
+      "textarea,",
+      "select,",
+      "[cmdk-input],",
+      '[role="textbox"],',
+      '[contenteditable="true"]',
+    ]) {
+      expect(source).toContain(excluded);
+    }
   });
 
   it.each(
@@ -129,7 +136,8 @@ describe("form primitive focus governance", () => {
     const source = readFileSync(file, "utf8");
     const rule = source.slice(source.indexOf(":focus-visible:not(")).split("}")[0];
 
-    expect(rule).toMatch(/outline:\s*2px solid/);
+    expect(rule).toMatch(/outline:\s*1px solid/);
+    expect(rule).toMatch(/--shadow-focus/);
     expect(rule).not.toMatch(/border(?:-[a-z-]+)?\s*:/);
   });
 });

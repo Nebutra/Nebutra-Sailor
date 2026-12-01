@@ -6,6 +6,10 @@ import {
   Button,
   CopyButton,
   Select,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Textarea,
   ToggleGroup,
   ToggleGroupItem,
@@ -324,85 +328,81 @@ export function PlaygroundClient({
         aria-label={t("reply")}
         className="flex min-h-[320px] flex-col overflow-hidden rounded-[var(--radius-xl)] border border-border bg-card shadow-glass-sm lg:min-h-0"
       >
-        <div className="flex h-11 items-center justify-between gap-3 border-b border-border pr-2 pl-1">
-          <ToggleGroup
-            type="single"
-            size="sm"
-            variant="outline"
-            aria-label={t("paneLabel")}
-            value={pane}
-            onValueChange={(value) => {
-              if (value === "response" || value === "code") setPane(value);
-            }}
-            className="border-0 p-0"
-          >
-            <ToggleGroupItem value="response" className="border-0 text-sm">
-              {t("reply")}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="code" className="border-0 text-sm">
-              {t("code")}
-            </ToggleGroupItem>
-          </ToggleGroup>
-          {pane === "code" ? (
-            <div className="flex items-center gap-1">
-              <ToggleGroup
-                type="single"
-                size="sm"
-                aria-label={t("language")}
-                value={lang}
-                onValueChange={(value) => {
-                  if (value === "curl" || value === "python" || value === "typescript")
-                    setLang(value);
-                }}
-                className="p-0.5"
-              >
-                <ToggleGroupItem value="curl" className="h-7 px-2 text-xs">
-                  cURL
-                </ToggleGroupItem>
-                <ToggleGroupItem value="python" className="h-7 px-2 text-xs">
-                  Python
-                </ToggleGroupItem>
-                <ToggleGroupItem value="typescript" className="h-7 px-2 text-xs">
-                  TypeScript
-                </ToggleGroupItem>
-              </ToggleGroup>
-              <CopyButton value={code} label={t("copy")} copiedLabel={t("copied")} size="sm" />
-            </div>
-          ) : (
-            <span className="truncate font-mono text-xs text-muted-foreground">{model}</span>
-          )}
-        </div>
-        <div className="flex-1 overflow-auto">
-          {pane === "code" ? (
+        <Tabs
+          value={pane}
+          onValueChange={(value) => {
+            if (value === "response" || value === "code") setPane(value);
+          }}
+          size="sm"
+          className="flex min-h-0 flex-1 flex-col gap-0"
+        >
+          <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-border px-2">
+            <TabsList aria-label={t("paneLabel")}>
+              <TabsTrigger value="response">{t("reply")}</TabsTrigger>
+              <TabsTrigger value="code">{t("code")}</TabsTrigger>
+            </TabsList>
+            {pane === "code" ? (
+              <div className="flex items-center gap-1">
+                <ToggleGroup
+                  type="single"
+                  size="sm"
+                  aria-label={t("language")}
+                  value={lang}
+                  onValueChange={(value) => {
+                    if (value === "curl" || value === "python" || value === "typescript")
+                      setLang(value);
+                  }}
+                  className="p-0.5"
+                >
+                  <ToggleGroupItem value="curl" className="h-7 px-2 text-xs">
+                    cURL
+                  </ToggleGroupItem>
+                  <ToggleGroupItem value="python" className="h-7 px-2 text-xs">
+                    Python
+                  </ToggleGroupItem>
+                  <ToggleGroupItem value="typescript" className="h-7 px-2 text-xs">
+                    TypeScript
+                  </ToggleGroupItem>
+                </ToggleGroup>
+                <CopyButton value={code} label={t("copy")} copiedLabel={t("copied")} size="sm" />
+              </div>
+            ) : (
+              <span className="truncate font-mono text-xs text-muted-foreground">{model}</span>
+            )}
+          </div>
+          <TabsContent value="response" keepMounted className="mt-0 flex-1 overflow-auto">
+            {turns.length === 0 ? (
+              <div className="relative flex h-full min-h-[18rem] items-center justify-center p-6">
+                {/* Ghost reply: the shape the answer will take, so the pane is never a void. */}
+                <div aria-hidden className="absolute inset-x-6 top-6 space-y-2.5 opacity-60">
+                  <span className="block h-2.5 w-24 rounded-full bg-muted" />
+                  <span className="block h-2.5 w-11/12 rounded-full bg-muted" />
+                  <span className="block h-2.5 w-4/5 rounded-full bg-muted" />
+                  <span className="block h-2.5 w-2/3 rounded-full bg-muted" />
+                </div>
+                <div className="relative rounded-[var(--radius-xl)] border border-border bg-card/90 px-5 py-4 text-center shadow-glass-sm backdrop-blur">
+                  <p className="text-sm font-medium">{t("emptyTitle")}</p>
+                  <p className="mt-1 max-w-xs text-xs text-muted-foreground">
+                    {t("emptyDescription")}
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <ul className="divide-y divide-border">
+                {turns.map((turn) => (
+                  <li key={turn.id} className="p-4">
+                    <TurnView turn={turn} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </TabsContent>
+          <TabsContent value="code" keepMounted className="mt-0 flex-1 overflow-auto">
             <pre className="p-4 font-mono text-xs leading-relaxed text-foreground">
               <code>{code}</code>
             </pre>
-          ) : turns.length === 0 ? (
-            <div className="relative flex h-full min-h-[18rem] items-center justify-center p-6">
-              {/* Ghost reply: the shape the answer will take, so the pane is never a void. */}
-              <div aria-hidden className="absolute inset-x-6 top-6 space-y-2.5 opacity-60">
-                <span className="block h-2.5 w-24 rounded-full bg-muted" />
-                <span className="block h-2.5 w-11/12 rounded-full bg-muted" />
-                <span className="block h-2.5 w-4/5 rounded-full bg-muted" />
-                <span className="block h-2.5 w-2/3 rounded-full bg-muted" />
-              </div>
-              <div className="relative rounded-[var(--radius-xl)] border border-border bg-card/90 px-5 py-4 text-center shadow-glass-sm backdrop-blur">
-                <p className="text-sm font-medium">{t("emptyTitle")}</p>
-                <p className="mt-1 max-w-xs text-xs text-muted-foreground">
-                  {t("emptyDescription")}
-                </p>
-              </div>
-            </div>
-          ) : (
-            <ul className="divide-y divide-border">
-              {turns.map((turn) => (
-                <li key={turn.id} className="p-4">
-                  <TurnView turn={turn} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+          </TabsContent>
+        </Tabs>
       </section>
     </div>
   );

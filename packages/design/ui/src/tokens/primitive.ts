@@ -237,6 +237,7 @@ export const primitiveTransition = {
 // ─── Focus Ring ───────────────────────────────────────────────────────────────
 
 export const primitiveFocusRing = {
-  width: 2, // px
-  offset: 2, // px — gap between element and ring
+  width: 1, // px — crisp inner ring
+  halo: 3, // px — diffused outer optical halo
+  offset: 1, // px — surface breather between element and inner ring
 } as const;

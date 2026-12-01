@@ -4,7 +4,7 @@
  * Live format / minify journey — shared by CSS/HTML/YAML/TOML/SQL/JS/XML/JSON minify.
  * Input debounce → invoke → before/after dual pane + download as file.
  */
-import { Button, Input, Textarea } from "@nebutra/ui/primitives";
+import { Button, Input, Textarea, Toggle } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -152,18 +152,19 @@ export function FormatLiveRunner({
         className="font-mono text-sm"
       />
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-3">
         <Button type="button" variant="ink" disabled={loading} onClick={() => void run(text, true)}>
           {loading ? t("running") : t("run")}
         </Button>
-        <Button
-          type="button"
-          variant={live ? "outline" : "ghost"}
-          size="sm"
-          onClick={() => setLive((v) => !v)}
+        <Toggle
+          size="small"
+          direction="switch-first"
+          labelCasing="normal"
+          checked={live}
+          onCheckedChange={(checked) => setLive(checked)}
         >
-          {live ? t("liveHint") : "Live off"}
-        </Button>
+          {t("liveHint")}
+        </Toggle>
         {output ? (
           <Button
             type="button"

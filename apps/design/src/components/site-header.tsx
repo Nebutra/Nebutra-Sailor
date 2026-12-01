@@ -20,11 +20,16 @@ import { Button, ThemeToggle } from "@nebutra/ui/primitives";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { useDesignLocale } from "@/components/locale-provider";
+import { Segmented } from "@/components/segmented";
 import { TopNav } from "@/components/site-nav";
 import { useMounted } from "@/lib/use-mounted";
 
+const LOCALE_OPTIONS = ["EN", "中文"] as const;
+
 export function SiteHeader({ search, menu }: { search: ReactNode; menu: ReactNode }) {
   const { resolvedTheme, setTheme } = useTheme();
+  const { locale, setLocale, t } = useDesignLocale();
   const mounted = useMounted();
 
   return (
@@ -64,7 +69,7 @@ export function SiteHeader({ search, menu }: { search: ReactNode; menu: ReactNod
           {/* One mount: the palette owns the Cmd+K listener, so rendering it twice opened two dialogs. Its own classes switch between icon and field at `lg`. */}
           <div className="lg:w-52 xl:w-60 2xl:w-72">{search}</div>
 
-          <nav aria-label="Elsewhere" className="flex items-center gap-1">
+          <nav aria-label={t("Elsewhere", "外部与界面偏好")} className="flex items-center gap-1.5">
             <a
               className="hidden items-center gap-1 rounded-[var(--radius-sm)] px-2 py-1 text-muted-foreground text-sm no-underline transition-colors duration-micro hover:text-foreground 2xl:inline-flex"
               href={getBrandOrigin("landing")}
@@ -72,6 +77,13 @@ export function SiteHeader({ search, menu }: { search: ReactNode; menu: ReactNod
               {brand.domains.landing}
               <ArrowUpRight aria-hidden className="size-3" />
             </a>
+            <Segmented
+              className="flex-nowrap bg-muted/60"
+              label={t("Interface language", "界面语言")}
+              onValueChange={(next) => setLocale(next === "中文" ? "zh" : "en")}
+              options={LOCALE_OPTIONS}
+              value={locale === "zh" ? "中文" : "EN"}
+            />
             <Button
               aria-label="GitHub"
               asChild

@@ -241,19 +241,22 @@ describe("the surface vocabulary every app can reach for", () => {
     }
   });
 
-  it("gives focus one recipe: 2px ring, 2px gap, ring colour from --ring", () => {
+  it("gives focus one optical halo recipe: 1px inner ring, 3px halo, 1px breather, from --ring", () => {
     // Constants live on :root; the derived values are re-declared under
     // `:root, .dark` so a nested dark subtree resolves its own --ring and
     // --background instead of inheriting the light ones.
     const constants = rule(recipe, /^:root$/);
-    assert.equal(declared(constants, "--focus-ring-width"), "2px");
-    assert.equal(declared(constants, "--focus-ring-offset"), "2px");
+    assert.equal(declared(constants, "--focus-ring-width"), "1px");
+    assert.equal(declared(constants, "--focus-ring-halo-width"), "3px");
+    assert.equal(declared(constants, "--focus-ring-offset"), "1px");
     const body = rule(recipe, /^:root, \.dark$/);
     assert.match(declared(body, "--focus-ring-color") ?? "", /var\(--ring\)/);
+    assert.match(declared(body, "--focus-ring-halo-color") ?? "", /var\(--ring\)/);
     const shadow = declared(body, "--shadow-focus") ?? "";
     assert.match(shadow, /var\(--focus-ring-offset\)/);
     assert.match(shadow, /var\(--background\)/, "the gap is the page colour, not transparent");
     assert.match(shadow, /var\(--focus-ring-color\)/);
+    assert.match(shadow, /var\(--focus-ring-halo-color\)/);
     // The legacy 40%-translucent, gap-less ring is gone from the one token.
     assert.doesNotMatch(declared(body, "--focus-ring") ?? "", /\/ 0\.4/);
   });

@@ -18,7 +18,7 @@
  *  - a long schedule renders a bounded window (§9.1 large-input path); the
  *    CSV/JSON exit and the API always carry every period.
  */
-import { Button, Input } from "@nebutra/ui/primitives";
+import { Button, Input, Switch } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useId, useMemo, useRef, useState } from "react";
 import {
@@ -285,21 +285,14 @@ export function W3LoanAmortizationRunner({ toolId }: { toolId: string }) {
                   {t("loanAmortization.totalExtra", { amount: money(o.totalExtra) })}
                 </ShellBadge>
               ) : null}
-              <div className="flex gap-1.5">
-                {(["monthly", "annual"] as const).map((mode) => (
-                  <Button
-                    key={mode}
-                    type="button"
-                    variant={view === mode ? "ink" : "ghost"}
-                    size="sm"
-                    onClick={() => setView(mode)}
-                  >
-                    {mode === "monthly"
-                      ? t("loanAmortization.viewMonthly")
-                      : t("loanAmortization.viewAnnual")}
-                  </Button>
-                ))}
-              </div>
+              <Switch
+                size="small"
+                value={view}
+                onValueChange={(next) => setView(next as "monthly" | "annual")}
+              >
+                <Switch.Control value="monthly" label={t("loanAmortization.viewMonthly")} />
+                <Switch.Control value="annual" label={t("loanAmortization.viewAnnual")} />
+              </Switch>
             </div>
 
             <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-neutral-2">

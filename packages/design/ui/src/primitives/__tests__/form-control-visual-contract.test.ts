@@ -88,11 +88,11 @@ describe("form-control visual contract", () => {
     );
   });
 
-  it("exposes one keyboard-focus recipe: 2px outline, 2px offset, ring colour", () => {
-    expect(controlFocusVisibleClassName).toMatch(/\bfocus-visible:outline-2\b/u);
-    expect(controlFocusVisibleClassName).toMatch(/\bfocus-visible:outline-offset-2\b/u);
+  it("exposes one keyboard-focus recipe: 1px inner ring + diffused --shadow-focus halo", () => {
+    expect(controlFocusVisibleClassName).toMatch(/\bfocus-visible:outline-1\b/u);
+    expect(controlFocusVisibleClassName).toMatch(/\bfocus-visible:outline-offset-1\b/u);
     expect(controlFocusVisibleClassName).toMatch(
-      /\bfocus-visible:outline-\[hsl\(var\(--ring\)\)\]/u,
+      /\bfocus-visible:shadow-\[var\(--shadow-focus\)\]/u,
     );
     expect(controlFocusVisibleClassName).not.toMatch(/outline-none/u);
     expect(controlFocusVisibleClassName).not.toMatch(/(?<!-)\bfocus:/u);

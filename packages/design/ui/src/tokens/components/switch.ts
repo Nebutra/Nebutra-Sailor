@@ -50,7 +50,7 @@ export const switchTokens = {
   controlRadius: primitiveRadius.md,
   gap: primitiveSpacing[1],
   motion: {
-    duration: primitiveTransition.duration.micro,
+    duration: primitiveTransition.duration.flow,
     easing: primitiveTransition.easing.default,
   },
 } as const;

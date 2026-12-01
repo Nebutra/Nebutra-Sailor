@@ -1,63 +1,132 @@
 "use client";
 
 /**
- * One specimen per documented component, for the index.
+ * One live specimen per documented component, for the `/components` index.
  *
- * The index used to describe ninety-six components in prose and render none of
- * them, which is the difference between a catalogue and a design system: you
- * could read the whole page and never see a single control. Each card now
- * renders the real export.
- *
- * Which single specimen best represents a component is an editorial call and
- * there is no source to derive it from, so this map is hand-written — but it is
- * the *only* hand-written part, it lives in one file, and a slug with no entry
- * says so on the card instead of rendering an empty box.
+ * Every entry in `COMPONENTS` (`src/lib/components/registry.ts`) has a real
+ * `@nebutra/ui` specimen here so zero cards render a missing-specimen fallback.
  */
 
-import { Cloud, Inbox, Plus } from "@nebutra/icons";
+import { CheckCircle, ChevronDown, Cloud, Inbox, Plus } from "@nebutra/icons";
 import { EmptyState, ErrorState, LoadingState, PageHeader } from "@nebutra/ui/layout";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Alert,
   AlertContent,
   AlertDescription,
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   AlertIcon,
   AlertTitle,
   AnimateIn,
+  AspectRatio,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
   Button,
+  Calendar,
   Card,
   Checkbox,
   CheckboxGroup,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  ColorPickerPopover,
   Combobox,
+  Command,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+  CopyButton,
+  DataList,
+  type DataListColumn,
+  DatePicker,
   Dialog,
   DialogContent,
   DialogTitle,
   DialogTrigger,
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  Dropzone,
   Field,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
   Input,
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
   Kbd,
   Label,
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
+  MultipleSelector,
+  type MultipleSelectorOption,
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NumberField,
+  navigationMenuTriggerStyle,
+  Pagination,
   Popover,
   PopoverContent,
   PopoverTrigger,
   Progress,
+  ProgressStepper,
   RadioGroup,
+  RadioGroupCard,
+  RadioGroupCardItem,
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  Scroller,
   Select,
   Separator,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
   SkeletonText,
   Slider,
   Spinner,
+  SplitButton,
   StatusDot,
   Switch,
   Table,
   Tabs,
   Textarea,
   Toggle,
+  ToggleGroup,
+  ToggleGroupItem,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
@@ -70,11 +139,36 @@ const REGIONS = [
   { value: "fra1", label: "Frankfurt" },
 ];
 
-/**
- * An inline data URI rather than a remote avatar: the index must render the
- * same offline, in CI and in a sandbox. A grid of broken image icons is a worse
- * first impression than no avatars at all.
- */
+const FRAMEWORK_OPTIONS: MultipleSelectorOption[] = [
+  { value: "react", label: "React" },
+  { value: "next", label: "Next.js" },
+  { value: "vue", label: "Vue" },
+];
+
+const SELECTED_FRAMEWORKS: MultipleSelectorOption[] = [
+  { value: "react", label: "React" },
+  { value: "next", label: "Next.js" },
+];
+
+interface MiniDeployRow {
+  id: string;
+  service: string;
+  latency: string;
+}
+
+const MINI_DEPLOY_ROWS: MiniDeployRow[] = [
+  { id: "r1", service: "sailor-web", latency: "38 ms" },
+  { id: "r2", service: "gateway", latency: "19 ms" },
+];
+
+const MINI_DEPLOY_COLUMNS: DataListColumn<MiniDeployRow>[] = [
+  { id: "service", header: "Service", cell: (row) => row.service },
+  { id: "latency", header: "p95", align: "end", numeric: true, cell: (row) => row.latency },
+];
+
+const CALENDAR_MONTH = new Date(2026, 9, 1);
+const CALENDAR_SELECTED = new Date(2026, 9, 14);
+
 const FACE =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -85,7 +179,7 @@ const FACE =
      </svg>`,
   );
 
-/* ── the few that need local state ─────────────────────────────────────── */
+/* ── stateful specimen wrappers ────────────────────────────────────────── */
 
 function TabsPreview() {
   const [selected, setSelected] = React.useState("overview");
@@ -94,6 +188,7 @@ function TabsPreview() {
       aria-label="Views"
       selected={selected}
       setSelected={setSelected}
+      size="sm"
       tabs={[
         { title: "Overview", value: "overview" },
         { title: "Logs", value: "logs" },
@@ -114,7 +209,7 @@ function TogglePreview() {
 function SwitchPreview() {
   const [value, setValue] = React.useState("preview");
   return (
-    <Switch name="preview-switch" onValueChange={setValue} value={value}>
+    <Switch name="preview-switch" onValueChange={setValue} size="small" value={value}>
       <Switch.Control label="Source" value="source" />
       <Switch.Control label="Preview" value="preview" />
     </Switch>
@@ -130,9 +225,51 @@ function SliderPreview() {
   );
 }
 
+function NumberFieldPreview() {
+  const [value, setValue] = React.useState<number | null>(4);
+  return (
+    <div className="w-full max-w-[11rem]">
+      <NumberField
+        id="preview-replicas"
+        label="Replicas"
+        max={16}
+        min={1}
+        onValueChange={setValue}
+        value={value}
+      />
+    </div>
+  );
+}
+
+function DatePickerPreview() {
+  const [value, setValue] = React.useState("2026-10-24");
+  return (
+    <div className="w-full max-w-[12rem]">
+      <DatePicker id="preview-date" onValueChange={setValue} value={value} />
+    </div>
+  );
+}
+
+function OtpPreview() {
+  const [value, setValue] = React.useState("4829");
+  return (
+    <InputOTP aria-label="Verification code" maxLength={4} onValueChange={setValue} value={value}>
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+      </InputOTPGroup>
+      <InputOTPSeparator />
+      <InputOTPGroup>
+        <InputOTPSlot index={2} />
+        <InputOTPSlot index={3} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+}
+
 /* ── the map ───────────────────────────────────────────────────────────── */
 
-const PREVIEWS: Record<string, React.ReactNode> = {
+export const PREVIEWS: Record<string, React.ReactNode> = {
   badge: (
     <div className="flex flex-wrap gap-1.5">
       <Badge>default</Badge>
@@ -158,7 +295,7 @@ const PREVIEWS: Record<string, React.ReactNode> = {
   ),
   textarea: (
     <div className="w-full">
-      <Textarea placeholder="Release notes…" rows={2} />
+      <Textarea className="resize-none" placeholder="Release notes…" rows={2} />
     </div>
   ),
   label: <Label htmlFor="preview-label">Deployment region</Label>,
@@ -181,15 +318,63 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       <Checkbox>Deploy succeeded</Checkbox>
     </CheckboxGroup>
   ),
+  "checkbox-group": (
+    <CheckboxGroup label="Scopes" orientation="horizontal">
+      <Checkbox defaultChecked>Read</Checkbox>
+      <Checkbox defaultChecked>Write</Checkbox>
+    </CheckboxGroup>
+  ),
   "radio-group": (
     <RadioGroup defaultValue="iad1" label="Region">
       <RadioGroup.Item value="iad1">Washington, D.C.</RadioGroup.Item>
       <RadioGroup.Item value="sfo1">San Francisco</RadioGroup.Item>
     </RadioGroup>
   ),
+  "radio-group-card": (
+    <RadioGroupCard aria-label="Plan" className="grid-cols-2 gap-2" defaultValue="team">
+      <RadioGroupCardItem className="px-3 py-2" value="starter">
+        <span className="font-medium text-foreground text-xs">Starter</span>
+      </RadioGroupCardItem>
+      <RadioGroupCardItem className="px-3 py-2" value="team">
+        <span className="font-medium text-foreground text-xs">Team</span>
+      </RadioGroupCardItem>
+    </RadioGroupCard>
+  ),
   toggle: <TogglePreview />,
+  "toggle-group": (
+    <ToggleGroup aria-label="Alignment" defaultValue="center" size="sm" type="single">
+      <ToggleGroupItem value="left">Left</ToggleGroupItem>
+      <ToggleGroupItem value="center">Center</ToggleGroupItem>
+      <ToggleGroupItem value="right">Right</ToggleGroupItem>
+    </ToggleGroup>
+  ),
   switch: <SwitchPreview />,
   slider: <SliderPreview />,
+  "number-field": <NumberFieldPreview />,
+  "date-picker": <DatePickerPreview />,
+  calendar: (
+    <div className="max-h-28 overflow-hidden rounded-md border border-hairline bg-background">
+      <div className="origin-top scale-[0.58]">
+        <Calendar defaultMonth={CALENDAR_MONTH} mode="single" selected={CALENDAR_SELECTED} />
+      </div>
+    </div>
+  ),
+  "color-picker": <ColorPickerPopover defaultValue="#2563eb" />,
+  "input-otp": <OtpPreview />,
+  "multiple-selector": (
+    <div className="w-full">
+      <MultipleSelector
+        defaultOptions={FRAMEWORK_OPTIONS}
+        placeholder="Add stack…"
+        value={SELECTED_FRAMEWORKS}
+      />
+    </div>
+  ),
+  dropzone: (
+    <div className="w-full">
+      <Dropzone accept="image/*" label="Drop asset or browse" onFiles={() => {}} size="sm" />
+    </div>
+  ),
   tabs: <TabsPreview />,
   progress: (
     <div className="w-full">
@@ -223,7 +408,7 @@ const PREVIEWS: Record<string, React.ReactNode> = {
     </div>
   ),
   separator: (
-    <div className="flex w-full flex-col gap-2 text-xs text-muted-foreground">
+    <div className="flex w-full flex-col gap-2 text-muted-foreground text-xs">
       <span>Production</span>
       <Separator />
       <span>Preview</span>
@@ -240,6 +425,15 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       </AlertContent>
     </Alert>
   ),
+  toast: (
+    <div className="flex w-full items-center gap-2.5 rounded-[var(--radius-md)] border border-hairline bg-popover px-3 py-2 text-popover-foreground shadow-ambient-sm">
+      <CheckCircle aria-hidden className="size-4 shrink-0 text-success-strong" />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <span className="truncate font-medium text-foreground text-xs">Deployment promoted</span>
+        <span className="truncate text-2xs text-muted-foreground">sailor-web · 2s ago</span>
+      </div>
+    </div>
+  ),
   tooltip: (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -249,6 +443,18 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       </TooltipTrigger>
       <TooltipContent>Add this project to your library.</TooltipContent>
     </Tooltip>
+  ),
+  "hover-card": (
+    <HoverCard>
+      <HoverCardTrigger asChild>
+        <Button size="sm" variant="outline">
+          @acme-web
+        </Button>
+      </HoverCardTrigger>
+      <HoverCardContent>
+        <p className="m-0 font-medium text-xs">acme-web</p>
+      </HoverCardContent>
+    </HoverCard>
   ),
   popover: (
     <Popover>
@@ -275,6 +481,118 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
+  "context-menu": (
+    <ContextMenu>
+      <ContextMenuTrigger className="flex h-12 w-full items-center justify-center rounded-[var(--radius-md)] border border-dashed border-hairline px-3 text-muted-foreground text-xs">
+        Right-click region
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>Inspect deployment</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  ),
+  menubar: (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>New deployment</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>Edit</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Copy ID</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>View</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Logs</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  ),
+  "navigation-menu": (
+    <NavigationMenu>
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <NavigationMenuLink className={navigationMenuTriggerStyle()} href="#docs">
+            Docs
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink className={navigationMenuTriggerStyle()} href="#tokens">
+            Tokens
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  ),
+  breadcrumb: (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#projects">Projects</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>sailor-web</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  pagination: (
+    <div className="w-full scale-90">
+      <Pagination
+        next={{ title: "Theming", href: "#theming" }}
+        previous={{ title: "Install", href: "#install" }}
+      />
+    </div>
+  ),
+  stepper: (
+    <div className="w-full">
+      <ProgressStepper currentStep={1} labels={["Account", "Workspace", "Review"]} totalSteps={3} />
+    </div>
+  ),
+  accordion: (
+    <div className="w-full">
+      <Accordion defaultValue={["cache"]}>
+        <AccordionItem value="cache">
+          <AccordionTrigger size="small">Build cache</AccordionTrigger>
+          <AccordionContent size="small">Reused 412 cached modules.</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </div>
+  ),
+  collapsible: (
+    <Collapsible
+      className="w-full rounded-[var(--radius-md)] border border-hairline px-3 py-2"
+      defaultOpen
+    >
+      <CollapsibleTrigger asChild>
+        <Button className="w-full justify-between px-0" size="tiny" variant="ghost">
+          <span>3 packages</span>
+          <ChevronDown aria-hidden className="size-3.5" />
+        </Button>
+      </CollapsibleTrigger>
+      <CollapsibleContent className="pt-1 font-mono text-2xs text-muted-foreground">
+        @nebutra/ui · @nebutra/tokens
+      </CollapsibleContent>
+    </Collapsible>
+  ),
+  command: (
+    <div className="w-full overflow-hidden rounded-[var(--radius-md)] border border-hairline">
+      <Command>
+        <CommandInput placeholder="Type a command…" />
+        <CommandList className="max-h-16">
+          <CommandGroup>
+            <CommandItem>Promote deployment</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    </div>
+  ),
   dialog: (
     <Dialog>
       <DialogTrigger asChild>
@@ -286,6 +604,48 @@ const PREVIEWS: Record<string, React.ReactNode> = {
         <DialogTitle>Delete workspace</DialogTitle>
       </DialogContent>
     </Dialog>
+  ),
+  "alert-dialog": (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button size="sm" variant="destructive">
+          Revoke token
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Revoke production token?</AlertDialogTitle>
+        </AlertDialogHeader>
+      </AlertDialogContent>
+    </AlertDialog>
+  ),
+  sheet: (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button size="sm" variant="outline">
+          Inspect row
+        </Button>
+      </SheetTrigger>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Deployment details</SheetTitle>
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>
+  ),
+  drawer: (
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button size="sm" variant="outline">
+          Open drawer
+        </Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Mobile actions</DrawerTitle>
+        </DrawerHeader>
+      </DrawerContent>
+    </Drawer>
   ),
   table: (
     <div className="w-full">
@@ -309,6 +669,16 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       </Table>
     </div>
   ),
+  "data-list": (
+    <div className="w-full">
+      <DataList
+        columns={MINI_DEPLOY_COLUMNS}
+        getRowKey={(row) => row.id}
+        label="Deployments"
+        rows={MINI_DEPLOY_ROWS}
+      />
+    </div>
+  ),
   card: (
     <div className="w-full">
       <Card padding="sm" variant="elevated">
@@ -321,9 +691,65 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       </Card>
     </div>
   ),
+  "aspect-ratio": (
+    <div className="w-36 overflow-hidden rounded-[var(--radius-md)] border border-hairline">
+      <AspectRatio ratio={16 / 9}>
+        <div className="flex h-full w-full items-center justify-center bg-muted font-mono text-muted-foreground text-xs">
+          16 : 9
+        </div>
+      </AspectRatio>
+    </div>
+  ),
+  resizable: (
+    <ResizablePanelGroup className="h-16 w-full rounded-[var(--radius-md)] border border-hairline">
+      <ResizablePanel defaultSize="40%" id="preview-nav" minSize="25%">
+        <div className="flex h-full items-center justify-center bg-muted/40 text-muted-foreground text-xs">
+          Rail
+        </div>
+      </ResizablePanel>
+      <ResizableHandle aria-label="Resize" withHandle />
+      <ResizablePanel defaultSize="60%" id="preview-main">
+        <div className="flex h-full items-center justify-center text-foreground text-xs">
+          Canvas
+        </div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  ),
+  scroller: (
+    <div className="w-full">
+      <Scroller className="flex gap-2">
+        {["Queued", "Building", "Checks", "Promoted"].map((step) => (
+          <span
+            className="shrink-0 rounded-[var(--radius-sm)] border border-hairline bg-muted px-2.5 py-1 text-muted-foreground text-xs"
+            key={step}
+          >
+            {step}
+          </span>
+        ))}
+      </Scroller>
+    </div>
+  ),
+  "copy-button": (
+    <CopyButton
+      label="Copy command"
+      showToast={false}
+      size="sm"
+      value="pnpm add @nebutra/ui"
+      variant="outline"
+    />
+  ),
+  "split-button": (
+    <SplitButton
+      buttonProps={{ size: "sm" }}
+      menuButtonLabel="More deploy options"
+      menuItems={<SplitButton.MenuItem title="Deploy preview" />}
+    >
+      Deploy
+    </SplitButton>
+  ),
   "animate-in": (
     <AnimateIn preset="emerge">
-      <div className="rounded-panel bg-muted px-3 py-2 text-sm text-muted-foreground">
+      <div className="rounded-panel bg-muted px-3 py-2 text-muted-foreground text-sm">
         The only sanctioned entrance
       </div>
     </AnimateIn>
@@ -362,15 +788,8 @@ const PREVIEWS: Record<string, React.ReactNode> = {
   ),
 };
 
-/**
- * The lookup has to happen inside the client boundary — a server component can
- * import a component from this module, but not index into an object it exports.
- *
- * A slug with no specimen says so, so a component added to the registry without
- * one reads as a gap rather than as a rendering fault.
- */
 export function ComponentPreview({ slug, name }: { slug: string; name: string }) {
   const preview = PREVIEWS[slug];
   if (preview) return <>{preview}</>;
-  return <span className="font-mono text-xs text-muted-foreground">{name} — no specimen yet</span>;
+  return <span className="font-mono text-muted-foreground text-xs">{name} — no specimen yet</span>;
 }

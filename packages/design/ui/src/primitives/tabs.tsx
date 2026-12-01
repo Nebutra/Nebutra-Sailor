@@ -122,7 +122,7 @@ const tabsListVariants = cva(
 );
 
 const tabsTriggerVariants = cva(
-  "relative inline-flex h-[calc(var(--tabs-height)-var(--tabs-padding)*2)] min-w-[var(--tabs-trigger-min-width)] shrink-0 cursor-pointer items-center justify-center gap-[var(--tabs-trigger-gap)] whitespace-nowrap rounded-[var(--tabs-trigger-radius)] px-[var(--tabs-trigger-padding-x)] font-medium text-[length:var(--tabs-font-size)] outline-none transition-[background-color,border-color,box-shadow,color,opacity] duration-[var(--tabs-duration)] ease-[var(--tabs-easing)] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 [&_svg]:size-[var(--tabs-icon-size)] [&_svg]:shrink-0",
+  "relative inline-flex h-[calc(var(--tabs-height)-var(--tabs-padding)*2)] min-w-[var(--tabs-trigger-min-width)] shrink-0 cursor-pointer items-center justify-center gap-[var(--tabs-trigger-gap)] whitespace-nowrap rounded-[var(--tabs-trigger-radius)] px-[var(--tabs-trigger-padding-x)] font-medium text-[length:var(--tabs-font-size)] outline-none transition-[background-color,border-color,box-shadow,color,opacity,transform,scale] duration-[var(--tabs-duration)] ease-[var(--tabs-easing)] active:scale-[0.98] motion-reduce:transform-none motion-reduce:active:scale-100 motion-reduce:transition-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 [&_svg]:size-[var(--tabs-icon-size)] [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -141,11 +141,12 @@ const tabsTriggerVariants = cva(
 );
 
 const tabsIndicatorVariants = cva(
-  "pointer-events-none absolute transition-[left,top,width,height,bottom,background-color] duration-[var(--tabs-duration)] ease-[var(--tabs-easing)] motion-reduce:transition-none",
+  "pointer-events-none absolute transition-[left,top,width,height,bottom,background-color,box-shadow] duration-[var(--tabs-duration)] ease-[var(--tabs-easing)] motion-reduce:transition-none",
   {
     variants: {
       variant: {
-        default: "z-[-1] rounded-[var(--tabs-trigger-radius)] bg-background shadow-xs",
+        default:
+          "z-[-1] rounded-[var(--tabs-trigger-radius)] bg-background shadow-xs ring-1 ring-inset ring-[var(--edge-soft)]",
         button: "z-[-1] rounded-[var(--tabs-trigger-radius)] bg-muted",
         line: "bottom-0 h-[var(--tabs-line-thickness)] rounded-[var(--tabs-pill-radius)] bg-foreground",
         secondary: "z-[-1] rounded-[var(--tabs-trigger-radius)] bg-muted",
@@ -163,7 +164,7 @@ const tabsIndicatorVariants = cva(
 );
 
 const tabsContentVariants = cva(
-  "mt-[var(--tabs-panel-gap)] text-[length:var(--tabs-font-size)] text-muted-foreground focus-visible:outline-none",
+  "mt-[var(--tabs-panel-gap)] text-[length:var(--tabs-font-size)] text-muted-foreground focus-visible:outline-none data-[activation-direction=right]:animate-[tabs-panel-from-end_180ms_var(--motion-ease-out,cubic-bezier(0.16,1,0.3,1))] data-[activation-direction=left]:animate-[tabs-panel-from-start_180ms_var(--motion-ease-out,cubic-bezier(0.16,1,0.3,1))] motion-reduce:animate-none",
   {
     variants: {
       variant: {
@@ -177,6 +178,7 @@ const tabsContentVariants = cva(
 );
 
 type TabsContextValue = {
+  activationDirection: BaseTabsRootChangeDetails["activationDirection"];
   activationMode: TabsActivationMode;
   disabled: boolean;
   shape: TabsShape;
@@ -185,6 +187,7 @@ type TabsContextValue = {
 };
 
 const TabsContext = React.createContext<TabsContextValue>({
+  activationDirection: "none",
   activationMode: "manual",
   disabled: false,
   shape: "default",
@@ -352,14 +355,19 @@ function Tabs({
   const mergedRef = React.useMemo(() => mergeRefs(rootRef, ref), [ref]);
   // Base UI mirrors arrow keys from its DirectionProvider, not from the DOM `dir`.
   const direction = useResolvedDirection(rootRef);
+  const [activationDirection, setActivationDirection] =
+    React.useState<BaseTabsRootChangeDetails["activationDirection"]>("none");
   const rootValue = selected ?? value;
   const rootDefaultValue = defaultValue ?? getFirstEnabledValue(tabs);
   const context = React.useMemo<TabsContextValue>(
-    () => ({ activationMode, disabled, shape, size, variant }),
-    [activationMode, disabled, shape, size, variant],
+    () => ({ activationDirection, activationMode, disabled, shape, size, variant }),
+    [activationDirection, activationMode, disabled, shape, size, variant],
   );
 
-  function handleValueChange(nextValue: string) {
+  function handleValueChange(nextValue: string, details?: BaseTabsRootChangeDetails) {
+    if (details?.activationDirection) {
+      setActivationDirection(details.activationDirection);
+    }
     onValueChange?.(nextValue);
     setSelected?.(nextValue);
   }
@@ -541,9 +549,11 @@ function TabsTrigger({ badge, children, className, disabled, icon, ...props }: T
 
 /** Displays the panel associated with the selected trigger's value. */
 function TabsContent({ className, forceMount, keepMounted, variant, ...props }: TabsContentProps) {
+  const { activationDirection } = React.use(TabsContext);
   return (
     <BaseContent
       data-slot="tabs-content"
+      data-activation-direction={activationDirection !== "none" ? activationDirection : undefined}
       keepMounted={keepMounted ?? forceMount}
       className={cn(tabsContentVariants({ variant }), className)}
       {...props}

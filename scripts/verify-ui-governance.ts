@@ -36,9 +36,9 @@ const OUTLINE_HIDDEN_RE = /\b(?:focus-visible:|focus:)?outline-hidden\b/g;
 const GLOBAL_FOCUS_RESET_RE = /\*:focus-visible\s*\{/g;
 const FORM_CONTROL_CONTRACT_FILE = "packages/design/ui/src/primitives/form-control.ts";
 const FORM_CONTROL_FOCUS_VISIBLE_RE =
-  /\bfocus-visible:(?:border-ring|ring-\[length:var\(--(?:input|textarea|select)-focus-ring-width\)\]|ring-ring\/30|border-destructive|ring-destructive\/20)\b/g;
+  /\bfocus-visible:(?:border-ring|ring-\[length:var\(--(?:input|textarea|select)-focus-ring-width\)\]|ring-ring\/(?:18|30)|border-destructive|ring-destructive\/20)\b/g;
 const FORM_CONTROL_INLINE_FOCUS_RE =
-  /\b(?:focus:(?:border-ring|ring-\[length:var\(--(?:input|textarea|select)-focus-ring-width\)\]|ring-ring\/30)|aria-invalid:focus:(?:border-destructive|ring-destructive\/20))\b/g;
+  /\b(?:focus:(?:border-ring|ring-\[length:var\(--(?:input|textarea|select)-focus-ring-width\)\]|ring-ring\/(?:18|30))|aria-invalid:focus:(?:border-destructive|ring-destructive\/20))\b/g;
 const FOCUS_GOVERNANCE_ROOTS = ["packages/design/ui/src", "apps/landing/src"] as const;
 // Native outline suppression lives in the shared contract (contractMarkers carry
 // "outline-none"); consumers prove they use it. Since the control-ladder change
@@ -55,7 +55,7 @@ const FORM_CONTROL_FOCUS_REQUIREMENTS = [
       "outline-none",
       "focus:border-ring",
       "focus:ring-[length:var(--input-focus-ring-width)]",
-      "focus:ring-ring/30",
+      "focus:ring-ring/18",
       "aria-invalid:border-destructive/60",
       "aria-invalid:focus:border-destructive",
       "aria-invalid:focus:ring-destructive/20",
@@ -73,7 +73,7 @@ const FORM_CONTROL_FOCUS_REQUIREMENTS = [
       "outline-none",
       "focus:border-ring",
       "focus:ring-[length:var(--textarea-focus-ring-width)]",
-      "focus:ring-ring/30",
+      "focus:ring-ring/18",
       "aria-invalid:border-destructive/60",
       "aria-invalid:focus:border-destructive",
       "aria-invalid:focus:ring-destructive/20",
@@ -91,7 +91,7 @@ const FORM_CONTROL_FOCUS_REQUIREMENTS = [
       "outline-none",
       "focus:border-ring",
       "focus:ring-[length:var(--select-focus-ring-width)]",
-      "focus:ring-ring/30",
+      "focus:ring-ring/18",
       "aria-invalid:border-destructive/60",
       "aria-invalid:focus:border-destructive",
       "aria-invalid:focus:ring-destructive/20",
