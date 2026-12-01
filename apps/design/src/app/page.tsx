@@ -9,14 +9,12 @@ import { LanguageStrip, ProductScene } from "@/components/home-visuals";
 import { LocaleText } from "@/components/locale-provider";
 import { ecosystemItem } from "@/lib/ecosystem";
 import { REGISTRY_URL, SITE_NAME, SITE_ORIGIN, STUDIO_URL } from "@/lib/site";
-import { measure } from "@/lib/site-stats";
 import { BAND } from "./(tokens)/tokens/_components/primitives";
 
 /**
  * The front door, in the order a visitor decides things: what is this (a real
  * product, built from the library, that you can re-skin), which of these are
- * you (three doors), what else is there (the ecosystem, with its state), and
- * how much is behind it (counted at build time, never typed).
+ * you (three doors), and what else sits around the library.
  */
 
 const HOME_ECOSYSTEM = ["studio", "palette", "icons", "blocks", "motion-lab", "adoption"] as const;
@@ -48,41 +46,6 @@ const TEXT_LINK =
   "inline-flex items-center gap-1 text-foreground text-sm underline decoration-hairline underline-offset-4 transition-colors duration-micro hover:decoration-foreground";
 
 export default function HomePage() {
-  const m = measure();
-
-  const stats: ReadonlyArray<{ value: string; en: string; zh: string }> = [
-    {
-      value: `${m.covered}`,
-      en: `of ${m.exports} exports documented`,
-      zh: `/ ${m.exports} 个导出符号已文档化`,
-    },
-    {
-      value: `${m.catalogStable}`,
-      en: `stable of ${m.catalog} catalog components`,
-      zh: `/ ${m.catalog} 个目录组件已稳定`,
-    },
-    {
-      value: `${m.tokens}`,
-      en: "design tokens per mode",
-      zh: "每模式设计令牌",
-    },
-    {
-      value: `${m.icons}`,
-      en: "icons in @nebutra/icons",
-      zh: "@nebutra/icons 矢量图标",
-    },
-    {
-      value: `${m.languages}`,
-      en: "design languages",
-      zh: "套可切换设计语言",
-    },
-    {
-      value: m.contrastFailures === 0 ? "0" : `${m.contrastFailures}`,
-      en: "colour pairings below contrast bar",
-      zh: "对比度未达标配对",
-    },
-  ];
-
   return (
     <div className="flex flex-col">
       <header className={`${BAND} pt-12 pb-10 lg:pt-16`}>
@@ -209,36 +172,6 @@ export default function HomePage() {
             <EcosystemCard item={ecosystemItem(id)} key={id} />
           ))}
         </div>
-      </section>
-
-      <section
-        aria-labelledby="numbers-heading"
-        className={`${BAND} flex flex-col gap-6 border-hairline border-t py-12`}
-      >
-        <h2
-          className="m-0 text-2xl text-foreground leading-heading tracking-heading"
-          id="numbers-heading"
-        >
-          <LocaleText en="What is behind it" zh="背后的真实规模" />
-        </h2>
-        <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-6">
-          {stats.map((stat) => (
-            <div className="flex flex-col gap-1.5 border-hairline border-t pt-4" key={stat.en}>
-              <dt className="order-2 text-muted-foreground text-xs">
-                <LocaleText en={stat.en} zh={stat.zh} />
-              </dt>
-              <dd className="m-0 text-3xl text-foreground tabular-nums tracking-heading">
-                {stat.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="m-0 max-w-2xl text-muted-foreground text-sm leading-relaxed">
-          <LocaleText
-            en={`Counted when the site is built from the token source, the component barrels, and the catalog. ${m.readers.toLocaleString()} files across the products read the dimensions a language switch moves.`}
-            zh={`构建时直接扫描令牌源、组件桶文件与展厅目录自动统计。全栈共有 ${m.readers.toLocaleString()} 个生产文件接入设计语言切换维度。`}
-          />
-        </p>
       </section>
     </div>
   );
