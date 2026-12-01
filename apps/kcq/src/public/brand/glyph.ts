@@ -1,8 +1,10 @@
 /**
- * The KCQ candle glyph (fork design.md §2.2): one wick and one body on a 16-unit grid, the same
- * stroke grid as the `KCQ` monogram. Every rendering of the mark reads this one definition: the
- * favicon, the nav lockup, the hero light emitter (as SDF segments), the dot-matrix agent field
- * and the OG image. Nothing redraws it by hand.
+ * The canonical KCQ Candle-Chevron K glyph on a 16-unit grid (matching upstream
+ * `packages/vue/src/brandMark.ts` on 256×256): a chunky candlestick monolith on the left
+ * (`6.25 × 7.75u` body, `2 × 14u` wick) separated by a `1.0u` optical channel from parallel `59.7°`
+ * chevron arms on the right. Every rendering of the mark reads this one definition: the favicon,
+ * the nav lockup, the hero light emitter (as SDF segments), the dot-matrix boot/agent field and
+ * the OG image. Nothing redraws it by hand.
  */
 export const GLYPH_GRID = 16;
 
@@ -13,24 +15,45 @@ export interface GlyphRect {
   readonly height: number;
 }
 
-/** Wick 2 units wide, full height less one unit of air; body 8 × 8, centred. */
+/** Left candlestick monolith (`2 × 14u` wick, `6.25 × 7.75u` body) + right chevron polygon. */
 export const GLYPH = {
-  wick: { x: 7, y: 1, width: 2, height: 14 },
-  body: { x: 4, y: 4, width: 8, height: 8 },
-} as const satisfies Record<"wick" | "body", GlyphRect>;
+  wick: { x: 2.875, y: 1, width: 2, height: 14 },
+  body: { x: 0.75, y: 4.125, width: 6.25, height: 7.75 },
+  chevron: [
+    [11.25, 1],
+    [15.25, 1],
+    [11.125, 8],
+    [15.25, 15],
+    [11.25, 15],
+    [8, 9.5],
+    [8, 6.5],
+  ] as readonly (readonly [number, number])[],
+} as const;
 
-const rectPath = ({ x, y, width, height }: GlyphRect) => `M${x} ${y}h${width}v${height}h${-width}z`;
+const CANONICAL_PATH_16 =
+  "M2.875 1H4.875V4.125H7V11.875H4.875V15H2.875V11.875H0.75V4.125H2.875ZM11.25 1H15.25L11.125 8L15.25 15H11.25L8 9.5V6.5Z";
 
 /** SVG path data in grid units (viewBox `0 0 16 16`). */
 export function glyphPath(): string {
-  return `${rectPath(GLYPH.wick)}${rectPath(GLYPH.body)}`;
+  return CANONICAL_PATH_16;
 }
 
-/** Whether a grid-space point lies on the glyph. */
+function pointInPolygon(x: number, y: number, poly: readonly (readonly [number, number])[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i]!;
+    const [xj, yj] = poly[j]!;
+    const intersect = yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+/** Whether a grid-space point lies on the canonical Candle-Chevron K glyph. */
 export function glyphContains(x: number, y: number): boolean {
-  return [GLYPH.wick, GLYPH.body].some(
-    (rect) => x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height,
-  );
+  const inRect = (rect: GlyphRect) =>
+    x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height;
+  return inRect(GLYPH.wick) || inRect(GLYPH.body) || pointInPolygon(x, y, GLYPH.chevron);
 }
 
 /**
@@ -45,6 +68,11 @@ export interface EmitterShape {
   readonly radius: number;
 }
 
+/**
+ * Four SDF emitters composing the Candle-Chevron K:
+ * `[0]` candlestick wick capsule, `[1]` candlestick body box, `[2]` upper chevron arm capsule,
+ * `[3]` lower chevron arm capsule.
+ */
 export function glyphShapes(centre: readonly [number, number], size: number): EmitterShape[] {
   const unit = size / GLYPH_GRID;
   const at = (x: number, y: number): [number, number] => [
@@ -54,6 +82,7 @@ export function glyphShapes(centre: readonly [number, number], size: number): Em
   const { wick, body } = GLYPH;
   const wickX = wick.x + wick.width / 2;
   const half = (wick.width / 2) * unit;
+  const armRadius = 1.15 * unit;
   return [
     {
       kind: "capsule",
@@ -62,6 +91,8 @@ export function glyphShapes(centre: readonly [number, number], size: number): Em
       radius: half,
     },
     { kind: "box", a: at(body.x, body.y), b: at(body.x + body.width, body.y + body.height), radius: 0 },
+    { kind: "capsule", a: at(9.35, 7.45), b: at(13.25, 1.95), radius: armRadius },
+    { kind: "capsule", a: at(9.35, 8.55), b: at(13.25, 14.05), radius: armRadius },
   ];
 }
 

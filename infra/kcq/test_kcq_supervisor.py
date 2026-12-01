@@ -1,4 +1,4 @@
-"""Contract tests for the consolidated KCQ Machine (run: python3 -m unittest discover -s infra/fly -p 'test_kcq_*.py')."""
+"""Contract tests for the consolidated KCQ runtime (run: python3 -m unittest discover -s infra/kcq -p 'test_kcq_*.py')."""
 import importlib.util
 import pathlib
 import re
@@ -67,22 +67,22 @@ class SupervisorTest(unittest.TestCase):
     def test_nginx_routes_to_supervised_ports(self):
         sup = load_supervisor()
         conf = (HERE / "kcq.nginx.conf").read_text()
-        self.assertNotIn(".internal", conf.replace("nebutra-gateway.fly.dev", ""))
+        self.assertNotIn(".internal", conf)
+        self.assertNotIn("fly.dev", conf)
+        self.assertIn("proxy_pass http://unix:/run/nebutra/gateway.sock;", conf)
         for name in ("tdx", "python"):
             self.assertRegex(conf, rf"{name} {sup.PORTS[name]};")
         self.assertIn(f"127.0.0.1:{sup.PORTS['binance']}", conf)
 
-    def test_ports_are_distinct_and_match_fly_checks(self):
+    def test_ports_are_distinct_and_bound_to_services(self):
         sup = load_supervisor()
         self.assertEqual(len(set(sup.PORTS.values())), 3)
-        toml = (HERE / "kcq.toml").read_text()
-        self.assertIn(f"port = {sup.PORTS['tdx']}", toml)
-        self.assertIn(f"port = {sup.PORTS['python']}", toml)
         for name, spec in sup.SERVICES.items():
             if name != "nginx":
                 if name == "binance":
                     self.assertEqual(spec["env"]["BINANCE_LISTEN"], f"127.0.0.1:{sup.PORTS[name]}")
                     self.assertEqual(spec["env"]["BINANCE_PROXY"], "direct")
+                    self.assertEqual(spec["env"]["BINANCE_MARKETS"], "spot")
                     self.assertEqual(spec["env"]["BINANCE_CACHE_DIR"], "/var/lib/kcq/binance")
                 else:
                     self.assertEqual(spec["env"]["PORT"], sup.PORTS[name])

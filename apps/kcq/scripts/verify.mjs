@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveChartSource } from "./chart-source.mjs";
+import { missingProductContracts } from "./upstream.mjs";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const app = resolve(root, "apps/kcq");
@@ -14,18 +15,9 @@ function run(args, cwd = root) {
 const source = process.env.KCQ_SOURCE_DIR
   ? resolve(process.env.KCQ_SOURCE_DIR)
   : resolveChartSource(app);
-for (const path of [
-  "packages/core/src/foundation/persistence/persistence-scope.ts",
-  "packages/vue/src/components/toolbar/TopToolbar.slots.test.ts",
-  "packages/vue/scripts/script-editor-page-plugin.mjs",
-  "packages/core/src/data/provider/impl/sources/index.ts",
-  "scripts/core-source-aliases.mjs",
-  "scripts/package-source-aliases.mjs",
-  "scripts/indicator-entrypoints-plugin.mjs",
-]) {
-  if (!existsSync(resolve(source, path)))
-    throw new Error(`KCQ candidate lacks required product contract: ${path}`);
-}
+const missing = missingProductContracts(source);
+if (missing.length > 0)
+  throw new Error(`KCQ candidate lacks required product contracts:\n- ${missing.join("\n- ")}`);
 process.env.KCQ_SOURCE_DIR = source;
 run(["install", "--frozen-lockfile"], source);
 // Contract tests import sibling packages through their dist exports (e.g.
@@ -42,9 +34,9 @@ run(
     "src/data/provider/__tests__/router.test.ts",
     "src/data/provider/protocol/__tests__/provider.test.ts",
     "src/engine/data/__tests__",
-    "src/engine/data/marketRuntime/__tests__",
+    "src/data/stream/__tests__",
+    "src/data/service/__tests__/createMarketDataService.test.ts",
     "src/engine/layout/__tests__",
-    "src/data/__tests__/barsLive.test.ts",
   ],
   source,
 );
@@ -56,7 +48,17 @@ run(
     "vitest",
     "run",
     "src/components/toolbar/TopToolbar.slots.test.ts",
-    "src/features/agent/__tests__/browser-agent-bridge-managed.test.ts",
+    "src/workbench/__tests__/KlineWorkbench.recovery.test.ts",
+  ],
+  source,
+);
+run(
+  [
+    "--filter",
+    "@363045841yyt/klinechart-agent-runtime",
+    "test",
+    "provider-admin",
+    "legacy-browser-sessions",
   ],
   source,
 );

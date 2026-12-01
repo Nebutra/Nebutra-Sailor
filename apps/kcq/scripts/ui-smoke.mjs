@@ -211,19 +211,12 @@ async function workbench(page, id, colorScheme) {
   await page.getByRole("button", { name: "设置", exact: true }).click();
   const settings = page.getByRole("dialog", { name: "图表设置", exact: true });
   await bounds(settings);
-  for (const name of [
-    "主图设置",
-    "快捷键",
-    "数据源",
-    "样式 / 颜色",
-    "实验性 / 调试设置",
-    "开源致谢",
-  ]) {
+  for (const name of ["外观", "快捷键", "数据源", "实验性"]) {
     await settings.getByRole("tab", { name, exact: true }).click();
     await bounds(settings);
     assert.ok(await settings.innerText());
   }
-  await settings.getByRole("tab", { name: "样式 / 颜色", exact: true }).click();
+  await settings.getByRole("tab", { name: "外观", exact: true }).click();
   const mode = colorScheme === "light" ? "白天" : "黑夜";
   // Explicit mode also exercises persistence, instead of depending on OS detection.
   const modeRadio = settings.getByRole("radio", { name: mode, exact: true });
@@ -233,7 +226,7 @@ async function workbench(page, id, colorScheme) {
   await settings.waitFor({ state: "hidden" });
   await help(page, `${id}-exchange`);
   await page.getByRole("button", { name: /默认布局/ }).click();
-  await page.getByRole("menuitem", { name: "创建新布局", exact: true }).click();
+  await page.getByText("创建新布局", { exact: true }).click();
   const naming = page
     .getByRole("dialog")
     .filter({ has: page.getByLabel("布局名称", { exact: true }) });
@@ -265,8 +258,8 @@ async function workbench(page, id, colorScheme) {
     "Search groups must not draw a focus outline",
   );
   await close(page, symbols);
-  await page.getByTestId("agent-panel-open").click();
-  const panel = page.getByTestId("agent-panel");
+  await page.getByRole("button", { name: "Agent", exact: true }).click();
+  const panel = page.getByRole("complementary", { name: "Agent", exact: true });
   await bounds(panel);
   const composer = panel.locator("textarea");
   await composer.fill("只检查交互，不发送请求。");
@@ -281,14 +274,15 @@ async function workbench(page, id, colorScheme) {
   await panel.getByRole("button", { name: "模型设置", exact: true }).click();
   const agentSettings = page.getByRole("dialog");
   await bounds(agentSettings);
+  await agentSettings.getByText("Nebutra", { exact: true }).waitFor();
   await agentSettings.screenshot({ path: resolve(output, `${id}-agent-settings.png`) });
   await close(page, agentSettings);
-  await page.getByRole("button", { name: "关闭 Agent 面板", exact: true }).click();
+  await page.getByRole("button", { name: "Agent", exact: true }).click();
   if ([1440, 390].includes(page.viewportSize().width)) {
     for (const preset of ["Pro · 专业", "Terminal · 终端", "Zen · 极简", "Quant · 研究"]) {
       await page.getByRole("button", { name: "设置", exact: true }).click();
       const dialog = page.getByRole("dialog", { name: "图表设置", exact: true });
-      await dialog.getByRole("tab", { name: "样式 / 颜色", exact: true }).click();
+      await dialog.getByRole("tab", { name: "外观", exact: true }).click();
       await dialog.getByRole("button", { name: new RegExp(preset) }).click();
       await dialog.getByRole("button", { name: "确定", exact: true }).click();
       await dialog.waitFor({ state: "hidden" });
@@ -375,6 +369,17 @@ async function publicPages(page, id) {
   }
 }
 
+async function detachedEditor(page) {
+  await page.getByRole("button", { name: "代码编辑器", exact: true }).click();
+  await page.locator(".cm-editor").waitFor({ state: "visible" });
+  const [editor] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.getByRole("button", { name: "在新窗口打开", exact: true }).click(),
+  ]);
+  await editor.locator(".cm-editor").waitFor({ state: "visible", timeout: 20_000 });
+  await editor.close();
+}
+
 try {
   for (const viewport of viewports) {
     const id = `${viewport.width}x${viewport.height}-${viewport.colorScheme}`;
@@ -397,6 +402,7 @@ try {
     await fixture(page);
     try {
       await workbench(page, id, viewport.colorScheme);
+      if (viewport.width === 1440) await detachedEditor(page);
       await publicPages(page, id);
       assert.deepEqual(errors, []);
       results.push({ id, workbench: "passed", publicPages: 8, errors });

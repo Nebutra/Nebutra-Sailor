@@ -13,7 +13,12 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { buildTokensCss, readFacts, readPresetPalettes } from "./landing-source.mjs";
+import {
+  buildBootStyleCss,
+  buildTokensCss,
+  readFacts,
+  readPresetPalettes,
+} from "./landing-source.mjs";
 
 const MODULES = {
   "virtual:kcq-tokens.css": "\0kcq-tokens.css",
@@ -58,7 +63,7 @@ export const THEME_INIT_SCRIPT =
   "var t=p==='light'||p==='dark'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';" +
   "d.setAttribute('data-theme',t)}catch(e){}})();";
 
-/** CSP source for the inline script; infra/fly/kcq.security-headers.conf allows exactly this. */
+/** CSP source for the inline script; infra/kcq/kcq.security-headers.conf allows exactly this. */
 export const THEME_INIT_CSP = `'sha256-${createHash("sha256").update(THEME_INIT_SCRIPT).digest("base64")}'`;
 
 export function kcqLandingPlugin({ root, source }) {
@@ -85,24 +90,48 @@ export function kcqLandingPlugin({ root, source }) {
         return `export default ${JSON.stringify(await highlightSnippets(SNIPPETS))};`;
       }
       if (id === MODULES["virtual:kcq-facts"]) {
-        return `export default ${JSON.stringify(readFacts(source, pin))};`;
+        return `export default ${JSON.stringify(await readFacts(source, pin))};`;
       }
       return undefined;
     },
     transformIndexHtml: {
       order: "pre",
       handler(html, context) {
-        if (!context.filename.endsWith("public.html")) return html;
-        return {
-          html,
-          tags: [
-            {
-              tag: "script",
-              children: THEME_INIT_SCRIPT,
-              injectTo: "head-prepend",
-            },
-          ],
-        };
+        if (context.filename.endsWith("public.html")) {
+          return {
+            html,
+            tags: [
+              {
+                tag: "script",
+                children: THEME_INIT_SCRIPT,
+                injectTo: "head-prepend",
+              },
+            ],
+          };
+        }
+        if (context.filename.endsWith("index.html")) {
+          const matrixFile = resolve(root, "src/glyph-matrix.ts");
+          this.addWatchFile?.(matrixFile);
+          return import(`${pathToFileURL(matrixFile).href}?t=${Date.now()}`).then(
+            ({ renderGlyphMatrixSvg }) => ({
+              html: html.replace("<!--kcq-boot-matrix-->", renderGlyphMatrixSvg()),
+              tags: [
+                {
+                  tag: "script",
+                  children: THEME_INIT_SCRIPT,
+                  injectTo: "head-prepend",
+                },
+                {
+                  tag: "style",
+                  attrs: { id: "kcq-boot-style" },
+                  children: buildBootStyleCss(source),
+                  injectTo: "head-prepend",
+                },
+              ],
+            }),
+          );
+        }
+        return html;
       },
     },
   };

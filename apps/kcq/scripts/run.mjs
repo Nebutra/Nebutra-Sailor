@@ -39,6 +39,7 @@ if (mode === "typecheck") {
           allowImportingTsExtensions: true,
           paths: {
             "@363045841yyt/klinechart": [resolve(upstream, "packages/vue/dist/index.d.ts")],
+            "@363045841yyt/klinechart/agent": [resolve(upstream, "packages/vue/dist/agent.d.ts")],
             "@363045841yyt/klinechart-script-chart": [
               resolve(upstream, "packages/script-chart/dist/index.d.ts"),
             ],
@@ -64,6 +65,9 @@ if (mode === "typecheck") {
             ],
             "@363045841yyt/klinechart-agent-runtime/browser": [
               resolve(upstream, "packages/agent-runtime/dist/browser.d.ts"),
+            ],
+            "@363045841yyt/klinechart-agent-runtime/browser-host": [
+              resolve(upstream, "packages/agent-runtime/dist/browser-host.d.ts"),
             ],
             "@nebutra/auth/browser": [resolve(root, "../../packages/iam/auth/src/browser.ts")],
           },

@@ -3,9 +3,9 @@ import { brand } from "@nebutra/brand/metadata";
 
 import { configureBrowserPersistenceScope } from "@363045841yyt/klinechart-core/persistence-scope";
 import { createAuthCenterBrowserClient } from "@nebutra/auth/browser";
-import { buttonVariants } from "@nebutra/ui/primitives/canonical";
 import { createApp, type App as VueApp } from "vue";
 import "./styles.css";
+import { renderBootError, syncBootRoute } from "./boot-shell";
 import { APP_PATH, getKcqRoute } from "./main-route";
 import { installPreloadRecovery } from "./preload-recovery";
 
@@ -14,6 +14,7 @@ installPreloadRecovery();
 if (getKcqRoute(window.location.pathname) === "root") {
   window.history.replaceState(null, "", APP_PATH + window.location.search + window.location.hash);
 }
+syncBootRoute(window.location.pathname);
 
 const auth = createAuthCenterBrowserClient(`https://${brand.domains.auth}`);
 async function boot() {
@@ -36,15 +37,18 @@ async function boot() {
     document.title = "个人资料 · KCQ";
     app = createApp(Profile, { context, auth });
   } else {
-    const { initializeMarketConnectors } = await import("./market-connectors");
-    initializeMarketConnectors(window.location.origin, window.localStorage);
+    const { createWorkbenchMarketHost } = await import("./market-connectors");
+    const marketHost = createWorkbenchMarketHost(window.location.origin);
     const { createMarketConnections } = await import("./market-connections");
-    const marketConnections = createMarketConnections(context, window.location.origin);
+    const marketConnections = createMarketConnections(
+      context,
+      window.location.origin,
+      marketHost.context.registry,
+    );
     await marketConnections.initialize();
     const { default: Workbench } = await import("./workbench.vue");
-    app = createApp(Workbench, { context, auth, scope, marketConnections });
-    const { initializeScriptIndicators } = await import("./script-indicators");
-    await initializeScriptIndicators(app);
+    app = createApp(Workbench, { context, auth, scope, marketHost, marketConnections });
+    app.onUnmount(() => marketHost.dispose());
   }
   app.mount("#app");
   let checking = false;
@@ -77,16 +81,6 @@ async function boot() {
 function showError(error: unknown) {
   const root = document.getElementById("app");
   if (!root) return;
-  root.replaceChildren();
-  const message = document.createElement("p");
-  message.className = "boot-error";
-  message.setAttribute("role", "alert");
-  message.textContent = error instanceof Error ? error.message : "无法打开 KCQ。";
-  const retry = document.createElement("button");
-  retry.type = "button";
-  retry.className = `${buttonVariants({ size: "sm" })} boot-retry`;
-  retry.textContent = "重新加载";
-  retry.onclick = () => window.location.reload();
-  root.append(message, retry);
+  renderBootError(root, error, { onRetry: () => window.location.reload() });
 }
 void boot().catch(showError);

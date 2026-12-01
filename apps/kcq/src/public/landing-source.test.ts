@@ -11,7 +11,7 @@ import { resolveChartSource } from "../../scripts/chart-source.mjs";
 // @ts-expect-error: plain ESM build helpers without types.
 import { highlightSnippets } from "../../scripts/landing-plugin.mjs";
 // @ts-expect-error: plain ESM build helpers without types.
-import { buildTokensCss, readFacts, readPresetPalettes, readVars } from "../../scripts/landing-source.mjs";
+import { buildBootStyleCss, buildTokensCss, readFacts, readPresetPalettes, readVars } from "../../scripts/landing-source.mjs";
 
 const app = new URL("../../", import.meta.url).pathname;
 const source: string = resolveChartSource(app);
@@ -77,15 +77,28 @@ describe("generated inputs", () => {
     const out: string = buildTokensCss(source);
     expect(out).toContain("[data-theme='dark'] {");
     expect(out).toContain("@media (prefers-color-scheme: dark)");
-    expect(out).toContain("--klc-brand-accent: #4C77C6");
+    expect(out).toMatch(/--klc-brand-accent: [^;]+;/);
     expect(out).not.toContain("--klc-color-ma-ma5");
   });
 
-  it("counts facts from the pinned source and links them to that commit", () => {
-    const facts = readFacts(source, pin);
+  it("emits zero-FOUC boot shell tokens and reduced-motion rules from the pinned source", () => {
+    const boot: string = buildBootStyleCss(source);
+    const lightBg = css("theme.pro.light.css").get("--klc-color-ui-background");
+    const darkBg = css("theme.pro.dark.css").get("--klc-color-ui-background");
+    expect(boot).toContain("[data-theme='dark'] {");
+    expect(boot).toContain("@media (prefers-color-scheme: dark)");
+    expect(boot).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(boot).toMatch(/--klc-brand-accent: [^;]+;/);
+    expect(boot).toContain(`--klc-color-ui-background: ${lightBg}`);
+    expect(boot).toContain(`--klc-color-ui-background: ${darkBg}`);
+    expect(boot).not.toContain("--klc-color-ma-ma5");
+  });
+
+  it("counts facts from the pinned source and links them to that commit", async () => {
+    const facts = await readFacts(source, pin);
     expect(facts.commit).toBe(pin.commit);
     expect(facts.tools.count).toBe(facts.tools.names.length);
-    expect(facts.tools.names).toContain("drawing_create");
+    expect(facts.tools.names).toContain("drawings_write");
     expect(facts.backends.names).toEqual(["webgpu", "webgl", "canvas"]);
     expect(facts.presets.count).toBe(5);
     expect(facts.license).toBe("Apache-2.0");
@@ -94,11 +107,11 @@ describe("generated inputs", () => {
     }
   });
 
-  it("reads every tool's safety level from its @Tool declaration", () => {
-    const facts = readFacts(source, pin);
+  it("reads every tool's safety level from the registered effect", async () => {
+    const facts = await readFacts(source, pin);
     expect(Object.keys(facts.tools.safety).sort()).toEqual([...facts.tools.names].sort());
-    expect(facts.tools.safety.panes_list).toBe("read-only");
-    expect(facts.tools.safety.drawing_create).toBe("destructive");
+    expect(facts.tools.safety.drawings_list).toBe("read-only");
+    expect(facts.tools.safety.drawings_write).toBe("destructive");
     expect(new Set(Object.values(facts.tools.safety))).toEqual(new Set(["read-only", "destructive"]));
   });
 });

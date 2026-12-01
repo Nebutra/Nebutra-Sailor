@@ -12,20 +12,19 @@
 #   provision-origin-r2-uploads-token.sh    python-ai origin — List/Get/Put
 #
 # Inputs:
-#   FLY_APP               required — Fly app to stage the key onto
-#   R2_TOKEN_NAME         optional — Cloudflare token name (default: $FLY_APP-uploads)
+#   R2_APP_ID             required — app identifier for token naming
+#   R2_TOKEN_NAME         optional — Cloudflare token name (default: $R2_APP_ID-uploads)
 #   R2_VERIFY_PUT         optional — "1" to also verify PutObject/DeleteObject
 #   R2_GH_SECRET_PREFIX   optional — e.g. R2_ORIGIN, to also record GitHub secrets
 #
 # Prerequisites:
 #   CLOUDFLARE_API_TOKEN  — User/Account API Tokens Edit (Create additional tokens)
-#   FLY_API_TOKEN         — deploy-scoped, can secrets set $FLY_APP
 set -euo pipefail
 
 TOKEN="${CLOUDFLARE_API_TOKEN:-${CLOUDFLARE_WORKERS_API_TOKEN:-}}"
 export ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-a4248a5738df319996a70092fe598d37}"
-FLY_APP="${FLY_APP:?set FLY_APP (call a per-app wrapper, not this script)}"
-TOKEN_NAME="${R2_TOKEN_NAME:-${FLY_APP}-uploads}"
+APP_ID="${R2_APP_ID:?set R2_APP_ID (call a per-app wrapper, not this script)}"
+TOKEN_NAME="${R2_TOKEN_NAME:-${APP_ID}-uploads}"
 VERIFY_PUT="${R2_VERIFY_PUT:-0}"
 GH_SECRET_PREFIX="${R2_GH_SECRET_PREFIX:-}"
 
@@ -36,10 +35,6 @@ ACCOUNT_R2_WRITE="bf7481a1826f439697cb59a20b22293e"
 
 if [ -z "$TOKEN" ]; then
   echo "Set CLOUDFLARE_API_TOKEN (must be able to create API tokens)" >&2
-  exit 1
-fi
-if [ -z "${FLY_API_TOKEN:-}" ]; then
-  echo "Set FLY_API_TOKEN so the new key can be restaged onto ${FLY_APP}" >&2
   exit 1
 fi
 
@@ -167,27 +162,15 @@ rm -f "$KEYS_FILE"
 
 echo "created via ${ROUTE} id_len=${TOKEN_ID_LEN} secret_len=${SECRET_LEN}"
 
-echo "=== restage onto Fly ${FLY_APP} ==="
-# Apply immediately so the running Machine picks up List on uploads.
-# deploy-fly.yml must not overwrite these with the assets-only GitHub R2_*.
-flyctl secrets set \
-  R2_ACCESS_KEY_ID="$ACCESS_KEY_ID" \
-  R2_SECRET_ACCESS_KEY="$SECRET_ACCESS_KEY" \
-  CLOUDFLARE_ACCOUNT_ID="$ACCOUNT_ID" \
-  -a "$FLY_APP"
-
 # Recording the pair as GitHub secrets is best-effort and usually FAILS: the
-# default Actions GITHUB_TOKEN cannot write repository secrets. Fly already has
-# the key by this point, so a failure here is not fatal — but it does mean the
-# app's deploy workflow must skip the shared R2_* rather than rely on a
-# per-app GitHub secret that may never have been created.
+# default Actions GITHUB_TOKEN cannot write repository secrets.
 if [ -n "$GH_SECRET_PREFIX" ] && command -v gh >/dev/null 2>&1 && [ -n "${GITHUB_REPOSITORY:-}" ]; then
   echo "=== record ${GH_SECRET_PREFIX}_* GitHub secrets (best effort) ==="
   if printf '%s' "$ACCESS_KEY_ID" | gh secret set "${GH_SECRET_PREFIX}_ACCESS_KEY_ID" -R "$GITHUB_REPOSITORY" \
     && printf '%s' "$SECRET_ACCESS_KEY" | gh secret set "${GH_SECRET_PREFIX}_SECRET_ACCESS_KEY" -R "$GITHUB_REPOSITORY"; then
     echo "GitHub ${GH_SECRET_PREFIX}_* updated"
   else
-    echo "::warning::GitHub secret write failed (token cannot write Actions secrets). Fly has the key; the deploy must not overwrite it." >&2
+    echo "::warning::GitHub secret write failed (token cannot write Actions secrets)." >&2
   fi
 fi
 
@@ -275,4 +258,4 @@ if verify_put:
     step("delete", "DELETE", f"/{bucket}/{key}")
 VERIFY
 
-echo "done. ${FLY_APP} has an uploads key. Rotate in the dashboard if this run is retried."
+echo "done. ${APP_ID} uploads key verified. Rotate in the dashboard if this run is retried."

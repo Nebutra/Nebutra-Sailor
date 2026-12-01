@@ -1,8 +1,25 @@
 /** Check a candidate in an isolated checkout; never mutate a developer's KCQ repository. */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+
+const productContracts = [
+  "packages/core/src/foundation/persistence/persistence-scope.ts",
+  "packages/vue/src/components/toolbar/TopToolbar.slots.test.ts",
+  "packages/vue/src/agent.ts",
+  "packages/script-editor/scripts/build-page.mjs",
+  "packages/core/src/data/provider/impl/sources/index.ts",
+  "scripts/core-source-aliases.mjs",
+  "scripts/package-source-aliases.mjs",
+  "packages/agent-runtime/src/browser-host.ts",
+  "packages/core/src/data/stream/types.ts",
+];
+
+export function missingProductContracts(source) {
+  return productContracts.filter((path) => !existsSync(resolve(source, path)));
+}
 
 export function validatePin(pin) {
   for (const repository of [
@@ -22,6 +39,27 @@ export function validateRef(ref) {
     throw new Error("Expected a branch, tag or commit ref.");
   return ref;
 }
+
+export function resolveCandidateOptions(pin, args, env) {
+  validatePin(pin);
+  const { values } = parseArgs({
+    args,
+    options: {
+      ref: { type: "string" },
+      source: { type: "string" },
+      apply: { type: "boolean", default: false },
+    },
+  });
+  const source = values.source ?? env.KCQ_CANDIDATE_SOURCE ?? "canonical";
+  if (source !== "canonical" && source !== "fork")
+    throw new Error("Candidate source must be canonical or fork.");
+  return {
+    apply: values.apply,
+    ref: validateRef(values.ref ?? (env.KCQ_CANDIDATE_REF || "main")),
+    repository: source === "fork" ? pin.repository : pin.upstreamRepository || pin.repository,
+  };
+}
+
 export async function updatePin(path, candidate, verify, apply) {
   validatePin(candidate);
   const previous = readFileSync(path, "utf8");
@@ -45,21 +83,16 @@ async function main() {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
   const path = resolve(root, "apps/kcq/chart-source.json");
   const snapshot = readFileSync(path, "utf8");
-  const pin = validatePin(JSON.parse(snapshot));
-  const args = process.argv.slice(2);
-  const apply = args.includes("--apply");
-  const index = args.indexOf("--ref");
-  const ref = validateRef(index < 0 ? process.env.KCQ_CANDIDATE_REF || "main" : args[index + 1]);
-  const allowed =
-    index < 0
-      ? args.filter((arg) => arg !== "--apply")
-      : args.filter((_, i) => i !== index && i !== index + 1).filter((arg) => arg !== "--apply");
-  if (allowed.length) throw new Error("Usage: upstream.mjs [--ref branch|tag|SHA] [--apply]");
+  const pin = JSON.parse(snapshot);
+  const { apply, ref, repository } = resolveCandidateOptions(
+    pin,
+    process.argv.slice(2),
+    process.env,
+  );
   const cache = resolve(root, ".nebutra/kcq-candidates");
   mkdirSync(cache, { recursive: true });
   const source = mkdtempSync(resolve(cache, "candidate-"));
   run("git", ["init", source], root);
-  const repository = pin.upstreamRepository || pin.repository;
   run("git", ["remote", "add", "origin", repository], source);
   run("git", ["fetch", "--depth=1", "origin", ref], source);
   run("git", ["checkout", "--detach", "FETCH_HEAD"], source);

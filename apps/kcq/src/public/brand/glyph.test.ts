@@ -2,22 +2,36 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GLYPH, GLYPH_GRID, glyphContains, glyphDots, glyphPath, glyphShapes } from "./glyph";
 
-describe("KCQ candle glyph", () => {
-  it("is one wick and one body on the 16-unit grid", () => {
-    expect(glyphPath()).toBe("M7 1h2v14h-2zM4 4h8v8h-8z");
-    expect(GLYPH.wick.x + GLYPH.wick.width / 2).toBe(GLYPH_GRID / 2);
-    expect(GLYPH.body.x + GLYPH.body.width / 2).toBe(GLYPH_GRID / 2);
+describe("KCQ Candle-Chevron K glyph", () => {
+  it("encodes the canonical 16-unit Candle-Chevron K with an open 1.0u optical channel", () => {
+    expect(glyphPath()).toBe(
+      "M2.875 1H4.875V4.125H7V11.875H4.875V15H2.875V11.875H0.75V4.125H2.875ZM11.25 1H15.25L11.125 8L15.25 15H11.25L8 9.5V6.5Z",
+    );
+    expect(GLYPH.body.x + GLYPH.body.width).toBe(7);
+    expect(GLYPH.chevron[5]?.[0]).toBe(8);
+    expect(glyphContains(7.5, 8)).toBe(false);
+    expect(glyphContains(3.875, 8)).toBe(true);
+    expect(glyphContains(10, 8)).toBe(true);
   });
 
-  it("is the favicon's only shape, so every rendering of the mark is the same mark", () => {
+  it("is the favicon's only shape and drives the boot dot-matrix field from the same definition", async () => {
     const favicon = readFileSync(new URL("../../../public/favicon.svg", import.meta.url), "utf8");
+    const { GLYPH_MATRIX_BANDS, MATRIX_BANDS, renderGlyphMatrixSvg } = await import(
+      "../../glyph-matrix"
+    );
     expect(favicon.match(/ d="([^"]+)"/)?.[1]).toBe(glyphPath());
+    expect(GLYPH_MATRIX_BANDS).toHaveLength(MATRIX_BANDS);
+    expect(GLYPH_MATRIX_BANDS.every((band) => band.length > 0)).toBe(true);
+    expect(renderGlyphMatrixSvg()).toContain('class="kcq-matrix-band"');
   });
 
-  it("becomes a wick capsule and a body box for the light field", () => {
-    const [wick, body] = glyphShapes([80, 80], 160);
-    expect(wick).toMatchObject({ kind: "capsule", a: [80, 20], b: [80, 140], radius: 10 });
-    expect(body).toMatchObject({ kind: "box", a: [40, 40], b: [120, 120] });
+  it("decomposes into wick capsule, body box, and two chevron arm capsules for the light field", () => {
+    const [wick, body, upperArm, lowerArm] = glyphShapes([80, 80], 160);
+    expect(wick).toMatchObject({ kind: "capsule", a: [38.75, 20], b: [38.75, 140], radius: 10 });
+    expect(body).toMatchObject({ kind: "box", a: [7.5, 41.25], b: [70, 118.75] });
+    expect(upperArm?.kind).toBe("capsule");
+    expect(lowerArm?.kind).toBe("capsule");
+    expect(GLYPH_GRID).toBe(16);
   });
 
   it("samples onto the dot matrix in top-to-bottom bands", () => {

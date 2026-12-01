@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   configureOffers,
+  configureOffersFromEnv,
   DEFAULT_OFFERS,
 } from "../../../packages/commerce/billing/src/offers/index";
 
@@ -80,9 +81,12 @@ describe("Nebutra offer catalog", () => {
     }
   });
 
-  it("reaches the gateway on every deploy", () => {
-    const deploy = readFileSync(resolve(ROOT, ".github/workflows/deploy-fly-gateway.yml"), "utf-8");
-    expect(deploy).toContain("ops/nebutra/offers.json");
-    expect(deploy).toMatch(/--env BILLING_OFFERS_JSON=/);
+  it("loads cleanly through BILLING_OFFERS_JSON env injection", () => {
+    const raw = readFileSync(resolve(ROOT, "ops/nebutra/offers.json"), "utf-8");
+    try {
+      expect(() => configureOffersFromEnv({ BILLING_OFFERS_JSON: raw })).not.toThrow();
+    } finally {
+      configureOffers(DEFAULT_OFFERS);
+    }
   });
 });

@@ -2,7 +2,7 @@
 import {
   createHttpMarketDataTransport,
   createMarketDataProvider,
-  marketDataProviderRegistry,
+  type MarketDataProviderRegistry,
 } from "@363045841yyt/klinechart-core/market-data";
 import type { BrowserAuthContext } from "@nebutra/auth/browser";
 import { shallowRef } from "vue";
@@ -24,6 +24,7 @@ const API = "/market/byok/connections";
 export function createMarketConnections(
   context: BrowserAuthContext | null,
   origin: string,
+  registry: Pick<MarketDataProviderRegistry, "getAll" | "get" | "register" | "unregister">,
   fetchImpl: typeof fetch = fetch,
 ) {
   const connections = shallowRef<MarketConnection[]>([]);
@@ -35,6 +36,45 @@ export function createMarketConnections(
     const headers = new Headers(init.headers);
     headers.set("X-KCQ-Workspace", workspace);
     return fetchImpl(input, { ...init, headers, credentials: "same-origin", cache: "no-store" });
+  };
+  // The deployed Twelve Data gateway owns V1 credentials and still speaks
+  // the original instrument vocabulary. Convert only at its transport boundary.
+  const marketFetch: typeof fetch = async (input, init) => {
+    const url = new URL(input instanceof Request ? input.url : input, origin);
+    if (url.pathname.endsWith("/instruments/search")) {
+      const query = JSON.parse(String(init?.body));
+      const { instrumentTypes, ...params } = query;
+      const response = await authenticatedFetch(input, {
+        ...init,
+        body: JSON.stringify({ ...params, assetClasses: instrumentTypes }),
+      });
+      if (!response.ok) return response;
+      const body = await response.json();
+      return Response.json({
+        ...body,
+        data: {
+          ...body.data,
+          items: body.data.items.map(({ assetClass, ...item }: Record<string, unknown>) => ({
+            ...item,
+            instrumentType: item.instrumentType ?? assetClass,
+          })),
+        },
+      });
+    }
+    const response = await authenticatedFetch(input, init);
+    if (!response.ok || !url.pathname.endsWith("/probe")) return response;
+    const body = await response.json();
+    const { assetClasses, ...capabilities } = body.data?.capabilities ?? {};
+    return Response.json({
+      ...body,
+      data: {
+        ...body.data,
+        capabilities: {
+          ...capabilities,
+          instrumentTypes: capabilities.instrumentTypes ?? assetClasses,
+        },
+      },
+    });
   };
   async function request(path: string, init?: RequestInit): Promise<unknown> {
     const response = await authenticatedFetch(API + path, init);
@@ -55,16 +95,16 @@ export function createMarketConnections(
   }
   function synchronize(items: MarketConnection[]) {
     const wanted = new Set(items.map((item) => `byok-${item.id}`));
-    for (const provider of marketDataProviderRegistry.getAll()) {
+    for (const provider of registry.getAll()) {
       if (provider.source.id.startsWith("byok-") && !wanted.has(provider.source.id))
-        marketDataProviderRegistry.unregister(provider.source.id);
+        registry.unregister(provider.source.id);
     }
     for (const item of items) {
       const id = `byok-${item.id}`;
-      const existing = marketDataProviderRegistry.get(id);
+      const existing = registry.get(id);
       if (existing) continue;
       const baseUrl = origin + API + "/" + encodeURIComponent(item.id);
-      marketDataProviderRegistry.register(
+      registry.register(
         createMarketDataProvider({
           source: {
             id,
@@ -83,7 +123,7 @@ export function createMarketConnections(
           },
           transport: createHttpMarketDataTransport({
             baseUrl,
-            fetchImpl: authenticatedFetch,
+            fetchImpl: marketFetch,
             sourceLabel: item.label,
           }),
         }),

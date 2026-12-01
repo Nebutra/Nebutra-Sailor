@@ -84,7 +84,7 @@ Logs from every process share one terminal, prefixed `[vite]`, `[gotdx]`, `[bina
 
 ### MT5
 
-[KCQ-MT5-connector](https://github.com/EliteOtaku/KCQ-MT5-connector) reads from a logged-in MT5 (Exness) terminal, so it only runs on Windows. That is why `all` leaves it out. Its provider in the core also wires a live-bars stream (`BarsLiveSource`) against the same base URL. Its instruments trade around the clock and use a UTC session.
+[KCQ-MT5-connector](https://github.com/EliteOtaku/KCQ-MT5-connector) reads from a logged-in MT5 (Exness) terminal, so it only runs on Windows. That is why `all` leaves it out. Its instruments trade around the clock and use a UTC session.
 
 ### Mock
 
@@ -94,7 +94,7 @@ Setup notes for GoTDX-Connector, BaoStock/TradingView and MT5 are kept in their 
 
 ## How kcq.nebutra.com runs them
 
-The hosted workstation at [kcq.nebutra.com/app](https://kcq.nebutra.com/app) runs GOTDX, TradingView and Binance V1 inside the same Fly Machine as the static site, in Singapore. A small supervisor starts nginx and the three connectors, restarts each one on its own with capped backoff, and prefixes their logs. If nginx itself cannot stay up, the Machine is replaced.
+The hosted workstation at [kcq.nebutra.com/app](https://kcq.nebutra.com/app) runs GOTDX, TradingView and Binance Spot inside the same isolated runtime namespace as the static site on Xiaojiyun. A small supervisor starts nginx and the three connectors, restarts each one on its own with capped backoff, and prefixes their logs. If nginx itself cannot stay up, systemd restarts the unit.
 
 | Public path | Process | Loopback port |
 |---|---|---|
@@ -104,7 +104,7 @@ The hosted workstation at [kcq.nebutra.com/app](https://kcq.nebutra.com/app) run
 
 nginx forwards the allowed V1 endpoints and live-bars streams, plus Binance trade ranges, trade streams, trade archives and depth. Everything else under the connector paths is a 404. Requests are rate-limited and connection-capped per client. SSE and archives are unbuffered and uncached. GOTDX runs in the Asia/Shanghai time zone so upstream timestamps keep their meaning. Connectors receive no account or trading secrets.
 
-Connector revisions are pinned in `apps/kcq/connector-sources.json` in the Nebutra-Sailor repository: `TsekaLuk/GoTDX-Connector`, `TsekaLuk/Baostock-Tradingview-Connector` and `363045841/Binance-Connector`, each at a fixed commit. One image is built from those pins, and the deploy is verified with real search, recent bars, Binance depth and real trade frames.
+Connector revisions are pinned in `apps/kcq/connector-sources.json` in the Nebutra-Sailor repository: `363045841/GoTDX-Connector`, `TsekaLuk/Baostock-Tradingview-Connector` and `TsekaLuk/Binance-Connector` (`BINANCE_MARKETS=spot`), each at a fixed commit. One image is built from those pins, and the deploy is verified with real search, recent bars, Binance depth and real trade frames.
 
 GOTDX, TradingView and Binance appear in the hosted source catalog. BaoStock is withheld until its upstream login succeeds, FinShare while its continuous-contract history is stale, MT5 because it needs a Windows host, and THS because its API key is not provisioned.
 

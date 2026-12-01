@@ -211,24 +211,4 @@ describe("landing edge cache", () => {
       expect(PAGES).not.toContain(page);
     }
   });
-
-  it("both deploys apply the rules, purge after the deploy, and use the cache token", () => {
-    // The workflow expression, spelled so it is not a template literal placeholder.
-    const token = `CLOUDFLARE_API_TOKEN: $${"{{"} secrets.CLOUDFLARE_CACHE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}`;
-    for (const [workflow, group] of [
-      [".github/workflows/deploy-fly.yml", "nebutra"],
-      [".github/workflows/deploy-acme.yml", "acme"],
-    ] as const) {
-      const yml = read(workflow);
-      expect(yml).toContain(token);
-      expect(yml).toContain(`EDGE_GROUP: ${group}`);
-      const deploy = yml.indexOf("flyctl deploy");
-      const rules = yml.indexOf("apply-landing-edge-cache.sh rules");
-      const purge = yml.indexOf("apply-landing-edge-cache.sh purge");
-      expect(deploy).toBeGreaterThan(-1);
-      expect(rules).toBeGreaterThan(deploy);
-      expect(purge).toBeGreaterThan(rules);
-      expect(yml).toContain("verify-landing-edge-cache.sh");
-    }
-  });
 });

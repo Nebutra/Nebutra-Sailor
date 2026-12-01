@@ -10,7 +10,6 @@
  */
 
 import { brand } from "@nebutra/brand/metadata";
-import { parseWallet, type WalletState } from "./wallet";
 
 export const MANAGED_AI_BASE_PATH = "/market/ai/v1";
 /** Placeholder bearer value for providers that require a non-empty API key. */
@@ -42,34 +41,23 @@ export class ManagedAiError extends Error {
   }
 }
 
-export interface ManagedAiHooks {
-  /**
-   * The gateway refused a call because the workspace's KCQ wallet cannot cover it
-   * (402). The Agent library only sees a failed request; the host hears it here and
-   * can offer the top-up. The response itself is returned untouched.
-   */
-  onInsufficientBalance?: () => void;
-}
-
 /** A `fetch` that authenticates with the session cookie and never sends the placeholder key. */
 export function managedAiFetch(
   fetchImpl: typeof fetch = fetch,
-  /** The active workspace; its KCQ wallet pays for the call. Defaults to the personal workspace. */
   workspace = "personal",
-  hooks: ManagedAiHooks = {},
 ): typeof fetch {
   return async (input, init = {}) => {
-    const headers = new Headers(init.headers);
+    const headers = new Headers(
+      init.headers ?? (input instanceof Request ? input.headers : undefined),
+    );
     headers.delete("Authorization");
     headers.set("X-KCQ-Workspace", workspace);
-    const response = await fetchImpl(input, {
+    return fetchImpl(input, {
       ...init,
       headers,
       credentials: "same-origin",
       cache: "no-store",
     });
-    if (response.status === 402) hooks.onInsufficientBalance?.();
-    return response;
   };
 }
 
@@ -113,12 +101,6 @@ export function createManagedAiClient(
           row && typeof row === "object" ? Object.getOwnPropertyDescriptor(row, "id")?.value : null;
         return typeof id === "string" ? [{ id }] : [];
       });
-    },
-    /** Balance and recent calls of the workspace's KCQ wallet (or the staff "not billed" marker). */
-    async getWallet(signal?: AbortSignal): Promise<WalletState> {
-      const response = await send(`${base}/wallet`, signal ? { signal } : {});
-      if (!response.ok) throw await failure(response);
-      return parseWallet(await response.json().catch(() => null));
     },
     async complete(messages: ManagedAiMessage[], signal?: AbortSignal): Promise<string> {
       const response = await send(`${base}/chat/completions`, {

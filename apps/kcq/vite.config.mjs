@@ -24,9 +24,6 @@ const { createCoreSourceAliases } = await import(
 const { createWorkspaceSourceAliases } = await import(
   pathToFileURL(resolve(source, "scripts/package-source-aliases.mjs")).href
 );
-const { scriptEditorPagePlugin } = await import(
-  pathToFileURL(resolve(source, "packages/vue/scripts/script-editor-page-plugin.mjs")).href
-);
 const { contractResourcesPlugin } = await import(
   pathToFileURL(resolve(source, "packages/script/scripts/contract-resources-plugin.mjs")).href
 );
@@ -37,12 +34,9 @@ const { publicBoundary } = await import(
   pathToFileURL(resolve(root, "scripts/public-boundary.mjs")).href
 );
 const { appPreload } = await import(pathToFileURL(resolve(root, "scripts/app-preload.mjs")).href);
-const { indicatorEntrypointsPlugin } = await import(
-  pathToFileURL(resolve(source, "scripts/indicator-entrypoints-plugin.mjs")).href
-);
 const vueRuntime = upstream.resolve("vue/dist/vue.runtime.esm-bundler.js");
 
-/** Dev only: mirror nginx (`/` → `/app`, public paths → public.html; see infra/fly/kcq.nginx.conf). */
+/** Dev only: mirror nginx (`/` → `/app`, public paths → public.html; see infra/kcq/kcq.nginx.conf). */
 function devRoutes() {
   return {
     name: "kcq-dev-routes",
@@ -105,9 +99,7 @@ export default ({ isSsrBuild }) => ({
     ...(isSsrBuild ? [] : [publicBoundary()]),
     ...(isSsrBuild ? [] : [appPreload()]),
     tailwindcss(),
-    scriptEditorPagePlugin(),
     contractResourcesPlugin(),
-    indicatorEntrypointsPlugin(),
     babel({
       include: [/\/src\/.*\.ts$/],
       exclude: [/node_modules/],
@@ -180,8 +172,20 @@ export default ({ isSsrBuild }) => ({
         replacement: resolve(source, "packages/vue/src/index.ts"),
       },
       {
+        find: /^@363045841yyt\/klinechart\/agent$/,
+        replacement: resolve(source, "packages/vue/src/agent.ts"),
+      },
+      {
+        find: /^@363045841yyt\/klinechart-script-editor$/,
+        replacement: resolve(source, "packages/script-editor/dist/index.js"),
+      },
+      {
         find: /^@vue-src\//,
         replacement: `${resolve(source, "packages/vue/src")}/`,
+      },
+      {
+        find: /^@363045841yyt\/klinechart-script\/worker$/,
+        replacement: resolve(source, "packages/script/dist/worker/index.js"),
       },
       ...createCoreSourceAliases(resolve(source, "packages/core/src")),
       ...createWorkspaceSourceAliases(source, {

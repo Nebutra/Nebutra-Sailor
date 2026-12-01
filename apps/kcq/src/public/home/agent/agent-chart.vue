@@ -1,8 +1,8 @@
 <!--
   The chart the agent is working on (drawn after hydration), reacting to each completed call (research §3 Agent): the real
-  last 60 daily bars of 600519; after `instruments_query_name` the CSI 300 result appears as a
-  chip, after `comparison_create` the real CSI 300 closes draw in, rebased to 600519's first close,
-  and after `drawing_create` a Cobalt horizontal line marks the last close with a price-label chip,
+  last 60 daily bars of 600519; after `instruments_query` the CSI 300 result appears as a
+  chip, after `comparisons_write` the real CSI 300 closes draw in, rebased to 600519's first close,
+  and after `drawings_write` a Cobalt horizontal line marks the last close with a price-label chip,
   in the chart's own drawing language. Labels are HTML over the SVG so they stay crisp at any size.
 -->
 <script setup lang="ts">

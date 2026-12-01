@@ -84,7 +84,7 @@ pnpm connector baostock       # 只启动一个
 
 ### MT5
 
-[KCQ-MT5-connector](https://github.com/EliteOtaku/KCQ-MT5-connector) 从本机已登录的 MT5（Exness）终端取数，因此只能跑在 Windows 上，`all` 也因此不包含它。它在 Core 里的 Provider 还接入了实时 K 线流（`BarsLiveSource`），使用同一个地址。MT5 品种接近全天交易，使用 UTC 会话。
+[KCQ-MT5-connector](https://github.com/EliteOtaku/KCQ-MT5-connector) 从本机已登录的 MT5（Exness）终端取数，因此只能跑在 Windows 上，`all` 也因此不包含它。MT5 品种接近全天交易，使用 UTC 会话。
 
 ### Mock
 
@@ -94,7 +94,7 @@ GoTDX-Connector、BaoStock/TradingView 和 MT5 的详细部署说明见：[GoTDX
 
 ## kcq.nebutra.com 的部署方式
 
-托管工作台 [kcq.nebutra.com/app](https://kcq.nebutra.com/app) 把 GOTDX、TradingView 和 Binance V1 三个连接器，与静态站点放在同一台位于新加坡的 Fly Machine 里。一个小型 supervisor 负责启动 nginx 和三个连接器，各进程独立重启、退避有上限，日志带进程前缀。如果 nginx 本身反复起不来，整台 Machine 会被替换。
+托管工作台 [kcq.nebutra.com/app](https://kcq.nebutra.com/app) 把 GOTDX、TradingView 和 Binance Spot 三个连接器，与静态站点放在小鸡云同一个隔离运行时命名空间里。一个小型 supervisor 负责启动 nginx 和三个连接器，各进程独立重启、退避有上限，日志带进程前缀。如果 nginx 本身反复起不来，systemd 会重启整个服务单元。
 
 | 公开路径 | 进程 | 回环端口 |
 |---|---|---|
@@ -104,7 +104,7 @@ GoTDX-Connector、BaoStock/TradingView 和 MT5 的详细部署说明见：[GoTDX
 
 nginx 只转发白名单中的 V1 协议端点和实时 K 线流，以及 Binance 成交范围、成交流、成交归档和深度。连接器路径下的其他请求返回 404，并按客户端限速、限制并发。SSE 与归档关闭缓冲和缓存。GOTDX 运行在 Asia/Shanghai 时区，保证上游时间戳的含义不变。连接器拿不到任何账户或交易凭据。
 
-连接器版本固定在 Nebutra-Sailor 仓库的 `apps/kcq/connector-sources.json`：`TsekaLuk/GoTDX-Connector`、`TsekaLuk/Baostock-Tradingview-Connector` 和 `363045841/Binance-Connector`，各自锁定到一个提交。部署时据此构建同一个镜像，并验证真实搜索、最近 K 线、Binance 深度和真实成交帧。
+连接器版本固定在 Nebutra-Sailor 仓库的 `apps/kcq/connector-sources.json`：`363045841/GoTDX-Connector`、`TsekaLuk/Baostock-Tradingview-Connector` 和 `TsekaLuk/Binance-Connector`（`BINANCE_MARKETS=spot`），各自锁定到一个提交。部署时据此构建同一个镜像，并验证真实搜索、最近 K 线、Binance 深度和真实成交帧。
 
 托管目录提供 GOTDX、TradingView 和 Binance。BaoStock 在上游登录恢复前暂不提供，FinShare 在连续合约历史更新前暂不提供，MT5 需要 Windows 主机，THS 尚未配置 API Key，均不作为托管源提供。
 

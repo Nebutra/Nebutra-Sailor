@@ -1,10 +1,6 @@
 ecs_host: "106.15.4.31"
-# Landing ships as a Fly Machine. Cloudflare holds a proxied CNAME at the apex
-# (CNAME flattening) and on www; both need `fly certs add` first or Cloudflare
-# answers 525. The Fly app name is instance content, so it is not declared
-# here: `pnpm dns:render` reads it from infra/fly/landing.toml (or
-# DNS_LANDING_CNAME). The old Vercel apex A and cname.vercel-dns.com went with
-# the Vercel deploy surface on 2026-09-22.
+# Landing and primary Nebutra surfaces run on Xiaojiyun behind Cloudflare Tunnel
+# (`nebutra-xiaojiyun`). Optional CNAME rendering can set `DNS_LANDING_CNAME`.
 mail:
   provider: aliyun
   records:
@@ -12,16 +8,11 @@ mail:
     imap: "imap.qiye.aliyun.com"
     pop3: "pop.qiye.aliyun.com"
     smtp: "smtp.qiye.aliyun.com"
-# Shanghai ECS is China-forward / rollback only. Product edges live on Fly sin.
-# New-API: private Fly Machine (no public hostname). Leak DNS: dedicated IPv4.
-#
-# status/open: landing host aliases on the same Machine — open.nebutra.com
+# Shanghai ECS is China-forward / rollback only.
+# status/open: landing host aliases on the same origin — open.nebutra.com
 # rewrites `/` to `/open`, status.nebutra.com to `/status`. Console stays on
 # app `/settings/developers`. Do not add an ECS A or a second project.
 ecs_surfaces: []
-# landing itself is the apex block above; these are the host aliases that
-# share its Machine.
-fly_surfaces: [open, status]
 proxy:
   proxied:
     [

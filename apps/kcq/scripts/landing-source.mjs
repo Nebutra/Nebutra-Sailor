@@ -4,7 +4,8 @@
  * chart-source.json pins, so a number on /home is only ever what that commit contains.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 export const DEFAULT_PRESET = "pro";
 export const PRESET_ORDER = ["pro", "exchange", "terminal", "zen", "quant"];
@@ -69,6 +70,110 @@ export function buildTokensCss(source, preset = DEFAULT_PRESET) {
   ].join("\n");
 }
 
+const BOOT_ROOT_TOKENS = [
+  "--klc-brand-accent",
+  "--klc-radius-sm",
+  "--klc-radius-md",
+  "--klc-radius-lg",
+  "--klc-motion-ease-out",
+  "--klc-motion-dur-fast",
+  "--klc-motion-dur-base",
+  "--klc-motion-loader-delay",
+];
+
+const BOOT_MODE_TOKENS = [
+  "--klc-color-ui-background",
+  "--klc-color-ui-surface",
+  "--klc-color-ui-card",
+  "--klc-color-ui-control-background",
+  "--klc-color-ui-hover",
+  "--klc-color-ui-border",
+  "--klc-color-ui-border-strong",
+  "--klc-color-ui-text",
+  "--klc-color-ui-text-soft",
+  "--klc-color-ui-muted",
+  "--klc-color-ui-accent",
+  "--klc-color-ui-accent-strong",
+  "--klc-color-ui-focus",
+  "--klc-color-ui-on-accent",
+  "--klc-color-ui-danger",
+  "--klc-color-ui-danger-background",
+  "--klc-color-ui-danger-border",
+  "--klc-color-ui-danger-text",
+  "--klc-color-grid-major",
+];
+
+const BOOT_ELEVATION_TOKENS = ["--klc-elevation-1", "--klc-elevation-2", "--klc-brand-accent-text"];
+
+function pickDeclarations(vars, names, indent = "  ") {
+  return names
+    .map((name) => {
+      const value = vars.get(name);
+      if (!value) throw new Error(`KCQ boot token missing: ${name}`);
+      return `${indent}${name}: ${value};`;
+    })
+    .join("\n");
+}
+
+/**
+ * Critical inline CSS for index.html: resolves the pinned Pro light/dark UI tokens and workstation
+ * shell geometry before any JS or external stylesheet arrives, eliminating white-flash FOUC.
+ */
+export function buildBootStyleCss(source, preset = DEFAULT_PRESET) {
+  const foundation = tokenFile(source, "foundation.css");
+  const rootVars = readVars(foundation);
+  const lightVars = new Map([
+    ...readVars(tokenFile(source, `theme.${preset}.light.css`)),
+    ...readVars(foundation, "[data-theme='light']"),
+  ]);
+  const darkVars = new Map([
+    ...readVars(tokenFile(source, `theme.${preset}.dark.css`)),
+    ...readVars(foundation, "[data-theme='dark']"),
+  ]);
+  const modeTokens = [...BOOT_MODE_TOKENS, ...BOOT_ELEVATION_TOKENS];
+  return [
+    `:root {\n${pickDeclarations(rootVars, BOOT_ROOT_TOKENS)}\n}`,
+    `:root, [data-theme='light'] {\n  color-scheme: light;\n${pickDeclarations(lightVars, modeTokens)}\n}`,
+    `[data-theme='dark'] {\n  color-scheme: dark;\n${pickDeclarations(darkVars, modeTokens)}\n}`,
+    `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    color-scheme: dark;\n${pickDeclarations(darkVars, modeTokens, "    ")}\n  }\n}`,
+    `html, body, #app { margin: 0; width: 100%; height: 100%; }`,
+    `body { background: var(--klc-color-ui-background); color: var(--klc-color-ui-text); font-family: "KCQ Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }`,
+    `.boot-shell { height: 100dvh; display: flex; flex-direction: column; background: var(--klc-color-ui-background); color: var(--klc-color-ui-text); overflow: hidden; user-select: none; }`,
+    `.boot-bar { height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: var(--klc-color-ui-surface); border-bottom: 1px solid var(--klc-color-ui-border); box-sizing: border-box; }`,
+    `[data-kcq-route='profile'] .boot-bar { height: 48px; }`,
+    `.boot-bar-group { display: flex; align-items: center; gap: 10px; }`,
+    `[data-kcq-route='profile'] .boot-bar-group { display: none; }`,
+    `.boot-bone { display: inline-block; flex: none; height: 10px; border-radius: 3px; background: color-mix(in oklab, var(--klc-color-ui-text) 6%, transparent); }`,
+    `.boot-bone--avatar { width: 20px; height: 20px; border-radius: 9999px; }`,
+    `.boot-bone--w36 { width: 36px; }`,
+    `.boot-bone--w44 { width: 44px; }`,
+    `.boot-bone--w48 { width: 48px; }`,
+    `.boot-bone--w56 { width: 56px; }`,
+    `.boot-bone--icon { width: 14px; height: 14px; border-radius: 4px; }`,
+    `.boot-bone--tool { width: 15px; height: 15px; border-radius: 4px; }`,
+    `.boot-divider { width: 1px; height: 14px; background: var(--klc-color-ui-border); }`,
+    `.boot-body { flex: 1; min-height: 0; display: flex; }`,
+    `.boot-rail { width: 52px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 13px; padding: 12px 0; background: var(--klc-color-ui-surface); border-right: 1px solid var(--klc-color-ui-border); box-sizing: border-box; }`,
+    `.boot-rail-rule { width: 18px; height: 1px; background: var(--klc-color-ui-border); }`,
+    `.boot-axis { width: 58px; flex: none; border-left: 1px solid var(--klc-color-ui-border); box-sizing: border-box; }`,
+    `[data-kcq-route='profile'] .boot-rail, [data-kcq-route='profile'] .boot-axis { display: none; }`,
+    `@media (max-width: 768px), (max-height: 640px) { .boot-rail { width: 50px; } }`,
+    `@media (max-width: 640px) { .boot-hide-sm, .boot-axis { display: none; } }`,
+    `@media (max-width: 420px) { .boot-rail { display: none; } }`,
+    `.boot-stage { position: relative; flex: 1; min-width: 0; overflow: hidden; }`,
+    `.boot-center { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; opacity: 0; animation: kcq-boot-in var(--klc-motion-dur-base, 200ms) var(--klc-motion-ease-out, cubic-bezier(0.23, 1, 0.32, 1)) 120ms forwards; }`,
+    `.kcq-matrix { width: 42px; height: 42px; display: block; overflow: visible; }`,
+    `.kcq-matrix-ground { fill: color-mix(in oklab, var(--klc-color-ui-text) 11%, transparent); }`,
+    `.kcq-matrix-band { fill: color-mix(in oklab, var(--klc-color-ui-text) 20%, var(--klc-color-ui-background)); animation: kcq-matrix-wave 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite; animation-delay: calc(var(--band, 0) * 95ms); }`,
+    `.boot-status { margin: 0; white-space: nowrap; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.005em; color: var(--klc-color-ui-muted); }`,
+    `.kcq-label-shimmer { color: transparent; background: linear-gradient(90deg, var(--klc-color-ui-muted) 0%, var(--klc-color-ui-muted) 38%, var(--klc-color-ui-text) 50%, var(--klc-color-ui-muted) 62%, var(--klc-color-ui-muted) 100%) 0 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; animation: kcq-label-shimmer 1.75s linear infinite; }`,
+    `@keyframes kcq-boot-in { from { opacity: 0; } to { opacity: 1; } }`,
+    `@keyframes kcq-matrix-wave { 0%, 100% { fill: color-mix(in oklab, var(--klc-color-ui-text) 20%, var(--klc-color-ui-background)); } 32%, 56% { fill: var(--klc-brand-accent); } }`,
+    `@keyframes kcq-label-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }`,
+    `@media (prefers-reduced-motion: reduce) { .boot-center { opacity: 1; animation: none; } .kcq-matrix-band { animation: none; fill: var(--klc-brand-accent); } .kcq-label-shimmer { animation: none; background: none; color: var(--klc-color-ui-muted); } }`,
+  ].join("\n");
+}
+
 const PREVIEW_KEYS = {
   background: "--klc-color-chart-background",
   surface: "--klc-color-ui-surface",
@@ -102,36 +207,20 @@ export function readPresetPalettes(source) {
   return palettes;
 }
 
-function walk(dir, files = []) {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === "__tests__" || entry.name === "node_modules") continue;
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) walk(path, files);
-    else if (/\.ts$/.test(entry.name) && !/\.(test|spec)\.ts$/.test(entry.name)) files.push(path);
-  }
-  return files;
-}
-
 /**
  * Proof-strip facts. Each carries the file it was counted from, so the page links the reader to
  * the exact line of evidence at the pinned commit.
  */
-export function readFacts(source, pin) {
+export async function readFacts(source, pin) {
   const core = resolve(source, "packages/core");
-  const tools = [];
-  for (const file of walk(resolve(core, "src"))) {
-    const text = readFileSync(file, "utf8");
-    // The decorator's own object literal: name first, then (before the closing `})`) its safety.
-    for (const match of text.matchAll(/@Tool\(\{\s*name:\s*'([a-z_]+)'([\s\S]*?)\n\s*\}\)/g)) {
-      const safety = /safety:\s*'(read-only|destructive)'/.exec(match[2])?.[1];
-      if (!safety) throw new Error(`@Tool ${match[1]} declares no safety level`);
-      tools.push({ name: match[1], safety, file: relative(source, file) });
-    }
-  }
-  if (tools.length === 0) throw new Error("No @Tool registrations found in the chart source");
+  const load = (path) => import(pathToFileURL(resolve(core, "dist", path)).href);
+  const [{ CHART_TOOL_METADATA: tools }, { AGENT_DRAWING_KINDS: drawingKinds }] = await Promise.all(
+    [load("features/agent/tools/index.js"), load("engine/drawing/index.js")],
+  );
+  if (!tools.length) throw new Error("No tools in the pinned chart catalog");
 
   const hostFile = "packages/core/src/rendering/render/rendererHost.ts";
-  const agentFile = "packages/core/src/features/agent/impl/chartAgentController.ts";
+  const agentFile = "packages/core/src/features/agent/tools/impl/catalog.ts";
   const backendUnion = readFileSync(resolve(source, hostFile), "utf8").match(
     /export type RendererBackend = ([^\n]+)/,
   );
@@ -140,16 +229,11 @@ export function readFacts(source, pin) {
     : [];
   if (backends.length === 0) throw new Error(`RendererBackend union not found in ${hostFile}`);
 
-  const kinds = readFileSync(resolve(source, agentFile), "utf8").match(
-    /const DRAWING_KIND_VALUES = \[([\s\S]*?)\] as const/,
-  );
-  const drawingKinds = kinds ? [...kinds[1].matchAll(/'([a-z-]+)'/g)].map((m) => m[1]) : [];
-
   const bindings = [
     ["Vue", "packages/vue/package.json"],
     ["React", "packages/react/package.json"],
     ["Angular", "packages/angular/package.json"],
-    ["Web Component", "packages/vue/src/web-component.ts"],
+    ["Web Component", "packages/web-component/package.json"],
   ].filter(([, file]) => existsSync(resolve(source, file)));
 
   const presets = readdirSync(resolve(source, TOKEN_DIR)).filter((f) =>
@@ -168,12 +252,17 @@ export function readFacts(source, pin) {
     tools: {
       count: tools.length,
       names: tools.map((t) => t.name),
-      /** `@Tool` safety per tool: a read-only agent receives only the read-only ones. */
-      safety: Object.fromEntries(tools.map((t) => [t.name, t.safety])),
+      /** The documented safety classification corresponds to the runtime effect. */
+      safety: Object.fromEntries(
+        tools.map((t) => [t.name, t.effect === "read" ? "read-only" : "destructive"]),
+      ),
       href: blob(agentFile),
     },
     backends: { names: backends, href: blob(hostFile) },
-    drawingKinds: { count: drawingKinds.length, href: blob(agentFile) },
+    drawingKinds: {
+      count: drawingKinds.length,
+      href: blob("packages/core/src/engine/drawing/model/impl/drawingKindSpecs.ts"),
+    },
     bindings: { names: bindings.map(([name]) => name), href: blob("README.md") },
     presets: { count: presets.length, href: blob(TOKEN_DIR) },
     license_href: blob("LICENSE"),

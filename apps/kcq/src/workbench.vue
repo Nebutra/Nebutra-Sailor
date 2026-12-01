@@ -1,18 +1,18 @@
-<!-- Host navigation shares the canonical toolbar; the chart owns the viewport. -->
+<!-- Host navigation shares the canonical multi-tab workspace bar; each tab owns an isolated chart workbench. -->
 <script setup lang="ts">
+import {
+  AlertNotificationStack,
+  provideBrowserAppRuntime,
+  WorkspaceContent,
+  WorkspaceTabBar,
+} from "@363045841yyt/klinechart";
 import { onMounted } from "vue";
-import BalanceNoticeSurface from "./balance-notice-surface.vue";
 import EmptySurface from "./empty-surface.vue";
 import HeaderSurface from "./header-surface.vue";
 import HelpSurface from "./help-surface.vue";
 import { scheduleScreenshotFont } from "./screenshot-font";
 import SourceConnectionsSurface from "./source-connections-surface.vue";
-import {
-  AgentWorkbenchShell,
-  KlineChart,
-  useWorkbench,
-  type WorkbenchProps,
-} from "./use-workbench";
+import { useWorkbench, type WorkbenchProps } from "./use-workbench";
 
 const props = defineProps<WorkbenchProps>();
 const {
@@ -27,15 +27,23 @@ const {
 } = props.marketConnections;
 const {
   busy,
-  wallet,
-  lowBalance,
-  refreshWallet,
+  tabs,
+  activeTabId,
+  tabsReady,
+  createTab,
+  activateTab,
+  closeTab,
+  reorderTab,
+  setTabSpec,
+  chartTheme,
   error,
+  onWorkbenchError,
   hasData,
   dataLoading,
   dataError,
   hasSelection,
   chartReady,
+  initialChartSettings,
   quickStart,
   shortcuts,
   retryChart,
@@ -45,8 +53,6 @@ const {
   analyticsConsent,
   setAnalyticsConsent,
   diagnostics,
-  bridge,
-  panelWidthStorage,
   signInUrl,
   switchWorkspace,
   signOut,
@@ -55,29 +61,46 @@ const {
 } = useWorkbench(props);
 const { loading: shortcutLoading, error: shortcutError } = quickStart;
 
-const origin = window.location.origin;
+const alerts = provideBrowserAppRuntime(props.marketHost.context, true, onWorkbenchError);
 onMounted(() => scheduleScreenshotFont());
 </script>
 <template>
-  <div class="workbench" :aria-busy="busy">
+  <div class="workbench" :data-theme="chartTheme" :aria-busy="busy">
     <div v-if="error" role="alert" class="notice">{{ error }}</div>
-    <BalanceNoticeSurface v-if="lowBalance" :origin="origin" :on-dismiss="() => (lowBalance = false)" />
+    <WorkspaceTabBar
+      v-if="tabsReady"
+      :workspace-id="scope"
+      :tabs="tabs"
+      :active-tab-id="activeTabId"
+      accent="var(--klc-color-ui-accent)"
+      @activate="activateTab"
+      @create="createTab"
+      @close="closeTab"
+      @reorder="reorderTab"
+    >
+      <template #application-menu>
+        <HeaderSurface :context="context" :busy="busy" :sign-in-url="signInUrl" :on-switch="switchWorkspace" :on-sign-out="signOut" :on-help="openHelp" />
+      </template>
+    </WorkspaceTabBar>
     <main class="chart-area" :inert="busy || undefined" aria-label="图表与 Agent 工作台">
-      <AgentWorkbenchShell :bridge="bridge" :panel-width-storage="panelWidthStorage" :initial-panel-open="false">
-        <template #chart>
-          <div class="chart-stage">
-            <KlineChart @controller-ready="onControllerReady" @theme-change="onThemeChange">
-              <template #source-management>
-                <SourceConnectionsSurface :signed-in="Boolean(context)" :sign-in-url="signInUrl" :connections="connections" :can-manage="canManage" :busy="connectionBusy" :error="connectionError" :on-save="saveConnection" :on-remove="removeConnection" :on-test="testConnection" :on-retry="refreshConnections" />
-              </template>
-              <template #toolbar-start>
-                <HeaderSurface :context="context" :busy="busy" :sign-in-url="signInUrl" :on-switch="switchWorkspace" :on-sign-out="signOut" :wallet="wallet" :on-wallet-open="refreshWallet" :on-help="openHelp" />
-              </template>
-            </KlineChart>
-            <EmptySurface v-if="!hasData" :data-loading="dataLoading" :shortcut-loading="shortcutLoading" :data-error="dataError" :shortcut-error="shortcutError" :chart-ready="chartReady" :has-selection="hasSelection" :shortcuts="shortcuts" :on-select="quickStart.select" :on-cancel="quickStart.cancel" :on-retry="retryChart" :on-help="(target) => openHelp('guide', target)" />
-          </div>
+      <WorkspaceContent
+        v-if="tabsReady"
+        :tabs="tabs"
+        :active-tab-id="activeTabId"
+        :workbench="{ chart: { settings: initialChartSettings } }"
+        @spec-change="setTabSpec"
+        @active-controller="onControllerReady"
+        @theme-change="onThemeChange"
+        @error="onWorkbenchError"
+      >
+        <template #source-management>
+          <SourceConnectionsSurface :signed-in="Boolean(context)" :sign-in-url="signInUrl" :connections="connections" :can-manage="canManage" :busy="connectionBusy" :error="connectionError" :on-save="saveConnection" :on-remove="removeConnection" :on-test="testConnection" :on-retry="refreshConnections" />
         </template>
-      </AgentWorkbenchShell>
+        <template #chart-overlay="{ active }">
+          <EmptySurface v-if="active && !hasData" :data-loading="dataLoading" :shortcut-loading="shortcutLoading" :data-error="dataError" :shortcut-error="shortcutError" :chart-ready="chartReady" :has-selection="hasSelection" :shortcuts="shortcuts" :on-select="quickStart.select" :on-cancel="quickStart.cancel" :on-retry="retryChart" :on-help="(target) => openHelp('guide', target)" />
+        </template>
+      </WorkspaceContent>
+      <AlertNotificationStack v-if="alerts" :alerts="alerts" />
     </main>
     <HelpSurface :section="help" :return-focus="helpReturnFocus" :signed-in="Boolean(context)" :sign-in-url="signInUrl" :analytics-consent="analyticsConsent" :diagnostics="diagnostics" :on-close="() => (help = null)" :on-consent-change="setAnalyticsConsent" />
   </div>

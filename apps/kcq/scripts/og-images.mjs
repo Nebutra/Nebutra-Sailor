@@ -100,6 +100,7 @@ const decode = (text) =>
     .replace(/&quot;/g, '"')
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
+    .replace(/&nbsp;|\u00a0|[\r\n\t]+/g, " ")
     // &amp; last, so "&amp;lt;" decodes to "&lt;" rather than "<".
     .replace(/&amp;/g, "&");
 
@@ -112,12 +113,20 @@ function capture(html, pattern, page) {
 
 const isHan = (text) => /[　-鿿]/.test(text);
 
-/** The wordmark, the rule and the mono footer every card shares, around a card's own body. */
+const faviconGlyph = readFileSync(resolve(root, "public/favicon.svg"), "utf8").match(
+  / d="([^"]+)"/,
+)?.[1];
+if (!faviconGlyph) throw new Error("public/favicon.svg has no glyph path");
+
+/** The frameless monochrome lockup, rule and mono footer every card shares, around a card's body. */
 const frame = (
   body,
   footer,
 ) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <path d="${textPath("KLineChartQuant", 72, 120, 34, fonts.display, -0.02)}" fill="${color.ink}"/>
+  <g transform="translate(72 91) scale(1.95)">
+    <path d="${faviconGlyph}" fill="${color.ink}"/>
+  </g>
+  <path d="${textPath("KLineChartQuant", 116, 120, 34, fonts.display, -0.02)}" fill="${color.ink}"/>
   ${body}
   <rect x="72" y="${H - 104}" width="${W - 144}" height="1" fill="${color.rule}"/>
   <path d="${textPath(footer, 72, H - 64, 20, fonts.mono, 0.04)}" fill="${color.muted}"/>
@@ -298,14 +307,11 @@ for (const [page, card] of Object.entries(CARDS)) {
   console.log(`og image -> ${target.slice(distDir.length + 1)} (${note})`);
 }
 
-// Apple touch icon: the glyph in Cobalt on the dark ground (iOS applies its own corner mask).
-const glyph = readFileSync(resolve(root, "public/favicon.svg"), "utf8").match(/ d="([^"]+)"/)?.[1];
-if (!glyph) throw new Error("public/favicon.svg has no glyph path");
-await sharp(
-  Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="-6 -6 28 28"><rect x="-6" y="-6" width="28" height="28" fill="${color.ground}"/><path d="${glyph}" fill="${color.accent}"/></svg>`,
-  ),
-)
+// Apple touch icon: full-bleed Optical Axis Obsidian icon (iOS applies its own corner mask).
+const fullbleedIcon = readFileSync(resolve(root, "src/public/brand/kcq-app-icon-fullbleed.svg"));
+await sharp(fullbleedIcon)
+  .resize(180, 180)
+  .flatten({ background: "#07080B" })
   .png()
   .toFile(resolve(distDir, "apple-touch-icon.png"));
 console.log("apple-touch-icon.png");

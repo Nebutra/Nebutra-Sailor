@@ -1,7 +1,7 @@
 # Thin edge gateway. Separate Worker from nebutra-gateway, not a variant of it.
 #
 # No Hyperdrive binding and no cron: this entry never touches Postgres. Both
-# belong to the full gateway, which runs as the Fly Hono origin. Giving the
+# belong to the full gateway, which runs as the Hono origin on Xiaojiyun. Giving the
 # edge a database connection would invite exactly the duplicated logic the
 # split exists to avoid.
 #
@@ -13,7 +13,7 @@ name = "nebutra-gateway-edge"
 main = "src/worker-edge.ts"
 compatibility_date = "2026-06-04"
 
-# This Worker serves api.nebutra.com in front of the Fly Hono origin through
+# This Worker serves api.nebutra.com in front of the Hono origin through
 # the route `api.nebutra.com/*` on zone nebutra.com. The route is deliberately
 # NOT declared here: it was bound once and stays attached across deploys, and
 # the CI token has Workers Scripts:Edit but not Zone Workers Routes:Edit, so a
@@ -23,9 +23,8 @@ compatibility_date = "2026-06-04"
 # deploys the same way for the same reason. To move or remove the
 # route, use the dashboard or a token with zone rights (docs/ops/cloudflare-ci-token.md).
 #
-# ORIGIN_URL must not be api.nebutra.com. The Fly app URL is outside this
-# zone's Worker routes, so it cannot loop. A grey-cloud origin.nebutra.com
-# alias is also safe; an orange-cloud same-zone name is not.
+# ORIGIN_URL must not be api.nebutra.com. `origin.nebutra.com` is routed by the
+# Xiaojiyun Cloudflare Tunnel outside this zone's Worker routes, so it cannot loop.
 
 # The workers.dev subdomain is the only way to exercise this Worker without
 # sending production traffic at it.
@@ -39,7 +38,7 @@ head_sampling_rate = 1
 # Origin hostname. A hostname, not a credential — it belongs in config where it
 # is visible, and if it is wrong every forwarded request fails loudly rather
 # than leaking anything. Must not be the hostname this Worker serves.
-ORIGIN_URL = "https://nebutra-gateway.fly.dev"
+ORIGIN_URL = "https://origin.nebutra.com"
 
 # Per-IP flood limit: requests per minute per address before shedding, set far
 # above real usage. Counted by Cloudflare's rate limiting binding — no Redis

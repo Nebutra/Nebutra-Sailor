@@ -11,8 +11,17 @@
       "en": "Controlled custom markers. When set, it replaces the current custom markers as a whole."
     },
     "marketSessions": { "en": "Market trading-session overrides for this chart instance." },
-    "marketDataContext": {
-      "en": "Market-data management context selected at mount. Its lifecycle belongs to the host."
+    "runtime": {
+      "en": "Shared market and indicator runtime provided by the application host."
+    },
+    "restoreLayout": {
+      "en": "Restore the active saved layout when mounting the chart."
+    },
+    "layoutStorageId": {
+      "en": "Stable key for a chart tab's independent layout archive."
+    },
+    "scriptsEnabled": {
+      "en": "Enables the script controls and script indicators for this chart."
     },
     "yPaddingPx": {
       "en": "Vertical padding inside the price pane, in CSS pixels.",

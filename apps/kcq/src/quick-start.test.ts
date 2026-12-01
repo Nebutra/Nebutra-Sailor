@@ -1,14 +1,17 @@
 import type { ChartController, SymbolSpec } from "@363045841yyt/klinechart-core";
-import type { InstrumentDescriptor } from "@363045841yyt/klinechart-core/market-data";
+import {
+  type InstrumentDescriptor,
+  InstrumentType,
+} from "@363045841yyt/klinechart-core/market-data";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createQuickStart } from "./quick-start";
 
 const instrument: InstrumentDescriptor = {
   id: "gotdx:stock:1:600519",
-  sourceId: "gotdx",
+  source: "gotdx",
   symbol: "600519",
   name: "贵州茅台",
-  assetClass: "stock",
+  instrumentType: InstrumentType.Stock,
   exchange: "SH",
   sessionId: "CN",
   providerRef: { market: 1 },
@@ -22,7 +25,7 @@ function setup(search = vi.fn().mockResolvedValue([instrument])) {
     symbols: { peek: () => symbols },
     data: { peek: () => data },
     dataLoading: { peek: () => false },
-    setSymbols: vi.fn(),
+    setPrimaryMarket: vi.fn().mockResolvedValue(undefined),
   } as unknown as ChartController;
   const track = vi.fn();
   const getProvider = vi.fn(() => ({ catalog: { search } }));
@@ -52,23 +55,16 @@ describe("first chart shortcuts", () => {
     const { flow, chart, search } = setup();
     await flow.select("cn");
     expect(search).toHaveBeenCalledWith(expect.objectContaining({ keyword: "600519", limit: 10 }));
-    expect(chart.setSymbols).toHaveBeenCalledWith([
-      {
-        id: instrument.id,
-        instrument,
-        symbol: "600519",
-        market: "CN",
-        exchange: "SH",
-        source: "gotdx",
-        period: "daily",
-        adjust: "none",
-      },
-    ]);
+    expect(chart.setPrimaryMarket).toHaveBeenCalledWith({
+      instrument,
+      period: "daily",
+      adjust: "none",
+    });
   });
 
   it("does not replace a saved chart or launch on a loading chart", async () => {
     const { flow, setSymbols, chart, search } = setup();
-    setSymbols([{ symbol: "MY-SAVED-SYMBOL", market: "US" }]);
+    setSymbols([{ instrument: { ...instrument, symbol: "MY-SAVED-SYMBOL" } }]);
     await flow.select("cn");
     expect(search).not.toHaveBeenCalled();
     setSymbols([]);
@@ -87,16 +83,16 @@ describe("first chart shortcuts", () => {
     );
     const { flow, chart, setSymbols } = setup(search);
     const pending = flow.select("cn");
-    setSymbols([{ symbol: "AAPL", market: "US" }]);
+    setSymbols([{ instrument: { ...instrument, symbol: "AAPL" } }]);
     resolve([instrument]);
     await pending;
-    expect(chart.setSymbols).not.toHaveBeenCalled();
+    expect(chart.setPrimaryMarket).not.toHaveBeenCalled();
     setSymbols([]);
     const cancelled = flow.select("cn");
     flow.cancel();
     resolve([instrument]);
     await cancelled;
-    expect(chart.setSymbols).not.toHaveBeenCalled();
+    expect(chart.setPrimaryMarket).not.toHaveBeenCalled();
     expect(flow.loading.value).toBe(false);
   });
 
@@ -105,12 +101,12 @@ describe("first chart shortcuts", () => {
       vi.fn().mockResolvedValue([{ ...instrument, symbol: "6005190" }]),
     );
     await flow.select("cn");
-    expect(chart.setSymbols).not.toHaveBeenCalled();
+    expect(chart.setPrimaryMarket).not.toHaveBeenCalled();
     expect(flow.error.value).toContain("未找到");
     expect(track).toHaveBeenCalledWith({ action: "preset_failed", preset: "cn" });
     search.mockResolvedValue([instrument]);
     await flow.select("cn");
-    expect(chart.setSymbols).toHaveBeenCalledOnce();
+    expect(chart.setPrimaryMarket).toHaveBeenCalledOnce();
     expect(flow.error.value).toBe("");
   });
 
@@ -134,10 +130,10 @@ describe("first chart shortcuts", () => {
   it("rejects ambiguous exchanges and unsupported bar periods", async () => {
     const { flow, chart } = setup(
       vi.fn().mockResolvedValue([
-        { ...instrument, sourceId: "tradingview", symbol: "AAPL", exchange: "LSE" },
+        { ...instrument, source: "tradingview", symbol: "AAPL", exchange: "LSE" },
         {
           ...instrument,
-          sourceId: "tradingview",
+          source: "tradingview",
           symbol: "AAPL",
           exchange: "NASDAQ",
           capabilities: { bars: { periods: ["1min"], adjustments: ["none"] } },
@@ -145,6 +141,6 @@ describe("first chart shortcuts", () => {
       ]),
     );
     await flow.select("us");
-    expect(chart.setSymbols).not.toHaveBeenCalled();
+    expect(chart.setPrimaryMarket).not.toHaveBeenCalled();
   });
 });

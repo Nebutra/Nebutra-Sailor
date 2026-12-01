@@ -1,9 +1,17 @@
 /** Account and workspace navigation inside the canonical chart toolbar. */
 import type { BrowserAuthContext } from "@nebutra/auth/browser";
 import { brand } from "@nebutra/brand/metadata";
-import { ArrowUpRight, Check, ChevronDown, GridSquare, User } from "@nebutra/icons";
 import {
-  Avatar,
+  ArrowUpRightSmall,
+  BookOpen,
+  Check,
+  Logout,
+  Message,
+  SettingsGear,
+  SignIn,
+  User,
+} from "@nebutra/icons";
+import {
   Button,
   DropdownMenu,
   DropdownMenuContent,
@@ -12,9 +20,26 @@ import {
   DropdownMenuTrigger,
 } from "@nebutra/ui/primitives/canonical";
 import { useRef } from "react";
-import type { WalletState } from "./wallet";
-import { WalletChip } from "./wallet-chip";
+import { IdentityAvatar } from "./identity-avatar";
 import type { HelpSection } from "./workbench-support";
+
+/** Produce a clean 1–2 character monogram without mixing Latin and CJK glyphs. */
+export function workspaceMonogram(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return "U";
+  const words = trimmed.split(/[\s._-]+/).filter(Boolean);
+  const asciiWords = words.filter((word) => /^[A-Za-z0-9]/.test(word));
+  if (asciiWords.length >= 2) {
+    return `${asciiWords[0]?.[0] ?? ""}${asciiWords[1]?.[0] ?? ""}`.toUpperCase();
+  }
+  if (/^[A-Za-z0-9]/.test(trimmed)) {
+    const asciiPrefix = /^([A-Za-z0-9]{1,2})/.exec(trimmed)?.[1] ?? trimmed[0] ?? "U";
+    return asciiPrefix.length === 2 && trimmed.length <= 3
+      ? asciiPrefix.toUpperCase()
+      : (asciiPrefix[0] ?? "U").toUpperCase();
+  }
+  return Array.from(trimmed)[0] ?? "U";
+}
 
 export interface WorkbenchHeaderProps {
   context: BrowserAuthContext | null;
@@ -22,25 +47,24 @@ export interface WorkbenchHeaderProps {
   signInUrl: string;
   onSwitch: (id: string | null) => Promise<void>;
   onSignOut: () => Promise<void>;
-  /** The active workspace's KCQ wallet; omitted for a visitor. */
-  wallet?: WalletState;
-  onWalletOpen?: () => void;
   onHelp?: (section: HelpSection, returnFocus?: HTMLElement) => void;
 }
+
 export function WorkbenchHeader({
   context,
   busy,
   signInUrl,
   onSwitch,
   onSignOut,
-  wallet,
-  onWalletOpen,
   onHelp,
 }: WorkbenchHeaderProps) {
   const menuTrigger = useRef<HTMLButtonElement>(null);
   const active = context?.workspaces.find(
     (workspace) => workspace.id === context.activeWorkspaceId,
   );
+  const userSeed = context ? context.user.email || context.user.id || context.user.name : null;
+  const activeSeed = active ? active.slug || active.id || active.name : userSeed;
+
   return (
     <nav className="workbench-navigation" aria-label="账户与工作区">
       <DropdownMenu>
@@ -50,33 +74,55 @@ export function WorkbenchHeader({
           aria-label="账户与工作区菜单"
           disabled={busy}
           render={
-            <Button type="button" variant="ghost" size="sm">
+            <Button type="button" variant="ghost" shape="circle" iconSize="sm">
               {context ? (
-                <Avatar size={24} src={context.user.image ?? undefined} title={context.user.name} />
+                <IdentityAvatar
+                  size={28}
+                  className="account-avatar"
+                  src={active?.image ?? context.user.image}
+                  seed={activeSeed}
+                  title={active?.name ?? context.user.name}
+                  decorative
+                />
               ) : (
-                <span className="guest-avatar">
+                <span className="guest-avatar" aria-hidden="true">
                   <User aria-hidden="true" />
                 </span>
               )}
-              <span className="workspace-name">
-                {context ? (active?.name ?? "个人工作区") : "工作区"}
-              </span>
-              <ChevronDown className="account-chevron" aria-hidden="true" />
             </Button>
           }
         />
-        <DropdownMenuContent align="start" sideOffset={8} className="kcq-menu w-64">
+        <DropdownMenuContent align="start" sideOffset={6} className="kcq-menu w-[236px]">
           {context ? (
             <>
-              <div className="account-identity">
-                <strong>{context.user.name}</strong>
-                <span>{context.user.email}</span>
+              <div className="kcq-menu-head">
+                <IdentityAvatar
+                  size={28}
+                  className="kcq-menu-user-avatar"
+                  src={context.user.image}
+                  seed={userSeed}
+                  title={context.user.name}
+                />
+                <div className="kcq-menu-meta">
+                  <strong>{context.user.name}</strong>
+                  <span>{context.user.email}</span>
+                </div>
               </div>
               <DropdownMenuSeparator />
+              <div className="kcq-menu-section-label" role="presentation">
+                工作区
+              </div>
               <DropdownMenuItem disabled={busy} onClick={() => void onSwitch(null)}>
-                <User />
-                个人工作区
-                {!active && <Check className="ml-auto" />}
+                <IdentityAvatar
+                  size={18}
+                  className="kcq-menu-ws-avatar"
+                  src={context.user.image}
+                  seed={userSeed}
+                  title="个人工作区"
+                  decorative
+                />
+                <span className="min-w-0 truncate">个人工作区</span>
+                {!active && <Check className="kcq-menu-check" aria-hidden="true" />}
               </DropdownMenuItem>
               {context.workspaces.map((workspace) => (
                 <DropdownMenuItem
@@ -84,32 +130,38 @@ export function WorkbenchHeader({
                   disabled={busy}
                   onClick={() => void onSwitch(workspace.id)}
                 >
-                  <GridSquare />
-                  <span className="truncate">{workspace.name}</span>
-                  {workspace.id === context.activeWorkspaceId && <Check className="ml-auto" />}
+                  <IdentityAvatar
+                    size={18}
+                    className="kcq-menu-ws-avatar"
+                    src={workspace.image}
+                    seed={workspace.slug || workspace.id || workspace.name}
+                    title={workspace.name}
+                    decorative
+                  />
+                  <span className="min-w-0 truncate">{workspace.name}</span>
+                  {workspace.id === context.activeWorkspaceId && (
+                    <Check className="kcq-menu-check" aria-hidden="true" />
+                  )}
                 </DropdownMenuItem>
               ))}
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 render={
                   <a href="/settings/profile">
-                    <User />
-                    账户设置
-                    <ArrowUpRight className="ml-auto" />
+                    <SettingsGear aria-hidden="true" />
+                    <span>账户设置</span>
+                    <ArrowUpRightSmall className="kcq-menu-trailing" aria-hidden="true" />
                   </a>
                 }
               />
-              <DropdownMenuItem disabled={busy} onClick={() => void onSignOut()}>
-                退出登录
-              </DropdownMenuItem>
             </>
           ) : (
             <DropdownMenuItem
               render={
                 <a href={signInUrl}>
-                  <User />
-                  登录 {brand.name}
-                  <ArrowUpRight className="ml-auto" />
+                  <SignIn aria-hidden="true" />
+                  <span>登录 {brand.name}</span>
+                  <ArrowUpRightSmall className="kcq-menu-trailing" aria-hidden="true" />
                 </a>
               }
             />
@@ -118,24 +170,28 @@ export function WorkbenchHeader({
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => onHelp("guide", menuTrigger.current ?? undefined)}>
-                开始研究与使用帮助
+                <BookOpen aria-hidden="true" />
+                <span>开始研究与使用帮助</span>
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => onHelp("feedback", menuTrigger.current ?? undefined)}
               >
-                反馈与建议
+                <Message aria-hidden="true" />
+                <span>反馈与建议</span>
+              </DropdownMenuItem>
+            </>
+          )}
+          {context && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem disabled={busy} onClick={() => void onSignOut()}>
+                <Logout aria-hidden="true" />
+                <span>退出登录</span>
               </DropdownMenuItem>
             </>
           )}
         </DropdownMenuContent>
       </DropdownMenu>
-      {context && wallet && (
-        <WalletChip
-          wallet={wallet}
-          origin={window.location.origin}
-          onOpen={onWalletOpen ?? (() => undefined)}
-        />
-      )}
     </nav>
   );
 }

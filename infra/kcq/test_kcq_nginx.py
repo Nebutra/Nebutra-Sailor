@@ -1,4 +1,4 @@
-"""Contract tests for the KCQ nginx routing (run: python3 -m unittest discover -s infra/fly -p 'test_kcq_*.py')."""
+"""Contract tests for the KCQ nginx routing (run: python3 -m unittest discover -s infra/kcq -p 'test_kcq_*.py')."""
 import pathlib
 import re
 import unittest

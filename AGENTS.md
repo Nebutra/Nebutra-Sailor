@@ -288,12 +288,13 @@ Route groups: `admin/`, `ai/`, `billing/`, `events/`, `legal/`, `webhooks/`
 
 GitHub Actions workflows live in `.github/workflows/`. The load-bearing ones:
 - `ci.yml` — Primary pipeline (lint → typecheck → build → test → e2e → coverage)
-- `deploy-*.yml` — per-surface deploys. `deploy-fly.yml` ships every product
-  edge (including landing) as a Fly Machine; `deploy-fly-gateway.yml` ships the
-  Hono origin. The remaining gated surfaces (`deploy-origin-ecs`,
-  `deploy-auth-*`, `deploy-sailor-docs`) are gated by their `DEPLOY_TARGET_*`
-  selector (ADR 2026-06-04). The Vercel deploy surface was retired on
-  2026-09-22. No workflow deploys to Kubernetes or publishes container images:
+- `deploy-*.yml` — per-surface deploys. Xiaojiyun hosts Nebutra's standalone
+  product surfaces behind Cloudflare Tunnel, while Cloudflare Workers serve the
+  edge gateway (`deploy-gateway.yml`) and auth edge (`deploy-auth-cloudflare.yml`).
+  The remaining gated surfaces (`deploy-origin-ecs`, `deploy-auth-*`,
+  `deploy-sailor-docs`) are gated by their `DEPLOY_TARGET_*` selector (ADR
+  2026-06-04). Vercel was retired on 2026-09-22 and Fly was retired on
+  2026-11-30. No workflow deploys to Kubernetes or publishes container images:
   `deploy.yml` and `docker-build-push.yml` were retired on 2026-09-02, so
   `deploy-origin-ecs` is `workflow_dispatch`-only until an image publish
   returns, and `infra/iac/k8s/` is experimental, not exercised by CI.

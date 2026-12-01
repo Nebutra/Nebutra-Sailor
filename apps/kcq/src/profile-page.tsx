@@ -5,8 +5,9 @@ import {
 } from "@nebutra/auth/browser";
 import { brand } from "@nebutra/brand/metadata";
 import { ArrowLeft } from "@nebutra/icons";
-import { Avatar, Button, ButtonLink, Input } from "@nebutra/ui/primitives/canonical";
+import { Button, ButtonLink, Input } from "@nebutra/ui/primitives/canonical";
 import { type FormEvent, useState } from "react";
+import { IdentityAvatar } from "./identity-avatar";
 import { APP_PATH } from "./main-route";
 
 export interface ProfilePageProps {
@@ -69,7 +70,12 @@ export function ProfilePage({ context, auth }: ProfilePageProps) {
         {user ? (
           <section className="profile-card" aria-label="账户资料">
             <div className="profile-identity">
-              <Avatar size={48} src={user.image ?? undefined} title={user.name || user.email} />
+              <IdentityAvatar
+                size={48}
+                src={user.image}
+                seed={user.email || user.id || user.name}
+                title={user.name || user.email}
+              />
               <div>
                 <h2>{user.name || user.email}</h2>
                 <p>{user.email}</p>

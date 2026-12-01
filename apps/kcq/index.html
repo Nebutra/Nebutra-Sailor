@@ -5,7 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="KCQ · Nebutra 的图表与量化研究工作台" />
     <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151619" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>KCQ · Nebutra</title>
   </head>
-  <body><div id="app"><p class="boot-status" role="status">正在打开 Nebutra…</p></div><script type="module" src="/src/main.ts"></script></body>
+  <body>
+    <div id="app">
+      <div class="boot-shell">
+        <div class="boot-bar" aria-hidden="true">
+          <div class="boot-bar-group">
+            <span class="boot-bone boot-bone--avatar"></span>
+            <span class="boot-bone boot-bone--w44"></span>
+            <span class="boot-divider"></span>
+            <span class="boot-bone boot-bone--w56"></span>
+            <span class="boot-bone boot-bone--w36 boot-hide-sm"></span>
+            <span class="boot-bone boot-bone--w44 boot-hide-sm"></span>
+          </div>
+          <div class="boot-bar-group boot-hide-sm">
+            <span class="boot-bone boot-bone--w48"></span>
+            <span class="boot-divider"></span>
+            <span class="boot-bone boot-bone--icon"></span>
+            <span class="boot-bone boot-bone--icon"></span>
+            <span class="boot-bone boot-bone--icon"></span>
+          </div>
+        </div>
+        <div class="boot-body">
+          <div class="boot-rail" aria-hidden="true">
+            <span class="boot-bone boot-bone--tool"></span>
+            <span class="boot-bone boot-bone--tool"></span>
+            <span class="boot-rail-rule"></span>
+            <span class="boot-bone boot-bone--tool"></span>
+            <span class="boot-bone boot-bone--tool"></span>
+            <span class="boot-bone boot-bone--tool"></span>
+            <span class="boot-bone boot-bone--tool"></span>
+          </div>
+          <div class="boot-stage">
+            <div class="boot-center">
+              <!--kcq-boot-matrix-->
+              <p class="boot-status kcq-label-shimmer" role="status" aria-live="polite">正在加载工作台</p>
+            </div>
+          </div>
+          <div class="boot-axis" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
