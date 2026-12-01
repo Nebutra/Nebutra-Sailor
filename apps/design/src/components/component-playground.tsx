@@ -4,9 +4,7 @@
  * Live playground: knobs drive a real component and the code beside it.
  *
  * One state object feeds both `render` and `code`, so the snippet cannot say
- * something the preview is not doing. The stage mounts `WorkbenchStageToolbar`
- * at its top edge so readers can test Light/Dark isolation, `0.25x` slow-motion
- * micro-physics, and the L0 double-layer optical focus halo directly in place.
+ * something the preview is not doing.
  */
 
 import { RefreshCounterClockwise } from "@nebutra/icons";
@@ -16,8 +14,6 @@ import { PortalContainerProvider } from "@nebutra/ui/utils/portal-container";
 import * as React from "react";
 import { useDesignLocale } from "@/components/locale-provider";
 import {
-  getStageMotionVars,
-  type StageMotionSpeed,
   type StageThemeMode,
   useLightStageVars,
   WorkbenchStageToolbar,
@@ -70,30 +66,19 @@ export function ComponentPlayground({
   const { t } = useDesignLocale();
   const [values, setValues] = React.useState<KnobValues>(() => defaultsOf(knobs));
   const [stageTheme, setStageTheme] = React.useState<StageThemeMode>("auto");
-  const [speed, setSpeed] = React.useState<StageMotionSpeed>("1x");
-  const [focusInspect, setFocusInspect] = React.useState(false);
   const [stageHost, setStageHost] = React.useState<HTMLDivElement | null>(null);
 
   const set = (name: string, value: KnobValue) => setValues((prev) => ({ ...prev, [name]: value }));
   const dirty = knobs.some((knob) => values[knob.name] !== knob.defaultValue);
 
   const lightVars = useLightStageVars(stageTheme === "light");
-  const motionVars = getStageMotionVars(speed);
-  const stageStyle = lightVars || motionVars ? { ...lightVars, ...motionVars } : undefined;
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <div className="overflow-hidden rounded-card border border-hairline bg-card shadow-xs">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[1fr_auto]">
           <div className="flex min-w-0 flex-col lg:col-start-1">
-            <WorkbenchStageToolbar
-              focusInspect={focusInspect}
-              onFocusInspectChange={setFocusInspect}
-              onSpeedChange={setSpeed}
-              onStageThemeChange={setStageTheme}
-              speed={speed}
-              stageTheme={stageTheme}
-            />
+            <WorkbenchStageToolbar onStageThemeChange={setStageTheme} stageTheme={stageTheme} />
             <PortalContainerProvider container={stageHost}>
               {/* biome-ignore lint/a11y/useSemanticElements: a labelled stage, not a form fieldset */}
               <div
@@ -105,10 +90,9 @@ export function ComponentPlayground({
                     "light bg-background text-foreground [color-scheme:light]",
                   stageClassName,
                 )}
-                data-focus-inspect={focusInspect ? "true" : undefined}
                 ref={setStageHost}
                 role="group"
-                style={stageStyle}
+                style={lightVars}
               >
                 <div className="min-w-0 max-w-full">{render(values)}</div>
               </div>

@@ -166,8 +166,8 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           note={
             <p>
               <LocaleText
-                en="Change a prop and the component and the code beside it change together. Use the stage toolbar to test light/dark isolation, 0.25x slow-motion, or the optical focus halo."
-                zh="调整右侧属性时，左侧实时组件与下方代码同步更新。顶部舞台工具栏支持独立切换浅色/深色局部舞台、0.25x 慢动作物理检视与光学焦点光晕常亮。"
+                en="Change a prop and the component and the code beside it change together."
+                zh="调整右侧属性，左侧预览与下方代码同步更新。"
               />
             </p>
           }

@@ -127,7 +127,7 @@ export default function ComponentsIndexPage() {
                 <strong className="font-medium text-foreground">
                   {totalCovered} of {totalExports}
                 </strong>{" "}
-                component-shaped exports, with 100% live specimen coverage.
+                component-shaped exports.
               </>
             }
             zh={
@@ -138,7 +138,7 @@ export default function ComponentsIndexPage() {
                 <strong className="font-medium text-foreground">
                   {totalCovered} / {totalExports}
                 </strong>{" "}
-                个组件级导出符号，卡片实时实例覆盖率 100%。
+                个组件级导出符号。
               </>
             }
           />

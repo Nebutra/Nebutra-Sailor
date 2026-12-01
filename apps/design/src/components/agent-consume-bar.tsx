@@ -89,27 +89,22 @@ export function AgentConsumeBar(props: AgentConsumeBarProps) {
     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-hairline bg-muted/30 px-3 py-2">
       <div className="flex items-center gap-2 text-muted-foreground text-xs">
         <Robot aria-hidden className="size-3.5 shrink-0 text-foreground" />
-        <span className="font-medium text-foreground">
-          {t("Agent & IDE Ready", "AI Agent 与编辑器速用")}
-        </span>
-        <span className="hidden sm:inline">
-          {t("· Structured spec with axes & governance", "· 含变体轴与治理约束")}
-        </span>
+        <span className="font-medium text-foreground">{t("Agent spec", "组件规范导出")}</span>
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5">
         <CopyButton
-          copiedLabel={t("Copied AI Spec", "已复制 AI 规范")}
-          label={t("Copy AI Spec", "复制 AI 规范")}
+          copiedLabel={t("Copied", "已复制")}
+          label={t("Copy spec", "复制规范")}
           showToast={false}
           size="sm"
-          successMessage={t("AI spec copied", "AI 规范已复制")}
+          successMessage={t("Spec copied", "规范已复制")}
           value={spec}
           variant="secondary"
         />
         <CopyButton
           copiedLabel={t("Copied", "已复制")}
-          label={t("Copy Import", "复制 Import")}
+          label={t("Copy import", "复制 Import")}
           showToast={false}
           size="sm"
           successMessage={t("Import copied", "导入语句已复制")}

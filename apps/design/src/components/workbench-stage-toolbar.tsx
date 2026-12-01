@@ -1,16 +1,10 @@
 "use client";
 
-import { Eye } from "@nebutra/icons";
-import { Button } from "@nebutra/ui/primitives";
-import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
 import { useDesignLocale } from "@/components/locale-provider";
 import { Segmented } from "@/components/segmented";
 
 export type StageThemeMode = "auto" | "light" | "dark";
-export type StageMotionSpeed = "1x" | "0.25x";
-
-const SPEED_OPTIONS = ["1x", "0.25x"] as const;
 
 /**
  * Extracts `:root` and active brand light-mode CSS custom properties from same-origin
@@ -69,32 +63,12 @@ export function useLightStageVars(enabled: boolean): React.CSSProperties | undef
   return vars;
 }
 
-export function getStageMotionVars(speed: StageMotionSpeed): React.CSSProperties | undefined {
-  if (speed === "1x") return undefined;
-  return {
-    "--motion-duration-micro": "400ms",
-    "--motion-duration-flow": "800ms",
-    "--motion-duration-reveal": "1200ms",
-    "--duration-micro": "400ms",
-    "--duration-flow": "800ms",
-    "--tabs-duration": "720ms",
-  } as React.CSSProperties;
-}
-
 export function WorkbenchStageToolbar({
   stageTheme,
   onStageThemeChange,
-  speed,
-  onSpeedChange,
-  focusInspect,
-  onFocusInspectChange,
 }: {
   stageTheme: StageThemeMode;
   onStageThemeChange: (next: StageThemeMode) => void;
-  speed: StageMotionSpeed;
-  onSpeedChange: (next: StageMotionSpeed) => void;
-  focusInspect: boolean;
-  onFocusInspectChange: (next: boolean) => void;
 }) {
   const { isZh, t } = useDesignLocale();
 
@@ -117,40 +91,15 @@ export function WorkbenchStageToolbar({
 
   return (
     <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 border-hairline border-b bg-muted/40 px-3 py-1">
-      <span className="font-medium text-muted-foreground text-xs">{t("Stage", "预览舞台")}</span>
+      <span className="font-medium text-muted-foreground text-xs">{t("Preview", "预览")}</span>
 
-      <div className="flex flex-wrap items-center gap-1.5">
-        <Segmented
-          className="bg-background/70"
-          label={t("Stage theme", "舞台主题")}
-          onValueChange={handleThemeLabelChange}
-          options={themeLabels}
-          value={selectedThemeLabel}
-        />
-
-        <Segmented
-          className="bg-background/70"
-          label={t("Motion speed", "动效倍速")}
-          mono
-          onValueChange={onSpeedChange}
-          options={SPEED_OPTIONS}
-          value={speed}
-        />
-
-        <Button
-          aria-label={t("Inspect optical focus halo", "检视光学焦点光晕")}
-          className={cn(
-            "gap-1 px-2 text-xs",
-            focusInspect ? "text-foreground" : "text-muted-foreground",
-          )}
-          onClick={() => onFocusInspectChange(!focusInspect)}
-          size="tiny"
-          variant={focusInspect ? "secondary" : "ghost"}
-        >
-          <Eye aria-hidden className="size-3.5" />
-          <span>{t("Focus", "焦点环")}</span>
-        </Button>
-      </div>
+      <Segmented
+        className="bg-background/70"
+        label={t("Stage theme", "预览背景")}
+        onValueChange={handleThemeLabelChange}
+        options={themeLabels}
+        value={selectedThemeLabel}
+      />
     </div>
   );
 }

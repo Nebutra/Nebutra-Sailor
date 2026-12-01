@@ -24,9 +24,9 @@
   },
   "totals": {
     "apps": 14,
-    "tsxFiles": 1076,
-    "uiFiles": 710,
-    "uiRatio": 0.6599,
+    "tsxFiles": 1074,
+    "uiFiles": 708,
+    "uiRatio": 0.6592,
     "hardcodedHex": 90,
     "arbitraryFontSizes": 853
   },
@@ -55,9 +55,9 @@
       "name": "design",
       "status": "wip",
       "graph": "labs",
-      "tsxFiles": 223,
-      "uiFiles": 181,
-      "uiRatio": 0.8117,
+      "tsxFiles": 221,
+      "uiFiles": 179,
+      "uiRatio": 0.81,
       "hardcodedHex": 7,
       "arbitraryFontSizes": 109
     },
