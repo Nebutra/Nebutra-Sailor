@@ -186,7 +186,7 @@ export function ComponentsIndexBrowser({ groups }: { groups: readonly Components
                 {filteredEntries.map((entry) => (
                   <li key={entry.slug}>
                     <Link
-                      className="flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-hairline bg-muted/30 no-underline shadow-ambient-sm transition-[border-color,box-shadow] duration-flow ease-out hover:border-input hover:shadow-ambient-md"
+                      className="flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-hairline bg-muted/30 no-underline shadow-ambient-sm transition-[border-color,box-shadow,transform,scale] duration-flow ease-out hover:border-input hover:shadow-ambient-md active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
                       href={`/components/${entry.slug}`}
                     >
                       <div className="bg-dot-matrix flex min-h-[116px] items-center justify-center border-hairline border-b bg-card px-4 py-5">
@@ -229,14 +229,20 @@ function Gaps({ gaps, groupId }: { gaps: readonly SerializedGap[]; groupId: stri
   return (
     <Collapsible className="rounded-[var(--radius-lg)] border border-hairline bg-muted/20 p-4">
       <CollapsibleTrigger asChild>
-        <Button className="h-auto w-full justify-between px-0 py-0.5 text-start" variant="ghost">
+        <Button
+          className="group h-auto w-full justify-between px-0 py-0.5 text-start"
+          variant="ghost"
+        >
           <span className="font-medium text-foreground text-sm">
             {t(
               `${gaps.length} export${gaps.length === 1 ? "" : "s"} in this barrel have no standalone page yet`,
               `该导出桶中尚有 ${gaps.length} 个符号未建立独立文档页`,
             )}
           </span>
-          <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+          <ChevronDown
+            aria-hidden
+            className="size-4 shrink-0 text-muted-foreground transition-[transform,rotate] duration-flow ease-out group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+          />
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent>

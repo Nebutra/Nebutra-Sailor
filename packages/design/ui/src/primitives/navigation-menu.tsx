@@ -91,7 +91,7 @@ const NavigationMenu = ({
             sideOffset={sideOffset}
             collisionPadding={8}
             style={{ zIndex: overlayZIndex.popover }}
-            className="h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)]"
+            className="h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] transition-[top,left,right,bottom] duration-flow ease-[var(--ease-brand)] data-[instant]:transition-none motion-reduce:transition-none"
           >
             <BaseNavigationMenu.Popup
               className={cn(
@@ -163,11 +163,8 @@ const NavigationMenuTrigger = ({
     {...props}
   >
     {children}{" "}
-    <BaseNavigationMenu.Icon
-      aria-hidden="true"
-      className="relative top-[1px] ms-1 transition-transform duration-[var(--motion-duration-flow)] ease-[var(--ease-out)] data-[popup-open]:rotate-180 motion-reduce:transition-none"
-    >
-      <ChevronDown className="h-3 w-3" />
+    <BaseNavigationMenu.Icon aria-hidden="true" className="relative top-[1px] ms-1">
+      <ChevronDown className="h-3 w-3 transition-[transform,rotate] duration-flow ease-out group-data-[popup-open]:rotate-180 motion-reduce:transition-none" />
     </BaseNavigationMenu.Icon>
   </BaseNavigationMenu.Trigger>
 );
@@ -184,8 +181,11 @@ const NavigationMenuContent = ({
   <BaseNavigationMenu.Content
     ref={ref}
     className={cn(
-      "transition-opacity duration-[var(--motion-duration-micro)] ease-out",
-      "data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 motion-reduce:transition-none",
+      "transition-[opacity,transform,translate] duration-flow ease-out",
+      "data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
+      "data-[starting-style]:data-[activation-direction=left]:-translate-x-2 data-[starting-style]:data-[activation-direction=right]:translate-x-2",
+      "data-[ending-style]:data-[activation-direction=left]:translate-x-2 data-[ending-style]:data-[activation-direction=right]:-translate-x-2",
+      "motion-reduce:transition-none motion-reduce:data-[starting-style]:translate-x-0 motion-reduce:data-[ending-style]:translate-x-0",
       className as string | undefined,
     )}
     {...props}

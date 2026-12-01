@@ -4,6 +4,7 @@ import type { Icon as LucideIcon } from "@nebutra/icons";
 import * as React from "react";
 import { useOnClickOutside } from "usehooks-ts";
 import { AnimatePresence, motion, useReducedMotion } from "../shared/animation/motion";
+import { easings, motionDurations } from "../tokens/motion";
 import { cn } from "../utils/cn";
 
 interface Tab {
@@ -32,12 +33,20 @@ export interface ExpandableTabsProps {
 }
 
 const spanVariants = {
-  initial: { opacity: 0, transform: "translateX(-4px)" },
-  animate: { opacity: 1, transform: "translateX(0px)" },
-  exit: { opacity: 0, transform: "translateX(-4px)" },
+  initial: { width: 0, opacity: 0, marginInlineStart: 0 },
+  animate: { width: "auto", opacity: 1, marginInlineStart: 8 },
+  exit: { width: 0, opacity: 0, marginInlineStart: 0 },
 };
 
-const transition = { duration: 0.2, ease: [0.16, 1, 0.3, 1] as const };
+const enterTransition = {
+  duration: motionDurations.flow / 1000,
+  ease: easings.easeOut,
+};
+
+const exitTransition = {
+  duration: motionDurations.micro / 1000,
+  ease: easings.easeOut,
+};
 
 export function ExpandableTabs({
   tabs,
@@ -50,7 +59,6 @@ export function ExpandableTabs({
   const [selected, setSelected] = React.useState<number | null>(null);
   const outsideClickRef = React.useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const activeTransition = shouldReduceMotion ? { duration: 0 } : transition;
 
   useOnClickOutside(outsideClickRef as React.RefObject<HTMLDivElement>, () => {
     setSelected(null);
@@ -84,7 +92,7 @@ export function ExpandableTabs({
         const Icon = tab.icon;
         const isSelected = selected === index;
         const tabClassName = cn(
-          "relative rounded-[var(--radius-xl)] py-2 text-sm font-medium transition-colors duration-flow",
+          "relative rounded-[var(--radius-xl)] py-2 text-sm font-medium transition-[background-color,color,padding,transform,scale] duration-flow ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
           "focus-visible:outline-none",
           isSelected
             ? cn("bg-muted px-4", activeColor)
@@ -93,16 +101,21 @@ export function ExpandableTabs({
 
         const tabContent = (
           // biome-ignore lint/correctness/useJsxKeyInIterable: key is on the parent <button>
-          <span className="flex items-center gap-2">
+          <span className="flex items-center">
             <Icon size={20} aria-hidden="true" />
             <AnimatePresence initial={false}>
               {isSelected && (
                 <motion.span
                   variants={spanVariants}
                   initial="initial"
-                  animate="animate"
-                  exit="exit"
-                  transition={activeTransition}
+                  animate={{
+                    ...spanVariants.animate,
+                    transition: shouldReduceMotion ? { duration: 0 } : enterTransition,
+                  }}
+                  exit={{
+                    ...spanVariants.exit,
+                    transition: shouldReduceMotion ? { duration: 0 } : exitTransition,
+                  }}
                   className="overflow-hidden whitespace-nowrap"
                 >
                   {tab.title}

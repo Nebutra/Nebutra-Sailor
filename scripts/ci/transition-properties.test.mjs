@@ -55,3 +55,22 @@ test("collects whole className expressions, including multi-line cn()", () => {
   assert.equal(exprs.length, 2);
   assert.match(exprs[1], /transition-\[transform\][\s\S]*group-hover:rotate-3/);
 });
+
+test("collects cva(), [...].join(), standalone constants, and pseudo-element transitions in .ts/.tsx", () => {
+  const src = [
+    'const variants = cva("transition-[opacity,transform]", { variants: { open: { true: "data-[open]:scale-95" } } });',
+    'const overlay = ["transition-[opacity,transform]", "data-starting-style:scale-95"].join(" ");',
+    'const PRESS = "transition-[color,transform] active:scale-[0.97]";',
+  ].join("\n");
+  const exprs = classExpressions(src).map((e) => e.text);
+  assert.equal(exprs.length, 3);
+  for (const expr of exprs) {
+    assert.deepEqual(missingTransitionProperties(expr), ["scale"]);
+  }
+  assert.deepEqual(
+    missingTransitionProperties(
+      "after:transition-[opacity,transform] peer-checked:after:scale-100",
+    ),
+    ["scale"],
+  );
+});

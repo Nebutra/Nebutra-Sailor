@@ -249,7 +249,7 @@ export function Stepper({
                 onClick={() => clickable && goToStep(index)}
                 disabled={!clickable}
                 className={cn(
-                  "relative flex items-center justify-center rounded-full border transition-[background-color,border-color,box-shadow,color,opacity,transform,scale] duration-micro ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:transform-none",
+                  "relative flex items-center justify-center rounded-full border transition-[background-color,border-color,box-shadow,color,opacity,transform,scale] duration-micro ease-out enabled:active:scale-[0.97] disabled:pointer-events-none motion-reduce:transition-none motion-reduce:transform-none motion-reduce:enabled:active:scale-100",
                   config.icon,
                   status === "completed" && "border-primary bg-primary text-primary-foreground",
                   status === "current" &&
@@ -271,7 +271,7 @@ export function Stepper({
               {showConnector && !isLast && (
                 <div
                   className={cn(
-                    "transition-colors duration-micro ease-out",
+                    "transition-colors duration-flow ease-out motion-reduce:transition-none",
                     orientation === "horizontal" ? cn(config.connector, "mx-2") : "my-2 h-8 w-0.5",
                     index < currentStep ? "bg-primary" : "bg-neutral-4",
                   )}
@@ -331,7 +331,16 @@ export function StepperContent({ step, children, className }: StepperContentProp
     return null;
   }
 
-  return <div className={cn("animate-in fade-in-50", className)}>{children}</div>;
+  return (
+    <div
+      className={cn(
+        "starting:translate-y-1 starting:opacity-0 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none motion-reduce:starting:translate-y-0",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
 }
 
 // ============================================
@@ -521,7 +530,7 @@ export function ProgressStepper({
             <span
               key={index}
               className={cn(
-                "font-medium",
+                "font-medium transition-colors duration-flow ease-out motion-reduce:transition-none",
                 index <= currentStep ? "text-primary/90" : "text-muted-foreground",
               )}
             >
@@ -532,7 +541,7 @@ export function ProgressStepper({
       )}
 
       {/* Step count */}
-      <p className="text-center text-sm text-muted-foreground">
+      <p className="text-center text-sm tabular-nums text-muted-foreground">
         步骤 {totalSteps > 0 ? currentStep + 1 : 0} / {Math.max(0, totalSteps)}
       </p>
     </div>

@@ -71,11 +71,14 @@ export function SiteHeader({ search, menu }: { search: ReactNode; menu: ReactNod
 
           <nav aria-label={t("Elsewhere", "外部与界面偏好")} className="flex items-center gap-1.5">
             <a
-              className="hidden items-center gap-1 rounded-[var(--radius-sm)] px-2 py-1 text-muted-foreground text-sm no-underline transition-colors duration-micro hover:text-foreground 2xl:inline-flex"
+              className="group hidden items-center gap-1 rounded-[var(--radius-sm)] px-2 py-1 text-muted-foreground text-sm no-underline transition-colors duration-micro hover:text-foreground 2xl:inline-flex"
               href={getBrandOrigin("landing")}
             >
               {brand.domains.landing}
-              <ArrowUpRight aria-hidden className="size-3" />
+              <ArrowUpRight
+                aria-hidden
+                className="size-3 transition-[transform,translate] duration-micro ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+              />
             </a>
             <Segmented
               className="flex-nowrap bg-muted/60"

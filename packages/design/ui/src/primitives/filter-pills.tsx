@@ -45,7 +45,7 @@ export type FilterPillsProps = FilterPillsSingleProps | FilterPillsMultipleProps
 // ─── Style helpers ────────────────────────────────────────────────────────────
 
 const pillBaseClass = cn(
-  "inline-flex items-center justify-center shrink-0 whitespace-nowrap rounded-full font-medium border cursor-pointer select-none transition-[background-color,border-color,box-shadow,color,outline-color,transform] duration-micro ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:transform-none",
+  "inline-flex items-center justify-center shrink-0 whitespace-nowrap rounded-full font-medium border cursor-pointer select-none transition-[background-color,border-color,box-shadow,color,outline-color,transform,scale] duration-micro ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:transform-none motion-reduce:active:scale-100",
   controlFocusVisibleClassName,
 );
 

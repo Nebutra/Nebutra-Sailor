@@ -8,6 +8,6 @@ export const cssTransition = {
 } as const;
 
 export const interactiveCssTransition =
-  "transition-[color,background-color,border-color,box-shadow,opacity,transform] duration-flow ease-out motion-reduce:transition-none";
+  "transition-[color,background-color,border-color,box-shadow,opacity,transform,translate,scale,rotate] duration-flow ease-out motion-reduce:transition-none";
 
 export type CssTransition = keyof typeof cssTransition;

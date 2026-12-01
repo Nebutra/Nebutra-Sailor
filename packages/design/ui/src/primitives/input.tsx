@@ -39,7 +39,7 @@ const inputVariants = cva(
   [
     "flex h-[var(--input-height)] w-full rounded-[var(--input-radius)]",
     "px-[var(--input-padding-x)] text-[length:var(--input-font-size)] text-foreground",
-    "transition-[background-color,border-color,box-shadow,color] duration-micro ease-out",
+    "transition-[background-color,border-color,box-shadow,color] duration-micro ease-out motion-reduce:transition-none",
     "placeholder:text-muted-foreground",
     "outline-none",
     "disabled:cursor-not-allowed disabled:opacity-50",
@@ -112,8 +112,8 @@ const affixVariants = cva(
 const inputControlButtonVariants = cva(
   [
     "absolute end-[var(--input-control-inset)] top-1/2 flex size-[var(--input-control-size)] -translate-y-1/2 items-center justify-center",
-    "rounded-[var(--radius-sm)] text-muted-foreground transition-[background-color,box-shadow,color] duration-micro ease-out",
-    "hover:bg-accent hover:text-accent-foreground",
+    "rounded-[var(--radius-sm)] text-muted-foreground transition-[background-color,box-shadow,color,transform,scale] duration-micro ease-out",
+    "hover:bg-accent hover:text-accent-foreground active:scale-[0.92] motion-reduce:active:scale-100 motion-reduce:transition-none",
     controlFocusVisibleClassName,
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:size-[var(--input-control-icon-size)]",
@@ -124,7 +124,8 @@ const fieldMessageVariants = cva("text-xs", {
   variants: {
     tone: {
       description: "text-muted-foreground",
-      error: "font-medium text-destructive-strong",
+      error:
+        "font-medium text-destructive-strong starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none",
     },
   },
 });
@@ -462,7 +463,10 @@ const Input = ({
           type="button"
           aria-label={clearLabel}
           disabled={disabled}
-          className={inputControlButtonVariants()}
+          className={cn(
+            inputControlButtonVariants(),
+            "starting:scale-75 starting:opacity-0 transition-[background-color,box-shadow,color,opacity,transform,scale]",
+          )}
           style={getInputStyle(size, undefined)}
           onClick={handleClear}
         >
@@ -493,7 +497,22 @@ const Input = ({
             inputRef.current?.focus();
           }}
         >
-          {passwordVisible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+          <span className="inline-grid place-items-center">
+            <Eye
+              aria-hidden="true"
+              className={cn(
+                "col-start-1 row-start-1 transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none",
+                passwordVisible ? "scale-75 opacity-0" : "scale-100 opacity-100",
+              )}
+            />
+            <EyeOff
+              aria-hidden="true"
+              className={cn(
+                "col-start-1 row-start-1 transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none",
+                passwordVisible ? "scale-100 opacity-100" : "scale-75 opacity-0",
+              )}
+            />
+          </span>
         </button>
       )}
 

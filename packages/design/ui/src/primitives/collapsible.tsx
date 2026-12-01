@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "../shared/animation/motion";
+import { easings, motionDurations } from "../tokens/motion";
 import { cn } from "../utils/cn";
 import { resolveLazyChild } from "../utils/lazy-child";
 
@@ -109,17 +110,27 @@ const CollapsibleTrigger = ({
   const children = resolveLazyChild(rawChildren);
   const { open, onOpenChange, disabled } = React.use(CollapsibleContext);
 
+  const childOnClick = React.isValidElement<{
+    onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  }>(children)
+    ? children.props.onClick
+    : undefined;
+
   const handleClick = React.useCallback(
     (e: React.MouseEvent<HTMLButtonElement>) => {
       if (disabled) return;
-      onOpenChange?.(!open);
+      childOnClick?.(e);
       onClick?.(e);
+      if (!e.defaultPrevented) {
+        onOpenChange?.(!open);
+      }
     },
-    [disabled, open, onOpenChange, onClick],
+    [disabled, childOnClick, onClick, onOpenChange, open],
   );
 
   if (asChild && React.isValidElement(children)) {
     return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
+      ...props,
       ref,
       onClick: handleClick,
       "data-state": open ? "open" : "closed",
@@ -127,7 +138,6 @@ const CollapsibleTrigger = ({
       "aria-expanded": open,
       "aria-controls": props["aria-controls"],
       disabled: disabled || props.disabled,
-      ...props,
     });
   }
 
@@ -174,12 +184,21 @@ const CollapsibleContent = ({
           animate="open"
           exit="collapsed"
           variants={{
-            open: { opacity: 1, height: "auto" },
-            collapsed: { opacity: 0, height: 0 },
+            open: {
+              opacity: 1,
+              height: "auto",
+              transition: shouldReduceMotion
+                ? { duration: 0 }
+                : { duration: motionDurations.flow / 1000, ease: easings.easeOut },
+            },
+            collapsed: {
+              opacity: 0,
+              height: 0,
+              transition: shouldReduceMotion
+                ? { duration: 0 }
+                : { duration: motionDurations.micro / 1000, ease: easings.easeOut },
+            },
           }}
-          transition={
-            shouldReduceMotion ? { duration: 0 } : { duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }
-          }
           className="overflow-hidden"
         >
           <div ref={ref} data-state="open" className={cn("", className)} {...props}>

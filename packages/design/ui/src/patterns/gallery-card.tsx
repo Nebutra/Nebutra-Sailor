@@ -128,7 +128,7 @@ const badgeToneToVariant: Record<
 
 const cardClassName = cn(
   "group relative block rounded-[var(--radius-xl)] border border-border bg-card text-card-foreground p-5 text-start",
-  "transition-[border-color,box-shadow,transform] duration-micro motion-reduce:transition-none motion-reduce:transform-none",
+  "transition-[border-color,box-shadow,transform,translate,scale] duration-micro ease-out motion-reduce:transition-none motion-reduce:transform-none",
   "hover:border-neutral-7 hover:shadow-ambient-sm hover:-translate-y-px motion-reduce:hover:translate-y-0",
   "focus-visible:outline-none",
 );
@@ -160,8 +160,9 @@ function GalleryCardActionsMenu({ actions, title }: GalleryCardActionsMenuProps)
               aria-label={`Actions for ${title}`}
               className={cn(
                 "inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-md)]",
-                "text-muted-foreground transition-colors",
-                "hover:bg-accent hover:text-accent-foreground",
+                "text-muted-foreground transition-[background-color,color,transform,scale] duration-micro ease-out",
+                "hover:bg-accent hover:text-accent-foreground active:scale-[0.97] data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground",
+                "motion-reduce:transition-none motion-reduce:active:scale-100",
                 "focus-visible:outline-none",
               )}
             >
@@ -317,7 +318,11 @@ export function GalleryCard(props: GalleryCardProps): React.ReactElement {
     />
   );
 
-  const composedClassName = cn(cardClassName, "cursor-pointer", className);
+  const composedClassName = cn(
+    cardClassName,
+    "cursor-pointer active:scale-[0.99] motion-reduce:active:scale-100",
+    className,
+  );
 
   // 1. Link variant (preferred for navigation — accessible, right-clickable)
   if (href) {

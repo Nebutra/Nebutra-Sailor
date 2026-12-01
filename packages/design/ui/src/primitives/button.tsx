@@ -16,7 +16,7 @@ function Spinner({ className }: { className?: string }) {
     <span
       aria-hidden="true"
       className={cn(
-        "block rounded-full border-[1.5px] border-current border-t-transparent animate-[spinner_0.6s_linear_infinite] motion-reduce:animate-pulse",
+        "block rounded-full border-[1.5px] border-current border-t-transparent starting:opacity-0 transition-[opacity] duration-micro ease-out animate-[spinner_0.6s_linear_infinite] motion-reduce:animate-pulse",
         className,
       )}
     />
@@ -31,18 +31,18 @@ function getIconSizeClass(
   size: string | null | undefined,
   iconSize?: "sm" | "md" | "lg" | undefined,
 ): string {
-  if (iconSize === "sm") return "[&>svg]:size-3.5"; // 14px, 28px box
-  if (iconSize === "md") return "[&>svg]:size-3.5"; // 14px, 32px box
-  if (iconSize === "lg") return "[&>svg]:size-4"; // 16px, 36px box
+  if (iconSize === "sm") return "[&_svg]:size-3.5"; // 14px, 28px box
+  if (iconSize === "md") return "[&_svg]:size-3.5"; // 14px, 32px box
+  if (iconSize === "lg") return "[&_svg]:size-4"; // 16px, 36px box
   switch (size) {
     case "tiny":
-      return "[&>svg]:size-3"; // 12px
+      return "[&_svg]:size-3"; // 12px
     case "sm":
-      return "[&>svg]:size-3.5"; // 14px
+      return "[&_svg]:size-3.5"; // 14px
     case "lg":
-      return "[&>svg]:size-4.5"; // 18px
+      return "[&_svg]:size-4.5"; // 18px
     default:
-      return "[&>svg]:size-4"; // 16px
+      return "[&_svg]:size-4"; // 16px
   }
 }
 

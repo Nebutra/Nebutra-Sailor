@@ -88,11 +88,15 @@ function EntryNotice({ item, className }: { item: ShowcaseItem; className?: stri
     >
       <p>{why}</p>
       <Link
-        className="inline-flex items-center gap-1 text-foreground underline-offset-4 hover:underline"
+        className="group inline-flex items-center gap-1 text-foreground underline-offset-4 hover:underline"
         href={`/showcase/${item.id}`}
       >
         See it at full size
-        <ArrowRight aria-hidden="true" size={14} />
+        <ArrowRight
+          aria-hidden="true"
+          className="transition-[transform,translate] duration-micro ease-out group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+          size={14}
+        />
       </Link>
     </div>
   );

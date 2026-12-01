@@ -21,7 +21,7 @@
 import { relative } from "node:path";
 import { listSourceFiles, sourceFor } from "./lib/jsx-count-ratchet.mjs";
 
-const TRANSITION_LIST = /(?:^|[\s"'`])transition-\[([^\]]+)\]/g;
+const TRANSITION_LIST = /(?:^|[\s"'`:])transition-\[([^\]]+)\]/g;
 const PROPERTY_UTILITY = /^-?(translate|scale|rotate)(?:-|$)/;
 // Variants that pick a direction, not a state: nothing changes at runtime.
 const STATIC_VARIANTS = new Set(["rtl", "ltr", "print"]);
@@ -67,9 +67,31 @@ export function missingTransitionProperties(classText) {
   return missing;
 }
 
-// Each className value: a quoted string, or a balanced `{…}` expression.
+function balancedEnd(source, openIndex, openChar, closeChar) {
+  let depth = 0;
+  let quote = null;
+  for (let i = openIndex; i < source.length; i++) {
+    const c = source[i];
+    if (quote) {
+      if (c === quote && source[i - 1] !== "\\") quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === "`") {
+      quote = c;
+      continue;
+    }
+    if (c === openChar) depth++;
+    else if (c === closeChar && --depth === 0) return i + 1;
+  }
+  return source.length;
+}
+
+// Class-bearing expressions: JSX `className=`, `cva(…)`/`cn(…)` calls,
+// `[…].join(…)` class arrays, and standalone string literals with `transition-[`.
 export function classExpressions(source) {
-  const out = [];
+  const spans = [];
+  const insideExisting = (idx) => spans.some((s) => idx >= s.index && idx < s.end);
+
   const attr = /className=/g;
   let m;
   while ((m = attr.exec(source))) {
@@ -79,23 +101,53 @@ export function classExpressions(source) {
     if (open === '"' || open === "'") {
       end = source.indexOf(open, start + 1) + 1;
     } else if (open === "{") {
-      let depth = 0;
-      for (; end <= source.length; end++) {
-        const c = source[end - 1];
-        if (c === "{") depth++;
-        else if (c === "}" && --depth === 0) break;
-      }
+      end = balancedEnd(source, start, "{", "}");
     } else continue;
-    out.push({ index: m.index, text: source.slice(start, end) });
+    spans.push({ index: m.index, end, text: source.slice(start, end) });
   }
-  return out;
+
+  const helperCall = /\b(?:cva|cn)\(/g;
+  while ((m = helperCall.exec(source))) {
+    if (insideExisting(m.index)) continue;
+    const openParen = m.index + m[0].length - 1;
+    const end = balancedEnd(source, openParen, "(", ")");
+    const text = source.slice(m.index, end);
+    if (text.includes("transition-[")) {
+      spans.push({ index: m.index, end, text });
+    }
+  }
+
+  const arrayJoin = /\[/g;
+  while ((m = arrayJoin.exec(source))) {
+    if (insideExisting(m.index)) continue;
+    const end = balancedEnd(source, m.index, "[", "]");
+    if (!/^\s*\.join\(/.test(source.slice(end, end + 16))) continue;
+    const text = source.slice(m.index, end);
+    if (text.includes("transition-[")) {
+      spans.push({ index: m.index, end, text });
+    }
+  }
+
+  const stringLit = /(["'`])(?:\\.|(?!\1)[\s\S])*?\1/g;
+  while ((m = stringLit.exec(source))) {
+    if (insideExisting(m.index)) continue;
+    if (m[0].includes("transition-[")) {
+      spans.push({ index: m.index, end: m.index + m[0].length, text: m[0] });
+    }
+  }
+
+  spans.sort((a, b) => a.index - b.index);
+  return spans.map(({ index, text }) => ({ index, text }));
 }
 
 function main() {
-  const files = listSourceFiles(["apps", "packages"], { extensions: [".tsx"] });
+  const files = listSourceFiles(["apps", "packages"], { extensions: [".ts", ".tsx"] }).filter(
+    (file) => !file.endsWith(".d.ts"),
+  );
   const violations = [];
   for (const file of files) {
     const source = sourceFor(file);
+    if (!source.includes("transition-[")) continue;
     for (const { index, text } of classExpressions(source)) {
       const missing = missingTransitionProperties(text);
       if (missing.length === 0) continue;

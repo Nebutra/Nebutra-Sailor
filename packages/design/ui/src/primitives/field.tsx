@@ -31,12 +31,25 @@ export const Field = ({
 }: FieldProps & { ref?: React.Ref<HTMLDivElement> | undefined }) => {
   return (
     <div ref={ref} className={cn("grid gap-2", className)} {...props}>
-      <Label htmlFor={htmlFor} className={cn(error && "text-destructive-strong")}>
+      <Label
+        htmlFor={htmlFor}
+        className={cn(
+          "transition-[color] duration-micro ease-out motion-reduce:transition-none",
+          error && "text-destructive-strong",
+        )}
+      >
         {label}
       </Label>
       {children}
       {description && !error && <p className="text-sm text-muted-foreground">{description}</p>}
-      {error && <p className="text-sm font-medium text-destructive-strong">{error}</p>}
+      {error && (
+        <p
+          role="alert"
+          className="text-sm font-medium text-destructive-strong starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none"
+        >
+          {error}
+        </p>
+      )}
     </div>
   );
 };

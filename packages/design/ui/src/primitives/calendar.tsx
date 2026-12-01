@@ -48,8 +48,8 @@ function getCalendarStyle(style: React.CSSProperties | undefined): CalendarCssVa
 const navButtonClassName = cn(
   "inline-flex size-[var(--calendar-nav-button-size)] items-center justify-center",
   "rounded-[var(--calendar-cell-radius)] text-muted-foreground",
-  "transition-colors duration-micro ease-out",
-  "hover:bg-accent hover:text-accent-foreground",
+  "transition-[background-color,color,transform,scale] duration-micro ease-out",
+  "hover:bg-accent hover:text-accent-foreground active:scale-[0.94] motion-reduce:active:scale-100 motion-reduce:transition-none",
   "aria-disabled:pointer-events-none aria-disabled:opacity-40",
   "[&_svg]:size-[var(--calendar-nav-icon-size)]",
 );
@@ -73,13 +73,13 @@ function CalendarDayButton({ day: _day, modifiers, className, ...props }: RdpDay
       className={cn(
         "relative flex size-[var(--calendar-cell-size)] items-center justify-center",
         "text-[length:var(--calendar-cell-font-size)] font-normal tabular-nums",
-        "transition-colors duration-micro ease-out",
+        "transition-[background-color,color,transform,scale] duration-micro ease-out active:scale-[0.94] motion-reduce:active:scale-100 motion-reduce:transition-none",
         // No focus ring here: the unlayered global `:focus-visible` rule in
         // design-tokens/static/base.css already outranks Tailwind utilities.
         "disabled:pointer-events-none disabled:opacity-40",
         // A middle day must not round, or the band it sits in breaks into beads.
         isRangeMiddle ? "rounded-none" : "rounded-[var(--calendar-cell-radius)]",
-        isPill && "bg-primary font-medium text-primary-foreground hover:bg-primary",
+        isPill && "bg-primary font-medium text-primary-foreground hover:bg-primary/90",
         isRangeMiddle && "bg-transparent text-accent-foreground hover:bg-accent/60",
         !isPill && !isRangeMiddle && "text-foreground hover:bg-accent hover:text-accent-foreground",
         // Today reads as an outline so it survives being selected on top of it.

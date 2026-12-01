@@ -157,7 +157,7 @@ export const ErrorMessage = ({
       ref={ref}
       role="alert"
       className={cn(
-        "inline-flex items-center gap-1.5 text-destructive-strong",
+        "inline-flex items-center gap-1.5 text-destructive-strong starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none",
         textSize[sz],
         className,
       )}
@@ -226,7 +226,7 @@ const ErrorSurface = ({
       role={resolvedRole}
       aria-live={ariaLive}
       className={cn(
-        "flex w-full border border-destructive/25 bg-destructive/5 text-foreground",
+        "flex w-full border border-destructive/25 bg-destructive/5 text-foreground starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none",
         surfaceSize[size],
         className,
       )}

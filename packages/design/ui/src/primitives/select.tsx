@@ -354,7 +354,7 @@ function NativeSelect({
           className={cn(
             "h-[var(--select-height)] w-full appearance-none rounded-[var(--select-radius)] border font-sans",
             "bg-background text-[length:var(--select-font-size)] text-foreground outline-none",
-            "transition-[background-color,border-color,box-shadow,color] duration-[var(--select-duration)] ease-[var(--select-easing)]",
+            "transition-[background-color,border-color,box-shadow,color] duration-[var(--select-duration)] ease-[var(--select-easing)] motion-reduce:transition-none",
             formControlFocusClassNames.select,
             "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground",
             formControlInvalidClassNames.select,
@@ -387,7 +387,7 @@ function NativeSelect({
             {prefix}
           </span>
         )}
-        <span className="pointer-events-none absolute end-[var(--select-icon-inset)] inline-flex size-[var(--select-icon-box-size)] items-center justify-center">
+        <span className="pointer-events-none absolute end-[var(--select-icon-inset)] inline-flex size-[var(--select-icon-box-size)] items-center justify-center transition-[color] duration-micro ease-out motion-reduce:transition-none">
           {suffix ?? <ChevronDown aria-hidden="true" className="size-[var(--select-icon-size)]" />}
         </span>
       </div>
@@ -659,11 +659,11 @@ const SelectTrigger = ({
     <BaseSelect.Trigger
       ref={mergedRef}
       className={cn(
-        "flex h-[var(--select-height)] w-full min-w-0 items-center justify-between gap-2 whitespace-nowrap rounded-[var(--select-radius)] border border-input bg-background",
+        "group flex h-[var(--select-height)] w-full min-w-0 items-center justify-between gap-2 whitespace-nowrap rounded-[var(--select-radius)] border border-input bg-background",
         "px-[var(--select-padding-x)] text-[length:var(--select-font-size)] text-foreground",
-        "transition-[background-color,border-color,box-shadow,color] duration-micro ease-out placeholder:text-muted-foreground",
+        "transition-[background-color,border-color,box-shadow,color] duration-micro ease-out motion-reduce:transition-none placeholder:text-muted-foreground",
         formControlFocusClassNames.select,
-        "disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+        "disabled:cursor-not-allowed disabled:opacity-50 [&>span:not(:last-child)]:line-clamp-1",
         formControlInvalidClassNames.select,
         className,
       )}
@@ -671,8 +671,11 @@ const SelectTrigger = ({
       {...props}
     >
       {children}
-      <BaseSelect.Icon render={<span />}>
-        <ChevronDown className="size-4 shrink-0 opacity-50" />
+      <BaseSelect.Icon
+        render={<span />}
+        className="flex shrink-0 items-center justify-center opacity-60 transition-[opacity,transform,rotate] duration-flow ease-out data-[popup-open]:rotate-180 data-[popup-open]:opacity-100 group-data-[popup-open]:rotate-180 group-data-[popup-open]:opacity-100 motion-reduce:transition-none"
+      >
+        <ChevronDown className="size-4 shrink-0" />
       </BaseSelect.Icon>
     </BaseSelect.Trigger>
   );
@@ -768,7 +771,10 @@ const SelectItem = ({
     {...props}
   >
     <span className="absolute end-[var(--select-item-indicator-inset)] flex size-[var(--select-item-indicator-size)] items-center justify-center">
-      <BaseSelect.ItemIndicator render={<span />}>
+      <BaseSelect.ItemIndicator
+        render={<span />}
+        className="inline-flex items-center justify-center transition-[opacity,transform,scale] duration-micro ease-out data-[starting-style]:scale-75 data-[starting-style]:opacity-0 data-[ending-style]:scale-75 data-[ending-style]:opacity-0 motion-reduce:transition-none motion-reduce:data-[starting-style]:scale-100 motion-reduce:data-[ending-style]:scale-100"
+      >
         <Check className="size-[var(--select-item-indicator-icon-size)]" />
       </BaseSelect.ItemIndicator>
     </span>

@@ -93,7 +93,11 @@ const FormLabel = ({
   return (
     <Label
       ref={ref}
-      className={cn(error && "text-destructive-strong", className)}
+      className={cn(
+        "transition-[color] duration-micro ease-out motion-reduce:transition-none",
+        error && "text-destructive-strong",
+        className,
+      )}
       htmlFor={formItemId}
       {...props}
     />
@@ -160,7 +164,10 @@ const FormMessage = ({
     <p
       ref={ref}
       id={formMessageId}
-      className={cn("text-sm font-medium text-destructive-strong", className)}
+      className={cn(
+        "text-sm font-medium text-destructive-strong starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none",
+        className,
+      )}
       {...props}
     >
       {body}

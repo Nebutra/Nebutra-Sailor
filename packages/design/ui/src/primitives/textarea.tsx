@@ -70,7 +70,8 @@ type TextareaFieldCssVars = React.CSSProperties & {
 };
 
 const fieldMessageClassName = "text-xs text-muted-foreground";
-const fieldErrorClassName = "text-xs font-medium text-destructive-strong";
+const fieldErrorClassName =
+  "text-xs font-medium text-destructive-strong starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none";
 
 function getTextareaStyle(size: TextareaSize, style: unknown): TextareaCssVars {
   const token = textareaTokens.sizes[size];
@@ -155,7 +156,7 @@ const Textarea = ({
         "[field-sizing:content] max-h-[var(--textarea-max-height,16rem)] overflow-y-auto",
         resizable ? "resize-y" : "resize-none",
         "px-[var(--textarea-padding-x)] py-[var(--textarea-padding-y)] text-[length:var(--textarea-font-size)] text-foreground",
-        "transition-[background-color,border-color,box-shadow,color] duration-micro ease-out placeholder:text-muted-foreground",
+        "transition-[background-color,border-color,box-shadow,color] duration-micro ease-out motion-reduce:transition-none placeholder:text-muted-foreground",
         tone === "bordered"
           ? `border border-input bg-background ${formControlFocusClassNames.textarea}`
           : "border-0 bg-transparent shadow-none",

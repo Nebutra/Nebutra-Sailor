@@ -75,7 +75,7 @@ export function ReactionChip({
       className={cn(
         "pointer-events-auto flex items-center gap-1 rounded-full",
         "bg-card/90 px-2 py-1 shadow-sm ring-1 ring-border backdrop-blur",
-        "transition-shadow",
+        "transition-[box-shadow] duration-micro ease-out motion-reduce:transition-none",
         className,
       )}
       role="group"
@@ -85,8 +85,8 @@ export function ReactionChip({
         const isActive = selected === em;
         const btnClassName = cn(
           "rounded-full p-1 text-base leading-none",
-          "transition-[background-color] duration-micro ease-out",
-          "hover:bg-accent focus-visible:bg-accent focus-visible:outline-none",
+          "transition-[background-color,box-shadow,transform,scale] duration-micro ease-out",
+          "hover:bg-accent active:scale-95 focus-visible:bg-accent focus-visible:outline-none motion-reduce:active:scale-100 motion-reduce:transition-none",
           isActive && "bg-muted ring-1 ring-border dark:bg-muted/70",
         );
         const handleMouseDown = (evt: React.MouseEvent) => evt.preventDefault();
@@ -144,8 +144,8 @@ export function ReactionBadge({ emoji, count, bump = false, className }: Reactio
       className={cn(
         "inline-flex items-center gap-1 rounded-full",
         "bg-muted px-2 py-0.5 text-xs text-foreground/80 ring-1 ring-border",
-        "transition-transform duration-micro ease-out",
-        bump ? "scale-110" : "scale-100",
+        "animate-[fade-in_var(--motion-duration-micro)_var(--motion-ease-out)] transition-[transform,scale] duration-micro ease-out motion-reduce:animate-none motion-reduce:transition-none",
+        bump ? "scale-110 motion-reduce:scale-100" : "scale-100",
         className,
       )}
       title={`${emoji} ${count}`}
@@ -238,7 +238,7 @@ export function MessageWithReactions({
         className={cn(
           "pointer-events-none absolute -top-3 end-0 z-10",
           "translate-y-1 opacity-0",
-          "transition-[background-color,border-color,box-shadow,color,opacity,transform,translate] duration-micro ease-out",
+          "transition-[background-color,border-color,box-shadow,color,opacity,transform,translate] duration-micro ease-out motion-reduce:transition-none motion-reduce:translate-y-0",
           "group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100",
           "focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100",
         )}

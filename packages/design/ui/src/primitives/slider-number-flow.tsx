@@ -28,10 +28,10 @@ export const SliderNumberFlow = ({
     </BaseSlider.Track>
     <BaseSlider.Thumb
       className={cn(
-        "relative block h-5 w-5 rounded-full border border-border bg-background shadow-xs ring-1 ring-border/40",
-        "transition-[box-shadow,transform] duration-micro ease-out motion-reduce:transition-none",
+        "relative block size-5 rounded-full border border-border bg-background shadow-xs ring-1 ring-border/40",
+        "transition-[border-color,box-shadow,outline-color,transform,scale] duration-micro ease-out hover:border-muted-foreground active:scale-105 data-[dragging]:scale-110 motion-reduce:active:scale-100 motion-reduce:data-[dragging]:scale-100 motion-reduce:transition-none",
         controlFocusVisibleClassName,
-        "disabled:pointer-events-none disabled:opacity-50",
+        "data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[disabled]:active:scale-100",
       )}
       aria-label={valueLabel}
     >

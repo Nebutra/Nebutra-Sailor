@@ -106,7 +106,7 @@ export function State({
 // `transition-colors`, which the class merge keeps over Button's list, so the
 // copy button restates the list with `transform` to stay eased.
 const COPY_PRESS =
-  "transition-[background-color,border-color,box-shadow,color,transform] active:scale-[0.97] motion-reduce:transform-none motion-reduce:active:scale-100";
+  "transition-[background-color,border-color,box-shadow,color,outline-color,transform,scale] duration-micro ease-out active:scale-[0.97] motion-reduce:transform-none motion-reduce:active:scale-100 motion-reduce:transition-none";
 
 /** "Show code" strip under an example's stage, with copy available while closed. */
 function ExampleCode({ code }: { code: string }) {
@@ -126,7 +126,7 @@ function ExampleCode({ code }: { code: string }) {
         >
           <ChevronDown
             className={cn(
-              "size-3.5 transition-transform motion-reduce:transition-none",
+              "size-3.5 transition-[transform,rotate] duration-flow ease-out motion-reduce:transition-none",
               open && "rotate-180",
             )}
           />
@@ -141,7 +141,7 @@ function ExampleCode({ code }: { code: string }) {
       </div>
       {open ? (
         <pre
-          className="m-0 overflow-x-auto border-border border-t px-4 py-3 font-mono text-foreground text-xs leading-relaxed"
+          className="m-0 overflow-x-auto border-border border-t px-4 py-3 font-mono text-foreground text-xs leading-relaxed starting:opacity-0 transition-[opacity] duration-flow ease-out motion-reduce:transition-none"
           id={panelId}
         >
           <code>{code}</code>
@@ -286,7 +286,7 @@ export function ControlButton({
   return (
     <button
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium text-xs transition-colors",
+        "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium text-xs transition-[background-color,color,transform,scale] duration-micro ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
         active
           ? "bg-foreground text-background"
           : "bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground",
@@ -294,7 +294,9 @@ export function ControlButton({
       onClick={onClick}
       type="button"
     >
-      {active ? <Check className="size-3" /> : null}
+      {active ? (
+        <Check className="size-3 starting:scale-75 starting:opacity-0 transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none" />
+      ) : null}
       {children}
     </button>
   );
@@ -355,15 +357,20 @@ export function Aside({ title, children }: { title: string; children: React.Reac
     <div className="mt-12 rounded-lg border border-border bg-card">
       <button
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-start font-medium text-foreground text-sm"
+        className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-start font-medium text-foreground text-sm transition-colors duration-micro ease-out hover:bg-muted/40"
         onClick={() => setOpen((v) => !v)}
         type="button"
       >
         {title}
-        <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
+        <ChevronDown
+          className={cn(
+            "size-4 transition-[transform,rotate] duration-flow ease-out motion-reduce:transition-none",
+            open && "rotate-180",
+          )}
+        />
       </button>
       {open ? (
-        <div className="px-4 pb-4 text-muted-foreground text-sm [&_code]:font-mono [&_code]:text-xs">
+        <div className="px-4 pb-4 text-muted-foreground text-sm starting:opacity-0 transition-[opacity] duration-flow ease-out motion-reduce:transition-none [&_code]:font-mono [&_code]:text-xs">
           {children}
         </div>
       ) : null}

@@ -97,16 +97,16 @@ function PaginationRail({
       className={cn(
         "group flex min-h-[var(--pagination-min-height)] min-w-0 items-center gap-[var(--pagination-gap)] rounded-[var(--pagination-radius)] border border-border bg-background",
         "px-[var(--pagination-padding-x)] py-[var(--pagination-padding-y)] text-foreground shadow-xs",
-        "transition-[background-color,border-color,box-shadow,color,transform] duration-[var(--pagination-duration)] ease-[var(--pagination-easing)]",
-        "hover:border-ring hover:bg-accent focus-visible:outline-none",
-        "motion-reduce:transition-none",
+        "transition-[background-color,border-color,box-shadow,color,transform,scale] duration-[var(--pagination-duration)] ease-[var(--pagination-easing)]",
+        "hover:border-ring hover:bg-accent active:scale-[0.97] focus-visible:outline-none",
+        "motion-reduce:transition-none motion-reduce:active:scale-100",
         isPrevious ? "justify-start text-start" : "justify-end text-end",
       )}
     >
       {isPrevious && (
         <Icon
           aria-hidden="true"
-          className="size-[var(--pagination-icon-size)] shrink-0 text-muted-foreground transition-transform duration-[var(--pagination-duration)] group-hover:-translate-x-0.5 motion-reduce:transition-none rtl:rotate-180 rtl:group-hover:translate-x-0.5"
+          className="size-[var(--pagination-icon-size)] shrink-0 text-muted-foreground transition-[transform,translate] duration-[var(--pagination-duration)] ease-[var(--pagination-easing)] group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 rtl:rotate-180 rtl:group-hover:translate-x-0.5 rtl:motion-reduce:group-hover:translate-x-0"
         />
       )}
       <span className="flex min-w-0 flex-col gap-[var(--pagination-title-gap)]">
@@ -120,7 +120,7 @@ function PaginationRail({
       {!isPrevious && (
         <Icon
           aria-hidden="true"
-          className="size-[var(--pagination-icon-size)] shrink-0 text-muted-foreground transition-transform duration-[var(--pagination-duration)] group-hover:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+          className="size-[var(--pagination-icon-size)] shrink-0 text-muted-foreground transition-[transform,translate] duration-[var(--pagination-duration)] ease-[var(--pagination-easing)] group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 rtl:motion-reduce:group-hover:translate-x-0"
         />
       )}
     </a>

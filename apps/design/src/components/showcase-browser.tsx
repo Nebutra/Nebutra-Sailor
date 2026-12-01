@@ -1,6 +1,7 @@
 "use client";
 
 import { MagnifyingGlass } from "@nebutra/icons";
+import { useTheme } from "@nebutra/tokens";
 import { EmptyState } from "@nebutra/ui/layout";
 import { Button, FilterPills, Input, Toaster } from "@nebutra/ui/primitives";
 import { Fragment, useEffect, useMemo, useState } from "react";
@@ -74,6 +75,7 @@ export function ShowcaseBrowser({
   blocks: BlockEntry[];
 }) {
   const { isZh, t } = useDesignLocale();
+  const { resolvedTheme } = useTheme();
   const [tier, setTier] = useState<Tier>("all");
   const [status, setStatus] = useState<Status>("all");
   const [query, setQuery] = useState("");
@@ -154,7 +156,7 @@ export function ShowcaseBrowser({
 
   return (
     <div className="flex flex-col">
-      <Toaster />
+      <Toaster theme={resolvedTheme === "dark" ? "dark" : "light"} />
       <div className="sticky top-28 lg:top-16 z-20 -mx-4 flex flex-col gap-3 border-hairline border-b bg-background/85 px-4 py-4 backdrop-blur-md md:-mx-8 md:px-8 lg:-mx-12 lg:px-12">
         <div className="max-w-md">
           <Input

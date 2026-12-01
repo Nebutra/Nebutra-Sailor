@@ -45,6 +45,7 @@ import {
   useState,
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "../shared/animation/motion";
+import { easings, motionDurations } from "../tokens/motion";
 import { cn } from "../utils/cn";
 
 type TreeContextType = {
@@ -251,14 +252,7 @@ export const TreeProvider = ({
         reduceMotion: shouldReduceMotion,
       }}
     >
-      <motion.div
-        animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-        className={cn("w-full", className)}
-        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-        transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.3, ease: "easeOut" }}
-      >
-        {children}
-      </motion.div>
+      <div className={cn("w-full", className)}>{children}</div>
     </TreeContext.Provider>
   );
 };
@@ -514,7 +508,7 @@ export const TreeNodeTrigger = ({
       tabIndex={focusedId === nodeId ? 0 : -1}
       className={cn(
         "group relative mx-1 flex cursor-pointer items-center rounded-[var(--radius-md)] px-3 py-2",
-        "transition-[background-color,border-color,box-shadow,color,opacity] duration-micro ease-out",
+        "transition-[background-color,border-color,box-shadow,color,opacity] duration-micro ease-out motion-reduce:transition-none",
         "hover:bg-accent/50",
         isSelected && "bg-accent/80",
         className,
@@ -609,36 +603,36 @@ export const TreeNodeContent = ({
   const { animateExpand, expandedIds, reduceMotion } = useTree();
   const { nodeId } = useTreeNode();
   const isExpanded = expandedIds.has(nodeId);
+  const shouldAnimate = Boolean(animateExpand && !reduceMotion);
   useRegisterChildren(hasChildren);
 
   return (
-    <AnimatePresence initial={!reduceMotion}>
+    <AnimatePresence initial={false}>
       {hasChildren && isExpanded && (
         <motion.div
           role="group"
           data-tree-group-for={nodeId}
-          animate={{ height: "auto", opacity: 1 }}
-          className="overflow-hidden"
-          exit={{ height: 0, opacity: 0 }}
-          initial={{ height: 0, opacity: 0 }}
-          transition={{
-            duration: animateExpand && !reduceMotion ? 0.3 : 0,
-            ease: "easeInOut",
+          initial={shouldAnimate ? { height: 0, opacity: 0 } : false}
+          animate={{
+            height: "auto",
+            opacity: 1,
+            transition: shouldAnimate
+              ? { duration: motionDurations.flow / 1000, ease: easings.easeOut }
+              : { duration: 0 },
           }}
+          {...(shouldAnimate
+            ? {
+                exit: {
+                  height: 0,
+                  opacity: 0,
+                  transition: { duration: motionDurations.micro / 1000, ease: easings.easeOut },
+                },
+              }
+            : {})}
+          className={cn("overflow-hidden", className)}
+          {...props}
         >
-          <motion.div
-            animate={reduceMotion ? { opacity: 1 } : { y: 0 }}
-            className={className}
-            exit={reduceMotion ? { opacity: 0 } : { y: -10 }}
-            initial={reduceMotion ? { opacity: 0 } : { y: -10 }}
-            transition={{
-              duration: animateExpand && !reduceMotion ? 0.2 : 0,
-              delay: animateExpand && !reduceMotion ? 0.1 : 0,
-            }}
-            {...props}
-          >
-            {children}
-          </motion.div>
+          {children}
         </motion.div>
       )}
     </AnimatePresence>
@@ -670,12 +664,20 @@ export const TreeExpander = ({ hasChildren = false, className, ...props }: TreeE
     <motion.div
       aria-hidden="true"
       data-tree-expander=""
-      animate={{ rotate: isExpanded ? 90 : 0 }}
       className={cn("me-1 flex h-4 w-4 cursor-pointer items-center justify-center", className)}
-      transition={reduceMotion ? { duration: 0 } : { duration: 0.2, ease: "easeInOut" }}
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : { duration: motionDurations.flow / 1000, ease: easings.easeOut }
+      }
       {...props}
     >
-      <ChevronRight className="h-3 w-3 text-muted-foreground" />
+      <ChevronRight
+        className={cn(
+          "h-3 w-3 text-muted-foreground transition-[transform,rotate] duration-flow ease-out motion-reduce:transition-none",
+          isExpanded ? "rotate-90" : "rtl:rotate-180",
+        )}
+      />
     </motion.div>
   );
 };
@@ -712,7 +714,11 @@ export const TreeIcon = ({ icon, hasChildren = false, className, ...props }: Tre
         "me-2 flex h-4 w-4 items-center justify-center text-muted-foreground",
         className,
       )}
-      transition={reduceMotion ? { duration: 0 } : { duration: 0.15 }}
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : { duration: motionDurations.micro / 1000, ease: easings.easeOut }
+      }
       {...props}
     >
       {icon || getDefaultIcon()}

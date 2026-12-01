@@ -115,7 +115,7 @@ const AccordionTrigger = ({
       {children}
       <Plus
         className={cn(
-          "shrink-0 text-muted-foreground transition-transform duration-flow ease-out",
+          "shrink-0 text-muted-foreground transition-[transform,rotate] duration-flow ease-out motion-reduce:transition-none",
           size === "small" ? "size-3.5" : "size-4",
         )}
       />
@@ -157,7 +157,7 @@ const AccordionContent = ({
   <AccordionPanelBase
     ref={ref}
     {...(keepMounted ? { keepMounted: true } : {})}
-    className="text-sm leading-relaxed h-[var(--accordion-panel-height,auto)] data-[starting-style]:h-0 data-[ending-style]:h-0 overflow-hidden text-muted-foreground transition-[height,opacity] duration-flow ease-out"
+    className="text-sm leading-relaxed h-[var(--accordion-panel-height,auto)] data-[starting-style]:h-0 data-[starting-style]:opacity-0 data-[ending-style]:h-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-micro overflow-hidden text-muted-foreground transition-[height,opacity] duration-flow ease-[var(--ease-brand)] motion-reduce:transition-none"
     {...props}
   >
     <div className={cn(size === "small" ? "pb-2.5 pt-0" : "pb-4 pt-0", className)}>{children}</div>

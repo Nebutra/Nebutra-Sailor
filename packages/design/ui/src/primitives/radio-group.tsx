@@ -165,8 +165,8 @@ const itemStyle: RadioItemStyle = {
 const radioControlClassName = cn(
   "relative inline-flex shrink-0 items-center justify-center rounded-[var(--radius-full)] border-[length:var(--radio-border-width)] border-[var(--control-border)] bg-background text-foreground",
   "size-[var(--radio-control-size)]",
-  "transition-[background-color,border-color,box-shadow] duration-[var(--radio-motion-duration)] ease-[var(--radio-motion-easing)]",
-  "after:size-[var(--radio-dot-size)] after:scale-95 after:rounded-[var(--radius-full)] after:bg-current after:opacity-0 after:transition-[opacity,transform] after:duration-[var(--radio-motion-duration)] after:ease-[var(--radio-motion-easing)] after:content-['']",
+  "transition-[background-color,border-color,box-shadow,transform,scale] duration-[var(--radio-motion-duration)] ease-[var(--radio-motion-easing)] group-hover:border-muted-foreground peer-enabled:group-active:scale-[0.92] motion-reduce:peer-enabled:group-active:scale-100 motion-reduce:transition-none",
+  "after:size-[var(--radio-dot-size)] after:scale-95 after:rounded-[var(--radius-full)] after:bg-current after:opacity-0 after:transition-[opacity,transform,scale] after:duration-[var(--radio-motion-duration)] after:ease-[var(--radio-motion-easing)] after:motion-reduce:transition-none after:content-['']",
   // "On" is the action colour, as for checkbox / toggle / slider / choicebox —
   // it was --neutral-12, which only matched the House ink by coincidence.
   "peer-checked:border-primary peer-checked:text-primary peer-checked:after:scale-100 peer-checked:after:opacity-100",

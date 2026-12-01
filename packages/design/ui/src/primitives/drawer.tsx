@@ -71,6 +71,7 @@ export type DrawerDescriptionProps = React.ComponentProps<typeof DrawerPrimitive
 
 type DrawerRootContextValue = {
   height?: DrawerHeight;
+  direction?: DrawerDirection;
 };
 
 type DrawerContentStyle = React.CSSProperties & {
@@ -159,8 +160,8 @@ function Drawer({
   const contextValue = React.useMemo<DrawerRootContextValue>(() => {
     const resolvedHeight = customHeight ?? height;
 
-    return resolvedHeight === undefined ? {} : { height: resolvedHeight };
-  }, [customHeight, height]);
+    return resolvedHeight === undefined ? { direction } : { direction, height: resolvedHeight };
+  }, [customHeight, direction, height]);
 
   return (
     <DrawerRootContext.Provider value={contextValue}>
@@ -191,7 +192,7 @@ function DrawerOverlay({ className, style, ...props }: DrawerOverlayProps) {
       data-slot="drawer-overlay"
       className={cn(
         "fixed inset-0 bg-background/70 backdrop-blur-[2px]",
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        "transition-opacity duration-reveal ease-out data-[state=closed]:duration-flow data-[state=closed]:opacity-0 data-[state=open]:opacity-100 motion-reduce:animate-none motion-reduce:transition-none",
         className,
       )}
       style={{ zIndex: overlayZIndex.backdrop, ...style }}
@@ -212,6 +213,7 @@ function DrawerContent({
 }: DrawerContentProps) {
   const rootContext = React.use(DrawerRootContext);
   const resolvedHeight = formatDrawerHeight(height ?? rootContext.height);
+  const isBottomDrawer = (rootContext.direction ?? "bottom") === "bottom";
   // Same tier as Sheet and Dialog; equal tiers stack by portal order, so the newest overlay wins.
   const contentStyle = {
     zIndex: overlayZIndex.modal,
@@ -225,7 +227,7 @@ function DrawerContent({
       <DrawerPrimitive.Content
         data-slot="drawer-content"
         className={cn(
-          "group/drawer-content fixed flex bg-background text-foreground shadow-lg outline-none",
+          "group/drawer-content fixed flex bg-background text-foreground shadow-lg outline-none motion-reduce:animate-none motion-reduce:transition-none",
           verticalScroll && "overflow-hidden",
           "data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=bottom]:h-[var(--drawer-height,auto)] data-[vaul-drawer-direction=bottom]:max-h-[min(var(--drawer-height,80vh),calc(100dvh-1rem))] data-[vaul-drawer-direction=bottom]:flex-col data-[vaul-drawer-direction=bottom]:rounded-t-[var(--radius-xl)] data-[vaul-drawer-direction=bottom]:border-t",
           "data-[vaul-drawer-direction=top]:inset-x-0 data-[vaul-drawer-direction=top]:top-0 data-[vaul-drawer-direction=top]:h-[var(--drawer-height,auto)] data-[vaul-drawer-direction=top]:max-h-[min(var(--drawer-height,80vh),calc(100dvh-1rem))] data-[vaul-drawer-direction=top]:flex-col data-[vaul-drawer-direction=top]:rounded-b-[var(--radius-xl)] data-[vaul-drawer-direction=top]:border-b",
@@ -237,8 +239,8 @@ function DrawerContent({
         style={contentStyle}
         {...props}
       >
-        {showHandle ? (
-          <DrawerPrimitive.Handle className="mx-auto mt-2 hidden h-1 w-10 shrink-0 rounded-full bg-muted-foreground/30 group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
+        {showHandle && isBottomDrawer ? (
+          <DrawerPrimitive.Handle className="mx-auto mt-2 shrink-0 rounded-full [&[data-vaul-handle]]:h-1 [&[data-vaul-handle]]:w-10 [&[data-vaul-handle]]:bg-muted-foreground/30" />
         ) : null}
         {children}
       </DrawerPrimitive.Content>

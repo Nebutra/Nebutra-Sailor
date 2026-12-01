@@ -107,10 +107,10 @@ function toNumber(value: number | string | null | undefined): number | null | un
 
 const stepperClassName = cn(
   "flex w-[var(--input-control-size)] shrink-0 items-center justify-center self-stretch",
-  "text-muted-foreground transition-colors duration-micro ease-out",
-  "hover:bg-accent hover:text-accent-foreground",
+  "text-muted-foreground transition-[background-color,color] duration-micro ease-out motion-reduce:transition-none",
+  "hover:bg-accent hover:text-accent-foreground enabled:active:bg-muted",
   "disabled:pointer-events-none disabled:opacity-40",
-  "[&_svg]:size-[var(--input-control-icon-size)]",
+  "[&_svg]:size-[var(--input-control-icon-size)] [&_svg]:transition-[transform,scale] [&_svg]:duration-micro [&_svg]:ease-out enabled:active:[&_svg]:scale-[0.88] motion-reduce:[&_svg]:transition-none motion-reduce:enabled:active:[&_svg]:scale-100",
 );
 
 /**
@@ -190,7 +190,7 @@ export function NumberField({
         className={cn(
           "flex h-[var(--input-height)] w-full items-stretch overflow-hidden rounded-[var(--input-radius)]",
           "border border-input bg-background text-foreground",
-          "transition-[border-color,box-shadow] duration-micro ease-out",
+          "transition-[border-color,box-shadow] duration-micro ease-out motion-reduce:transition-none",
           "focus-within:border-ring focus-within:ring-[length:var(--input-focus-ring-width)] focus-within:ring-ring/18",
           "data-[invalid]:border-destructive/60 data-[invalid]:focus-within:border-destructive data-[invalid]:focus-within:ring-destructive/20",
           "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
@@ -249,7 +249,11 @@ export function NumberField({
         </p>
       ) : null}
       {typeof error === "string" ? (
-        <p id={errorId} className="text-xs font-medium text-destructive-strong">
+        <p
+          id={errorId}
+          role="alert"
+          className="text-xs font-medium text-destructive-strong starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none"
+        >
           {error}
         </p>
       ) : null}

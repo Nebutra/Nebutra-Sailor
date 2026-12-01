@@ -63,7 +63,7 @@ export interface CheckboxGroupProps {
 const boxClassName = (on: boolean) =>
   cn(
     "relative inline-flex size-4 shrink-0 items-center justify-center rounded-sm border",
-    "stroke-current fill-none transition-[background-color,border-color,box-shadow,color] duration-micro ease-out motion-reduce:transition-none",
+    "stroke-current fill-none transition-[background-color,border-color,box-shadow,color,transform,scale] duration-micro ease-out peer-enabled:group-active:scale-[0.92] motion-reduce:peer-enabled:group-active:scale-100 motion-reduce:transition-none",
     on
       ? "border-primary bg-primary text-primary-foreground"
       : "border-[var(--control-border)] bg-background text-transparent group-hover:border-muted-foreground",
@@ -114,7 +114,14 @@ export const Checkbox = ({
         className="peer sr-only"
       />
       <span aria-hidden="true" className={boxClassName(checked || indeterminate)}>
-        {indeterminate ? <IndeterminateGlyph /> : <CheckGlyph />}
+        <span
+          className={cn(
+            "inline-flex items-center justify-center transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none",
+            checked || indeterminate ? "scale-100 opacity-100" : "scale-75 opacity-0",
+          )}
+        >
+          {indeterminate ? <IndeterminateGlyph /> : <CheckGlyph />}
+        </span>
       </span>
       {children && <span className="ms-2">{children}</span>}
     </label>
