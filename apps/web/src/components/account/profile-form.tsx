@@ -24,7 +24,7 @@ import {
   SelectValue,
 } from "@nebutra/ui/primitives";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { type FieldErrors, useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -105,6 +105,13 @@ export function ProfileForm({
   const [verifying, setVerifying] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
+
+  // The session arrives after the first render: fill the form once it does,
+  // unless the user already started typing. defaultValues are read only once.
+  useEffect(() => {
+    if (!isLoaded || !user || form.formState.isDirty) return;
+    form.reset({ name: initialName, email: initialEmail });
+  }, [isLoaded, user, initialName, initialEmail, form]);
 
   const name = form.watch("name");
   const email = form.watch("email");

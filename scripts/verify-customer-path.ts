@@ -680,6 +680,9 @@ async function productScreens(
   ];
   for (const v of variants) {
     const context = await browser.newContext({
+      // English unless a check sets NEXT_LOCALE: the machine's language would
+      // otherwise pick the page's (a zh system gets the Chinese UI).
+      locale: "en-US",
       viewport: v.mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
       deviceScaleFactor: v.mobile ? 2 : 1,
       isMobile: v.mobile,
@@ -739,7 +742,13 @@ async function browserChecks(
   const foreignMedia = new Set<string>();
 
   // -- welcome, light, desktop: / → /welcome, the project's name, no Nebutra
-  const light = await browser.newContext({ viewport: desktop, colorScheme: "light" });
+  const light = await browser.newContext({
+    // English unless a check sets NEXT_LOCALE: the machine's language would
+    // otherwise pick the page's (a zh system gets the Chinese UI).
+    locale: "en-US",
+    viewport: desktop,
+    colorScheme: "light",
+  });
   const lightWatch = watch(light, origins);
   const page = await light.newPage();
   watchForeignMedia(page, foreignMedia);
@@ -844,7 +853,13 @@ async function browserChecks(
   await light.close();
 
   // -- welcome, dark, desktop
-  const dark = await browser.newContext({ viewport: desktop, colorScheme: "dark" });
+  const dark = await browser.newContext({
+    // English unless a check sets NEXT_LOCALE: the machine's language would
+    // otherwise pick the page's (a zh system gets the Chinese UI).
+    locale: "en-US",
+    viewport: desktop,
+    colorScheme: "dark",
+  });
   const darkWatch = watch(dark, origins);
   const darkPage = await dark.newPage();
   await darkPage.goto(`${webUrl}/welcome`, { waitUntil: "domcontentloaded", timeout: 120_000 });
@@ -857,6 +872,9 @@ async function browserChecks(
 
   // -- welcome, mobile
   const mobile = await browser.newContext({
+    // English unless a check sets NEXT_LOCALE: the machine's language would
+    // otherwise pick the page's (a zh system gets the Chinese UI).
+    locale: "en-US",
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
     isMobile: true,
@@ -911,7 +929,13 @@ async function browserChecks(
     throw new GateError("site", `the site's server HTML does not name "${BRAND}"`);
   }
 
-  const site = await browser.newContext({ viewport: desktop, colorScheme: "light" });
+  const site = await browser.newContext({
+    // English unless a check sets NEXT_LOCALE: the machine's language would
+    // otherwise pick the page's (a zh system gets the Chinese UI).
+    locale: "en-US",
+    viewport: desktop,
+    colorScheme: "light",
+  });
   const siteWatch = watch(site, origins);
   const sitePage = await site.newPage();
   watchForeignMedia(sitePage, foreignMedia);
@@ -977,6 +1001,9 @@ async function browserChecks(
 
   // -- the site on a phone
   const siteMobile = await browser.newContext({
+    // English unless a check sets NEXT_LOCALE: the machine's language would
+    // otherwise pick the page's (a zh system gets the Chinese UI).
+    locale: "en-US",
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
     isMobile: true,

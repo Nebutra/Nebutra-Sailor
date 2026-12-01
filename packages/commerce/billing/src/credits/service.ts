@@ -160,14 +160,24 @@ export async function getCreditBalance(
   });
 
   if (!dbBalance) {
-    dbBalance = await db.creditBalance.create({
-      data: {
-        tenantId: organizationId,
-        product,
-        balance: 0,
-        currency: "USD",
-      },
-    });
+    try {
+      dbBalance = await db.creditBalance.create({
+        data: {
+          tenantId: organizationId,
+          product,
+          balance: 0,
+          currency: "USD",
+        },
+      });
+    } catch (error) {
+      // Two first reads at once (the sidebar meter and the usage page on a
+      // fresh workspace) both create the row; the loser reads the winner's.
+      if ((error as { code?: string } | null)?.code !== "P2002") throw error;
+      dbBalance = await db.creditBalance.findUnique({
+        where: balanceKey(organizationId, product),
+      });
+      if (!dbBalance) throw error;
+    }
   }
 
   const mapped: CreditBalance = {
