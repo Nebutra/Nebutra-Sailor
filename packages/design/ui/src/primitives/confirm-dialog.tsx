@@ -63,6 +63,24 @@ import { Label } from "./label";
 const EMPTY_WARNINGS: string[] = [];
 const EMPTY_PREVIEW_ITEMS: string[] = [];
 
+/**
+ * Increments only when `open` transitions `false -> true` so form state resets
+ * on every new open without unmounting the dialog portal during exit transitions.
+ */
+function useOpenGeneration(open: boolean): number {
+  const [prevOpen, setPrevOpen] = React.useState(open);
+  const [generation, setGeneration] = React.useState(0);
+
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) {
+      setGeneration((current) => current + 1);
+    }
+  }
+
+  return generation;
+}
+
 // ============================================================================
 // Types
 // ============================================================================
@@ -238,21 +256,57 @@ export function DestructiveActionModal({
   open,
   loading = false,
   onCancel,
+  className,
   ...props
 }: DestructiveActionModalProps) {
+  const openGeneration = useOpenGeneration(open);
+  const descriptionId = React.useId();
+  const errorId = React.useId();
+  const irreversibleId = React.useId();
+
+  const errorMessage = getErrorMessage(props.error);
+  const describedBy = [
+    descriptionId,
+    errorMessage ? errorId : undefined,
+    props.irreversibleDescription ? irreversibleId : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   function handleOpenChange(nextOpen: boolean) {
     if (!nextOpen && !loading) onCancel();
   }
 
   return (
     <BaseDialog.Root open={open} onOpenChange={handleOpenChange}>
-      <DestructiveActionModalContent
-        key={open ? "destructive-action-open" : "destructive-action-closed"}
-        open={open}
-        loading={loading}
-        onCancel={onCancel}
-        {...props}
-      />
+      <BaseDialog.Portal>
+        <BaseDialog.Backdrop
+          className={overlayClassNames.backdrop}
+          style={{ zIndex: overlayZIndex.backdrop }}
+        />
+        <BaseDialog.Popup
+          aria-busy={loading || undefined}
+          aria-describedby={describedBy}
+          className={cn(
+            overlayClassNames.modalSurface,
+            "w-[calc(100vw-2rem)] max-w-md overflow-hidden rounded-[var(--radius-lg)] p-0",
+            className,
+          )}
+          style={{ zIndex: overlayZIndex.modal }}
+        >
+          <DestructiveActionModalContent
+            key={openGeneration}
+            open={open}
+            loading={loading}
+            onCancel={onCancel}
+            describedBy={describedBy}
+            descriptionId={descriptionId}
+            errorId={errorId}
+            irreversibleId={irreversibleId}
+            {...props}
+          />
+        </BaseDialog.Popup>
+      </BaseDialog.Portal>
     </BaseDialog.Root>
   );
 }
@@ -270,25 +324,23 @@ function DestructiveActionModalContent({
   onCancel,
   onConfirm,
   cancelLabel = "Cancel",
-  className,
-}: DestructiveActionModalProps) {
+  describedBy,
+  descriptionId,
+  errorId,
+  irreversibleId,
+}: Omit<DestructiveActionModalProps, "className"> & {
+  describedBy: string;
+  descriptionId: string;
+  errorId: string;
+  irreversibleId: string;
+}) {
   const [value, setValue] = React.useState("");
   const inputRef = React.useRef<HTMLInputElement>(null);
   const inputId = React.useId();
   const promptId = React.useId();
-  const descriptionId = React.useId();
-  const errorId = React.useId();
-  const irreversibleId = React.useId();
 
   const isVerified = value === verificationPhrase;
   const errorMessage = getErrorMessage(error);
-  const describedBy = [
-    descriptionId,
-    errorMessage ? errorId : undefined,
-    irreversibleDescription ? irreversibleId : undefined,
-  ]
-    .filter(Boolean)
-    .join(" ");
 
   React.useEffect(() => {
     if (!open) return;
@@ -303,93 +355,76 @@ function DestructiveActionModalContent({
   }
 
   return (
-    <BaseDialog.Portal>
-      <BaseDialog.Backdrop
-        className={overlayClassNames.backdrop}
-        style={{ zIndex: overlayZIndex.backdrop }}
-      />
-      <BaseDialog.Popup
-        aria-busy={loading || undefined}
-        aria-describedby={describedBy}
-        className={cn(
-          overlayClassNames.modalSurface,
-          "w-[calc(100vw-2rem)] max-w-md overflow-hidden rounded-[var(--radius-lg)] p-0",
-          className,
-        )}
-        style={{ zIndex: overlayZIndex.modal }}
-      >
-        <form onSubmit={handleSubmit}>
-          <div className="space-y-5 p-6">
-            <div className="space-y-2">
-              <BaseDialog.Title className="text-base font-semibold leading-none">
-                {title}
-              </BaseDialog.Title>
-              <BaseDialog.Description
-                id={descriptionId}
-                className="text-sm leading-6 text-muted-foreground"
-              >
-                {description}
-              </BaseDialog.Description>
-            </div>
+    <form onSubmit={handleSubmit}>
+      <div className="space-y-5 p-6">
+        <div className="space-y-2">
+          <BaseDialog.Title className="text-base font-semibold leading-none">
+            {title}
+          </BaseDialog.Title>
+          <BaseDialog.Description
+            id={descriptionId}
+            className="text-sm leading-6 text-muted-foreground"
+          >
+            {description}
+          </BaseDialog.Description>
+        </div>
 
-            <div className="space-y-2">
-              <Label
-                id={promptId}
-                htmlFor={inputId}
-                className="block text-sm leading-6 text-foreground"
-              >
-                To confirm, type {verificationLabel ? <span>the {verificationLabel} </span> : null}
-                <span className="font-mono text-destructive-strong">"{verificationPhrase}"</span>.
-              </Label>
-              <Input
-                ref={inputRef}
-                id={inputId}
-                aria-describedby={describedBy}
-                aria-invalid={errorMessage ? true : undefined}
-                aria-labelledby={promptId}
-                autoComplete="off"
-                className="font-mono"
-                disabled={loading}
-                onChange={(event) => setValue(event.target.value)}
-                value={value}
-              />
-              {errorMessage ? (
-                <p id={errorId} className="text-sm text-destructive-strong" role="alert">
-                  {errorMessage}
-                </p>
-              ) : null}
-            </div>
-
-            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <Button disabled={loading} onClick={onCancel} type="button" variant="outline">
-                {cancelLabel}
-              </Button>
-              <Button
-                disabled={!isVerified || loading}
-                loading={loading}
-                type="submit"
-                variant="destructive"
-              >
-                {confirmLabel}
-              </Button>
-            </div>
-          </div>
-
-          {irreversibleDescription ? (
-            <div
-              id={irreversibleId}
-              className={cn(
-                "flex items-start gap-2 border-t border-destructive/20 px-6 py-3 text-sm text-destructive-strong",
-                "bg-[repeating-linear-gradient(-45deg,hsl(var(--destructive)/0.08),hsl(var(--destructive)/0.08)_1px,transparent_1px,transparent_7px)]",
-              )}
-            >
-              <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              <span>{irreversibleDescription}</span>
-            </div>
+        <div className="space-y-2">
+          <Label
+            id={promptId}
+            htmlFor={inputId}
+            className="block text-sm leading-6 text-foreground"
+          >
+            To confirm, type {verificationLabel ? <span>the {verificationLabel} </span> : null}
+            <span className="font-mono text-destructive-strong">"{verificationPhrase}"</span>.
+          </Label>
+          <Input
+            ref={inputRef}
+            id={inputId}
+            aria-describedby={describedBy}
+            aria-invalid={errorMessage ? true : undefined}
+            aria-labelledby={promptId}
+            autoComplete="off"
+            className="font-mono"
+            disabled={loading}
+            onChange={(event) => setValue(event.target.value)}
+            value={value}
+          />
+          {errorMessage ? (
+            <p id={errorId} className="text-sm text-destructive-strong" role="alert">
+              {errorMessage}
+            </p>
           ) : null}
-        </form>
-      </BaseDialog.Popup>
-    </BaseDialog.Portal>
+        </div>
+
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Button disabled={loading} onClick={onCancel} type="button" variant="outline">
+            {cancelLabel}
+          </Button>
+          <Button
+            disabled={!isVerified || loading}
+            loading={loading}
+            type="submit"
+            variant="destructive"
+          >
+            {confirmLabel}
+          </Button>
+        </div>
+      </div>
+
+      {irreversibleDescription ? (
+        <div
+          id={irreversibleId}
+          className={cn(
+            "flex items-start gap-2 border-t border-destructive/20 px-6 py-3 text-sm text-destructive-strong",
+            "bg-[repeating-linear-gradient(-45deg,hsl(var(--destructive)/0.08),hsl(var(--destructive)/0.08)_1px,transparent_1px,transparent_7px)]",
+          )}
+        >
+          <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <span>{irreversibleDescription}</span>
+        </div>
+      ) : null}
+    </form>
   );
 }
 
@@ -483,16 +518,18 @@ export interface BulkActionConfirmDialogProps {
 }
 
 export function BulkActionConfirmDialog(props: BulkActionConfirmDialogProps) {
+  const openGeneration = useOpenGeneration(props.open);
+
   return (
-    <BulkActionConfirmDialogContent
-      key={props.open ? "bulk-action-open" : "bulk-action-closed"}
-      {...props}
-    />
+    <AlertDialog open={props.open} onOpenChange={props.onOpenChange}>
+      <AlertDialogContent>
+        <BulkActionConfirmDialogContent key={openGeneration} {...props} />
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
 
 function BulkActionConfirmDialogContent({
-  open,
   onOpenChange,
   action,
   itemCount,
@@ -545,87 +582,85 @@ function BulkActionConfirmDialogContent({
   const styles = variantStyles[variant];
 
   return (
-    <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <div className="flex items-start gap-4">
-            <div className={cn("rounded-full p-2", styles.iconBg)}>{styles.icon}</div>
-            <div className="flex-1">
-              <AlertDialogTitle>
-                {action} {itemCount} {itemType}
-              </AlertDialogTitle>
-              <AlertDialogDescription className="mt-2">
-                {description || (
-                  <>
-                    You are about to {action}{" "}
-                    <strong className="text-foreground">{itemCount}</strong> {itemType}.
-                    {variant === "destructive" && (
-                      <span className="font-semibold text-destructive-strong">
-                        {" "}
-                        This action cannot be undone.
-                      </span>
-                    )}
-                  </>
-                )}
-              </AlertDialogDescription>
-            </div>
-          </div>
-        </AlertDialogHeader>
-
-        {/* Preview items */}
-        {previewItems.length > 0 && (
-          <div className="max-h-32 overflow-auto rounded-[var(--radius-md)] border bg-muted/50 p-3">
-            <ul className="space-y-1 text-sm">
-              {previewItems.slice(0, 5).map((item) => (
-                <li key={item} className="truncate text-muted-foreground">
-                  • {item}
-                </li>
-              ))}
-              {previewItems.length > 5 && (
-                <li className="text-muted-foreground">...and {previewItems.length - 5} more</li>
+    <>
+      <AlertDialogHeader>
+        <div className="flex items-start gap-4">
+          <div className={cn("rounded-full p-2", styles.iconBg)}>{styles.icon}</div>
+          <div className="flex-1">
+            <AlertDialogTitle>
+              {action} {itemCount} {itemType}
+            </AlertDialogTitle>
+            <AlertDialogDescription className="mt-2">
+              {description || (
+                <>
+                  You are about to {action} <strong className="text-foreground">{itemCount}</strong>{" "}
+                  {itemType}.
+                  {variant === "destructive" && (
+                    <span className="font-semibold text-destructive-strong">
+                      {" "}
+                      This action cannot be undone.
+                    </span>
+                  )}
+                </>
               )}
-            </ul>
+            </AlertDialogDescription>
           </div>
-        )}
+        </div>
+      </AlertDialogHeader>
 
-        {/* Input confirmation for large batch operations */}
-        {needsInputConfirmation && (
-          <div className="space-y-3 pt-2">
-            <Label htmlFor="bulk-confirm-input" className="text-sm text-muted-foreground">
-              Type{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-primary">
-                {confirmationText}
-              </code>{" "}
-              to confirm
-            </Label>
-            <Input
-              id="bulk-confirm-input"
-              data-verified={isConfirmEnabled ? "" : undefined}
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              placeholder={confirmationText}
-              className="font-mono data-[verified]:border-success/50"
-              disabled={isProcessing}
-              autoComplete="off"
-            />
-          </div>
-        )}
-
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={isProcessing}>Cancel</AlertDialogCancel>
-          <Button
-            variant={variant === "destructive" ? "destructive" : "default"}
-            onClick={handleConfirm}
-            disabled={!isConfirmEnabled || isProcessing}
-          >
-            {isProcessing && (
-              <Loader2 className="size-4 me-2 animate-spin motion-reduce:animate-pulse" />
+      {/* Preview items */}
+      {previewItems.length > 0 && (
+        <div className="max-h-32 overflow-auto rounded-[var(--radius-md)] border bg-muted/50 p-3">
+          <ul className="space-y-1 text-sm">
+            {previewItems.slice(0, 5).map((item) => (
+              <li key={item} className="truncate text-muted-foreground">
+                • {item}
+              </li>
+            ))}
+            {previewItems.length > 5 && (
+              <li className="text-muted-foreground">...and {previewItems.length - 5} more</li>
             )}
-            Confirm
-          </Button>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+          </ul>
+        </div>
+      )}
+
+      {/* Input confirmation for large batch operations */}
+      {needsInputConfirmation && (
+        <div className="space-y-3 pt-2">
+          <Label htmlFor="bulk-confirm-input" className="text-sm text-muted-foreground">
+            Type{" "}
+            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-primary">
+              {confirmationText}
+            </code>{" "}
+            to confirm
+          </Label>
+          <Input
+            id="bulk-confirm-input"
+            data-verified={isConfirmEnabled ? "" : undefined}
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            placeholder={confirmationText}
+            className="font-mono data-[verified]:border-success/50"
+            disabled={isProcessing}
+            autoComplete="off"
+          />
+        </div>
+      )}
+
+      <AlertDialogFooter>
+        <AlertDialogCancel disabled={isProcessing}>Cancel</AlertDialogCancel>
+        <Button
+          variant={variant === "destructive" ? "destructive" : "default"}
+          onClick={handleConfirm}
+          disabled={!isConfirmEnabled || isProcessing}
+        >
+          {isProcessing && (
+            <Loader2 className="size-4 me-2 animate-spin motion-reduce:animate-pulse" />
+          )}
+          Confirm
+        </Button>
+      </AlertDialogFooter>
+    </>
   );
 }
 

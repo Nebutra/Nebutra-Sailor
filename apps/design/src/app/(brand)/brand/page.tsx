@@ -146,7 +146,7 @@ export default function BrandPage() {
             </span>
             <div className="text-center">
               <Mono>logo-app</Mono>
-              <p className="mt-1 text-[12px] text-muted-foreground">
+              <p className="mt-1 text-muted-foreground text-xs">
                 应用侧变体（S2 + 彭罗斯三阶内井纯矢量，用于产品导航栏与 Favicon）
               </p>
             </div>
@@ -244,11 +244,18 @@ export default function BrandPage() {
       <Section
         note={
           <p>
-            The Silk-Refraction gradient keeps the trademark anchors (<Mono>#0033FE</Mono> and{" "}
-            <Mono>#0BF1C3</Mono>) locked in the corners while buffering 72% of the centre through
-            Glacier Silk (<Mono>#2B7EF5 → #33ACEA → #2BD0DA</Mono>) under an oblique cool-white
-            skylight. Dark surfaces stay pure achromatic <Mono>#0B0C0D</Mono> and carry{" "}
-            <Mono>brandGradient.signature</Mono> only on local keywords and hairlines.
+            The Silk-Refraction gradient keeps the trademark anchors (
+            <Mono>{colors.primary[500]}</Mono> and <Mono>{colors.accent[500]}</Mono>) locked in the
+            corners while buffering 72% of the centre through Glacier Silk (
+            <Mono>
+              {brandGradient.primary.stops
+                .slice(1, -1)
+                .map((stop) => stop.color)
+                .join(" → ")}
+            </Mono>
+            ) under an oblique cool-white skylight. Dark surfaces stay pure achromatic{" "}
+            <Mono>{colors.neutral[950]}</Mono> and carry <Mono>brandGradient.signature</Mono> only
+            on local keywords and hairlines.
           </p>
         }
         title="Gradient"
@@ -280,18 +287,18 @@ export default function BrandPage() {
           {brandGradient.primary.usage}
         </p>
 
-        {/* allow-palette: canonical #0B0C0D obsidian specimen demonstrating dark signature accent */}
+        {/* allow-palette: canonical obsidian specimen demonstrating dark signature accent */}
         <div
           className="mt-6 flex flex-col justify-between gap-3 rounded-[var(--radius-lg)] p-5"
           style={{ backgroundColor: colors.neutral[950], color: colors.neutral[50] }}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-mono opacity-70">
               brandGradient.signature · {brandGradient.signature.angle}° on {colors.neutral[950]}
             </span>
             <span className="font-mono opacity-60">5%–10% local highlight · 0% surface tint</span>
           </div>
-          <p className="font-semibold text-[18px] tracking-tight">
+          <p className="font-semibold text-lg tracking-tight">
             Ship{" "}
             <span
               className="bg-clip-text text-transparent"
@@ -301,7 +308,7 @@ export default function BrandPage() {
             </span>
             , not boilerplate.
           </p>
-          <div className="h-[2.5px] w-full overflow-hidden rounded-full bg-white/10">
+          <div className="h-[2.5px] w-full overflow-hidden rounded-full bg-current/10">
             <div
               className="h-full w-2/3 rounded-full"
               style={{ backgroundImage: brandGradient.signature.css }}

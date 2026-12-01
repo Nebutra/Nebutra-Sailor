@@ -339,7 +339,7 @@ export function LayoutSpecimens() {
           <div className="flex flex-col gap-1" key={row.token}>
             <code className="font-mono text-[11px] text-muted-foreground">{row.token}</code>
             <div
-              className="h-6 rounded-[var(--radius-sm)] bg-primary/15"
+              className={`h-6 rounded-[var(--radius-sm)] bg-primary/15 transition-[width,opacity] duration-flow ease-out motion-reduce:transition-none ${scale === null ? "opacity-0" : "opacity-100"}`}
               style={{ width: scale === null ? 0 : `calc(${row.css} * ${scale})` }}
             />
           </div>

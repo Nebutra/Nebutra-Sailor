@@ -201,23 +201,39 @@ const Toggle = ({
         className={cn(
           "relative inline-flex h-[var(--toggle-track-height)] w-[var(--toggle-track-width)] items-center rounded-[var(--toggle-radius)] border bg-[var(--toggle-track-off)] p-px",
           controlFocusProxyClassName,
-          "border-[var(--toggle-track-border)] transition-[background-color,border-color] duration-[var(--toggle-duration)] ease-[var(--toggle-easing)]",
+          "border-[var(--toggle-track-border)] transition-[background-color,border-color,box-shadow,outline-color] duration-[var(--toggle-duration)] ease-[var(--toggle-easing)]",
           "peer-checked:bg-[var(--toggle-track-on)]",
           "peer-checked:[&>span]:translate-x-[var(--toggle-thumb-translate)] rtl:peer-checked:[&>span]:-translate-x-[var(--toggle-thumb-translate)] peer-checked:[&>span]:bg-[var(--toggle-thumb-on)] peer-checked:[&>span]:text-[var(--toggle-icon-on)]",
-          "",
-          "peer-disabled:cursor-not-allowed peer-disabled:opacity-60",
+          "peer-disabled:cursor-not-allowed peer-disabled:opacity-60 peer-disabled:[&>span]:scale-100",
           "motion-reduce:transition-none",
         )}
       >
         <span
           className={cn(
             "flex size-[var(--toggle-thumb-size)] translate-x-0 items-center justify-center rounded-[var(--toggle-radius)] bg-[var(--toggle-thumb)] shadow-[var(--toggle-thumb-shadow)]",
-            "text-[var(--toggle-icon-off)] transition-[color,translate] duration-[var(--toggle-duration)] ease-[var(--toggle-easing)]",
-            "motion-reduce:transition-none [&_svg]:size-[var(--toggle-icon-size)]",
+            "text-[var(--toggle-icon-off)] transition-[background-color,color,transform,translate,scale] duration-[var(--toggle-duration)] ease-[var(--toggle-easing)]",
+            "group-active/toggle:scale-[0.92] motion-reduce:group-active/toggle:scale-100 motion-reduce:transition-none [&_svg]:size-[var(--toggle-icon-size)]",
           )}
         >
           {icon != null && (
-            <span className="inline-flex">{checked ? icon.checked : icon.unchecked}</span>
+            <span className="inline-grid place-items-center">
+              <span
+                className={cn(
+                  "col-start-1 row-start-1 inline-flex transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none",
+                  checked ? "scale-100 opacity-100" : "scale-75 opacity-0",
+                )}
+              >
+                {icon.checked}
+              </span>
+              <span
+                className={cn(
+                  "col-start-1 row-start-1 inline-flex transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none",
+                  checked ? "scale-75 opacity-0" : "scale-100 opacity-100",
+                )}
+              >
+                {icon.unchecked}
+              </span>
+            </span>
           )}
         </span>
       </span>
@@ -239,7 +255,7 @@ const Toggle = ({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-[var(--toggle-gap)] py-[var(--toggle-padding-y)]",
+        "group/toggle inline-flex items-center gap-[var(--toggle-gap)] py-[var(--toggle-padding-y)]",
         disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer",
         className,
       )}

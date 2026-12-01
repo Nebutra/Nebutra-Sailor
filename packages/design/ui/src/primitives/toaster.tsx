@@ -146,11 +146,11 @@ const defaultClassNames = {
   description:
     "text-[length:var(--toast-description-size)] leading-[var(--toast-line-height)] text-muted-foreground",
   actionButton:
-    "rounded-[var(--toast-action-radius)] bg-primary px-[var(--toast-action-padding-x)] py-[var(--toast-action-padding-y)] text-xs font-medium text-primary-foreground",
+    "rounded-[var(--toast-action-radius)] bg-primary px-[var(--toast-action-padding-x)] py-[var(--toast-action-padding-y)] text-xs font-medium text-primary-foreground transition-[background-color,border-color,color,transform,scale] duration-micro ease-out hover:bg-primary/90 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
   cancelButton:
-    "rounded-[var(--toast-action-radius)] bg-muted px-[var(--toast-action-padding-x)] py-[var(--toast-action-padding-y)] text-xs font-medium text-foreground",
+    "rounded-[var(--toast-action-radius)] bg-muted px-[var(--toast-action-padding-x)] py-[var(--toast-action-padding-y)] text-xs font-medium text-foreground transition-[background-color,border-color,color,transform,scale] duration-micro ease-out hover:bg-muted/80 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
   closeButton:
-    "border-border bg-card text-muted-foreground transition-colors duration-[var(--toast-motion-duration)] ease-[var(--toast-motion-easing)] hover:bg-muted hover:text-foreground",
+    "border-border bg-card text-muted-foreground transition-[background-color,border-color,color,transform,scale] duration-micro ease-out hover:bg-muted hover:text-foreground active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
   success: "border-success bg-success text-success-foreground",
   error: "border-destructive bg-destructive text-destructive-foreground",
   warning: "border-warning bg-warning text-warning-foreground",

@@ -161,11 +161,14 @@ const DropdownMenuSubTrigger = ({
 } & { ref?: React.Ref<React.ElementRef<typeof BaseMenu.SubmenuTrigger>> | undefined }) => (
   <BaseMenu.SubmenuTrigger
     ref={ref}
-    className={cn(overlayPrimitiveClassNames.menuSubTrigger, inset && "ps-8", className)}
+    className={cn("group", overlayPrimitiveClassNames.menuSubTrigger, inset && "ps-8", className)}
     {...props}
   >
     {children}
-    <ChevronRight aria-hidden="true" className="ms-auto size-4 rtl:rotate-180" />
+    <ChevronRight
+      aria-hidden="true"
+      className="ms-auto size-4 text-muted-foreground transition-[transform,translate] duration-micro ease-out group-data-[highlighted]:translate-x-0.5 rtl:group-data-[highlighted]:-translate-x-0.5 group-data-[popup-open]:translate-x-0.5 rtl:group-data-[popup-open]:-translate-x-0.5 rtl:rotate-180 motion-reduce:transition-none motion-reduce:group-data-[highlighted]:translate-x-0 motion-reduce:group-data-[popup-open]:translate-x-0"
+    />
   </BaseMenu.SubmenuTrigger>
 );
 DropdownMenuSubTrigger.displayName = "DropdownMenuSubTrigger";
@@ -292,11 +295,9 @@ const DropdownMenuCheckboxItem = ({
     {...(checked !== undefined && { checked })}
     {...props}
   >
-    <span className="absolute start-2 flex size-3.5 items-center justify-center">
-      <BaseMenu.CheckboxItemIndicator>
-        <Check className="size-4" />
-      </BaseMenu.CheckboxItemIndicator>
-    </span>
+    <BaseMenu.CheckboxItemIndicator className={overlayPrimitiveClassNames.menuIndicator}>
+      <Check className="size-4" />
+    </BaseMenu.CheckboxItemIndicator>
     {children}
   </BaseMenu.CheckboxItem>
 );
@@ -315,11 +316,9 @@ const DropdownMenuRadioItem = ({
     className={cn(overlayPrimitiveClassNames.menuCheckboxItem, className)}
     {...props}
   >
-    <span className="absolute start-2 flex size-3.5 items-center justify-center">
-      <BaseMenu.RadioItemIndicator>
-        <Circle className="size-2 fill-current" />
-      </BaseMenu.RadioItemIndicator>
-    </span>
+    <BaseMenu.RadioItemIndicator className={overlayPrimitiveClassNames.menuIndicator}>
+      <Circle className="size-2 fill-current" />
+    </BaseMenu.RadioItemIndicator>
     {children}
   </BaseMenu.RadioItem>
 );

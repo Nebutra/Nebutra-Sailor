@@ -90,7 +90,7 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
       <button
         aria-keyshortcuts="Meta+K Control+K"
         aria-label={t("Search the design system", "搜索设计系统")}
-        className="flex h-9 items-center gap-2 rounded-[min(var(--radius-lg),0.5rem)] text-muted-foreground transition-[background-color,border-color,color] duration-micro ease-out hover:text-foreground max-lg:w-8 max-lg:justify-center max-lg:hover:bg-muted lg:w-full lg:border lg:border-transparent lg:bg-muted/50 lg:pe-1.5 lg:ps-2.5 lg:hover:border-hairline/30 lg:hover:bg-card"
+        className="flex h-9 items-center gap-2 rounded-[min(var(--radius-lg),0.5rem)] text-muted-foreground transition-[background-color,border-color,color,transform,scale] duration-micro ease-out hover:text-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 max-lg:w-8 max-lg:justify-center max-lg:hover:bg-muted lg:w-full lg:border lg:border-transparent lg:bg-muted/50 lg:pe-1.5 lg:ps-2.5 lg:hover:border-hairline/30 lg:hover:bg-card"
         onClick={() => handleOpenChange(true)}
         type="button"
       >
@@ -157,7 +157,7 @@ export function CommandPalette({ entries }: { entries: CommandEntry[] }) {
               results.map((entry, index) => (
                 <button
                   className={cn(
-                    "flex w-full items-baseline justify-between gap-4 rounded-[var(--radius-md)] px-3 py-2 text-start transition-colors",
+                    "flex w-full items-baseline justify-between gap-4 rounded-[var(--radius-md)] px-3 py-2 text-start transition-none",
                     index === active ? "bg-muted text-foreground" : "text-muted-foreground",
                   )}
                   key={`${entry.group}/${entry.label}`}

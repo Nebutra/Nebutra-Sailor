@@ -276,7 +276,10 @@ function DatePicker({
             type="button"
             aria-label={triggerLabel}
             disabled={disabled}
-            className={inputControlButtonVariants()}
+            className={cn(
+              inputControlButtonVariants(),
+              "data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground",
+            )}
             style={getFieldStyle(size, undefined)}
           >
             <CalendarIcon aria-hidden="true" />
@@ -328,7 +331,11 @@ function DatePicker({
       )}
 
       {typeof error === "string" && (
-        <p id={errorId} role="alert" className="text-xs font-medium text-destructive-strong">
+        <p
+          id={errorId}
+          role="alert"
+          className="text-xs font-medium text-destructive-strong starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none"
+        >
           {error}
         </p>
       )}

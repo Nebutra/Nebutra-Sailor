@@ -221,14 +221,14 @@ export interface ComboboxListProps extends CommandListProps {
 
 export const comboboxTriggerVariants = cva(
   [
-    "flex w-full items-center justify-between gap-2 whitespace-nowrap",
+    "group flex w-full items-center justify-between gap-2 whitespace-nowrap",
     // --radius-inputs, not the generic md step: this trigger is a form control and
     // should round like Input and Select do. Reading the scale step meant it
     // tracked whatever a language did to medium surfaces instead of what it
     // decided for its fields.
     "h-[var(--combobox-trigger-height)] rounded-[var(--radius-inputs,var(--radius-md))] border border-input bg-background px-[var(--combobox-trigger-padding-x)]",
     "text-[length:var(--combobox-font-size)]",
-    "transition-[background-color,border-color,box-shadow,color] duration-micro ease-out",
+    "transition-[background-color,border-color,box-shadow,color] duration-micro ease-out motion-reduce:transition-none",
     // The trigger is a select-like field: it takes the same border + ring as
     // Select, from the shared contract. `outline-none!` is important on
     // purpose: the unlayered global :focus-visible outline beats a plain
@@ -311,7 +311,10 @@ const ComboboxOptionItem = ({
     >
       <Check
         aria-hidden="true"
-        className={cn("h-4 w-4 shrink-0", isSelected ? "opacity-100" : "opacity-0")}
+        className={cn(
+          "size-4 shrink-0 transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none",
+          isSelected ? "scale-100 opacity-100" : "scale-75 opacity-0",
+        )}
       />
       {children ?? label ?? value}
     </CommandItem>
@@ -558,7 +561,10 @@ function ComboboxRoot({
               <span className={cn(!selectedValue && "text-muted-foreground")}>
                 {selectedValue ? selectedLabel : placeholder}
               </span>
-              <ChevronsUpDown aria-hidden="true" className="h-4 w-4 shrink-0 opacity-50" />
+              <ChevronsUpDown
+                aria-hidden="true"
+                className="size-4 shrink-0 opacity-50 transition-[opacity,color,transform,scale] duration-flow ease-out group-hover:opacity-80 group-data-[popup-open]:scale-105 group-data-[popup-open]:text-foreground group-data-[popup-open]:opacity-100 motion-reduce:transition-none motion-reduce:group-data-[popup-open]:scale-100"
+              />
             </button>
           </PopoverTrigger>
           <PopoverContent

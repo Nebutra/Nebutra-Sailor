@@ -56,20 +56,20 @@ export const overlayPrimitiveClassNames = {
   ].join(" "),
   menuEmpty: "px-2 py-3 text-center text-sm text-muted-foreground",
   menuIndicator:
-    "pointer-events-none absolute start-2 flex size-3.5 items-center justify-center text-muted-foreground",
+    "pointer-events-none absolute start-2 flex size-3.5 items-center justify-center text-muted-foreground data-[starting-style]:scale-75 data-[starting-style]:opacity-0 data-[ending-style]:scale-75 data-[ending-style]:opacity-0 transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none",
   menubarRoot:
     "flex h-10 items-center space-x-1 rounded-[var(--radius-md)] border border-border bg-background p-1 outline-none",
   menubarTrigger: [
     "flex cursor-default select-none items-center rounded-[var(--radius-sm)] px-3 py-1.5 text-sm font-medium",
-    "outline-none transition-colors duration-micro ease-out",
+    "outline-none transition-colors duration-micro ease-out motion-reduce:transition-none",
     menubarFocusClassName,
-    "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+    "data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground",
   ].join(" "),
   menubarSubTrigger: [
     "flex cursor-default select-none items-center rounded-[var(--radius-sm)] px-2 py-1.5 text-sm",
     "outline-none",
     menubarFocusClassName,
-    "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+    "data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground",
   ].join(" "),
   menubarItem: [
     "relative flex cursor-default select-none items-center rounded-[var(--radius-sm)] px-2 py-1.5 text-sm",

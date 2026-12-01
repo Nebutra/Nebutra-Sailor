@@ -4,7 +4,7 @@ import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
 import { useDebounceValue } from "usehooks-ts";
-import { motion } from "../shared/animation/motion";
+import { motion, useReducedMotion } from "../shared/animation/motion";
 import { easings, motionDurations } from "../tokens/motion";
 import { cn } from "../utils/cn";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";
@@ -70,7 +70,7 @@ const progressVariants = cva("relative overflow-hidden rounded-full", {
 });
 
 const progressIndicatorVariants = cva(
-  "h-full w-full flex-1 rounded-full transition-[background-color,transform] duration-cinematic ease-out motion-reduce:transition-none",
+  "h-full w-full flex-1 origin-left rtl:origin-right rounded-full transition-colors duration-flow ease-out motion-reduce:transition-none",
   {
     variants: {
       variant: {
@@ -208,6 +208,8 @@ const Progress = function Progress({
   const rawPct = isIndeterminate ? 0 : ((value as number) / max) * 100;
   const pct = Math.min(Math.max(rawPct, 0), 100);
   const throttledPct = useThrottled(pct);
+  const shouldReduceMotion = useReducedMotion();
+  const shouldAnimate = animated && !shouldReduceMotion && !isIndeterminate;
 
   // Geist `type` wins over legacy `variant` if both passed.
   const resolvedVariant: VariantProps<typeof progressVariants>["variant"] = type
@@ -215,6 +217,7 @@ const Progress = function Progress({
     : (variant ?? "default");
 
   const thresholdColor = colors ? pickThresholdColor(colors, pct) : undefined;
+  const targetScaleX = isIndeterminate ? 1 : pct / 100;
 
   return (
     <div className="w-full space-y-2">
@@ -231,6 +234,7 @@ const Progress = function Progress({
           className={cn(progressVariants({ variant: resolvedVariant, size }), className)}
         >
           <BaseProgress.Indicator
+            data-progress-fill=""
             className={cn(
               progressIndicatorVariants({
                 variant: resolvedVariant === "outline" ? "default" : resolvedVariant,
@@ -239,15 +243,18 @@ const Progress = function Progress({
             )}
             style={thresholdColor ? { backgroundColor: thresholdColor } : undefined}
             render={
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: pct / 100 }}
-                className="origin-left rtl:origin-right"
-                transition={{
-                  duration: animated ? motionDurations.cinematic / 1000 : 0,
-                  ease: easings.easeInOut,
-                }}
-              />
+              shouldAnimate ? (
+                <motion.div
+                  initial={false}
+                  animate={{ scaleX: targetScaleX }}
+                  transition={{
+                    duration: motionDurations.reveal / 1000,
+                    ease: easings.easeOut,
+                  }}
+                />
+              ) : (
+                <motion.div initial={false} style={{ scaleX: targetScaleX }} />
+              )
             }
           />
         </BaseProgress.Root>
@@ -265,7 +272,7 @@ const Progress = function Progress({
                       <span
                         aria-hidden={!stop.ariaLabel ? "true" : undefined}
                         className={cn(
-                          "pointer-events-auto -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 absolute top-1/2 inline-block h-1.5 w-1.5 rounded-full border border-background transition-colors",
+                          "pointer-events-auto -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 absolute top-1/2 inline-block h-1.5 w-1.5 rounded-full border border-background transition-colors duration-micro ease-out motion-reduce:transition-none",
                           reached ? "bg-foreground" : "bg-muted-foreground/60",
                         )}
                         style={{ insetInlineStart: `${stopPct}%` }}
@@ -287,18 +294,9 @@ const Progress = function Progress({
       </div>
 
       {showValue && !isIndeterminate && (
-        <motion.div
-          className="text-end font-semibold text-muted-foreground text-xs tabular-nums"
-          initial={{ opacity: 0, y: -5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            delay: animated ? motionDurations.reveal / 1000 : 0,
-            duration: motionDurations.flow / 1000,
-            ease: easings.easeOut,
-          }}
-        >
+        <div className="text-end font-semibold text-muted-foreground text-xs tabular-nums">
           {Math.round(pct)}%
-        </motion.div>
+        </div>
       )}
     </div>
   );

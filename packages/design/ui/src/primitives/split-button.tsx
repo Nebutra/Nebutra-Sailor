@@ -229,8 +229,7 @@ function SplitButtonRoot({
           <Button
             aria-label={menuButtonLabel}
             className={cn(
-              "w-[var(--split-button-trigger-width)] rounded-s-none px-0 focus-visible:relative focus-visible:z-10",
-              "transition-[background-color,border-color,color] duration-[var(--split-button-duration)] ease-[var(--split-button-easing)]",
+              "group w-[var(--split-button-trigger-width)] rounded-s-none px-0 focus-visible:relative focus-visible:z-10",
               type === "default"
                 ? "border-s border-primary-foreground/20"
                 : "border-s border-border/80",
@@ -240,7 +239,10 @@ function SplitButtonRoot({
             type="button"
             variant={type}
           >
-            <ChevronDown aria-hidden="true" className="size-3.5 opacity-80" />
+            <ChevronDown
+              aria-hidden="true"
+              className="size-3.5 opacity-80 transition-[opacity,transform,rotate] duration-flow ease-out group-data-[popup-open]:rotate-180 group-data-[popup-open]:opacity-100 motion-reduce:transition-none"
+            />
           </Button>
         </DropdownMenuTrigger>
       </div>

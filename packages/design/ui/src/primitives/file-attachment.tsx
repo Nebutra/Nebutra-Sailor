@@ -146,7 +146,7 @@ export function FileAttachment({
   return (
     <div
       className={cn(
-        "group relative rounded-[var(--radius-md)] bg-muted",
+        "group relative rounded-[var(--radius-md)] bg-muted starting:scale-95 starting:opacity-0 transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none",
         canShowImageOnly
           ? "flex size-10 items-center justify-center"
           : "flex min-w-[120px] max-w-[200px] items-center gap-2 py-1 ps-1 pe-2",
@@ -190,9 +190,9 @@ export function FileAttachment({
           className={cn(
             "absolute -end-1.5 -top-1.5 z-10 flex size-4 items-center justify-center",
             "rounded-full border border-border bg-background text-muted-foreground",
-            "opacity-0 transition-opacity duration-micro ease-out",
+            "opacity-0 transition-[background-color,border-color,box-shadow,color,opacity,transform,scale] duration-micro ease-out",
             "group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100",
-            "hover:text-foreground active:scale-[0.97]",
+            "hover:bg-accent hover:text-foreground active:scale-90 motion-reduce:active:scale-100 motion-reduce:transition-none",
           )}
         >
           <X className="size-3" aria-hidden="true" />

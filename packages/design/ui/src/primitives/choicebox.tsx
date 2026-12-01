@@ -82,8 +82,7 @@ export const choiceboxItemVariants = cva(
   [
     "relative flex flex-1 flex-col gap-1 rounded-[var(--radius-lg)] border p-4",
     "cursor-pointer select-none",
-    "transition-colors duration-micro ease-out",
-    "focus-visible:outline-none",
+    "transition-[background-color,border-color,box-shadow,color,transform,scale] duration-micro ease-out active:scale-[0.99] aria-disabled:active:scale-100 motion-reduce:active:scale-100 motion-reduce:transition-none",
   ].join(" "),
   {
     variants: {
@@ -184,33 +183,42 @@ function ChoiceboxItem({
         <span
           aria-hidden="true"
           className={cn(
-            "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border transition-colors duration-micro ease-out motion-reduce:transition-none",
+            "mt-0.5 flex size-4 shrink-0 items-center justify-center border transition-[background-color,border-color,color] duration-micro ease-out motion-reduce:transition-none",
             isRadio ? "rounded-full" : "rounded-[var(--radius-sm)]",
             isSelected
               ? "border-primary bg-primary text-primary-foreground"
-              : "border-muted-foreground/30",
+              : "border-[var(--control-border)] bg-background text-transparent",
           )}
         >
-          {isSelected &&
-            (isRadio ? (
-              <span className="h-1.5 w-1.5 rounded-full bg-current" />
-            ) : (
-              <svg
-                aria-hidden="true"
-                className="h-2.5 w-2.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={3}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            ))}
+          {isRadio ? (
+            <span
+              className={cn(
+                "size-1.5 rounded-full bg-current transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none",
+                isSelected ? "scale-100 opacity-100" : "scale-75 opacity-0",
+              )}
+            />
+          ) : (
+            <svg
+              aria-hidden="true"
+              className={cn(
+                "size-2.5 transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none",
+                isSelected ? "scale-100 opacity-100" : "scale-75 opacity-0",
+              )}
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={3}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          )}
         </span>
       </div>
       {/* Custom content — visible when selected */}
       {children && isSelected && (
-        <div className="mt-2 border-t border-border/50 pt-2">{children}</div>
+        <div className="mt-2 border-t border-border/50 pt-2 animate-[fade-in_var(--motion-duration-flow)_var(--motion-ease-out)] motion-reduce:animate-none">
+          {children}
+        </div>
       )}
     </>
   );

@@ -80,6 +80,43 @@ function CopiedAnnouncement({
   );
 }
 
+function CopyStatusIcon({
+  status,
+  IdleIcon,
+  className,
+}: {
+  status: CopyStatus;
+  IdleIcon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  className?: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "inline-grid place-items-center [&_svg]:col-start-1 [&_svg]:row-start-1 [&_svg]:transition-[opacity,transform,scale] [&_svg]:duration-micro [&_svg]:ease-out motion-reduce:[&_svg]:transition-none",
+        className,
+      )}
+    >
+      <IdleIcon
+        aria-hidden={true}
+        className={status === "idle" ? "scale-100 opacity-100" : "scale-75 opacity-0"}
+      />
+      <Check
+        aria-hidden={true}
+        className={
+          status === "copied" ? cn("scale-100 opacity-100", COPIED_TINT) : "scale-75 opacity-0"
+        }
+      />
+      <Warning
+        aria-hidden={true}
+        className={
+          status === "failed" ? cn("scale-100 opacity-100", FAILED_TINT) : "scale-75 opacity-0"
+        }
+      />
+    </span>
+  );
+}
+
 // ============================================================================
 // Types
 // ============================================================================
@@ -175,7 +212,7 @@ export function CopyButton({
   const size = sizeProp ?? (label ? "default" : "icon");
   // Single clipboard implementation for the whole file — the hook owns the
   // timeout, the toast, and the failure path.
-  const { copied, failed, status, copy } = useCopyToClipboard({
+  const { copied, status, copy } = useCopyToClipboard({
     successMessage,
     errorMessage,
     showToast,
@@ -201,13 +238,7 @@ export function CopyButton({
   // wins the merge and deletes the confirmation — two of the seven call sites
   // migrated here do pass one. A class on the svg beats a colour inherited from
   // the parent, so this holds regardless of what the consumer sets.
-  const icon = copied ? (
-    <Check className={COPIED_TINT} />
-  ) : failed ? (
-    <Warning className={FAILED_TINT} />
-  ) : (
-    <IconComponent />
-  );
+  const icon = <CopyStatusIcon status={status} IdleIcon={IconComponent} />;
   const iconSlot = iconPosition === "trailing" ? { suffix: icon } : { prefix: icon };
 
   const button = (
@@ -390,7 +421,7 @@ export function CopyMenuItem({
   className,
   ...props
 }: CopyMenuItemProps) {
-  const { copied, failed, status, copy } = useCopyToClipboard({
+  const { status, copy } = useCopyToClipboard({
     successMessage,
     errorMessage,
     showToast,
@@ -409,13 +440,11 @@ export function CopyMenuItem({
       {...props}
     >
       <span className="flex-1">{children}</span>
-      {copied ? (
-        <Check aria-hidden="true" className={cn("size-4", COPIED_TINT)} />
-      ) : failed ? (
-        <Warning aria-hidden="true" className={cn("size-4", FAILED_TINT)} />
-      ) : (
-        <Copy aria-hidden="true" className="size-4 text-muted-foreground" />
-      )}
+      <CopyStatusIcon
+        status={status}
+        IdleIcon={Copy}
+        className="[&_svg]:size-4 [&>svg:first-child]:text-muted-foreground"
+      />
       <CopiedAnnouncement status={status} message={successMessage} errorMessage={errorMessage} />
     </DropdownMenuItem>
   );

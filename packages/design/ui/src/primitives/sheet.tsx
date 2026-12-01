@@ -278,9 +278,9 @@ const SheetContent = ({
             aria-label={closeLabel}
             className={cn(
               "absolute end-[var(--sheet-close-offset)] top-[var(--sheet-close-offset)] inline-flex size-[var(--sheet-close-size)] items-center justify-center rounded-[var(--sheet-close-radius)] text-muted-foreground",
-              "transition-[background-color,color,box-shadow] duration-[var(--motion-duration-micro)] ease-[var(--ease-out)] hover:bg-muted hover:text-foreground",
+              "transition-[background-color,color,box-shadow,transform,scale] duration-micro ease-out hover:bg-muted hover:text-foreground active:scale-[0.97]",
               overlayClassNames.focusRing,
-              "disabled:pointer-events-none motion-reduce:transition-none",
+              "disabled:pointer-events-none motion-reduce:transition-none motion-reduce:active:scale-100",
             )}
           >
             <XIcon aria-hidden="true" className="size-[var(--sheet-close-icon-size)]" />

@@ -136,7 +136,7 @@ const InputOTPSlot = ({
     <div
       ref={ref}
       className={cn(
-        "relative flex h-10 w-10 items-center justify-center border-y border-e border-input text-sm transition-[background-color,border-color,box-shadow,color,opacity,transform] first:rounded-s-md first:border-s last:rounded-e-md",
+        "relative flex size-10 items-center justify-center border-y border-e border-input text-sm tabular-nums transition-[border-color,box-shadow,background-color,transform,scale] duration-micro ease-out motion-reduce:transition-none first:rounded-s-md first:border-s last:rounded-e-md",
         isActive && "z-10 ring-2 ring-ring ring-offset-background",
         error && "border-destructive",
         error && isActive && "ring-destructive",
@@ -145,10 +145,14 @@ const InputOTPSlot = ({
       data-invalid={error ? "true" : undefined}
       {...props}
     >
-      {char}
+      {char ? (
+        <span className="inline-block starting:scale-90 starting:opacity-0 transition-[opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none">
+          {char}
+        </span>
+      ) : null}
       {hasFakeCaret && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-4 w-px animate-caret-blink bg-foreground duration-1000" />
+          <div className="h-4 w-px animate-caret-blink bg-foreground motion-reduce:animate-pulse" />
         </div>
       )}
     </div>

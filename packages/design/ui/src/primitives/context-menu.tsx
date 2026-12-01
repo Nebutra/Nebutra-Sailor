@@ -496,12 +496,19 @@ export const ContextMenuSubTrigger = ({
   <BaseContextMenu.SubmenuTrigger
     ref={ref}
     onClick={onSelect}
-    className={cn(overlayPrimitiveClassNames.contextMenuItem, className)}
+    className={cn("group", overlayPrimitiveClassNames.contextMenuItem, className)}
     {...props}
   >
     <ContextMenuItemContent
       prefix={prefix}
-      suffix={suffix ?? <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180" />}
+      suffix={
+        suffix ?? (
+          <ChevronRight
+            aria-hidden="true"
+            className="size-4 transition-[transform,translate] duration-micro ease-out group-data-[highlighted]:translate-x-0.5 rtl:group-data-[highlighted]:-translate-x-0.5 group-data-[popup-open]:translate-x-0.5 rtl:group-data-[popup-open]:-translate-x-0.5 rtl:rotate-180 motion-reduce:transition-none motion-reduce:group-data-[highlighted]:translate-x-0 motion-reduce:group-data-[popup-open]:translate-x-0"
+          />
+        )
+      }
     >
       {children}
     </ContextMenuItemContent>

@@ -491,7 +491,7 @@ const MultipleSelector = ({
     >
       <div
         className={cn(
-          "relative min-h-[38px] rounded-[var(--radius-lg)] border border-input text-sm transition-shadow has-[:focus-visible]:border-ring has-[:focus-visible]:outline-none has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/20 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
+          "relative min-h-[38px] rounded-[var(--radius-lg)] border border-input text-sm transition-[border-color,box-shadow] duration-micro ease-out motion-reduce:transition-none has-[:focus-visible]:border-ring has-[:focus-visible]:outline-none has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/20 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
           {
             "p-1": selected.length !== 0,
             "cursor-text": !disabled && selected.length !== 0,
@@ -510,7 +510,7 @@ const MultipleSelector = ({
             <div
               key={option.value}
               className={cn(
-                "animate-fadeIn relative inline-flex h-7 cursor-default items-center rounded-[var(--radius-md)] border border-solid bg-background pe-7 ps-2 ps-2 text-xs font-medium text-secondary-foreground transition-[background-color,border-color,box-shadow,color,opacity,transform] hover:bg-background disabled:cursor-not-allowed disabled:opacity-50 data-[fixed]:pe-2",
+                "starting:scale-95 starting:opacity-0 relative inline-flex h-7 cursor-default items-center rounded-[var(--radius-md)] border border-solid bg-background pe-7 ps-2 text-xs font-medium text-secondary-foreground transition-[background-color,border-color,box-shadow,color,opacity,transform,scale] duration-micro ease-out motion-reduce:transition-none hover:bg-background disabled:cursor-not-allowed disabled:opacity-50 data-[fixed]:pe-2",
                 badgeClassName,
               )}
               data-fixed={option.fixed}
@@ -520,7 +520,7 @@ const MultipleSelector = ({
               {!option.fixed && (
                 <button
                   type="button"
-                  className="absolute -inset-y-px -end-px flex size-7 items-center justify-center rounded-e-lg border border-transparent p-0 text-muted-foreground/80 outline-0 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring/70"
+                  className="absolute -inset-y-px -end-px flex size-7 items-center justify-center rounded-e-lg border border-transparent p-0 text-muted-foreground/80 transition-[background-color,color,transform,scale] duration-micro ease-out hover:bg-accent hover:text-foreground active:scale-90 motion-reduce:active:scale-100 motion-reduce:transition-none"
                   onKeyDown={(e) => {
                     if (e.key === "Enter") handleUnselect(option);
                   }}
@@ -573,7 +573,7 @@ const MultipleSelector = ({
               onChange?.(selected.filter((s) => s.fixed));
             }}
             className={cn(
-              "absolute end-0 top-0 flex size-9 items-center justify-center rounded-[var(--radius-lg)] border border-transparent text-muted-foreground/80 transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring/70",
+              "absolute end-0 top-0 flex size-9 items-center justify-center rounded-[var(--radius-lg)] border border-transparent text-muted-foreground/80 transition-[background-color,color,transform,scale] duration-micro ease-out hover:bg-accent hover:text-foreground active:scale-90 motion-reduce:active:scale-100 motion-reduce:transition-none",
               (hideClearAllButton ||
                 disabled ||
                 selected.length < 1 ||
@@ -589,8 +589,7 @@ const MultipleSelector = ({
       <div className="relative">
         <div
           className={cn(
-            "absolute top-2 z-10 w-full overflow-hidden rounded-[var(--radius-lg)] border border-input",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+            "absolute top-2 z-10 w-full origin-top overflow-hidden rounded-[var(--radius-lg)] border border-input starting:scale-95 starting:opacity-0 transition-[opacity,transform,scale] duration-flow ease-out motion-reduce:transition-none",
             !open && "hidden",
           )}
           data-state={open ? "open" : "closed"}

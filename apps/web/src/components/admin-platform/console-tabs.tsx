@@ -58,7 +58,7 @@ export function ConsoleTabs({ tabs }: { tabs: ConsoleTab[] }) {
                 </>
               );
               const className = cn(
-                "relative flex h-10 items-center px-3 font-medium text-sm leading-5 transition-[color,transform] duration-micro ease-out",
+                "relative flex h-10 items-center px-3 font-medium text-sm leading-5 transition-[color,transform,scale] duration-micro ease-out",
                 active ? "text-foreground" : "text-muted-foreground",
                 tab.disabled
                   ? "cursor-default opacity-60"

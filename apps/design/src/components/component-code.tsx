@@ -46,7 +46,7 @@ const LABEL = "font-medium text-muted-foreground text-xs";
  * the 0.97 press would snap; restating the list with `transform` keeps it eased.
  */
 const PRESS =
-  "transition-[background-color,border-color,box-shadow,color,transform] active:scale-[0.97] motion-reduce:transform-none motion-reduce:active:scale-100";
+  "transition-[background-color,border-color,box-shadow,color,outline-color,transform,scale] duration-micro ease-out active:scale-[0.97] motion-reduce:transform-none motion-reduce:active:scale-100 motion-reduce:transition-none";
 
 export function CodeBlock({
   code,

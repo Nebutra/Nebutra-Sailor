@@ -134,6 +134,7 @@ const MenubarSubTrigger = ({
   <BaseMenu.SubmenuTrigger
     ref={ref}
     className={cn(
+      "group",
       overlayPrimitiveClassNames.menubarSubTrigger,
       OPEN_STATE_CLASSNAME,
       inset && "ps-8",
@@ -142,7 +143,10 @@ const MenubarSubTrigger = ({
     {...props}
   >
     {children}
-    <ChevronRight aria-hidden="true" className="ms-auto h-4 w-4 rtl:rotate-180" />
+    <ChevronRight
+      aria-hidden="true"
+      className="ms-auto h-4 w-4 text-muted-foreground transition-[transform,translate] duration-micro ease-out group-data-[highlighted]:translate-x-0.5 rtl:group-data-[highlighted]:-translate-x-0.5 group-data-[popup-open]:translate-x-0.5 rtl:group-data-[popup-open]:-translate-x-0.5 rtl:rotate-180 motion-reduce:transition-none motion-reduce:group-data-[highlighted]:translate-x-0 motion-reduce:group-data-[popup-open]:translate-x-0"
+    />
   </BaseMenu.SubmenuTrigger>
 );
 MenubarSubTrigger.displayName = "MenubarSubTrigger";
@@ -282,11 +286,9 @@ const MenubarCheckboxItem = ({
     className={cn(overlayPrimitiveClassNames.menuCheckboxItem, className)}
     {...props}
   >
-    <span className="absolute start-2 flex h-3.5 w-3.5 items-center justify-center">
-      <BaseMenu.CheckboxItemIndicator>
-        <Check aria-hidden="true" className="h-4 w-4" />
-      </BaseMenu.CheckboxItemIndicator>
-    </span>
+    <BaseMenu.CheckboxItemIndicator className={overlayPrimitiveClassNames.menuIndicator}>
+      <Check aria-hidden="true" className="h-4 w-4" />
+    </BaseMenu.CheckboxItemIndicator>
     {children}
   </BaseMenu.CheckboxItem>
 );
@@ -309,11 +311,9 @@ const MenubarRadioItem = ({
     className={cn(overlayPrimitiveClassNames.menuCheckboxItem, className)}
     {...props}
   >
-    <span className="absolute start-2 flex h-3.5 w-3.5 items-center justify-center">
-      <BaseMenu.RadioItemIndicator>
-        <Circle aria-hidden="true" className="h-2 w-2 fill-current" />
-      </BaseMenu.RadioItemIndicator>
-    </span>
+    <BaseMenu.RadioItemIndicator className={overlayPrimitiveClassNames.menuIndicator}>
+      <Circle aria-hidden="true" className="h-2 w-2 fill-current" />
+    </BaseMenu.RadioItemIndicator>
     {children}
   </BaseMenu.RadioItem>
 );

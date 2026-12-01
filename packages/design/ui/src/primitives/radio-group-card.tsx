@@ -1,7 +1,5 @@
 "use client";
 
-"use client";
-
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import type * as React from "react";
@@ -51,7 +49,7 @@ const RadioGroupCardItem = ({
         // page (WCAG 1.4.11, 3:1). Selection swaps it for primary and adds a 1px ring (a
         // 2px edge, drawn only when chosen) plus a faint primary wash.
         "relative flex flex-col items-center justify-center rounded-[var(--radius-card,var(--radius-lg))] border border-[var(--control-border)] bg-popover p-4",
-        "transition-[background-color,border-color,box-shadow,color] duration-micro ease-out motion-reduce:transition-none",
+        "transition-[background-color,border-color,box-shadow,color,transform,scale] duration-micro ease-out active:scale-[0.99] data-[disabled]:active:scale-100 motion-reduce:active:scale-100 motion-reduce:transition-none",
         "hover:bg-accent hover:text-accent-foreground",
         "data-[checked]:border-primary data-[checked]:bg-primary/5 data-[checked]:ring-1 data-[checked]:ring-primary",
         // Base UI marks a disabled card (or a card in a disabled group) with data-disabled.

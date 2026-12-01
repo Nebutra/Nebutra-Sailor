@@ -145,11 +145,10 @@ export const ShowMore = ({
           className={cn(
             "inline-flex items-center justify-center gap-1 whitespace-nowrap border border-border bg-background text-foreground font-medium text-sm",
             "h-[var(--show-more-trigger-height)] rounded-[var(--show-more-radius)] px-[var(--show-more-trigger-padding-x)]",
-            "transition-[background-color,border-color,color] duration-[var(--show-more-duration)] ease-[var(--show-more-easing)]",
-            "hover:border-border hover:bg-muted",
-            "focus-visible:outline-none",
+            "transition-[background-color,border-color,box-shadow,color,transform,scale] duration-[var(--show-more-duration)] ease-[var(--show-more-easing)]",
+            "hover:border-[var(--edge-medium)] hover:bg-muted active:scale-[0.97]",
             "disabled:pointer-events-none disabled:opacity-50",
-            "motion-reduce:transition-none",
+            "motion-reduce:active:scale-100 motion-reduce:transition-none",
             buttonClassName,
           )}
           onClick={() => callExpandedChange(actionProps, !expanded)}
@@ -158,7 +157,7 @@ export const ShowMore = ({
           <ChevronDown
             aria-hidden="true"
             className={cn(
-              "size-[var(--show-more-icon-size)] transition-transform duration-[var(--show-more-duration)] ease-[var(--show-more-easing)] motion-reduce:transition-none",
+              "size-[var(--show-more-icon-size)] text-muted-foreground transition-[color,transform,rotate] duration-flow ease-out motion-reduce:transition-none",
               expanded && "rotate-180",
             )}
           />

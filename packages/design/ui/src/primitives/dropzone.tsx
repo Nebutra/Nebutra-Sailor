@@ -263,11 +263,11 @@ export function Dropzone({
         className={cn(
           "group relative flex w-full cursor-pointer items-center rounded-[var(--radius-lg)]",
           "border border-dashed border-input bg-background text-sm text-muted-foreground",
-          "transition-[background-color,border-color,box-shadow] duration-micro ease-out",
-          "hover:border-ring/60 hover:bg-accent/40",
+          "transition-[background-color,border-color,box-shadow,transform,scale] duration-flow ease-out motion-reduce:transition-none",
+          "hover:border-ring/60 hover:bg-accent/40 active:scale-[0.995] data-[disabled]:active:scale-100 motion-reduce:active:scale-100",
           // The hidden input owns focus; the surface draws the ring for it.
           "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/30",
-          "data-[dragging]:border-ring data-[dragging]:bg-accent/60",
+          "data-[dragging]:scale-[1.005] data-[dragging]:border-ring data-[dragging]:bg-accent/60 motion-reduce:data-[dragging]:scale-100",
           "data-[drag-reject]:border-destructive/60 data-[drag-reject]:bg-destructive/5",
           "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:hover:bg-background",
           size === "md"
@@ -330,7 +330,7 @@ export function Dropzone({
             <CloudUpload
               aria-hidden="true"
               className={cn(
-                "shrink-0 text-muted-foreground transition-colors group-hover:text-foreground",
+                "shrink-0 text-muted-foreground transition-[color,transform,translate] duration-flow ease-out group-hover:text-foreground group-data-[dragging]:-translate-y-0.5 group-data-[dragging]:text-primary group-data-[drag-reject]:text-destructive-strong motion-reduce:transition-none motion-reduce:group-data-[dragging]:translate-y-0",
                 size === "md" ? "size-6" : "size-4",
               )}
             />
@@ -351,7 +351,12 @@ export function Dropzone({
       <p
         id={statusId}
         aria-live="polite"
-        className={cn("text-xs", shownError ? "font-medium text-destructive-strong" : "sr-only")}
+        className={cn(
+          "text-xs",
+          shownError
+            ? "font-medium text-destructive-strong starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none"
+            : "sr-only",
+        )}
       >
         {shownError ?? status?.text ?? ""}
       </p>

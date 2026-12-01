@@ -103,9 +103,8 @@ export const nebutraCyan = {
 /**
  * Brand Gradient - 品牌丝绸琉璃弥散渐变
  *
- * 首尾锁死云毓蓝 (#0033FE) 与云毓青 (#0BF1C3) 历史商标锚点，中段 72% 经温润冰川丝绸色带
- * (#2B7EF5 → #33ACEA → #2BD0DA) 平滑过渡，并叠加斜向冷白折光天窗与深海蓝宝石锚定层，
- * 消除传统高饱和线性渐变的荧光刺眼与断层感。
+ * 首尾锁死云毓蓝与云毓青历史商标锚点，中段 72% 经温润冰川丝绸色带平滑过渡，
+ * 并叠加斜向冷白折光天窗与深海蓝宝石锚定层，消除传统高饱和线性渐变的荧光刺眼与断层感。
  */
 export const brandGradient = {
   /** Primary Silk-Refraction diffuse gradient (135°) - VI 标准弥散渐变 */
@@ -140,13 +139,12 @@ export const brandGradient = {
     usage: "局部柔光光晕、焦点氛围",
   },
 
-  /** Dark-mode signature accent gradient (5%–10% local highlight on #0B0C0D obsidian surfaces) */
+  /** Dark-mode signature accent gradient (5%–10% local highlight on obsidian surfaces) */
   signature: {
     css: "linear-gradient(120deg, #4A82FF 0%, #33B6F2 50%, #2EE6CE 100%)",
     angle: 120,
     stops: stopsOf("linear-gradient(120deg, #4A82FF 0%, #33B6F2 50%, #2EE6CE 100%)"),
-    usage:
-      "暗色模式 (#0B0C0D) 标题点睛词 (.signature) 与 1px–2.5px 进度细线（严禁铺满暗色卡片背景）",
+    usage: `暗色模式 (${colors.neutral[950]}) 标题点睛词 (.signature) 与 1px–2.5px 进度细线（严禁铺满暗色卡片背景）`,
   },
 } as const;
 
@@ -175,6 +173,11 @@ export const neutralColors = {
  *
  * 为了使品牌标准色彩在未来的传播中更加科学有效，设置标准色和辅助色的使用规范。
  */
+const glacierSilkRibbon = brandGradient.primary.stops
+  .slice(1, -1)
+  .map((stop) => stop.color)
+  .join(" → ");
+
 export const colorProhibitedUses = [
   {
     id: "high-saturation-overlay",
@@ -191,21 +194,20 @@ export const colorProhibitedUses = [
   {
     id: "muddy-darkened-cyan-surface",
     name: "暗色模式压暗青绿铺底",
-    description:
-      "严禁压暗云毓青或叠加半透明青绿雾面作为暗色背景（低明度青色在 sRGB 下彩度坍塌发脏）；暗色表面须保持 #0B0C0D 纯黑曜石无彩色底，仅用 5%–10% 明亮品牌渐变做局部点睛",
-    example: "暗色卡片保持 #0B0C0D 纯净底色，点睛渐变仅用于关键词或细线",
+    description: `严禁压暗云毓青或叠加半透明青绿雾面作为暗色背景（低明度青色在 sRGB 下彩度坍塌发脏）；暗色表面须保持 ${colors.neutral[950]} 纯黑曜石无彩色底，仅用 5%–10% 明亮品牌渐变做局部点睛`,
+    example: `暗色卡片保持 ${colors.neutral[950]} 纯净底色，点睛渐变仅用于关键词或细线`,
   },
   {
     id: "modify-brand-colors",
     name: "修改品牌标准色",
-    description: "禁止篡改云毓蓝 (#0033FE) 与云毓青 (#0BF1C3) 双端标准锚点色值",
+    description: `禁止篡改云毓蓝 (${colors.primary[500]}) 与云毓青 (${colors.accent[500]}) 双端标准锚点色值`,
     example: "不要将云毓蓝调成紫色或偏离标准色相走廊",
   },
   {
     id: "non-brand-gradient",
     name: "非品牌渐变或双色硬拉",
     description: "禁止脱离冰川丝绸中段缓冲直接做生硬双色直拉或混入非品牌杂色",
-    example: "不要跳过 #2B7EF5 → #33ACEA → #2BD0DA 缓冲色带直接两色硬拉",
+    example: `不要跳过 ${glacierSilkRibbon} 缓冲色带直接两色硬拉`,
   },
 ] as const;
 
@@ -216,19 +218,19 @@ export const allowedColorCombinations = [
   {
     name: "品牌弥散渐变 + 大号标题反白（限蓝端落字）",
     background: brandGradient.primary.css,
-    foreground: "#FFFFFF",
+    foreground: neutralColors.white.hex,
     contrast: "Decorative · 蓝端 ≥ 4.5:1（青端禁排白小字）",
   },
   {
     name: "纯白背景 + 云毓蓝文字",
-    background: "#FFFFFF",
-    foreground: "#0033FE",
+    background: neutralColors.white.hex,
+    foreground: colors.primary[500],
     contrast: "AAA · 7.23:1",
   },
   {
     name: "云毓蓝背景 + 纯白文字",
-    background: "#0033FE",
-    foreground: "#FFFFFF",
+    background: colors.primary[500],
+    foreground: neutralColors.white.hex,
     contrast: "AAA · 7.23:1",
   },
   {
@@ -246,7 +248,7 @@ export const allowedColorCombinations = [
   {
     name: "黑曜石暗底 + 云毓青强调",
     background: colors.neutral[950],
-    foreground: "#0BF1C3",
+    foreground: colors.accent[500],
     contrast: "AAA · 13.41:1",
   },
 ] as const;

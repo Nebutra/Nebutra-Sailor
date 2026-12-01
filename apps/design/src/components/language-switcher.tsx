@@ -86,7 +86,7 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
           className={cn(
             // A crumb, not a field: no border, no fill at rest, the tint on
             // hover and while open is the only thing that says "press me".
-            "-mx-1.5 inline-flex h-8 min-w-0 items-center gap-2 rounded-[var(--radius-md)] px-1.5 text-start transition-colors duration-micro ease-out hover:bg-muted data-[state=open]:bg-muted",
+            "group -mx-1.5 inline-flex h-8 min-w-0 items-center gap-2 rounded-[var(--radius-md)] px-1.5 text-start transition-[background-color,color,transform,scale] duration-micro ease-out hover:bg-muted active:scale-[0.97] data-[popup-open]:bg-muted motion-reduce:transition-none motion-reduce:active:scale-100",
             className,
           )}
           data-language-trigger
@@ -94,7 +94,10 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
         >
           <PaletteDots id={current.id} mode={mode} />
           <span className="truncate font-medium text-foreground text-sm">{current.shortName}</span>
-          <ChevronDown aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+          <ChevronDown
+            aria-hidden
+            className="size-3.5 shrink-0 text-muted-foreground transition-[transform,rotate] duration-flow ease-out group-data-[popup-open]:rotate-180 motion-reduce:transition-none"
+          />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-[min(19rem,calc(100vw-2rem))]" sideOffset={8}>

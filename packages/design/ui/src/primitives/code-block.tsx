@@ -4,6 +4,7 @@ import { Check, ChevronDown, Copy, File, FileText as FileCode, FileText } from "
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { motion, useReducedMotion } from "../shared/animation/motion";
+import { easings, motionDurations } from "../tokens/motion";
 import { cn } from "../utils";
 import {
   CodeBlockLanguageIcon,
@@ -660,7 +661,7 @@ export function CodeBlock(props: CodeBlockProps) {
                   type="button"
                   onClick={() => setActiveTitle(title)}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-[var(--radius-md)] px-3 py-1.5 text-sm font-medium transition-colors",
+                    "inline-flex items-center gap-2 rounded-[var(--radius-md)] px-3 py-1.5 text-sm font-medium transition-[background-color,color,transform,scale] duration-micro ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
                     title === activeTitle
                       ? "bg-secondary text-secondary-foreground"
                       : "hover:bg-accent hover:text-accent-foreground",
@@ -701,7 +702,7 @@ export function CodeBlock(props: CodeBlockProps) {
                       selectedControlledLabel ?? controlledSwitcher.value
                     }`}
                     aria-haspopup="menu"
-                    className="inline-flex items-center gap-1 rounded-[var(--radius-md)] px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                    className="group inline-flex items-center gap-1 rounded-[var(--radius-md)] px-2 py-1 text-xs font-medium text-muted-foreground transition-[background-color,color,transform,scale] duration-micro ease-out hover:bg-accent hover:text-accent-foreground active:scale-[0.97] data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground motion-reduce:transition-none motion-reduce:active:scale-100"
                   >
                     <CodeBlockLanguageIcon
                       className="size-3.5"
@@ -710,7 +711,7 @@ export function CodeBlock(props: CodeBlockProps) {
                       language={controlledSwitcher.value}
                     />
                     <span>{selectedControlledLabel ?? controlledSwitcher.value}</span>
-                    <ChevronDown className="h-3 w-3" />
+                    <ChevronDown className="h-3 w-3 transition-[transform,rotate] duration-flow ease-out group-data-[popup-open]:rotate-180 motion-reduce:transition-none" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="max-h-60 overflow-y-auto">
@@ -748,7 +749,7 @@ export function CodeBlock(props: CodeBlockProps) {
                     type="button"
                     aria-label={`Switch language, current: ${effectiveLanguage}`}
                     aria-haspopup="menu"
-                    className="inline-flex items-center gap-1 rounded-[var(--radius-md)] px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                    className="group inline-flex items-center gap-1 rounded-[var(--radius-md)] px-2 py-1 text-xs font-medium text-muted-foreground transition-[background-color,color,transform,scale] duration-micro ease-out hover:bg-accent hover:text-accent-foreground active:scale-[0.97] data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground motion-reduce:transition-none motion-reduce:active:scale-100"
                   >
                     <CodeBlockLanguageIcon
                       className="size-3.5"
@@ -756,7 +757,7 @@ export function CodeBlock(props: CodeBlockProps) {
                       language={effectiveLanguage}
                     />
                     <span>{effectiveLanguage}</span>
-                    <ChevronDown className="h-3 w-3" />
+                    <ChevronDown className="h-3 w-3 transition-[transform,rotate] duration-flow ease-out group-data-[popup-open]:rotate-180 motion-reduce:transition-none" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="max-h-60 overflow-y-auto">
@@ -785,7 +786,7 @@ export function CodeBlock(props: CodeBlockProps) {
             <button
               type="button"
               onClick={() => copyToClipboard(code)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] hover:bg-accent hover:text-accent-foreground"
+              className="group inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] transition-[background-color,color,transform,scale] duration-micro ease-out hover:bg-accent hover:text-accent-foreground active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100"
               aria-label={copyLabel}
             >
               {copied ? (
@@ -793,7 +794,11 @@ export function CodeBlock(props: CodeBlockProps) {
                   initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
                   animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
                   exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: motionDurations.flow / 1000, ease: easings.easeOut }
+                  }
                 >
                   <Check className="h-4 w-4" />
                 </motion.div>
