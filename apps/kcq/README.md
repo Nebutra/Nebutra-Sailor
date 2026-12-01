@@ -57,7 +57,7 @@ failures offer the canonical controller's reload action.
 The account menu and empty state open compact research guidance. This reuses the
 Agent's existing editable prompt templates and read-only control; no AI request
 is sent by selecting a market, opening help or choosing a template. Managed AI
-still requires sign-in and available wallet balance.
+requires sign-in.
 
 Feedback opens a GitHub Issue draft for the user to review and submit. No report
 is submitted automatically. Optional diagnostics show only the pinned chart

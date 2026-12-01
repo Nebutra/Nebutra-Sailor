@@ -7,9 +7,9 @@ canonical chart's interactions and density. Do not clone its toolbar or query
 its DOM to inject controls.
 
 The account menu uses Nebutra's public canonical Avatar and DropdownMenu.
-One trigger reveals identity, workspace membership and account actions.
-Keep the active workspace name short with truncation. On narrow viewports,
-keep the avatar trigger and omit its label; chart controls scroll independently.
+One compact 28px circular trigger in the 52×40px top-left corner cell aligns
+with the left drawing rail and reveals identity, workspace membership and
+account actions; chart controls scroll independently.
 Keyboard navigation, Escape dismissal and focus return belong to the shared
 primitive. Navigation is a small React island with an explicit Vue lifecycle;
 authentication and chart lifecycle stay in their respective adapters.
@@ -18,8 +18,9 @@ KCQ owns the palette. Consume the chart's resolved `--klc-color-ui-*` variables
 on body, including light, dark and custom presets. Map shared component colour
 semantics to these tokens in styles.css. Never override chart colours with a
 second neutral palette. Geist is bundled locally with the shared CJK fallbacks.
-Use 13px navigation, 14px menu identity and 16px empty-state guidance. Controls
-are 30px, avatars 24px and action icons 16px. Use semantic radius tokens.
+Use 13px navigation, 13px–14px menu identity and 16px empty-state guidance.
+Controls are 30px, corner avatars 28px and action icons 15px–16px. Use semantic
+radius tokens.
 
 No large KCQ wordmark, decorative captions, status strip, onboarding cards or
 marketing gradients. Empty state is one instruction; errors show actionable

@@ -30,7 +30,3 @@ KCQ requires sign-in, and the Agent's default model goes through Nebutra Router.
 Host client: `src/managed-ai.ts` (`createManagedAiClient`, `managedAiFetch`, `MANAGED_AI_BASE_PATH`).
 
 The managed Provider is injected by the scoped SharedWorker in `src/workbench-agent.worker.ts`. Its placeholder credential is stripped by `managedAiFetch`. The gateway authenticates the session cookie and authorizes the workspace from `X-KCQ-Workspace`. The managed profile is read-only and remains separate from persisted user-owned profiles.
-
-### Wallet in the shell
-
-`src/wallet.ts` holds the decoded wallet and the only top-up path: `topUpUrl()` builds the link to the shared checkout (`app.nebutra.com/checkout?offer=kcq_topup`, returning to this app) with `@nebutra/billing/links`. The toolbar chip (`wallet-chip.tsx`, mounted in the account navigation) shows the active workspace's balance, the latest calls and top-up entries; staff see "内部使用 · 不计费". `managedAiFetch(fetch, workspace, { onInsufficientBalance })` reports a 402 to `use-workbench.ts`, which shows the insufficient-balance notice (top-up action) above the chart and re-reads the balance. The Agent client and the chip use the same workspace, so what is shown is what is spent. The balance is read on load, on window focus and when the chip opens; checkout returns to the app, which reloads it.

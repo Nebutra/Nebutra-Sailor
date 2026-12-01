@@ -26,11 +26,8 @@ if (
 }
 const [scope, workspace]: [string, string] = [identity[0], identity[1]];
 configureBrowserPersistenceScope(scope);
-const channel = new BroadcastChannel(scope);
 const send = globalThis.fetch.bind(globalThis);
-const managed = managedAiFetch(send, workspace, {
-  onInsufficientBalance: () => channel.postMessage("insufficient-balance"),
-});
+const managed = managedAiFetch(send, workspace);
 const baseUrl = self.location.origin + MANAGED_AI_BASE_PATH;
 
 startBrowserAgentHost({

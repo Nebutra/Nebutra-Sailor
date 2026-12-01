@@ -11,12 +11,10 @@ import {
 import { computed, onBeforeUnmount, onMounted, shallowRef } from "vue";
 import { createActivationAnalytics } from "./activation";
 import { APP_PATH } from "./main-route";
-import { createManagedAiClient } from "./managed-ai";
 import type { MarketConnections } from "./market-connections";
 import { initialChartThemeSetting } from "./profile-theme";
 import { createQuickStart, MARKET_SHORTCUTS } from "./quick-start";
-import type { WalletState } from "./wallet";
-import { configureWorkbenchAgent, watchManagedBalance } from "./workbench-agent";
+import { configureWorkbenchAgent } from "./workbench-agent";
 import type { HelpSection } from "./workbench-support";
 
 export interface WorkbenchProps {
@@ -95,34 +93,8 @@ export function useWorkbench(props: WorkbenchProps) {
     }
   }
   let unsubscribeData: (() => void)[] = [];
-  // The workspace named here is the one whose KCQ wallet pays for Agent calls and the one
-  // the balance chip reads, so what is shown is always what is spent.
   const workspace = props.context?.activeWorkspaceId ?? "personal";
-  const wallet = shallowRef<WalletState>({ status: "loading" });
-  const lowBalance = shallowRef(false);
-  let walletRequest: AbortController | undefined;
-  // The gateway picks the model and tier from the session; the placeholder id is never routed.
-  const managedAi = createManagedAiClient(window.location.origin, undefined, workspace);
-  async function refreshWallet() {
-    if (!props.context) return;
-    walletRequest?.abort();
-    const request = new AbortController();
-    walletRequest = request;
-    try {
-      const next = await managedAi.getWallet(request.signal);
-      if (!request.signal.aborted) wallet.value = next;
-    } catch {
-      if (!request.signal.aborted) wallet.value = { status: "error" };
-    }
-  }
-  function onWalletFocus() {
-    if (document.visibilityState === "visible") void refreshWallet();
-  }
   configureWorkbenchAgent(props.scope, workspace);
-  const unwatchBalance = watchManagedBalance(props.scope, () => {
-    lowBalance.value = true;
-    void refreshWallet();
-  });
   const signInUrl = buildAuthCenterSignInUrl(window.location.origin + APP_PATH, {
     NEXT_PUBLIC_AUTH_URL: `https://${brand.domains.auth}`,
   });
@@ -186,24 +158,16 @@ export function useWorkbench(props: WorkbenchProps) {
   }
   onMounted(() => {
     void analytics.track({ action: "workbench_opened" });
-    void refreshWallet();
-    window.addEventListener("focus", onWalletFocus);
   });
   onBeforeUnmount(() => {
     quickStart.cancel();
     controller.value = null;
-    unwatchBalance();
-    walletRequest?.abort();
-    window.removeEventListener("focus", onWalletFocus);
     unsubscribeData.forEach((unsubscribe) => {
       unsubscribe();
     });
   });
   return {
     busy,
-    wallet,
-    lowBalance,
-    refreshWallet,
     hasData,
     dataLoading,
     dataError,

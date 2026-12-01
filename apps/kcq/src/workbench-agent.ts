@@ -14,11 +14,3 @@ export function configureWorkbenchAgent(scope: string, workspace: string) {
     { retainLegacySettings: true },
   );
 }
-
-export function watchManagedBalance(scope: string, onInsufficientBalance: () => void) {
-  const channel = new BroadcastChannel(scope);
-  channel.onmessage = (event) => {
-    if (event.data === "insufficient-balance") onInsufficientBalance();
-  };
-  return () => channel.close();
-}

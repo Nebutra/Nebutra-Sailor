@@ -86,69 +86,175 @@ a {
   display: flex;
   align-items: center;
 }
+/* TradingView corner grid: TopToolbar has 8px left padding + 6px gap, and LeftToolbar is 52px wide
+   (centre x = 26px). A 38px host slot (4px left offset + 28px circle + 6px right pad) centres the
+   28px avatar dead-on x = 26px and places the first symbol button right at x = 52px above the chart. */
 .workbench-navigation {
+  position: relative;
   display: flex;
   align-items: center;
-  padding-right: 8px;
-  border-right: 1px solid var(--klc-color-ui-border);
+  gap: 6px;
+  min-width: 38px;
+  padding-right: 6px;
+}
+.workbench-navigation::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 1px;
+  height: 22px;
+  transform: translateY(-50%);
+  background: var(--klc-color-ui-border);
 }
 .account-trigger {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 6px 0 2px;
+  margin-left: 4px;
+  padding: 0;
   color: var(--klc-color-ui-text);
+  cursor: pointer;
 }
 .account-trigger[data-popup-open] {
   background: var(--klc-color-ui-hover);
 }
-.workspace-name {
-  max-width: 128px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 13px;
-  font-weight: 500;
+.guest-avatar {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background-color: var(--klc-color-ui-control-background);
+  color: var(--klc-color-ui-text-soft);
+  transition:
+    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.account-chevron {
-  width: 12px;
-  height: 12px;
-  color: var(--klc-color-ui-muted);
+.guest-avatar svg {
+  width: 15px;
+  height: 15px;
 }
+@media (hover: hover) and (pointer: fine) {
+  .account-trigger:hover .guest-avatar {
+    background-color: var(--klc-color-ui-hover);
+    color: var(--klc-color-ui-text);
+  }
+}
+.account-trigger[data-popup-open] .guest-avatar {
+  background-color: var(--klc-color-ui-hover);
+  color: var(--klc-color-ui-text);
+}
+.account-avatar {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--klc-color-ui-text) 12%, transparent);
+}
+.account-avatar > span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--klc-color-ui-text);
+}
+
+/* Match KCQ's native MenuSurface / popover-surface (TradingView geometry):
+   6px outer radius, zero CSS border, elevation + hairline shadow, and full-bleed 0-radius rows. */
 .kcq-menu {
   max-width: calc(100vw - 16px);
   max-height: min(var(--available-height, 80dvh), 80dvh);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 0;
   font-family: var(--font-sans);
   font-size: 13px;
-  background: var(--klc-color-ui-surface);
-  border-color: var(--klc-color-ui-border-strong);
-  border-radius: var(--radius-lg);
+  border: 0;
+  border-radius: var(--klc-radius-sm, 6px);
+  background-color: var(--klc-color-ui-popover, var(--klc-color-ui-surface));
+  backdrop-filter: none;
+  box-shadow:
+    var(--klc-elevation-2, 0 4px 12px rgb(0 0 0 / 0.16)),
+    var(--klc-elevation-hairline, 0 0 0 1px rgb(0 0 0 / 0.08));
+}
+.kcq-menu [role="separator"] {
+  margin: 6px 0;
+  height: 1px;
+  background-color: var(--klc-color-ui-border);
 }
 .kcq-menu [role="menuitem"] {
   min-height: 34px;
+  margin: 0;
+  padding: 6px 14px;
+  gap: 10px;
+  border-radius: 0;
   font-size: 13px;
+  line-height: 18px;
+  color: var(--klc-color-ui-text);
+  cursor: pointer;
 }
-.kcq-menu svg {
-  width: 16px;
-  height: 16px;
+.kcq-menu [role="menuitem"] > svg:first-child {
+  width: 15px;
+  height: 15px;
   flex: none;
+  color: var(--klc-color-ui-muted);
 }
-.account-identity {
-  padding: 10px 8px;
+.kcq-menu [role="menuitem"][data-highlighted] > svg:first-child {
+  color: var(--klc-color-ui-text);
+}
+.kcq-menu-check {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-left: auto;
+  color: var(--klc-brand-accent, var(--klc-color-ui-accent));
+}
+.kcq-menu-trailing {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  margin-left: auto;
+  color: var(--klc-color-ui-muted);
+  opacity: 0.78;
+}
+.kcq-menu [role="menuitem"][data-highlighted] .kcq-menu-trailing {
+  color: var(--klc-color-ui-text);
+  opacity: 1;
+}
+.kcq-menu-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 8px;
+  min-width: 0;
+}
+.kcq-menu-user-avatar {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--klc-color-ui-text) 12%, transparent);
+}
+.kcq-menu-meta {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 1px;
 }
-.account-identity strong {
-  font-weight: 500;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-.account-identity span {
-  color: var(--klc-color-ui-muted);
+.kcq-menu-meta strong {
+  font-weight: 600;
   font-size: 13px;
-  overflow-wrap: anywhere;
+  line-height: 18px;
+  letter-spacing: -0.01em;
+  color: var(--klc-color-ui-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kcq-menu-meta span {
+  color: var(--klc-color-ui-muted);
+  font-size: 12px;
+  line-height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kcq-menu-section-label {
+  padding: 2px 14px 4px;
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 500;
+  color: var(--klc-color-ui-muted);
+  user-select: none;
 }
 .chart-area {
   flex: 1;
@@ -279,32 +385,16 @@ fieldset.chart-empty-actions {
   border-bottom: 1px solid var(--klc-color-ui-border-strong);
 }
 @media (max-width: 720px) {
-  .workspace-name,
-  .account-chevron {
-    display: none;
-  }
   .workbench-navigation {
-    padding-right: 6px;
+    min-width: 32px;
+    padding-right: 4px;
   }
   .account-trigger {
-    padding: 0 3px;
+    margin-left: 0;
   }
   .chart-empty {
     width: min(360px, calc(100% - 100px));
   }
-}
-.guest-avatar {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--klc-color-ui-control-background);
-  color: var(--klc-color-ui-text-soft);
-}
-.guest-avatar svg {
-  width: 16px;
-  height: 16px;
 }
 
 .kcq-matrix {
@@ -357,6 +447,9 @@ fieldset.chart-empty-actions {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .guest-avatar {
+    transition: none;
+  }
   .kcq-matrix-band {
     animation: none;
     fill: var(--klc-brand-accent, var(--klc-color-ui-accent));
@@ -560,59 +653,6 @@ fieldset.chart-empty-actions {
   margin-top: 8px;
   overflow-wrap: anywhere;
 }
-.wallet-trigger {
-  padding: 0 8px 0 6px;
-}
-.wallet-trigger svg {
-  width: 16px;
-  height: 16px;
-  color: var(--klc-color-ui-muted);
-}
-.wallet-amount {
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.wallet-trigger[data-low] .wallet-amount {
-  color: var(--klc-color-ui-text);
-  text-decoration: underline dotted;
-}
-.wallet-note {
-  margin: 0;
-  padding: 0 12px 8px;
-  color: var(--klc-color-ui-muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-.wallet-usage {
-  margin: 0;
-  padding: 0 12px 8px;
-  list-style: none;
-  font-size: 12px;
-  color: var(--klc-color-ui-muted);
-}
-.wallet-usage li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 8px;
-  padding: 2px 0;
-}
-.wallet-cost {
-  font-variant-numeric: tabular-nums;
-  color: var(--klc-color-ui-text);
-}
-.balance-notice {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.balance-notice-actions {
-  display: flex;
-  gap: 8px;
-}
 @media (max-width: 480px) {
   .profile-content {
     padding-block: 24px;
@@ -622,10 +662,5 @@ fieldset.chart-empty-actions {
   }
   .profile-identity {
     align-items: flex-start;
-  }
-}
-@media (max-width: 720px) {
-  .wallet-amount {
-    font-size: 12px;
   }
 }

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, h } from "vue";
 import { useWorkbench, type WorkbenchProps } from "./use-workbench";
 
-const mocks = vi.hoisted(() => ({ track: vi.fn(), unwatch: vi.fn() }));
+const mocks = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock("./activation", () => ({
   createActivationAnalytics: () => ({
     track: mocks.track,
@@ -14,7 +14,6 @@ vi.mock("./activation", () => ({
 }));
 vi.mock("./workbench-agent", () => ({
   configureWorkbenchAgent: vi.fn(),
-  watchManagedBalance: () => mocks.unwatch,
 }));
 
 function signal<T>(initial: T) {
@@ -80,6 +79,5 @@ describe("workbench activation lifecycle", () => {
     app.unmount();
     expect(data.listeners.size).toBe(0);
     expect(symbols.listeners.size).toBe(0);
-    expect(mocks.unwatch).toHaveBeenCalledOnce();
   });
 });
