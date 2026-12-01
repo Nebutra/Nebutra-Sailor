@@ -460,11 +460,9 @@ describe("template boundary — the built template", () => {
   });
 
   it("ships no Nebutra KCQ container runtime files", () => {
-    const leaked = [
-      "infra/kcq",
-      "infra/kcq/Dockerfile",
-      "infra/kcq/kcq.nginx.conf",
-    ].filter((p) => existsSync(join(out, p)));
+    const leaked = ["infra/kcq", "infra/kcq/Dockerfile", "infra/kcq/kcq.nginx.conf"].filter((p) =>
+      existsSync(join(out, p)),
+    );
     expect(leaked, `Nebutra container files in the built template: ${leaked.join(", ")}`).toEqual(
       [],
     );

@@ -1,7 +1,7 @@
 import { brand } from "@nebutra/brand/metadata";
 /** Account/workspace actions are separate from chart presentation. */
 
-import type { PersistedMarketDataHost } from "@363045841yyt/klinechart";
+import { type PersistedMarketDataHost, useWorkspaceTabs } from "@363045841yyt/klinechart";
 import type { ChartController } from "@363045841yyt/klinechart-core";
 import {
   type BrowserAuthContext,
@@ -94,7 +94,11 @@ export function useWorkbench(props: WorkbenchProps) {
   }
   let unsubscribeData: (() => void)[] = [];
   const workspace = props.context?.activeWorkspaceId ?? "personal";
+  const workspaceTabs = useWorkspaceTabs(props.scope || "guest");
   configureWorkbenchAgent(props.scope, workspace);
+  function onWorkbenchError(cause: unknown) {
+    error.value = cause instanceof Error ? cause.message : "图表服务无法启动。";
+  }
   const signInUrl = buildAuthCenterSignInUrl(window.location.origin + APP_PATH, {
     NEXT_PUBLIC_AUTH_URL: `https://${brand.domains.auth}`,
   });
@@ -158,6 +162,7 @@ export function useWorkbench(props: WorkbenchProps) {
   }
   onMounted(() => {
     void analytics.track({ action: "workbench_opened" });
+    void workspaceTabs.restore([{ id: "default", spec: null }]).catch(onWorkbenchError);
   });
   onBeforeUnmount(() => {
     quickStart.cancel();
@@ -165,9 +170,19 @@ export function useWorkbench(props: WorkbenchProps) {
     unsubscribeData.forEach((unsubscribe) => {
       unsubscribe();
     });
+    void workspaceTabs.dispose();
   });
   return {
     busy,
+    tabs: computed(() => workspaceTabs.tabs.value),
+    activeTabId: computed(() => workspaceTabs.activeTabId.value),
+    tabsReady: computed(() => workspaceTabs.ready.value),
+    createTab: workspaceTabs.createTab,
+    activateTab: workspaceTabs.activate,
+    closeTab: workspaceTabs.removeTab,
+    reorderTab: workspaceTabs.moveTab,
+    setTabSpec: workspaceTabs.setSpec,
+    chartTheme,
     hasData,
     dataLoading,
     dataError,
@@ -184,6 +199,7 @@ export function useWorkbench(props: WorkbenchProps) {
     setAnalyticsConsent,
     diagnostics,
     error,
+    onWorkbenchError,
     signInUrl,
     switchWorkspace,
     signOut,

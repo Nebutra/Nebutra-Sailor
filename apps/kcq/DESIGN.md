@@ -1,15 +1,16 @@
 # KCQ workbench interface contract
 
-The product is a chart workspace. Account and workspace selection occupy the
-native `toolbar-start` slot; there is one 40px toolbar, not a second navigation
-row. Drawing controls remain on the left, Agent on the right. Preserve the
+The product is a multi-tab chart workspace. Account and workspace selection
+occupy the native `WorkspaceTabBar` `#application-menu` slot above the 40px
+chart toolbar; each tab runs an isolated `KlineWorkbench` via `WorkspaceContent`.
+Drawing controls remain on the left, Agent on the right. Preserve the
 canonical chart's interactions and density. Do not clone its toolbar or query
 its DOM to inject controls.
 
 The account menu uses Nebutra's public canonical Avatar and DropdownMenu.
-One compact 28px circular trigger in the 52×40px top-left corner cell aligns
-with the left drawing rail and reveals identity, workspace membership and
-account actions; chart controls scroll independently.
+One compact 28px circular trigger in the 36px top-left tab-bar slot aligns
+with the 52px left drawing rail (`x = 26px`) and reveals identity, workspace
+membership and account actions; tabs and chart controls scroll independently.
 Keyboard navigation, Escape dismissal and focus return belong to the shared
 primitive. Navigation is a small React island with an explicit Vue lifecycle;
 authentication and chart lifecycle stay in their respective adapters.

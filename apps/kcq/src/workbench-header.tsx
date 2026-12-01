@@ -5,7 +5,6 @@ import {
   ArrowUpRightSmall,
   BookOpen,
   Check,
-  GridSquare,
   Logout,
   Message,
   SettingsGear,
@@ -13,7 +12,6 @@ import {
   User,
 } from "@nebutra/icons";
 import {
-  Avatar,
   Button,
   DropdownMenu,
   DropdownMenuContent,
@@ -22,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@nebutra/ui/primitives/canonical";
 import { useRef } from "react";
+import { IdentityAvatar } from "./identity-avatar";
 import type { HelpSection } from "./workbench-support";
 
 /** Produce a clean 1–2 character monogram without mixing Latin and CJK glyphs. */
@@ -63,6 +62,8 @@ export function WorkbenchHeader({
   const active = context?.workspaces.find(
     (workspace) => workspace.id === context.activeWorkspaceId,
   );
+  const userSeed = context ? context.user.email || context.user.id || context.user.name : null;
+  const activeSeed = active ? active.slug || active.id || active.name : userSeed;
 
   return (
     <nav className="workbench-navigation" aria-label="账户与工作区">
@@ -75,12 +76,13 @@ export function WorkbenchHeader({
           render={
             <Button type="button" variant="ghost" shape="circle" iconSize="sm">
               {context ? (
-                <Avatar
+                <IdentityAvatar
                   size={28}
                   className="account-avatar"
-                  src={active?.image ?? context.user.image ?? undefined}
+                  src={active?.image ?? context.user.image}
+                  seed={activeSeed}
                   title={active?.name ?? context.user.name}
-                  letter={workspaceMonogram(active?.name ?? context.user.name)}
+                  decorative
                 />
               ) : (
                 <span className="guest-avatar" aria-hidden="true">
@@ -94,12 +96,12 @@ export function WorkbenchHeader({
           {context ? (
             <>
               <div className="kcq-menu-head">
-                <Avatar
+                <IdentityAvatar
                   size={28}
                   className="kcq-menu-user-avatar"
-                  src={context.user.image ?? undefined}
+                  src={context.user.image}
+                  seed={userSeed}
                   title={context.user.name}
-                  letter={workspaceMonogram(context.user.name)}
                 />
                 <div className="kcq-menu-meta">
                   <strong>{context.user.name}</strong>
@@ -111,7 +113,14 @@ export function WorkbenchHeader({
                 工作区
               </div>
               <DropdownMenuItem disabled={busy} onClick={() => void onSwitch(null)}>
-                <User aria-hidden="true" />
+                <IdentityAvatar
+                  size={18}
+                  className="kcq-menu-ws-avatar"
+                  src={context.user.image}
+                  seed={userSeed}
+                  title="个人工作区"
+                  decorative
+                />
                 <span className="min-w-0 truncate">个人工作区</span>
                 {!active && <Check className="kcq-menu-check" aria-hidden="true" />}
               </DropdownMenuItem>
@@ -121,7 +130,14 @@ export function WorkbenchHeader({
                   disabled={busy}
                   onClick={() => void onSwitch(workspace.id)}
                 >
-                  <GridSquare aria-hidden="true" />
+                  <IdentityAvatar
+                    size={18}
+                    className="kcq-menu-ws-avatar"
+                    src={workspace.image}
+                    seed={workspace.slug || workspace.id || workspace.name}
+                    title={workspace.name}
+                    decorative
+                  />
                   <span className="min-w-0 truncate">{workspace.name}</span>
                   {workspace.id === context.activeWorkspaceId && (
                     <Check className="kcq-menu-check" aria-hidden="true" />

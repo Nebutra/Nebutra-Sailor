@@ -4,7 +4,28 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, h } from "vue";
 import { useWorkbench, type WorkbenchProps } from "./use-workbench";
 
-const mocks = vi.hoisted(() => ({ track: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  track: vi.fn(),
+  restoreTabs: vi.fn(async () => undefined),
+  disposeTabs: vi.fn(async () => undefined),
+}));
+vi.mock("@363045841yyt/klinechart", async () => {
+  const { computed, ref } = await import("vue");
+  return {
+    useWorkspaceTabs: () => ({
+      tabs: computed(() => [{ id: "default", spec: null }]),
+      activeTabId: computed(() => "default"),
+      ready: ref(true),
+      restore: mocks.restoreTabs,
+      createTab: vi.fn(async () => undefined),
+      activate: vi.fn(async () => undefined),
+      removeTab: vi.fn(async () => undefined),
+      moveTab: vi.fn(async () => undefined),
+      setSpec: vi.fn(async () => undefined),
+      dispose: mocks.disposeTabs,
+    }),
+  };
+});
 vi.mock("./activation", () => ({
   createActivationAnalytics: () => ({
     track: mocks.track,
@@ -79,5 +100,7 @@ describe("workbench activation lifecycle", () => {
     app.unmount();
     expect(data.listeners.size).toBe(0);
     expect(symbols.listeners.size).toBe(0);
+    expect(mocks.restoreTabs).toHaveBeenCalledWith([{ id: "default", spec: null }]);
+    expect(mocks.disposeTabs).toHaveBeenCalledOnce();
   });
 });
