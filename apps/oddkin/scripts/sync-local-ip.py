@@ -33,6 +33,7 @@ for f in sorted((src / "works").iterdir()):
 by_name = {(c["work"], c["name"]): c["id"] for c in catalog["characters"]}
 for f in sorted((src / "characters").iterdir()):
     work, name = f.stem.split("__", 1)
+    name = name.replace("／", "/")  # filenames cannot hold "/"; catalog names can
     cid = by_name.get((work, name)) or next((c["id"] for c in catalog["characters"] if c["work"] == work and (name in c["name"] or name in c.get("aliases", []))), None)
     if not cid:
         print("no catalog match for", f.name)
