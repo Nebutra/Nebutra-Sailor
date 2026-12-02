@@ -109,7 +109,7 @@ export function TokenLayerFlowDiagram() {
     { name: "neutral-12", swatchClass: "bg-neutral-12", copy: "text-neutral-12" },
     { name: "blue-9", swatchClass: "bg-blue-9", copy: "bg-blue-9" },
     {
-      name: "radius · 4 / 8 / 12px",
+      name: "radius · 4–12px",
       swatchClass: "rounded-md border border-foreground/40 bg-muted",
       copy: "rounded-md",
     },
@@ -184,7 +184,7 @@ export function TokenLayerFlowDiagram() {
                 className="flex items-center justify-between gap-2 rounded-md border border-border/70 bg-background px-2.5 py-2"
                 key={item.name}
               >
-                <span className="flex items-center gap-2.5">
+                <span className="flex items-center gap-2.5 whitespace-nowrap">
                   <span className={cn("size-4 shrink-0 rounded-xs", item.swatchClass)} />
                   <span className="font-mono text-foreground text-xs">{item.name}</span>
                 </span>
