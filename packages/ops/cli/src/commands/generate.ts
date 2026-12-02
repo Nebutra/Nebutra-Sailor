@@ -70,11 +70,19 @@ function resolvePackagePath(packageName: string, category: string | undefined): 
 /**
  * Template for Next.js app (Next.js 16 + Tailwind v4)
  */
-function getNextjsAppTemplate(appName: string): Record<string, string> {
+export function getNextjsAppTemplate(
+  appName: string,
+  options: { port?: number } = {},
+): Record<string, string> {
   const pascalCase = appName
     .split("-")
+    .filter(Boolean)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join("");
+  const devScript =
+    options.port !== undefined && Number.isFinite(options.port)
+      ? `next dev --port ${options.port}`
+      : "next dev";
 
   return {
     "package.json": `{
@@ -83,14 +91,14 @@ function getNextjsAppTemplate(appName: string): Record<string, string> {
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "${devScript}",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "biome check .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "16.1.6",
+    "next": "catalog:",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "@nebutra/ui": "workspace:*",
@@ -98,10 +106,10 @@ function getNextjsAppTemplate(appName: string): Record<string, string> {
     "@nebutra/icons": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
+    "@types/node": "catalog:",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.9.3"
+    "typescript": "catalog:"
   }
 }`,
     "tsconfig.json": `{
@@ -148,13 +156,13 @@ export default function RootLayout({
 }`,
     "src/app/page.tsx": `export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
-      <div className="flex items-center justify-center min-h-screen">
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <h1 className="text-4xl font-bold text-neutral-12">
+          <h1 className="text-4xl tracking-tight">
             Welcome to ${pascalCase}
           </h1>
-          <p className="mt-2 text-neutral-11">
+          <p className="mt-2 text-muted-foreground">
             Built with Nebutra, Next.js 16, and Tailwind v4
           </p>
         </div>
@@ -162,18 +170,14 @@ export default function RootLayout({
     </main>
   );
 }`,
-    "src/app/globals.css": `@import "tailwindcss";
-
-@theme {
-  --color-*: var(--neutral-*);
-}`,
+    "src/app/globals.css": `@import "tailwindcss";\n`,
   };
 }
 
 /**
  * Template for a new package
  */
-function getPackageTemplate(packageName: string): Record<string, string> {
+export function getPackageTemplate(packageName: string): Record<string, string> {
   return {
     "package.json": `{
   "name": "@nebutra/${packageName}",
@@ -193,13 +197,13 @@ function getPackageTemplate(packageName: string): Record<string, string> {
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
-    "typescript": "^5.9.3",
-    "tsup": "^8.0.0"
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "tsup": "catalog:"
   }
 }`,
     "tsconfig.json": `{
-  "extends": "../../tsconfig.json",
+  "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./dist",
     "rootDir": "./src"
@@ -280,48 +284,121 @@ export default app;`,
   };
 }
 
+const DEFAULT_VARIANT_CLASSES: Record<string, string> = {
+  default: "hover:border-border hover:shadow-sm",
+  primary: "border-primary/30 bg-primary/5 text-foreground",
+  secondary: "bg-secondary text-secondary-foreground",
+  outline: "bg-transparent hover:bg-accent hover:text-accent-foreground",
+  ghost:
+    "border-transparent bg-transparent shadow-none hover:bg-accent hover:text-accent-foreground",
+  destructive: "border-destructive/40 bg-destructive/10 text-destructive",
+};
+
+const DEFAULT_SIZE_CLASSES: Record<string, string> = {
+  xs: "px-2.5 py-1.5 text-xs",
+  sm: "px-3 py-2 text-sm",
+  md: "px-4 py-3 text-base",
+  lg: "px-6 py-4 text-lg",
+  xl: "px-8 py-5 text-xl",
+};
+
+function formatObjectKey(key: string): string {
+  return /^[$A-Z_a-z][$\w]*$/.test(key) ? key : JSON.stringify(key);
+}
+
+function toPascalIdentifier(value: string): string {
+  return value
+    .split(/[^a-zA-Z0-9]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+}
+
 /**
  * Template for a UI component with Storybook story
  */
-function getComponentTemplate(componentName: string): Record<string, string> {
+export function getComponentTemplate(
+  componentName: string,
+  options: { variants?: string; sizes?: string } = {},
+): Record<string, string> {
   const fileName = componentName
-    .replace(/([A-Z])/g, "-$1")
+    .trim()
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/[\s_]+/g, "-")
+    .replace(/-+/g, "-")
     .toLowerCase()
-    .replace(/^-/, "");
+    .replace(/^-|-$/g, "");
 
-  const pascalCase = componentName
+  const pascalCase = fileName
     .split("-")
+    .filter(Boolean)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join("");
+  const camelCase = pascalCase.charAt(0).toLowerCase() + pascalCase.slice(1);
+
+  const parsedVariants = options.variants
+    ?.split(",")
+    .map((v) => v.trim())
+    .filter(Boolean);
+  const variantNames =
+    parsedVariants && parsedVariants.length > 0 ? parsedVariants : ["default", "primary"];
+
+  const parsedSizes = options.sizes
+    ?.split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const sizeNames = parsedSizes && parsedSizes.length > 0 ? parsedSizes : ["sm", "md", "lg"];
+
+  const defaultVariant = variantNames[0] ?? "default";
+  const defaultSize = sizeNames.includes("md") ? "md" : (sizeNames[0] ?? "md");
+
+  const variantEntries = variantNames
+    .map(
+      (variant) =>
+        `        ${formatObjectKey(variant)}: "${DEFAULT_VARIANT_CLASSES[variant] ?? "hover:border-border hover:shadow-sm"}",`,
+    )
+    .join("\n");
+
+  const sizeEntries = sizeNames
+    .map(
+      (size) =>
+        `        ${formatObjectKey(size)}: "${DEFAULT_SIZE_CLASSES[size] ?? "px-4 py-3 text-base"}",`,
+    )
+    .join("\n");
+
+  const secondaryVariant = variantNames[1] ?? variantNames[0] ?? "default";
+  const secondaryStoryName = toPascalIdentifier(secondaryVariant) || "VariantPreview";
+  const storySizesJsx = sizeNames
+    .map((size) => `      <${pascalCase} size="${size}">${size}</${pascalCase}>`)
+    .join("\n");
 
   return {
-    [`src/components/${fileName}.tsx`]: `import { cva, type VariantProps } from "class-variance-authority";
+    [`src/components/${fileName}.tsx`]: `import type { ReactNode } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@nebutra/ui/utils";
 
-const ${fileName}Variants = cva(
-  "rounded-lg border bg-white shadow-sm transition-colors",
+const ${camelCase}Variants = cva(
+  "rounded-card border border-hairline bg-card text-card-foreground shadow-xs transition-[box-shadow,border-color] duration-micro ease-out",
   {
     variants: {
       variant: {
-        default: "border-neutral-7 hover:shadow-md",
-        primary: "border-blue-9 bg-blue-3",
+${variantEntries}
       },
       size: {
-        sm: "px-3 py-2 text-sm",
-        md: "px-4 py-3 text-base",
-        lg: "px-6 py-4 text-lg",
+${sizeEntries}
       },
     },
     defaultVariants: {
-      variant: "default",
-      size: "md",
+      variant: ${JSON.stringify(defaultVariant)},
+      size: ${JSON.stringify(defaultSize)},
     },
   }
 );
 
 interface ${pascalCase}Props
-  extends VariantProps<typeof ${fileName}Variants> {
-  children: React.ReactNode;
+  extends VariantProps<typeof ${camelCase}Variants> {
+  children: ReactNode;
   className?: string;
 }
 
@@ -332,7 +409,7 @@ export function ${pascalCase}({
   className,
 }: ${pascalCase}Props) {
   return (
-    <div className={cn(${fileName}Variants({ variant, size }), className)}>
+    <div className={cn(${camelCase}Variants({ variant, size }), className)}>
       {children}
     </div>
   );
@@ -355,19 +432,17 @@ export const Default: Story = {
   },
 };
 
-export const Primary: Story = {
+export const ${secondaryStoryName === "Default" ? "Primary" : secondaryStoryName}: Story = {
   args: {
-    variant: "primary",
-    children: "Primary variant",
+    variant: ${JSON.stringify(secondaryVariant)},
+    children: "${secondaryVariant} variant",
   },
 };
 
 export const AllSizes: Story = {
   render: () => (
     <div className="space-y-4">
-      <${pascalCase} size="sm">Small</\${pascalCase}>
-      <${pascalCase} size="md">Medium</\${pascalCase}>
-      <${pascalCase} size="lg">Large</\${pascalCase}>
+${storySizesJsx}
     </div>
   ),
 };`,
@@ -380,7 +455,12 @@ export const AllSizes: Story = {
 async function getFilesToCreate(
   type: string,
   name: string,
-  options: GenerateOptions & { category?: string },
+  options: GenerateOptions & {
+    category?: string;
+    port?: number;
+    variants?: string;
+    sizes?: string;
+  },
 ): Promise<Array<{ path: string; size: number }>> {
   const root = findMonorepoRootOrExit();
   const files: Array<{ path: string; size: number }> = [];
@@ -389,7 +469,7 @@ async function getFilesToCreate(
 
   switch (type) {
     case "app":
-      templates = getNextjsAppTemplate(name);
+      templates = getNextjsAppTemplate(name, { port: options.port });
       break;
     case "package":
       templates = getPackageTemplate(name);
@@ -398,7 +478,10 @@ async function getFilesToCreate(
       templates = getHonoRouteTemplate(name);
       break;
     case "component":
-      templates = getComponentTemplate(name);
+      templates = getComponentTemplate(name, {
+        variants: options.variants,
+        sizes: options.sizes,
+      });
       break;
     default:
       throw new Error(`Unknown generate type: ${type}`);
@@ -413,7 +496,9 @@ async function getFilesToCreate(
         ? join(root, "apps", name, filePath)
         : type === "package"
           ? join(root, packageRelPath ?? `packages/${name}`, filePath)
-          : join(root, "backends/gateway", filePath);
+          : type === "component"
+            ? join(root, "packages/design/ui", filePath)
+            : join(root, "backends/gateway", filePath);
 
     files.push({
       path: fullPath,
@@ -430,7 +515,7 @@ async function getFilesToCreate(
 async function createFiles(
   type: string,
   name: string,
-  options: { category?: string } = {},
+  options: { category?: string; port?: number; variants?: string; sizes?: string } = {},
 ): Promise<Array<string>> {
   const root = findMonorepoRootOrExit();
   const createdFiles: string[] = [];
@@ -439,7 +524,7 @@ async function createFiles(
 
   switch (type) {
     case "app":
-      templates = getNextjsAppTemplate(name);
+      templates = getNextjsAppTemplate(name, { port: options.port });
       break;
     case "package":
       templates = getPackageTemplate(name);
@@ -448,7 +533,10 @@ async function createFiles(
       templates = getHonoRouteTemplate(name);
       break;
     case "component":
-      templates = getComponentTemplate(name);
+      templates = getComponentTemplate(name, {
+        variants: options.variants,
+        sizes: options.sizes,
+      });
       break;
     default:
       throw new Error(`Unknown generate type: ${type}`);
@@ -514,7 +602,7 @@ export async function generateAppCommand(appName: string, options: GenerateAppOp
   try {
     spinner.start(`Generating app ${pc.cyan(appName)}...`);
 
-    const files = await createFiles("app", appName);
+    const files = await createFiles("app", appName, { port: options.port });
 
     spinner.stop(`Created app ${pc.cyan(appName)}`, 0);
 
@@ -677,7 +765,10 @@ export async function generateComponentCommand(
   try {
     spinner.start(`Generating component ${pc.cyan(componentName)}...`);
 
-    const files = await createFiles("component", componentName);
+    const files = await createFiles("component", componentName, {
+      variants: options.variants,
+      sizes: options.sizes,
+    });
 
     spinner.stop(`Created component ${pc.cyan(componentName)}`, 0);
 
@@ -713,7 +804,7 @@ export const registerGenerateCommand: RegisterCommand = (program) => {
     .option("--dry-run", "Preview changes without writing files")
     .option("--yes", "Skip all prompts")
     .option("--template <type>", "App template (default: nextjs)", "nextjs")
-    .option("--port <number>", "Dev server port", "3000")
+    .option("--port <number>", "Dev server port")
     .action(async (name: string, options: Record<string, unknown>, command: Command) => {
       const globalOptions = mergeGlobalOptions(options, command);
       await generateAppCommand(name, {
@@ -721,7 +812,7 @@ export const registerGenerateCommand: RegisterCommand = (program) => {
         yes: Boolean(globalOptions.yes),
         interactive: Boolean(process.stdin.isTTY),
         template: options.template === "nextjs" ? "nextjs" : "nextjs",
-        port: typeof options.port === "string" ? Number(options.port) : undefined,
+        ...(typeof options.port === "string" ? { port: Number(options.port) } : {}),
       });
     });
 

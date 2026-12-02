@@ -1,10 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   type AgentComponentContract,
   type AgentManifest,
+  loadAgentComponentContract,
+  loadAgentManifest,
   searchAgentComponents,
   validateAgentComponent,
 } from ".";
+
+const designOrigin = getBrandOrigin("design");
+const landingOrigin = getBrandOrigin("landing");
 
 const button: AgentComponentContract = {
   name: "button",
@@ -14,13 +23,13 @@ const button: AgentComponentContract = {
   maturity: "canonical",
   layer: "primitive",
   source: "packages/design/ui/src/primitives/button.tsx",
-  href: "https://ui.nebutra.com/agent/components/button.json",
+  href: `${designOrigin}/agent/components/button.json`,
   tags: ["business", "canonical", "native", "primitive", "stable", "tokens"],
   package: "@nebutra/ui",
   substrate: "native",
   imports: {
     package: "@nebutra/ui/primitives",
-    registry: "https://ui.nebutra.com/r/button.json",
+    registry: `${landingOrigin}/r/button.json`,
   },
   dependencies: { npm: ["class-variance-authority"], registry: [] },
   files: [{ path: "components/ui/button.tsx", type: "registry:ui" }],
@@ -34,7 +43,7 @@ const button: AgentComponentContract = {
   },
   docs: {
     source: "/en/docs/components/button",
-    routes: ["/en/docs/components/button"],
+    routes: [`${designOrigin}/components/button`],
     storybook: "packages/design/ui/src/primitives/button.stories.tsx",
     lastVerified: "2026-05-21",
   },
@@ -50,12 +59,12 @@ const button: AgentComponentContract = {
 };
 
 const manifest: AgentManifest = {
-  $schema: "https://ui.nebutra.com/schemas/nebutra-ui-agent.v1.json",
+  $schema: `${designOrigin}/schemas/nebutra-ui-agent.v1.json`,
   name: "nebutra-ui-agent",
   version: 1,
   generatedAt: "2026-07-06",
-  homepage: "https://ui.nebutra.com",
-  registry: "https://ui.nebutra.com/registry.json",
+  homepage: designOrigin,
+  registry: `${landingOrigin}/registry.json`,
   commands: [],
   rules: {
     sourceOfTruth: [],
@@ -67,6 +76,20 @@ const manifest: AgentManifest = {
 };
 
 describe("@nebutra/ui/agent", () => {
+  const tempDirs: string[] = [];
+  const originalRegistryDir = process.env.NEBUTRA_UI_REGISTRY_DIR;
+
+  afterEach(() => {
+    if (originalRegistryDir === undefined) {
+      delete process.env.NEBUTRA_UI_REGISTRY_DIR;
+    } else {
+      process.env.NEBUTRA_UI_REGISTRY_DIR = originalRegistryDir;
+    }
+    for (const dir of tempDirs.splice(0)) {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("searches components with ranked pagination metadata", () => {
     const result = searchAgentComponents(manifest, "button", { limit: 1 });
 
@@ -102,5 +125,51 @@ describe("@nebutra/ui/agent", () => {
       valid: false,
       errors: ["Stable/canonical components must have Storybook evidence."],
     });
+  });
+
+  it("synthesizes manifest and valid component contracts from built-in CATALOG when no JSON file exists", () => {
+    const emptyRoot = mkdtempSync(join(tmpdir(), "nebutra-ui-catalog-"));
+    tempDirs.push(emptyRoot);
+
+    const catalogManifest = loadAgentManifest({ root: emptyRoot });
+    expect(catalogManifest.name).toBe("nebutra-ui-agent");
+    expect(catalogManifest.homepage).toBe(designOrigin);
+    expect(catalogManifest.components.length).toBeGreaterThan(20);
+
+    const buttonContract = loadAgentComponentContract("button", { root: emptyRoot });
+    expect(buttonContract.name).toBe("button");
+    expect(buttonContract.title).toBe("Button");
+    expect(buttonContract.imports.package).toBe("@nebutra/ui/primitives");
+    expect(buttonContract.imports.registry).toBe(`${landingOrigin}/r/button.json`);
+    expect(buttonContract.docs.routes).toContain(`${designOrigin}/components/button`);
+    expect(validateAgentComponent(buttonContract)).toMatchObject({
+      name: "button",
+      valid: true,
+      errors: [],
+    });
+
+    for (const summary of catalogManifest.components) {
+      const contract = loadAgentComponentContract(summary.name, { root: emptyRoot });
+      expect(validateAgentComponent(contract).valid).toBe(true);
+    }
+  });
+
+  it("preserves custom manifestPath and NEBUTRA_UI_REGISTRY_DIR overrides", () => {
+    const customDir = mkdtempSync(join(tmpdir(), "nebutra-ui-custom-"));
+    tempDirs.push(customDir);
+    const manifestPath = join(customDir, "agent-manifest.json");
+    const componentDir = join(customDir, "agent", "components");
+    mkdirSync(componentDir, { recursive: true });
+    writeFileSync(manifestPath, JSON.stringify(manifest));
+    writeFileSync(join(componentDir, "button.json"), JSON.stringify(button));
+
+    expect(loadAgentManifest({ manifestPath }).components).toHaveLength(1);
+    expect(loadAgentComponentContract("button", { manifestPath }).description).toBe(
+      "Primary action primitive",
+    );
+
+    process.env.NEBUTRA_UI_REGISTRY_DIR = customDir;
+    expect(loadAgentManifest().components).toHaveLength(1);
+    expect(loadAgentComponentContract("button").description).toBe("Primary action primitive");
   });
 });

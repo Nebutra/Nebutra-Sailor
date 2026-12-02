@@ -10,16 +10,28 @@ interface LinkOptions {
   format?: string;
 }
 
-function findProjectRoot(start: string): string | null {
+export function findProjectRoot(start: string): string | null {
+  const ancestors: string[] = [];
   let current = start;
   const { root } = parse(current);
   while (true) {
-    if (existsSync(join(current, "package.json"))) return current;
-    if (current === root) return null;
+    ancestors.push(current);
+    if (current === root) break;
     const parent = dirname(current);
-    if (parent === current) return null;
+    if (parent === current) break;
     current = parent;
   }
+
+  for (const dir of ancestors) {
+    if (existsSync(join(dir, "nebutra.config.json"))) return dir;
+  }
+  for (const dir of ancestors) {
+    if (existsSync(join(dir, "pnpm-workspace.yaml"))) return dir;
+  }
+  for (const dir of ancestors) {
+    if (existsSync(join(dir, "package.json"))) return dir;
+  }
+  return null;
 }
 
 type JsonObject = Record<string, unknown>;

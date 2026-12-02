@@ -15,8 +15,9 @@ import path from "node:path";
  * — this is "graceful degradation" per the task spec.
  *
  * Target resolution order (first match wins):
- *  1. `packages/platform/db/prisma/schema.prisma`  (monorepo convention)
- *  2. `apps/web/prisma/schema.prisma`     (flat Next.js app)
+ *  1. `packages/platform/db/prisma/schema.prisma`  (categorized monorepo convention)
+ *  2. `packages/db/prisma/schema.prisma`           (legacy monorepo fallback)
+ *  3. `apps/web/prisma/schema.prisma`              (flat Next.js app)
  *
  * When `packages/platform/db/package.json` exists we also ensure it declares a
  * `db:seed` script and the Prisma `seed` key so `prisma db seed` Just
@@ -24,7 +25,7 @@ import path from "node:path";
  * instead.
  */
 
-interface PrismaTarget {
+export interface PrismaTarget {
   /** Directory that contains `prisma/schema.prisma`. */
   packageDir: string;
   /** Full path to `prisma/seed.ts`. */
@@ -33,8 +34,12 @@ interface PrismaTarget {
   packageJsonPath: string;
 }
 
-function resolvePrismaTarget(targetDir: string): PrismaTarget | null {
-  const candidates = [path.join(targetDir, "packages", "db"), path.join(targetDir, "apps", "web")];
+export function resolvePrismaTarget(targetDir: string): PrismaTarget | null {
+  const candidates = [
+    path.join(targetDir, "packages", "platform", "db"),
+    path.join(targetDir, "packages", "db"),
+    path.join(targetDir, "apps", "web"),
+  ];
   for (const candidate of candidates) {
     const schemaPath = path.join(candidate, "prisma", "schema.prisma");
     if (fs.existsSync(schemaPath)) {

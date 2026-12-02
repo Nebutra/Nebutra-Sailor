@@ -36,13 +36,17 @@ const mockConfig: ResolvedConfig = {
     web: "vercel",
     landing: "vercel",
     auth: "vercel",
+    idp: "fly",
     admin: "vercel",
-    "design-docs": "vercel",
-    "sailor-docs": "vercel",
+    design: "vercel",
+    studio: "vercel",
+    "sailor-docs": "cloudflare-workers",
     router: "vercel",
     forge: "vercel",
+    kcq: "fly",
+    "kcq-docs": "cloudflare-workers",
     gateway: "cloudflare-workers",
-    "python-ai": "ecs-docker",
+    "python-ai": "fly",
   },
   brandConfigPath: "brand.config.ts",
 };
@@ -66,8 +70,9 @@ describe("getFeatureEnvVars", () => {
     const vars = getFeatureEnvVars(mockConfig);
     expect(vars.DEPLOY_TARGET_WEB).toBe("vercel");
     expect(vars.DEPLOY_TARGET_LANDING).toBe("vercel");
+    expect(vars.DEPLOY_TARGET_DESIGN).toBe("vercel");
+    expect(vars.DEPLOY_TARGET_SAILOR_DOCS).toBe("cloudflare-workers");
     expect(vars.DEPLOY_TARGET_GATEWAY).toBe("cloudflare-workers");
-    expect(vars.DEPLOY_TARGET_PYTHON_AI).toBe("ecs-docker");
   });
 
   it("emits NEBUTRA_BRAND_CONFIG from brandConfigPath", () => {

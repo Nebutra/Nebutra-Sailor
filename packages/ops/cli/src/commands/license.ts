@@ -1,10 +1,10 @@
 import fs from "node:fs/promises";
-import os from "node:os";
 import path from "node:path";
 import * as p from "@clack/prompts";
 import type { Command } from "commander";
 import pc from "picocolors";
 import { emitLicenseCliEvent } from "../utils/analytics-emit";
+import { getConfigDir as resolveConfigDir } from "../utils/config-dir";
 import { ExitCode } from "../utils/exit-codes";
 import { logger } from "../utils/logger";
 
@@ -13,8 +13,7 @@ import { logger } from "../utils/logger";
 const LICENSE_API_BASE = process.env.NEBUTRA_LICENSE_API_URL ?? "https://nebutra.com";
 
 async function getConfigDir() {
-  const home = os.homedir();
-  const configDir = path.join(home, ".config", "nebutra");
+  const configDir = resolveConfigDir();
   try {
     await fs.mkdir(configDir, { recursive: true });
   } catch (_e) {
@@ -73,7 +72,8 @@ function resolveErrorCode(error: unknown): string {
 }
 
 export async function activateLicenseCommand(key: string, options: Record<string, unknown>) {
-  const isQuiet = options.quiet === true;
+  const isJson = options.format === "json" || process.env.NEBUTRA_OUTPUT_FORMAT === "json";
+  const isQuiet = options.quiet === true || isJson;
   if (!isQuiet) p.intro(pc.bgCyan(pc.black(" Nebutra License Activation ")));
 
   // Fire-and-forget — analytics for attempt is emitted before any network I/O.
@@ -90,18 +90,23 @@ export async function activateLicenseCommand(key: string, options: Record<string
 
     const configDir = await getConfigDir();
     const licensePath = path.join(configDir, "license.json");
+    const activatedAt = new Date().toISOString();
 
     await fs.writeFile(
       licensePath,
-      JSON.stringify(
-        { licenseKey: key, tier, type, activatedAt: new Date().toISOString() },
-        null,
-        2,
-      ),
+      JSON.stringify({ licenseKey: key, tier, type, activatedAt }, null, 2),
       "utf-8",
     );
 
-    if (!isQuiet) {
+    if (isJson) {
+      process.stdout.write(
+        `${JSON.stringify(
+          { command: "license activate", success: true, tier, type, activatedAt, licensePath },
+          null,
+          2,
+        )}\n`,
+      );
+    } else if (!isQuiet) {
       p.log.success(pc.green(`${tier} license activated and saved to ${licensePath}`));
       p.outro(
         pc.cyan(
@@ -113,12 +118,26 @@ export async function activateLicenseCommand(key: string, options: Record<string
 
     emitLicenseCliEvent({ action: "activated", tier, type });
   } catch (error) {
+    const errorCode = resolveErrorCode(error);
     emitLicenseCliEvent({
       action: "failed",
-      error_code: resolveErrorCode(error),
+      error_code: errorCode,
     });
 
-    if (!isQuiet) {
+    if (isJson) {
+      process.stdout.write(
+        `${JSON.stringify(
+          {
+            command: "license activate",
+            success: false,
+            code: errorCode,
+            error: error instanceof Error ? error.message : String(error),
+          },
+          null,
+          2,
+        )}\n`,
+      );
+    } else if (!isQuiet) {
       p.log.error(pc.red("Activation failed"));
       logger.error(error instanceof Error ? error.message : String(error));
       p.outro("Please check your key and try again.");
@@ -128,7 +147,8 @@ export async function activateLicenseCommand(key: string, options: Record<string
 }
 
 export async function statusLicenseCommand(options: Record<string, unknown>) {
-  const isQuiet = options.quiet === true;
+  const isJson = options.format === "json" || process.env.NEBUTRA_OUTPUT_FORMAT === "json";
+  const isQuiet = options.quiet === true || isJson;
   if (!isQuiet) p.intro(pc.bgCyan(pc.black(" Nebutra License Status ")));
 
   try {
@@ -139,7 +159,21 @@ export async function statusLicenseCommand(options: Record<string, unknown>) {
     const data = JSON.parse(content);
 
     if (data.licenseKey) {
-      if (!isQuiet) {
+      if (isJson) {
+        process.stdout.write(
+          `${JSON.stringify(
+            {
+              active: true,
+              keyPrefix: `${(data.licenseKey as string).substring(0, 8)}...`,
+              tier: data.tier ?? null,
+              type: data.type ?? null,
+              activatedAt: data.activatedAt ?? null,
+            },
+            null,
+            2,
+          )}\n`,
+        );
+      } else if (!isQuiet) {
         p.log.success(pc.green("License is active!"));
         p.log.info(`Key:       ${(data.licenseKey as string).substring(0, 8)}...`);
         if (data.tier) p.log.info(`Tier:      ${pc.bold(data.tier as string)}`);
@@ -157,7 +191,9 @@ export async function statusLicenseCommand(options: Record<string, unknown>) {
       throw new Error("License key not found in config.");
     }
   } catch (_error) {
-    if (!isQuiet) {
+    if (isJson) {
+      process.stdout.write(`${JSON.stringify({ active: false }, null, 2)}\n`);
+    } else if (!isQuiet) {
       p.log.warn(pc.yellow("No active license found locally."));
       p.log.message(
         pc.dim(
@@ -185,15 +221,17 @@ export function registerLicenseCommand(program: Command): void {
       "Validate and record a license key locally (support/billing record, not a feature unlock)",
     )
     .option("--quiet", "Suppress output")
-    .action(async (key: string, options) => {
-      await activateLicenseCommand(key, options);
+    .action(async (key: string, options: Record<string, unknown>, command: Command) => {
+      const globalOptions = command?.optsWithGlobals ? command.optsWithGlobals() : options;
+      await activateLicenseCommand(key, { ...globalOptions, ...options });
     });
 
   licenseCmd
     .command("status")
     .description("Check the locally configured license status")
     .option("--quiet", "Suppress output")
-    .action(async (options) => {
-      await statusLicenseCommand(options);
+    .action(async (options: Record<string, unknown>, command: Command) => {
+      const globalOptions = command?.optsWithGlobals ? command.optsWithGlobals() : options;
+      await statusLicenseCommand({ ...globalOptions, ...options });
     });
 }

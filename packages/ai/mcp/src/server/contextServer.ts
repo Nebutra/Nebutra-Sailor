@@ -10,8 +10,10 @@ import {
   ListToolsRequestSchema,
   ReadResourceRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
 import {
   encodePreset,
+  type Preset,
   presetArgument,
   presetJsonSchema,
   readPresetInput,
@@ -215,9 +217,15 @@ export const STUDIO_TOOLS = [
     },
   },
   {
+    name: "studio_list",
+    description:
+      "List presets saved to the authenticated Sailor Studio account (uses NEBUTRA_TOKEN), newest first.",
+    inputSchema: { type: "object", properties: {}, required: [] },
+  },
+  {
     name: "studio_pull",
     description:
-      "Write an approved preset onto this Sailor project (packages/design/tokens/project/preset). Run `pnpm --filter @nebutra/tokens build` afterwards, or use `nebutra studio pull`, which does both.",
+      "Write an approved preset onto this Sailor project (packages/design/tokens/project/preset), or delete it for plain factory. Run `pnpm --filter @nebutra/tokens build` afterwards, or use `nebutra studio pull`, which does both.",
     inputSchema: { type: "object", properties: PRESET_ARG, required: ["preset"] },
   },
 ];
@@ -228,9 +236,46 @@ const text = (value: unknown) => ({
   ],
 });
 
-export function callStudioTool(projectRoot: string, name: string, args: Record<string, unknown>) {
+const isFactoryPreset = (preset: Preset): boolean =>
+  preset.base === "factory" && Object.keys(preset).length === 1;
+
+function resolveStudioApiBase(): string {
+  const configured = process.env.NEBUTRA_API_URL?.trim();
+  if (configured) return configured.replace(/\/+$/, "");
+  try {
+    return getBrandOrigin("api").replace(/\/+$/, "");
+  } catch {
+    return "http://localhost:3001";
+  }
+}
+
+export async function callStudioTool(
+  projectRoot: string,
+  name: string,
+  args: Record<string, unknown>,
+) {
   try {
     if (name === "studio_preset_schema") return text(presetJsonSchema());
+    if (name === "studio_list") {
+      const token = process.env.NEBUTRA_TOKEN?.trim();
+      if (!token) {
+        throw new Error(
+          "Not logged in. Set NEBUTRA_TOKEN or run `nebutra login` to sync presets with Studio.",
+        );
+      }
+      const res = await fetch(`${resolveStudioApiBase()}/api/v1/studio/presets`, {
+        headers: {
+          authorization: `Bearer ${token}`,
+          "content-type": "application/json",
+        },
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!res.ok) {
+        throw new Error(`The gateway answered ${res.status}.`);
+      }
+      const payload = (await res.json()) as { presets?: unknown[] };
+      return text({ presets: payload.presets ?? [] });
+    }
     const preset = readPresetInput(args.preset);
     const code = presetArgument(preset);
     if (name === "studio_preview") {
@@ -247,12 +292,28 @@ export function callStudioTool(projectRoot: string, name: string, args: Record<s
       if (!fs.existsSync(path.join(tokens, "package.json"))) {
         throw new Error(`${projectRoot} is not a Sailor project (no packages/design/tokens).`);
       }
+      if (fs.existsSync(path.join(tokens, "project", "brand.json"))) {
+        throw new Error(
+          "packages/design/tokens/project/brand.json is hand-authored and takes precedence over any preset. Remove it to use presets.",
+        );
+      }
       const file = path.join(tokens, "project", "preset");
+      if (isFactoryPreset(preset)) {
+        fs.rmSync(file, { force: true });
+        return text({
+          removed: path.relative(projectRoot, file),
+          code: null,
+          preset,
+          next: "pnpm --filter @nebutra/tokens build",
+        });
+      }
+      const encoded = encodePreset(preset);
       fs.mkdirSync(path.dirname(file), { recursive: true });
-      fs.writeFileSync(file, `${encodePreset(preset)}\n`);
+      fs.writeFileSync(file, `${encoded}\n`);
       return text({
         written: path.relative(projectRoot, file),
-        code,
+        code: encoded,
+        preset,
         next: "pnpm --filter @nebutra/tokens build",
       });
     }

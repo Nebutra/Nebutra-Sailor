@@ -7,13 +7,13 @@ Nebutra 提供三款命令行工具，各自承担不同职责。
 
 <CardGroup cols={3}>
   <Card title="create-sailor" icon="rocket" href="/zh/cli/create-sailor">
-    交互式向导引导你创建新项目，每个项目只需运行一次。
+    零提问全栈脚手架，一条命令创建新项目，每个项目只需运行一次。
   </Card>
   <Card title="nebutra CLI" icon="terminal" href="/zh/cli/nebutra-cli">
-    日常开发利器：脚手架代码、管理基础设施、运行迁移等。
+    日常开发利器：能力状态、Sailor Studio 预设、UI 组件契约、数据库与代码生成。
   </Card>
   <Card title="pnpm scripts" icon="wrench" href="/zh/cli/pnpm-scripts">
-    Turborepo 编排的构建、Lint、测试和部署脚本。
+    Turborepo 编排的构建、Lint、治理门禁、测试和部署脚本。
   </Card>
 </CardGroup>
 
@@ -43,6 +43,8 @@ pnpm exec nebutra --help
 | 验证环境变量 | `nebutra env validate` |
 | 检查能力就绪状态（live / local-fallback / missing-key） | `nebutra status` |
 | 按已声明的能力列表核对环境变量 | `nebutra sync` |
+| 应用 Sailor Studio 外观预设或设计语言 | `nebutra studio pull` 或 `nebutra theme apply` |
+| 检索与查看 `@nebutra/ui` 组件契约 | `nebutra ui search` / `nebutra ui component` |
 | 构建、Lint、类型检查、测试 | `pnpm build / lint / typecheck / test` |
 | 启动开发服务器 | `pnpm dev` 或 `nebutra dev` |
 | 使用 changesets 发布包 | `pnpm release` |
@@ -71,7 +73,12 @@ pnpm exec nebutra --help
 | `4` | 权限不足 |
 | `5` | 冲突 / 已存在 |
 | `6` | 网络错误（可重试） |
+| `7` | 请求超时（可重试） |
+| `8` | 用户取消 |
+| `9` | 配置错误 |
 | `10` | Dry-run 成功（未作任何更改） |
+| `11` | 环境或契约不兼容 |
+| `12` | 资源耗尽 |
 
 ## 环境变量
 

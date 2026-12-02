@@ -17,8 +17,8 @@ Options:
   -p, --pm <id>             package manager (default: pnpm — the workspace needs it)
       --no-install          skip package install
       --no-git              skip git init
-  -y, --yes                 non-interactive
-      --preset <code>       the look from Sailor Studio (preset code or language id)
+  -y, --yes                 non-interactive (use ./my-app when name is omitted)
+      --preset <preset>     look from Sailor Studio (linear, vercel, code, URL, or .json)
       --dry-run             preview actions without writing files
       --json                machine-readable output (NDJSON events)
       --no-color            disable color output

@@ -7,9 +7,10 @@ import pc from "picocolors";
 import { ExitCode } from "../utils/exit-codes";
 import { nebultraCommand } from "./metadata";
 
-const KNOWN_COMMANDS = (nebultraCommand.subcommands ?? []).map((command) => command.name);
+const SUBCOMMANDS = nebultraCommand.subcommands ?? [];
+const KNOWN_COMMANDS = SUBCOMMANDS.map((command) => command.name);
 
-const COMMAND_DESCRIPTIONS: Record<string, string> = {
+export const COMMAND_DESCRIPTIONS: Record<string, string> = {
   init: "Initialize a Nebutra project and create nebutra.config.json",
   mcp: "Start the Nebutra MCP server for AI agents and editors",
   completions: "Generate shell completions",
@@ -19,7 +20,7 @@ const COMMAND_DESCRIPTIONS: Record<string, string> = {
   i18n: "Manage localization files and multilingual product copy",
   infra: "Manage local infrastructure services",
   env: "Validate and manage environment variables",
-  license: "Manage Nebutra Sailor commercial license activation and status",
+  license: "Record a support/billing license key locally",
   db: "Database migration and management",
   generate: "Scaffold apps, modules, and code",
   dev: "Start development server",
@@ -32,6 +33,7 @@ const COMMAND_DESCRIPTIONS: Record<string, string> = {
   apply: "Put a Sailor Studio preset on this project",
   studio: "Sailor Studio for agents: preset schema, review link, pull",
   admin: "Platform staff administration: list, grant, revoke",
+  ui: "Search, inspect, validate, and migrate @nebutra/ui components",
   ai: "AI provider and gateway routing configuration",
   services: "Microservice management",
   secrets: "Encrypted secrets management",
@@ -44,6 +46,13 @@ const COMMAND_DESCRIPTIONS: Record<string, string> = {
   status: "Show capability readiness (live/local-fallback/missing-key)",
   sync: "Sync .env.example/.env.local with declared capabilities",
 };
+
+function describeCommand(commandName: string): string {
+  const explicit = COMMAND_DESCRIPTIONS[commandName];
+  if (explicit) return explicit;
+  const fallback = SUBCOMMANDS.find((cmd) => cmd.name === commandName)?.description;
+  return fallback ?? `Run ${commandName} command`;
+}
 
 const KNOWN_FLAGS = [
   "--help",
@@ -60,16 +69,19 @@ const KNOWN_FLAGS = [
   "--json",
   "--no-browser",
   "--poll",
+  "--preset",
+  "--only",
+  "--no-build",
 ];
 
 const fishSubcommands = KNOWN_COMMANDS.map(
   (command) =>
-    `complete -c nebutra -n "__fish_use_subcommand_only" -f -a "${command}" -d "${COMMAND_DESCRIPTIONS[command]}"`,
+    `complete -c nebutra -n "__fish_use_subcommand_only" -f -a "${command}" -d "${describeCommand(command)}"`,
 ).join("\n");
 
 /**
  * Generate bash completion script.
- * Provides basic completion for commands and flags.
+ * Provides completion for top-level commands, subcommands, and flags.
  */
 function generateBashCompletion(): string {
   return `#!/usr/bin/env bash
@@ -79,6 +91,7 @@ _nebutra_completions() {
   COMPREPLY=()
   cur="\${COMP_WORDS[COMP_CWORD]}"
   prev="\${COMP_WORDS[COMP_CWORD-1]}"
+  cmd="\${COMP_WORDS[1]}"
 
   # Subcommands
   local subcommands="${KNOWN_COMMANDS.join(" ")}"
@@ -86,15 +99,28 @@ _nebutra_completions() {
   # Flags
   local flags="${KNOWN_FLAGS.join(" ")}"
 
-  if [[ \${cur} == -* ]]; then
+  if [[ "\${cmd}" == "apply" && ( \${cur} == -* || "\${prev}" == "apply" ) ]]; then
+    COMPREPLY=( $(compgen -W "--preset --only --no-build --format --help" -- \${cur}) )
+  elif [[ \${cur} == -* ]]; then
     # Complete flags
     COMPREPLY=( $(compgen -W "\${flags}" -- \${cur}) )
   elif [[ \${COMP_CWORD} -eq 1 ]]; then
     # Complete subcommands at position 1
     COMPREPLY=( $(compgen -W "\${subcommands}" -- \${cur}) )
   elif [[ "\${prev}" == "completions" ]]; then
-    # completions command takes shell type
     COMPREPLY=( $(compgen -W "bash zsh fish install" -- \${cur}) )
+  elif [[ "\${prev}" == "theme" ]]; then
+    COMPREPLY=( $(compgen -W "list inspect apply" -- \${cur}) )
+  elif [[ "\${prev}" == "studio" ]]; then
+    COMPREPLY=( $(compgen -W "schema preview list pull" -- \${cur}) )
+  elif [[ "\${prev}" == "ui" ]]; then
+    COMPREPLY=( $(compgen -W "search component validate migrate" -- \${cur}) )
+  elif [[ "\${prev}" == "brand" ]]; then
+    COMPREPLY=( $(compgen -W "init apply palette sync verify" -- \${cur}) )
+  elif [[ "\${prev}" == "generate" || "\${prev}" == "gen" ]]; then
+    COMPREPLY=( $(compgen -W "app package route component" -- \${cur}) )
+  elif [[ "\${prev}" == "admin" ]]; then
+    COMPREPLY=( $(compgen -W "staff" -- \${cur}) )
   fi
 
   return 0
@@ -106,14 +132,14 @@ complete -o bashdefault -o default -o nospace -F _nebutra_completions nebutra
 
 /**
  * Generate zsh completion script.
- * Provides command and flag completion for zsh.
+ * Provides command, subcommand, and flag completion for zsh.
  */
 function generateZshCompletion(): string {
   return `#compdef nebutra
 
 _nebutra() {
   local -a commands=(
-    ${KNOWN_COMMANDS.map((command) => `"${command}:${COMMAND_DESCRIPTIONS[command]}"`).join("\n    ")}
+    ${KNOWN_COMMANDS.map((command) => `"${command}:${describeCommand(command)}"`).join("\n    ")}
   )
 
   local -a global_flags=(
@@ -125,9 +151,19 @@ _nebutra() {
     "--json[Emit machine-readable JSON]"
   )
 
+  local -a doctor_flags=(
+    "--json[Emit machine-readable JSON]"
+  )
+
   local -a sync_flags=(
     "--dry-run[Preview planned additions without writing files]"
     "--json[Emit machine-readable JSON]"
+  )
+
+  local -a apply_flags=(
+    "--preset[Preset code from Sailor Studio, or a design language id]"
+    "--only[Change only one group of knobs: theme | fonts]"
+    "--no-build[Write the preset without rebuilding the tokens]"
   )
 
   local -a mcp_flags=(
@@ -148,6 +184,51 @@ _nebutra() {
       completions)
         _values "shell type" bash zsh fish install
         ;;
+      theme)
+        if (( CURRENT == 3 )); then
+          _values "theme subcommand" list inspect apply
+        else
+          _arguments "*:options:($global_flags)"
+        fi
+        ;;
+      studio)
+        if (( CURRENT == 3 )); then
+          _values "studio subcommand" schema preview list pull
+        else
+          _arguments "*:options:($global_flags)"
+        fi
+        ;;
+      ui)
+        if (( CURRENT == 3 )); then
+          _values "ui subcommand" search component validate migrate
+        else
+          _arguments "*:options:($global_flags)"
+        fi
+        ;;
+      brand)
+        if (( CURRENT == 3 )); then
+          _values "brand subcommand" init apply palette sync verify
+        else
+          _arguments "*:options:($global_flags)"
+        fi
+        ;;
+      generate|gen)
+        if (( CURRENT == 3 )); then
+          _values "generate subcommand" app package route component
+        else
+          _arguments "*:options:($global_flags)"
+        fi
+        ;;
+      admin)
+        if (( CURRENT == 3 )); then
+          _values "admin subcommand" staff
+        else
+          _arguments "*:options:($global_flags)"
+        fi
+        ;;
+      apply)
+        _arguments "*:options:($global_flags $apply_flags)"
+        ;;
       mcp)
         _arguments "*:options:($global_flags $mcp_flags)"
         ;;
@@ -156,6 +237,9 @@ _nebutra() {
         ;;
       status)
         _arguments "*:options:($global_flags $status_flags)"
+        ;;
+      doctor)
+        _arguments "*:options:($global_flags $doctor_flags)"
         ;;
       sync)
         _arguments "*:options:($global_flags $sync_flags)"
@@ -173,7 +257,7 @@ _nebutra
 
 /**
  * Generate fish completion script.
- * Provides command and flag completion for fish shell.
+ * Provides command, subcommand, and flag completion for fish shell.
  */
 function generateFishCompletion(): string {
   return `# Fish shell completions for nebutra
@@ -187,8 +271,47 @@ ${fishSubcommands}
 complete -c nebutra -f -a "--help" -d "Show help message"
 complete -c nebutra -f -a "--version" -d "Show version"
 
-# status command flags
+# theme subcommands
+complete -c nebutra -n "__fish_seen_subcommand_from theme" -f -a "list" -d "List design languages"
+complete -c nebutra -n "__fish_seen_subcommand_from theme" -f -a "inspect" -d "Inspect a design language"
+complete -c nebutra -n "__fish_seen_subcommand_from theme" -f -a "apply" -d "Apply a design language"
+
+# studio subcommands
+complete -c nebutra -n "__fish_seen_subcommand_from studio" -f -a "schema" -d "Print preset JSON Schema"
+complete -c nebutra -n "__fish_seen_subcommand_from studio" -f -a "preview" -d "Validate and preview a preset"
+complete -c nebutra -n "__fish_seen_subcommand_from studio" -f -a "list" -d "List saved Studio presets"
+complete -c nebutra -n "__fish_seen_subcommand_from studio" -f -a "pull" -d "Pull a preset onto this project"
+
+# ui subcommands
+complete -c nebutra -n "__fish_seen_subcommand_from ui" -f -a "search" -d "Search @nebutra/ui component contracts"
+complete -c nebutra -n "__fish_seen_subcommand_from ui" -f -a "component" -d "Inspect a component contract"
+complete -c nebutra -n "__fish_seen_subcommand_from ui" -f -a "validate" -d "Validate component production evidence"
+complete -c nebutra -n "__fish_seen_subcommand_from ui" -f -a "migrate" -d "Show migration hints for a component"
+
+# brand subcommands
+complete -c nebutra -n "__fish_seen_subcommand_from brand" -f -a "init" -d "Initialize brand configuration"
+complete -c nebutra -n "__fish_seen_subcommand_from brand" -f -a "apply" -d "Apply brand configuration"
+complete -c nebutra -n "__fish_seen_subcommand_from brand" -f -a "palette" -d "Generate brand color palette"
+complete -c nebutra -n "__fish_seen_subcommand_from brand" -f -a "sync" -d "Synchronize brand tokens"
+complete -c nebutra -n "__fish_seen_subcommand_from brand" -f -a "verify" -d "Verify brand token consistency"
+
+# generate subcommands
+complete -c nebutra -n "__fish_seen_subcommand_from generate" -f -a "app" -d "Scaffold a Next.js app"
+complete -c nebutra -n "__fish_seen_subcommand_from generate" -f -a "package" -d "Scaffold a categorized package"
+complete -c nebutra -n "__fish_seen_subcommand_from generate" -f -a "route" -d "Scaffold a Hono API route"
+complete -c nebutra -n "__fish_seen_subcommand_from generate" -f -a "component" -d "Scaffold a UI component"
+
+# admin subcommands
+complete -c nebutra -n "__fish_seen_subcommand_from admin" -f -a "staff" -d "Manage platform staff grants"
+
+# apply command flags
+complete -c nebutra -n "__fish_seen_subcommand_from apply" -f -a "--preset" -d "Preset code or design language id"
+complete -c nebutra -n "__fish_seen_subcommand_from apply" -f -a "--only" -d "Change only one group of knobs: theme | fonts"
+complete -c nebutra -n "__fish_seen_subcommand_from apply" -f -a "--no-build" -d "Write preset without rebuilding tokens"
+
+# status and doctor command flags
 complete -c nebutra -n "__fish_seen_subcommand_from status" -f -a "--json" -d "Emit machine-readable JSON"
+complete -c nebutra -n "__fish_seen_subcommand_from doctor" -f -a "--json" -d "Emit machine-readable JSON"
 
 # sync command flags
 complete -c nebutra -n "__fish_seen_subcommand_from sync" -f -a "--dry-run" -d "Preview planned additions without writing files"

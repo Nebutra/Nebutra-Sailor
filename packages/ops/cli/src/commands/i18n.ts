@@ -2,7 +2,7 @@ import fs, { lstatSync, readdirSync, readFileSync, writeFileSync } from "node:fs
 import path from "node:path";
 import type { Command } from "commander";
 import pc from "picocolors";
-import { delegate, findMonorepoRootOrExit, pnpmRun } from "../utils/delegate";
+import { delegate, findMonorepoRootOrExit } from "../utils/delegate";
 import { ExitCode } from "../utils/exit-codes";
 import { logger } from "../utils/logger";
 
@@ -33,43 +33,68 @@ interface StatusResult {
  */
 function findMessageDirectories(): Map<string, string> {
   const dirs = new Map<string, string>();
-  const appsDir = path.join(findMonorepoRootOrExit(), "apps");
+  const root = findMonorepoRootOrExit();
+  const appsDir = path.join(root, "apps");
 
-  if (!fs.existsSync(appsDir)) {
-    return dirs;
+  if (fs.existsSync(appsDir)) {
+    try {
+      const appFolders = readdirSync(appsDir);
+
+      for (const app of appFolders) {
+        const appPath = path.join(appsDir, app);
+        for (const relMessages of ["messages", path.join("src", "messages")]) {
+          const messagesPath = path.join(appPath, relMessages);
+          if (fs.existsSync(messagesPath) && lstatSync(messagesPath).isDirectory()) {
+            dirs.set(app, messagesPath);
+            break;
+          }
+        }
+      }
+    } catch (error) {
+      logger.debug(
+        `Error scanning apps directory: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
   }
 
-  try {
-    const appFolders = readdirSync(appsDir);
-
-    for (const app of appFolders) {
-      const appPath = path.join(appsDir, app);
-      const messagesPath = path.join(appPath, "messages");
-
-      if (fs.existsSync(messagesPath) && lstatSync(messagesPath).isDirectory()) {
-        dirs.set(app, messagesPath);
+  if (dirs.size === 0) {
+    for (const relMessages of ["messages", path.join("src", "messages")]) {
+      const rootMessages = path.join(root, relMessages);
+      if (fs.existsSync(rootMessages) && lstatSync(rootMessages).isDirectory()) {
+        dirs.set(path.basename(root), rootMessages);
+        break;
       }
     }
-  } catch (error) {
-    logger.debug(
-      `Error scanning apps directory: ${error instanceof Error ? error.message : String(error)}`,
-    );
   }
 
   return dirs;
 }
 
+export function getNestedLocaleValue(obj: Record<string, unknown>, dotPath: string): unknown {
+  return dotPath.split(".").reduce<unknown>((current, segment) => {
+    if (
+      current !== null &&
+      typeof current === "object" &&
+      !Array.isArray(current) &&
+      segment in (current as Record<string, unknown>)
+    ) {
+      return (current as Record<string, unknown>)[segment];
+    }
+    return undefined;
+  }, obj);
+}
+
 /**
  * Parse a locale JSON file and extract all keys (flattened)
  */
-function extractKeys(obj: any, prefix = ""): Set<string> {
+function extractKeys(obj: Record<string, unknown>, prefix = ""): Set<string> {
   const keys = new Set<string>();
 
   for (const [key, value] of Object.entries(obj)) {
     const fullKey = prefix ? `${prefix}.${key}` : key;
 
     if (typeof value === "object" && value !== null && !Array.isArray(value)) {
-      const nestedKeys = extractKeys(value, fullKey);
+      const nestedKeys = extractKeys(value as Record<string, unknown>, fullKey);
       for (const k of nestedKeys) {
         keys.add(k);
       }
@@ -84,10 +109,10 @@ function extractKeys(obj: any, prefix = ""): Set<string> {
 /**
  * Load a locale JSON file
  */
-function loadLocaleFile(filePath: string): Record<string, any> | null {
+function loadLocaleFile(filePath: string): Record<string, unknown> | null {
   try {
     const content = readFileSync(filePath, "utf-8");
-    return JSON.parse(content);
+    return JSON.parse(content) as Record<string, unknown>;
   } catch (error) {
     logger.debug(
       `Failed to parse ${filePath}: ${error instanceof Error ? error.message : String(error)}`,
@@ -97,56 +122,69 @@ function loadLocaleFile(filePath: string): Record<string, any> | null {
 }
 
 /**
- * Format output based on requested format
- */
-function _formatOutput(data: any, format?: string) {
-  if (format === "json") {
-    console.log(JSON.stringify(data, null, 2));
-  } else {
-    return data; // Will be formatted by the handler
-  }
-}
-
-/**
  * Handle 'nebutra i18n sync' command
  */
 async function handleI18nSync(options: I18nCommandOptions) {
-  logger.info("Syncing language files across the project...");
+  const isJson = options.format === "json";
+  if (!isJson) {
+    logger.info("Syncing language files across the project...");
+  }
 
-  // First try the landing translate script (if it exists)
-  const result = await pnpmRun("translate", {
-    filter: "landing",
+  const root = findMonorepoRootOrExit();
+  const scriptPath = path.join(root, "scripts", "i18n-sync.mjs");
+  if (!options.dryRun && !fs.existsSync(scriptPath)) {
+    logger.error(`Missing sync script at ${scriptPath}.`);
+    process.exit(ExitCode.NOT_FOUND);
+  }
+
+  const syncResult = await delegate({
+    command: "node",
+    args: ["scripts/i18n-sync.mjs"],
+    cwd: root,
     dryRun: options.dryRun,
-    interactive: options.interactive ?? true,
+    interactive: isJson ? false : (options.interactive ?? true),
+    label: "Sync language files",
   });
 
-  if (result.exitCode !== 0) {
-    logger.warn("Landing page translate script not found or failed. Trying sync-lang.mjs...");
-
-    const syncResult = await delegate({
-      command: "node",
-      args: ["scripts/sync-lang.mjs"],
-      dryRun: options.dryRun,
-      interactive: options.interactive ?? true,
-      label: "Sync language files",
-    });
-
-    if (syncResult.exitCode !== 0) {
-      logger.error("Failed to sync language files");
-      process.exit(syncResult.exitCode);
+  if (syncResult.exitCode !== 0) {
+    if (!isJson) {
+      logger.error(syncResult.stderr || "Failed to sync language files");
+    } else {
+      console.log(
+        JSON.stringify(
+          {
+            command: "i18n:sync",
+            exitCode: syncResult.exitCode,
+            success: false,
+            ...(syncResult.stderr && { stderr: syncResult.stderr }),
+          },
+          null,
+          2,
+        ),
+      );
     }
+    process.exit(syncResult.exitCode);
+  }
 
-    if (options.format === "json") {
-      console.log(JSON.stringify({ command: "i18n:sync", exitCode: 0, success: true }, null, 2));
-    } else if (!options.dryRun) {
-      logger.success("Language files synced successfully");
+  if (isJson) {
+    console.log(
+      JSON.stringify(
+        {
+          command: "i18n:sync",
+          exitCode: 0,
+          success: true,
+          ...(options.dryRun ? { dryRun: true } : {}),
+          ...(syncResult.stdout && { stdout: syncResult.stdout }),
+        },
+        null,
+        2,
+      ),
+    );
+  } else if (!options.dryRun) {
+    if (syncResult.stdout) {
+      console.log(syncResult.stdout);
     }
-  } else {
-    if (options.format === "json") {
-      console.log(JSON.stringify({ command: "i18n:sync", exitCode: 0, success: true }, null, 2));
-    } else if (!options.dryRun) {
-      logger.success("Language files synced successfully");
-    }
+    logger.success("Language files synced successfully");
   }
 }
 
@@ -154,7 +192,53 @@ async function handleI18nSync(options: I18nCommandOptions) {
  * Handle 'nebutra i18n validate' command
  */
 async function handleI18nValidate(options: I18nCommandOptions) {
-  logger.info("Validating translation files...");
+  const isJson = options.format === "json";
+  if (!isJson) {
+    logger.info("Validating translation files...");
+  }
+
+  const root = findMonorepoRootOrExit();
+  const verifyScript = path.join(root, "scripts", "verify-i18n-keys.mjs");
+  if (fs.existsSync(verifyScript)) {
+    const verifyResult = await delegate({
+      command: "node",
+      args: ["scripts/verify-i18n-keys.mjs"],
+      cwd: root,
+      dryRun: options.dryRun,
+      interactive: isJson ? false : (options.interactive ?? true),
+      label: "Verify i18n keys",
+    });
+
+    if (isJson) {
+      console.log(
+        JSON.stringify(
+          {
+            command: "i18n:validate",
+            exitCode: verifyResult.exitCode,
+            success: verifyResult.exitCode === 0,
+            ...(verifyResult.stdout && { stdout: verifyResult.stdout }),
+            ...(verifyResult.stderr && { stderr: verifyResult.stderr }),
+          },
+          null,
+          2,
+        ),
+      );
+    } else {
+      if (verifyResult.stdout) {
+        console.log(verifyResult.stdout);
+      }
+      if (verifyResult.exitCode === 0) {
+        logger.success("All translation files passed key verification");
+      } else if (verifyResult.stderr) {
+        console.error(verifyResult.stderr);
+      }
+    }
+
+    if (verifyResult.exitCode !== 0) {
+      process.exit(verifyResult.exitCode);
+    }
+    return;
+  }
 
   const messagesDirs = findMessageDirectories();
 
@@ -318,15 +402,15 @@ async function handleI18nAdd(locale: string, options: I18nCommandOptions) {
       }
 
       // Create a copy with empty string values to indicate missing translations
-      const newLocaleData = JSON.parse(JSON.stringify(referenceData));
+      const newLocaleData = JSON.parse(JSON.stringify(referenceData)) as Record<string, unknown>;
 
       // Recursively set all string values to empty
-      function emptyValues(obj: any): void {
+      function emptyValues(obj: Record<string, unknown>): void {
         for (const key in obj) {
           if (typeof obj[key] === "string") {
             obj[key] = "";
           } else if (typeof obj[key] === "object" && obj[key] !== null) {
-            emptyValues(obj[key]);
+            emptyValues(obj[key] as Record<string, unknown>);
           }
         }
       }
@@ -418,11 +502,10 @@ async function handleI18nStatus(options: I18nCommandOptions) {
           continue;
         }
 
-        const localeKeys = extractKeys(localeData);
-        const translatedKeys = Array.from(localeKeys).filter((k) => {
-          // Count as translated if key exists and value is non-empty
-          const value = localeData[k.split(".")[0]];
-          return value !== undefined && value !== "";
+        const translatedKeys = Array.from(referenceKeys).filter((k) => {
+          // Count as translated if key exists at nested dot-path and value is non-empty
+          const value = getNestedLocaleValue(localeData, k);
+          return value !== undefined && value !== null && value !== "";
         }).length;
 
         const missingKeys = referenceKeys.size - translatedKeys;

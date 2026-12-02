@@ -33,40 +33,74 @@ interface TypecheckOptions extends DevOptions {
 }
 
 /**
- * Valid turbo `--filter` short names for monorepo apps/backends.
- * Product apps (forge/router/…) exist only in Nebutra-Sailor; scaffolded
- * projects omit them via .templateignore — filter will simply no-op if missing.
+ * Canonical mapping from CLI `--app` short names (and aliases) to true
+ * monorepo workspace package names for `turbo --filter`.
  */
-const VALID_APPS = [
+export const APP_PACKAGE_MAP: Record<string, string> = {
   // Scaffold core
-  "landing",
+  web: "@nebutra/web",
+  landing: "@nebutra/landing",
+  storybook: "@nebutra/storybook",
+  idp: "@nebutra/idp",
+  "mail-preview": "@nebutra/mail-preview",
+  gateway: "@nebutra/gateway",
+  "backends/gateway": "@nebutra/gateway",
+  // Monorepo product surfaces (stripped from Sailor-Template)
+  admin: "@nebutra/admin",
+  auth: "@nebutra/auth-center",
+  "auth-center": "@nebutra/auth-center",
+  design: "@nebutra/design",
+  studio: "@nebutra/studio",
+  router: "@nebutra/router",
+  forge: "@nebutra/forge",
+  "sailor-docs": "@nebutra/sailor-docs",
+  docs: "@nebutra/sailor-docs",
+  kcq: "@nebutra/kcq",
+  "kcq-docs": "@nebutra/kcq-docs",
+};
+
+/**
+ * Canonical short names advertised in `--help` and invalid-app suggestions.
+ */
+export const VALID_APPS = [
+  // Scaffold core
   "web",
+  "landing",
   "storybook",
-  "design-docs",
   "idp",
   "mail-preview",
   "gateway",
-  // Monorepo product surfaces (stripped from Sailor-Template)
+  // Monorepo product surfaces
   "admin",
   "auth",
   "design",
-  "forge",
-  "router",
-  "sailor-docs",
   "studio",
-];
+  "router",
+  "forge",
+  "sailor-docs",
+  "docs",
+  "kcq",
+  "kcq-docs",
+] as const;
 
 /**
- * Validate app filter
+ * Validate and resolve an `--app` filter to its workspace package name.
  */
-function validateApp(app: string): string {
-  const appName = `@nebutra/${app}`;
-  if (!VALID_APPS.includes(app)) {
+export function resolveAppFilter(app: string): string {
+  if (app === "design-docs") {
+    throw new Error(
+      `App ${pc.red("design-docs")} has been retired. Use ${pc.cyan("--app=design")} or ${pc.cyan("--app=sailor-docs")} instead.`,
+    );
+  }
+  const mapped = APP_PACKAGE_MAP[app];
+  if (!mapped) {
     const suggestion = pc.yellow(`Valid apps: ${VALID_APPS.join(", ")}`);
     throw new Error(`Invalid app: ${pc.red(app)}\n${suggestion}`);
   }
-  return appName;
+  return mapped;
 }
+
+const validateApp = resolveAppFilter;
 
 /**
  * Handle dev command
@@ -90,8 +124,7 @@ export async function devCommand(options: DevOptions) {
 
   try {
     if (options.app) {
-      validateApp(options.app);
-      const appName = `@nebutra/${options.app}`;
+      const appName = validateApp(options.app);
       if (!options.quiet) {
         p.log.info(pc.cyan(`Starting dev server for ${pc.bold(appName)}...`));
       }
@@ -143,8 +176,7 @@ export async function buildCommand(options: BuildOptions) {
     }
 
     if (options.app) {
-      validateApp(options.app);
-      const appName = `@nebutra/${options.app}`;
+      const appName = validateApp(options.app);
       if (!options.quiet) {
         p.log.info(pc.cyan(`Building ${pc.bold(appName)}...`));
       }
@@ -199,8 +231,7 @@ export async function lintCommand(options: LintOptions) {
     }
 
     if (options.app) {
-      validateApp(options.app);
-      const appName = `@nebutra/${options.app}`;
+      const appName = validateApp(options.app);
       if (!options.quiet) {
         p.log.info(pc.cyan(`Linting ${pc.bold(appName)}...`));
       }
@@ -253,8 +284,7 @@ export async function typecheckCommand(options: TypecheckOptions) {
 
   try {
     if (options.app) {
-      validateApp(options.app);
-      const appName = `@nebutra/${options.app}`;
+      const appName = validateApp(options.app);
       if (!options.quiet) {
         p.log.info(pc.cyan(`Type-checking ${pc.bold(appName)}...`));
       }

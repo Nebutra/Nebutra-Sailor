@@ -92,9 +92,9 @@ export function buildProgram(options: BuildProgramOptions): Command {
     .description("Initialize a Nebutra project and create nebutra.config.json")
     .option("--dry-run", "Preview changes without writing files (exits with code 10)")
     .option("--if-not-exists", "Skip initialization if nebutra.config.json already exists")
-    .action((options) =>
+    .action((options, command: Command) =>
       runCommand(async () => {
-        const globalOptions = options.optsWithGlobals ? options.optsWithGlobals() : options;
+        const globalOptions = command?.optsWithGlobals ? command.optsWithGlobals() : options;
         await initCommand({
           dryRun: options.dryRun || false,
           yes: globalOptions.yes || false,
@@ -145,50 +145,125 @@ export function buildProgram(options: BuildProgramOptions): Command {
   program
     .command("doctor")
     .description("Check your Nebutra project setup for common issues")
-    .action(() =>
+    .option("--json", "Emit machine-readable JSON")
+    .action((options: { json?: boolean; format?: string }, command: Command) =>
       runCommand(async () => {
         const { logger } = await import("./utils/logger");
-        const { findMonorepoRootOrExit } = await import("./utils/delegate");
+        const { findMonorepoRoot, findMonorepoRootOrExit } = await import("./utils/delegate");
         const fs = await import("node:fs");
         const path = await import("node:path");
 
-        logger.info("Running project health check...");
+        const globalOptions: Record<string, unknown> = command?.optsWithGlobals
+          ? command.optsWithGlobals()
+          : options;
+        const isJson =
+          Boolean(options?.json) ||
+          globalOptions.format === "json" ||
+          process.env.NEBUTRA_OUTPUT_FORMAT === "json";
+
+        interface DoctorCheck {
+          name: string;
+          status: "ok" | "warn" | "error";
+          message: string;
+        }
+
+        const checks: DoctorCheck[] = [];
         let hasErrors = false;
-        const root = findMonorepoRootOrExit();
+        const nodeVersion = process.version;
+
+        const recordCheck = (
+          name: string,
+          status: DoctorCheck["status"],
+          message: string,
+        ): void => {
+          checks.push({ name, status, message });
+          if (status === "error") {
+            hasErrors = true;
+          }
+          if (isJson) return;
+          if (status === "ok") logger.success(message);
+          else if (status === "warn") logger.warn(message);
+          else logger.error(message);
+        };
+
+        if (!isJson) {
+          logger.info("Running project health check...");
+        }
+
+        let root: string;
+        if (isJson) {
+          try {
+            root = findMonorepoRoot();
+          } catch (err) {
+            const message = err instanceof Error ? err.message : String(err);
+            process.stdout.write(
+              `${JSON.stringify(
+                {
+                  healthy: false,
+                  nodeVersion,
+                  checks: [{ name: "root", status: "error", message }],
+                  preset: "factory",
+                  root: null,
+                },
+                null,
+                2,
+              )}\n`,
+            );
+            process.exit(ExitCode.CONFIG_ERROR);
+          }
+        } else {
+          root = findMonorepoRootOrExit();
+        }
 
         // Check Node version
-        const nodeVersion = process.version;
         const majorVersion = parseInt(nodeVersion.replace("v", "").split(".")[0] ?? "0", 10);
         if (majorVersion < 22) {
-          logger.error(`Node.js >= 22 required, found ${nodeVersion}`);
-          hasErrors = true;
+          recordCheck("node", "error", `Node.js >= 22 required, found ${nodeVersion}`);
         } else {
-          logger.success(`Node.js version OK (${nodeVersion})`);
+          recordCheck("node", "ok", `Node.js version OK (${nodeVersion})`);
         }
 
         // Check nebutra.config.json
         if (fs.existsSync(path.join(root, "nebutra.config.json"))) {
-          logger.success("nebutra.config.json found");
+          recordCheck("config", "ok", "nebutra.config.json found");
         } else {
-          logger.warn("nebutra.config.json missing. Try running 'nebutra init'");
+          recordCheck("config", "warn", "nebutra.config.json missing. Try running 'nebutra init'");
         }
 
         // Check package.json
         if (fs.existsSync(path.join(root, "package.json"))) {
-          logger.success("package.json found");
+          recordCheck("package.json", "ok", "package.json found");
         } else {
-          logger.error("No package.json found in root directory");
-          hasErrors = true;
+          recordCheck("package.json", "error", "No package.json found in root directory");
         }
 
         // Check .env files
         const hasEnv =
           fs.existsSync(path.join(root, ".env")) || fs.existsSync(path.join(root, ".env.local"));
         if (hasEnv) {
-          logger.success("Environment variables configured");
+          recordCheck("env", "ok", "Environment variables configured");
         } else {
-          logger.warn("No .env or .env.local found. Some features may not work properly.");
+          recordCheck(
+            "env",
+            "warn",
+            "No .env or .env.local found. Some features may not work properly.",
+          );
         }
+
+        // Check active Sailor Studio preset (packages/design/tokens/project/preset)
+        const presetFile = path.join(root, "packages", "design", "tokens", "project", "preset");
+        let preset = "factory";
+        if (fs.existsSync(presetFile)) {
+          try {
+            const rawPreset = fs.readFileSync(presetFile, "utf8").trim();
+            if (rawPreset) {
+              preset = rawPreset;
+            }
+          } catch {
+            // fallback to "factory"
+          }
+        }
+        recordCheck("preset", "ok", `Sailor Studio preset: ${preset}`);
 
         // ─── Monorepo-layout drift checks ───────────────────────
         // The 2026-05 restructure moved apps/api-gateway → backends/gateway and
@@ -197,14 +272,16 @@ export function buildProgram(options: BuildProgramOptions): Command {
 
         const legacyApiGateway = path.join(root, "apps/api-gateway");
         if (fs.existsSync(legacyApiGateway)) {
-          logger.warn(
+          recordCheck(
+            "legacy-api-gateway",
+            "warn",
             "Legacy `apps/api-gateway/` present. Expected `backends/gateway/` — see CLAUDE.md for the W2.x restructure.",
           );
         }
 
         const backendsGateway = path.join(root, "backends/gateway");
         if (fs.existsSync(backendsGateway)) {
-          logger.success("backends/gateway/ present");
+          recordCheck("gateway", "ok", "backends/gateway/ present");
         } else if (fs.existsSync(path.join(root, "backends"))) {
           // backends/ exists but gateway doesn't — scaffold-only projects may
           // not include it. Quiet pass.
@@ -236,12 +313,14 @@ export function buildProgram(options: BuildProgramOptions): Command {
               if (fs.existsSync(pkgPath)) flatPackages.push(entry.name);
             }
             if (flatPackages.length > 0) {
-              logger.warn(
+              recordCheck(
+                "packages-layout",
+                "warn",
                 `Found ${flatPackages.length} uncategorized package(s) under packages/: ${flatPackages.join(", ")}. ` +
                   "Expected packages/<category>/<name>/ — see CLAUDE.md.",
               );
             } else {
-              logger.success("Packages follow categorized layout");
+              recordCheck("packages-layout", "ok", "Packages follow categorized layout");
             }
           } catch {
             // ignore — best-effort check
@@ -254,11 +333,37 @@ export function buildProgram(options: BuildProgramOptions): Command {
         const scaffoldMetaDir = path.join(root, ".nebutra");
         const scaffoldMetaFile = path.join(scaffoldMetaDir, "scaffold-meta.json");
         if (fs.existsSync(scaffoldMetaFile)) {
-          logger.success(".nebutra/scaffold-meta.json present (CLI-scaffolded project)");
+          recordCheck(
+            "scaffold-meta",
+            "ok",
+            ".nebutra/scaffold-meta.json present (CLI-scaffolded project)",
+          );
         } else if (fs.existsSync(scaffoldMetaDir)) {
-          logger.warn(
+          recordCheck(
+            "scaffold-meta",
+            "warn",
             ".nebutra/ directory exists but scaffold-meta.json is missing. Harmless — the marker is provenance only and grants nothing.",
           );
+        }
+
+        if (isJson) {
+          process.stdout.write(
+            `${JSON.stringify(
+              {
+                healthy: !hasErrors,
+                nodeVersion,
+                checks,
+                preset,
+                root,
+              },
+              null,
+              2,
+            )}\n`,
+          );
+          if (hasErrors) {
+            process.exit(ExitCode.CONFIG_ERROR);
+          }
+          return;
         }
 
         // Post-scaffold golden path when create-sailor marker is present
@@ -312,9 +417,11 @@ Examples:
   $ nebutra dev --app=web                 Start dev for the web app
   $ nebutra db migrate                    Run pending database migrations
   $ nebutra generate app blog             Scaffold a new app
-  $ nebutra brand palette --primary=#0047FF  Generate token-aligned blue palette
-  $ nebutra theme list --format json    List registry-backed themes
-  $ nebutra theme inspect nebutra       Inspect a theme governance manifest
+  $ nebutra brand palette --primary=#0033FE --secondary=#0BF1C3  Generate Silk-Refraction brand palette
+  $ nebutra theme list                      List all 9 design languages
+  $ nebutra theme inspect linear            Inspect a design language manifest
+  $ nebutra studio preview linear           Preview a Sailor Studio look
+  $ nebutra ui search button                Search @nebutra/ui component contracts
   $ nebutra infra up --lite               Start PostgreSQL + Redis
   $ nebutra test e2e                      Run Playwright E2E tests
   $ nebutra schema --all                  Full CLI schema (for Agents)

@@ -1,108 +1,104 @@
 # nebutra
 
-> The CLI for Sailor projects: status, dev, db, and codegen.
+> The unified CLI for Nebutra Sailor projects — capability readiness, Sailor Studio presets, design languages, `@nebutra/ui` contracts, database & infra workflows, and codegen.
 
 ## Installation
 
 ```bash
-npm install -g nebutra
-# or run directly
-npx nebutra
+npm install -g nebutra@latest
+# or run inside any Sailor workspace without global install
+pnpm exec nebutra --help
 ```
 
-## Usage
+## Quick Start
 
 ```bash
-# Initialize a new project
-nebutra init
+# Scaffold a new Sailor project (one-time creation entry point)
+npx create-sailor@latest my-app
+npx create-sailor@latest my-app --preset linear
 
-# Check capability readiness (live / local-fallback / missing-key)
-nebutra status
+# Inside a Sailor project:
+nebutra status                                  # Check live / local-fallback / missing-key per capability
+nebutra sync                                    # Reconcile .env.example / .env.local with declared capabilities
+nebutra doctor                                  # Validate Node, workspace layout, env, and active Studio preset
 
-# Sync .env.example / .env.local with the capabilities declared in nebutra.config.json
-nebutra sync
+# Sailor Studio & Design System:
+nebutra theme list                              # List all 9 design languages (factory, linear, vercel, stripe, …)
+nebutra theme inspect linear                    # Inspect a design language manifest
+nebutra theme apply linear                      # Apply a design language preset to this project
+nebutra studio preview linear --open            # Preview & review a preset in Sailor Studio
+nebutra studio pull --latest                    # Pull your newest saved look from Sailor Studio
+nebutra brand palette --primary=#0033FE --secondary=#0BF1C3
 
-# Scaffold a new project (separate tool — one creation entry point)
-npx create-sailor ./my-app
+# @nebutra/ui Agent Contracts:
+nebutra ui search button                        # Search @nebutra/ui components & patterns
+nebutra ui component button                     # Inspect imports, docs URL, and contract metadata
 
-# Start dev server
-nebutra dev --preset=ai-saas
-
-# Database migrations
-nebutra db migrate
-
-# Generate a new app or module
-nebutra generate app blog
-
-# Brand customization
-nebutra brand palette --primary=#0047FF
-
-# Project health check
-nebutra doctor
+# Day-to-day Development:
+nebutra dev --app=web                           # Start dev server for a single app
+nebutra db migrate                              # Run pending Prisma migrations
+nebutra generate app blog                       # Scaffold a Next.js 16 + Tailwind v4 app
+nebutra generate package billing-ext --category commerce
 ```
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `init` | Initialize project with `nebutra.config.json` |
-| `status` | Show capability readiness — live, local-fallback, or missing-key, per env (`--json`) |
-| `sync` | Make `.env.example`/`.env.local` agree with declared capabilities, idempotently (`--dry-run`, `--json`) |
-| `mcp` | Start the MCP server for AI agents and editors |
-| `dev` | Start development server |
-| `generate` | Scaffold apps, modules, and code |
-| `db` | Database migration and management |
-| `brand` | Color palette and brand customization |
-| `i18n` | Internationalization management |
-| `infra` | Infrastructure management (Docker, services) |
-| `env` | Environment variable management |
-| `license` | License activation and management |
-| `ai` | AI provider and gateway routing configuration |
-| `test` | Run unit/E2E tests |
-| `schema` | Output full CLI schema (for agents) |
-| `doctor` | Check project health |
-| `services` | Microservice management |
-| `secrets` | Encrypted secrets management |
-| `completions` | Generate shell completions for the current command surface |
-| `link` / `unlink` | Link or unlink the project to Nebutra platform metadata |
-| `login` | Authorize this machine with your Nebutra account (device flow, agent-friendly with `--json`) |
-| `whoami` | Show the Nebutra identity this machine is authorized as |
-| `logout` / `upgrade` | Session and CLI lifecycle |
+| `init` | Initialize `nebutra.config.json` in an existing workspace (`--dry-run`, `--if-not-exists`) |
+| `status` | Show capability readiness — `live`, `local-fallback`, or `missing-key`, per env (`--json`) |
+| `sync` | Reconcile `.env.example` / `.env.local` with declared capabilities (`--dry-run`, `--json`) |
+| `doctor` | Check Node version, categorized package layout, env files, and active Studio preset (`--json`) |
+| `apply` | Apply a Sailor Studio preset code or design language id (`--preset`, `--only theme\|fonts`, `--no-build`) |
+| `studio` | Sailor Studio agent loop: `schema`, `preview`, `list`, `pull` (`--latest`, `--json`) |
+| `theme` | Design languages (Brand Packages): `list`, `inspect <id>`, `apply <id>` |
+| `brand` | Brand token workflow: `init`, `apply`, `palette`, `sync`, `verify` |
+| `ui` | `@nebutra/ui` component contracts: `search`, `component`, `validate`, `migrate` |
+| `generate` (`gen`) | Scaffold `app`, categorized `package --category <cat>`, `route`, or `component` |
+| `dev` / `build` / `lint` / `typecheck` | Turborepo-orchestrated app & package workflows (`--app <name>`, `--dry-run`) |
+| `test` / `e2e` | Unit, coverage, bundle size, architecture, and Playwright E2E suites |
+| `db` | Prisma workflows: `generate`, `migrate`, `push`, `seed`, `studio`, `reset`, `status` |
+| `infra` | Docker Compose services: `up` (`--lite`), `down`, `status`, `logs`, `reset` |
+| `env` | Environment tools: `validate`, `template`, `diff`, `show` |
+| `i18n` | Message catalog workflows: `sync`, `validate`, `add`, `status` |
+| `ai` | Runtime AI provider & gateway governance (`provider`, `gateway`, `route`, `models`, `agents`, `config`) |
+| `mcp` | Start the Nebutra MCP stdio server (`nebutra-mcp`) for AI coding agents |
+| `login` / `logout` / `whoami` | Device-flow authentication with your Nebutra account (`--json`, `--poll`) |
+| `link` / `unlink` | Link or unlink local `nebutra.config.json` project metadata |
+| `admin` | Platform staff management: `admin staff <list\|whoami\|grant\|revoke>` |
+| `services` / `secrets` | Platform service health and hosted tenant vault operations |
+| `license` | Record a support/billing license key locally (Sailor scaffolds are Apache-2.0; nothing is gated) |
+| `schema` | Agent-friendly JSON schema for commands, subcommands, arguments, options, and exit codes |
+| `completions` | Shell tab completions for `bash`, `zsh`, and `fish` |
+| `upgrade` (`self-update`) | Check for updates and upgrade the `nebutra` CLI binary |
 
-Scaffolding, registry, and platform-operations commands (`create`, `add`,
-`auth`, `billing`, `admin`, `community`, `growth`, `ecosystem`, `search`,
-`stats`, `workflow`, `backend`) have moved out of this published package —
-project creation is `create-sailor`; the rest are internal Nebutra tooling
-(ADR 2026-09-24 Sailor convergence §7).
+Project creation lives in the dedicated `create-sailor` package (`npx create-sailor@latest my-app`) — see ADR 2026-09-24 (Sailor convergence).
 
 ## Global Options
 
 | Flag | Description |
 |------|-------------|
+| `--format <type>` | Output format: `json`, `table`, `plain` |
+| `--yes`, `--no-interactive` | Skip interactive prompts (automatically implied in non-TTY / CI / agent mode) |
 | `--verbose` | Enable verbose output |
 | `--quiet` | Suppress non-essential output |
-| `--format <type>` | Output format: `json`, `table`, `plain` |
-| `--yes` | Skip interactive prompts (CI/agent mode) |
-| `--no-color` | Disable colored output |
+| `--no-color` | Disable ANSI colored output |
 
 ## Environment Variables
 
 | Variable | Description |
 |----------|-------------|
 | `NEBUTRA_LOG_LEVEL` | Log level (`debug`, `info`, `warn`, `error`) |
-| `NEBUTRA_OUTPUT_FORMAT` | Default output format |
+| `NEBUTRA_OUTPUT_FORMAT` | Default output format (`json`, `table`, `plain`) |
+| `NEBUTRA_TOKEN` | Bearer token override for CI / headless `studio`, `mcp`, and `admin` commands |
 | `NO_COLOR` | Disable colored output |
 | `CI` | Auto-enable non-interactive mode |
 
-## Agent Schema
+## Agent Introspection
 
 ```bash
-nebutra schema status
-nebutra schema --all
-nebutra status --json
+nebutra schema --all          # Complete JSON schema of all commands, subcommands, flags, and exit codes
+nebutra schema studio         # JSON schema for a specific command group
+nebutra status --json         # Live per-capability readiness report
+nebutra doctor --json         # Machine-readable workspace health report
 ```
-
-`schema <command>` exposes a single command's arguments, options, and
-examples as JSON. `status --json` exposes live project state — per-capability
-readiness for the capabilities declared in `nebutra.config.json` — not static
-command metadata.

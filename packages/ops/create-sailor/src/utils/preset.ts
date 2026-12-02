@@ -1,22 +1,46 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { encodePreset, type Preset, parsePreset } from "@nebutra/tokens/preset";
+import {
+  encodePreset,
+  PRESET_BASES,
+  type Preset,
+  PresetCodeError,
+  readPresetInput,
+} from "@nebutra/tokens/preset";
 
 /**
- * `--preset <code>`: the new project's look, chosen in Sailor Studio
- * (ADR 2026-09-27 Sailor Studio). The scaffold writes it to
- * packages/design/tokens/project/preset — the one file a project's look lives
- * in — and, once dependencies are installed, renders project.css from it. With
- * no preset the project is factory and nothing is written.
+ * `--preset <preset>`: the new project's look, chosen in Sailor Studio
+ * (ADR 2026-09-27 Sailor Studio). Accepts:
+ *   - a design-language id (`linear`, `vercel`, `stripe`, `raycast`, …)
+ *   - a Sailor Studio short preset code
+ *   - a Sailor Studio URL carrying `?preset=...`
+ *   - an inline JSON preset object or a path to a `.json` preset file
+ *
+ * The scaffold writes the canonical code to `packages/design/tokens/project/preset`
+ * — the one file a project's look lives in — and, once dependencies are installed,
+ * renders `project.css` from it. With no preset (or plain `factory`) nothing is written.
  */
 
 const PROJECT_DIR = ["packages", "design", "tokens", "project"] as const;
 
-/** Parse up front, so a mistyped code fails before anything is downloaded. */
+/** Parse up front, so a mistyped preset fails before anything is downloaded. */
 export function readPresetOption(input: string | undefined): Preset | null {
   if (!input) return null;
-  return parsePreset(input);
+  const value = input.trim();
+  if (!value) return null;
+  if ((PRESET_BASES as readonly string[]).includes(value)) {
+    return readPresetInput(value);
+  }
+  if (!value.startsWith("{") && !/^https?:\/\//.test(value)) {
+    if (existsSync(value) && statSync(value).isFile()) {
+      return readPresetInput(readFileSync(value, "utf8"));
+    }
+    if (value.endsWith(".json")) {
+      throw new PresetCodeError(`Preset file not found: ${value}`);
+    }
+  }
+  return readPresetInput(value);
 }
 
 const isFactory = (p: Preset) => p.base === "factory" && Object.keys(p).length === 1;

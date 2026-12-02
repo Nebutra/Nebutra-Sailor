@@ -23,7 +23,8 @@ pnpm --filter apps/web dev
 | `pnpm dev:web` | 只启动产品应用（`@nebutra/web`） |
 | `pnpm dev:landing` | 只启动营销站 |
 | `pnpm dev:api` | 只独立启动网关 |
-| `pnpm dev:auth` | 只启动 Better Auth 登录中心 |
+| `pnpm dev:auth` | 只启动 Better Auth 登录中心（`@nebutra/auth-center`） |
+| `pnpm dev:design` | 设计系统工作台（`@nebutra/design` + `@nebutra/ui`） |
 | `pnpm dev:storybook` / `pnpm dev:docs` | 组件库 playground / 本文档站 |
 
 <Note>
@@ -86,18 +87,21 @@ pnpm --filter apps/web dev
 | `pnpm brand:init` | 初始化品牌配置 |
 | `pnpm brand:apply` | 将品牌更改应用到所有包 |
 | `pnpm brand:palette` | 交互式调色板生成器 |
+| `pnpm brand:verify-tokens` | 跨包校验品牌令牌一致性 |
 
 ```bash
 # 生成自定义调色板
-node scripts/generate-palette.mjs --primary=#7C3AED --secondary=#F59E0B
+node scripts/generate-palette.mjs --primary=#0033FE --secondary=#0BF1C3
 ```
 
-## API 与类型
+## API、CLI 与模板校验
 
 | 脚本 | 说明 |
 |------|------|
 | `pnpm generate:api-types` | 从 OpenAPI 规范重新生成 TypeScript 类型 |
-| `pnpm docs:cli` | 自动生成 CLI 参考文档 |
+| `pnpm docs:cli` | 从 CLI 元数据自动生成 `packages/ops/cli/CLI_REFERENCE.md`（传 `--check` 可校验是否最新） |
+| `pnpm package-versions:check` | 校验 `@nebutra/preset` 版本映射表与各包 `package.json` 是否一致（`package-versions:sync` 自动同步） |
+| `pnpm template:build` / `pnpm template:check` | 构建并校验 `create-sailor` 模板快照 |
 
 ## 预设与配置
 

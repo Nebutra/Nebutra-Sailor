@@ -47,8 +47,8 @@ describe("config → theme integration", () => {
 
     // Deploy targets
     expect(envVars.DEPLOY_TARGET_WEB).toBe("fly");
+    expect(envVars.DEPLOY_TARGET_DESIGN).toBe("fly");
     expect(envVars.DEPLOY_TARGET_GATEWAY).toBe("cloudflare-workers");
-    expect(envVars.DEPLOY_TARGET_PYTHON_AI).toBe("fly");
   });
 
   it("user overrides merge correctly on top of defaults", () => {
@@ -60,7 +60,7 @@ describe("config → theme integration", () => {
     const resolved = resolveConfig(config);
 
     // Default (unchanged): landing=true
-    expect(resolved.apps["landing"]).toBe(true);
+    expect(resolved.apps.landing).toBe(true);
     // Override: web=false
     expect(resolved.apps.web).toBe(false);
     // Override: ai=false
@@ -73,16 +73,16 @@ describe("config → theme integration", () => {
     const config = defineConfig({
       deployTargets: {
         gateway: "k8s",
-        "python-ai": "aws",
+        "sailor-docs": "cloudflare-workers",
       },
     });
     const resolved = resolveConfig(config);
     const envVars = getFeatureEnvVars(resolved);
 
     expect(resolved.deployTargets.gateway).toBe("k8s");
-    expect(resolved.deployTargets["python-ai"]).toBe("aws");
+    expect(resolved.deployTargets["sailor-docs"]).toBe("cloudflare-workers");
     expect(resolved.deployTargets.web).toBe("fly");
     expect(envVars.DEPLOY_TARGET_GATEWAY).toBe("k8s");
-    expect(envVars.DEPLOY_TARGET_PYTHON_AI).toBe("aws");
+    expect(envVars.DEPLOY_TARGET_SAILOR_DOCS).toBe("cloudflare-workers");
   });
 });

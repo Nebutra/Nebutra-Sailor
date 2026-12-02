@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
+import { encodePreset, parsePreset } from "@nebutra/tokens/preset";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { MCPClient } from "../client/mcpClient";
 import { InMemoryToolConsentStore } from "../consent";
 import { readToolDebug } from "../debug";
@@ -9,6 +11,8 @@ import { McpHost } from "../host";
 import { MCPServerRegistry } from "../registry/serverRegistry";
 import { createContextServerHandlers } from "../server/contextServer";
 import { createUiAgentMcpServer } from "../server/uiAgentServer";
+
+const designOrigin = getBrandOrigin("design");
 
 describe("tool protocol host", () => {
   it("requires manifest and per-tool consent before executing a connected server", async () => {
@@ -212,13 +216,13 @@ describe("Nebutra UI agent MCP tools", () => {
       maturity: "canonical",
       layer: "primitive",
       source: "packages/design/ui/src/primitives/button.tsx",
-      href: "https://ui.nebutra.com/agent/components/button.json",
+      href: `${designOrigin}/agent/components/button.json`,
       tags: ["canonical", "primitive"],
       package: "@nebutra/ui",
       substrate: "native",
       imports: {
         package: "@nebutra/ui/primitives",
-        registry: "https://ui.nebutra.com/r/button.json",
+        registry: `${designOrigin}/r/button.json`,
       },
       dependencies: { npm: ["class-variance-authority"], registry: [] },
       files: [{ path: "components/ui/button.tsx", type: "registry:ui" }],
@@ -249,12 +253,12 @@ describe("Nebutra UI agent MCP tools", () => {
     fs.writeFileSync(
       manifestPath,
       JSON.stringify({
-        $schema: "https://ui.nebutra.com/schemas/nebutra-ui-agent.v1.json",
+        $schema: `${designOrigin}/schemas/nebutra-ui-agent.v1.json`,
         name: "nebutra-ui-agent",
         version: 1,
         generatedAt: "2026-07-06",
-        homepage: "https://ui.nebutra.com",
-        registry: "https://ui.nebutra.com/registry.json",
+        homepage: designOrigin,
+        registry: `${designOrigin}/registry.json`,
         commands: [],
         rules: {
           sourceOfTruth: [],
@@ -269,7 +273,7 @@ describe("Nebutra UI agent MCP tools", () => {
             description: button.description,
             status: button.status,
             maturity: button.maturity,
-            layer: button.layer,
+            layer: button.source ? button.layer : "primitive",
             source: button.source,
             href: button.href,
             tags: button.tags,
@@ -279,8 +283,11 @@ describe("Nebutra UI agent MCP tools", () => {
     );
     fs.writeFileSync(path.join(componentDir, "button.json"), JSON.stringify(button));
 
+    const serverConfig = createUiAgentMcpServer();
+    expect(serverConfig.manifest?.homepage).toBe(designOrigin);
+
     const registry = new MCPServerRegistry();
-    registry.register(createUiAgentMcpServer());
+    registry.register(serverConfig);
     const client = new MCPClient(registry);
     const context = { requestId: "ui_1" };
 
@@ -331,13 +338,35 @@ describe("Nebutra UI agent MCP tools", () => {
         hints: expect.arrayContaining([expect.stringMatching(/breaking/i)]),
       },
     });
+
+    // Zero-config built-in CATALOG fallback when no manifestPath is provided
+    await expect(
+      client.executeTool(
+        "nebutra_ui_search_components",
+        { query: "button", limit: 1, root: fixtureRoot },
+        context,
+      ),
+    ).resolves.toMatchObject({
+      success: true,
+      result: {
+        items: [expect.objectContaining({ name: "button" })],
+      },
+    });
   });
 });
 
 describe("context server handlers", () => {
   const tempRoots: string[] = [];
+  const originalToken = process.env.NEBUTRA_TOKEN;
+  const originalApiUrl = process.env.NEBUTRA_API_URL;
 
   afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    if (originalToken === undefined) delete process.env.NEBUTRA_TOKEN;
+    else process.env.NEBUTRA_TOKEN = originalToken;
+    if (originalApiUrl === undefined) delete process.env.NEBUTRA_API_URL;
+    else process.env.NEBUTRA_API_URL = originalApiUrl;
     for (const root of tempRoots.splice(0)) {
       fs.rmSync(root, { recursive: true, force: true });
     }
@@ -376,6 +405,99 @@ describe("context server handlers", () => {
       handlers.readResource({ uri: "file:///prisma/schema.prisma" }),
     ).resolves.toMatchObject({
       contents: [{ text: "model User { id String @id }" }],
+    });
+  });
+
+  it("handles studio_pull factory deletion, brand.json conflict, and studio_list via NEBUTRA_TOKEN", async () => {
+    const projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), "nebutra-mcp-studio-"));
+    tempRoots.push(projectRoot);
+    const tokensDir = path.join(projectRoot, "packages", "design", "tokens");
+    fs.mkdirSync(tokensDir, { recursive: true });
+    fs.writeFileSync(path.join(tokensDir, "package.json"), "{}");
+
+    const handlers = createContextServerHandlers(projectRoot);
+    const listedTools = await handlers.listTools();
+    expect(listedTools.tools.map((t) => t.name)).toContain("studio_list");
+
+    const pullLinear = await handlers.callTool({
+      name: "studio_pull",
+      arguments: { preset: { base: "linear" } },
+    });
+    expect((pullLinear as { isError?: boolean }).isError).toBeUndefined();
+    const presetPath = path.join(tokensDir, "project", "preset");
+    expect(fs.existsSync(presetPath)).toBe(true);
+    expect(fs.readFileSync(presetPath, "utf-8").trim()).toBe(encodePreset({ base: "linear" }));
+    expect(parsePreset(fs.readFileSync(presetPath, "utf-8"))).toEqual({ base: "linear" });
+
+    const pullFactory = await handlers.callTool({
+      name: "studio_pull",
+      arguments: { preset: { base: "factory" } },
+    });
+    expect((pullFactory as { isError?: boolean }).isError).toBeUndefined();
+    expect(fs.existsSync(presetPath)).toBe(false);
+    expect(JSON.parse(pullFactory.content[0]?.text ?? "{}").code).toBeNull();
+
+    // Hand-authored brand.json conflict
+    fs.mkdirSync(path.join(tokensDir, "project"), { recursive: true });
+    fs.writeFileSync(path.join(tokensDir, "project", "brand.json"), "{}");
+    const conflictRes = await handlers.callTool({
+      name: "studio_pull",
+      arguments: { preset: { base: "linear" } },
+    });
+    expect((conflictRes as { isError?: boolean }).isError).toBe(true);
+    expect(conflictRes.content[0]?.text).toContain("brand.json");
+
+    // studio_list without NEBUTRA_TOKEN
+    delete process.env.NEBUTRA_TOKEN;
+    const unauthList = await handlers.callTool({
+      name: "studio_list",
+      arguments: {},
+    });
+    expect((unauthList as { isError?: boolean }).isError).toBe(true);
+    expect(unauthList.content[0]?.text).toContain("NEBUTRA_TOKEN");
+
+    // studio_list with NEBUTRA_TOKEN
+    process.env.NEBUTRA_TOKEN = "tok_mcp_123";
+    process.env.NEBUTRA_API_URL = "http://localhost:4100";
+    const fetchSpy = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          presets: [
+            {
+              id: "p1",
+              name: "Saved Linear",
+              code: "linear",
+              source: "studio",
+              updatedAt: "2026-10-01T00:00:00Z",
+            },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchSpy);
+
+    const authList = await handlers.callTool({
+      name: "studio_list",
+      arguments: {},
+    });
+    expect((authList as { isError?: boolean }).isError).toBeUndefined();
+    expect(fetchSpy).toHaveBeenCalledWith(
+      "http://localhost:4100/api/v1/studio/presets",
+      expect.objectContaining({
+        headers: expect.objectContaining({ authorization: "Bearer tok_mcp_123" }),
+      }),
+    );
+    expect(JSON.parse(authList.content[0]?.text ?? "{}")).toEqual({
+      presets: [
+        {
+          id: "p1",
+          name: "Saved Linear",
+          code: "linear",
+          source: "studio",
+          updatedAt: "2026-10-01T00:00:00Z",
+        },
+      ],
     });
   });
 });

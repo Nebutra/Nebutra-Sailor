@@ -3,6 +3,7 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { CAPABILITY_TABLE, evaluateCapability } from "../src/utils/capabilities.js";
 import { ExitCode } from "../src/utils/exit-codes.js";
 import { runCliInDir } from "./helpers.js";
 
@@ -116,6 +117,37 @@ describe("status command", () => {
     // Never print secret values
     expect(result.stdout).not.toContain("creem_test_123");
     expect(result.stdout).not.toContain("sk-test-456");
+  });
+
+  it("recognizes S3, Cloudflare R2, and AWS S3 credential pairs for storage capability", () => {
+    const storageSpec = CAPABILITY_TABLE.storage;
+
+    const s3Report = evaluateCapability("storage", storageSpec, {
+      S3_ACCESS_KEY_ID: "s3_key",
+      S3_SECRET_ACCESS_KEY: "s3_secret",
+    });
+    expect(s3Report.state).toBe("live");
+    expect(s3Report.provider).toEqual(["s3-compatible"]);
+
+    const r2Report = evaluateCapability("storage", storageSpec, {
+      R2_ACCESS_KEY_ID: "r2_key",
+      R2_SECRET_ACCESS_KEY: "r2_secret",
+    });
+    expect(r2Report.state).toBe("live");
+    expect(r2Report.provider).toEqual(["r2"]);
+
+    const awsReport = evaluateCapability("storage", storageSpec, {
+      AWS_ACCESS_KEY_ID: "aws_key",
+      AWS_SECRET_ACCESS_KEY: "aws_secret",
+    });
+    expect(awsReport.state).toBe("live");
+    expect(awsReport.provider).toEqual(["aws-s3"]);
+
+    const fallbackReport = evaluateCapability("storage", storageSpec, {
+      R2_ACCESS_KEY_ID: "only_one_half",
+    });
+    expect(fallbackReport.state).toBe("local-fallback");
+    expect(fallbackReport.provider).toEqual(["local"]);
   });
 
   it("renders a human-readable table without --json", async () => {

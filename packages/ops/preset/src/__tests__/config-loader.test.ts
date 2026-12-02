@@ -23,7 +23,7 @@ describe("loadPresetConfig", () => {
           deployTargets: {
             web: "cloudflare-pages",
             gateway: "cloudflare-workers",
-            "python-ai": "ecs-docker",
+            "sailor-docs": "cloudflare-workers",
           },
         },
         null,
@@ -37,8 +37,8 @@ describe("loadPresetConfig", () => {
     expect(result.deprecated).toBe(false);
     expect(result.config.deployTargets.web).toBe("cloudflare-pages");
     expect(result.config.deployTargets.gateway).toBe("cloudflare-workers");
-    expect(result.config.deployTargets["python-ai"]).toBe("ecs-docker");
-    expect(result.config.deployTargets["landing"]).toBe("fly");
+    expect(result.config.deployTargets["sailor-docs"]).toBe("cloudflare-workers");
+    expect(result.config.deployTargets.landing).toBe("fly");
   });
 
   it("prefers preset.config over legacy and JSON configs", async () => {

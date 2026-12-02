@@ -1,5 +1,15 @@
 FROM node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2 AS base
 
+# Collect workspace package.json manifests (including categorized packages/*/*/package.json)
+# while preserving directory structure so Docker caches `pnpm install` across source edits.
+FROM base AS manifests
+WORKDIR /src
+COPY apps ./apps
+COPY backends ./backends
+COPY packages ./packages
+RUN find apps backends packages -mindepth 1 -type f ! -name 'package.json' -delete && \
+    find apps backends packages -type d -empty -delete
+
 # Install dependencies only when needed
 FROM base AS deps
 RUN apk add --no-cache libc6-compat
@@ -8,31 +18,31 @@ WORKDIR /app
 # Enable corepack for pnpm
 RUN corepack enable pnpm
 
-COPY package.json pnpm-lock.yaml* ./
+COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml .npmrc ./
 COPY turbo.json ./
 COPY patches ./patches
-COPY apps/web/package.json ./apps/web/
-COPY backends/gateway/package.json ./backends/gateway/
-COPY packages/*/package.json ./packages/
+COPY --from=manifests /src/apps ./apps
+COPY --from=manifests /src/backends ./backends
+COPY --from=manifests /src/packages ./packages
 RUN pnpm install --frozen-lockfile
 
-# Rebuild the source code only when needed
-FROM base AS builder
+# Rebuild the source code only when needed (inherits workspace node_modules links from deps)
+FROM deps AS builder
 WORKDIR /app
-RUN corepack enable pnpm
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Pass nextjs env vars for build time if necessary
-ENV NEXT_TELEMETRY_DISABLED 1
-RUN pnpm run build
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_OUTPUT=standalone
+RUN pnpm --filter @nebutra/db run db:generate
+RUN pnpm --filter @nebutra/brand run build
+RUN NEXT_OUTPUT=standalone pnpm --filter @nebutra/web run build:next
 
 # Production image, copy all the files and run next
 FROM base AS runner
 WORKDIR /app
 
-ENV NODE_ENV production
-ENV NEXT_TELEMETRY_DISABLED 1
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
@@ -51,7 +61,7 @@ USER nextjs
 
 EXPOSE 3000
 
-ENV PORT 3000
-ENV HOSTNAME "0.0.0.0"
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
 
 CMD ["node", "apps/web/server.js"]

@@ -70,6 +70,50 @@ describe("cloneTemplate — SAILOR_TEMPLATE_LOCAL_DIR", () => {
     expect(fs.existsSync(path.join(targetDir, ".templateignore"))).toBe(false);
   });
 
+  it("swaps *.for-template.* variants in place of base files", async () => {
+    const routesDir = path.join(sourceDir, "apps", "web", "src", "vite-app");
+    fs.mkdirSync(routesDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(routesDir, "product-routes.ts"),
+      "export const routes = ['nebutra-only'];",
+    );
+    fs.writeFileSync(
+      path.join(routesDir, "product-routes.for-template.ts"),
+      "export const routes = [];",
+    );
+    fs.writeFileSync(path.join(routesDir, "app-shell.tsx"), "export const Shell = () => 'live';");
+    fs.writeFileSync(
+      path.join(routesDir, "app-shell.for-template.tsx"),
+      "export const Shell = () => 'template';",
+    );
+
+    process.env.SAILOR_TEMPLATE_LOCAL_DIR = sourceDir;
+    await cloneTemplate(targetDir);
+
+    expect(
+      fs.readFileSync(
+        path.join(targetDir, "apps", "web", "src", "vite-app", "product-routes.ts"),
+        "utf8",
+      ),
+    ).toBe("export const routes = [];");
+    expect(
+      fs.readFileSync(
+        path.join(targetDir, "apps", "web", "src", "vite-app", "app-shell.tsx"),
+        "utf8",
+      ),
+    ).toBe("export const Shell = () => 'template';");
+    expect(
+      fs.existsSync(
+        path.join(targetDir, "apps", "web", "src", "vite-app", "product-routes.for-template.ts"),
+      ),
+    ).toBe(false);
+    expect(
+      fs.existsSync(
+        path.join(targetDir, "apps", "web", "src", "vite-app", "app-shell.for-template.tsx"),
+      ),
+    ).toBe(false);
+  });
+
   it("throws when the configured directory does not exist", async () => {
     process.env.SAILOR_TEMPLATE_LOCAL_DIR = path.join(sourceDir, "does-not-exist");
     await expect(cloneTemplate(targetDir)).rejects.toThrow(/does not exist/);

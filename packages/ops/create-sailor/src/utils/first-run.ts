@@ -56,7 +56,7 @@ export function maybeShowFirstRunBanner(): void {
   const lines = [
     `${info} Nebutra collects anonymous usage analytics to improve the scaffolder.`,
     `  Opt out at any time:  ${pc.dim("export NEBUTRA_TELEMETRY=0")}`,
-    `  Privacy policy:       ${pc.dim("https://nebutra.com/legal/cli-analytics")}`,
+    `  Privacy policy:       ${pc.dim("https://nebutra.com/privacy")}`,
     "",
   ];
   try {

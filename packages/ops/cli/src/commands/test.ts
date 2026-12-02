@@ -41,44 +41,115 @@ interface SizeOptions {
 }
 
 /**
- * List of valid app filters for turbo test
+ * Canonical mapping from CLI `--app` filters (and legacy path aliases) to
+ * monorepo workspace package names for `turbo run test --filter`.
  */
-const VALID_APPS = [
+export const TEST_PACKAGE_MAP: Record<string, string> = {
+  // Apps & backends
+  landing: "@nebutra/landing",
+  web: "@nebutra/web",
+  admin: "@nebutra/admin",
+  auth: "@nebutra/auth-center",
+  "auth-center": "@nebutra/auth-center",
+  design: "@nebutra/design",
+  studio: "@nebutra/studio",
+  idp: "@nebutra/idp",
+  router: "@nebutra/router",
+  forge: "@nebutra/forge",
+  "sailor-docs": "@nebutra/sailor-docs",
+  docs: "@nebutra/sailor-docs",
+  storybook: "@nebutra/storybook",
+  "mail-preview": "@nebutra/mail-preview",
+  kcq: "@nebutra/kcq",
+  "kcq-docs": "@nebutra/kcq-docs",
+  gateway: "@nebutra/gateway",
+  "backends/gateway": "@nebutra/gateway",
+  // Workspace packages
+  ui: "@nebutra/ui",
+  tokens: "@nebutra/tokens",
+  brand: "@nebutra/brand",
+  theme: "@nebutra/theme",
+  fonts: "@nebutra/fonts",
+  icons: "@nebutra/icons",
+  preset: "@nebutra/preset",
+  queue: "@nebutra/queue",
+  search: "@nebutra/search",
+  cache: "@nebutra/cache",
+  email: "@nebutra/email",
+  notifications: "@nebutra/notifications",
+  permissions: "@nebutra/permissions",
+  webhooks: "@nebutra/webhooks",
+  metering: "@nebutra/metering",
+  billing: "@nebutra/billing",
+  uploads: "@nebutra/uploads",
+  vault: "@nebutra/vault",
+  tenant: "@nebutra/tenant",
+  audit: "@nebutra/audit",
+  agents: "@nebutra/agents",
+  mcp: "@nebutra/mcp",
+};
+
+/**
+ * List of canonical app/package filters advertised for `nebutra test --app`.
+ */
+export const VALID_APPS = [
   "landing",
   "web",
-  "storybook",
-  "backends/gateway",
-  "design-docs",
+  "admin",
+  "auth",
+  "design",
   "studio",
+  "idp",
+  "router",
+  "forge",
+  "sailor-docs",
   "docs",
+  "storybook",
+  "kcq",
+  "kcq-docs",
+  "gateway",
   "ui",
   "tokens",
   "brand",
   "theme",
+  "fonts",
   "icons",
   "preset",
   "queue",
   "search",
+  "cache",
+  "email",
   "notifications",
   "permissions",
   "webhooks",
   "metering",
+  "billing",
   "uploads",
   "vault",
   "tenant",
-];
+  "audit",
+  "agents",
+  "mcp",
+] as const;
 
 /**
- * Validate app filter
+ * Validate and resolve an `--app` filter to its workspace package name.
  */
-function validateApp(app: string): string {
-  const appName = `@nebutra/${app}`;
-  if (!VALID_APPS.includes(app)) {
+export function resolveTestFilter(app: string): string {
+  if (app === "design-docs") {
+    throw new Error(
+      `App ${pc.red("design-docs")} has been retired. Use ${pc.cyan("--app=design")} or ${pc.cyan("--app=sailor-docs")} instead.`,
+    );
+  }
+  const mapped = TEST_PACKAGE_MAP[app];
+  if (!mapped) {
     const suggestion = pc.yellow(`Valid apps: ${VALID_APPS.join(", ")}`);
     throw new Error(`Invalid app: ${pc.red(app)}\n${suggestion}`);
   }
-  return appName;
+  return mapped;
 }
+
+const validateApp = resolveTestFilter;
 
 /**
  * Handle test command
@@ -115,8 +186,7 @@ export async function testCommand(options: TestOptions) {
     }
 
     if (options.app) {
-      validateApp(options.app);
-      const appName = `@nebutra/${options.app}`;
+      const appName = validateApp(options.app);
       if (!options.quiet) {
         p.log.info(pc.cyan(`Running tests for ${pc.bold(appName)}...`));
       }

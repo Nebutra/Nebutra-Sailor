@@ -38,7 +38,7 @@ npx create-sailor .
 
 面向中国大陆的部署是运行时的 locale，而不是脚手架标志：设置 `NEBUTRA_LOCALE=cn` 即可打开 ICP 备案页脚、AIGC 生成内容标识、手机号优先登录——这些能力在每个脚手架里都存在,只是运行时门控。
 
-`foundation` 层的包（vault、audit、tenant、permissions、metering……）**不**包含在默认脚手架中。需要时显式添加；在添加之前 `nebutra status` 会将它们显示为 `preview`。
+`foundation` 层的包（vault、audit、tenant、permissions、metering……）**不**包含在默认脚手架中，可在产品演进过程中按需显式引入。
 
 ## 标志
 
@@ -46,7 +46,8 @@ npx create-sailor .
 
 | 标志 | 作用 |
 |------|------|
-| `-p, --pm <id>` | `npm` \| `pnpm` \| `yarn` \| `bun`（根据 `PATH` 自动检测） |
+| `--preset <preset>` | 在脚手架阶段直接应用 Sailor Studio 预设码、设计语言 ID（如 `linear`、`vercel`、`stripe`）、Studio 链接或 JSON 文件 |
+| `-p, --pm <id>` | `pnpm`（默认）\| `npm` \| `yarn` \| `bun` |
 | `--no-install` | 跳过依赖安装 |
 | `--no-git` | 跳过 `git init` |
 | `-y, --yes` | 非交互模式——采用默认项目名，跳过所有提示 |

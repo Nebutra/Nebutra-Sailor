@@ -1,18 +1,9 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { homedir, platform } from "node:os";
 import { join } from "node:path";
 import { brand } from "@nebutra/brand/metadata";
 import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
 import pc from "picocolors";
-
-function getConfigDir(): string {
-  if (platform() === "win32") {
-    const base = process.env.LOCALAPPDATA || join(homedir(), "AppData", "Local");
-    return join(base, "nebutra");
-  }
-  const xdg = process.env.XDG_CONFIG_HOME;
-  return xdg ? join(xdg, "nebutra") : join(homedir(), ".config", "nebutra");
-}
+import { getConfigDir } from "./config-dir";
 
 function isTelemetryExplicitlyOff(): boolean {
   const v = process.env.NEBUTRA_TELEMETRY;
@@ -50,7 +41,7 @@ export function maybeShowFirstRunBanner(): void {
   const lines = [
     `${info} ${brand.name} collects anonymous usage analytics to improve the CLI.`,
     `  Opt out at any time:  ${pc.dim("export NEBUTRA_TELEMETRY=0")}`,
-    `  Privacy policy:       ${pc.dim(`${getBrandOrigin("landing")}/legal/cli-analytics`)}`,
+    `  Privacy policy:       ${pc.dim(`${getBrandOrigin("landing")}/privacy`)}`,
     "",
   ];
   try {

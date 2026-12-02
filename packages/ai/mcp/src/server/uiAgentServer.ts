@@ -1,5 +1,14 @@
+import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
 import type { AgentComponentSummary, AgentDocsMaturity, AgentDocsStatus } from "@nebutra/ui/agent";
 import type { MCPServerConfig } from "../types";
+
+function resolveDesignHomepage(): string {
+  try {
+    return getBrandOrigin("design");
+  } catch {
+    return "http://localhost:3000";
+  }
+}
 
 // @nebutra/ui is an optional peer of this package. A static import made every
 // consumer of @nebutra/mcp — the gateway included — fail at startup wherever
@@ -59,7 +68,7 @@ export function createUiAgentMcpServer(): MCPServerConfig {
       name: "nebutra-ui-agent",
       version: "1.0.0",
       scopes: ["ui:read"],
-      homepage: "https://ui.nebutra.com",
+      homepage: resolveDesignHomepage(),
     },
     tools: [
       {

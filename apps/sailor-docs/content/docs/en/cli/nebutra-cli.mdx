@@ -4,9 +4,8 @@ description: The unified Nebutra command-line tool — status, dev, db, and code
 ---
 
 The `nebutra` CLI is your day-to-day tool inside a project scaffolded by
-[`create-sailor`](/docs/cli/create-sailor). Per the Sailor Convergence ADR (2026-09-24), the public
-package now serves the template buyer only — operator tooling (`admin`, `community`, `growth`,
-`stats`) and the unfinished `ecosystem` surface were removed, `create` no longer wraps
+[`create-sailor`](/docs/cli/create-sailor). Per the Sailor Convergence ADR (2026-09-24), legacy
+vertical commands (`community`, `growth`, `stats`, `ecosystem`) were removed, `create` no longer wraps
 `create-sailor` (there is one creation entry point), and `add` was replaced by `sync` against a
 declared capability list.
 
@@ -117,11 +116,13 @@ nebutra init --if-not-exists    # skip if nebutra.config.json already exists
 
 ### `nebutra doctor`
 
-Checks Node version, `nebutra.config.json`/`package.json` presence, `.env` presence, and monorepo
-layout drift (legacy `apps/api-gateway/` vs `backends/gateway/`, uncategorized `packages/<name>/`).
+Checks Node version, `nebutra.config.json`/`package.json` presence, `.env` presence, active Sailor
+Studio preset (`packages/design/tokens/project/preset`), and monorepo layout drift (legacy
+`apps/api-gateway/` vs `backends/gateway/`, uncategorized `packages/<name>/`).
 
 ```bash
 nebutra doctor
+nebutra doctor --json
 ```
 
 ## Database
@@ -206,26 +207,27 @@ nebutra e2e smoke --dry-run
 ## Codegen
 
 ```bash
-nebutra generate app my-blog                 # Next.js app scaffold
-nebutra generate package notifications       # @nebutra/<name> package scaffold
-nebutra generate route projects              # Hono route in backends/gateway
+nebutra generate app my-blog                                      # Next.js 16 + Tailwind v4 app scaffold
+nebutra generate package notifications --category integrations    # Categorized @nebutra/<name> package
+nebutra generate route projects                                   # Hono route in backends/gateway
 nebutra generate component PricingCard \
   --variants "primary,outlined" --sizes "sm,md,lg"
 ```
 
-Alias: `nebutra gen`. All accept `--dry-run` and `--yes`.
+Alias: `nebutra gen`. Package categories: `design`, `iam`, `commerce`, `integrations`, `platform`, `ops`, `ai`. All accept `--dry-run` and `--yes`.
 
 ## Brand, theme, i18n
 
 ```bash
 nebutra brand init
 nebutra brand apply
-nebutra brand palette --primary=#7C3AED --secondary=#F59E0B
+nebutra brand palette --primary=#0033FE --secondary=#0BF1C3
 nebutra brand sync
 nebutra brand verify
 
-nebutra theme list                # List design languages (Brand Packages)
-nebutra theme inspect <id>         # Show one design language's governance manifest
+nebutra theme list                # List all 9 design languages (factory, linear, vercel, stripe, …)
+nebutra theme inspect linear      # Show one design language's governance manifest
+nebutra theme apply linear        # Apply a design language preset to this project
 
 nebutra i18n sync
 nebutra i18n validate
@@ -236,8 +238,7 @@ nebutra i18n status
 ## Sailor Studio (a project's look, in one code)
 
 Per [ADR 2026-09-27 Sailor Studio](https://github.com/nebutra/nebutra-sailor/blob/main/docs/architecture/2026-09-27-sailor-studio.md), a project's look — base
-design language plus a small set of knob overrides — is a short preset code, applied with exactly
-one of two commands. Nobody hand-edits the design system after `init`.
+design language plus a small set of knob overrides — is a short preset code, applied with one command. Nobody hand-edits the design system after `init`.
 
 ```bash
 nebutra apply --preset <code>                 # put a preset on this project
@@ -246,9 +247,11 @@ nebutra apply --preset <code> --only fonts    # change only the fonts group
 nebutra apply --preset <code> --no-build      # write the preset without rebuilding tokens
 
 nebutra studio schema                          # print the preset JSON Schema
-nebutra studio preview <preset>                 # validate a preset, print the Studio review link
-nebutra studio preview <preset> --open          # also open it in the browser
-nebutra studio pull <preset>                    # put a preset (code, JSON, file, or Studio link) on this project
+nebutra studio preview <preset>                # validate a preset, print the Studio review link
+nebutra studio preview <preset> --open         # also open it in the browser
+nebutra studio list                            # list looks saved to your Nebutra account
+nebutra studio pull <preset>                   # put a preset (code, JSON, file, or Studio link) on this project
+nebutra studio pull --latest                   # pull the newest preset saved to your account
 ```
 
 `create-sailor <dir> --preset <code>` accepts the same code at scaffold time; omit it and the look
@@ -279,9 +282,14 @@ nebutra ui validate [name]          # Validate production evidence
 nebutra ui migrate <name>           # Dry-run codemod / migration hints
 ```
 
-## Platform
+## Platform & staff administration
 
 ```bash
+nebutra admin staff list
+nebutra admin staff whoami
+nebutra admin staff grant user@example.com --role operator --note "on-call rotation"
+nebutra admin staff revoke user@example.com --note "rotation ended"
+
 nebutra services status
 nebutra services logs <service>
 nebutra services restart <service>
@@ -295,8 +303,7 @@ nebutra secrets audit --tenant org_123
 nebutra secrets verify --tenant org_123
 ```
 
-`secrets` manages application-layer encrypted secrets via `@nebutra/vault` (AWS KMS + HKDF envelope
-encryption).
+`secrets` targets a linked platform gateway (`NEBUTRA_API_URL` + `nebutra login`); for local environment variables, use `nebutra sync` and `nebutra env`.
 
 ## License
 
@@ -305,8 +312,7 @@ nebutra license activate <key>
 nebutra license status
 ```
 
-`license` is an internal check on the logged-in identity (see `nebutra login`), not a separate
-provisioning flow.
+Records a Nebutra support/billing license key locally — Sailor scaffolds are Apache-2.0, so nothing in the CLI or scaffold is gated by this command.
 
 ## Utilities
 

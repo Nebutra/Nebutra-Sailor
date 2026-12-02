@@ -48,11 +48,14 @@ function isValidColor(color: string): boolean {
  * Handle 'nebutra brand init' command
  */
 async function handleBrandInit(options: BrandCommandOptions) {
-  logger.info("Initializing brand system...");
+  const isJson = options.format === "json";
+  if (!isJson) {
+    logger.info("Initializing brand system...");
+  }
 
   const result = await pnpmRun("brand:init", {
     dryRun: options.dryRun,
-    interactive: options.interactive ?? true,
+    interactive: isJson ? false : (options.interactive ?? true),
   });
 
   formatOutput(result, options.format, "brand:init");
@@ -61,7 +64,7 @@ async function handleBrandInit(options: BrandCommandOptions) {
     process.exit(result.exitCode);
   }
 
-  if (!options.dryRun) {
+  if (!options.dryRun && !isJson) {
     logger.success("Brand system initialized successfully");
   }
 }
@@ -70,11 +73,14 @@ async function handleBrandInit(options: BrandCommandOptions) {
  * Handle 'nebutra brand apply' command
  */
 async function handleBrandApply(options: BrandCommandOptions) {
-  logger.info("Applying brand configuration...");
+  const isJson = options.format === "json";
+  if (!isJson) {
+    logger.info("Applying brand configuration...");
+  }
 
   const result = await pnpmRun("brand:apply", {
     dryRun: options.dryRun,
-    interactive: options.interactive ?? true,
+    interactive: isJson ? false : (options.interactive ?? true),
   });
 
   formatOutput(result, options.format, "brand:apply");
@@ -83,7 +89,7 @@ async function handleBrandApply(options: BrandCommandOptions) {
     process.exit(result.exitCode);
   }
 
-  if (!options.dryRun) {
+  if (!options.dryRun && !isJson) {
     logger.success("Brand applied successfully");
   }
 }
@@ -92,6 +98,7 @@ async function handleBrandApply(options: BrandCommandOptions) {
  * Handle 'nebutra brand palette' command
  */
 async function handleBrandPalette(options: PaletteOptions) {
+  const isJson = options.format === "json";
   const args: string[] = [];
 
   // Validate and add color arguments
@@ -123,14 +130,16 @@ async function handleBrandPalette(options: PaletteOptions) {
     process.exit(ExitCode.INVALID_ARGS);
   }
 
-  logger.info(`Generating color palette: ${args.join(" ")}`);
+  if (!isJson) {
+    logger.info(`Generating color palette: ${args.join(" ")}`);
+  }
 
   // Run the palette generator script
   const result = await delegate({
     command: "node",
     args: ["scripts/generate-palette.mjs", ...args],
     dryRun: options.dryRun,
-    interactive: options.interactive ?? true,
+    interactive: isJson ? false : (options.interactive ?? true),
     label: "Generate brand palette",
   });
 
@@ -140,7 +149,7 @@ async function handleBrandPalette(options: PaletteOptions) {
     process.exit(result.exitCode);
   }
 
-  if (!options.dryRun) {
+  if (!options.dryRun && !isJson) {
     logger.success("Color palette generated successfully");
   }
 }
@@ -149,11 +158,14 @@ async function handleBrandPalette(options: PaletteOptions) {
  * Handle 'nebutra brand sync' command
  */
 async function handleBrandSync(options: BrandCommandOptions) {
-  logger.info("Syncing brand tokens across packages...");
+  const isJson = options.format === "json";
+  if (!isJson) {
+    logger.info("Syncing brand tokens across packages...");
+  }
 
   const result = await pnpmRun("brand:sync", {
     dryRun: options.dryRun,
-    interactive: options.interactive ?? true,
+    interactive: isJson ? false : (options.interactive ?? true),
   });
 
   formatOutput(result, options.format, "brand:sync");
@@ -162,7 +174,7 @@ async function handleBrandSync(options: BrandCommandOptions) {
     process.exit(result.exitCode);
   }
 
-  if (!options.dryRun) {
+  if (!options.dryRun && !isJson) {
     logger.success("Brand tokens synced successfully");
   }
 }
@@ -171,23 +183,28 @@ async function handleBrandSync(options: BrandCommandOptions) {
  * Handle 'nebutra brand verify' command
  */
 async function handleBrandVerify(options: BrandCommandOptions) {
-  logger.info("Verifying brand token consistency...");
+  const isJson = options.format === "json";
+  if (!isJson) {
+    logger.info("Verifying brand token consistency...");
+  }
 
   const result = await pnpmRun("brand:verify-tokens", {
     dryRun: options.dryRun,
-    interactive: options.interactive ?? true,
+    interactive: isJson ? false : (options.interactive ?? true),
   });
 
   formatOutput(result, options.format, "brand:verify-tokens");
 
   if (result.exitCode !== 0) {
-    logger.error(
-      "Brand token verification failed. There are inconsistencies in your design tokens.",
-    );
+    if (!isJson) {
+      logger.error(
+        "Brand token verification failed. There are inconsistencies in your design tokens.",
+      );
+    }
     process.exit(result.exitCode);
   }
 
-  if (!options.dryRun) {
+  if (!options.dryRun && !isJson) {
     logger.success("All brand tokens are consistent");
   }
 }
@@ -212,10 +229,11 @@ export function registerBrandCommand(program: Command) {
       // via `command.optsWithGlobals()`, not `options.optsWithGlobals?.()`
       // (which is always undefined; `options` is a plain object).
       const globalOptions = command.optsWithGlobals?.() || options;
+      const format = options.format || globalOptions.format;
       await handleBrandInit({
         dryRun: options.dryRun || false,
-        format: options.format || globalOptions.format,
-        interactive: globalOptions.yes !== true,
+        format,
+        interactive: format === "json" ? false : globalOptions.yes !== true,
       });
     });
 
@@ -227,10 +245,11 @@ export function registerBrandCommand(program: Command) {
     .option("--format <type>", "Output format: json or plain")
     .action(async (options, command: Command) => {
       const globalOptions = command.optsWithGlobals?.() || options;
+      const format = options.format || globalOptions.format;
       await handleBrandApply({
         dryRun: options.dryRun || false,
-        format: options.format || globalOptions.format,
-        interactive: globalOptions.yes !== true,
+        format,
+        interactive: format === "json" ? false : globalOptions.yes !== true,
       });
     });
 
@@ -244,12 +263,13 @@ export function registerBrandCommand(program: Command) {
     .option("--format <type>", "Output format: json or plain")
     .action(async (options, command: Command) => {
       const globalOptions = command.optsWithGlobals?.() || options;
+      const format = options.format || globalOptions.format;
       await handleBrandPalette({
         primary: options.primary,
         secondary: options.secondary,
         dryRun: options.dryRun || false,
-        format: options.format || globalOptions.format,
-        interactive: globalOptions.yes !== true,
+        format,
+        interactive: format === "json" ? false : globalOptions.yes !== true,
       });
     });
 
@@ -261,10 +281,11 @@ export function registerBrandCommand(program: Command) {
     .option("--format <type>", "Output format: json or plain")
     .action(async (options, command: Command) => {
       const globalOptions = command.optsWithGlobals?.() || options;
+      const format = options.format || globalOptions.format;
       await handleBrandSync({
         dryRun: options.dryRun || false,
-        format: options.format || globalOptions.format,
-        interactive: globalOptions.yes !== true,
+        format,
+        interactive: format === "json" ? false : globalOptions.yes !== true,
       });
     });
 
@@ -276,10 +297,11 @@ export function registerBrandCommand(program: Command) {
     .option("--format <type>", "Output format: json or plain")
     .action(async (options, command: Command) => {
       const globalOptions = command.optsWithGlobals?.() || options;
+      const format = options.format || globalOptions.format;
       await handleBrandVerify({
         dryRun: options.dryRun || false,
-        format: options.format || globalOptions.format,
-        interactive: globalOptions.yes !== true,
+        format,
+        interactive: format === "json" ? false : globalOptions.yes !== true,
       });
     });
 }

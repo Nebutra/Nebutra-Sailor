@@ -29,17 +29,19 @@ const colors = {
   dim: "\x1b[2m",
   cyan: "\x1b[36m",
   green: "\x1b[32m",
-  yellow: "\x1b[33m",
-  magenta: "\x1b[35m",
 };
 
-function _log(_message: string) {}
+function logStep(step: string): void {
+  process.stdout.write(`\n${colors.bright}${colors.cyan}▸ ${step}${colors.reset}\n`);
+}
 
-function logStep(_step: string) {}
+function logSuccess(message: string): void {
+  process.stdout.write(`  ${colors.green}✓${colors.reset} ${message}\n`);
+}
 
-function logSuccess(_message: string) {}
-
-function logInfo(_message: string) {}
+function logInfo(message: string): void {
+  process.stdout.write(`  ${colors.dim}${message}${colors.reset}\n`);
+}
 
 async function prompt(
   rl: readline.Interface,
@@ -52,17 +54,6 @@ async function prompt(
       resolve(answer.trim() || defaultValue || "");
     });
   });
-}
-
-async function promptBoolean(
-  rl: readline.Interface,
-  question: string,
-  defaultValue: boolean,
-): Promise<boolean> {
-  const defaultHint = defaultValue ? "Y/n" : "y/N";
-  const answer = await prompt(rl, `${question} [${defaultHint}]`);
-  if (!answer) return defaultValue;
-  return answer.toLowerCase().startsWith("y");
 }
 
 function readFlag(args: string[], name: string): string | undefined {
@@ -135,11 +126,12 @@ async function main() {
     const description = await prompt(rl, "Description", "AI-native enterprise platform");
 
     // Company
+    const currentYear = new Date().getFullYear();
     logStep("Company Information");
     const companyName = await prompt(rl, "Company name", "My Company Inc.");
     const companyNameCN = await prompt(rl, "Company name (Chinese, optional)", "");
     const email = await prompt(rl, "Contact email", `hello@${name.toLowerCase()}.com`);
-    const yearStr = await prompt(rl, "Founded year", "2024");
+    const yearStr = await prompt(rl, "Founded year", String(currentYear));
 
     // Domains
     logStep("Domains");
@@ -175,7 +167,7 @@ async function main() {
       companyName,
       companyNameCN,
       email,
-      year: Number.parseInt(yearStr, 10) || 2024,
+      year: Number.parseInt(yearStr, 10) || currentYear,
       baseDomain,
       repoOwner,
       repoName,
