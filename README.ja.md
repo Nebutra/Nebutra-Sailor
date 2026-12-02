@@ -10,15 +10,19 @@
       <img alt="Nebutra" src="packages/design/brand/assets/logo/logo-horizontal-en.svg" width="260" />
     </picture>
   </a>
-  <h1>Sailor — Skip to production.</h1>
-  <p>AI が書いたソフトウェアを本番に載せるための土台：認証、グローバルと中国の決済、マルチテナント、AI ゲートウェイをコマンド一つで。キー無しでローカル実行でき、コードはあなたのものです。Apache-2.0 のオープンソースです。</p>
+  <h1>Sailor — The production harness for coding agents.</h1>
+  <p>AI が書いた SaaS をそのまま本番へ：自動生成される 91 の Postgres RLS ポリシー、縮小専用の 52 のガバナンスガード、Sailor Studio を備えた 9 種のデザイン言語、認証、グローバル＋中国決済、Hono AI ゲートウェイをコマンド一つで。キー無しでローカル起動、Apache-2.0 オープンソース。</p>
   <p>
     <a href="https://github.com/Nebutra/Nebutra-Sailor/actions/workflows/scaffold-nightly.yml"><img src="https://github.com/Nebutra/Nebutra-Sailor/actions/workflows/scaffold-nightly.yml/badge.svg" alt="毎晩ゼロから生成して起動" /></a>
     <a href="https://www.npmjs.com/package/create-sailor"><img src="https://img.shields.io/npm/v/create-sailor?label=create-sailor&color=18191c" alt="npm: create-sailor" /></a>
+    <a href="https://www.npmjs.com/package/nebutra"><img src="https://img.shields.io/npm/v/nebutra?label=nebutra&color=18191c" alt="npm: nebutra" /></a>
+    <a href="#ライセンス"><img src="https://img.shields.io/badge/license-Apache--2.0-2e65ee" alt="ライセンス：Apache-2.0" /></a>
     <a href="https://github.com/Nebutra/Nebutra-Sailor/stargazers"><img src="https://img.shields.io/github/stars/Nebutra/Nebutra-Sailor?color=18191c" alt="GitHub stars" /></a>
   </p>
   <p>
     <a href="https://nebutra.com/ja/sailor"><strong>Web サイト</strong></a> ·
+    <a href="https://design.nebutra.com"><strong>Design System</strong></a> ·
+    <a href="https://studio.nebutra.com"><strong>Studio</strong></a> ·
     <a href="https://nebutra.com/docs"><strong>ドキュメント</strong></a> ·
     <a href="https://nebutra.com/ja/sailor/compare"><strong>比較</strong></a> ·
     <a href="https://github.com/Nebutra/Nebutra-Sailor/discussions"><strong>Discussions</strong></a> ·
@@ -36,10 +40,11 @@ npx create-sailor@latest my-app
 cd my-app && pnpm dev        # アプリ :3001 · サイト :3000 · ゲートウェイ :3002
 ```
 
-**エージェントに任せる**（Claude Code、Cursor、Codex など）— skill を入れてから指示します:
+**エージェントに任せる**（Claude Code、Cursor、Codex など）— skill を入れ、ゼロ設定で UI・プロジェクト契約を照会します:
 
 ```bash
 npx skills add Nebutra/Nebutra-Sailor --skill sailor
+npx nebutra ui search button --format json
 ```
 
 | 最初から入っているもの | 場所 |
@@ -49,10 +54,10 @@ npx skills add Nebutra/Nebutra-Sailor --skill sailor
 | API はひとつ: Hono ゲートウェイを Next の `/api` にマウント（単一プロセス）、または単独デプロイ | `backends/gateway` |
 | 認証: Better Auth（組織）と OIDC アイデンティティプロバイダー | `packages/iam/auth`、`apps/idp` |
 | 1 ドメイン 1 プロバイダー: Resend、S3 互換ストレージ（R2 / OSS）、QStash、Redis、pgvector 検索、Sentry、PostHog、Turnstile。キーを入れれば本番、なければローカル実装 | `nebutra status --json` |
-| エージェントが黙って壊せないガード: `AGENTS.md` / `CLAUDE.md` / `DESIGN.md`、Biome と縮小専用の lint ラチェット | `pnpm lint` |
-| デザインシステム: `@nebutra/ui`、W3C DTCG トークン、Geist アイコン 541 個、ブランド言語 7 種、Storybook | `packages/design` |
+| エージェントが黙って壊せないガード: `AGENTS.md` / `CLAUDE.md` / `DESIGN.md`、Biome と 52 本の縮小専用ガバナンスラチェット | `pnpm lint` |
+| デザインシステム: `@nebutra/ui`、W3C DTCG トークン、Geist アイコン 541 個、9 種のデザイン言語、Sailor Studio、Storybook | `packages/design`、`design.nebutra.com` |
 | 中国スイッチ: `NEBUTRA_LOCALE=cn` で決済は WeChat Pay / Alipay 優先、SMS は Aliyun 優先、ICP フッターと AIGC 表示コンポーネントも同梱。OSS は同じ S3 アダプター経由 | `@nebutra/contracts/market` |
-| CLI: エージェント向けの `nebutra status`、デバイスフローの `nebutra login` | `npx nebutra` |
+| エージェント向け CLI: `nebutra status --json`、`doctor --json`、ゼロ設定 `ui search\|component\|validate`、`theme list\|apply`、`studio preview\|pull --latest`、`login` | `npx nebutra` |
 
 **入っていないもの:** プロバイダーの選択肢（ドメインごとにアダプターはひとつ。必要ならインターフェースに沿って自作）、ホスティングの選択（Next の `standalone` ビルドと Dockerfile を提供）、電話番号ログイン（Better Auth の電話番号プラグインは未接続）、三方向マージによるテンプレート更新、モバイル / デスクトップアプリ、そして「小ささ」— これは 50 ファイルのスターターではなく完全な monorepo です。
 
@@ -79,7 +84,7 @@ npx skills add Nebutra/Nebutra-Sailor --skill sailor
 | メッセージング | Resend · Twilio Verify + Aliyun SMS · QStash · Redis |
 | ストレージ | S3 互換アダプターひとつ（Cloudflare R2、Aliyun OSS） |
 | 可観測性 | Sentry · PostHog · OpenTelemetry |
-| UI | `@nebutra/ui`（Radix）· W3C DTCG トークン · Geist アイコン · Storybook |
+| UI | `@nebutra/ui`（Base UI + Radix + Motion）· W3C DTCG トークン · 9 種のデザイン言語 · Geist アイコン · Storybook |
 | AI | Vercel AI SDK · MCP · Python FastAPI はバッチ / ML 用途のみ |
 | ツール | pnpm · Turborepo · Biome · Vitest · Playwright · changesets |
 
@@ -242,21 +247,13 @@ Nebutra-Sailor/
 
 ## バージョン管理とリリース運用
 
-公開中のすべてのパッケージは公開 API が安定するまで **0.x の範囲**にあります。
-[SemVer §4](https://semver.org/lang/ja/#spec-item-4) に従い、メジャーバージョンが
-ゼロである契約は **0.x のいずれのリリースも破壊的変更を含む可能性がある**
-ことを意味します — 本番環境では `"nebutra": "0.3.1"` のように厳密な
-バージョンに固定し、caret 範囲は使わないでください。1.0 を切るまでは
-このポリシーが続きます。
+Sailor は [changesets](https://github.com/changesets/changesets) による 3 つの協調バージョントラックを採用しています:
 
-- バージョン管理は [changesets](https://github.com/changesets/changesets) によって駆動されます。公開対象パッケージに触れる PR は `.changeset/*.md` を含めて patch/minor/major を宣言する必要があります — CI でこのゲートを強制しています。
-- 各パッケージの `CHANGELOG.md` は `changeset version` が生成し、バージョンアップと同じコミットでコミットされます（例: [`packages/ops/cli/CHANGELOG.md`](packages/ops/cli/CHANGELOG.md)）。
-- リリースワークフローは **手動**（`workflow_dispatch`）です — PR マージで突然リリースされることはありません。関連する変更をまとめて一括でリリースを切ります。
-- 1.0 前のメジャー API 変更（例: CLI コマンドの改名、パッケージ分類）は最初に **release candidate** を発行します: `nebutra@0.4.0-rc.0` を `next` dist-tag に乗せ、1 週間以上の soak テストを経てから `latest` に昇格させます。RC のインストール: `npm i nebutra@next`。
-- npm 公開には **provenance attestation** が付与されます（npm レジストリ側で trusted-publishing が有効化された時点で。ワークフロー側はすでに準備済み — [`release.yml`](.github/workflows/release.yml) の `NPM_CONFIG_PROVENANCE: "true"` 参照）。公開済み tarball の検証: `npm view <pkg> --json | jq .dist.attestations`。
-
-**API 安定**のシグナルとして `1.0.0` をリリースします。それまでは現行サーフェスを
-「形は本番対応、細部は進化中」とお考えください。
+- **コア & ランタイム `@nebutra/*` パッケージ**は単一の `fixed` グループとして同期更新されます（現在 **`5.x`** — `@nebutra/ui@5.0.0`、`@nebutra/mcp@5.0.0`、`@nebutra/billing@5.0.0` など）。
+- **CLI とスキャフォルダー**は独立バージョニング（`create-sailor` **`2.x`**、`nebutra` **`0.x`**）です。
+- **実験的 `labs` パッケージ**は **`0.x`**（`status: "wip"`、`productionReady: false`）に留め、コアロックステップには含めません。
+- 各パッケージの `CHANGELOG.md` は `changeset version` と `pnpm package-versions:sync` で同期生成され、[Release ワークフロー](.github/workflows/release.yml) は `pnpm verify:customer-path` 合格後に手動（`workflow_dispatch`）で実行されます。
+- npm 公開は **OIDC Trusted Publishing と provenance attestation**（`NPM_CONFIG_PROVENANCE: "true"`）が有効です。公開済み tarball は `npm view <pkg> --json | jq .dist.attestations` で検証できます。
 
 <br />
 

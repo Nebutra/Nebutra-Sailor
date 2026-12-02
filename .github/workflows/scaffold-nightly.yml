@@ -50,7 +50,7 @@ env:
 jobs:
   scaffold:
     name: create-sailor → status → build → dev → sign-in
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
       # The checkout is only for the shared setup action (Node 22 + the pnpm

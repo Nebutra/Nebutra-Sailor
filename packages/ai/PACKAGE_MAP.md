@@ -4,6 +4,15 @@
 upstream project names. The `nebutra.surface` field in each `package.json` is
 the machine-readable source of truth; this file is the human map.
 
+> **90-Day Focus & Scope Freeze (2026-12-03 → 2027-03-03):** Active investment in
+> `packages/ai` is concentrated on the Sailor production-harness core
+> (`@nebutra/agents`, `@nebutra/ai-providers`, `@nebutra/mcp`, and
+> `@nebutra/agent-runtime`). Experimental `labs` surfaces (`generation-capability`,
+> `media-graph`, `creative-surface`, `product-orchestration`, `play-product`,
+> `ecosystem-product`, and Forge tool-station capabilities) are **frozen for new
+> features** during this window — bug/security fixes only, no new apps or
+> domain packages.
+
 ## Surface Families
 
 | Surface | Packages | Rule |
