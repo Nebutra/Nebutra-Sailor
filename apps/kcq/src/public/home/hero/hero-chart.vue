@@ -1,379 +1,699 @@
 <!--
-  The hero instrument (landing-benchmark §6.1; design §6 vgpu selection):
-  - First paint is a prerendered poster of the field's opening frame: the KCQ glyph as the only
-    light. It is the LCP image and stays as the fallback without WebGPU.
-  - On idle, the real KCQ engine mounts (live-chart.ts, lazy) on the shared market feed
-    (state/use-market-feed.ts): cached real bars at once, live bars from /market/tdx when they land.
-  - With WebGPU and motion allowed, the light field (field/renderer.ts, lazy) unfolds the glyph
-    into the live candles, then the crisp chart fades in over the dimmed field. The visitor's
-    crosshair is one more light. The status chip says why the field is on or off and is the pause
-    control (WCAG 2.2.2), a 24px icon in the frame's corner. Older history fades into the frame.
-  - The frame follows the page's colour mode like every surface (theme.ts): the poster pair swaps
-    in CSS before first paint, and the engine and the light field redraw when the mode changes.
+  TradingView-style Market Summary + Instant Superchart:
+  - Four flagship multi-market capsules (`600519`, `BTCUSDT`, `AAPL`, `NVDA`) with bundled vector
+    brand logos, tabular-nums quotes, percent-change pills, and 24-bar sparklines.
+  - Zero-wait first paint: prerendered HTML ships a deterministic 76-bar candlestick + MA20 SVG
+    (`buildSsrPreview`), upgraded immediately on mount (`requestAnimationFrame`) to the real
+    interactive KCQ headless chart engine (`live-chart.ts`) with live background refresh.
 -->
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import KcqIcon from "../../components/kcq-icon.vue";
+import { APP_PATH } from "../../routes";
 import { useMarketFeed } from "../../state/use-market-feed";
 import { usePublicLocale } from "../../state/use-public-locale";
 import { useTheme } from "../../state/use-theme";
-import type { HeroField } from "../field/renderer";
-import { type Bar, tradingDate } from "./bars";
-import cachedSeries from "./cached-bars.json";
+import {
+  type Bar,
+  buildSsrPreview,
+  HERO_MARKETS,
+  type HeroMarketId,
+  sparklinePoints,
+  tradingDate,
+} from "./bars";
 import HeroTimeAxis from "./hero-time-axis.vue";
 import type { ChartGeometry, HeroChart } from "./live-chart";
-// Inlined: the poster is the hero's LCP image, so it paints with the HTML. One size per mode, the
-// 800px frame (2 KB dark, 1.4 KB light): a soft glow held only until the light or the chart takes
-// over, and every byte of a data URI is a byte of the document every visitor downloads first. The
-// prerender cannot know the mode, so both ship and the page theme shows one (public.css).
-import posterDark800 from "./poster/poster-dark-800.webp?inline";
-import posterLight800 from "./poster/poster-light-800.webp?inline";
 
-const emit = defineEmits<{ shown: [withField: boolean] }>();
 const { t } = useI18n();
 const { locale, intl } = usePublicLocale();
-const POSTERS = [
-  { mode: "light", src: posterLight800 },
-  { mode: "dark", src: posterDark800 },
-] as const;
 const { mode } = useTheme();
 const feed = useMarketFeed();
 const summaryId = useId();
 
-/** Why the light field is in the state it is in; the chip says it in words. */
-type FieldState = "pending" | "on" | "gpu" | "motion" | "data";
-const fieldState = ref<FieldState>("pending");
 const chartShown = ref(false);
-const paused = ref(false);
 const geometry = shallowRef<ChartGeometry | null>(null);
 const hover = shallowRef<Bar | null>(null);
 
-const panel = ref<HTMLElement>();
 const chartHost = ref<HTMLDivElement>();
 const chartMount = ref<HTMLDivElement>();
-const fieldCanvas = ref<HTMLCanvasElement>();
+const capsuleRefs = ref<HTMLButtonElement[]>([]);
 
+const activeMarket = feed.activeMarket;
+const ssrPreview = computed(() => buildSsrPreview(feed.bars.value));
+const activeBar = computed(() => hover.value ?? feed.bars.value.at(-1) ?? null);
+const activeChangePct = computed(() => {
+  const bar = activeBar.value;
+  if (!bar || !bar.open) return 0;
+  if (!hover.value && feed.quote.value) return feed.quote.value.changePercent;
+  return ((bar.close - bar.open) / bar.open) * 100;
+});
 
 const price = (value: number) =>
-  new Intl.NumberFormat(intl.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+  new Intl.NumberFormat(intl.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
+    value,
+  );
+const signedPct = (value: number) => `${value >= 0 ? "+" : ""}${value.toFixed(2)}%`;
 const compact = (value: number) =>
-  new Intl.NumberFormat(intl.value, { notation: "compact", maximumFractionDigits: 2 }).format(value);
-const statusKey = computed(() => (feed.status.value === "idle" ? "connecting" : feed.status.value));
+  new Intl.NumberFormat(intl.value, { notation: "compact", maximumFractionDigits: 2 }).format(
+    value,
+  );
+
+const statusKey = computed(() =>
+  feed.status.value === "idle" ? "connecting" : feed.status.value,
+);
 const statusNote = computed(() =>
   feed.status.value === "live"
     ? t("home.chart.liveNote")
-    : t(feed.status.value === "delayed" ? "home.chart.delayedNote" : "home.chart.connectingNote", {
-        date: feed.quote.value?.date ?? "",
-      }),
+    : t(
+        feed.status.value === "delayed" ? "home.chart.delayedNote" : "home.chart.connectingNote",
+        { date: feed.quote.value?.date ?? "" },
+      ),
 );
 
+function marketName(id: HeroMarketId): string {
+  return t(`home.chart.markets.${id}`);
+}
+
 let chart: HeroChart | undefined;
-let field: HeroField | null = null;
 let disposed = false;
 const cleanups: (() => void)[] = [];
 
-/** Read the generated tokens the field needs, as linear colours, from the live cascade. */
-async function readLook() {
-  const { hexToLinear } = await import("../field/field-shapes");
-  const style = getComputedStyle(panel.value!);
-  const token = (name: string) => style.getPropertyValue(name).trim();
-  return {
-    palette: {
-      up: hexToLinear(token("--klc-color-candle-up-body")),
-      down: hexToLinear(token("--klc-color-candle-down-body")),
-      accent: hexToLinear(token("--klc-brand-accent")),
-    },
-    ground: hexToLinear(token("--klc-color-chart-background")),
-    mode: mode.value,
-  };
-}
-
-/** The field runs only with WebGPU, motion allowed and no data-saver hint (design §6). */
-function fieldBlocker(): Exclude<FieldState, "pending" | "on"> | null {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (!("gpu" in navigator)) return "gpu";
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "motion";
-  if (connection?.saveData === true) return "data";
-  return null;
-}
-
-const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
-
-async function start() {
-  const blocker = fieldBlocker();
-  if (blocker) fieldState.value = blocker;
-  const live = feed.start();
-  const [liveChart, fieldModule] = await Promise.all([
-    import("./live-chart"),
-    blocker ? Promise.resolve(null) : import("../field/renderer"),
-  ]);
+async function mountEngine() {
+  const liveChart = await import("./live-chart");
   if (disposed || !chartMount.value) return;
-  const fieldReady = fieldModule
-    ? readLook()
-        .then((look) => fieldModule.createHeroField(fieldCanvas.value!, look))
-        .catch(() => null)
-    : Promise.resolve(null);
-  // The cached bars are real; the chart mounts on them at once and the live bars replace them.
-  chart = await liveChart.mountHeroChart(chartMount.value, { bars: feed.bars.value, mode: mode.value });
+  chart = await liveChart.mountHeroChart(chartMount.value, {
+    bars: feed.bars.value,
+    mode: mode.value,
+  });
+  if (disposed) {
+    await chart.dispose();
+    chart = undefined;
+    return;
+  }
   cleanups.push(chart.onGeometry((next) => (geometry.value = next)));
   geometry.value = chart.geometry();
-  // Let a fast feed land before the unfold, so the light opens onto today's bars.
-  await Promise.race([live, wait(2500)]);
-  field = await fieldReady;
-  if (disposed) return;
-  if (field) {
-    fieldState.value = "on";
-    field.setPaused(paused.value);
-    cleanups.push(chart.onGeometry((next) => field?.setGeometry(next)));
-    field.setGeometry(chart.geometry());
-    await field.unfold();
-  } else if (fieldState.value === "pending") {
-    fieldState.value = "gpu";
-  }
   chartShown.value = true;
-  // The hero timeline (motion/hero-timeline.ts) owns the handoff animation from here.
-  emit("shown", fieldState.value === "on");
 }
 
-// Every later feed update reaches the engine.
-watch(feed.bars, (bars) => chart?.setBars(bars));
-// A mode change repaints the engine and the field from the new tokens. Post-flush: the tokens are
-// read from the cascade, so `data-theme` must already be on <html> (state/use-theme.ts).
+watch(feed.bars, (bars) => {
+  hover.value = null;
+  chart?.setBars(bars);
+});
+
 watch(
   mode,
-  async (next) => {
+  (next) => {
     chart?.setMode(next);
-    if (!field) return;
-    const look = await readLook();
-    field?.setLook(look);
   },
   { flush: "post" },
 );
+
+function onCapsuleSelect(id: HeroMarketId) {
+  feed.selectMarket(id);
+}
+
+function onCapsuleKey(event: KeyboardEvent) {
+  const idx = HERO_MARKETS.findIndex((item) => item.id === feed.activeId.value);
+  const delta = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+  const next =
+    event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? HERO_MARKETS.length - 1
+        : delta
+          ? (idx + delta + HERO_MARKETS.length) % HERO_MARKETS.length
+          : -1;
+  if (next < 0) return;
+  event.preventDefault();
+  const target = HERO_MARKETS[next];
+  if (!target) return;
+  feed.selectMarket(target.id);
+  capsuleRefs.value[next]?.focus();
+}
 
 function onPointer(event: PointerEvent) {
   if (!chartHost.value) return;
   const rect = chartHost.value.getBoundingClientRect();
   const x = event.clientX - rect.left;
   hover.value = chart && x < (geometry.value?.width ?? 0) ? chart.barAt(x) : null;
-  field?.setPointer([x, event.clientY - rect.top]);
 }
+
 function onPointerLeave() {
   hover.value = null;
-  field?.setPointer(null);
-}
-function togglePause() {
-  paused.value = !paused.value;
-  field?.setPaused(paused.value);
 }
 
 onMounted(() => {
-  const idle = (callback: () => void) =>
-    typeof window.requestIdleCallback === "function"
-      ? window.requestIdleCallback(callback, { timeout: 2500 })
-      : window.setTimeout(callback, 1200);
-  // After load and idle: the poster and text own the first paint (web.dev optimize-lcp).
-  // A short grace after load keeps the engine chunk off the first-paint network.
-  const begin = () => window.setTimeout(() => idle(() => void start().catch(() => undefined)), 1200);
-  if (document.readyState === "complete") begin();
-  else window.addEventListener("load", begin, { once: true });
+  void feed.start();
+  requestAnimationFrame(() => {
+    void mountEngine().catch(() => undefined);
+  });
 });
 
 onBeforeUnmount(() => {
   disposed = true;
   for (const cleanup of cleanups) cleanup();
-  field?.dispose();
   void chart?.dispose();
 });
 </script>
 <template>
-  <figure
-    ref="panel"
-    class="hero-chart product-frame"
-    :data-status="feed.status.value"
-    :data-field="fieldState === 'on' ? 'on' : 'off'"
-    :data-chart="chartShown ? 'shown' : 'pending'"
-    :aria-label="t('home.chart.region', { name: t('home.chart.name') })"
-    :aria-describedby="summaryId"
-  >
-    <p :id="summaryId" class="visually-hidden">{{ t("home.chart.summary") }}</p>
-    <header class="hero-chart-bar">
-      <p class="hero-chart-instrument">
-        <span class="t-num">600519</span>
-        <span>{{ t("home.chart.name") }}</span>
-        <span class="hero-chart-period">{{ t("home.chart.period") }} · GOTDX</span>
-      </p>
-      <p class="hero-status" :data-status="statusKey" aria-live="polite">
-        <span class="status-dot" aria-hidden="true" />
-        {{ t(`home.chart.${statusKey}`) }}
-        <span class="visually-hidden">{{ statusNote }}</span>
-      </p>
+  <div class="hero-showcase">
+    <div
+      class="market-strip"
+      role="tablist"
+      :aria-label="t('home.chart.switcherLabel')"
+      @keydown="onCapsuleKey"
+    >
       <button
-        v-if="fieldState === 'on'"
+        v-for="item in HERO_MARKETS"
+        :key="item.id"
+        ref="capsuleRefs"
         type="button"
-        class="hero-pause"
-        :aria-pressed="paused"
-        :aria-label="`${paused ? t('home.chart.play') : t('home.chart.pause')} · ${t('home.chart.field.on')}`"
-        :title="paused ? t('home.chart.play') : t('home.chart.pause')"
-        @click="togglePause"
+        role="tab"
+        class="market-capsule"
+        :aria-selected="feed.activeId.value === item.id"
+        :tabindex="feed.activeId.value === item.id ? 0 : -1"
+        @click="onCapsuleSelect(item.id)"
       >
-        <KcqIcon :name="paused ? 'play' : 'pause'" :size="14" />
+        <span class="capsule-head">
+          <span class="capsule-logo" aria-hidden="true">
+            <img :src="item.logo" alt="" width="24" height="24" decoding="sync" />
+          </span>
+          <span class="capsule-meta">
+            <span class="capsule-symbol-row">
+              <span class="capsule-symbol t-num" translate="no">{{ item.symbol }}</span>
+              <span class="capsule-exchange" translate="no">{{ item.exchange }}</span>
+            </span>
+            <span class="capsule-name">{{ marketName(item.id) }}</span>
+          </span>
+          <svg
+            class="capsule-spark"
+            viewBox="0 0 56 20"
+            width="56"
+            height="20"
+            aria-hidden="true"
+          >
+            <polyline
+              fill="none"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              :class="(feed.quotes.value[item.id]?.changePercent ?? 0) >= 0 ? 'is-up' : 'is-down'"
+              :points="sparklinePoints(feed.seriesBySymbol[item.id])"
+            />
+          </svg>
+        </span>
+        <span class="capsule-quote t-num">
+          <span class="capsule-price">{{ price(feed.quotes.value[item.id]?.last ?? 0) }}</span>
+          <span
+            class="capsule-delta"
+            :data-trend="(feed.quotes.value[item.id]?.changePercent ?? 0) >= 0 ? 'up' : 'down'"
+          >
+            {{ signedPct(feed.quotes.value[item.id]?.changePercent ?? 0) }}
+          </span>
+        </span>
       </button>
-    </header>
-    <div class="hero-chart-body">
-      <picture class="hero-poster">
-        <img
-          v-for="poster in POSTERS"
-          :key="poster.mode"
-          :data-theme-variant="poster.mode"
-          :src="poster.src"
-          alt=""
-          width="800"
-          height="350"
-          fetchpriority="high"
-          decoding="sync"
-        />
-      </picture>
-      <canvas ref="fieldCanvas" class="hero-field" aria-hidden="true" />
-      <div
-        ref="chartHost"
-        class="hero-chart-host"
-        aria-hidden="true"
-        @pointermove="onPointer"
-        @pointerleave="onPointerLeave"
-      >
-        <!-- The engine takes over this element's position and overflow (mountChartDom). -->
-        <div ref="chartMount" class="hero-chart-mount" />
-        <HeroTimeAxis :geometry="geometry" :locale="locale" :time-zone="cachedSeries.timezone" />
-        <p v-if="hover" class="hero-legend t-num">
-          <span>{{ tradingDate(hover.timestamp) }}</span>
-          <span><abbr :title="t('home.chart.legend.open')">{{ t("home.chart.legend.o") }}</abbr> {{ price(hover.open) }}</span>
-          <span><abbr :title="t('home.chart.legend.high')">{{ t("home.chart.legend.h") }}</abbr> {{ price(hover.high) }}</span>
-          <span><abbr :title="t('home.chart.legend.low')">{{ t("home.chart.legend.l") }}</abbr> {{ price(hover.low) }}</span>
-          <span><abbr :title="t('home.chart.legend.close')">{{ t("home.chart.legend.c") }}</abbr> {{ price(hover.close) }}</span>
-          <span><abbr :title="t('home.chart.legend.volume')">{{ t("home.chart.legend.v") }}</abbr> {{ compact(hover.volume) }}</span>
-        </p>
-        <p v-else-if="chartShown" class="hero-hint">{{ t("home.chart.hint") }}</p>
-      </div>
     </div>
-    <figcaption class="hero-chart-caption t-meta">
-      <span>{{ t("home.chart.caption") }}</span>
-      <span>{{ statusNote }}</span>
-    </figcaption>
-  </figure>
+
+    <figure
+      class="hero-chart product-frame"
+      :data-status="feed.status.value"
+      :data-chart="chartShown ? 'shown' : 'ssr'"
+      :aria-label="t('home.chart.region', { name: marketName(activeMarket.id) })"
+      :aria-describedby="summaryId"
+    >
+      <p :id="summaryId" class="visually-hidden">{{ t("home.chart.summary") }}</p>
+      <header class="hero-chart-bar">
+        <div class="hero-chart-instrument">
+          <span class="toolbar-logo" aria-hidden="true">
+            <img :src="activeMarket.logo" alt="" width="20" height="20" decoding="sync" />
+          </span>
+          <span class="toolbar-symbol t-num" translate="no">{{ activeMarket.symbol }}</span>
+          <span class="toolbar-name">{{ marketName(activeMarket.id) }}</span>
+          <span class="toolbar-pill t-num" translate="no">1D</span>
+          <span class="toolbar-source" translate="no">{{ activeMarket.exchange }}</span>
+          <span class="toolbar-indicator" translate="no">MA 7 · 25</span>
+        </div>
+        <div class="hero-chart-actions">
+          <p class="hero-status" :data-status="statusKey" aria-live="polite">
+            <span class="status-dot" aria-hidden="true" />
+            <span>{{ t(`home.chart.${statusKey}`) }}</span>
+            <span class="visually-hidden">{{ statusNote }}</span>
+          </p>
+          <a class="toolbar-launch" :href="APP_PATH">
+            <span>{{ t("home.chart.openFull") }}</span>
+            <KcqIcon class="button-arrow" name="arrow" :size="12" />
+          </a>
+        </div>
+      </header>
+
+      <div class="hero-chart-body">
+        <!-- 0ms SSR candlestick + MA20 preview so first paint is immediately a crisp Superchart. -->
+        <div class="hero-ssr-layer" aria-hidden="true">
+          <svg
+            class="hero-ssr-svg"
+            viewBox="0 0 900 320"
+            preserveAspectRatio="none"
+          >
+            <g class="ssr-grid">
+              <line x1="0" y1="64" x2="900" y2="64" />
+              <line x1="0" y1="128" x2="900" y2="128" />
+              <line x1="0" y1="192" x2="900" y2="192" />
+              <line x1="0" y1="256" x2="900" y2="256" />
+              <line x1="180" y1="0" x2="180" y2="320" />
+              <line x1="360" y1="0" x2="360" y2="320" />
+              <line x1="540" y1="0" x2="540" y2="320" />
+              <line x1="720" y1="0" x2="720" y2="320" />
+            </g>
+            <line
+              class="ssr-last-line"
+              x1="0"
+              :y1="ssrPreview.lastY"
+              x2="900"
+              :y2="ssrPreview.lastY"
+              stroke-dasharray="3 3"
+            />
+            <g
+              v-for="(c, idx) in ssrPreview.candles"
+              :key="idx"
+              :class="c.up ? 'ssr-candle-up' : 'ssr-candle-down'"
+            >
+              <line
+                :x1="(c.x + (ssrPreview.bodyW ?? 6) / 2).toFixed(2)"
+                :y1="c.wickY1"
+                :x2="(c.x + (ssrPreview.bodyW ?? 6) / 2).toFixed(2)"
+                :y2="c.wickY2"
+                stroke-width="1.2"
+              />
+              <rect
+                :x="c.x"
+                :y="c.bodyY"
+                :width="ssrPreview.bodyW ?? 6"
+                :height="c.bodyH"
+                rx="0.6"
+              />
+            </g>
+            <path
+              v-if="ssrPreview.maPath"
+              class="ssr-ma"
+              :d="ssrPreview.maPath"
+              fill="none"
+              stroke-width="1.8"
+            />
+          </svg>
+        </div>
+
+        <div
+          ref="chartHost"
+          class="hero-chart-host"
+          aria-hidden="true"
+          @pointermove="onPointer"
+          @pointerleave="onPointerLeave"
+        >
+          <div ref="chartMount" class="hero-chart-mount" />
+          <HeroTimeAxis :geometry="geometry" :locale="locale" :time-zone="activeMarket.timezone" />
+        </div>
+
+        <p v-if="activeBar" class="hero-legend t-num" aria-hidden="true">
+          <span class="legend-date">{{ tradingDate(activeBar.timestamp, activeMarket.timezone) }}</span>
+          <span><abbr :title="t('home.chart.legend.open')">{{ t("home.chart.legend.o") }}</abbr> {{ price(activeBar.open) }}</span>
+          <span><abbr :title="t('home.chart.legend.high')">{{ t("home.chart.legend.h") }}</abbr> {{ price(activeBar.high) }}</span>
+          <span><abbr :title="t('home.chart.legend.low')">{{ t("home.chart.legend.l") }}</abbr> {{ price(activeBar.low) }}</span>
+          <span><abbr :title="t('home.chart.legend.close')">{{ t("home.chart.legend.c") }}</abbr> {{ price(activeBar.close) }}</span>
+          <span
+            class="legend-change"
+            :data-trend="activeChangePct >= 0 ? 'up' : 'down'"
+          >{{ signedPct(activeChangePct) }}</span>
+          <span class="legend-vol"><abbr :title="t('home.chart.legend.volume')">{{ t("home.chart.legend.v") }}</abbr> {{ compact(activeBar.volume) }}</span>
+        </p>
+        <p v-if="chartShown && !hover" class="hero-hint" aria-hidden="true">{{ t("home.chart.hint") }}</p>
+      </div>
+
+      <figcaption class="hero-chart-caption t-meta">
+        <span>{{ t("home.chart.caption") }}</span>
+        <span>{{ statusNote }}</span>
+      </figcaption>
+    </figure>
+  </div>
 </template>
 <style scoped>
+.hero-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--klc-space-12);
+  width: 100%;
+  min-width: 0;
+}
+
+/* TradingView Market Summary capsule strip */
+.market-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(13.5rem, 78%);
+  gap: var(--klc-space-8);
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.market-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.market-capsule {
+  position: relative;
+  display: grid;
+  gap: var(--klc-space-8);
+  min-width: 0;
+  padding: var(--klc-space-12) var(--klc-space-16);
+  border: 1px solid var(--kcq-rule);
+  border-radius: var(--klc-radius-lg);
+  background: var(--kcq-surface);
+  background-clip: padding-box;
+  color: var(--kcq-ink);
+  text-align: left;
+  cursor: pointer;
+  outline-offset: -2px;
+  transition-property: background-color, border-color, box-shadow, transform;
+  transition-duration: var(--klc-motion-dur-fast);
+  transition-timing-function: var(--klc-motion-ease-out);
+}
+.market-capsule:active {
+  transform: scale(var(--kcq-press));
+}
+@media (hover: hover) and (pointer: fine) {
+  .market-capsule:hover {
+    background: var(--kcq-raised);
+    border-color: var(--kcq-rule-strong);
+  }
+}
+.market-capsule[aria-selected="true"] {
+  background: var(--kcq-raised);
+  border-color: var(--kcq-accent);
+  box-shadow: inset 0 2px 0 0 var(--kcq-accent);
+}
+
+.capsule-head {
+  display: flex;
+  align-items: center;
+  gap: var(--klc-space-8);
+  min-width: 0;
+}
+.capsule-logo,
+.toolbar-logo {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border-radius: var(--klc-radius-full);
+  overflow: hidden;
+  background: var(--kcq-control);
+}
+.capsule-logo {
+  width: 28px;
+  height: 28px;
+}
+.capsule-logo img,
+.toolbar-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.capsule-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.capsule-symbol-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.capsule-symbol {
+  font-size: var(--klc-text-label-14-font-size);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--kcq-ink);
+}
+.capsule-exchange {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--kcq-control);
+  color: var(--kcq-ink-2);
+  font-family: var(--kcq-font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.capsule-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--klc-text-12-font-size);
+  line-height: 1.3;
+  color: var(--kcq-ink-2);
+}
+.capsule-spark {
+  flex: none;
+  overflow: visible;
+}
+.capsule-spark .is-up {
+  stroke: var(--kcq-up);
+}
+.capsule-spark .is-down {
+  stroke: var(--kcq-down);
+}
+
+.capsule-quote {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--klc-space-8);
+}
+.capsule-price {
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.capsule-delta {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: var(--klc-text-12-font-size);
+  line-height: 1.3;
+  font-weight: 500;
+}
+.capsule-delta[data-trend="up"],
+.legend-change[data-trend="up"] {
+  color: var(--kcq-up);
+}
+.capsule-delta[data-trend="up"] {
+  background: color-mix(in oklab, var(--kcq-up) 14%, transparent);
+}
+.capsule-delta[data-trend="down"],
+.legend-change[data-trend="down"] {
+  color: var(--kcq-down);
+}
+.capsule-delta[data-trend="down"] {
+  background: color-mix(in oklab, var(--kcq-down) 14%, transparent);
+}
+
+@media (min-width: 640px) {
+  .market-strip {
+    grid-auto-flow: row;
+    grid-auto-columns: unset;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+}
+@media (min-width: 1120px) {
+  .market-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Superchart frame */
+.hero-chart {
+  background: var(--kcq-surface);
+}
 .hero-chart-bar {
   display: flex;
   align-items: center;
-  gap: var(--klc-space-16);
+  justify-content: space-between;
+  gap: var(--klc-space-12);
   min-height: var(--klc-space-48);
   padding: var(--klc-space-8) var(--klc-space-12) var(--klc-space-8) var(--klc-space-16);
   border-bottom: 1px solid var(--kcq-rule);
+  background: color-mix(in oklab, var(--kcq-surface) 92%, var(--kcq-page));
 }
-/* One line always: the status word changes length ("Connecting…" → "Live"), the bar never
-   re-wraps (that re-wrap was a measured layout shift). The instrument name truncates instead. */
 .hero-chart-instrument {
   display: flex;
-  align-items: baseline;
-  gap: var(--klc-space-12);
+  align-items: center;
+  gap: var(--klc-space-8);
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
+}
+.toolbar-logo {
+  width: 20px;
+  height: 20px;
+}
+.toolbar-symbol {
+  font-size: var(--klc-text-label-14-font-size);
+  font-weight: 600;
+  color: var(--kcq-ink);
+}
+.toolbar-name {
+  min-width: 0;
+  overflow: hidden;
   text-overflow: ellipsis;
   font-size: var(--klc-text-label-14-font-size);
-  line-height: var(--klc-text-label-14-line-height);
-  font-weight: var(--klc-text-label-14-font-weight);
+  color: var(--kcq-ink);
 }
-.hero-chart-period,
+.toolbar-pill,
+.toolbar-source,
+.toolbar-indicator {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.toolbar-pill {
+  background: var(--kcq-accent-wash);
+  color: var(--kcq-accent-text);
+  font-weight: 600;
+}
+.toolbar-source {
+  display: none;
+  background: var(--kcq-control);
+  color: var(--kcq-ink-2);
+  font-family: var(--kcq-font-mono);
+}
+.toolbar-indicator {
+  display: none;
+  color: var(--kcq-accent-text);
+  border: 1px solid color-mix(in oklab, var(--kcq-accent) 28%, transparent);
+  font-family: var(--kcq-font-mono);
+}
+@media (min-width: 640px) {
+  .toolbar-source,
+  .toolbar-indicator {
+    display: inline-flex;
+  }
+}
+
+.hero-chart-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--klc-space-12);
+}
 .hero-status,
 .hero-hint {
   font-size: var(--klc-text-12-font-size);
   line-height: var(--klc-text-12-line-height);
-  font-weight: 400;
   color: var(--kcq-ink-2);
 }
 .hero-status {
   display: inline-flex;
-  flex: none;
   align-items: center;
-  gap: var(--klc-space-8);
-  margin-left: auto;
+  gap: 6px;
   white-space: nowrap;
 }
-/* The light's pause control (WCAG 2.2.2): a 24px icon in the frame's corner. */
-.hero-pause {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: var(--klc-space-24);
-  height: var(--klc-space-24);
-  padding: 0;
-  border: 0;
+.toolbar-launch {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
   border-radius: var(--klc-radius-sm);
-  background: transparent;
-  color: var(--kcq-ink-2);
-  cursor: pointer;
-  transition-property: color, background-color, transform;
-  transition-duration: var(--klc-motion-dur-fast);
-  transition-timing-function: var(--klc-motion-ease-out);
-}
-.hero-pause:active {
-  transform: scale(var(--kcq-press-icon));
+  border: 1px solid color-mix(in oklab, var(--kcq-accent) 42%, var(--kcq-rule));
+  background: var(--kcq-accent-wash);
+  color: var(--kcq-accent-text);
+  font-size: var(--klc-text-12-font-size);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
 }
 @media (hover: hover) and (pointer: fine) {
-  .hero-pause:hover {
-    color: var(--kcq-ink);
-    background: var(--kcq-hover);
+  .toolbar-launch:hover {
+    background: var(--kcq-accent);
+    border-color: var(--kcq-accent);
+    color: #ffffff;
+    text-decoration: none;
   }
 }
-@media (pointer: coarse) {
-  .hero-pause {
-    width: var(--klc-density-hit-target-touch);
-    height: var(--klc-density-hit-target-touch);
-    margin-block: calc(-1 * var(--klc-space-8));
+@media (min-width: 768px) {
+  .toolbar-launch {
+    display: inline-flex;
   }
 }
+
 .hero-chart-body {
   position: relative;
-  height: clamp(20rem, 38vw, 32rem);
+  height: clamp(21rem, 40vw, 33rem);
   overflow: hidden;
+  background: var(--kcq-chart-ground);
 }
-/* 数据日期与连接状态直接可见，缓存行情也能明确交代时效。 */
-.hero-chart-caption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--klc-space-4) var(--klc-space-16);
-  padding: var(--klc-space-12) var(--klc-space-16);
-  border-top: 1px solid var(--kcq-rule);
-}
-.hero-poster,
-.hero-poster img,
-.hero-field,
+
+.hero-ssr-layer,
 .hero-chart-host {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-/* Same mapping as field-shapes.ts glyphFrame(): the mark never moves when the field takes over. */
-.hero-poster img {
-  object-fit: cover;
-  object-position: right center;
+.hero-ssr-layer {
+  padding: 36px 68px 28px 12px;
+  transition: opacity var(--klc-motion-dur-base) var(--klc-motion-ease-out);
 }
-.hero-field {
-  opacity: 0;
+.hero-ssr-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-/* Older history dissolves into the frame; the latest bars stay sharp (research B3). */
-.hero-field,
-.hero-chart-mount :deep(.hero-engine-scroller) {
-  mask-image: linear-gradient(to right, transparent, #000 16%);
+.ssr-grid line {
+  stroke: var(--kcq-rule);
+  stroke-width: 1;
 }
+.ssr-last-line {
+  stroke: var(--kcq-accent);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+}
+.ssr-candle-up line,
+.ssr-candle-up rect {
+  stroke: var(--kcq-up);
+  fill: var(--kcq-up);
+}
+.ssr-candle-down line,
+.ssr-candle-down rect {
+  stroke: var(--kcq-down);
+  fill: var(--kcq-down);
+}
+.ssr-ma {
+  stroke: var(--kcq-accent);
+  stroke-opacity: 0.9;
+}
+
 .hero-chart-host {
   opacity: 0;
   touch-action: pan-y;
+  transition: opacity var(--klc-motion-dur-base) var(--klc-motion-ease-out);
 }
+.hero-chart[data-chart="shown"] .hero-chart-host {
+  opacity: 1;
+}
+.hero-chart[data-chart="shown"] .hero-ssr-layer {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .hero-chart-mount {
   position: relative;
   width: 100%;
@@ -397,59 +717,55 @@ onBeforeUnmount(() => {
   top: 0;
   right: 0;
   bottom: var(--klc-space-24);
-  width: var(--klc-space-64);
+  width: 72px;
   z-index: 2;
 }
-/* The engine's DOM legend uses fixed Chinese units; the localised hover legend replaces it. */
 .hero-chart-mount :deep(.klc-legend-root) {
   display: none;
 }
+
 .hero-legend {
   position: absolute;
   top: var(--klc-space-8);
   left: var(--klc-space-12);
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--klc-space-4) var(--klc-space-12);
-  max-width: calc(100% - var(--klc-space-64) - var(--klc-space-24));
+  align-items: center;
+  gap: 4px 12px;
+  max-width: calc(100% - 88px);
   margin: 0;
-  padding: var(--klc-space-4) var(--klc-space-8);
+  padding: 4px 10px;
   border-radius: var(--klc-radius-sm);
-  background: color-mix(in oklab, var(--klc-color-chart-background) 88%, transparent);
+  border: 1px solid var(--kcq-rule);
+  background: color-mix(in oklab, var(--kcq-surface) 88%, transparent);
   font-size: var(--klc-text-12-font-size);
-  line-height: var(--klc-text-12-line-height);
+  line-height: 1.4;
   color: var(--kcq-ink);
   pointer-events: none;
 }
 .hero-legend abbr {
   color: var(--kcq-ink-2);
   text-decoration: none;
+  margin-right: 2px;
 }
-/* Field on: it replaces the poster (same opening frame), then dims under the chart. */
-.hero-chart[data-field="on"] .hero-field {
-  opacity: 1;
+.legend-date {
+  color: var(--kcq-ink-2);
 }
-.hero-chart[data-field="on"] .hero-poster {
-  visibility: hidden;
+.legend-vol {
+  display: none;
 }
-/* End states only; the hero timeline (GSAP) animates the handoff, so no CSS transition here
-   (one owner per property). Reduced motion lands on these directly. */
-.hero-chart[data-chart="shown"] .hero-chart-host {
-  opacity: 1;
+@media (min-width: 640px) {
+  .legend-vol {
+    display: inline;
+  }
 }
-/* Restrained light (FIELD_REST / POSTER_REST in motion/hero-timeline.ts): a desaturated glow,
-   so the plot never takes on the candles' red or green and the candles read on the bare surface. */
-.hero-chart[data-chart="shown"] .hero-field {
-  opacity: 0.16;
-  filter: saturate(0.25);
-}
-.hero-chart[data-chart="shown"][data-field="off"] .hero-poster {
-  opacity: 0.14;
-}
+
 .hero-hint {
   position: absolute;
   bottom: calc(var(--klc-space-24) + var(--klc-space-8));
   left: var(--klc-space-12);
+  z-index: 2;
   margin: 0;
   pointer-events: none;
 }
@@ -457,5 +773,15 @@ onBeforeUnmount(() => {
   .hero-hint {
     display: none;
   }
+}
+
+.hero-chart-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--klc-space-4) var(--klc-space-16);
+  padding: var(--klc-space-12) var(--klc-space-16);
+  border-top: 1px solid var(--kcq-rule);
+  background: color-mix(in oklab, var(--kcq-surface) 92%, var(--kcq-page));
 }
 </style>

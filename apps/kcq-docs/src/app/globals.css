@@ -2,9 +2,9 @@
  * KCQ docs. Every colour, radius, space and motion value is a KCQ token (`--klc-*`, generated
  * from the pinned chart source by scripts/generate.mjs, the same generator as the public pages)
  * or derived from one here. Fumadocs supplies structure; this file supplies the brand.
- * Restraint rules (research/restraint-benchmark.md, docs-benchmark.md): one accent (Leaf Green) for
- * links, the current item and focus; hairlines instead of fills; three radii (6px, 12px, pill);
- * no eyebrows, no gradients, no shadows except the overlay.
+ * Restraint rules (research/restraint-benchmark.md, docs-benchmark.md): one accent (Electric Blue)
+ * for links, the current item and focus; hairlines instead of fills; three radii (6px, 12px, pill);
+ * no eyebrows, no shadows except the overlay.
  */
 @import "tailwindcss";
 @import "fumadocs-ui/css/neutral.css";
@@ -73,6 +73,27 @@
   --color-fd-error: var(--kcq-warning);
   --color-fd-success: var(--kcq-ink-2);
   --color-fd-idea: var(--kcq-accent-text);
+}
+
+[data-theme="dark"] {
+  --kcq-page: #0b0e14;
+  --kcq-surface: #131722;
+  --kcq-raised: #181d2c;
+  --kcq-control: #1e2436;
+  --kcq-hover: rgba(255, 255, 255, 0.06);
+  --kcq-rule: rgba(255, 255, 255, 0.08);
+  --kcq-rule-strong: rgba(255, 255, 255, 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --kcq-page: #0b0e14;
+    --kcq-surface: #131722;
+    --kcq-raised: #181d2c;
+    --kcq-control: #1e2436;
+    --kcq-hover: rgba(255, 255, 255, 0.06);
+    --kcq-rule: rgba(255, 255, 255, 0.08);
+    --kcq-rule-strong: rgba(255, 255, 255, 0.16);
+  }
 }
 
 :root {
@@ -245,12 +266,15 @@ body {
 }
 .kcq-button-primary {
   margin-left: var(--klc-space-4);
-  background: var(--kcq-ink);
-  color: var(--kcq-page);
+  border-radius: var(--klc-radius-full);
+  padding-inline: var(--klc-space-16);
+  background: var(--kcq-accent);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 @media (hover: hover) and (pointer: fine) {
   .kcq-button-primary:hover {
-    background: color-mix(in oklab, var(--kcq-ink) 86%, var(--kcq-page));
+    background: #1e53e5;
   }
 }
 .kcq-icon-button {

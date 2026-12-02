@@ -54,6 +54,10 @@ declare module "*.webp" {
   const url: string;
   export default url;
 }
+declare module "*.svg" {
+  const url: string;
+  export default url;
+}
 /** A file URL even under the inline limit (a lazy image stays out of the HTML). */
 declare module "*.webp?no-inline" {
   const url: string;

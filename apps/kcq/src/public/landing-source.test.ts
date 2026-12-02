@@ -39,10 +39,10 @@ describe("page colour pairs on the default preset", () => {
     light: readVars(generatedTokens, "[data-theme='light']").get("--klc-brand-accent-text")!,
     dark: readVars(generatedTokens, "[data-theme='dark']").get("--klc-brand-accent-text")!,
   };
-  it("aligns brand accent tokens with the v3.0 Leaf Green visual identity", () => {
-    expect(accent.get("--klc-brand-accent")).toBe("#388E4E");
-    expect(accentText.light).toBe("#2E6B3A");
-    expect(accentText.dark).toBe("#4EA865");
+  it("aligns brand accent tokens with the TradingView Electric Blue visual identity", () => {
+    expect(accent.get("--klc-brand-accent")).toBe("#2962FF");
+    expect(accentText.light).toBe("#1E53E5");
+    expect(accentText.dark).toBe("#5B8CFF");
   });
   for (const mode of ["light", "dark"] as const) {
     it(`reaches AA in ${mode}`, () => {

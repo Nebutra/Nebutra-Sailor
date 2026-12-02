@@ -1,8 +1,8 @@
 <!--
-  The lockup: canonical Leaf Green (`#2E6B3A`) solid disc with faint frosted-glass Candle-Chevron K
-  + the `KLineChartQuant` wordmark in Outfit 600 (v3.0 Leaf Green Lockup Standard). The name is
-  never translated. `endorsed` adds "by" + the Nebutra wordmark (the official mark, never typed
-  text), which appears only outside workspace chrome (Sailor ADR kcq-brand-architecture).
+  The lockup: canonical Electric Blue (`#2962FF`) solid disc with frosted-glass Candle-Chevron K
+  + the `KLineChartQuant` wordmark in Outfit 600. The name is never translated. `endorsed` adds "by"
+  + the Nebutra wordmark (the official mark, never typed text), which appears only outside workspace
+  chrome (Sailor ADR kcq-brand-architecture).
 -->
 <script setup lang="ts">
 import { brand } from "@nebutra/brand/metadata";
@@ -25,7 +25,7 @@ const frostId = `kcq-mark-frost-${useId()}`;
           <stop offset="1" stop-color="#EDF1F5" stop-opacity="0.86" />
         </linearGradient>
       </defs>
-      <circle cx="128" cy="128" r="124" fill="#2E6B3A" />
+      <circle cx="128" cy="128" r="124" fill="#2962FF" />
       <g transform="translate(54 54) scale(0.58)">
         <path :fill="`url(#${frostId})`" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9" :d="path256" />
       </g>

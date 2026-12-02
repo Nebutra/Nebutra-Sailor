@@ -12,7 +12,6 @@
 -->
 <script setup lang="ts">
 import facts from "virtual:kcq-facts";
-import presets from "virtual:kcq-presets";
 import { useClipboard } from "@vueuse/core";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
@@ -33,7 +32,7 @@ const CALLS = [
   { tool: "drawings_list", input: {} },
   {
     tool: "drawings_write",
-    input: { action: "create", kind: "horizontal-line", row: 0, anchors: [{ price: lastClose }], style: { stroke: presets.pro.light.accent } },
+    input: { action: "create", kind: "horizontal-line", row: 0, anchors: [{ price: lastClose }], style: { stroke: "#2962FF" } },
   },
   { tool: "instruments_query", input: { symbol: "000300" } },
   { tool: "comparisons_write", input: { action: "create", symbol: "000300", source: "gotdx", instrumentType: "index" } },
@@ -243,29 +242,30 @@ const { copy, copied, text: copiedText } = useClipboard({ copiedDuring: 1600, le
   display: grid;
   gap: var(--klc-space-32) var(--kcq-column-gap);
 }
-/* The deck's details: a plain numbered list. The current chapter's number turns Cobalt. */
+/* Interactive capability cards: active step lights in Electric Blue. */
 .chapters {
   display: grid;
   align-content: start;
-  gap: var(--klc-space-4);
+  gap: var(--klc-space-8);
 }
 .chapter {
   position: relative;
   display: grid;
-  grid-template-columns: var(--klc-space-24) minmax(0, 1fr);
-  gap: var(--klc-space-8);
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--klc-space-12);
   width: 100%;
   min-height: var(--klc-density-comfortable);
-  padding: var(--klc-space-8) 0;
-  border: 0;
-  border-radius: var(--klc-radius-sm);
-  background: transparent;
+  padding: var(--klc-space-12) var(--klc-space-16);
+  border: 1px solid var(--kcq-rule);
+  border-radius: var(--klc-radius-md);
+  background: var(--kcq-surface);
   color: var(--kcq-ink);
-  font-size: var(--klc-text-copy-16-font-size);
-  line-height: var(--klc-text-copy-16-line-height);
+  font-size: var(--klc-text-copy-14-font-size);
+  line-height: var(--klc-text-copy-14-line-height);
   text-align: left;
   cursor: pointer;
-  transition-property: color, background-color, transform;
+  transition-property: color, background-color, border-color, transform;
   transition-duration: var(--klc-motion-dur-fast);
   transition-timing-function: var(--klc-motion-ease-out);
 }
@@ -273,42 +273,43 @@ const { copy, copied, text: copiedText } = useClipboard({ copiedDuring: 1600, le
   transform: scale(var(--kcq-press));
 }
 .chapter-index {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--klc-radius-full);
+  background: var(--kcq-control);
   color: var(--kcq-ink-2);
-  transition: color var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
+  font-size: var(--klc-text-12-font-size);
+  font-weight: 600;
+  transition-property: color, background-color;
+  transition-duration: var(--klc-motion-dur-fast);
+  transition-timing-function: var(--klc-motion-ease-out);
+}
+.chapter[aria-current="step"] {
+  border-color: var(--kcq-accent);
+  background: var(--kcq-raised);
 }
 .chapter[aria-current="step"] .chapter-index {
-  color: var(--kcq-accent-text);
+  background: var(--kcq-accent);
+  color: #ffffff;
 }
-/* While the scroll drives the story, the other chapters step back to the secondary ink (still
-   AA) and a 2px Cobalt rule in the gutter marks the current one. */
 .agent-story[data-story] .chapter:not([aria-current="step"]) {
   color: var(--kcq-ink-2);
-}
-.chapter::before {
-  content: "";
-  position: absolute;
-  top: var(--klc-space-8);
-  bottom: var(--klc-space-8);
-  left: calc(-1 * var(--klc-space-16));
-  width: 2px;
-  border-radius: var(--klc-radius-full);
-  background: var(--kcq-accent);
-  opacity: 0;
-  transition: opacity var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
-}
-.agent-story[data-story] .chapter[aria-current="step"]::before {
-  opacity: 1;
 }
 @media (hover: hover) and (pointer: fine) {
   .chapter:hover,
   .agent-story[data-story] .chapter:not([aria-current="step"]):hover {
     color: var(--kcq-ink);
+    border-color: var(--kcq-rule-strong);
+    background: var(--kcq-raised);
   }
 }
 /* The agent's window: the one framed artifact in this section. */
 .agent-console {
   display: grid;
   align-self: start;
+  background: var(--kcq-surface);
 }
 .console-bar {
   display: flex;

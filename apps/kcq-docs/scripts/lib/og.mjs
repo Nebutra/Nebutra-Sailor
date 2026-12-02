@@ -141,7 +141,7 @@ export function card({ title, description, lang, wordmark, colors }) {
   </defs>
   <rect width="${W}" height="${H}" fill="${colors.ground}"/>
   <g transform="translate(${PAD} 81) scale(0.140625)">
-    <circle cx="128" cy="128" r="124" fill="#2E6B3A"/>
+    <circle cx="128" cy="128" r="124" fill="#2962FF"/>
     <g transform="translate(54 54) scale(0.58)">
       <path d="${wordmark.glyph256}" fill="url(#kcq-mark-frost)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
     </g>

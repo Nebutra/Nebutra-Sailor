@@ -1,51 +1,48 @@
 <!--
-  Final CTA (deck 5.8; restraint benchmark §4 row 7): the bookend, a closing band the footer
-  continues (public.css .band-closing), in the visitor's colour mode like the rest of the page.
-  The light returns as the same system: the light field's own opening frame (the KCQ candle glyph
-  as the only light, the prerendered poster), small and centred above one line and two ways to
-  start, "Open the workstation" and "View on GitHub". Static: the one signature motion stays in the
-  hero. The heading keeps the page's one H2 size, so the close never outshouts the hero.
+  Architectural Closing CTA:
+  - Electric Blue Candle-Chevron K emblem framed in concentric hairlines over a restrained radial
+    blue atmosphere (replacing the legacy WebGPU poster).
+  - Pill primary CTA to `/app` and secondary link to GitHub.
 -->
 <script setup lang="ts">
+import { useId } from "vue";
 import { useI18n } from "vue-i18n";
+import { glyphPath256 } from "../brand/glyph";
 import KcqIcon from "../components/kcq-icon.vue";
 import PageSection from "../components/page-section.vue";
 import { LINKS } from "../links";
 import { APP_PATH } from "../routes";
-// Files, not data URIs: the close is far below the fold, so it stays out of the HTML. Lazy, so only
-// the poster of the page's mode loads (public.css "Theme variants").
-import posterDark800 from "./hero/poster/poster-dark-800.webp?no-inline";
-import posterLight800 from "./hero/poster/poster-light-800.webp?no-inline";
 
 const { t } = useI18n();
-const POSTERS = [
-  { mode: "light", src: posterLight800 },
-  { mode: "dark", src: posterDark800 },
-] as const;
+const frostId = `kcq-cta-frost-${useId()}`;
+const path256 = glyphPath256();
 </script>
 <template>
   <PageSection id="start" :heading="t('home.cta.heading')" :lede="t('home.cta.body')" layout="center" closing>
     <template #kicker>
-      <img
-        v-for="poster in POSTERS"
-        :key="poster.mode"
-        class="cta-light"
-        :data-theme-variant="poster.mode"
-        :src="poster.src"
-        alt=""
-        width="800"
-        height="350"
-        loading="lazy"
-        decoding="async"
-      />
+      <div class="cta-emblem" aria-hidden="true">
+        <svg viewBox="0 0 256 256" width="64" height="64">
+          <defs>
+            <linearGradient :id="frostId" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#FFFFFF" stop-opacity="0.98" />
+              <stop offset="0.65" stop-color="#F7F9FB" stop-opacity="0.93" />
+              <stop offset="1" stop-color="#EDF1F5" stop-opacity="0.88" />
+            </linearGradient>
+          </defs>
+          <circle cx="128" cy="128" r="124" fill="#2962FF" />
+          <g transform="translate(54 54) scale(0.58)">
+            <path :fill="`url(#${frostId})`" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9" :d="path256" />
+          </g>
+        </svg>
+      </div>
     </template>
     <template #head>
       <div class="cta-actions">
-        <a class="button button-primary" :href="APP_PATH">
+        <a class="button button-primary cta-pill" :href="APP_PATH">
           {{ t("home.cta.primary") }}
           <KcqIcon class="button-arrow" name="arrow" />
         </a>
-        <a class="button button-quiet" :href="LINKS.github" rel="noopener">
+        <a class="button button-quiet cta-pill" :href="LINKS.github" rel="noopener">
           {{ t("home.cta.github") }}
           <KcqIcon name="external" :size="14" />
         </a>
@@ -54,18 +51,21 @@ const POSTERS = [
   </PageSection>
 </template>
 <style scoped>
-/* The light returns: the field's opening frame, cropped to the glyph (at 590 × 175 of the 800px
-   frame) and fading out at the edges, so only the candle and its glow show. */
-.cta-light {
-  /* At most 420 × 240: inside the frame on every side of the glyph, so the frame's own ground
-     never shows as an edge; the mask fades the glow out before the box does. */
-  width: 100%;
-  max-width: 26.25rem;
-  height: 15rem;
-  margin-bottom: var(--klc-space-8);
-  object-fit: none;
-  object-position: calc(50% - 190px) 50%;
-  mask-image: radial-gradient(closest-side, #000 25%, transparent 92%);
+.cta-emblem {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: var(--klc-space-12);
+  border-radius: var(--klc-radius-full);
+  border: 1px solid color-mix(in oklab, var(--kcq-accent) 32%, var(--kcq-rule));
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--kcq-accent) 22%, transparent) 0%,
+    transparent 72%
+  );
+  box-shadow: 0 0 48px color-mix(in oklab, var(--kcq-accent) 24%, transparent);
 }
 .cta-actions {
   display: flex;
@@ -73,5 +73,10 @@ const POSTERS = [
   justify-content: center;
   gap: var(--klc-space-12);
   margin-top: var(--klc-space-16);
+}
+.cta-pill {
+  border-radius: var(--klc-radius-full);
+  padding-inline: var(--klc-space-24);
+  min-height: 44px;
 }
 </style>

@@ -110,14 +110,37 @@
   --kcq-accent: var(--klc-brand-accent);
   --kcq-accent-text: var(--klc-brand-accent-text);
   --kcq-accent-wash: color-mix(in oklab, var(--klc-brand-accent) 14%, transparent);
-  /* Leaf Green deep enough for white 11–12px label text (≥ 4.5:1): chart price-label chips. */
-  --kcq-accent-strong: color-mix(in oklab, var(--klc-brand-accent) 84%, #000);
+  /* Electric Blue deep enough for white 11–12px label text (≥ 4.5:1): chart price-label chips. */
+  --kcq-accent-strong: #1e53e5;
   /* Accent as small text on raised surfaces (code), pulled toward ink to keep ≥ 4.5:1. */
-  --kcq-accent-ink: color-mix(in oklab, var(--klc-brand-accent-text) 72%, var(--kcq-ink));
+  --kcq-accent-ink: color-mix(in oklab, var(--klc-brand-accent-text) 78%, var(--kcq-ink));
   --kcq-up: var(--klc-color-candle-up-body);
   --kcq-down: var(--klc-color-candle-down-body);
   --kcq-warning: var(--klc-color-ui-warning-strong);
   --kcq-grid: var(--klc-color-grid-major);
+  --kcq-chart-ground: var(--klc-color-chart-background);
+}
+:root[data-theme="dark"] {
+  --kcq-page: #0b0e14;
+  --kcq-surface: #131722;
+  --kcq-raised: #181d2c;
+  --kcq-control: #1e2436;
+  --kcq-hover: rgba(255, 255, 255, 0.06);
+  --kcq-rule: rgba(255, 255, 255, 0.08);
+  --kcq-rule-strong: rgba(255, 255, 255, 0.16);
+  --kcq-chart-ground: #131722;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --kcq-page: #0b0e14;
+    --kcq-surface: #131722;
+    --kcq-raised: #181d2c;
+    --kcq-control: #1e2436;
+    --kcq-hover: rgba(255, 255, 255, 0.06);
+    --kcq-rule: rgba(255, 255, 255, 0.08);
+    --kcq-rule-strong: rgba(255, 255, 255, 0.16);
+    --kcq-chart-ground: #131722;
+  }
 }
 :root {
   /* Headings share Nebutra's heading face; Outfit stays the KLineChartQuant wordmark only (ADR 0001). */
@@ -579,12 +602,15 @@ kbd {
   transform: scale(var(--kcq-press));
 }
 .button-primary {
-  background: var(--kcq-ink);
-  color: var(--kcq-page);
+  background: var(--kcq-accent);
+  color: #ffffff;
+  border-color: color-mix(in oklab, #ffffff 14%, var(--kcq-accent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 @media (hover: hover) and (pointer: fine) {
   .button-primary:hover {
-    background: color-mix(in oklab, var(--kcq-ink) 86%, var(--kcq-accent));
+    background: var(--kcq-accent-strong);
+    border-color: color-mix(in oklab, #ffffff 20%, var(--kcq-accent-strong));
   }
 }
 .button-quiet {
