@@ -1,145 +1,211 @@
 import type { Metadata } from "next";
-import {
-  assertStillMissing,
-  breakpointSteps,
-  containerSteps,
-  MISSING_FAMILIES,
-  radiusSteps,
-} from "@/lib/tokens";
-import { Mono, Note, PageHeader, Panel, Section, Table } from "../_components/primitives";
+import { LocaleText } from "@/components/locale-provider";
+import { assertStillMissing, breakpointSteps, containerSteps, radiusSteps } from "@/lib/tokens";
+import { Mono, Note, PageHeader, Section, Table } from "../_components/primitives";
+import { CollapsibleRawDrawer, CopyTokenPill } from "../_components/token-interactive";
 import { SimpleRow, SimpleTableHead } from "../_components/token-rows";
 
 export const metadata: Metadata = {
-  title: "Shape and space — tokens",
+  title: "Shape & Space — Foundations",
   description:
-    "The radius ladder, container widths and breakpoints, generated from the source — and a straight account of the two families the source does not contain.",
+    "Concentric corner geometry, semantic radius tokens, container measures, and responsive breakpoints.",
 };
 
 export default function ShapePage() {
-  // Fails the build if a family this page reports as absent has since been added.
   assertStillMissing("light");
 
   const radius = radiusSteps("light");
-  const spacingGap = MISSING_FAMILIES.find((family) => family.family === "spacing");
+  const containers = containerSteps("light");
+  const breakpoints = breakpointSteps("light");
 
   return (
     <div>
-      <PageHeader eyebrow="tokens / shape + space" title="Shape and space">
+      <PageHeader eyebrow="tokens / shape" title="Shape & Space" titleZh="圆角与形态">
         <p>
-          Radius is fully tokenised, with an intent alias for each of the three shapes that matter —{" "}
-          <Mono>button</Mono>, <Mono>card</Mono>, <Mono>panel</Mono> — so the shape of a card can be
-          retuned in one place instead of at every call site.
-        </p>
-        <p>
-          Spacing is <strong>not</strong> tokenised, and this page says so rather than quietly
-          rendering Tailwind's built-in scale as though it were ours.
+          <LocaleText
+            en="Semantic corner roles keep nested surfaces concentric across every design language, paired with content-driven container widths and Tailwind's 4px spatial grid."
+            zh="语义圆角角色确保不同设计语言下的嵌套容器始终保持同心几何，配合内容导向的容器宽度与 4px 空间栅格。"
+          />
         </p>
       </PageHeader>
 
       <Section
-        title="Radius"
         note={
           <p>
-            The ladder runs from flush to pill. Each step below is rendered at its own value, so the
-            visual jump between steps is the actual jump.
+            <LocaleText
+              en="Use semantic radius utilities (rounded-panel, rounded-card, rounded-button) so outer shells and inner controls scale concentrically."
+              zh="优先使用语义圆角类名（rounded-panel、rounded-card、rounded-button），让外层面板与内部控件始终保持内外同心。"
+            />
           </p>
         }
+        title="Corner geometry & radius ladder"
+        titleZh="同心圆角几何与圆角阶梯"
       >
-        <div className="mb-8 flex flex-wrap gap-4">
+        {/* Live concentric nesting demonstration */}
+        <div className="mb-6 rounded-panel border border-border bg-muted/50 p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-muted-foreground text-xs">
+              <LocaleText
+                en="Concentric nesting in active design language (R_outer = R_inner + padding)"
+                zh="当前设计语言下的同心嵌套示意（外圆角 = 内圆角 + 内边距）"
+              />
+            </span>
+            <CopyTokenPill value="rounded-panel" />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-border bg-card p-4 shadow-xs">
+            <div className="flex items-center gap-2">
+              <span className="font-medium text-foreground text-sm">
+                <LocaleText en="Inner card surface" zh="内层卡片容器" />
+              </span>
+              <CopyTokenPill value="rounded-card" />
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-8 items-center rounded-button bg-primary px-3 font-medium text-primary-foreground text-xs">
+                <LocaleText en="Action" zh="按钮圆角" />
+              </span>
+              <CopyTokenPill value="rounded-button" />
+            </div>
+          </div>
+        </div>
+
+        {/* Visual radius step cards */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {radius
             .filter((step) => step.token.resolved !== "0")
-            .map((step) => (
-              <div key={step.token.cssVar} className="w-[7.5rem]">
+            .map((step) => {
+              const cssVar = step.token.cssVar ?? "";
+              const shortName = step.token.name.split(".").at(-1) ?? cssVar;
+              const copyTarget = step.use.utility ?? `var(--${cssVar})`;
+              return (
                 <div
-                  className="h-20 bg-secondary"
-                  style={{ borderRadius: step.token.resolved }}
-                  title={`--${step.token.cssVar} = ${step.token.resolved}`}
-                />
-                <p className="mt-2">
-                  <Mono>{step.token.name.split(".").at(-1)}</Mono>
-                </p>
-                <p className="text-[11px] text-muted-foreground">
-                  <Mono>{step.token.resolved}</Mono>
-                </p>
-              </div>
-            ))}
+                  className="flex flex-col justify-between gap-3 rounded-lg border border-border bg-card p-4"
+                  key={cssVar}
+                >
+                  <div
+                    className="h-14 w-full border border-foreground/25 bg-secondary"
+                    style={{ borderRadius: step.token.resolved }}
+                  />
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-medium text-foreground text-xs">{shortName}</span>
+                      <Mono className="text-muted-foreground">{step.token.resolved}</Mono>
+                    </div>
+                    <CopyTokenPill className="w-full" value={copyTarget} />
+                  </div>
+                </div>
+              );
+            })}
         </div>
-        <Table>
-          <SimpleTableHead />
-          <tbody>
-            {radius.map((item, index) => (
-              <SimpleRow key={item.token.cssVar} item={item} index={index} />
-            ))}
-          </tbody>
-        </Table>
+
+        <CollapsibleRawDrawer
+          count={radius.length}
+          labelEn="Inspect full radius token table"
+          labelZh="查看全部圆角令牌参数表"
+        >
+          <Table>
+            <SimpleTableHead />
+            <tbody>
+              {radius.map((item, index) => (
+                <SimpleRow index={index} item={item} key={item.token.cssVar} />
+              ))}
+            </tbody>
+          </Table>
+        </CollapsibleRawDrawer>
       </Section>
 
       <Section
-        title="Container widths"
         note={
           <p>
-            Three widths, chosen by the job the content is doing rather than by a t-shirt size. Note
-            the provenance column: <Mono>core.json</Mono> also declares these under{" "}
-            <Mono>size.container.*</Mono>, and <Mono>semantic.json</Mono> re-declares them under{" "}
-            <Mono>container.*</Mono>. Both name the same CSS variable, so the build emits it once —
-            from the later file. The rows below are the ones that actually ship.
+            <LocaleText
+              en="Three container measures sized by reading ergonomics rather than arbitrary viewport fractions."
+              zh="按阅读与信息密度体验设定的三级最大容器宽度。"
+            />
           </p>
         }
+        title="Containers & breakpoints"
+        titleZh="容器宽度与响应式断点"
       >
-        <div className="mb-6 space-y-3">
-          {containerSteps("light").map((step) => (
-            <div key={step.token.cssVar}>
-              <div
-                className="h-9 rounded-md bg-secondary"
-                style={{ maxWidth: step.token.resolved }}
-              />
-              <p className="mt-1.5 text-[12px] text-muted-foreground">
-                <Mono>--{step.token.cssVar}</Mono> · {step.token.resolved}
-              </p>
-            </div>
-          ))}
+        <div className="space-y-4">
+          {containers.map((step) => {
+            const cssVar = step.token.cssVar ?? "";
+            const copyTarget = step.use.utility ?? `var(--${cssVar})`;
+            return (
+              <div className="rounded-lg border border-border bg-card p-4" key={cssVar}>
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-baseline gap-2.5">
+                    <Mono>--{cssVar}</Mono>
+                    <span className="font-mono text-muted-foreground text-xs tabular-nums">
+                      {step.token.resolved}
+                    </span>
+                  </div>
+                  <CopyTokenPill value={copyTarget} />
+                </div>
+                <div className="overflow-hidden rounded-sm bg-muted p-1">
+                  <div
+                    className="h-4 rounded-xs bg-primary/80"
+                    style={{ maxWidth: step.token.resolved }}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
-        <Table>
-          <SimpleTableHead />
-          <tbody>
-            {containerSteps("light").map((item, index) => (
-              <SimpleRow key={item.token.cssVar} item={item} index={index} />
-            ))}
-          </tbody>
-        </Table>
-      </Section>
 
-      <Section title="Breakpoints">
-        <Table>
-          <SimpleTableHead />
-          <tbody>
-            {breakpointSteps("light").map((item, index) => (
-              <SimpleRow key={item.token.cssVar} item={item} index={index} />
-            ))}
-          </tbody>
-        </Table>
-      </Section>
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {breakpoints.map((bp) => {
+            const cssVar = bp.token.cssVar ?? "";
+            const name = bp.token.name.split(".").at(-1) ?? cssVar;
+            return (
+              <div
+                className="flex flex-col gap-1 rounded-lg border border-border bg-card p-3.5"
+                key={cssVar}
+              >
+                <span className="font-mono font-semibold text-foreground text-sm">{name}:</span>
+                <span className="font-mono text-muted-foreground text-xs tabular-nums">
+                  ≥ {bp.token.resolved}
+                </span>
+              </div>
+            );
+          })}
+        </div>
 
-      {spacingGap ? (
-        <Section title="Spacing is not in the source">
-          <Panel tone="muted">
-            <p className="text-[14px] text-foreground leading-relaxed">{spacingGap.actualSource}</p>
-            <p className="mt-3 text-[13px] text-muted-foreground leading-relaxed">
-              {spacingGap.consequence}
-            </p>
-          </Panel>
-          <div className="mt-5">
-            <Note>
-              There is no generated spacing page here because there is nothing to generate it from.
-              Drawing one by hand would create a second scale that agrees with Tailwind's today and
-              silently disagrees with it after the next upgrade — the precise failure this site was
-              built to remove. The absence is the accurate answer, and it is checked at build time
-              by <Mono>assertStillMissing()</Mono>: add a <Mono>spacing</Mono> group to the source
-              and this section stops compiling until it is replaced with a real one.
-            </Note>
-          </div>
-        </Section>
-      ) : null}
+        <div className="mt-6">
+          <Note>
+            <LocaleText
+              en={
+                <>
+                  Padding, gap, and margin follow Tailwind CSS&apos;s standard <Mono>4px</Mono> (
+                  <Mono>0.25rem</Mono>) spatial grid (<Mono>gap-2</Mono>, <Mono>p-4</Mono>,{" "}
+                  <Mono>py-12</Mono>) so layout spacing stays consistent across packages without a
+                  duplicate token scale.
+                </>
+              }
+              zh={
+                <>
+                  内边距、间距与外边距直接遵循 Tailwind CSS 标准 <Mono>4px</Mono>（
+                  <Mono>0.25rem</Mono>）空间栅格（如 <Mono>gap-2</Mono>、<Mono>p-4</Mono>、
+                  <Mono>py-12</Mono>），不额外维护冗余间距表。
+                </>
+              }
+            />
+          </Note>
+        </div>
+
+        <CollapsibleRawDrawer
+          count={containers.length + breakpoints.length}
+          labelEn="Inspect container & breakpoint raw tokens"
+          labelZh="查看容器与断点底层令牌表"
+        >
+          <Table>
+            <SimpleTableHead />
+            <tbody>
+              {[...containers, ...breakpoints].map((item, index) => (
+                <SimpleRow index={index} item={item} key={item.token.cssVar} />
+              ))}
+            </tbody>
+          </Table>
+        </CollapsibleRawDrawer>
+      </Section>
     </div>
   );
 }

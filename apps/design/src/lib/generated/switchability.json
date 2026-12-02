@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-01T06:17:09.413Z",
+  "generatedAt": "2026-12-02T04:33:06.418Z",
   "source": "scripts/lint-inert-dimensions.mjs",
   "knownInert": [],
   "dimensions": [
     {
       "id": "colour",
       "declared": true,
-      "consumers": 187,
+      "consumers": 185,
       "status": "live"
     },
     {
       "id": "radius",
       "declared": true,
-      "consumers": 549,
+      "consumers": 541,
       "status": "live"
     },
     {
       "id": "elevation",
       "declared": true,
-      "consumers": 159,
+      "consumers": 162,
       "status": "live"
     },
     {
@@ -30,7 +30,7 @@
     {
       "id": "motion",
       "declared": true,
-      "consumers": 169,
+      "consumers": 195,
       "status": "live"
     },
     {

@@ -28,18 +28,17 @@ interface FooterLink {
 const COLUMNS: Record<NavGroupId, readonly FooterLink[]> = {
   design: [
     { label: "Principles", href: "/design" },
+    { label: "Foundations", href: "/tokens" },
     { label: "Color", href: "/tokens/color" },
     { label: "Type", href: "/tokens/type" },
     { label: "Motion", href: "/tokens/motion" },
     { label: "Accessibility", href: "/accessibility" },
-    { label: "Copywriting", href: "/copywriting" },
   ],
   develop: [
     { label: "Getting started", href: "/develop" },
     { label: "Components", href: "/components" },
     { label: "Showcase", href: "/showcase" },
     { label: "Patterns", href: "/patterns/modality" },
-    { label: "Adoption", href: "/adoption" },
   ],
   ecosystem: [
     { label: "Overview", href: "/ecosystem" },

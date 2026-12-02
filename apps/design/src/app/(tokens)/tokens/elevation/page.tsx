@@ -1,33 +1,41 @@
 import type { Metadata } from "next";
+import { LocaleText } from "@/components/locale-provider";
 import { type ElevationStep, effects, elevationRamp, type Mode } from "@/lib/tokens";
-import { BothModes, Chip, Mono, Note, PageHeader, Section, Table } from "../_components/primitives";
+import { BothModes, Chip, Mono, PageHeader, Section, Table } from "../_components/primitives";
+import { CollapsibleRawDrawer, CopyTokenPill } from "../_components/token-interactive";
 import { SimpleRow, SimpleTableHead } from "../_components/token-rows";
 
 export const metadata: Metadata = {
-  title: "Elevation — tokens",
+  title: "Elevation — Foundations",
   description:
-    "The shadow ramp rendered on real surfaces in both modes, because the dark values are chosen independently rather than mirrored.",
+    "Tight control shadows, ambient pools, and glass highlights calibrated independently per mode.",
 };
 
-/**
- * A card carrying one step of the ramp.
- *
- * The shadow is applied as an inline `boxShadow` from the token's own resolved
- * value rather than through the `shadow-*` utility. That is deliberate on THIS
- * page: painting from the value proves the value, and a utility that had silently
- * stopped resolving would still look plausible. The utility name is printed
- * beside it, and it is what product code should use.
- */
+function stepRole(cssVar: string): { en: string; zh: string } {
+  if (cssVar.includes("ambient")) return { en: "Soft ambient", zh: "柔和环境光" };
+  if (cssVar.includes("glass")) return { en: "Translucent glass", zh: "半透明毛玻璃" };
+  if (cssVar.includes("glow")) return { en: "Accent glow", zh: "强调色微光" };
+  if (cssVar.includes("sheen")) return { en: "Top-edge sheen", zh: "顶边内高光" };
+  if (cssVar.endsWith("-xs") || cssVar.endsWith("-sm")) {
+    return { en: "Control & card", zh: "基础控件与卡片" };
+  }
+  return { en: "Floating overlay", zh: "弹出菜单与浮层" };
+}
+
 function ElevationCard({ step }: { step: ElevationStep }) {
+  const cssVar = step.token.cssVar ?? "";
+  const copyTarget = step.use.utility ?? `var(--${cssVar})`;
+  const role = stepRole(cssVar);
   return (
     <div className="min-w-0">
       <div
-        className="flex h-24 items-end rounded-panel bg-card p-3"
+        className="flex h-28 flex-col justify-between rounded-panel border border-border/50 bg-card p-3.5"
         style={{ boxShadow: step.token.resolved }}
       >
-        <span className="truncate font-mono text-[11px] text-muted-foreground">
-          {step.use.utility ?? `var(--${step.token.cssVar})`}
+        <span className="text-2xs text-muted-foreground">
+          <LocaleText en={role.en} zh={role.zh} />
         </span>
+        <CopyTokenPill className="w-full" value={copyTarget} />
       </div>
     </div>
   );
@@ -46,125 +54,115 @@ function Ramp({ mode }: { mode: Mode }) {
 export default function ElevationTokensPage() {
   const light = elevationRamp("light");
   const differing = light.filter((step) => step.otherMode !== null);
+  const lightEffects = effects("light");
 
   return (
     <div>
-      <PageHeader eyebrow="tokens / elevation" title="Elevation">
+      <PageHeader
+        actions={
+          <Chip tone="accent">
+            {differing.length} / {light.length} mode-calibrated
+          </Chip>
+        }
+        eyebrow="tokens / elevation"
+        title="Elevation"
+        titleZh="阴影层级"
+      >
         <p>
-          The ramp is rendered on real surfaces in both modes, side by side, because a table cannot
-          show it. {differing.length} of {light.length} steps have a{" "}
-          <strong>different value in dark mode</strong> — not a scaled version of the light one, a
-          separately chosen one. Dark shadows carry more opacity because a shadow on a dark surface
-          has less luminance range to work with, and some steps swap a black wash for a white inset.
-        </p>
-        <p>
-          Reach for a step. Do not write <Mono>shadow-[0_2px_8px_rgba(0,0,0,0.1)]</Mono> — a bespoke
-          value is a value that will not follow the theme into dark mode, which is exactly the
-          divergence this page exists to make visible.
+          <LocaleText
+            en="Shadows are rendered side by side in light and dark modes — dark surfaces pair deeper contact opacity with subtle inset highlights rather than mirroring light values."
+            zh="亮暗双模式阴影独立校准并排呈现——暗色表面采用更深接触投影与微弱内高光，而非简单镜像亮色参数。"
+          />
         </p>
       </PageHeader>
 
       <Section
-        title="The ramp, both modes"
         note={
           <p>
-            <strong>xs…2xl</strong> is the tight product ramp — controls, cards, popovers.{" "}
-            <strong>ambient-*</strong> pairs a contact shadow with a wide soft pool, for marketing
-            surfaces. <strong>glass-*</strong> adds an inset highlight for translucent panels.{" "}
-            <strong>sheen</strong> is a top-edge inset for solid inverted fills.{" "}
-            <strong>glow-*</strong> carry brand colour, so a glass card never hand-types the accent
-            as raw rgba.
+            <LocaleText
+              en="xs–2xl serve daily controls and popovers; ambient-* suits spacious cards; glass-* and sheen finish translucent and inverted surfaces."
+              zh="xs–2xl 用于日常控件与浮层菜单；ambient-* 适合舒展卡片；glass-* 与 sheen 用于毛玻璃和反色表面。"
+            />
           </p>
         }
+        title="Shadow gallery"
+        titleZh="亮暗双模阴影画廊"
       >
         <BothModes render={(mode) => <Ramp mode={mode} />} />
-      </Section>
 
-      <Section
-        title="Steps that change between modes"
-        note={
-          <p>
-            The pairs below are the same token in the two modes. This is the table that a
-            single-mode page hides.
-          </p>
-        }
-      >
-        <Table>
-          <thead>
-            <tr>
-              <th
-                scope="col"
-                className="border-border border-b pb-2.5 ps-3 font-medium text-muted-foreground text-xs"
-              >
-                Token
-              </th>
-              <th
-                scope="col"
-                className="border-border border-b pb-2.5 ps-3 font-medium text-muted-foreground text-xs"
-              >
-                Light
-              </th>
-              <th
-                scope="col"
-                className="border-border border-b pb-2.5 ps-3 font-medium text-muted-foreground text-xs"
-              >
-                Dark
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {light.map((step, index) => (
-              <tr key={step.token.cssVar} className={index % 2 === 1 ? "bg-muted/35" : undefined}>
-                <td className="py-2.5 ps-3 align-top">
-                  <Mono>--{step.token.cssVar}</Mono>
-                  <div className="mt-1">
-                    {step.otherMode === null ? (
-                      <Chip tone="neutral">same in both modes</Chip>
-                    ) : (
-                      <Chip tone="accent">mode-specific</Chip>
-                    )}
-                  </div>
-                </td>
-                <td className="max-w-[22rem] py-2.5 ps-3 align-top">
-                  <Mono className="break-words">{step.token.resolved}</Mono>
-                </td>
-                <td className="max-w-[22rem] py-2.5 ps-3 align-top">
-                  <Mono className="break-words">{step.otherMode ?? step.token.resolved}</Mono>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      </Section>
-
-      <Section
-        title="Related effect tokens"
-        note={
-          <p>
-            Not shadows, but part of the same surface vocabulary: an inset hairline ring and a faint
-            overlay wash. Both are mode-specific for the same reason the shadows are.
-          </p>
-        }
-      >
-        <BothModes
-          render={(mode) => (
+        <CollapsibleRawDrawer
+          count={light.length + lightEffects.length}
+          labelEn="Inspect light vs. dark CSS box-shadow declarations"
+          labelZh="查看亮暗双模 CSS box-shadow 底层声明"
+        >
+          <div className="space-y-8">
             <Table>
-              <SimpleTableHead />
+              <thead>
+                <tr>
+                  <th
+                    className="border-border border-b pb-2.5 ps-0 font-medium text-muted-foreground text-xs"
+                    scope="col"
+                  >
+                    <LocaleText en="Token" zh="令牌" />
+                  </th>
+                  <th
+                    className="border-border border-b pb-2.5 ps-3 font-medium text-muted-foreground text-xs"
+                    scope="col"
+                  >
+                    <LocaleText en="Light (:root)" zh="亮色 (:root)" />
+                  </th>
+                  <th
+                    className="border-border border-b pb-2.5 ps-3 font-medium text-muted-foreground text-xs"
+                    scope="col"
+                  >
+                    <LocaleText en="Dark (.dark)" zh="暗色 (.dark)" />
+                  </th>
+                </tr>
+              </thead>
               <tbody>
-                {effects(mode).map((item, index) => (
-                  <SimpleRow key={item.token.cssVar} item={item} index={index} />
+                {light.map((step) => (
+                  <tr className="border-border border-b last:border-b-0" key={step.token.cssVar}>
+                    <td className="py-3 ps-0 align-top">
+                      <CopyTokenPill value={step.use.utility ?? `var(--${step.token.cssVar})`} />
+                      <div className="mt-1.5">
+                        {step.otherMode === null ? (
+                          <Chip tone="neutral">shared</Chip>
+                        ) : (
+                          <Chip tone="accent">mode-specific</Chip>
+                        )}
+                      </div>
+                    </td>
+                    <td className="max-w-[20rem] py-3 ps-3 align-top">
+                      <Mono className="break-words">{step.token.resolved}</Mono>
+                    </td>
+                    <td className="max-w-[20rem] py-3 ps-3 align-top">
+                      <Mono className="break-words">{step.otherMode ?? step.token.resolved}</Mono>
+                    </td>
+                  </tr>
                 ))}
               </tbody>
             </Table>
-          )}
-        />
-      </Section>
 
-      <Note>
-        Every step above is generated from the <Mono>elevation</Mono> group of{" "}
-        <Mono>tokens/themes/light.json</Mono> and <Mono>tokens/themes/dark.json</Mono>. Add a step
-        to both files and it appears here, painted, on the next build.
-      </Note>
+            <div>
+              <h3 className="m-0 mb-3 font-sans text-base text-foreground">
+                <LocaleText en="Surface effect tokens" zh="辅助表面光效令牌" />
+              </h3>
+              <BothModes
+                render={(mode) => (
+                  <Table>
+                    <SimpleTableHead />
+                    <tbody>
+                      {effects(mode).map((item, index) => (
+                        <SimpleRow index={index} item={item} key={item.token.cssVar} />
+                      ))}
+                    </tbody>
+                  </Table>
+                )}
+              />
+            </div>
+          </div>
+        </CollapsibleRawDrawer>
+      </Section>
     </div>
   );
 }

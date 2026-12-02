@@ -435,10 +435,6 @@
     "description": "Shrink-only. Arbitrary font-size/tracking/leading in apps/**. Use the app type ladder.",
     "allowlist": [
       {
-        "file": "apps/design/src/app/(brand)/brand/page.tsx",
-        "count": 27
-      },
-      {
         "file": "apps/landing/src/components/landing/blog-portable-text.tsx",
         "count": 15
       },
@@ -467,18 +463,6 @@
         "count": 10
       },
       {
-        "file": "apps/design/src/app/(tokens)/tokens/layers/page.tsx",
-        "count": 9
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/page.tsx",
-        "count": 9
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/traps/page.tsx",
-        "count": 9
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/sandbox-runtime-glyph.tsx",
         "count": 9
       },
@@ -489,14 +473,6 @@
       {
         "file": "apps/landing/src/components/landing/features/showcases/db-showcase.tsx",
         "count": 9
-      },
-      {
-        "file": "apps/design/src/app/(foundations)/copywriting/page.tsx",
-        "count": 8
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/_components/token-rows.tsx",
-        "count": 8
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/brand-genesis-glyph.tsx",
@@ -639,10 +615,6 @@
         "count": 6
       },
       {
-        "file": "apps/design/src/app/(foundations)/accessibility/page.tsx",
-        "count": 5
-      },
-      {
         "file": "apps/forge/src/components/specimens/bank-card-specimen.tsx",
         "count": 5
       },
@@ -757,18 +729,6 @@
       {
         "file": "packages/design/ui/src/patterns/artifact-shift-card.tsx",
         "count": 5
-      },
-      {
-        "file": "apps/design/src/app/(patterns)/patterns/[slug]/page.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/shape/page.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/type/page.tsx",
-        "count": 4
       },
       {
         "file": "apps/forge/src/components/dns-leak-runner.tsx",
@@ -935,18 +895,6 @@
         "count": 4
       },
       {
-        "file": "apps/design/src/app/(patterns)/patterns/modality/page.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/_components/primitives.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/color/page.tsx",
-        "count": 3
-      },
-      {
         "file": "apps/forge/src/app/t/[slug]/page.tsx",
         "count": 3
       },
@@ -1049,10 +997,6 @@
       {
         "file": "packages/design/ui/src/primitives/edit-tool.tsx",
         "count": 3
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/switchability/page.tsx",
-        "count": 2
       },
       {
         "file": "apps/design/src/components/modality-specimens.tsx",
@@ -1241,14 +1185,6 @@
       {
         "file": "packages/design/ui/src/primitives/mcp-tool.tsx",
         "count": 2
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/elevation/page.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/design/src/components/pattern-specimen.tsx",
-        "count": 1
       },
       {
         "file": "apps/forge/src/app/r/[root]/page.tsx",
@@ -2518,10 +2454,6 @@
       },
       {
         "file": "apps/design/src/app/(tokens)/tokens/_components/primitives.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/shape/page.tsx",
         "count": 1
       },
       {

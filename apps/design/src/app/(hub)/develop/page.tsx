@@ -5,11 +5,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeSample } from "@/components/code-sample";
 import { CommandLine } from "@/components/command-line";
-import { COMPONENTS, GROUPS } from "@/lib/components/registry";
+import { LocaleText } from "@/components/locale-provider";
+import { COMPONENTS } from "@/lib/components/registry";
 import { SITE_NAME, STUDIO_URL } from "@/lib/site";
 import { workspacePackage } from "@/lib/site-stats";
 import {
-  Note,
   PageHeader,
   Section,
   Table,
@@ -20,22 +20,21 @@ import {
 
 export const metadata: Metadata = {
   title: "Develop",
-  description: `Install ${SITE_NAME}, import a component, and choose between the Core, Patterns and Expressive layers.`,
+  description: `Install ${SITE_NAME}, import primitives, and build with Core, Patterns, and Expressive layers.`,
 };
 
-/**
- * The layers are an editorial grouping of the catalog's own categories. The
- * categories, their entries and the import path of each entry come from the
- * catalog; only the grouping and the advice are written here.
- */
 const LAYERS: ReadonlyArray<{
   name: string;
+  nameZh: string;
   categories: readonly CatalogCategory[];
-  use: string;
-  avoid: string;
+  useEn: string;
+  useZh: string;
+  avoidEn: string;
+  avoidZh: string;
 }> = [
   {
     name: "Core",
+    nameZh: "核心原语层 (Core)",
     categories: [
       "actions",
       "forms",
@@ -45,20 +44,28 @@ const LAYERS: ReadonlyArray<{
       "feedback",
       "layout",
     ],
-    use: "Every working screen: settings, tables, forms, dialogs. Quiet by default, and the first place to look.",
-    avoid: "Nothing — start here before reaching for anything else.",
+    useEn: "Every product workspace: settings, forms, tables, dialogs. Start here first.",
+    useZh: "所有日常业务界面：表单、数据表、设置页与弹窗，默认首选。",
+    avoidEn: "Never — reach for Core before anything higher.",
+    avoidZh: "无限制——任何界面需求优先从 Core 查找。",
   },
   {
     name: "Patterns",
+    nameZh: "领域组合层 (Patterns)",
     categories: ["charts", "ai"],
-    use: "Compositions you would otherwise rebuild: charts, maps, chat and agent surfaces.",
-    avoid: "When a Core component with a prop already does it.",
+    useEn: "Rich domain surfaces: data visualization, streaming chat, and agent workflows.",
+    useZh: "高复杂度领域界面：数据图表、流式对话与 Agent 协作视图。",
+    avoidEn: "When a Core primitive with a prop already solves the task.",
+    avoidZh: "基础组件通过简单属性即可满足时。",
   },
   {
     name: "Expressive",
+    nameZh: "表现力层 (Expressive)",
     categories: ["marketing", "media", "effects", "text-motion"],
-    use: "Landing pages and a single moment of emphasis in a product.",
-    avoid: "The chrome of a working screen. Motion and effects there compete with the data.",
+    useEn: "Marketing heroes and a single focal moment of emphasis.",
+    useZh: "品牌着陆页首屏或单一高光时刻的视觉强调。",
+    avoidEn: "Dense operational chrome where motion competes with user data.",
+    avoidZh: "高密度工作台框架（避免视觉特效干扰业务数据）。",
   },
 ];
 
@@ -79,15 +86,36 @@ function layerRows() {
 }
 
 const PACKAGES = [
-  { dir: "packages/design/ui", role: "Components, layouts, patterns and hooks." },
-  { dir: "packages/design/tokens", role: "Runtime CSS variables, the theme provider and fonts." },
-  { dir: "packages/design/icons", role: "The icon set, tree-shaken per glyph." },
+  {
+    dir: "packages/design/ui",
+    roleEn: "Headless-backed primitives, layouts, patterns, and hooks.",
+    roleZh: "无头可访问原语、复合组件、页面布局与交互 Hooks。",
+  },
+  {
+    dir: "packages/design/tokens",
+    roleEn: "Runtime CSS variables, theme provider, and font stacks.",
+    roleZh: "运行时 CSS 变量、亮暗主题提供器与字体管线。",
+  },
+  {
+    dir: "packages/design/icons",
+    roleEn: "Tree-shakable vector icon library.",
+    roleZh: "支持按需 Tree-shaking 的矢量图标集。",
+  },
   {
     dir: "packages/design/theme",
-    role: "The design languages and the control that switches them.",
+    roleEn: "Switchable design languages and preset runtime.",
+    roleZh: "多套可切换设计语言预设与切换控件。",
   },
-  { dir: "packages/design/brand", role: "The mark, the wordmark and brand metadata." },
-  { dir: "packages/ops/create-sailor", role: "Scaffolds a project, optionally in a chosen look." },
+  {
+    dir: "packages/design/brand",
+    roleEn: "Brand marks, wordmarks, and domain metadata.",
+    roleZh: "官方品牌标志、标准字与站点元数据。",
+  },
+  {
+    dir: "packages/ops/create-sailor",
+    roleEn: "CLI project scaffolder with preset support.",
+    roleZh: "一键初始化自带设计语言预设的前端脚手架。",
+  },
 ] as const;
 
 const USAGE = `import { Badge, Button } from "@nebutra/ui/primitives";
@@ -107,23 +135,37 @@ export default function DevelopPage() {
 
   return (
     <div className="flex flex-col">
-      <PageHeader eyebrow="/develop" title="Develop">
+      <PageHeader eyebrow="/develop" title="Getting started" titleZh="快速开始">
         <p>
-          Add the library to a React app, import a component, and know which of the three layers a
-          piece of UI belongs to. Everything on this page is checked against the package source when
-          the site is built.
+          <LocaleText
+            en="Install one package, import the Tailwind v4 stylesheet, and build with tree-shakable entrypoints."
+            zh="安装单一组件包、引入 Tailwind v4 样式表，即可通过按需分包入口构建完整产品界面。"
+          />
         </p>
       </PageHeader>
 
       <Section
         note={
           <p>
-            Tailwind v4 apps import one stylesheet. Without Tailwind, import{" "}
-            <code className="font-mono text-ui">@nebutra/tokens/styles.css</code> once at the root
-            for the CSS variables.
+            <LocaleText
+              en={
+                <>
+                  Import one stylesheet in Tailwind v4 apps, or{" "}
+                  <code className="font-mono text-ui">@nebutra/tokens/styles.css</code> if using CSS
+                  variables standalone.
+                </>
+              }
+              zh={
+                <>
+                  Tailwind v4 项目只需引入下方样式入口；若仅使用纯 CSS 变量，可单独引入{" "}
+                  <code className="font-mono text-ui">@nebutra/tokens/styles.css</code>。
+                </>
+              }
+            />
           </p>
         }
         title="Install"
+        titleZh="安装与样式引入"
       >
         <div className="flex max-w-2xl flex-col gap-4">
           <CommandLine command="pnpm add @nebutra/ui" />
@@ -134,17 +176,32 @@ export default function DevelopPage() {
       <Section
         note={
           <p>
-            Core components come from <code className="font-mono text-ui">/primitives</code>, and
-            the rest of the library is a sibling import. Every component page lists its props,
-            variants and states.
+            <LocaleText
+              en={
+                <>
+                  Import daily controls from <code className="font-mono text-ui">/primitives</code>.
+                  Every documented component ({COMPONENTS.length}) includes live interactive states
+                  and copyable specs.
+                </>
+              }
+              zh={
+                <>
+                  日常基础控件统一从 <code className="font-mono text-ui">/primitives</code>{" "}
+                  导入。全站 {COMPONENTS.length} 个已归档组件均提供实时状态矩阵与可复制代码。
+                </>
+              }
+            />
           </p>
         }
         title="Use a component"
+        titleZh="调用组件"
       >
         <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
           <CodeSample caption="release.tsx" code={USAGE} />
           <div className="flex min-h-32 flex-col items-start justify-center gap-3 rounded-lg border border-border bg-card p-6">
-            <p className="m-0 text-muted-foreground text-xs">Rendered from the library</p>
+            <p className="m-0 text-muted-foreground text-xs">
+              <LocaleText en="Live preview" zh="实时渲染结果" />
+            </p>
             <div className="flex items-center gap-2">
               <Button>Deploy</Button>
               <Badge variant="secondary">Ready</Badge>
@@ -156,20 +213,41 @@ export default function DevelopPage() {
       <Section
         note={
           <p>
-            A new project does not have to start in the default look. Pass a design language, or a
-            preset code from{" "}
-            <a
-              className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
-              href={STUDIO_URL}
-              rel="noreferrer"
-              target="_blank"
-            >
-              Sailor Studio
-            </a>
-            , and the scaffold is generated in that look.
+            <LocaleText
+              en={
+                <>
+                  Scaffold a fresh workspace pre-configured with any design language or a custom
+                  preset exported from{" "}
+                  <a
+                    className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+                    href={STUDIO_URL}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    Sailor Studio
+                  </a>
+                  .
+                </>
+              }
+              zh={
+                <>
+                  使用脚手架直接初始化内置指定设计语言的新工程，或传入从{" "}
+                  <a
+                    className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+                    href={STUDIO_URL}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    Sailor Studio
+                  </a>{" "}
+                  导出的专属预设代码。
+                </>
+              }
+            />
           </p>
         }
-        title="Start from a look"
+        title="Scaffold with a preset"
+        titleZh="一键带预设初始化"
       >
         <div className="max-w-2xl">
           <CommandLine command="npx create-sailor@latest my-app --preset linear" />
@@ -179,29 +257,42 @@ export default function DevelopPage() {
       <Section
         note={
           <p>
-            The catalog sorts every component into a category. These layers group the categories by
-            how much a product should lean on them. The counts are the catalog's own;{" "}
-            <strong className="font-medium text-foreground">stable</strong> means something outside
-            the library already imports it.
+            <LocaleText
+              en="Components are organized into three tiers so operational screens stay fast and calm."
+              zh="组件按职责划分为三个层级，确保业务工作台兼顾克制秩序与加载性能。"
+            />
           </p>
         }
-        title="Layers"
+        title="Architecture tiers"
+        titleZh="三层组件分工"
       >
         <Table>
           <thead>
             <tr>
-              <Th>Layer</Th>
-              <Th>Import from</Th>
-              <Th>Components</Th>
-              <Th>Reach for it when</Th>
-              <Th>Not when</Th>
+              <Th>
+                <LocaleText en="Tier" zh="层级" />
+              </Th>
+              <Th>
+                <LocaleText en="Entrypoint" zh="导入入口" />
+              </Th>
+              <Th>
+                <LocaleText en="Count" zh="数量" />
+              </Th>
+              <Th>
+                <LocaleText en="Use when" zh="适用场景" />
+              </Th>
+              <Th>
+                <LocaleText en="Avoid when" zh="规避场景" />
+              </Th>
             </tr>
           </thead>
           <tbody>
             {layers.map((layer, index) => (
               <Tr index={index} key={layer.name}>
                 <Td className="align-top">
-                  <span className="font-medium text-foreground">{layer.name}</span>
+                  <span className="font-medium text-foreground">
+                    <LocaleText en={layer.name} zh={layer.nameZh} />
+                  </span>
                   <span className="mt-1 block text-muted-foreground text-xs">
                     {layer.titles.join(", ")}
                   </span>
@@ -215,32 +306,35 @@ export default function DevelopPage() {
                 </Td>
                 <Td className="align-top tabular-nums">
                   {layer.count}
-                  <span className="block text-muted-foreground text-xs">{layer.stable} stable</span>
+                  <span className="block text-muted-foreground text-xs">
+                    {layer.stable} <LocaleText en="stable" zh="稳定" />
+                  </span>
                 </Td>
-                <Td className="align-top text-neutral-11">{layer.use}</Td>
-                <Td className="align-top text-neutral-11">{layer.avoid}</Td>
+                <Td className="align-top text-neutral-11">
+                  <LocaleText en={layer.useEn} zh={layer.useZh} />
+                </Td>
+                <Td className="align-top text-neutral-11">
+                  <LocaleText en={layer.avoidEn} zh={layer.avoidZh} />
+                </Td>
               </Tr>
             ))}
           </tbody>
         </Table>
       </Section>
 
-      <Section
-        note={
-          <p>
-            The library is split so an app imports only what it renders. {COMPONENTS.length}{" "}
-            components have a documented page, grouped as{" "}
-            {GROUPS.map((group) => group.label.toLowerCase()).join(", ")}.
-          </p>
-        }
-        title="Packages"
-      >
+      <Section title="Packages" titleZh="核心源码包">
         <Table>
           <thead>
             <tr>
-              <Th>Package</Th>
-              <Th>Version</Th>
-              <Th>What it is</Th>
+              <Th>
+                <LocaleText en="Package" zh="包名" />
+              </Th>
+              <Th>
+                <LocaleText en="Version" zh="版本" />
+              </Th>
+              <Th>
+                <LocaleText en="Responsibility" zh="职责定位" />
+              </Th>
             </tr>
           </thead>
           <tbody>
@@ -250,35 +344,53 @@ export default function DevelopPage() {
                   <code className="font-mono text-foreground text-ui">{entry.name}</code>
                 </Td>
                 <Td className="text-muted-foreground tabular-nums">{entry.version}</Td>
-                <Td className="text-neutral-11">{entry.role}</Td>
+                <Td className="text-neutral-11">
+                  <LocaleText en={entry.roleEn} zh={entry.roleZh} />
+                </Td>
               </Tr>
             ))}
           </tbody>
         </Table>
       </Section>
 
-      <Section title="Next">
+      <Section title="Explore next" titleZh="下一步探索">
         <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
           {[
-            { href: "/components", label: "Components", body: "Every export, with its states." },
-            { href: "/showcase", label: "Showcase", body: "Components at the size they render." },
-            { href: "/adoption", label: "Adoption", body: "What the Nebutra products use." },
+            {
+              href: "/components",
+              labelEn: "All components",
+              labelZh: "全部组件目录",
+              bodyEn: "Interactive props, variants, and accessibility specs.",
+              bodyZh: "交互预览、变体矩阵与无障碍键盘契约。",
+            },
+            {
+              href: "/showcase",
+              labelEn: "Showcase",
+              labelZh: "组件展厅",
+              bodyEn: "Full-scale blocks rendered in your chosen design language.",
+              bodyZh: "在真实业务尺寸下预览组件与组合区块。",
+            },
+            {
+              href: "/patterns/modality",
+              labelEn: "Patterns",
+              labelZh: "交互设计模式",
+              bodyEn: "When to reach for a Dialog, Drawer, Popover, or inline form.",
+              bodyZh: "模态框、抽屉、浮层与表单等高频组合选型指南。",
+            },
           ].map((item) => (
             <Link
               className="flex flex-col gap-1 bg-background p-5 no-underline transition-colors duration-micro hover:bg-card"
               href={item.href}
               key={item.href}
             >
-              <span className="font-medium text-base text-foreground">{item.label}</span>
-              <span className="text-neutral-11 text-sm">{item.body}</span>
+              <span className="font-medium text-base text-foreground">
+                <LocaleText en={item.labelEn} zh={item.labelZh} />
+              </span>
+              <span className="text-neutral-11 text-sm">
+                <LocaleText en={item.bodyEn} zh={item.bodyZh} />
+              </span>
             </Link>
           ))}
-        </div>
-        <div className="mt-6">
-          <Note>
-            The packages are published as foundation-stage libraries: they are used across the
-            Nebutra products, and their own metadata does not yet mark them production-ready.
-          </Note>
         </div>
       </Section>
     </div>

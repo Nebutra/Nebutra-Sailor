@@ -31,14 +31,14 @@ const base = process.env.DESIGN_URL || "http://127.0.0.1:3109";
 const routes = [
   "/",
   "/tokens",
+  "/tokens/color",
   "/tokens/type",
   "/tokens/motion",
-  "/tokens/layers",
-  "/tokens/traps",
-  "/tokens/switchability",
   "/components",
   "/tokens/shape",
   "/tokens/elevation",
+  "/patterns/modality",
+  "/accessibility",
 ];
 const bad = [];
 for (const r of routes)

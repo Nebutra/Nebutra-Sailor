@@ -25,10 +25,10 @@
   "totals": {
     "apps": 14,
     "tsxFiles": 1074,
-    "uiFiles": 708,
-    "uiRatio": 0.6592,
+    "uiFiles": 713,
+    "uiRatio": 0.6639,
     "hardcodedHex": 90,
-    "arbitraryFontSizes": 853
+    "arbitraryFontSizes": 753
   },
   "apps": [
     {
@@ -56,10 +56,10 @@
       "status": "wip",
       "graph": "labs",
       "tsxFiles": 221,
-      "uiFiles": 179,
-      "uiRatio": 0.81,
+      "uiFiles": 184,
+      "uiRatio": 0.8326,
       "hardcodedHex": 7,
-      "arbitraryFontSizes": 109
+      "arbitraryFontSizes": 9
     },
     {
       "name": "forge",
