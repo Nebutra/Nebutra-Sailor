@@ -27,7 +27,7 @@ function toInstrument(market: HeroMarket): DataSourceInstrument {
     ...market.instrument,
     name: DISPLAY_NAMES[market.id],
     instrumentType: isCrypto ? InstrumentType.Crypto : InstrumentType.Stock,
-    sessionId: isChinaStock ? "CN" : isCrypto ? "24X7" : "US",
+    sessionId: isChinaStock ? "CN" : isCrypto ? "BINANCE_SPOT" : "US",
     timezone: market.timezone,
     volumeUnit: isCrypto ? "baseAsset" : "share",
     capabilities: {
