@@ -1,5 +1,18 @@
 # @nebutra/fonts
 
+## 5.0.0
+
+### Minor Changes
+
+- [#840](https://github.com/Nebutra/Nebutra-Sailor/pull/840) [`a6e0bc9`](https://github.com/Nebutra/Nebutra-Sailor/commit/a6e0bc9425bbd742714b50735b67b5318e1640d1) Thanks [@TsekaLuk](https://github.com/TsekaLuk)! - Add `@nebutra/fonts/next/display`, a home for display italics that the upright-only registry cannot hold, starting with Fraunces Italic (Latin subset, SIL OFL 1.1, `preload: false`). `@nebutra/tokens/fonts/registry` now also exports `fontDisplayClassName`. The design site sets "Design" in its header in that face.
+
+### Patch Changes
+
+- [`8c77238`](https://github.com/Nebutra/Nebutra-Sailor/commit/8c772384caec2c5a7cb7f259d397dc73e2df57e3) Thanks [@TsekaLuk](https://github.com/TsekaLuk)! - Relicense to Apache-2.0. Every package now declares `"license": "Apache-2.0"` and ships the Apache-2.0 LICENSE text (previously MIT). `create-sailor` writes an Apache-2.0 LICENSE and a NOTICE into each generated project and prints `Skip to production.` in its banner. See ADR 2026-10-16 apache-2-relicense.
+
+- Updated dependencies [[`8c77238`](https://github.com/Nebutra/Nebutra-Sailor/commit/8c772384caec2c5a7cb7f259d397dc73e2df57e3)]:
+  - @nebutra/brand@5.0.0
+
 ## 4.0.1
 
 ### Patch Changes
