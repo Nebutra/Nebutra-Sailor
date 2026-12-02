@@ -27,17 +27,25 @@ import { loadDemo } from "@nebutra/ui/catalog/loaders";
 import dynamic from "next/dynamic";
 import * as React from "react";
 
-const Fallback = () => (
+const LoadingFallback = () => (
   <div className="h-24 w-full max-w-xs animate-pulse rounded-[var(--radius-md)] bg-muted/60" />
 );
 
-function loader(id: string) {
-  return dynamic(
+const IdlePlaceholder = () => (
+  <div aria-hidden="true" className="h-24 w-full max-w-xs rounded-[var(--radius-md)] bg-muted/40" />
+);
+
+const DEMO_COMPONENTS = new Map<string, React.ComponentType>();
+
+function loader(id: string): React.ComponentType {
+  let cached = DEMO_COMPONENTS.get(id);
+  if (!cached) {
     // Each catalog demo is its own chunk behind a literal import() in
     // @nebutra/ui's DEMO_LOADERS; the catalog guarantees one named export per file.
-    () => loadDemo(id),
-    { ssr: false, loading: Fallback },
-  );
+    cached = dynamic(() => loadDemo(id), { ssr: false, loading: LoadingFallback });
+    DEMO_COMPONENTS.set(id, cached);
+  }
+  return cached;
 }
 
 function useOnApproach<T extends HTMLElement>(): [React.RefObject<T | null>, boolean] {
@@ -103,7 +111,7 @@ class DemoBoundary extends React.Component<
  */
 export function ShowcaseDemo({ id, eager = false }: { id: string; eager?: boolean }) {
   const [ref, near] = useOnApproach<HTMLDivElement>();
-  const Demo = React.useMemo(() => (eager || near ? loader(id) : null), [eager, near, id]);
+  const Demo = eager || near ? loader(id) : null;
 
   return (
     <div className="w-full" ref={ref}>
@@ -112,7 +120,7 @@ export function ShowcaseDemo({ id, eager = false }: { id: string; eager?: boolea
           <Demo />
         </DemoBoundary>
       ) : (
-        <Fallback />
+        <IdlePlaceholder />
       )}
     </div>
   );

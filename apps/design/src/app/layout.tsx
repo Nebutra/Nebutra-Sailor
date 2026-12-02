@@ -2,6 +2,7 @@ import { FontFaces, fontClassName } from "@nebutra/tokens/fonts";
 import { fontDisplayClassName, fontRegistryClassName } from "@nebutra/tokens/fonts/registry";
 import "./globals.css";
 import { brand } from "@nebutra/brand/metadata";
+import { publicAssetOrigin } from "@nebutra/brand/metadata-helpers";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { CommandPalette } from "@/components/command-palette";
@@ -11,7 +12,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { MobilePageBar, SiteNav, SiteNavSheet } from "@/components/site-nav";
 import { THEME_BOOT_SCRIPT } from "@/lib/boot-script";
-import { commandEntries, navSections } from "@/lib/nav";
+import { navSections } from "@/lib/nav";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -24,7 +25,6 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const sections = navSections();
-  const entries = commandEntries();
 
   return (
     <html
@@ -36,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <head>
+        <link crossOrigin="anonymous" href={publicAssetOrigin()} rel="preconnect" />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
@@ -54,10 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               page runs edge to edge of something. The canvas outside the
               frame is the same canvas; the frame is drawn by the two rails. */}
           <div className="mx-auto min-h-screen max-w-wide border-hairline xl:border-x">
-            <SiteHeader
-              menu={<SiteNavSheet sections={sections} />}
-              search={<CommandPalette entries={entries} />}
-            />
+            <SiteHeader menu={<SiteNavSheet sections={sections} />} search={<CommandPalette />} />
             <MobilePageBar sections={sections} />
 
             <div className="flex">

@@ -13,6 +13,7 @@ import {
   logoSafetyZone,
   logoVariants,
 } from "@nebutra/brand";
+import { publicAssetUrl } from "@nebutra/brand/metadata-helpers";
 import type { Metadata } from "next";
 import { LocaleText } from "@/components/locale-provider";
 import { type LogoAsset, logoMarkup } from "@/lib/brand-assets";
@@ -25,8 +26,28 @@ export const metadata: Metadata = {
 };
 
 const SAFETY_DEMO_HEIGHT = 64;
+const CDN_COLOR_ASSETS = new Set<LogoAsset>([
+  "logo-color",
+  "logo-horizontal-en",
+  "logo-horizontal-zh",
+]);
 
 function Asset({ asset, height }: { asset: LogoAsset; height: number }) {
+  if (CDN_COLOR_ASSETS.has(asset)) {
+    return (
+      // Full-color multi-path artworks (100KB–450KB each) load from immutable CDN SVGs
+      // rather than bloating /brand's RSC JSON payload by 1MB on link prefetch.
+      <img
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        height={height}
+        loading="lazy"
+        src={publicAssetUrl(`brand/logo/${asset}.svg`)}
+        style={{ height: `${height}px`, width: "auto" }}
+      />
+    );
+  }
   const markup = logoMarkup(asset, height);
   if (!markup) {
     return <span className="font-mono text-2xs text-muted-foreground">{asset}.svg missing</span>;

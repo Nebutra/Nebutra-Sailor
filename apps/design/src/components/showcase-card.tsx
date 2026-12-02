@@ -90,6 +90,7 @@ function EntryNotice({ item, className }: { item: ShowcaseItem; className?: stri
       <Link
         className="group inline-flex items-center gap-1 text-foreground underline-offset-4 hover:underline"
         href={`/showcase/${item.id}`}
+        prefetch={false}
       >
         See it at full size
         <ArrowRight
@@ -109,7 +110,7 @@ export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
   return (
     <li
       className={cn(
-        "@container/card flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card",
+        "@container/card flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card [contain-intrinsic-size:auto_280px] [content-visibility:auto]",
         SPAN[item.size],
       )}
       data-size={item.size}
@@ -140,6 +141,7 @@ export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
           <Link
             className="min-w-0 truncate font-medium text-foreground text-sm underline-offset-4 hover:underline"
             href={`/showcase/${item.id}`}
+            prefetch={false}
           >
             {item.title}
           </Link>

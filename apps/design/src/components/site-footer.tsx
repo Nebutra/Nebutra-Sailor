@@ -96,7 +96,7 @@ export function SiteFooter() {
                         ) : null}
                       </a>
                     ) : (
-                      <Link className={LINK} href={link.href}>
+                      <Link className={LINK} href={link.href} prefetch={false}>
                         {displayLabel}
                       </Link>
                     )}

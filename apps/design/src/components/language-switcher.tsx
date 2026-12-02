@@ -20,7 +20,7 @@
  */
 
 import { ChevronDown } from "@nebutra/icons";
-import { LANGUAGES, useDesignLanguage } from "@nebutra/theme/language-switcher";
+import { LANGUAGES, useDesignLanguage, warmLanguageFonts } from "@nebutra/theme/language-switcher";
 import { useTheme } from "@nebutra/tokens";
 import {
   DropdownMenu,
@@ -115,6 +115,8 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
               className="min-h-9 gap-3 py-1.5 pe-3 ps-8"
               closeOnClick
               key={language.id}
+              onFocus={() => warmLanguageFonts(language.id)}
+              onPointerEnter={() => warmLanguageFonts(language.id)}
               value={language.id}
             >
               <span className="min-w-0 flex-1 text-foreground text-ui">{language.name}</span>

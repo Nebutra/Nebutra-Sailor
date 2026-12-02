@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T05:19:17.424Z",
+  "generatedAt": "2026-12-02T06:28:09.999Z",
   "source": "scripts/lint-inert-dimensions.mjs",
   "knownInert": [],
   "dimensions": [
@@ -12,7 +12,7 @@
     {
       "id": "radius",
       "declared": true,
-      "consumers": 541,
+      "consumers": 542,
       "status": "live"
     },
     {

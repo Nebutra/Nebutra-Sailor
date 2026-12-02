@@ -1460,10 +1460,6 @@
         "count": 2
       },
       {
-        "file": "apps/design/src/components/command-palette.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/forge/src/components/w3-business-day-shift-runner.tsx",
         "count": 2
       },
@@ -1545,6 +1541,10 @@
       },
       {
         "file": "apps/auth/src/components/wechat-login-button.tsx",
+        "count": 1
+      },
+      {
+        "file": "apps/design/src/components/command-palette.tsx",
         "count": 1
       },
       {

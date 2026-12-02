@@ -4,7 +4,7 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
-import { useDesignLanguage } from "../language-switcher";
+import { applyLanguageAttribute, useDesignLanguage } from "../language-switcher";
 
 /**
  * A page may put its own Brand Package on <html> (the Nebutra site, or the
@@ -44,5 +44,12 @@ describe("useDesignLanguage", () => {
     const unmount = mount();
     expect(document.documentElement.dataset.brand).toBe("linear");
     unmount();
+  });
+
+  it("flips data-brand synchronously on selection without waiting on async font timers", () => {
+    applyLanguageAttribute("vercel", true);
+    expect(document.documentElement.dataset.brand).toBe("vercel");
+    applyLanguageAttribute("factory", true);
+    expect(document.documentElement.dataset.brand).toBeUndefined();
   });
 });
