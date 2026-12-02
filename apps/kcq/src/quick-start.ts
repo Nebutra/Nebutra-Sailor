@@ -11,7 +11,7 @@ export const MARKET_SHORTCUTS = [
     symbol: "600519",
     exchange: "SH",
     market: "CN",
-    period: "daily",
+    period: "D",
   },
   {
     id: "crypto",
@@ -20,7 +20,7 @@ export const MARKET_SHORTCUTS = [
     symbol: "BTCUSDT",
     exchange: "BINANCE",
     market: "crypto",
-    period: "daily",
+    period: "D",
   },
   {
     id: "us",
@@ -29,7 +29,7 @@ export const MARKET_SHORTCUTS = [
     symbol: "AAPL",
     exchange: "NASDAQ",
     market: "US",
-    period: "daily",
+    period: "D",
   },
 ] as const;
 export type MarketShortcutId = (typeof MARKET_SHORTCUTS)[number]["id"];

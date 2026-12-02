@@ -136,8 +136,8 @@ const en = {
       },
     },
     workstation: {
-      heading: "Your research, in one workspace",
-      body: "Draw trendlines, add BOLL and MACD, and compare symbols. Keep the AI agent beside the chart as you work.",
+      heading: "Your research, in one multi-tab workspace",
+      body: "Keep A-shares, US equities and crypto open across tabs. Set parameterized price alerts, stack BOLL and MACD, draw trendlines and keep the AI agent beside the chart.",
       open: "Explore the workstation",
       sources: {
         aShares: { market: "A-shares", detail: "Price history and charts through GOTDX." },
@@ -146,7 +146,7 @@ const en = {
       },
       sourcesLabel: "Market data sources",
       availability: "Coverage and refresh rates depend on each source. You can also connect your own data.",
-      alt: "The KLineChartQuant workstation: Kweichow Moutai daily candles with Bollinger bands, a MACD pane, a trend line, the drawing tools and the agent panel.",
+      alt: "The KLineChartQuant multi-tab workstation: Kweichow Moutai, BTC/USDT and Apple open in tabs, daily candles with Bollinger bands, a MACD pane, a trend line and the agent panel.",
       callouts: {
         drawing: "Trend line",
         indicators: "BOLL + MACD",
@@ -154,8 +154,8 @@ const en = {
       },
     },
     developers: {
-      heading: "Embed the chart and its agent in your own product",
-      body: "Mount the published Vue workbench and connect your own market data and theme.",
+      heading: "Embed the workspace and its agent in your own product",
+      body: "Mount the published Vue multi-tab workspace or a single workbench, and connect your own market data and theme.",
       tabs: "Examples",
       copy: "Copy code",
       copied: "Copied",
@@ -562,8 +562,8 @@ const zh: PublicMessages = {
       },
     },
     workstation: {
-      heading: "从行情到分析，都在工作台里",
-      body: "画趋势线、叠加布林带和 MACD、对比标的。智能体就在图表旁边，随时接手图上的操作。",
+      heading: "多市场看盘与研究，收进一套多标签工作台",
+      body: "在多标签栏里同时打开 A 股、美股与加密货币，设置参数化价格警报，画趋势线、叠加布林带与 MACD。智能体就在图表旁边，随时接手图上的操作。",
       open: "进入工作台体验",
       sources: {
         aShares: { market: "A 股", detail: "通过 GOTDX 获取历史行情与图表数据。" },
@@ -572,7 +572,7 @@ const zh: PublicMessages = {
       },
       sourcesLabel: "行情数据源",
       availability: "品种覆盖与刷新频率取决于各数据源，也可以接入你自己的数据。",
-      alt: "KLineChartQuant 工作台：贵州茅台日线，叠加布林带、MACD 副图、一条趋势线、画线工具和智能体面板。",
+      alt: "KLineChartQuant 多标签工作台：顶部标签栏同时打开贵州茅台、BTC/USDT 与 Apple，主图展示茅台日线叠加布林带、MACD 副图、趋势线与智能体面板。",
       callouts: {
         drawing: "趋势线",
         indicators: "BOLL + MACD",
@@ -580,8 +580,8 @@ const zh: PublicMessages = {
       },
     },
     developers: {
-      heading: "把图表和智能体嵌进你的产品",
-      body: "挂载已发布的 Vue 工作台，接入自己的行情数据和主题。",
+      heading: "把多标签工作台和智能体嵌进你的产品",
+      body: "直接组合已发布的 Vue 多标签工作区或单图工作台，接入自己的行情数据和主题。",
       tabs: "示例",
       copy: "复制代码",
       copied: "已复制",

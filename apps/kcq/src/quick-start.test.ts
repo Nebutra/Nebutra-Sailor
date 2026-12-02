@@ -15,7 +15,7 @@ const instrument: InstrumentDescriptor = {
   exchange: "SH",
   sessionId: "CN",
   providerRef: { market: 1 },
-  capabilities: { bars: { periods: ["daily"], adjustments: ["none"] } },
+  capabilities: { bars: { periods: ["D"], adjustments: ["none"] } },
 };
 
 function setup(search = vi.fn().mockResolvedValue([instrument])) {
@@ -57,7 +57,7 @@ describe("first chart shortcuts", () => {
     expect(search).toHaveBeenCalledWith(expect.objectContaining({ keyword: "600519", limit: 10 }));
     expect(chart.setPrimaryMarket).toHaveBeenCalledWith({
       instrument,
-      period: "daily",
+      period: "D",
       adjust: "none",
     });
   });
@@ -136,7 +136,7 @@ describe("first chart shortcuts", () => {
           source: "tradingview",
           symbol: "AAPL",
           exchange: "NASDAQ",
-          capabilities: { bars: { periods: ["1min"], adjustments: ["none"] } },
+          capabilities: { bars: { periods: ["1"], adjustments: ["none"] } },
         },
       ]),
     );

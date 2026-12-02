@@ -27,8 +27,8 @@ const tools = getRegisteredChartTools()
 - **三种渲染后端。** 绘制图元只提交一次，由 WebGPU、WebGL2 或 Canvas2D 渲染；某个后端不可用时，按这个顺序自动降级。
 - **适配你的框架。** Vue 3 组件、React 封装、`<kline-chart>` Web Component，以及 headless 的 Angular 绑定，都建立在同一个与框架无关的内核之上。
 - **统一的行情模型。** 内置数据源和你自己的 Provider 都遵循同一个 `MarketDataProvider` 契约，也可以直接传入内联数据。
-- **指标、画线与标记。** 内置指标按需加载，自带画线工具，还可以在图上放置你自己的语义化标记。
-- **自定义提示框与图例。** 通过具名插槽，用你自己的模板替换默认的提示框和图例。
+- **指标、画线、警报与脚本。** 内置指标按需加载，自带画线工具与参数化价格警报（支持消息模板），自定义脚本可在 QuickJS 沙箱或 Worker 中运行。
+- **多标签工作区与具名插槽。** 通过 `WorkspaceTabBar` 与 `WorkspaceContent` 组装多标签终端，用 `#application-menu`、`#legend`、`#kline-tooltip` 等插槽接入宿主导航与模板，也可通过 Headless HTTP 服务读取行情与指标。
 
 图表引擎和框架绑定使用 Apache-2.0，脚本包使用 AGPL-3.0-or-later。各包的实际许可证见[包与入口](/zh/docs/reference/packages)。
 

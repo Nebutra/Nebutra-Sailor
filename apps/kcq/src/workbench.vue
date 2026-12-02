@@ -2,17 +2,20 @@
 <script setup lang="ts">
 import {
   AlertNotificationStack,
+  createSymbolLogoDirectory,
   provideBrowserAppRuntime,
+  SYMBOL_LOGO_DIRECTORY_KEY,
   WorkspaceContent,
   WorkspaceTabBar,
 } from "@363045841yyt/klinechart";
-import { onMounted } from "vue";
+import { onMounted, provide } from "vue";
 import EmptySurface from "./empty-surface.vue";
 import HeaderSurface from "./header-surface.vue";
 import HelpSurface from "./help-surface.vue";
 import { scheduleScreenshotFont } from "./screenshot-font";
 import SourceConnectionsSurface from "./source-connections-surface.vue";
 import { useWorkbench, type WorkbenchProps } from "./use-workbench";
+import { resolveHostedSymbolLogoBase, wrapHostedMarketFetch } from "./v1-wire-bridge";
 
 const props = defineProps<WorkbenchProps>();
 const {
@@ -62,6 +65,20 @@ const {
 const { loading: shortcutLoading, error: shortcutError } = quickStart;
 
 const alerts = provideBrowserAppRuntime(props.marketHost.context, true, onWorkbenchError);
+let logoStorage: Storage | null = null;
+try {
+  logoStorage = window.sessionStorage;
+} catch {
+  logoStorage = null;
+}
+provide(
+  SYMBOL_LOGO_DIRECTORY_KEY,
+  createSymbolLogoDirectory({
+    fetchImpl: wrapHostedMarketFetch(window.fetch.bind(window), window.location.origin),
+    storage: logoStorage,
+    resolveScannerBase: () => resolveHostedSymbolLogoBase(props.marketHost.context),
+  }),
+);
 onMounted(() => scheduleScreenshotFont());
 </script>
 <template>

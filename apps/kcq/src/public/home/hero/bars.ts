@@ -24,7 +24,7 @@ export const HERO_INSTRUMENT = {
 
 export const HERO_QUERY = {
   sourceId: "gotdx",
-  period: "daily",
+  period: "D",
   adjustment: "qfq",
   barAggregation: "original",
   limit: 120,

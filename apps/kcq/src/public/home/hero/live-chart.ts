@@ -15,6 +15,7 @@ import {
   createHttpMarketDataTransport,
   createMarketDataHost,
 } from "@363045841yyt/klinechart-core/market-data";
+import { wrapHostedMarketFetch } from "../../../v1-wire-bridge";
 import { type Bar, HERO_FEED_PATH, HERO_INSTRUMENT, HERO_QUERY } from "./bars";
 import { createHeroDataSource } from "./hero-data-source";
 
@@ -23,7 +24,7 @@ export async function fetchLiveBars(origin: string, signal?: AbortSignal): Promi
   const transport = createHttpMarketDataTransport({
     baseUrl: origin + HERO_FEED_PATH,
     sourceLabel: HERO_QUERY.sourceId,
-    fetchImpl: (input, init) => globalThis.fetch(input, init),
+    fetchImpl: wrapHostedMarketFetch((input, init) => globalThis.fetch(input, init), origin),
   });
   const series = await transport.fetchBars({ ...HERO_QUERY, instrument: HERO_INSTRUMENT }, signal);
   const bars = series.items.map(({ timestamp, open, high, low, close, volume }) => ({

@@ -27,7 +27,8 @@ describe("KCQ Candle-Chevron K glyph", () => {
     const { GLYPH_MATRIX_BANDS, MATRIX_BANDS, renderGlyphMatrixSvg } = await import(
       "../../glyph-matrix"
     );
-    expect(favicon.match(/ d="([^"]+)"/)?.[1]).toBe(glyphPath());
+    expect(favicon).toContain('fill="#2E6B3A"');
+    expect(favicon.match(/ d="([^"]+)"/)?.[1]).toBe(glyphPath256());
     expect(GLYPH_MATRIX_BANDS).toHaveLength(MATRIX_BANDS);
     expect(GLYPH_MATRIX_BANDS.every((band) => band.length > 0)).toBe(true);
     expect(renderGlyphMatrixSvg()).toContain('class="kcq-matrix-band"');

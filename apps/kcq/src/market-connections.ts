@@ -6,6 +6,7 @@ import {
 } from "@363045841yyt/klinechart-core/market-data";
 import type { BrowserAuthContext } from "@nebutra/auth/browser";
 import { shallowRef } from "vue";
+import { wrapHostedMarketFetch } from "./v1-wire-bridge";
 
 export interface MarketConnection {
   id: string;
@@ -123,7 +124,7 @@ export function createMarketConnections(
           },
           transport: createHttpMarketDataTransport({
             baseUrl,
-            fetchImpl: marketFetch,
+            fetchImpl: wrapHostedMarketFetch(marketFetch, origin),
             sourceLabel: item.label,
           }),
         }),

@@ -2,7 +2,7 @@
  * KCQ docs. Every colour, radius, space and motion value is a KCQ token (`--klc-*`, generated
  * from the pinned chart source by scripts/generate.mjs, the same generator as the public pages)
  * or derived from one here. Fumadocs supplies structure; this file supplies the brand.
- * Restraint rules (research/restraint-benchmark.md, docs-benchmark.md): one accent (Cobalt) for
+ * Restraint rules (research/restraint-benchmark.md, docs-benchmark.md): one accent (Leaf Green) for
  * links, the current item and focus; hairlines instead of fills; three radii (6px, 12px, pill);
  * no eyebrows, no gradients, no shadows except the overlay.
  */

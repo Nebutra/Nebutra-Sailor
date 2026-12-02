@@ -9,15 +9,26 @@ export const SNIPPETS = [
     file: "Chart.vue",
     code: `<script setup>
 import { onScopeDispose } from 'vue'
-import { createPersistedMarketDataHost, KlineWorkbench, provideBrowserAppRuntime } from '@363045841yyt/klinechart'
+import {
+  createPersistedMarketDataHost,
+  KlineWorkbench,
+  provideBrowserAppRuntime,
+  useWorkspaceTabs,
+  WorkspaceContent,
+  WorkspaceTabBar,
+} from '@363045841yyt/klinechart'
 import '@363045841yyt/klinechart/style.css'
 const host = createPersistedMarketDataHost()
 provideBrowserAppRuntime(host.context, true, console.error)
+const { tabs, activeTabId, createTab, activateTab, closeTab, reorderTab, setTabSpec } = useWorkspaceTabs()
 onScopeDispose(() => host.dispose())
 </script>
 
 <template>
-  <KlineWorkbench style="height: 480px" />
+  <WorkspaceTabBar :tabs="tabs" :active-tab-id="activeTabId" @select="activateTab" @create="createTab" @close="closeTab" @reorder="reorderTab" />
+  <WorkspaceContent :tabs="tabs" :active-tab-id="activeTabId" v-slot="{ tab }">
+    <KlineWorkbench :storage-id="tab.id" @primary-symbol-change="(spec) => setTabSpec(tab.id, spec)" />
+  </WorkspaceContent>
 </template>`,
   },
   {
