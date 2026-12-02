@@ -1,5 +1,29 @@
 # create-sailor
 
+## 2.1.0
+
+### Minor Changes
+
+- [`4f7a4df`](https://github.com/Nebutra/Nebutra-Sailor/commit/4f7a4dfbbbf2abf190ad8b6d12bb5255c970393b) Thanks [@TsekaLuk](https://github.com/TsekaLuk)! - The finish screen and `.sailor/next-steps.md` now list `pnpm nebutra status` (with `--json` for agents) right after `pnpm dev`. A freshly scaffolded project answers it without a separate build step.
+
+  `npx create-sailor` now installs with pnpm by default. It used to pick npm from the `npx` user agent, and npm cannot resolve the workspace's `catalog:` specifiers (`EUNSUPPORTEDPROTOCOL`); the finish screen then printed `npm install` / `npm dev`. `--pm` still overrides.
+
+- Overhaul the Nebutra Sailor CLI ecosystem (`nebutra`, `create-sailor`, `@nebutra/ui/agent`, `@nebutra/mcp`):
+  - Back `@nebutra/ui/agent` and `nebutra ui search|component|validate|migrate` directly from `@nebutra/ui/catalog` with zero-config outside-monorepo execution and rebrand-safe URLs.
+  - Implement `nebutra studio pull --latest`, `nebutra theme apply <id>`, `nebutra doctor --json` Studio preset reporting, recursive `nebutra schema` subcommand introspection, `ui` shell completions, and `studio_list` in `@nebutra/mcp`.
+  - Fix `nebutra generate`, `brand`, `i18n`, `ai`, `secrets`, `dev`, `test`, `link`, and `unlink` drift, and target Node.js 22.
+  - Sync `create-sailor` governance lints, `packages/platform/db` Prisma seed target, compliance placeholder interpolation, local template swaps, and Studio URL/JSON `--preset` support.
+
+### Patch Changes
+
+- [`8c77238`](https://github.com/Nebutra/Nebutra-Sailor/commit/8c772384caec2c5a7cb7f259d397dc73e2df57e3) Thanks [@TsekaLuk](https://github.com/TsekaLuk)! - Relicense to Apache-2.0. Every package now declares `"license": "Apache-2.0"` and ships the Apache-2.0 LICENSE text (previously MIT). `create-sailor` writes an Apache-2.0 LICENSE and a NOTICE into each generated project and prints `Skip to production.` in its banner. See ADR 2026-10-16 apache-2-relicense.
+
+- [#841](https://github.com/Nebutra/Nebutra-Sailor/pull/841) [`58e1d5a`](https://github.com/Nebutra/Nebutra-Sailor/commit/58e1d5ae82d0ef642dec7244959ff70a549a06d4) Thanks [@TsekaLuk](https://github.com/TsekaLuk)! - Upgrade `better-auth` and `@better-auth/core` to 1.7.14, which clears GHSA-965c-763c-88jm (critical), GHSA-q84f-53jg-9ppm and GHSA-r4xp-prcw-77qf (high). Generic OAuth callbacks moved from `/api/auth/oauth2/callback/:id` to `/api/auth/callback/:id`: register `/api/auth/callback/feishu` with Feishu before enabling it, and re-run `scripts/register-admin-oidc-client.ts` for the dormant admin SSO client. Google and GitHub sign-in already used the new path.
+
+  Stacking is chosen by role everywhere: every Tailwind `z-50`-and-above utility in apps and packages now names a `--layer-*` role (or a local `z-10`/`z-20`), and `lint-z-index` catches that spelling from now on. `Avatar` groups stack with a local `isolate` context instead of `z-10`…`z-60`.
+
+- [`9ced744`](https://github.com/Nebutra/Nebutra-Sailor/commit/9ced744cb57245abd70267a46d93d3347e166e84) Thanks [@TsekaLuk](https://github.com/TsekaLuk)! - `NEBUTRA_LOCALE=cn` is now a real runtime switch. `@nebutra/contracts/market` reads it (and `NEXT_PUBLIC_NEBUTRA_LOCALE` on the client, with `NEBUTRA_REGION` / `NEXT_PUBLIC_REGION` kept as aliases). Checkout detection is Creem-first and puts WeChat Pay / Alipay first under `cn`; the legacy Stripe adapter is no longer auto-detected from `STRIPE_SECRET_KEY` and runs only with `BILLING_PROVIDER=stripe`. Every scaffold now ships the mainland compliance pieces (ICP / 公安备案 footer, AIGC disclaimer), switched on at runtime.
+
 ## 2.0.2
 
 ### Patch Changes

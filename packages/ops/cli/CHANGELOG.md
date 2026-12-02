@@ -1,5 +1,21 @@
 # nebutra
 
+## 0.7.0
+
+### Minor Changes
+
+- Overhaul the Nebutra Sailor CLI ecosystem (`nebutra`, `create-sailor`, `@nebutra/ui/agent`, `@nebutra/mcp`):
+  - Back `@nebutra/ui/agent` and `nebutra ui search|component|validate|migrate` directly from `@nebutra/ui/catalog` with zero-config outside-monorepo execution and rebrand-safe URLs.
+  - Implement `nebutra studio pull --latest`, `nebutra theme apply <id>`, `nebutra doctor --json` Studio preset reporting, recursive `nebutra schema` subcommand introspection, `ui` shell completions, and `studio_list` in `@nebutra/mcp`.
+  - Fix `nebutra generate`, `brand`, `i18n`, `ai`, `secrets`, `dev`, `test`, `link`, and `unlink` drift, and target Node.js 22.
+  - Sync `create-sailor` governance lints, `packages/platform/db` Prisma seed target, compliance placeholder interpolation, local template swaps, and Studio URL/JSON `--preset` support.
+
+### Patch Changes
+
+- [`8c77238`](https://github.com/Nebutra/Nebutra-Sailor/commit/8c772384caec2c5a7cb7f259d397dc73e2df57e3) Thanks [@TsekaLuk](https://github.com/TsekaLuk)! - Relicense to Apache-2.0. Every package now declares `"license": "Apache-2.0"` and ships the Apache-2.0 LICENSE text (previously MIT). `create-sailor` writes an Apache-2.0 LICENSE and a NOTICE into each generated project and prints `Skip to production.` in its banner. See ADR 2026-10-16 apache-2-relicense.
+
+- [`4f7a4df`](https://github.com/Nebutra/Nebutra-Sailor/commit/4f7a4dfbbbf2abf190ad8b6d12bb5255c970393b) Thanks [@TsekaLuk](https://github.com/TsekaLuk)! - Inside a Sailor workspace, an unbuilt `nebutra` bin now builds itself once (`pnpm --filter nebutra... run build`, output on stderr) instead of exiting with "built entry not found". `pnpm nebutra status --json` works right after `create-sailor`. Outside a workspace the build hint is unchanged.
+
 ## 0.6.3
 
 ### Patch Changes

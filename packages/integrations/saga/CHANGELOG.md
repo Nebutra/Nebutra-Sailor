@@ -1,5 +1,16 @@
 # @nebutra/saga
 
+## 0.1.8
+
+### Patch Changes
+
+- Updated dependencies [[`8c77238`](https://github.com/Nebutra/Nebutra-Sailor/commit/8c772384caec2c5a7cb7f259d397dc73e2df57e3), [`7684674`](https://github.com/Nebutra/Nebutra-Sailor/commit/7684674ba1e8431a3d75a4580a9aba197d503b1d), [`58e1d5a`](https://github.com/Nebutra/Nebutra-Sailor/commit/58e1d5ae82d0ef642dec7244959ff70a549a06d4), [`b6b494f`](https://github.com/Nebutra/Nebutra-Sailor/commit/b6b494f280a96982f96c8a1d4dce6b7405b154bf), [`9ced744`](https://github.com/Nebutra/Nebutra-Sailor/commit/9ced744cb57245abd70267a46d93d3347e166e84)]:
+  - @nebutra/billing@5.0.0
+  - @nebutra/email@5.0.0
+  - @nebutra/logger@5.0.0
+  - @nebutra/auth@4.0.0
+  - @nebutra/event-bus@0.1.7
+
 ## 0.1.7
 
 ### Patch Changes
