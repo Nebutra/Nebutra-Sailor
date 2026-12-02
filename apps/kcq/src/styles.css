@@ -102,32 +102,6 @@ a {
 .account-trigger[data-popup-open] {
   background: var(--klc-color-ui-hover);
 }
-.guest-avatar {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border-radius: 9999px;
-  background-color: var(--klc-color-ui-control-background);
-  color: var(--klc-color-ui-text-soft);
-  transition:
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-.guest-avatar svg {
-  width: 15px;
-  height: 15px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .account-trigger:hover .guest-avatar {
-    background-color: var(--klc-color-ui-hover);
-    color: var(--klc-color-ui-text);
-  }
-}
-.account-trigger[data-popup-open] .guest-avatar {
-  background-color: var(--klc-color-ui-hover);
-  color: var(--klc-color-ui-text);
-}
 .identity-avatar {
   position: relative;
 }
@@ -438,9 +412,6 @@ fieldset.chart-empty-actions {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .guest-avatar {
-    transition: none;
-  }
   .kcq-matrix-band {
     animation: none;
     fill: var(--klc-brand-accent, var(--klc-color-ui-accent));

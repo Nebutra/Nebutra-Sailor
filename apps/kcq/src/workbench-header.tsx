@@ -9,7 +9,6 @@ import {
   Message,
   SettingsGear,
   SignIn,
-  User,
 } from "@nebutra/icons";
 import {
   Button,
@@ -63,7 +62,9 @@ export function WorkbenchHeader({
     (workspace) => workspace.id === context.activeWorkspaceId,
   );
   const userSeed = context ? context.user.email || context.user.id || context.user.name : null;
-  const activeSeed = active ? active.slug || active.id || active.name : userSeed;
+  const activeSeed = active
+    ? active.slug || active.id || active.name
+    : (userSeed ?? "nebutra-guest");
 
   return (
     <nav className="workbench-navigation" aria-label="账户与工作区">
@@ -75,20 +76,14 @@ export function WorkbenchHeader({
           disabled={busy}
           render={
             <Button type="button" variant="ghost" shape="circle" iconSize="sm">
-              {context ? (
-                <IdentityAvatar
-                  size={28}
-                  className="account-avatar"
-                  src={active?.image ?? context.user.image}
-                  seed={activeSeed}
-                  title={active?.name ?? context.user.name}
-                  decorative
-                />
-              ) : (
-                <span className="guest-avatar" aria-hidden="true">
-                  <User aria-hidden="true" />
-                </span>
-              )}
+              <IdentityAvatar
+                size={28}
+                className="account-avatar"
+                src={context ? (active?.image ?? context.user.image) : undefined}
+                seed={activeSeed}
+                title={context ? (active?.name ?? context.user.name) : `访客 · ${brand.name}`}
+                decorative
+              />
             </Button>
           }
         />
