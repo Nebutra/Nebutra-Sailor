@@ -9,12 +9,11 @@ import {
   failures,
   MODES,
   REGISTERED_COUNT,
-  SOURCE_FILES,
   scales,
   semanticRoles,
   tokenSet,
 } from "@/lib/tokens";
-import { Chip, Mono, PageHeader, Panel, Section } from "./_components/primitives";
+import { Chip, PageHeader, Panel, Section } from "./_components/primitives";
 import { CollapsibleRawDrawer, TokenLayerFlowDiagram } from "./_components/token-interactive";
 
 export const metadata: Metadata = {
@@ -62,8 +61,8 @@ export default function TokensIndexPage() {
       bodyZh: "亮暗独立调校的中性表面、语义角色与 12 阶功能色板。",
       preview: (
         <div className="flex items-center gap-2">
-          <span className="size-6 rounded-md border border-border bg-background" />
-          <span className="size-6 rounded-md border border-border bg-muted" />
+          <span className="size-6 rounded-md border border-hairline bg-background" />
+          <span className="size-6 rounded-md border border-hairline bg-muted" />
           <span className="size-6 rounded-md bg-foreground" />
           <span className="size-6 rounded-md bg-primary" />
           <span className="size-6 rounded-md bg-success" />
@@ -92,7 +91,7 @@ export default function TokensIndexPage() {
         "Concentric corner geometry, semantic radius aliases, and responsive container measures.",
       bodyZh: "内外同心圆角几何、语义圆角角色与响应式容器尺度。",
       preview: (
-        <div className="inline-flex rounded-panel border border-border bg-muted/60 p-1.5">
+        <div className="inline-flex rounded-panel border border-hairline bg-muted/60 p-1.5">
           <div className="h-6 w-16 rounded-card border border-foreground/30 bg-card" />
         </div>
       ),
@@ -105,8 +104,8 @@ export default function TokensIndexPage() {
       bodyZh: "针对亮色投影与暗色微光独立校准的阴影层级。",
       preview: (
         <div className="flex items-center gap-2.5">
-          <span className="h-6 w-10 rounded-md border border-border bg-card shadow-xs" />
-          <span className="h-6 w-10 rounded-md border border-border bg-card shadow-ambient-md" />
+          <span className="h-6 w-10 rounded-md border border-hairline bg-card shadow-xs" />
+          <span className="h-6 w-10 rounded-md border border-hairline bg-card shadow-ambient-md" />
         </div>
       ),
     },
@@ -189,7 +188,7 @@ export default function TokensIndexPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card) => (
             <Link
-              className="group flex flex-col justify-between gap-5 rounded-lg border border-border bg-card p-5 no-underline transition-[background-color,border-color,box-shadow] duration-micro ease-out hover:border-input hover:shadow-ambient-sm"
+              className="group flex flex-col justify-between gap-5 rounded-lg border border-hairline bg-card p-5 no-underline transition-[background-color,border-color,box-shadow] duration-micro ease-out hover:border-input hover:shadow-ambient-sm"
               href={card.href}
               key={card.href}
             >
@@ -206,10 +205,7 @@ export default function TokensIndexPage() {
           ))}
         </div>
 
-        <CollapsibleRawDrawer
-          labelEn="Inspect build metrics & DTCG source files"
-          labelZh="查看构建期实测指标与 DTCG 源文件"
-        >
+        <CollapsibleRawDrawer labelEn="Inspect build metrics" labelZh="查看亮暗双模式实测指标">
           <div className="grid gap-4 lg:grid-cols-2">
             {summary.map((entry) => (
               <Panel key={entry.mode} tone="muted">
@@ -247,17 +243,6 @@ export default function TokensIndexPage() {
                   </div>
                 </dl>
               </Panel>
-            ))}
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {Object.entries(SOURCE_FILES).map(([key, path]) => (
-              <div className="rounded-md border border-border bg-background px-3 py-2.5" key={key}>
-                <p className="m-0 font-mono text-2xs text-muted-foreground uppercase">{key}</p>
-                <p className="m-0 mt-1 break-all">
-                  <Mono>{path}</Mono>
-                </p>
-              </div>
             ))}
           </div>
         </CollapsibleRawDrawer>

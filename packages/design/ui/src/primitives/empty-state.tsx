@@ -311,17 +311,17 @@ function EmptyStateSimple({
     return (
       <section
         className={cn(
-          "grid w-full overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card shadow-2xs",
+          "flex w-full flex-col items-center justify-center overflow-hidden rounded-[var(--radius-lg)] border border-border/80 bg-card px-6 py-8 text-center shadow-2xs",
           className,
         )}
       >
-        <div className="[grid-area:1/1] [mask-image:radial-gradient(ellipse_55%_60%_at_50%_50%,transparent_25%,black_80%)]">
+        <div className="pointer-events-none mb-4 max-h-28 w-full max-w-md select-none overflow-hidden opacity-65 [mask-image:linear-gradient(to_bottom,black_20%,transparent_96%)]">
           {ghost}
         </div>
-        <div className="[grid-area:1/1] flex flex-col items-center justify-center gap-1.5 px-6 py-8 text-center">
-          <h3 className="text-foreground text-sm tracking-heading">{title}</h3>
+        <div className="flex max-w-md flex-col items-center justify-center gap-1.5">
+          <h3 className="text-balance text-foreground text-sm tracking-heading">{title}</h3>
           {description ? (
-            <p className="max-w-md text-balance text-muted-foreground text-sm leading-relaxed">
+            <p className="max-w-md text-pretty text-muted-foreground text-sm leading-relaxed">
               {description}
             </p>
           ) : null}

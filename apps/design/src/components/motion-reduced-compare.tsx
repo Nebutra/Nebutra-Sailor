@@ -1,19 +1,9 @@
 "use client";
 
-/**
- * One screen, two ways: full motion beside reduced motion.
- *
- * A reduced-motion policy is easy to state and easy to get wrong in a way no
- * one notices, because the people it is for are the people who never see the
- * other column. So both play together from the same trigger: a panel enters, its
- * rows follow one stagger step apart, a status swaps, a button is pressed. In the
- * right column movement is gone and opacity stays, so every change still reads as
- * a change. Both columns are built from the role frames (`lib/motion/role-frames.ts`),
- * so what you see is the token policy, not a second hand-tuned animation.
- */
-
 import { Badge, Button } from "@nebutra/ui/primitives";
+import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
+import { useDesignLocale } from "@/components/locale-provider";
 import {
   MotionControls,
   ReducedMotionNotice,
@@ -26,7 +16,11 @@ import {
 } from "@/components/motion-kit";
 import { parseMs, type RoleFrameId, roleFrames, roleTransition } from "@/lib/motion/role-frames";
 
-const ROWS = ["Invite sent", "Role assigned", "Access granted"];
+const ROWS = [
+  { id: "invite", en: "Invite sent", zh: "已发送成员邀请" },
+  { id: "role", en: "Role assigned", zh: "已分配工作区角色" },
+  { id: "access", en: "Access granted", zh: "已授予访问权限" },
+] as const;
 
 /** A role's frame, as an inline style: pose, transition, and an optional stagger step. */
 function pose(
@@ -50,47 +44,58 @@ function Scene({
   pressed,
   title,
   caption,
+  isZh,
 }: {
   reduced: boolean;
   on: boolean;
   pressed: boolean;
   title: string;
   caption: string;
+  isZh: boolean;
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <div className="flex flex-col gap-0.5">
-        <span className="text-2xs text-muted-foreground uppercase tracking-label">{title}</span>
+        <span
+          className={cn(
+            "font-medium text-2xs text-foreground",
+            !isZh && "uppercase tracking-label",
+          )}
+        >
+          {title}
+        </span>
         <span className="text-neutral-11 text-xs">{caption}</span>
       </div>
-      <div className="flex min-h-72 flex-col gap-3 overflow-hidden rounded-[var(--radius-lg)] bg-muted/50 p-4">
+      <div className="flex min-h-72 flex-col gap-3 overflow-hidden rounded-[var(--radius-lg)] border border-hairline bg-muted/30 p-4">
         <div className="flex items-center justify-between gap-3" style={pose("enter", reduced, on)}>
-          <span className="text-foreground text-sm">Team access</span>
+          <span className="font-medium text-foreground text-sm">
+            {isZh ? "团队访问权限" : "Team access"}
+          </span>
           <span className="relative inline-flex">
             <span style={pose("swap", reduced, on)}>
-              <Badge variant="outline">Pending</Badge>
+              <Badge variant="outline">{isZh ? "待生效" : "Pending"}</Badge>
             </span>
             <span
-              className="absolute inset-0"
+              className="absolute inset-0 flex items-center justify-center"
               style={pose("swap", reduced, on, { side: "partner" })}
             >
-              <Badge>Active</Badge>
+              <Badge>{isZh ? "已启用" : "Active"}</Badge>
             </span>
           </span>
         </div>
         {ROWS.map((row, index) => (
           <div
-            className="flex h-9 items-center rounded-[var(--radius-md)] border border-border bg-background px-3 text-foreground text-sm"
-            key={row}
+            className="flex h-9 items-center rounded-[var(--radius-md)] border border-hairline bg-background px-3 text-foreground text-sm"
+            key={row.id}
             style={pose("enter", reduced, on, { step: index + 1 })}
           >
-            {row}
+            {isZh ? row.zh : row.en}
           </div>
         ))}
         <div className="mt-auto flex justify-end">
           <span style={pose("press", reduced, pressed)}>
-            <Button size="sm" tabIndex={-1} type="button">
-              Confirm
+            <Button className="shrink-0 whitespace-nowrap" size="sm" tabIndex={-1} type="button">
+              {isZh ? "确认变更" : "Confirm"}
             </Button>
           </span>
         </div>
@@ -100,13 +105,13 @@ function Scene({
 }
 
 export function MotionReducedCompare({ pressDuration }: { pressDuration: string }) {
+  const { isZh, t } = useDesignLocale();
   const [speed, setSpeed] = React.useState<Speed>(1);
   const [nonce, setNonce] = React.useState(0);
   const osReduced = usePrefersReducedMotion();
   const [ref, seen] = useSeen<HTMLDivElement>();
   const on = usePlayback(nonce, seen && (!osReduced || nonce > 0));
 
-  // Press is a gesture: it lands, is held for a beat, and lets go.
   const [pressed, setPressed] = React.useState(false);
   const holdMs = parseMs(pressDuration) * slowFactor(speed) + 450;
   React.useEffect(() => {
@@ -126,18 +131,26 @@ export function MotionReducedCompare({ pressDuration }: { pressDuration: string 
       />
       <div className="grid gap-6 md:grid-cols-2">
         <Scene
-          caption="Opacity and movement, on the role tokens."
+          caption={t(
+            "Opacity, spatial travel, and press scale on the role tokens.",
+            "基于角色令牌驱动透明度、空间位移与按压缩放。",
+          )}
+          isZh={isZh}
           on={on}
           pressed={pressed}
           reduced={false}
-          title="Full motion"
+          title={t("Full motion", "完整动效")}
         />
         <Scene
-          caption="Opacity only. Nothing travels, nothing scales."
+          caption={t(
+            "Opacity transitions only — zero translation, zero scale.",
+            "仅保留透明度渐变——零位移、零缩放。",
+          )}
+          isZh={isZh}
           on={on}
           pressed={pressed}
           reduced
-          title="Reduced motion"
+          title={t("Reduced motion", "减弱动态")}
         />
       </div>
     </div>

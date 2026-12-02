@@ -29,7 +29,7 @@ export function ResultStates() {
         <ToggleGroupItem value="loaded">Loaded</ToggleGroupItem>
       </ToggleGroup>
 
-      <div className="flex min-h-64 items-center justify-center rounded-[var(--radius-lg)] border border-border p-6">
+      <div className="flex min-h-56 w-full items-center justify-center py-2">
         {view === "loading" ? (
           <div className="flex w-full flex-col gap-4">
             <LoadingState message="Loading invoices" size="small" />
@@ -43,9 +43,9 @@ export function ResultStates() {
         {view === "empty" ? (
           <EmptyState
             action={<Button size="sm">Create invoice</Button>}
-            description="Invoices you send will show up here, newest first."
+            description="Invoices you send appear here in reverse chronological order."
             icon={<Inbox size={20} />}
-            title="No invoices yet"
+            title="Start your first invoice"
           />
         ) : null}
         {view === "error" ? (
@@ -57,9 +57,9 @@ export function ResultStates() {
           />
         ) : null}
         {view === "loaded" ? (
-          <ul className="w-full divide-y divide-border">
+          <ul className="w-full divide-y divide-hairline">
             {ROWS.map((row) => (
-              <li className="py-3 text-sm" key={row}>
+              <li className="py-3 text-sm tabular-nums" key={row}>
                 {row}
               </li>
             ))}

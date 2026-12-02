@@ -658,6 +658,7 @@ const SelectTrigger = ({
   return (
     <BaseSelect.Trigger
       ref={mergedRef}
+      data-slot="select-trigger"
       className={cn(
         "group flex h-[var(--select-height)] w-full min-w-0 items-center justify-between gap-2 whitespace-nowrap rounded-[var(--select-radius)] border border-input bg-background",
         "px-[var(--select-padding-x)] text-[length:var(--select-font-size)] text-foreground",

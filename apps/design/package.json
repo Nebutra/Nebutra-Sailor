@@ -9,8 +9,6 @@
   },
   "description": "Nebutra design system documentation, component playgrounds, tokens, and adoption tooling.",
   "scripts": {
-    "predev": "node ../../scripts/lint-inert-dimensions.mjs --write apps/design/src/lib/generated/switchability.json && node scripts/adoption.mjs --write apps/design/src/lib/generated/adoption.json",
-    "prebuild": "node ../../scripts/lint-inert-dimensions.mjs --write apps/design/src/lib/generated/switchability.json && node scripts/adoption.mjs --write apps/design/src/lib/generated/adoption.json",
     "dev": "next dev --port 3109",
     "build": "next build --webpack",
     "start": "next start --port 3109",

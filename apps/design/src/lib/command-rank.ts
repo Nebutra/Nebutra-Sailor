@@ -1,8 +1,12 @@
 export interface CommandEntry {
   href: string;
   label: string;
+  /** Localized Chinese label when available. */
+  labelZh?: string;
   /** Section it belongs to, shown as context on the row. */
   group: string;
+  /** Localized Chinese group context when available. */
+  groupZh?: string;
   /** Extra words that find it without being its name — "install" for Getting started. */
   keywords?: string;
   /** A block inside a page (a showcase demo), not a page: it ranks below pages. */
@@ -61,13 +65,15 @@ function rankText(entry: CommandEntry, query: string): number {
   const needle = query.toLowerCase();
   const label = entry.label.toLowerCase();
   if (label.includes(needle)) return 6 + score(entry.label, query);
+  if (entry.labelZh?.toLowerCase().includes(needle)) return 6 + score(entry.labelZh, query);
 
-  const keywords = entry.keywords?.toLowerCase();
-  if (keywords?.includes(needle)) return 4 + score(entry.keywords ?? "", query) / 2;
+  const combinedKeywords = [entry.keywords, entry.labelZh, entry.groupZh].filter(Boolean).join(" ");
+  const keywords = combinedKeywords.toLowerCase();
+  if (keywords.includes(needle)) return 4 + score(combinedKeywords, query) / 2;
 
   const byName = score(entry.label, query);
   if (byName >= 0) return 3 + byName / 4;
 
-  const byKeyword = entry.keywords ? score(entry.keywords, query) : -1;
+  const byKeyword = combinedKeywords ? score(combinedKeywords, query) : -1;
   return byKeyword >= 0 ? byKeyword / 4 : -1;
 }

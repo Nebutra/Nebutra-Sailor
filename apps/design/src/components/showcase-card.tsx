@@ -3,8 +3,9 @@
 import { ArrowRight } from "@nebutra/icons";
 import { cn } from "@nebutra/ui/utils";
 import Link from "next/link";
+import { useDesignLocale } from "@/components/locale-provider";
 import { ShowcaseDemo } from "@/components/showcase-demo";
-import { GraduationSummary, StatusBadge } from "@/components/showcase-status";
+import { CATEGORY_TITLE_ZH, StatusBadge } from "@/components/showcase-status";
 import type { ShowcaseItem } from "@/lib/showcase";
 import { type CardSize, widthStep } from "@/lib/showcase-model";
 
@@ -14,13 +15,8 @@ import { type CardSize, widthStep } from "@/lib/showcase-model";
  * The grid has six tracks at its widest, and a card spans 2 (S), 3 (M) or 6 (L)
  * of them, so the frame is always at least as wide as the demo it was banded
  * for. When the page itself is narrow, say a phone, a card can still be
- * narrower than its demo; it then shows the entry (title, status, link) in place
- * of the demo rather than a smaller picture of it. The container-query classes
- * below have to be literal strings for Tailwind to generate them.
- *
- * The stage is a containing block for `position: fixed` (transform + paint
- * containment), so a toast stack or a dialog that pins itself to the viewport
- * stays inside its own card.
+ * narrower than its demo; it then shows a clean stage tile linking to its full
+ * 1:1 specimen page rather than a distorted miniature.
  */
 
 const SPAN: Record<CardSize, string> = {
@@ -74,28 +70,44 @@ const HIDE_AT: Record<number, string> = {
 };
 
 function EntryNotice({ item, className }: { item: ShowcaseItem; className?: string }) {
-  const why = item.blocked
-    ? `${item.blocked.reason}, so it is not mounted in a list.`
-    : item.natural
-      ? "Too large to sit in a card at its real size."
-      : "No measured size yet, so it is not mounted in a list.";
+  const { t } = useDesignLocale();
+
+  const specLabel =
+    item.blocked?.kind === "webgl"
+      ? t("Interactive WebGL / Canvas Specimen", "交互式画布组件")
+      : item.blocked?.kind === "global"
+        ? t("Viewport Overlay Specimen", "全视口浮层组件")
+        : item.natural
+          ? t(
+              `Full-scale 1:1 Specimen (${item.natural.w}×${item.natural.h})`,
+              `全尺寸 1:1 组件 (${item.natural.w}×${item.natural.h})`,
+            )
+          : t("Dedicated Stage Specimen", "独立舞台组件");
+
+  const ctaLabel =
+    item.blocked?.kind === "global"
+      ? t("Inspect specimen", "查看组件与源码")
+      : t("Open live stage", "打开独立舞台预览");
+
   return (
     <div
       className={cn(
-        "flex min-h-32 flex-col items-start justify-center gap-2 p-4 text-muted-foreground text-sm",
+        "bg-dot-matrix flex min-h-36 flex-col items-start justify-between gap-3 p-4",
         className,
       )}
     >
-      <p>{why}</p>
+      <span className="inline-flex items-center rounded-sm border border-hairline bg-card px-2 py-0.5 font-mono text-2xs text-muted-foreground tabular-nums">
+        {specLabel}
+      </span>
       <Link
-        className="group inline-flex items-center gap-1 text-foreground underline-offset-4 hover:underline"
+        className="group inline-flex items-center gap-1.5 font-medium text-foreground text-xs no-underline underline-offset-4 hover:underline"
         href={`/showcase/${item.id}`}
         prefetch={false}
       >
-        See it at full size
+        {ctaLabel}
         <ArrowRight
           aria-hidden="true"
-          className="transition-[transform,translate] duration-micro ease-out group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+          className="text-muted-foreground transition-[transform,translate] duration-micro ease-out group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 rtl:rotate-180"
           size={14}
         />
       </Link>
@@ -104,13 +116,17 @@ function EntryNotice({ item, className }: { item: ShowcaseItem; className?: stri
 }
 
 export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
+  const { isZh } = useDesignLocale();
   const live = item.demo !== null && item.size !== "entry" && item.natural !== null;
   const step = item.natural ? widthStep(item.natural.w) : 280;
+  const displayCategory = isZh
+    ? (CATEGORY_TITLE_ZH[item.category] ?? item.category)
+    : item.category;
 
   return (
     <li
       className={cn(
-        "@container/card flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card [contain-intrinsic-size:auto_280px] [content-visibility:auto]",
+        "@container/card flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-lg)] border border-hairline bg-card [contain-intrinsic-size:auto_260px] [content-visibility:auto]",
         SPAN[item.size],
       )}
       data-size={item.size}
@@ -136,7 +152,7 @@ export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
       ) : (
         <EntryNotice className="flex-1 bg-background" item={item} />
       )}
-      <div className="flex flex-col gap-2 border-border border-t px-4 py-3">
+      <div className="flex flex-col gap-1 border-hairline border-t px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <Link
             className="min-w-0 truncate font-medium text-foreground text-sm underline-offset-4 hover:underline"
@@ -147,11 +163,14 @@ export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
           </Link>
           <StatusBadge status={item.status} />
         </div>
-        <p className="flex items-center gap-2 text-muted-foreground text-xs">
-          <span>{item.category}</span>
-          {item.variants > 1 ? <span className="tabular-nums">· {item.variants} demos</span> : null}
+        <p className="m-0 flex items-center gap-1.5 text-muted-foreground text-xs">
+          <span className="truncate">{displayCategory}</span>
+          {item.variants > 1 ? (
+            <span className="shrink-0 tabular-nums">
+              · {isZh ? `${item.variants} 个示例` : `${item.variants} demos`}
+            </span>
+          ) : null}
         </p>
-        <GraduationSummary gaps={item.gaps} />
       </div>
     </li>
   );

@@ -3,6 +3,7 @@
 import {
   Button,
   Sheet,
+  SheetBody,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -25,9 +26,9 @@ export function SheetDemo() {
             Make changes to your profile here. Click save when done.
           </SheetDescription>
         </SheetHeader>
-        <div className="py-6">
+        <SheetBody>
           <p className="text-sm text-muted-foreground">Sheet body content.</p>
-        </div>
+        </SheetBody>
         <SheetFooter>
           <SheetClose asChild>
             <Button variant="outline">Cancel</Button>

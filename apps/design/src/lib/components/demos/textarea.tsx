@@ -30,6 +30,7 @@ export default function TextareaDemo({ derived }: DemoProps) {
       >
         <div className="max-w-lg">
           <Textarea
+            className="resize-none"
             description="Markdown is supported."
             id="demo-notes"
             label="Release notes"
@@ -51,7 +52,7 @@ export default function TextareaDemo({ derived }: DemoProps) {
           defaultValue="md"
           render={(size) => (
             <div className="w-56">
-              <Textarea placeholder={size} size={size as never} />
+              <Textarea className="resize-none" placeholder={size} size={size as never} />
             </div>
           )}
           values={sizes}
@@ -73,6 +74,7 @@ export default function TextareaDemo({ derived }: DemoProps) {
         </Controls>
         <div className="max-w-lg">
           <Textarea
+            className="resize-none"
             description="Visible to everyone on the team."
             disabled={disabled}
             error={error ? "Release notes cannot be empty." : false}
@@ -89,8 +91,9 @@ export default function TextareaDemo({ derived }: DemoProps) {
         note="More content than rows allows, at a constrained width."
         title="Overflow"
       >
-        <div className="max-w-xs rounded-lg bg-background p-3">
+        <div className="max-w-xs rounded-lg border border-hairline bg-background p-3">
           <Textarea
+            className="resize-none"
             defaultValue={`${LONG_PARAGRAPH}\n\n${LONG_PARAGRAPH}`}
             id="demo-notes-overflow"
             label="Build log excerpt"
@@ -107,17 +110,26 @@ export default function TextareaDemo({ derived }: DemoProps) {
         <Row align="start">
           <Specimen label="empty">
             <div className="w-56">
-              <Textarea placeholder="Add a note…" rows={3} />
+              <Textarea className="resize-none" placeholder="Add a note…" rows={3} />
             </div>
           </Specimen>
           <Specimen label="filled">
             <div className="w-56">
-              <Textarea defaultValue="Rolled back to the previous build." rows={3} />
+              <Textarea
+                className="resize-none"
+                defaultValue="Rolled back to the previous build."
+                rows={3}
+              />
             </div>
           </Specimen>
           <Specimen label="readOnly">
             <div className="w-56">
-              <Textarea defaultValue="Rolled back to the previous build." readOnly rows={3} />
+              <Textarea
+                className="resize-none"
+                defaultValue="Rolled back to the previous build."
+                readOnly
+                rows={3}
+              />
             </div>
           </Specimen>
         </Row>
@@ -136,7 +148,7 @@ export default function TextareaDemo({ derived }: DemoProps) {
           ]}
         >
           <div className="flex max-w-lg flex-col gap-3">
-            <Textarea id="demo-notes-kb" label="Comment" rows={3} />
+            <Textarea className="resize-none" id="demo-notes-kb" label="Comment" rows={3} />
             <div className="text-muted-foreground text-xs">Next focusable element</div>
           </div>
         </KeyboardPath>

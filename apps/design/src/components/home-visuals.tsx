@@ -45,6 +45,7 @@ import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
 import { type Mode, PaletteDots } from "@/components/language-gallery";
 import { useDesignLocale } from "@/components/locale-provider";
+import { translateLanguageTagline } from "@/lib/i18n-labels";
 import { useMounted } from "@/lib/use-mounted";
 import { useSlidingIndicator } from "@/lib/use-sliding-indicator";
 
@@ -507,16 +508,18 @@ export function ProductScene({ className }: { className?: string }) {
           <h2 className="m-0 font-heading text-foreground text-xl tracking-heading">
             {isZh ? activeItem.zh : activeItem.en}
           </h2>
-          <Tabs
-            aria-label={t("Product view", "产品工作台视图")}
-            selected={view}
-            setSelected={(value) => setView(value as View)}
-            size="sm"
-            tabs={RAIL.map((item) => ({
-              title: isZh ? item.zh : item.en,
-              value: item.id,
-            }))}
-          />
+          <div className="md:hidden">
+            <Tabs
+              aria-label={t("Product view", "产品工作台视图")}
+              selected={view}
+              setSelected={(value) => setView(value as View)}
+              size="sm"
+              tabs={RAIL.map((item) => ({
+                title: isZh ? item.zh : item.en,
+                value: item.id,
+              }))}
+            />
+          </div>
         </div>
         {view === "overview" ? <OverviewPanel onJump={setView} /> : null}
         {view === "deployments" ? <DeploymentsPanel /> : null}
@@ -535,10 +538,13 @@ export function ProductScene({ className }: { className?: string }) {
 export function LanguageStrip() {
   const { active, select } = useDesignLanguage();
   const { resolvedTheme } = useTheme();
-  const { t } = useDesignLocale();
+  const { isZh, t } = useDesignLocale();
   const mounted = useMounted();
   const mode: Mode = mounted && resolvedTheme === "dark" ? "dark" : "light";
   const current = LANGUAGES.find((language) => language.id === active) ?? LANGUAGES[0];
+  const localizedTagline = current
+    ? translateLanguageTagline(current.id, current.tagline, isZh)
+    : null;
   const stripRef = React.useRef<HTMLFieldSetElement | null>(null);
   const indicator = useSlidingIndicator(stripRef, 'button[aria-pressed="true"]', [active]);
 
@@ -547,7 +553,7 @@ export function LanguageStrip() {
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <p className="m-0 text-muted-foreground text-sm">
           <span className="font-medium text-foreground">{current?.name}</span>
-          {current?.tagline ? <span> — {current.tagline}</span> : null}
+          {localizedTagline ? <span> — {localizedTagline}</span> : null}
         </p>
         <p className="m-0 hidden items-center gap-1.5 text-muted-foreground text-sm sm:flex">
           {t(

@@ -3,6 +3,7 @@ import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
 import type { CommandEntry } from "@/components/command-palette";
 import type { NavSection } from "@/components/site-nav";
 import { componentsInGroup, GROUPS } from "@/lib/components/registry";
+import { translateNavGroup, translateNavItemLabel, translateSectionLabel } from "@/lib/i18n-labels";
 import { NAV_GROUPS, type NavGroupId } from "@/lib/nav-groups";
 import { PATTERNS } from "@/lib/pattern-data";
 import { showcaseDemos } from "@/lib/showcase";
@@ -209,13 +210,19 @@ export function commandEntries(): CommandEntry[] {
   for (const section of navSections()) {
     if (section.group === "map") continue;
     const groupLabel = labels.get(section.group) ?? section.label;
+    const groupLabelZh = translateNavGroup(section.group, groupLabel, true);
+    const sectionLabelZh = translateSectionLabel(section.label, true);
     for (const item of section.items) {
       if (seen.has(item.href)) continue;
       seen.add(item.href);
+      const labelZh = translateNavItemLabel(item.label, true);
       fromNav.push({
         href: item.href,
         label: item.label,
+        ...(labelZh !== item.label ? { labelZh } : {}),
         group: section.label === groupLabel ? groupLabel : `${groupLabel} · ${section.label}`,
+        groupZh:
+          section.label === groupLabel ? groupLabelZh : `${groupLabelZh} · ${sectionLabelZh}`,
         ...(item.keywords ? { keywords: item.keywords } : {}),
         ...(item.kind ? { external: true } : {}),
       });
@@ -223,9 +230,10 @@ export function commandEntries(): CommandEntry[] {
   }
 
   const fromShowcase = showcaseDemos().map((demo) => ({
-    href: "/showcase",
+    href: demo.href,
     label: demo.label,
     group: "Develop · Showcase",
+    groupZh: "开发 · 组件展厅",
     demo: true,
   }));
 

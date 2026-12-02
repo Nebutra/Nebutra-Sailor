@@ -2,6 +2,7 @@
 
 import { CopyButton } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
+import { useDesignLocale } from "@/components/locale-provider";
 
 /**
  * A shell command on one row with its copy button.
@@ -11,6 +12,7 @@ import { cn } from "@nebutra/ui/utils";
  * decoration and is left out of the selection and the copy.
  */
 export function CommandLine({ command, className }: { command: string; className?: string }) {
+  const { t } = useDesignLocale();
   return (
     <div
       className={cn(
@@ -27,8 +29,8 @@ export function CommandLine({ command, className }: { command: string; className
       <CopyButton
         showToast={false}
         size="icon"
-        successMessage="Command copied"
-        tooltipText="Copy command"
+        successMessage={t("Command copied", "已复制命令")}
+        tooltipText={t("Copy command", "复制命令")}
         value={command}
       />
     </div>

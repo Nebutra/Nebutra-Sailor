@@ -29,7 +29,7 @@ function ElevationCard({ step }: { step: ElevationStep }) {
   return (
     <div className="min-w-0">
       <div
-        className="flex h-28 flex-col justify-between rounded-panel border border-border/50 bg-card p-3.5"
+        className="flex h-28 flex-col justify-between rounded-panel border border-hairline bg-card p-3.5"
         style={{ boxShadow: step.token.resolved }}
       >
         <span className="text-2xs text-muted-foreground">
@@ -100,19 +100,19 @@ export default function ElevationTokensPage() {
               <thead>
                 <tr>
                   <th
-                    className="border-border border-b pb-2.5 ps-0 font-medium text-muted-foreground text-xs"
+                    className="border-hairline border-b pb-2.5 ps-0 font-medium text-muted-foreground text-xs"
                     scope="col"
                   >
                     <LocaleText en="Token" zh="令牌" />
                   </th>
                   <th
-                    className="border-border border-b pb-2.5 ps-3 font-medium text-muted-foreground text-xs"
+                    className="border-hairline border-b pb-2.5 ps-3 font-medium text-muted-foreground text-xs"
                     scope="col"
                   >
                     <LocaleText en="Light (:root)" zh="亮色 (:root)" />
                   </th>
                   <th
-                    className="border-border border-b pb-2.5 ps-3 font-medium text-muted-foreground text-xs"
+                    className="border-hairline border-b pb-2.5 ps-3 font-medium text-muted-foreground text-xs"
                     scope="col"
                   >
                     <LocaleText en="Dark (.dark)" zh="暗色 (.dark)" />
@@ -121,7 +121,7 @@ export default function ElevationTokensPage() {
               </thead>
               <tbody>
                 {light.map((step) => (
-                  <tr className="border-border border-b last:border-b-0" key={step.token.cssVar}>
+                  <tr className="border-hairline border-b last:border-b-0" key={step.token.cssVar}>
                     <td className="py-3 ps-0 align-top">
                       <CopyTokenPill value={step.use.utility ?? `var(--${step.token.cssVar})`} />
                       <div className="mt-1.5">

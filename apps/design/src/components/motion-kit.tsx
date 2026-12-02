@@ -1,23 +1,15 @@
 "use client";
 
 /**
- * Shared plumbing for every motion demo on the site.
- *
- * Three things recur: a user preference that must be honoured (reduced motion),
- * a control every demo wants (0.25x playback, replay), and a trigger that fires
- * a demo once when it is actually on screen rather than while it is below the
- * fold. They live here so each demo is only its own choreography.
- *
- * A note on playing "full motion" for someone who asked for less. The global
- * reduced-motion rule in the token stylesheet strips transform transitions from
- * everything. These demos exist to show that motion, so their transitions are
- * set inline (which outranks the rule) and, under the OS preference, they do not
- * start by themselves: the reader presses Replay, which is consent to see it.
+ * Shared plumbing for every motion demo on the site: OS reduced-motion preference,
+ * 1x / 0.25x playback speed control, replay trigger, and viewport intersection gate.
  */
 
 import { RefreshClockwise } from "@nebutra/icons";
 import { Button, ToggleGroup, ToggleGroupItem } from "@nebutra/ui/primitives";
+import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
+import { useDesignLocale } from "@/components/locale-provider";
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -49,7 +41,7 @@ export function slowStyle(speed: Speed): React.CSSProperties {
 
 /**
  * The one selected value of a `type="single"` ToggleGroup, or `undefined` when
- * the group was deselected. The group types its value as `string | string[]`.
+ * the group was deselected.
  */
 export function pickOne(value: string | readonly string[]): string | undefined {
   const one = typeof value === "string" ? value : value[0];
@@ -80,14 +72,6 @@ export function useSeen<T extends Element>(): [React.RefObject<T | null>, boolea
 
 /**
  * True from two frames after the current `nonce` was set, false before it.
- * `enabled` gates playback.
- *
- * The value is tied to the nonce it was armed for, so the moment `nonce`
- * changes it reads false *in the same render*. Pair it with `key={nonce}` on the
- * subject: the subject then remounts at its rest pose with no transition to run,
- * and two frames later `on` flips and the full transition plays from rest. A
- * plain false -> true flip would instead first transition back toward rest and
- * be cut short, so a replay would barely move.
  */
 export function usePlayback(nonce: number, enabled: boolean): boolean {
   const [armed, setArmed] = React.useState(-1);
@@ -112,9 +96,10 @@ export function SpeedToggle({
   speed: Speed;
   onSpeedChange: (speed: Speed) => void;
 }) {
+  const { t } = useDesignLocale();
   return (
     <ToggleGroup
-      aria-label="Playback speed"
+      aria-label={t("Playback speed", "播放倍速")}
       onValueChange={(value) => {
         const next = SPEEDS.find((s) => String(s) === value);
         if (next) onSpeedChange(next);
@@ -124,7 +109,11 @@ export function SpeedToggle({
       value={String(speed)}
     >
       {SPEEDS.map((s) => (
-        <ToggleGroupItem key={s} value={String(s)}>
+        <ToggleGroupItem
+          className="shrink-0 whitespace-nowrap tabular-nums"
+          key={s}
+          value={String(s)}
+        >
           {s === 1 ? "1×" : `${s}×`}
         </ToggleGroupItem>
       ))}
@@ -132,17 +121,18 @@ export function SpeedToggle({
   );
 }
 
-export function ReplayButton({
-  onClick,
-  label = "Replay",
-}: {
-  onClick: () => void;
-  label?: string;
-}) {
+export function ReplayButton({ onClick, label }: { onClick: () => void; label?: string }) {
+  const { t } = useDesignLocale();
   return (
-    <Button onClick={onClick} size="sm" type="button" variant="outline">
+    <Button
+      className="shrink-0 whitespace-nowrap"
+      onClick={onClick}
+      size="sm"
+      type="button"
+      variant="outline"
+    >
       <RefreshClockwise aria-hidden className="size-3.5" />
-      {label}
+      {label ?? t("Replay", "重播")}
     </Button>
   );
 }
@@ -170,12 +160,15 @@ export function MotionControls({
 
 /** Shown instead of autoplay when the OS asks for reduced motion. */
 export function ReducedMotionNotice() {
+  const { t } = useDesignLocale();
   const reduced = usePrefersReducedMotion();
   if (!reduced) return null;
   return (
-    <p className="m-0 rounded-[var(--radius-md)] bg-muted px-3 py-2 text-muted-foreground text-xs">
-      Your system asks for reduced motion, so demos do not start by themselves. Press Replay to
-      preview the full motion on purpose.
+    <p className="m-0 rounded-[var(--radius-md)] border border-hairline bg-muted/40 px-3 py-2 text-muted-foreground text-xs">
+      {t(
+        "Your system prefers reduced motion, so demos pause autoplay. Press Replay to preview full motion.",
+        "系统已启用「减弱动态效果」，演示默认暂停自动播放；点击「重播」可手动预览完整动效。",
+      )}
     </p>
   );
 }
@@ -190,11 +183,14 @@ export function Stage({
   children: React.ReactNode;
   className?: string;
 }) {
+  const { isZh } = useDesignLocale();
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <span className="text-2xs text-muted-foreground uppercase tracking-label">{label}</span>
+      <span className={cn("text-2xs text-muted-foreground", !isZh && "uppercase tracking-label")}>
+        {label}
+      </span>
       <div
-        className={`relative flex min-h-24 items-center justify-center overflow-hidden rounded-[var(--radius-lg)] bg-muted/50 p-4 ${className}`}
+        className={`relative flex min-h-24 items-center justify-center overflow-hidden rounded-[var(--radius-lg)] border border-hairline bg-muted/30 p-4 ${className}`}
       >
         {children}
       </div>

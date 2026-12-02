@@ -82,17 +82,15 @@ export default async function PatternPage({ params }: { params: Promise<{ slug: 
         <div className="grid gap-4 md:grid-cols-2">
           {pattern.rows.map((row) => (
             <div
-              className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-card p-5"
+              className="flex flex-col justify-between gap-4 rounded-lg border border-hairline bg-card p-5"
               key={row.subject}
             >
-              <div>
-                <h3 className="m-0 font-mono text-base text-foreground">
-                  {row.subjectZh ? <LocaleText en={row.subject} zh={row.subjectZh} /> : row.subject}
-                </h3>
-              </div>
+              <h3 className="m-0 font-mono text-base text-foreground">
+                {row.subjectZh ? <LocaleText en={row.subject} zh={row.subjectZh} /> : row.subject}
+              </h3>
 
-              <div className="flex flex-col gap-3">
-                <div className="rounded-md border border-border/70 bg-background p-3">
+              <div className="flex flex-col gap-3 border-hairline border-t pt-3.5">
+                <div>
                   <span className="inline-flex items-center gap-1.5 font-medium text-2xs text-success-strong uppercase tracking-wider">
                     <span className="size-1.5 rounded-full bg-success" />
                     <LocaleText en="Use when" zh="适用场景" />
@@ -103,7 +101,7 @@ export default async function PatternPage({ params }: { params: Promise<{ slug: 
                 </div>
 
                 {row.not ? (
-                  <div className="rounded-md border border-border/60 bg-muted/40 p-3">
+                  <div className="border-hairline border-t pt-3">
                     <span className="inline-flex items-center gap-1.5 font-medium text-2xs text-muted-foreground uppercase tracking-wider">
                       <span className="size-1.5 rounded-full bg-muted-foreground/60" />
                       <LocaleText en="Avoid when" zh="规避误用" />
@@ -148,14 +146,15 @@ export default async function PatternPage({ params }: { params: Promise<{ slug: 
                 <li key={entry.name}>
                   {href ? (
                     <Link
-                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 font-mono text-foreground text-xs no-underline transition-colors duration-micro hover:border-input hover:bg-muted"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-card px-3 py-1.5 font-mono text-foreground text-xs no-underline transition-colors duration-micro hover:border-input hover:bg-muted"
                       href={href}
+                      prefetch={false}
                     >
                       {entry.name}
                       <ArrowUpRight aria-hidden className="size-3 text-muted-foreground" />
                     </Link>
                   ) : (
-                    <span className="inline-flex items-center rounded-md border border-border/70 bg-muted/50 px-3 py-1.5">
+                    <span className="inline-flex items-center rounded-md border border-hairline bg-muted/50 px-3 py-1.5">
                       <Mono>{entry.name}</Mono>
                     </span>
                   )}

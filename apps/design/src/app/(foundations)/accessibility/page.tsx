@@ -62,7 +62,7 @@ export default function AccessibilityPage() {
         title="Contrast scorecard"
         titleZh="双模式对比度实测"
       >
-        <dl className="m-0 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
+        <dl className="m-0 grid gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-4">
           {[
             {
               keyEn: "Color tokens",
@@ -135,7 +135,7 @@ export default function AccessibilityPage() {
       >
         <div className="grid gap-4 lg:grid-cols-3">
           {/* Card 1: Focus ring */}
-          <div className="flex flex-col justify-between gap-5 rounded-lg border border-border bg-card p-5">
+          <div className="flex flex-col justify-between gap-5 rounded-lg border border-hairline bg-card p-5">
             <div className="flex flex-col gap-2">
               <h3 className="m-0 font-sans text-base text-foreground">
                 <LocaleText en="Optical :focus-visible halo" zh="双层光学键盘焦点环" />
@@ -147,7 +147,7 @@ export default function AccessibilityPage() {
                 />
               </p>
             </div>
-            <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background p-3">
+            <div className="flex items-center justify-between gap-2 rounded-md bg-muted/40 p-3">
               <Mono>--shadow-focus</Mono>
               <Button size="sm" variant="outline">
                 <LocaleText en="Tab to focus" zh="按 Tab 体验" />
@@ -156,7 +156,7 @@ export default function AccessibilityPage() {
           </div>
 
           {/* Card 2: Form semantics */}
-          <div className="flex flex-col justify-between gap-5 rounded-lg border border-border bg-card p-5">
+          <div className="flex flex-col justify-between gap-5 rounded-lg border border-hairline bg-card p-5">
             <div className="flex flex-col gap-2">
               <h3 className="m-0 font-sans text-base text-foreground">
                 <LocaleText en="Associated form controls" zh="完整语义关联的表单原语" />
@@ -168,13 +168,13 @@ export default function AccessibilityPage() {
                 />
               </p>
             </div>
-            <div className="rounded-md border border-border bg-background p-3">
+            <div className="rounded-md bg-muted/40 p-3">
               <Input aria-label="Accessible workspace slug" defaultValue="nebutra-prod" size="sm" />
             </div>
           </div>
 
           {/* Card 3: Multi-modal status */}
-          <div className="flex flex-col justify-between gap-5 rounded-lg border border-border bg-card p-5">
+          <div className="flex flex-col justify-between gap-5 rounded-lg border border-hairline bg-card p-5">
             <div className="flex flex-col gap-2">
               <h3 className="m-0 font-sans text-base text-foreground">
                 <LocaleText en="Color is never the sole signal" zh="绝不只靠颜色传达状态" />
@@ -186,7 +186,7 @@ export default function AccessibilityPage() {
                 />
               </p>
             </div>
-            <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background p-3">
+            <div className="flex items-center justify-between gap-2 rounded-md bg-muted/40 p-3">
               <StatusDot label state="READY" />
               <Badge size="sm" variant="green-subtle">
                 <LocaleText en="Healthy · 99.99%" zh="运行正常 · 99.99%" />

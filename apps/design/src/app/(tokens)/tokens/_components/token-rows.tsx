@@ -59,8 +59,8 @@ export function Swatch({
           tabIndex={0}
           className={
             hex === null
-              ? `${dimension} shrink-0 rounded-md border border-border bg-muted`
-              : `${dimension} shrink-0 rounded-md border border-border/60 shadow-ambient-sm`
+              ? `${dimension} shrink-0 rounded-md border border-hairline bg-muted`
+              : `${dimension} shrink-0 rounded-md border border-hairline shadow-ambient-sm`
           }
           style={hex === null ? undefined : { backgroundColor: hex }}
         />
@@ -212,11 +212,6 @@ export function ColorRow({ entry, index }: { entry: MeasuredColor; index: number
       </Td>
     </Tr>
   );
-}
-
-/** Kept as a clean no-op export so any legacy call site compiles without noise. */
-export function DescriptionRow(_props: { entry: MeasuredColor; index: number }) {
-  return null;
 }
 
 export function SimpleRow({ item, index }: { item: SimpleToken; index: number }) {

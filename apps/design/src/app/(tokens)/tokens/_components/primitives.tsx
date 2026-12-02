@@ -6,6 +6,7 @@
  * that product screens consume.
  */
 
+import { Tooltip, TooltipContent, TooltipTrigger } from "@nebutra/ui/primitives";
 import type { ReactNode } from "react";
 import { LocaleText } from "@/components/locale-provider";
 
@@ -63,7 +64,7 @@ export function Section({
 }) {
   const id = sectionId(title);
   return (
-    <section className={`${BAND} scroll-mt-20 border-border border-t py-11`} id={id}>
+    <section className={`${BAND} scroll-mt-20 border-hairline border-t py-11`} id={id}>
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h2
           className="m-0 text-2xl text-foreground leading-heading tracking-heading"
@@ -96,7 +97,7 @@ export function Panel({
 }) {
   const background = tone === "card" ? "bg-card" : "bg-background";
   return (
-    <div className={`rounded-lg border border-border ${background} p-6 ${className}`}>
+    <div className={`rounded-lg border border-hairline ${background} p-6 ${className}`}>
       {children}
     </div>
   );
@@ -140,13 +141,19 @@ export function Chip({
   children: ReactNode;
   title?: string;
 }) {
-  return (
+  const pill = (
     <span
-      title={title}
       className={`inline-flex items-center gap-1 whitespace-nowrap rounded-sm px-1.5 py-0.5 font-medium font-mono text-2xs tabular-nums ${CHIP_TONE[tone]}`}
     >
       {children}
     </span>
+  );
+  if (!title) return pill;
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{pill}</TooltipTrigger>
+      <TooltipContent className="text-xs">{title}</TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -162,7 +169,7 @@ export function Th({ children, className = "" }: { children: ReactNode; classNam
   return (
     <th
       scope="col"
-      className={`border-border border-b py-2.5 ps-3 font-medium text-muted-foreground text-xs first:ps-0 ${className}`}
+      className={`border-hairline border-b py-2.5 ps-3 font-medium text-muted-foreground text-xs first:ps-0 ${className}`}
     >
       {children}
     </th>
@@ -186,7 +193,7 @@ export function Td({
 }
 
 export function Tr({ children, index: _index }: { children: ReactNode; index: number }) {
-  return <tr className="border-border border-b last:border-b-0">{children}</tr>;
+  return <tr className="border-hairline border-b last:border-b-0">{children}</tr>;
 }
 
 export function ModeFrame({
@@ -200,7 +207,7 @@ export function ModeFrame({
 }) {
   return (
     <div
-      className={`${mode === "dark" ? "dark" : ""} rounded-lg border border-border bg-card p-5 text-foreground sm:p-6 ${className}`}
+      className={`${mode === "dark" ? "dark" : ""} rounded-lg border border-hairline bg-card p-5 text-foreground sm:p-6 ${className}`}
     >
       <p className="m-0 mb-4 flex items-baseline gap-2 text-sm">
         <span className="font-medium text-foreground">
@@ -230,7 +237,7 @@ export function BothModes({ render }: { render: (mode: "light" | "dark") => Reac
 
 export function Note({ children }: { children: ReactNode }) {
   return (
-    <p className="m-0 max-w-2xl rounded-lg border border-border bg-card px-4 py-3 text-neutral-11 text-sm leading-relaxed">
+    <p className="m-0 max-w-2xl rounded-lg border border-hairline bg-card px-4 py-3 text-neutral-11 text-sm leading-relaxed">
       {children}
     </p>
   );

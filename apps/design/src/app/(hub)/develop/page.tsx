@@ -1,26 +1,36 @@
-// @brand-exempt: design-system documentation copy; it names the product in prose and carries no brand colour or domain literal.
+// @brand-exempt: design-system documentation copy; product name flows through SITE_NAME.
 import { CATALOG, CATALOG_CATEGORIES, type CatalogCategory } from "@nebutra/ui/catalog";
 import { Badge, Button } from "@nebutra/ui/primitives";
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { CodeSample } from "@/components/code-sample";
 import { CommandLine } from "@/components/command-line";
 import { LocaleText } from "@/components/locale-provider";
 import { COMPONENTS } from "@/lib/components/registry";
 import { SITE_NAME, STUDIO_URL } from "@/lib/site";
 import { workspacePackage } from "@/lib/site-stats";
-import {
-  PageHeader,
-  Section,
-  Table,
-  Td,
-  Th,
-  Tr,
-} from "../../(tokens)/tokens/_components/primitives";
+import { BAND, PageHeader } from "../../(tokens)/tokens/_components/primitives";
 
 export const metadata: Metadata = {
   title: "Develop",
   description: `Install ${SITE_NAME}, import primitives, and build with Core, Patterns, and Expressive layers.`,
+};
+
+const CATEGORY_TITLE_ZH: Record<CatalogCategory, string> = {
+  actions: "操作控件",
+  forms: "表单输入",
+  overlays: "浮层与弹窗",
+  navigation: "导航引导",
+  "data-display": "数据展示",
+  feedback: "状态反馈",
+  layout: "页面布局",
+  charts: "图表与地图",
+  ai: "AI 交互",
+  marketing: "营销组件",
+  media: "媒体展示",
+  effects: "背景与视觉特效",
+  "text-motion": "文字与微动效",
 };
 
 const LAYERS: ReadonlyArray<{
@@ -72,15 +82,16 @@ const LAYERS: ReadonlyArray<{
 function layerRows() {
   return LAYERS.map((layer) => {
     const entries = CATALOG.filter((entry) => layer.categories.includes(entry.category));
-    const titles = CATALOG_CATEGORIES.filter((category) =>
+    const matchedCategories = CATALOG_CATEGORIES.filter((category) =>
       layer.categories.includes(category.id),
-    ).map((category) => category.title);
+    );
     return {
       ...layer,
       count: entries.length,
       stable: entries.filter((entry) => entry.status === "stable").length,
       imports: [...new Set(entries.map((entry) => entry.import))],
-      titles,
+      titlesEn: matchedCategories.map((category) => category.title),
+      titlesZh: matchedCategories.map((category) => CATEGORY_TITLE_ZH[category.id]),
     };
   });
 }
@@ -129,6 +140,62 @@ export function Release() {
   );
 }`;
 
+function HubSection({
+  id,
+  title,
+  titleZh,
+  note,
+  children,
+}: {
+  id: string;
+  title: string;
+  titleZh: string;
+  note?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className={`${BAND} scroll-mt-20 border-hairline border-t py-11`} id={id}>
+      <h2
+        className="m-0 text-2xl text-foreground leading-heading tracking-heading"
+        id={`${id}-heading`}
+      >
+        <LocaleText en={title} zh={titleZh} />
+      </h2>
+      {note ? (
+        <div className="mt-2.5 mb-7 max-w-2xl space-y-2 text-neutral-11 text-sm leading-relaxed sm:text-base [&_p]:m-0">
+          {note}
+        </div>
+      ) : (
+        <div className="mb-7" />
+      )}
+      {children}
+    </section>
+  );
+}
+
+function HairlineTable({ children }: { children: ReactNode }) {
+  return (
+    <div className="-mx-2 overflow-x-auto px-2">
+      <table className="w-full min-w-[38rem] border-collapse text-start text-ui">{children}</table>
+    </div>
+  );
+}
+
+function HairlineTh({ children }: { children: ReactNode }) {
+  return (
+    <th
+      className="border-hairline border-b py-2.5 ps-3 font-medium text-muted-foreground text-xs first:ps-0"
+      scope="col"
+    >
+      {children}
+    </th>
+  );
+}
+
+function HairlineTd({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <td className={`py-3 ps-3 align-middle first:ps-0 ${className}`}>{children}</td>;
+}
+
 export default function DevelopPage() {
   const layers = layerRows();
   const packages = PACKAGES.map((entry) => ({ ...entry, ...workspacePackage(entry.dir) }));
@@ -144,7 +211,8 @@ export default function DevelopPage() {
         </p>
       </PageHeader>
 
-      <Section
+      <HubSection
+        id="install"
         note={
           <p>
             <LocaleText
@@ -171,9 +239,10 @@ export default function DevelopPage() {
           <CommandLine command="pnpm add @nebutra/ui" />
           <CodeSample caption="app/globals.css" code={'@import "@nebutra/ui/styles.css";'} />
         </div>
-      </Section>
+      </HubSection>
 
-      <Section
+      <HubSection
+        id="use-a-component"
         note={
           <p>
             <LocaleText
@@ -198,19 +267,24 @@ export default function DevelopPage() {
       >
         <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
           <CodeSample caption="release.tsx" code={USAGE} />
-          <div className="flex min-h-32 flex-col items-start justify-center gap-3 rounded-lg border border-border bg-card p-6">
+          <div className="bg-dot-matrix flex min-h-32 flex-col items-start justify-center gap-3 rounded-lg border border-hairline bg-card p-6">
             <p className="m-0 text-muted-foreground text-xs">
               <LocaleText en="Live preview" zh="实时渲染结果" />
             </p>
             <div className="flex items-center gap-2">
-              <Button>Deploy</Button>
-              <Badge variant="secondary">Ready</Badge>
+              <Button>
+                <LocaleText en="Deploy" zh="发布部署" />
+              </Button>
+              <Badge variant="secondary">
+                <LocaleText en="Ready" zh="就绪" />
+              </Badge>
             </div>
           </div>
         </div>
-      </Section>
+      </HubSection>
 
-      <Section
+      <HubSection
+        id="scaffold"
         note={
           <p>
             <LocaleText
@@ -219,7 +293,7 @@ export default function DevelopPage() {
                   Scaffold a fresh workspace pre-configured with any design language or a custom
                   preset exported from{" "}
                   <a
-                    className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+                    className="text-foreground underline decoration-hairline underline-offset-4 hover:decoration-foreground"
                     href={STUDIO_URL}
                     rel="noreferrer"
                     target="_blank"
@@ -233,7 +307,7 @@ export default function DevelopPage() {
                 <>
                   使用脚手架直接初始化内置指定设计语言的新工程，或传入从{" "}
                   <a
-                    className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+                    className="text-foreground underline decoration-hairline underline-offset-4 hover:decoration-foreground"
                     href={STUDIO_URL}
                     rel="noreferrer"
                     target="_blank"
@@ -252,9 +326,10 @@ export default function DevelopPage() {
         <div className="max-w-2xl">
           <CommandLine command="npx create-sailor@latest my-app --preset linear" />
         </div>
-      </Section>
+      </HubSection>
 
-      <Section
+      <HubSection
+        id="architecture-tiers"
         note={
           <p>
             <LocaleText
@@ -266,95 +341,97 @@ export default function DevelopPage() {
         title="Architecture tiers"
         titleZh="三层组件分工"
       >
-        <Table>
+        <HairlineTable>
           <thead>
             <tr>
-              <Th>
+              <HairlineTh>
                 <LocaleText en="Tier" zh="层级" />
-              </Th>
-              <Th>
+              </HairlineTh>
+              <HairlineTh>
                 <LocaleText en="Entrypoint" zh="导入入口" />
-              </Th>
-              <Th>
+              </HairlineTh>
+              <HairlineTh>
                 <LocaleText en="Count" zh="数量" />
-              </Th>
-              <Th>
+              </HairlineTh>
+              <HairlineTh>
                 <LocaleText en="Use when" zh="适用场景" />
-              </Th>
-              <Th>
+              </HairlineTh>
+              <HairlineTh>
                 <LocaleText en="Avoid when" zh="规避场景" />
-              </Th>
+              </HairlineTh>
             </tr>
           </thead>
           <tbody>
-            {layers.map((layer, index) => (
-              <Tr index={index} key={layer.name}>
-                <Td className="align-top">
+            {layers.map((layer) => (
+              <tr className="border-hairline border-b last:border-b-0" key={layer.name}>
+                <HairlineTd className="align-top">
                   <span className="font-medium text-foreground">
                     <LocaleText en={layer.name} zh={layer.nameZh} />
                   </span>
                   <span className="mt-1 block text-muted-foreground text-xs">
-                    {layer.titles.join(", ")}
+                    <LocaleText en={layer.titlesEn.join(", ")} zh={layer.titlesZh.join("、")} />
                   </span>
-                </Td>
-                <Td className="align-top">
+                </HairlineTd>
+                <HairlineTd className="align-top">
                   {layer.imports.map((path) => (
                     <code className="block font-mono text-ui" key={path}>
                       {path}
                     </code>
                   ))}
-                </Td>
-                <Td className="align-top tabular-nums">
+                </HairlineTd>
+                <HairlineTd className="align-top tabular-nums">
                   {layer.count}
                   <span className="block text-muted-foreground text-xs">
                     {layer.stable} <LocaleText en="stable" zh="稳定" />
                   </span>
-                </Td>
-                <Td className="align-top text-neutral-11">
+                </HairlineTd>
+                <HairlineTd className="align-top text-neutral-11">
                   <LocaleText en={layer.useEn} zh={layer.useZh} />
-                </Td>
-                <Td className="align-top text-neutral-11">
+                </HairlineTd>
+                <HairlineTd className="align-top text-neutral-11">
                   <LocaleText en={layer.avoidEn} zh={layer.avoidZh} />
-                </Td>
-              </Tr>
+                </HairlineTd>
+              </tr>
             ))}
           </tbody>
-        </Table>
-      </Section>
+        </HairlineTable>
+      </HubSection>
 
-      <Section title="Packages" titleZh="核心源码包">
-        <Table>
+      <HubSection id="packages" title="Packages" titleZh="核心源码包">
+        <HairlineTable>
           <thead>
             <tr>
-              <Th>
+              <HairlineTh>
                 <LocaleText en="Package" zh="包名" />
-              </Th>
-              <Th>
+              </HairlineTh>
+              <HairlineTh>
                 <LocaleText en="Version" zh="版本" />
-              </Th>
-              <Th>
+              </HairlineTh>
+              <HairlineTh>
                 <LocaleText en="Responsibility" zh="职责定位" />
-              </Th>
+              </HairlineTh>
             </tr>
           </thead>
           <tbody>
-            {packages.map((entry, index) => (
-              <Tr index={index} key={entry.name}>
-                <Td>
+            {packages.map((entry) => (
+              <tr className="border-hairline border-b last:border-b-0" key={entry.name}>
+                <HairlineTd>
                   <code className="font-mono text-foreground text-ui">{entry.name}</code>
-                </Td>
-                <Td className="text-muted-foreground tabular-nums">{entry.version}</Td>
-                <Td className="text-neutral-11">
+                </HairlineTd>
+                <HairlineTd className="text-muted-foreground tabular-nums">
+                  {entry.version}
+                </HairlineTd>
+                <HairlineTd className="text-neutral-11">
                   <LocaleText en={entry.roleEn} zh={entry.roleZh} />
-                </Td>
-              </Tr>
+                </HairlineTd>
+              </tr>
             ))}
           </tbody>
-        </Table>
-      </Section>
+        </HairlineTable>
+      </HubSection>
 
-      <Section title="Explore next" titleZh="下一步探索">
-        <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
+      <HubSection id="explore-next" title="Explore next" titleZh="下一步探索">
+        <div className="grid gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-3">
           {[
             {
               href: "/components",
@@ -392,7 +469,7 @@ export default function DevelopPage() {
             </Link>
           ))}
         </div>
-      </Section>
+      </HubSection>
     </div>
   );
 }

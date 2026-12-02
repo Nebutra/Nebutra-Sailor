@@ -1,14 +1,13 @@
 "use client";
 
 import { MagnifyingGlass } from "@nebutra/icons";
-import { useTheme } from "@nebutra/tokens";
 import { EmptyState } from "@nebutra/ui/layout";
-import { Button, FilterPills, Input, Toaster } from "@nebutra/ui/primitives";
+import { Button, FilterPills, Input } from "@nebutra/ui/primitives";
 import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useDesignLocale } from "@/components/locale-provider";
 import { type BlockEntry, ShowcaseBlock } from "@/components/showcase-block";
 import { ShowcaseCard } from "@/components/showcase-card";
-import { GraduationRules } from "@/components/showcase-graduation";
+import { CATEGORY_TITLE_ZH, TIER_TITLE_ZH } from "@/components/showcase-status";
 import type { ShowcaseItem } from "@/lib/showcase";
 import {
   type CardItem,
@@ -23,20 +22,20 @@ type Status = ShowcaseStatus | "all";
 
 const STATUS_VALUES: readonly Status[] = ["all", "stable", "experimental", "lab"];
 
-const TIER_TITLES_ZH: Record<ShowcaseTier, string> = {
-  core: "核心原语 Core",
-  patterns: "交互模式 Patterns",
-  blocks: "业务区块 Blocks",
-  expressive: "表现力动效 Expressive",
-  lab: "孵化实验室 Lab",
+const TIER_SECTION_TITLES_ZH: Record<ShowcaseTier, string> = {
+  core: "核心原语 (Core)",
+  patterns: "交互模式 (Patterns)",
+  blocks: "业务区块 (Blocks)",
+  expressive: "表现力层 (Expressive)",
+  lab: "孵化实验室 (Lab)",
 };
 
 const TIER_BLURBS_ZH: Record<ShowcaseTier, string> = {
-  core: "按 1:1 真实尺寸渲染的基础表单、浮层与反馈原语。",
-  patterns: "由核心原语组合而成的多部件复合交互模式。",
-  blocks: "直接取自生产应用的完整界面区块，可按原尺寸检视与复制源码。",
-  expressive: "通过全部五项毕业门禁、允许进入生产界面的表现力组件。",
-  lab: "尚未满足全部毕业门禁的实验性视觉效果，明确隔离标注。",
+  core: "按 1:1 真实尺寸渲染的基础表单、浮层与反馈原语，所有日常界面的静默基石。",
+  patterns: "由核心原语组合而成的多部件复合交互模式与页面骨架。",
+  blocks: "直接取自生产应用的完整界面区块，支持原尺寸交互预览与一键复制源码。",
+  expressive: "通过全部五项性能与无障碍门禁、允许进入生产界面的表现力组件。",
+  lab: "供评估与试用的实验性视觉效果，待补齐门禁指标后晋升表现力层。",
 };
 
 const GRID = "grid grid-flow-dense grid-cols-1 gap-4 @min-[576px]/grid:grid-cols-6";
@@ -75,10 +74,10 @@ export function ShowcaseBrowser({
   blocks: BlockEntry[];
 }) {
   const { isZh, t } = useDesignLocale();
-  const { resolvedTheme } = useTheme();
   const [tier, setTier] = useState<Tier>("all");
   const [status, setStatus] = useState<Status>("all");
   const [query, setQuery] = useState("");
+  const [labExpanded, setLabExpanded] = useState(false);
   const deferredQuery = useDeferredValue(query);
 
   // Read the URL after mount, so the server render and the first client render agree.
@@ -87,6 +86,9 @@ export function ShowcaseBrowser({
     setTier(initial.tier);
     setStatus(initial.status);
     setQuery(initial.query);
+    if (initial.tier === "lab" || initial.status === "lab") {
+      setLabExpanded(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -104,13 +106,18 @@ export function ShowcaseBrowser({
 
   const all = useMemo<(CardItem & { kind: "item" | "block"; index: number })[]>(
     () => [
-      ...items.map((item, index) => ({ ...item, kind: "item" as const, index })),
+      ...items.map((item, index) => ({
+        ...item,
+        category: `${item.category} ${CATEGORY_TITLE_ZH[item.category] ?? ""}`,
+        kind: "item" as const,
+        index,
+      })),
       ...blocks.map((block, index) => ({
         id: block.id,
-        title: block.title,
+        title: `${block.title} ${block.titleZh}`,
         tier: "blocks" as const,
         status: block.status,
-        category: block.product,
+        category: `${block.product} ${block.productZh}`,
         kind: "block" as const,
         index,
       })),
@@ -135,6 +142,26 @@ export function ShowcaseBrowser({
     [visible],
   );
 
+  const handleTierChange = (next: Tier) => {
+    setTier(next);
+    if (next === "lab") {
+      setLabExpanded(true);
+      if (status !== "all" && status !== "lab") setStatus("all");
+    } else if (next !== "all" && status === "lab") {
+      setStatus("all");
+    }
+  };
+
+  const handleStatusChange = (next: Status) => {
+    setStatus(next);
+    if (next === "lab") {
+      setLabExpanded(true);
+      if (tier !== "all" && tier !== "lab") setTier("all");
+    } else if (next !== "all" && tier === "lab") {
+      setTier("all");
+    }
+  };
+
   const tierPills = [
     {
       value: "all",
@@ -143,7 +170,7 @@ export function ShowcaseBrowser({
     },
     ...TIERS.map((tierEntry) => ({
       value: tierEntry.id,
-      label: isZh ? TIER_TITLES_ZH[tierEntry.id] : tierEntry.title,
+      label: isZh ? TIER_TITLE_ZH[tierEntry.id] : tierEntry.title,
       count: countsFor.get(tierEntry.id) ?? 0,
     })),
   ];
@@ -155,35 +182,37 @@ export function ShowcaseBrowser({
     { value: "lab", label: t("Lab", "实验室") },
   ];
 
+  const hasActiveQuery = deferredQuery.trim().length > 0;
+
   return (
     <div className="flex flex-col">
-      <Toaster theme={resolvedTheme === "dark" ? "dark" : "light"} />
-      <div className="sticky top-28 lg:top-16 z-20 -mx-4 flex flex-col gap-3 border-hairline border-b bg-background/95 px-4 py-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12">
-        <div className="max-w-md">
-          <Input
-            aria-label={t("Search the showcase", "搜索展厅组件与区块")}
-            clearable
-            onClear={() => setQuery("")}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t("Search components and blocks…", "搜索组件、模式与业务区块…")}
-            prefix={<MagnifyingGlass aria-hidden="true" />}
-            type="search"
-            value={query}
-          />
-        </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+      <div className="sticky top-28 z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 border-hairline border-t border-b bg-background/95 px-4 py-3 backdrop-blur-sm md:-mx-8 md:px-8 lg:top-16 lg:-mx-12 lg:px-12">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
           <FilterPills
-            onValueChange={(value) => setTier(value as Tier)}
+            onValueChange={(value) => handleTierChange(value as Tier)}
             options={tierPills}
             size="sm"
             value={tier}
           />
           <FilterPills
-            onValueChange={(value) => setStatus(value as Status)}
+            onValueChange={(value) => handleStatusChange(value as Status)}
             options={statusPills}
             size="sm"
             value={status}
             variant="subtle"
+          />
+        </div>
+        <div className="w-full sm:w-60">
+          <Input
+            aria-label={t("Search the showcase", "搜索展厅组件与区块")}
+            clearable
+            onChange={(event) => setQuery(event.target.value)}
+            onClear={() => setQuery("")}
+            placeholder={t("Filter showcase…", "搜索组件、模式与区块…")}
+            prefix={<MagnifyingGlass aria-hidden="true" />}
+            size="sm"
+            type="search"
+            value={query}
           />
         </div>
       </div>
@@ -223,69 +252,77 @@ export function ShowcaseBrowser({
             : [];
         if (!tierItems.length && !tierBlocks.length) return null;
 
+        const isCollapsedLab =
+          tierEntry.id === "lab" &&
+          tier === "all" &&
+          status === "all" &&
+          !hasActiveQuery &&
+          !labExpanded;
+
         return (
           <section
             aria-labelledby={`${tierEntry.id}-title`}
-            className="@container/grid scroll-mt-36 border-hairline border-t py-12 first:border-t-0"
+            className="@container/grid scroll-mt-36 border-hairline border-t py-11 first:border-t-0"
             id={tierEntry.id}
             key={tierEntry.id}
           >
             <h2
-              className="text-2xl text-foreground tracking-heading [font-weight:var(--font-weight-heading,600)]"
+              className="m-0 text-2xl text-foreground tracking-heading [font-weight:var(--font-weight-heading,600)]"
               id={`${tierEntry.id}-title`}
             >
-              {isZh ? TIER_TITLES_ZH[tierEntry.id] : tierEntry.title}
+              {isZh ? TIER_SECTION_TITLES_ZH[tierEntry.id] : tierEntry.title}
               <span className="ms-3 font-normal text-base text-muted-foreground tabular-nums">
                 {tierItems.length + tierBlocks.length}
               </span>
             </h2>
-            <p className="mt-2 mb-8 max-w-2xl text-neutral-11 text-sm leading-relaxed">
+            <p className="mt-2 mb-7 max-w-2xl text-neutral-11 text-sm leading-relaxed">
               {isZh ? TIER_BLURBS_ZH[tierEntry.id] : tierEntry.blurb}
             </p>
 
-            {tierEntry.id === "lab" ? <LabBar /> : null}
+            {isCollapsedLab ? (
+              <div className="bg-dot-matrix flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-lg)] border border-hairline bg-card px-5 py-4">
+                <p className="m-0 text-neutral-11 text-sm">
+                  {t(
+                    `${tierItems.length} incubating visual effects and canvas specimens are grouped here off the default scroll path.`,
+                    `${tierItems.length} 个实验性视觉特效与画布组件已默认收起，避免干扰核心生产原语浏览。`,
+                  )}
+                </p>
+                <Button onClick={() => setLabExpanded(true)} size="sm" variant="outline">
+                  {t(
+                    `Browse ${tierItems.length} Lab specimens`,
+                    `展开全部 ${tierItems.length} 个实验室组件`,
+                  )}
+                </Button>
+              </div>
+            ) : (
+              <>
+                {tierBlocks.length ? (
+                  <ul className={`m-0 list-none p-0 ${GRID}`}>
+                    {tierBlocks.map((block) => (
+                      <ShowcaseBlock block={block} key={block.id} />
+                    ))}
+                  </ul>
+                ) : null}
 
-            {tierBlocks.length ? (
-              <ul className={GRID}>
-                {tierBlocks.map((block) => (
-                  <ShowcaseBlock block={block} key={block.id} />
+                {byCategory(tierItems).map((group) => (
+                  <Fragment key={group.category}>
+                    <h3 className="mt-9 mb-4 text-muted-foreground text-sm first:mt-0">
+                      {isZh
+                        ? (CATEGORY_TITLE_ZH[group.category] ?? group.category)
+                        : group.category}
+                    </h3>
+                    <ul className={`m-0 list-none p-0 ${GRID}`}>
+                      {group.items.map((item) => (
+                        <ShowcaseCard item={item} key={item.id} />
+                      ))}
+                    </ul>
+                  </Fragment>
                 ))}
-              </ul>
-            ) : null}
-
-            {byCategory(tierItems).map((group) => (
-              <Fragment key={group.category}>
-                <h3 className="mt-10 mb-4 text-muted-foreground text-sm first:mt-0">
-                  {group.category}
-                </h3>
-                <ul className={GRID}>
-                  {group.items.map((item) => (
-                    <ShowcaseCard item={item} key={item.id} />
-                  ))}
-                </ul>
-              </Fragment>
-            ))}
+              </>
+            )}
           </section>
         );
       })}
-    </div>
-  );
-}
-
-function LabBar() {
-  const { t } = useDesignLocale();
-  return (
-    <div className="mb-8 flex max-w-2xl flex-col gap-4 rounded-[var(--radius-lg)] border border-hairline bg-muted/20 p-5">
-      <p className="m-0 font-medium text-foreground text-sm">
-        {t("How an effect leaves the Lab", "实验室动效晋升生产标准")}
-      </p>
-      <GraduationRules />
-      <p className="m-0 text-muted-foreground text-xs">
-        {t(
-          "All five must hold. Each card names what it still lacks; its page shows the evidence.",
-          "五项门禁必须全部通过方可晋升核心库；每张卡片均公开标注其当前缺失项。",
-        )}
-      </p>
     </div>
   );
 }

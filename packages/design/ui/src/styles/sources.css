@@ -35,3 +35,29 @@
  * source and absent from the stylesheet.
  */
 @source "../../../../platform/i18n/src/**/*.{ts,tsx,js,jsx}";
+
+/*
+ * Default horizontal rail for direct children placed inside SheetContent or
+ * DrawerContent without an explicit SheetBody / DrawerBody wrapper. Zero
+ * specificity (:where) inside @layer base ensures any explicit padding utility
+ * (p-0, px-4, etc.) on either the surface or child wins cleanly.
+ */
+@layer base {
+  :where([data-slot="sheet-content"]:not(.p-0):not(.px-0))
+    > :where(
+      :not([data-slot="sheet-header"]):not([data-slot="sheet-body"]):not(
+          [data-slot="sheet-footer"]
+        ):not([data-slot="sheet-close"])
+    ) {
+    padding-inline: var(--sheet-padding-x, 1.5rem);
+  }
+
+  :where([data-slot="drawer-content"]:not(.p-0):not(.px-0))
+    > :where(
+      :not([data-slot="drawer-header"]):not([data-slot="drawer-body"]):not(
+          [data-slot="drawer-footer"]
+        ):not([data-vaul-handle])
+    ) {
+    padding-inline: 1.25rem;
+  }
+}

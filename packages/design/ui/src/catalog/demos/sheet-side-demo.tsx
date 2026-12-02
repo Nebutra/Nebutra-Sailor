@@ -4,6 +4,7 @@ import { Menu } from "@nebutra/icons";
 import {
   Button,
   Sheet,
+  SheetBody,
   SheetClose,
   SheetContent,
   SheetHeader,
@@ -26,15 +27,17 @@ export function SheetSideDemo() {
           <SheetHeader>
             <SheetTitle>Acme Inc</SheetTitle>
           </SheetHeader>
-          <nav className="mt-4 flex flex-col gap-1">
-            {LINKS.map((label) => (
-              <SheetClose key={label} asChild>
-                <Button variant="ghost" className="justify-start">
-                  {label}
-                </Button>
-              </SheetClose>
-            ))}
-          </nav>
+          <SheetBody>
+            <nav className="flex flex-col gap-1">
+              {LINKS.map((label) => (
+                <SheetClose key={label} asChild>
+                  <Button variant="ghost" className="justify-start">
+                    {label}
+                  </Button>
+                </SheetClose>
+              ))}
+            </nav>
+          </SheetBody>
         </SheetContent>
       </Sheet>
     </div>

@@ -1,43 +1,41 @@
+// biome-ignore-all lint/a11y/noRedundantRoles: Below md the rows are display-overridden to stack, which drops native table semantics in Safari/VoiceOver; the explicit roles restore them.
+"use client";
+
 /**
  * Keyboard, accessibility and usage guidance.
  *
  * Unlike the API table this is editorial: how a keyboard path behaves is a
  * claim about behaviour, not something a type can say. The content lives in
  * lib/components/guidance.ts and is checked against the live specimen on the
- * same page, which is the reason it sits beside the examples.
+ * same page.
  */
 
-// biome-ignore-all lint/a11y/noRedundantRoles: Below md the rows are display-overridden to stack, which drops native table semantics in Safari/VoiceOver; the explicit roles restore them.
 import { Check, Cross } from "@nebutra/icons";
+import { Kbd } from "@nebutra/ui/primitives";
+import { useDesignLocale } from "@/components/locale-provider";
 import type { Guidance, Rule } from "@/lib/components/guidance";
 
-function Key({ children }: { children: string }) {
-  return (
-    <kbd className="rounded-[var(--radius-sm)] border border-hairline bg-background px-1.5 py-0.5 font-mono text-foreground text-xs">
-      {children}
-    </kbd>
-  );
-}
-
 export function KeyboardTable({ rows }: { rows: NonNullable<Guidance["keyboard"]> }) {
+  const { t } = useDesignLocale();
+
   return (
     <div className="overflow-hidden rounded-lg border border-hairline bg-card shadow-xs">
       <table className="w-full border-collapse text-sm" role="table">
         <thead className="max-md:sr-only" role="rowgroup">
-          <tr className="border-hairline border-b bg-background" role="row">
+          <tr className="border-hairline border-b bg-muted/30" role="row">
             <th
               className="w-[34%] px-4 py-2 text-start font-medium text-muted-foreground text-xs"
               role="columnheader"
               scope="col"
             >
-              Key
+              {t("Key", "按键")}
             </th>
             <th
               className="px-4 py-2 text-start font-medium text-muted-foreground text-xs"
               role="columnheader"
               scope="col"
             >
-              What happens
+              {t("What happens", "交互行为")}
             </th>
           </tr>
         </thead>
@@ -54,10 +52,12 @@ export function KeyboardTable({ rows }: { rows: NonNullable<Guidance["keyboard"]
                     <span className="inline-flex items-center gap-1.5" key={key}>
                       {index > 0 ? (
                         <span aria-hidden className="text-muted-foreground text-xs">
-                          or
+                          {t("or", "或")}
                         </span>
                       ) : null}
-                      <Key>{key}</Key>
+                      <Kbd className="whitespace-nowrap border-hairline bg-background text-foreground">
+                        {key}
+                      </Kbd>
                     </span>
                   ))}
                 </span>
@@ -79,7 +79,7 @@ export function A11yList({ items }: { items: NonNullable<Guidance["a11y"]> }) {
       {items.map((item) => (
         <li className="flex flex-col gap-1" key={item.title}>
           <span className="font-medium text-foreground text-sm">{item.title}</span>
-          <span className="text-neutral-11 text-sm">{item.body}</span>
+          <span className="text-neutral-11 text-sm leading-relaxed">{item.body}</span>
         </li>
       ))}
     </ul>
@@ -96,17 +96,20 @@ export function DoDont({ dos, donts }: { dos: Rule[]; donts: Rule[] }) {
 }
 
 function RuleColumn({ rules, tone }: { rules: Rule[]; tone: "do" | "dont" }) {
+  const { t } = useDesignLocale();
   const isDo = tone === "do";
 
   return (
     <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-hairline bg-card shadow-xs">
-      <div className="flex items-center gap-2 border-hairline border-b bg-background px-4 py-2">
+      <div className="flex items-center gap-2 border-hairline border-b bg-muted/30 px-4 py-2">
         {isDo ? (
           <Check aria-hidden className="size-4 text-success-strong" />
         ) : (
           <Cross aria-hidden className="size-4 text-destructive-strong" />
         )}
-        <h3 className="m-0 text-foreground text-sm">{isDo ? "Do" : "Don't"}</h3>
+        <h4 className="m-0 font-medium text-foreground text-sm">
+          {isDo ? t("Do", "推荐做法") : t("Don't", "避免做法")}
+        </h4>
       </div>
       <ul className="m-0 flex list-none flex-col p-0">
         {rules.map((rule) => (
@@ -115,7 +118,7 @@ function RuleColumn({ rules, tone }: { rules: Rule[]; tone: "do" | "dont" }) {
             key={rule.title}
           >
             <span className="font-medium text-foreground text-sm">{rule.title}</span>
-            <span className="text-neutral-11 text-sm">{rule.body}</span>
+            <span className="text-neutral-11 text-sm leading-relaxed">{rule.body}</span>
             {rule.code ? (
               <pre className="m-0 overflow-x-auto rounded-md border border-hairline bg-background px-3 py-2 font-mono text-foreground text-xs leading-relaxed">
                 <code>{rule.code}</code>

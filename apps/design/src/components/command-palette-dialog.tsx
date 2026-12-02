@@ -20,7 +20,7 @@ export default function CommandPaletteDialog({
   entries: CommandEntry[];
 }) {
   const router = useRouter();
-  const { t } = useDesignLocale();
+  const { isZh, t } = useDesignLocale();
   const [query, setQuery] = React.useState("");
   const [active, setActive] = React.useState(0);
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -111,8 +111,12 @@ export default function CommandPaletteDialog({
                 onMouseEnter={() => setActive(index)}
                 variant="ghost"
               >
-                <span className="text-sm">{entry.label}</span>
-                <span className="shrink-0 text-muted-foreground text-xs">{entry.group}</span>
+                <span className="text-sm">
+                  {isZh && entry.labelZh ? entry.labelZh : entry.label}
+                </span>
+                <span className="shrink-0 text-muted-foreground text-xs">
+                  {isZh && entry.groupZh ? entry.groupZh : entry.group}
+                </span>
               </Button>
             ))
           )}

@@ -1,19 +1,27 @@
 "use client";
 
-import { ThemeProvider } from "@nebutra/tokens";
+import { ThemeProvider, useTheme } from "@nebutra/tokens";
+import { Toaster, TooltipProvider } from "@nebutra/ui/primitives";
 import type { ReactNode } from "react";
 import { LocaleProvider } from "@/components/locale-provider";
 
+function ThemedToaster() {
+  const { resolvedTheme } = useTheme();
+  return <Toaster theme={resolvedTheme === "dark" ? "dark" : "light"} />;
+}
+
 /**
- * Light / dark and EN / 中文 for the whole site, from the one provider every Nebutra app uses.
- *
- * The site skins itself with the design-language switcher; light/dark and bilingual CJK/Latin
- * rendering are sibling axes of the same live demonstration.
+ * Light / dark, EN / 中文, tooltip delay, and global viewport Toaster for the whole site.
  */
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" disableTransitionOnChange enableSystem>
-      <LocaleProvider>{children}</LocaleProvider>
+      <TooltipProvider delayDuration={200}>
+        <LocaleProvider>
+          {children}
+          <ThemedToaster />
+        </LocaleProvider>
+      </TooltipProvider>
     </ThemeProvider>
   );
 }

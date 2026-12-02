@@ -13,17 +13,16 @@
  *   - shadows come from the ramp (`shadow-ambient-*`, `shadow-glass-*`,
  *     `shadow-sheen`, `shadow-xs`…`shadow-2xl`). No bespoke `shadow-[...]`.
  *   - a specimen sits on a framed stage: the card surface, one hairline, an
- *     8px corner — Geist's preview card. A tonal wash with no edge read as a
- *     smudge behind the component rather than a place it was put.
- *   - `State` is one example inside the page's Examples section, not a section
- *     of its own: an h3, separated from its neighbours by a hairline rather
- *     than a full-bleed band.
+ *     8px corner — Geist's preview card.
+ *   - `State` is one example inside the page's Examples tab, separated from
+ *     its neighbours by a hairline rather than a full-bleed band.
  */
 
 import { Check, ChevronDown, Command } from "@nebutra/icons";
-import { Button, CopyButton } from "@nebutra/ui/primitives";
+import { Button, CopyButton, Kbd } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
+import { useDesignLocale } from "@/components/locale-provider";
 import { registerCatch } from "./catches";
 
 // ─── page frame ───────────────────────────────────────────────────────────────
@@ -35,12 +34,6 @@ export function DemoPage({ children }: { children: React.ReactNode }) {
 /**
  * One example of one component. `id` becomes an anchor so a defect can be linked
  * to precisely ("the overflow case on /components/badge#overflow").
- *
- * `code` is the snippet a reader copies to get this example: usage, not the
- * demo's own plumbing, so it is written by hand next to the example it
- * describes. `breaks` is the maintainer's note on what the example guards
- * against; it is not rendered here but collected into the page's Maintainers
- * panel (see catches.ts).
  */
 export function State({
   id,
@@ -60,6 +53,8 @@ export function State({
   code?: string;
   children: React.ReactNode;
 }) {
+  const { t } = useDesignLocale();
+
   React.useEffect(() => {
     if (!breaks) return;
     return registerCatch({ id, title, breaks });
@@ -68,7 +63,7 @@ export function State({
   return (
     <section
       aria-labelledby={`${id}-heading`}
-      className="group mt-10 scroll-mt-24 border-border border-t pt-10 first:mt-0 first:border-t-0 first:pt-0"
+      className="group mt-10 scroll-mt-24 border-hairline border-t pt-10 first:mt-0 first:border-t-0 first:pt-0"
       id={id}
     >
       <div className="mb-5 flex flex-col gap-2">
@@ -80,7 +75,7 @@ export function State({
             {title}
           </h3>
           <a
-            aria-label={`Link to ${title}`}
+            aria-label={t(`Link to ${title}`, `定位到 ${title}`)}
             className="text-muted-foreground text-sm no-underline opacity-0 transition-opacity duration-micro hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100"
             href={`#${id}`}
           >
@@ -89,10 +84,9 @@ export function State({
         </div>
         {note ? <p className="m-0 max-w-3xl text-neutral-11 text-sm">{note}</p> : null}
       </div>
-      <div className="overflow-hidden rounded-lg border border-border bg-card">
+      <div className="overflow-hidden rounded-lg border border-hairline bg-card">
         {/* The card clips to its corners, so the stage itself scrolls: an
-            overflow example (a long label that grows its button) stays whole
-            and reachable at 390 instead of being cropped by the frame. */}
+            overflow example stays whole and reachable at 390px. */}
         <div className="overflow-x-auto p-4 sm:p-6" data-stage>
           {children}
         </div>
@@ -110,11 +104,12 @@ const COPY_PRESS =
 
 /** "Show code" strip under an example's stage, with copy available while closed. */
 function ExampleCode({ code }: { code: string }) {
+  const { t } = useDesignLocale();
   const [open, setOpen] = React.useState(false);
   const panelId = React.useId();
 
   return (
-    <div className="border-border border-t bg-background">
+    <div className="border-hairline border-t bg-muted/20">
       <div className="flex items-center justify-between gap-2 px-3 py-1.5">
         <Button
           aria-controls={panelId}
@@ -130,18 +125,18 @@ function ExampleCode({ code }: { code: string }) {
               open && "rotate-180",
             )}
           />
-          {open ? "Hide code" : "Show code"}
+          {open ? t("Hide code", "收起代码") : t("Show code", "查看代码")}
         </Button>
         <CopyButton
           className={cn("text-muted-foreground", COPY_PRESS)}
           showToast={false}
-          tooltipText="Copy code"
+          tooltipText={t("Copy code", "复制代码")}
           value={code}
         />
       </div>
       {open ? (
         <pre
-          className="m-0 overflow-x-auto border-border border-t px-4 py-3 font-mono text-foreground text-xs leading-relaxed starting:opacity-0 transition-[opacity] duration-flow ease-out motion-reduce:transition-none"
+          className="m-0 overflow-x-auto border-hairline border-t bg-background px-4 py-3 font-mono text-foreground text-xs leading-relaxed starting:opacity-0 transition-[opacity] duration-flow ease-out motion-reduce:transition-none"
           id={panelId}
         >
           <code>{code}</code>
@@ -162,10 +157,7 @@ export function Surface({
   padded?: boolean;
 }) {
   return (
-    // Deliberately no min-w-0 reset on descendants: the overflow states on these
-    // pages show how a component behaves under real pressure, and a blanket
-    // shrink override would quietly fix the thing being demonstrated.
-    <div className={cn("rounded-lg border border-border bg-card", padded && "p-6", className)}>
+    <div className={cn("rounded-lg border border-hairline bg-card", padded && "p-6", className)}>
       {children}
     </div>
   );
@@ -224,8 +216,7 @@ export function Specimen({
 /**
  * Renders one specimen per value of an axis that was read out of the library
  * source. If the axis came back empty the page says so instead of quietly
- * rendering nothing — an empty axis means the extractor lost track of the
- * source, which is a defect, not an absence.
+ * rendering nothing.
  */
 export function AxisMatrix({
   values,
@@ -246,7 +237,7 @@ export function AxisMatrix({
   }
 
   return (
-    <Row className={className} align="start">
+    <Row align="start" className={className}>
       {values.map((value) => (
         <Specimen key={value} label={value === defaultValue ? `${value} · default` : value}>
           {render(value)}
@@ -258,7 +249,7 @@ export function AxisMatrix({
 
 export function MissingAxis({ axisName }: { axisName: string }) {
   return (
-    <p className="text-sm text-destructive-strong">
+    <p className="text-destructive-strong text-sm">
       No <code className="font-mono">{axisName}</code> values were found in the library source. This
       page derives them at build time, so an empty axis means the source moved and the extractor in{" "}
       <code className="font-mono">src/lib/components/ui-source.ts</code> needs updating — it does
@@ -303,9 +294,8 @@ export function ControlButton({
 }
 
 /**
- * Describes the keyboard contract of a component and gives the reader a place
- * to actually try it. The steps are prose because a keyboard path is a claim
- * about behaviour, not a value that can be extracted from a type.
+ * Describes the keyboard contract of a component and gives the reader a recessed
+ * stage to actually try it without drawing a second bordered card inside `State`.
  */
 export function KeyboardPath({
   steps,
@@ -314,27 +304,34 @@ export function KeyboardPath({
   steps: { keys: string; does: string }[];
   children: React.ReactNode;
 }) {
+  const { t } = useDesignLocale();
+
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2.5 border-hairline border-b pb-4">
         <div className="flex items-center gap-2 text-muted-foreground text-xs">
-          <Command className="size-3.5" />
-          <span>Tab into the specimen below and follow the path.</span>
+          <Command aria-hidden className="size-3.5" />
+          <span>
+            {t(
+              "Tab into the specimen below and follow the path.",
+              "按 Tab 键进入下方示例控件，依次体验键盘路径。",
+            )}
+          </span>
         </div>
-        <dl className="flex flex-col gap-1.5">
+        <dl className="m-0 flex flex-col gap-1.5">
           {steps.map((step) => (
             <div className="flex flex-wrap items-baseline gap-2" key={`${step.keys}: ${step.does}`}>
-              <dt>
-                <kbd className="rounded-[var(--radius-sm)] border border-border bg-background px-1.5 py-0.5 font-mono text-foreground text-xs">
+              <dt className="shrink-0">
+                <Kbd className="whitespace-nowrap border-hairline bg-background text-foreground">
                   {step.keys}
-                </kbd>
+                </Kbd>
               </dt>
-              <dd className="text-muted-foreground text-sm">{step.does}</dd>
+              <dd className="m-0 text-muted-foreground text-sm">{step.does}</dd>
             </div>
           ))}
         </dl>
       </div>
-      <div className="rounded-lg border border-border bg-background p-4">{children}</div>
+      <div className="rounded-md bg-muted/35 p-4">{children}</div>
     </div>
   );
 }
@@ -354,7 +351,7 @@ export function Aside({ title, children }: { title: string; children: React.Reac
   const [open, setOpen] = React.useState(false);
 
   return (
-    <div className="mt-12 rounded-lg border border-border bg-card">
+    <div className="mt-10 rounded-lg border border-hairline bg-card">
       <button
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-start font-medium text-foreground text-sm transition-colors duration-micro ease-out hover:bg-muted/40"
@@ -370,7 +367,7 @@ export function Aside({ title, children }: { title: string; children: React.Reac
         />
       </button>
       {open ? (
-        <div className="px-4 pb-4 text-muted-foreground text-sm starting:opacity-0 transition-[opacity] duration-flow ease-out motion-reduce:transition-none [&_code]:font-mono [&_code]:text-xs">
+        <div className="border-hairline border-t px-4 py-3.5 text-muted-foreground text-sm starting:opacity-0 transition-[opacity] duration-flow ease-out motion-reduce:transition-none [&_code]:font-mono [&_code]:text-xs">
           {children}
         </div>
       ) : null}

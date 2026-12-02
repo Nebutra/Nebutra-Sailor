@@ -5,6 +5,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogHeader,
   DialogTitle,
   DialogTrigger,
   Drawer,
@@ -162,6 +163,11 @@ export default function DrawerDemo() {
                 <DrawerTitle>Sized to content</DrawerTitle>
                 <DrawerDescription>No height prop.</DrawerDescription>
               </DrawerHeader>
+              <DrawerBody>
+                <p className="m-0 text-muted-foreground text-sm">
+                  Without an explicit height, the drawer expands naturally around its body content.
+                </p>
+              </DrawerBody>
             </DrawerContent>
           </Drawer>
         </Row>
@@ -189,26 +195,35 @@ export default function DrawerDemo() {
               <Button variant="outline">Open dialog</Button>
             </DialogTrigger>
             <DialogContent>
-              <DialogTitle>Invite a teammate</DialogTitle>
-              <DialogDescription>Send the invite now or review the role first.</DialogDescription>
-              <Drawer>
-                <DrawerTrigger asChild>
-                  <Button variant="outline">Review role</Button>
-                </DrawerTrigger>
-                <DrawerContent>
-                  <DrawerHeader>
-                    <DrawerTitle>Member role</DrawerTitle>
-                    <DrawerDescription>
-                      Members can deploy but not change billing.
-                    </DrawerDescription>
-                  </DrawerHeader>
-                  <DrawerFooter>
-                    <DrawerClose asChild>
-                      <Button variant="outline">Back to the dialog</Button>
-                    </DrawerClose>
-                  </DrawerFooter>
-                </DrawerContent>
-              </Drawer>
+              <DialogHeader>
+                <DialogTitle>Invite a teammate</DialogTitle>
+                <DialogDescription>Send the invite now or review the role first.</DialogDescription>
+              </DialogHeader>
+              <div className="pt-2">
+                <Drawer>
+                  <DrawerTrigger asChild>
+                    <Button variant="outline">Review role</Button>
+                  </DrawerTrigger>
+                  <DrawerContent>
+                    <DrawerHeader>
+                      <DrawerTitle>Member role</DrawerTitle>
+                      <DrawerDescription>
+                        Members can deploy but not change billing.
+                      </DrawerDescription>
+                    </DrawerHeader>
+                    <DrawerBody>
+                      <p className="m-0 text-muted-foreground text-sm">
+                        Workspace owners can adjust billing and team permissions later.
+                      </p>
+                    </DrawerBody>
+                    <DrawerFooter>
+                      <DrawerClose asChild>
+                        <Button variant="outline">Back to the dialog</Button>
+                      </DrawerClose>
+                    </DrawerFooter>
+                  </DrawerContent>
+                </Drawer>
+              </div>
             </DialogContent>
           </Dialog>
         </Row>
@@ -427,6 +442,11 @@ export default function DrawerDemo() {
                 <DrawerTitle>Accept the terms</DrawerTitle>
                 <DrawerDescription>You must answer before continuing.</DrawerDescription>
               </DrawerHeader>
+              <DrawerBody>
+                <p className="m-0 text-muted-foreground text-sm">
+                  Choose Accept or Decline below — swipe gestures and Escape are disabled here.
+                </p>
+              </DrawerBody>
               <DrawerFooter>
                 <DrawerClose asChild>
                   <Button>Accept</Button>
@@ -469,6 +489,12 @@ export default function DrawerDemo() {
                     Close with Escape and check where the focus ring lands.
                   </DrawerDescription>
                 </DrawerHeader>
+                <DrawerBody>
+                  <p className="m-0 text-muted-foreground text-sm">
+                    Tab cycles within the drawer while open and returns focus to the trigger on
+                    close.
+                  </p>
+                </DrawerBody>
                 <DrawerFooter>
                   <DrawerClose asChild>
                     <Button>Done</Button>
