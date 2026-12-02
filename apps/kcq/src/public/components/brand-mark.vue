@@ -1,8 +1,8 @@
 <!--
   The lockup: canonical Electric Blue (`#2962FF`) solid disc with frosted-glass Candle-Chevron K
-  + the `KLineChartQuant` wordmark in Outfit 600. The name is never translated. `endorsed` adds "by"
-  + the Nebutra wordmark (the official mark, never typed text), which appears only outside workspace
-  chrome (Sailor ADR kcq-brand-architecture).
+  + the `KLineChartQuant` wordmark in Outfit 600. The name is never translated. `endorsed` adds
+  "Powered by" + the Nebutra wordmark (the official mark, never typed text), which appears only
+  outside workspace chrome (Sailor ADR kcq-brand-architecture).
 -->
 <script setup lang="ts">
 import { brand } from "@nebutra/brand/metadata";
@@ -10,7 +10,7 @@ import { useId } from "vue";
 import { glyphPath256 } from "../brand/glyph";
 import NebutraWordmark from "./nebutra-wordmark.vue";
 
-/** `endorsed` is the localized lead-in ("by"); the endorser is always the Nebutra wordmark. */
+/** `endorsed` is the localized lead-in ("Powered by"); the endorser is always the Nebutra wordmark. */
 defineProps<{ endorsed?: string }>();
 const path256 = glyphPath256();
 const frostId = `kcq-mark-frost-${useId()}`;
@@ -46,8 +46,10 @@ const frostId = `kcq-mark-frost-${useId()}`;
 <style scoped>
 .brand-mark {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--klc-space-8);
+  gap: 4px var(--klc-space-8);
+  min-width: 0;
   color: var(--kcq-ink);
 }
 .brand-glyph {

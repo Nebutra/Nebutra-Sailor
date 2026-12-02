@@ -25,6 +25,29 @@ export function readThemePreference(storage: Pick<Storage, "getItem"> | undefine
   }
 }
 
+/** Public marketing pages default to pure-black dark mode until the visitor explicitly picks a mode. */
+export function readPublicThemePreference(
+  storage: Pick<Storage, "getItem"> | undefined,
+): ThemePreference {
+  try {
+    const value = storage?.getItem(THEME_STORAGE_KEY);
+    return value === "light" || value === "dark" || value === "system" ? value : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
+export function storePublicThemePreference(
+  storage: ThemeStorage | undefined,
+  preference: ThemePreference,
+) {
+  try {
+    storage?.setItem(THEME_STORAGE_KEY, preference);
+  } catch {
+    // Blocked storage: the choice still applies to this page view.
+  }
+}
+
 export function storeThemePreference(storage: ThemeStorage | undefined, preference: ThemePreference) {
   try {
     if (preference === "system") storage?.removeItem(THEME_STORAGE_KEY);

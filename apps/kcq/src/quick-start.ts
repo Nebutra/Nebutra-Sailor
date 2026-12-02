@@ -34,6 +34,18 @@ export const MARKET_SHORTCUTS = [
 ] as const;
 export type MarketShortcutId = (typeof MARKET_SHORTCUTS)[number]["id"];
 
+const DEEP_LINK_TARGETS: ReadonlyArray<{
+  symbol: string;
+  source: string;
+  exchange: string;
+  period: "D";
+}> = [
+  { symbol: "600519", source: "gotdx", exchange: "SH", period: "D" },
+  { symbol: "BTCUSDT", source: "binance", exchange: "BINANCE", period: "D" },
+  { symbol: "AAPL", source: "tradingview", exchange: "NASDAQ", period: "D" },
+  { symbol: "NVDA", source: "tradingview", exchange: "NASDAQ", period: "D" },
+];
+
 export function createQuickStart({
   getController,
   getProvider,
@@ -120,5 +132,50 @@ export function createQuickStart({
       }
     }
   }
-  return { loading, error, select, cancel };
+  async function selectByTicker(rawTicker: string) {
+    const ticker = rawTicker.trim().toUpperCase();
+    if (!ticker) return;
+    const target = DEEP_LINK_TARGETS.find((item) => item.symbol === ticker);
+    if (!target) return;
+    const chart = getController();
+    if (!chart || chart.data.peek().length || chart.dataLoading.peek()) return;
+    const initialSymbols = chart.symbols.peek();
+    if (initialSymbols.some((spec) => spec.instrument.symbol.trim())) return;
+    cancel();
+    const request = new AbortController();
+    pending = request;
+    const current = generation;
+    loading.value = true;
+    error.value = "";
+    const timer = setTimeout(() => request.abort(), 12_000);
+    try {
+      const provider = getProvider(target.source);
+      if (!provider?.catalog) return;
+      const items = await provider.catalog.search({
+        keyword: target.symbol,
+        limit: 10,
+        signal: request.signal,
+      });
+      if (current !== generation || request.signal.aborted) return;
+      const instrument = items.find(
+        (item) =>
+          item.source === target.source &&
+          item.symbol === target.symbol &&
+          item.exchange === target.exchange &&
+          item.capabilities.bars?.periods.includes(target.period),
+      );
+      if (!instrument) return;
+      const adjust = instrument.capabilities.bars?.adjustments.includes("qfq") ? "qfq" : "none";
+      await chart.setPrimaryMarket({ instrument, period: target.period, adjust });
+    } catch {
+      // Fall back cleanly to the empty-state quick-start picker if a deep link fails.
+    } finally {
+      clearTimeout(timer);
+      if (current === generation) {
+        pending = undefined;
+        loading.value = false;
+      }
+    }
+  }
+  return { loading, error, select, selectByTicker, cancel };
 }

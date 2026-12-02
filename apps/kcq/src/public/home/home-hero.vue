@@ -1,233 +1,143 @@
 <!--
-  TradingView-style Supercharts Hero:
-  - Centered high-impact display header with Electric Blue release badge and dual pill CTAs.
-  - Full-width multi-market capsule strip + 0ms instant Superchart (`HeroChart`).
-  - Telemetry proof strip anchored to real build-time counts from the pinned chart commit.
+  Fold 1 — TradingView `/features/` + Linear Minimalist Monumental Hardware Stage:
+  - Upper 45% of viewport: ONLY the crisp announcement capsule + monumental two-line display H1
+    (pure `#ffffff` Line 1 + `#2962FF → #7C4DFF → #D500F9` electric gradient Line 2). Zero SaaS
+    subtitle paragraphs, button stacks, or disclaimer clutter.
+  - Lower 55% of viewport: Immediate rising Titanium Dual-Pane Superchart + Active AI Agent Stage.
 -->
 <script setup lang="ts">
 import facts from "virtual:kcq-facts";
-import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import KcqIcon from "../components/kcq-icon.vue";
-import { APP_PATH } from "../routes";
-import HeroChart from "./hero/hero-chart.vue";
+import HeroStage from "./hero-stage.vue";
 
 const { t } = useI18n();
-
-const stats = computed(() => [
-  {
-    value: String(facts.tools.count),
-    label: t("home.hero.stats.tools"),
-    href: facts.tools.href,
-  },
-  {
-    value: String(facts.drawingKinds.count),
-    label: t("home.hero.stats.drawings"),
-    href: facts.drawingKinds.href,
-  },
-  {
-    value: String(facts.backends.names.length),
-    label: t("home.hero.stats.backends"),
-    href: facts.backends.href,
-  },
-  {
-    value: String(facts.presets.count),
-    label: t("home.hero.stats.presets"),
-    href: facts.presets.href,
-  },
-]);
 </script>
 <template>
-  <section class="band home-hero">
-    <div class="hero-backdrop" aria-hidden="true" />
-    <div class="container hero-stack">
-      <div class="hero-header">
-        <a class="hero-badge enter-rise" :href="facts.upstream" rel="noopener">
-          <span class="badge-dot" aria-hidden="true" />
-          <span class="badge-text t-num">{{ t("home.hero.badge", { version: facts.version }) }}</span>
-          <KcqIcon class="badge-ext" name="external" :size="12" />
+  <section class="band tv-hero">
+    <div class="tv-hero-void" aria-hidden="true" />
+    <div class="container tv-hero-stack">
+      <div class="tv-hero-poster">
+        <a class="tv-release-pill enter-rise" :href="facts.upstream" rel="noopener">
+          <span class="tv-release-chip">{{ t("home.hero.chip") }}</span>
+          <span class="tv-release-text t-num">{{ t("home.hero.badge", { version: facts.version }) }}</span>
+          <KcqIcon class="tv-release-arrow" name="arrow" :size="12" />
         </a>
-        <h1 class="t-display hero-heading enter-mask">{{ t("home.heading") }}</h1>
-        <p class="t-lede hero-lede enter-rise" style="--enter-delay: 80ms">{{ t("home.hero.lede") }}</p>
-        <div class="hero-actions enter-rise" style="--enter-delay: 140ms">
-          <a class="button button-primary hero-cta" :href="APP_PATH">
-            {{ t("home.hero.primary") }}
-            <KcqIcon class="button-arrow" name="arrow" />
-          </a>
-          <a class="button button-quiet hero-secondary" href="#agent">
-            {{ t("home.hero.demo") }}
-          </a>
-        </div>
-        <p class="t-meta hero-micro enter-rise" style="--enter-delay: 180ms">{{ t("home.hero.micro") }}</p>
+
+        <h1 class="t-tv-hero tv-hero-h1 enter-mask">
+          <span class="tv-hero-line1">{{ t("home.hero.line1") }}</span>
+          <span class="tv-hero-line2 t-tv-gradient">
+            <i class="tv-hero-latin">{{ t("home.hero.line2Prefix") }}</i> {{ t("home.hero.line2Core") }}
+          </span>
+        </h1>
       </div>
 
-      <div class="hero-stage enter-settle" style="--enter-delay: 160ms">
-        <HeroChart />
-      </div>
-
-      <dl class="hero-proof">
-        <div v-for="stat in stats" :key="stat.label" class="proof-cell">
-          <dt class="proof-label">{{ stat.label }}</dt>
-          <dd class="proof-value t-num">
-            <a :href="stat.href" rel="noopener">{{ stat.value }}</a>
-          </dd>
-        </div>
-      </dl>
+      <HeroStage class="enter-settle" style="--enter-delay: 110ms" />
     </div>
   </section>
 </template>
 <style scoped>
-.home-hero {
+.tv-hero {
   position: relative;
   overflow: clip;
-  padding-top: var(--klc-space-32);
-  padding-bottom: var(--klc-space-48);
-  border-bottom: 1px solid var(--kcq-rule);
+  padding-top: clamp(32px, 4.8vw, 64px);
+  padding-bottom: clamp(48px, 6.5vw, 96px);
 }
-/* Restraint-checked Electric Blue architectural aura behind the Superchart frame */
-.hero-backdrop {
+.tv-hero-void {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(64rem 28rem at 50% 0%, color-mix(in oklab, var(--kcq-accent) 13%, transparent), transparent 72%),
-    radial-gradient(48rem 24rem at 50% 56%, color-mix(in oklab, var(--kcq-accent) 8%, transparent), transparent 75%);
+  background: radial-gradient(
+    72% 48% at 50% 52%,
+    rgba(41, 98, 255, 0.15) 0%,
+    rgba(124, 77, 255, 0.1) 46%,
+    transparent 82%
+  );
 }
-.hero-stack {
+.tv-hero-stack {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--klc-space-32);
+  gap: clamp(32px, 4.4vw, 54px);
   min-width: 0;
 }
-.hero-header {
+.tv-hero-poster {
   display: grid;
   justify-items: center;
   text-align: center;
-  gap: var(--klc-space-16);
-  width: 100%;
+  gap: clamp(14px, 2vw, 20px);
+  max-width: 64rem;
   min-width: 0;
-  max-width: 52rem;
   margin-inline: auto;
 }
-.hero-badge {
+
+/* TradingView `/features/` crisp announcement capsule */
+.tv-release-pill {
   display: inline-flex;
   align-items: center;
-  gap: var(--klc-space-8);
+  gap: 10px;
   max-width: 100%;
   min-width: 0;
-  min-height: 30px;
-  padding: 4px 12px;
-  border-radius: var(--klc-radius-full);
-  border: 1px solid color-mix(in oklab, var(--kcq-accent) 36%, var(--kcq-rule));
-  background: color-mix(in oklab, var(--kcq-accent) 10%, var(--kcq-surface));
+  min-height: 34px;
+  padding: 4px 14px 4px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
   color: var(--kcq-ink);
-  font-size: var(--klc-text-12-font-size);
-  line-height: 1.3;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
+  transition: border-color var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
 }
-.badge-text {
+:root[data-theme="light"] .tv-release-pill {
+  border-color: var(--kcq-rule-strong);
+  background: rgba(15, 23, 42, 0.03);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tv-release-pill:hover {
+    border-color: var(--kcq-ink-2);
+    text-decoration: none;
+  }
+}
+.tv-release-chip {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--kcq-ink);
+  color: var(--kcq-page);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.tv-release-text {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.badge-ext {
+.tv-release-arrow {
   flex: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero-badge:hover {
-    border-color: var(--kcq-accent);
-    background: color-mix(in oklab, var(--kcq-accent) 16%, var(--kcq-surface));
-    text-decoration: none;
-  }
-}
-.badge-dot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: var(--klc-radius-full);
-  background: var(--kcq-accent);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--kcq-accent) 24%, transparent);
-}
-.hero-heading {
-  white-space: pre-line;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.hero-lede {
-  max-width: 42rem;
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--klc-space-12);
-  margin-top: var(--klc-space-4);
-}
-.hero-cta,
-.hero-secondary {
-  border-radius: var(--klc-radius-full);
-  padding-inline: var(--klc-space-24);
-  min-height: 44px;
-}
-.hero-micro {
-  font-size: var(--klc-text-12-font-size);
-}
-.hero-stage {
-  min-width: 0;
-}
-
-/* 4-cell telemetry proof strip */
-.hero-proof {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid var(--kcq-rule);
-  border-radius: var(--klc-radius-lg);
-  background: var(--kcq-rule);
-  overflow: hidden;
-}
-.proof-cell {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 4px;
-  min-width: 0;
-  padding: var(--klc-space-16) var(--klc-space-20, 20px);
-  background: var(--kcq-surface);
-}
-.proof-label {
-  font-size: var(--klc-text-12-font-size);
-  line-height: 1.4;
   color: var(--kcq-ink-2);
 }
-.proof-value {
-  font-family: var(--kcq-font-heading);
-  font-size: 26px;
-  line-height: 1.15;
-  font-weight: 600;
-}
-.proof-value a {
-  color: var(--kcq-ink);
-  text-decoration: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .proof-value a:hover {
-    color: var(--kcq-accent-text);
-  }
-}
 
-@media (min-width: 768px) {
-  .home-hero {
-    padding-top: var(--klc-space-48);
-    padding-bottom: var(--klc-space-64);
-  }
-  .hero-proof {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .proof-value {
-    font-size: 30px;
-  }
+.tv-hero-h1 {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+}
+.tv-hero-line1,
+.tv-hero-line2 {
+  display: block;
+  padding-inline: 0.04em;
+  padding-bottom: 0.06em;
+  word-spacing: -0.06em;
+}
+.tv-hero-latin {
+  font-style: normal;
+  font-family: var(--kcq-font-display);
+  letter-spacing: -0.03em;
 }
 </style>

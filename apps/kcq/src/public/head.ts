@@ -19,7 +19,7 @@ import {
  * Page backgrounds of the KCQ light and dark interface themes (upstream
  * `foundation/tokens/interface-colors.ts`), so browser chrome matches the page.
  */
-export const PUBLIC_THEME_COLORS = { light: "#F5F5F7", dark: "#151619" } as const;
+export const PUBLIC_THEME_COLORS = { light: "#FFFFFF", dark: "#000000" } as const;
 
 const SITE_NAME = "KLineChartQuant";
 

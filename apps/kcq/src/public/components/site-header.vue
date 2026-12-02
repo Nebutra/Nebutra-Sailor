@@ -1,22 +1,29 @@
-<!-- 公共导航：工作台始终可进入；窄屏以可滚动的第二行保留章节与文档导航。 -->
+<!--
+  TradingView-style Chromeless Top Bar:
+  - Pure #000000 / #ffffff ground with zero resting divider line (only subtle hairline when scrolled).
+  - Left: BrandMark + signature `🔍 搜索 (⌘K)` rounded pill (`#222222` in dark, `#f2f2f2` in light).
+  - Center: borderless pill-hover section & doc navigation.
+  - Right: GitHub star counter + high-impact primary CTA pill.
+-->
 <script setup lang="ts">
-import { useIntersectionObserver, useResizeObserver } from "@vueuse/core";
+import { useIntersectionObserver } from "@vueuse/core";
 import facts from "virtual:kcq-facts";
-import { computed, nextTick, onMounted, ref, shallowRef, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { RouterLink, useRoute } from "vue-router";
-import activity from "../home/community/activity.json";
 import { docsPath } from "../links";
 import { APP_PATH, publicPath, type PublicLocale } from "../routes";
 import BrandMark from "./brand-mark.vue";
 import KcqIcon from "./kcq-icon.vue";
+import SymbolSearchDialog from "./symbol-search-dialog.vue";
 
 const props = defineProps<{ locale: PublicLocale; onHome: boolean; scrolled: boolean }>();
 const { t } = useI18n();
 const route = useRoute();
 const home = computed(() => publicPath("home", props.locale));
-const SECTIONS = ["markets", "agent", "developers"] as const;
+const SECTIONS = ["summary", "agent", "developers"] as const;
 type SectionId = (typeof SECTIONS)[number];
+
 const sections = computed(() =>
   SECTIONS.map((id) => ({
     id,
@@ -24,17 +31,38 @@ const sections = computed(() =>
   })),
 );
 
-/** Every band on /home has an id; the active one is the band crossing the viewport's middle. */
+const searchOpen = ref(false);
 const targets = shallowRef<HTMLElement[]>([]);
 const active = ref<SectionId | null>(null);
+
 function collectTargets() {
   targets.value = props.onHome
     ? [...document.querySelectorAll<HTMLElement>("main > section[id]")]
     : [];
   if (!props.onHome) active.value = null;
 }
-onMounted(collectTargets);
-watch(() => route.fullPath, () => nextTick(collectTargets));
+
+function onGlobalShortcut(event: KeyboardEvent) {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    const tag = (event.target as HTMLElement | null)?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    event.preventDefault();
+    searchOpen.value = !searchOpen.value;
+  }
+}
+
+onMounted(() => {
+  collectTargets();
+  window.addEventListener("keydown", onGlobalShortcut);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onGlobalShortcut);
+});
+watch(
+  () => route.fullPath,
+  () => nextTick(collectTargets),
+);
+
 useIntersectionObserver(
   targets,
   (entries) => {
@@ -46,30 +74,28 @@ useIntersectionObserver(
   },
   { rootMargin: "-45% 0px -50% 0px" },
 );
-
-/** The indicator follows the active link's box; recomputed when the nav reflows. */
-const list = ref<HTMLElement>();
-const indicator = ref({ x: 0, width: 0 });
-function place() {
-  const link = active.value
-    ? list.value?.querySelector<HTMLElement>(`[data-section="${active.value}"]`)
-    : null;
-  if (link) indicator.value = { x: link.offsetLeft, width: link.offsetWidth };
-}
-watch(active, () => nextTick(place));
-useResizeObserver(list, place);
-const starsLabel = computed(() =>
-  t("nav.stars", { stars: activity.stars, date: activity.fetchedAt.slice(0, 10) }),
-);
 </script>
 <template>
   <header class="site-header" :data-scrolled="props.scrolled || undefined">
     <div class="container site-header-row">
-      <RouterLink class="site-home" :to="home" :aria-label="t('nav.home')">
-        <BrandMark />
-      </RouterLink>
+      <div class="site-brand-cluster">
+        <RouterLink class="site-home" :to="home" :aria-label="t('nav.home')">
+          <BrandMark />
+        </RouterLink>
+        <button
+          type="button"
+          class="tv-header-search"
+          :aria-label="t('nav.search.triggerLabel')"
+          @click="searchOpen = true"
+        >
+          <KcqIcon name="search" :size="15" />
+          <span class="tv-header-search-text">{{ t("nav.search.trigger") }}</span>
+          <span class="tv-header-search-kbd" aria-hidden="true">⌘K</span>
+        </button>
+      </div>
+
       <nav class="site-nav" :aria-label="t('nav.label')">
-        <ul ref="list">
+        <ul>
           <li v-for="item in sections" :key="item.id">
             <a
               :href="item.href"
@@ -80,31 +106,33 @@ const starsLabel = computed(() =>
             </a>
           </li>
           <li>
-            <RouterLink :to="publicPath('benchmark', props.locale)">{{ t("nav.benchmark") }}</RouterLink>
+            <RouterLink :to="publicPath('benchmark', props.locale)">
+              {{ t("nav.benchmark") }}
+            </RouterLink>
           </li>
           <li>
             <a :href="docsPath(props.locale)">{{ t("nav.docs") }}</a>
           </li>
         </ul>
-        <span
-          class="nav-indicator"
-          aria-hidden="true"
-          :data-visible="active ? '' : undefined"
-          :style="{ '--x': `${indicator.x}px`, '--w': indicator.width }"
-        />
       </nav>
+
       <div class="site-tools">
+        <button
+          type="button"
+          class="tv-header-search-compact"
+          :aria-label="t('nav.search.triggerLabel')"
+          @click="searchOpen = true"
+        >
+          <KcqIcon name="search" :size="16" />
+        </button>
         <a
-          class="button button-quiet site-github"
+          class="site-github-icon"
           :href="facts.upstream"
           rel="noopener"
-          :data-tooltip="starsLabel"
+          :aria-label="t('nav.github')"
+          :data-tooltip="t('nav.github')"
         >
-          {{ t("nav.github") }}
-          <span class="site-stars t-num" aria-hidden="true">
-            <KcqIcon name="star" :size="12" />{{ activity.stars }}
-          </span>
-          <span class="visually-hidden">{{ starsLabel }}</span>
+          <KcqIcon name="github" :size="18" />
         </a>
         <a class="button button-primary site-cta" :href="APP_PATH">
           {{ t("nav.app") }}
@@ -112,17 +140,22 @@ const starsLabel = computed(() =>
         </a>
       </div>
     </div>
+
+    <SymbolSearchDialog
+      :open="searchOpen"
+      :locale="props.locale"
+      :on-home="props.onHome"
+      @close="searchOpen = false"
+    />
   </header>
 </template>
 <style scoped>
-/* Always opaque: at rest it sits on the page ground, so it looks the same as transparent, and
-   content can never show through it while the scroll observer is late (a busy main thread delays
-   IntersectionObserver callbacks). Only the hairline depends on scroll state. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: var(--klc-z-index-sticky);
-  background: var(--kcq-page);
+  background: color-mix(in oklab, var(--kcq-page) 88%, transparent);
+  backdrop-filter: blur(12px);
   box-shadow: 0 1px 0 transparent;
   transition: box-shadow var(--klc-motion-dur-base) var(--klc-motion-ease-out);
 }
@@ -137,18 +170,74 @@ const starsLabel = computed(() =>
   column-gap: var(--klc-space-8);
   height: var(--kcq-header-height);
 }
-.site-home {
+.site-brand-cluster {
   grid-column: 1;
   grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.site-home {
   display: inline-flex;
+  min-width: 0;
   min-height: var(--klc-density-comfortable);
   align-items: center;
   text-decoration: none;
 }
+
+/* TradingView signature 200x38px header search pill (#222222 on dark, #f2f2f2 on light) */
+.tv-header-search {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-width: 184px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  background: var(--kcq-control);
+  color: var(--kcq-ink-2);
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color var(--klc-motion-dur-fast) var(--klc-motion-ease-out),
+    color var(--klc-motion-dur-fast) var(--klc-motion-ease-out),
+    border-color var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
+}
+.tv-header-search-text {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+.tv-header-search-kbd {
+  font-family: var(--kcq-font-mono);
+  font-size: 12px;
+  opacity: 0.78;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tv-header-search:hover {
+    color: var(--kcq-ink);
+    border-color: var(--kcq-rule-strong);
+  }
+}
+
+.tv-header-search-compact {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--kcq-control);
+  color: var(--kcq-ink-2);
+  cursor: pointer;
+}
+
 .site-nav {
   grid-column: 1 / -1;
   grid-row: 2;
-  position: relative;
   min-width: 0;
   align-self: stretch;
   overflow-x: auto;
@@ -160,26 +249,24 @@ const starsLabel = computed(() =>
   height: 100%;
   width: max-content;
   min-width: 100%;
-  gap: var(--klc-space-4);
+  gap: 2px;
 }
 .site-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: var(--klc-density-default);
-  padding-inline: var(--klc-space-8);
-  border-radius: var(--klc-radius-sm);
-  color: var(--kcq-ink-2);
+  min-height: 34px;
+  padding-inline: 12px;
+  border-radius: 36px;
+  color: var(--kcq-ink-soft);
   text-decoration: none;
-  font-size: var(--klc-text-label-14-font-size);
-  line-height: var(--klc-text-label-14-line-height);
-  letter-spacing: var(--klc-text-label-14-letter-spacing);
-  font-weight: var(--klc-text-label-14-font-weight);
-  transition-property: color, background-color;
-  transition-duration: var(--klc-motion-dur-fast);
-  transition-timing-function: var(--klc-motion-ease-out);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    color var(--klc-motion-dur-fast) var(--klc-motion-ease-out),
+    background-color var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
 }
 .site-nav a[aria-current] {
-  color: var(--kcq-ink);
+  color: var(--kcq-accent-text);
 }
 @media (hover: hover) and (pointer: fine) {
   .site-nav a:hover {
@@ -187,65 +274,48 @@ const starsLabel = computed(() =>
     background: var(--kcq-hover);
   }
 }
-.nav-indicator {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 1px;
-  height: 2px;
-  background: var(--kcq-accent);
-  /* Position and length are both transform, so the slide never triggers layout (CP 32). */
-  transform: translateX(var(--x)) scaleX(var(--w));
-  transform-origin: left center;
-  opacity: 0;
-  transition:
-    transform var(--klc-motion-dur-slow) var(--klc-motion-ease-in-out),
-    opacity var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
-}
-.nav-indicator[data-visible] {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav-indicator {
-    transition: opacity var(--klc-motion-dur-fast) linear;
-  }
-}
+
 .site-tools {
   grid-column: 2;
   grid-row: 1;
   display: flex;
   align-items: center;
-  gap: var(--klc-space-8);
+  gap: 8px;
   margin-left: auto;
 }
-/* The GitHub star button: label, then the dated count in a pill (as a symbol's last price). */
-.site-github,
 .site-cta {
-  min-height: var(--klc-density-default);
-  padding-inline: var(--klc-space-12);
+  min-height: 36px;
+  padding-inline: 12px;
+  border-radius: 999px;
 }
-.site-github {
+.site-github-icon {
   position: relative;
   display: none;
-  gap: var(--klc-space-8);
-  padding-right: var(--klc-space-4);
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--kcq-ink-soft);
+  text-decoration: none;
+  transition:
+    color var(--klc-motion-dur-fast) var(--klc-motion-ease-out),
+    background-color var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
 }
-.site-github::after {
+.site-github-icon::after {
   content: attr(data-tooltip);
   position: absolute;
-  top: calc(100% + var(--klc-space-8));
+  top: calc(100% + 8px);
   right: 0;
   z-index: var(--klc-z-index-sticky);
   pointer-events: none;
   white-space: nowrap;
-  padding: var(--klc-space-4) var(--klc-space-8);
-  border-radius: var(--klc-radius-sm);
+  padding: 4px 8px;
+  border-radius: 6px;
   border: 1px solid var(--kcq-rule);
   background: var(--kcq-raised);
   color: var(--kcq-ink);
-  font-size: var(--klc-text-12-font-size);
+  font-size: 12px;
   line-height: 1.4;
-  font-variant-numeric: tabular-nums;
   opacity: 0;
   transform: scale(0.96);
   transform-origin: top right;
@@ -253,81 +323,73 @@ const starsLabel = computed(() =>
     opacity var(--klc-motion-dur-fast) var(--klc-motion-ease-out),
     transform var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
 }
-.site-github:focus-visible::after {
+.site-github-icon:focus-visible::after {
   opacity: 1;
   transform: scale(1);
 }
 @media (hover: hover) and (pointer: fine) {
-  .site-github:hover::after {
+  .site-github-icon:hover {
+    color: var(--kcq-ink);
+    background: var(--kcq-hover);
+    text-decoration: none;
+  }
+  .site-github-icon:hover::after {
     opacity: 1;
     transform: scale(1);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .site-github::after {
-    transition: opacity var(--klc-motion-dur-fast) linear;
-  }
-}
-/* The count pill follows the button: it lifts to the hover fill and the full ink on hover. */
-.site-stars {
-  transition-property: background-color, color;
-  transition-duration: var(--klc-motion-dur-fast);
-  transition-timing-function: var(--klc-motion-ease-out);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--klc-space-4);
-  min-height: var(--klc-space-24);
-  padding-inline: var(--klc-space-8);
-  border-radius: var(--klc-radius-full);
-  background: var(--kcq-control);
-  color: var(--kcq-ink-2);
-  font-size: var(--klc-text-12-font-size);
-  line-height: 1;
-}
-@media (hover: hover) and (pointer: fine) {
-  .site-github:hover .site-stars {
-    background: var(--kcq-raised);
-    color: var(--kcq-ink);
-  }
-}
-.site-cta {
-  margin-left: var(--klc-space-4);
-  border-radius: var(--klc-radius-full);
-}
 @media (min-width: 480px) {
   .site-cta {
-    padding-inline: var(--klc-space-16);
+    padding-inline: 16px;
   }
 }
-/* Touch: the header's two buttons keep a 40px target (the bar is 64px tall). */
 @media (pointer: coarse) {
-  .site-github,
+  .site-github-icon,
   .site-cta,
   .site-home {
     min-height: var(--klc-density-comfortable);
   }
 }
 @media (min-width: 768px) {
-  .site-github {
+  .tv-header-search {
     display: inline-flex;
+  }
+  .tv-header-search-compact {
+    display: none;
+  }
+  .site-github-icon {
+    display: inline-grid;
   }
 }
 @media (min-width: 1280px) {
   .site-header-row {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: var(--kcq-header-height);
-    column-gap: var(--klc-space-24);
+    column-gap: 20px;
   }
   .site-nav {
     grid-column: 2;
     grid-row: 1;
+  }
+  .site-nav a {
+    font-size: 15px;
+    padding-inline: 14px;
   }
   .site-tools {
     grid-column: 3;
   }
 }
 @media (max-width: 479px) {
+  .site-nav a {
+    padding-inline: 8px;
+    font-size: 13.5px;
+  }
   .site-cta .button-arrow {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .tv-header-search-compact {
     display: none;
   }
 }

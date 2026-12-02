@@ -1,48 +1,110 @@
-import { type DataSourceInstrument, InstrumentType, type MarketDataSource } from "@363045841yyt/klinechart-core/market-data";
-import { type Bar, HERO_INSTRUMENT, HERO_QUERY } from "./bars";
+import {
+  type DataSourceInstrument,
+  InstrumentType,
+  KLineAdjustment,
+  type MarketDataSource,
+} from "@363045841yyt/klinechart-core/market-data";
+import {
+  type Bar,
+  HERO_INSTRUMENT,
+  HERO_MARKETS,
+  HERO_QUERY,
+  type HeroMarket,
+  type HeroMarketId,
+} from "./bars";
 
-/** Present the hero's current real-data snapshot through an isolated chart data source. */
-export function createHeroDataSource(initialBars: readonly Bar[]) {
-  const instrument: DataSourceInstrument = {
-    ...HERO_INSTRUMENT,
-    name: "Kweichow Moutai",
-    instrumentType: InstrumentType.Stock,
-    sessionId: "CN",
-    timezone: "Asia/Shanghai",
-    volumeUnit: "share",
+const DISPLAY_NAMES: Record<HeroMarketId, string> = {
+  "600519": "Kweichow Moutai",
+  BTCUSDT: "Bitcoin / USDT",
+  AAPL: "Apple Inc.",
+  NVDA: "NVIDIA Corp.",
+};
+
+function toInstrument(market: HeroMarket): DataSourceInstrument {
+  const isCrypto = market.id === "BTCUSDT";
+  const isChinaStock = market.id === "600519";
+  return {
+    ...market.instrument,
+    name: DISPLAY_NAMES[market.id],
+    instrumentType: isCrypto ? InstrumentType.Crypto : InstrumentType.Stock,
+    sessionId: isChinaStock ? "CN" : isCrypto ? "24X7" : "US",
+    timezone: market.timezone,
+    volumeUnit: isCrypto ? "baseAsset" : "share",
     capabilities: {
-      bars: { periods: [HERO_QUERY.period], adjustments: [HERO_QUERY.adjustment] },
+      bars: {
+        periods: [HERO_QUERY.period],
+        adjustments: [KLineAdjustment.Qfq, KLineAdjustment.None],
+      },
       liveBars: true,
     },
   };
-  let snapshot = initialBars;
-  const subscribers = new Set<() => void>();
+}
+
+/**
+ * Present the hero's multi-market real-data snapshots (`600519`, `BTCUSDT`, `AAPL`, `NVDA`)
+ * through an isolated chart data source where each symbol owns its own bar buffer and live stream.
+ */
+export function createHeroDataSource(
+  initialBars?: readonly Bar[],
+  initialMarketId: HeroMarketId = "600519",
+) {
+  const instrumentsById = new Map<string, DataSourceInstrument>();
+  const barsByInstrumentId = new Map<string, readonly Bar[]>();
+  const instrumentIdByMarket = new Map<HeroMarketId, string>();
+  const subscribersByInstrument = new Map<string, Set<() => void>>();
+
+  for (const market of HERO_MARKETS) {
+    const inst = toInstrument(market);
+    instrumentsById.set(inst.id, inst);
+    instrumentIdByMarket.set(market.id, inst.id);
+    barsByInstrumentId.set(
+      inst.id,
+      market.id === initialMarketId && initialBars ? initialBars : market.cachedBars,
+    );
+  }
+
   const source: MarketDataSource = {
     id: HERO_QUERY.sourceId,
-    name: "GoTDX",
-    capabilities: { ...instrument.capabilities, instrumentTypes: [instrument.instrumentType] },
+    name: "Hero Market Feed",
+    capabilities: {
+      instrumentTypes: [InstrumentType.Stock, InstrumentType.Crypto],
+      bars: {
+        periods: [HERO_QUERY.period],
+        adjustments: [KLineAdjustment.Qfq, KLineAdjustment.None],
+      },
+      liveBars: true,
+    },
     instruments: {
       async search({ keyword, signal }) {
         signal?.throwIfAborted();
-        return instrument.symbol.includes(keyword.trim()) ? [instrument] : [];
+        const q = keyword.trim().toUpperCase();
+        return [...instrumentsById.values()].filter((inst) =>
+          inst.symbol.toUpperCase().includes(q),
+        );
       },
       async resolve(id, signal) {
         signal.throwIfAborted();
-        if (id !== instrument.id) throw new Error(`Unknown hero instrument: ${id}`);
-        return instrument;
+        const found = instrumentsById.get(id);
+        if (!found) throw new Error(`Unknown hero instrument: ${id}`);
+        return found;
       },
     },
     stream(request, handlers) {
       let sequence = 0;
-      const publish = () => handlers.onFrame({
-        type: "snapshot",
-        seq: ++sequence,
-        ts: Date.now(),
-        instrumentId: instrument.id,
-        bars: snapshot,
-      });
+      const targetId = request.instrumentIds[0] ?? HERO_INSTRUMENT.id;
+      const publish = () => {
+        const snapshot = barsByInstrumentId.get(targetId) ?? [];
+        handlers.onFrame({
+          type: "snapshot",
+          seq: ++sequence,
+          ts: Date.now(),
+          instrumentId: targetId,
+          bars: snapshot,
+        });
+      };
       return {
         open() {
+          const snapshot = barsByInstrumentId.get(targetId) ?? [];
           handlers.onOpen();
           handlers.onFrame({
             type: "hello",
@@ -54,17 +116,23 @@ export function createHeroDataSource(initialBars: readonly Bar[]) {
             adjustment: request.adjustment,
             barAggregation: request.barAggregation,
           });
-          subscribers.add(publish);
+          let bucket = subscribersByInstrument.get(targetId);
+          if (!bucket) {
+            bucket = new Set();
+            subscribersByInstrument.set(targetId, bucket);
+          }
+          bucket.add(publish);
           publish();
         },
         close() {
-          subscribers.delete(publish);
+          subscribersByInstrument.get(targetId)?.delete(publish);
         },
       };
     },
     bars: {
-      async fetch({ beforeTimestamp, limit, signal }) {
+      async fetch({ instrument, beforeTimestamp, limit, signal }) {
         signal.throwIfAborted();
+        const snapshot = barsByInstrumentId.get(instrument.id) ?? [];
         const available =
           beforeTimestamp === undefined
             ? snapshot
@@ -76,11 +144,25 @@ export function createHeroDataSource(initialBars: readonly Bar[]) {
       },
     },
   };
+
+  function setInstrumentBars(instrumentId: string, bars: readonly Bar[]) {
+    barsByInstrumentId.set(instrumentId, bars);
+    const bucket = subscribersByInstrument.get(instrumentId);
+    if (bucket) {
+      for (const publish of bucket) publish();
+    }
+  }
+
+  function setMarketBars(marketId: HeroMarketId, bars: readonly Bar[]) {
+    const instrumentId = instrumentIdByMarket.get(marketId);
+    if (instrumentId) setInstrumentBars(instrumentId, bars);
+  }
+
   return {
     source,
     setBars(bars: readonly Bar[]) {
-      snapshot = bars;
-      for (const publish of subscribers) publish();
+      setInstrumentBars(HERO_INSTRUMENT.id, bars);
     },
+    setMarketBars,
   };
 }

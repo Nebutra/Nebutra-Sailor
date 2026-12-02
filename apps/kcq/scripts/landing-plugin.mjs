@@ -98,16 +98,7 @@ export function kcqLandingPlugin({ root, source }) {
       order: "pre",
       handler(html, context) {
         if (context.filename.endsWith("public.html")) {
-          return {
-            html,
-            tags: [
-              {
-                tag: "script",
-                children: THEME_INIT_SCRIPT,
-                injectTo: "head-prepend",
-              },
-            ],
-          };
+          return html;
         }
         if (context.filename.endsWith("index.html")) {
           const matrixFile = resolve(root, "src/glyph-matrix.ts");
