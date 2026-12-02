@@ -93,54 +93,67 @@
 }
 
 :root {
-  /* Page roles, each one KCQ interface token (Radix-style fixed jobs, CP 1). The colour mode is a
-     page-level fact: only <html> carries data-theme (theme.ts), so every role resolves once, here,
-     and no band or frame re-themes itself (theme.test.ts guards it). */
-  --kcq-page: var(--klc-color-ui-background);
-  --kcq-surface: var(--klc-color-ui-surface);
-  --kcq-raised: var(--klc-color-ui-card);
-  --kcq-control: var(--klc-color-ui-control-background);
-  --kcq-hover: var(--klc-color-ui-hover);
-  --kcq-ink: var(--klc-color-ui-text);
-  --kcq-ink-2: var(--klc-color-ui-muted);
-  /* Long copy: ink pulled 20% toward the page, still ≥ 7:1 (rich, not grey-heavy). */
-  --kcq-ink-soft: color-mix(in oklab, var(--kcq-ink) 80%, var(--kcq-page));
-  --kcq-rule: var(--klc-color-ui-border);
-  --kcq-rule-strong: var(--klc-color-ui-border-strong);
+  /* Page roles: TradingView pure-black OLED space canvas (#000000) by default and in dark mode,
+     paired with crisp pure-white (#FFFFFF) in explicit light mode. Only <html> carries data-theme
+     (theme.test.ts guards it). */
+  --kcq-page: #000000;
+  --kcq-surface: #0a0a0a;
+  --kcq-raised: #121212;
+  --kcq-control: #222222;
+  --kcq-hover: rgba(255, 255, 255, 0.08);
+  --kcq-ink: #ffffff;
+  --kcq-ink-2: #8c8c8c;
+  --kcq-ink-soft: #b8b8b8;
+  --kcq-rule: #303030;
+  --kcq-rule-strong: #484848;
   --kcq-accent: var(--klc-brand-accent);
-  --kcq-accent-text: var(--klc-brand-accent-text);
-  --kcq-accent-wash: color-mix(in oklab, var(--klc-brand-accent) 14%, transparent);
+  --kcq-accent-text: #5b8cff;
+  --kcq-accent-wash: color-mix(in oklab, var(--klc-brand-accent) 16%, transparent);
   /* Electric Blue deep enough for white 11–12px label text (≥ 4.5:1): chart price-label chips. */
   --kcq-accent-strong: #1e53e5;
   /* Accent as small text on raised surfaces (code), pulled toward ink to keep ≥ 4.5:1. */
-  --kcq-accent-ink: color-mix(in oklab, var(--klc-brand-accent-text) 78%, var(--kcq-ink));
+  --kcq-accent-ink: #709bff;
   --kcq-up: var(--klc-color-candle-up-body);
   --kcq-down: var(--klc-color-candle-down-body);
   --kcq-warning: var(--klc-color-ui-warning-strong);
-  --kcq-grid: var(--klc-color-grid-major);
-  --kcq-chart-ground: var(--klc-color-chart-background);
-}
-:root[data-theme="dark"] {
-  --kcq-page: #0b0e14;
-  --kcq-surface: #131722;
-  --kcq-raised: #181d2c;
-  --kcq-control: #1e2436;
-  --kcq-hover: rgba(255, 255, 255, 0.06);
-  --kcq-rule: rgba(255, 255, 255, 0.08);
-  --kcq-rule-strong: rgba(255, 255, 255, 0.16);
+  --kcq-grid: rgba(255, 255, 255, 0.06);
   --kcq-chart-ground: #131722;
+  /* TradingView signature Electric Blue → Ultraviolet display gradient & cosmic horizon aura */
+  --kcq-tv-gradient: linear-gradient(90deg, #2962ff 22%, #7c4dff 62%, #d500f9 100%);
+  --kcq-tv-aura: radial-gradient(
+    60rem 26rem at 50% 68%,
+    rgba(41, 98, 255, 0.38) 0%,
+    rgba(124, 77, 255, 0.24) 44%,
+    rgba(213, 0, 249, 0.12) 68%,
+    transparent 100%
+  );
+  --kcq-card-bg: transparent;
+  --kcq-dock-bg: rgba(0, 0, 0, 0.65);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --kcq-page: #0b0e14;
-    --kcq-surface: #131722;
-    --kcq-raised: #181d2c;
-    --kcq-control: #1e2436;
-    --kcq-hover: rgba(255, 255, 255, 0.06);
-    --kcq-rule: rgba(255, 255, 255, 0.08);
-    --kcq-rule-strong: rgba(255, 255, 255, 0.16);
-    --kcq-chart-ground: #131722;
-  }
+:root[data-theme="light"] {
+  --kcq-page: #ffffff;
+  --kcq-surface: #f8f9fd;
+  --kcq-raised: #ffffff;
+  --kcq-control: #f2f2f2;
+  --kcq-hover: rgba(15, 15, 15, 0.05);
+  --kcq-ink: #0f0f0f;
+  --kcq-ink-2: #6a6d78;
+  --kcq-ink-soft: #434651;
+  --kcq-rule: #ebebeb;
+  --kcq-rule-strong: #d1d4dc;
+  --kcq-accent-text: #1e53e5;
+  --kcq-accent-ink: #1e53e5;
+  --kcq-grid: rgba(19, 23, 34, 0.06);
+  --kcq-chart-ground: #ffffff;
+  --kcq-tv-gradient: linear-gradient(90deg, #2962ff 16%, #651fff 58%, #aa00ff 100%);
+  --kcq-tv-aura: radial-gradient(
+    58rem 24rem at 50% 68%,
+    rgba(41, 98, 255, 0.16) 0%,
+    rgba(101, 31, 255, 0.1) 48%,
+    transparent 96%
+  );
+  --kcq-card-bg: #ffffff;
+  --kcq-dock-bg: rgba(255, 255, 255, 0.78);
 }
 :root {
   /* Headings share Nebutra's heading face; Outfit stays the KLineChartQuant wordmark only (ADR 0001). */
@@ -453,6 +466,48 @@ a {
   font-synthesis-weight: none;
 }
 
+/* TradingView monumental display scale (measured from /features/ & /lightweight-charts/: 108px hero,
+   76px section manifesto, -0.025em tracking, pure white + #2962FF → #7C4DFF → #D500F9 gradient). */
+.t-tv-hero {
+  font-family: var(--kcq-font-display);
+  font-weight: 600;
+  font-size: clamp(42px, 8.2vw, 108px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.t-tv-section {
+  font-family: var(--kcq-font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 5.4vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.024em;
+}
+:root:lang(zh-Hans) .t-tv-hero {
+  font-weight: 700;
+  font-size: clamp(40px, 7.8vw, 104px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+:root:lang(zh-Hans) .t-tv-section {
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 72px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+}
+.t-tv-gradient {
+  background-image: var(--kcq-tv-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tv-card {
+  border: 1px solid var(--kcq-rule);
+  border-radius: 24px;
+  background: var(--kcq-card-bg);
+}
+
 /* Sections (restraint rules 4, 5, 11): every block sits on the page surface and keeps one grammar,
    a heading, a sub of at most two sentences on a 640px measure, an optional text link, then one
    artifact. The padding is the rhythm: two paddings make the gap between blocks, 128 / 160 / 224px. */
@@ -462,15 +517,14 @@ a {
   background: var(--kcq-page);
   color: var(--kcq-ink);
 }
-/* The page's close (final CTA, the ask): the surface one step off the page, which the footer
-   continues, so the page ends in one block in either mode. */
+/* The page's close (final CTA, the ask): continues on pure canvas with subtle hairline seam. */
 .band-closing {
-  background: var(--kcq-surface);
+  background: var(--kcq-page);
   border-top: 1px solid var(--kcq-rule);
 }
 /* The footer (site-footer.vue, the same surface) continues a closing band with no seam. */
 main:has(> .band-closing:last-child) + .site-footer {
-  border-top-color: transparent;
+  border-top-color: var(--kcq-rule);
 }
 .section-link {
   display: inline-flex;
@@ -482,16 +536,15 @@ main:has(> .band-closing:last-child) + .site-footer {
   font-weight: var(--klc-text-label-14-font-weight);
   text-decoration: none;
 }
-/* A product frame: the chart's own ground in the page's mode (it equals the page ground in both
-   KCQ presets), so the hairline is what draws the object; radius 12, no shadow. */
+/* A product frame: the chart's own ground (#131722 in dark, #ffffff in light) framed by #303030. */
 .product-frame {
   position: relative;
   min-width: 0;
   margin-inline: 0;
   margin-bottom: 0;
-  border-radius: var(--klc-radius-lg);
+  border-radius: 20px;
   overflow: hidden;
-  background: var(--klc-color-chart-background);
+  background: var(--kcq-chart-ground);
   color: var(--kcq-ink);
 }
 /* The hairline is an inset ring drawn above the frame's content: it takes no layout, and canvases
@@ -507,22 +560,11 @@ main:has(> .band-closing:last-child) + .site-footer {
   pointer-events: none;
 }
 
-/* Theme variants: an asset drawn for one colour mode carries data-theme-variant and shows only in
-   that mode. CSS, not script, so the prerendered page is right before hydration; a lazy image that
-   does not render is never fetched. The no-script case follows the system preference. */
+/* Theme variants: prerendered HTML defaults to pure-black dark mode; explicit light mode swaps cleanly. */
 :root[data-theme="light"] [data-theme-variant="dark"],
+:root:not([data-theme]) [data-theme-variant="light"],
 :root[data-theme="dark"] [data-theme-variant="light"] {
   display: none;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) [data-theme-variant="light"] {
-    display: none;
-  }
-}
-@media not (prefers-color-scheme: dark) {
-  :root:not([data-theme]) [data-theme-variant="dark"] {
-    display: none;
-  }
 }
 
 /* Crop-mark corners instead of a box (research A6): 8px brackets at each corner, no extra DOM. */
@@ -611,6 +653,17 @@ kbd {
   .button-primary:hover {
     background: var(--kcq-accent-strong);
     border-color: color-mix(in oklab, #ffffff 20%, var(--kcq-accent-strong));
+  }
+}
+.button-contrast {
+  background: var(--kcq-ink);
+  color: var(--kcq-page);
+  border-color: var(--kcq-ink);
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button-contrast:hover {
+    opacity: 0.9;
   }
 }
 .button-quiet {

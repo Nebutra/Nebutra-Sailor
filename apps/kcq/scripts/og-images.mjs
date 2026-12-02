@@ -43,11 +43,11 @@ const tokens = (file) =>
   readVars(readFileSync(resolve(source, "packages/core/design-tokens/css", file), "utf8"));
 const dark = tokens("theme.pro.dark.css");
 const color = {
-  ground: "#0B0E14",
-  surface: "#131722",
-  ink: dark.get("--klc-color-ui-text"),
-  muted: dark.get("--klc-color-ui-muted"),
-  rule: "rgba(255, 255, 255, 0.10)",
+  ground: "#000000",
+  surface: "#0D1017",
+  ink: "#FFFFFF",
+  muted: "#8C8C8C",
+  rule: "#303030",
   accent: BRAND_SIGNAL_TOKENS.accent,
 };
 
@@ -197,14 +197,21 @@ const glow = await sharp(
 
 /** Home and investors: the h1, up to three lines, over the hero poster. */
 function headingCard(html, page) {
-  const heading = capture(html, /<h1[^>]*>([^<]+)<\/h1>/, page);
+  const rawH1 = capture(html, /<h1[^>]*>([\s\S]*?)<\/h1>/, page);
+  const explicitLines = rawH1
+    .replace(/<\/span>\s*<span[^>]*>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .split(/\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const heading = explicitLines.join(" ");
   const han = isHan(heading);
-  // Longer headlines step down in size until they fit three lines above the rule.
-  let size = han ? 60 : 68;
-  let lines = wrap(heading, size, fonts.display, 640);
+  let size = han ? 64 : 72;
+  const computeLines = (sz) => explicitLines.flatMap((part) => wrap(part, sz, fonts.display, 640));
+  let lines = computeLines(size);
   while (lines.length > 3 && size > 44) {
     size -= 4;
-    lines = wrap(heading, size, fonts.display, 640);
+    lines = computeLines(size);
   }
   const lineHeight = size * (han ? 1.2 : 1.0);
   const headingPaths = lines

@@ -66,6 +66,31 @@ export function useWorkbench(props: WorkbenchProps) {
     track: analytics.track,
   });
   let chartLoaded = false;
+  let initialSymbolParam: string | null = null;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    initialSymbolParam = params.get("symbol");
+    const initialSection = params.get("section");
+    if (
+      initialSection === "roadmap" ||
+      initialSection === "guide" ||
+      initialSection === "feedback"
+    ) {
+      help.value = initialSection;
+    }
+    if (initialSymbolParam || initialSection) {
+      params.delete("symbol");
+      params.delete("section");
+      const query = params.toString();
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${query ? `?${query}` : ""}`,
+      );
+    }
+  } catch {
+    initialSymbolParam = null;
+  }
   const diagnostics = computed(() => ({
     chartRevision: __KCQ_CHART_REVISION__,
     theme: chartTheme.value,
@@ -76,7 +101,9 @@ export function useWorkbench(props: WorkbenchProps) {
     helpReturnFocus.value = returnFocus ?? null;
     analyticsConsent.value = analytics.getConsent();
     help.value = section;
-    void analytics.track({ action: section === "guide" ? "guide_opened" : "feedback_opened" });
+    if (section === "guide" || section === "feedback") {
+      void analytics.track({ action: section === "guide" ? "guide_opened" : "feedback_opened" });
+    }
   }
   function setAnalyticsConsent(enabled: boolean) {
     const saved = analytics.setConsent(enabled);
@@ -149,6 +176,11 @@ export function useWorkbench(props: WorkbenchProps) {
       }
     };
     updateDataState();
+    if (initialSymbolParam && !hasSelection.value) {
+      const targetSymbol = initialSymbolParam;
+      initialSymbolParam = null;
+      void quickStart.selectByTicker(targetSymbol);
+    }
     unsubscribeData = [value.data, value.dataLoading, value.dataError, value.symbols].map(
       (signal) => signal.subscribe(updateDataState),
     );

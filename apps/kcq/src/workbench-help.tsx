@@ -11,7 +11,12 @@ import {
   UiLabelsProvider,
 } from "@nebutra/ui/primitives/canonical";
 import { useState } from "react";
-import { buildFeedbackUrl, type FeedbackDiagnostics, type HelpSection } from "./workbench-support";
+import {
+  buildFeedbackUrl,
+  type FeedbackDiagnostics,
+  type HelpSection,
+  SUPERCHARTS_ROADMAP,
+} from "./workbench-support";
 
 export interface WorkbenchHelpProps {
   section: HelpSection | null;
@@ -38,6 +43,14 @@ export function WorkbenchHelp({
   const [includeDiagnostics, setIncludeDiagnostics] = useState(false);
   const [consentError, setConsentError] = useState("");
   const feedback = section === "feedback";
+  const roadmap = section === "roadmap";
+  const dialogTitle = feedback ? "反馈与建议" : roadmap ? "超级图表实验室与演进路线" : "开始研究";
+  const dialogDescription = feedback
+    ? "描述发生了什么，以及你期待的结果。"
+    : roadmap
+      ? "对标 TradingView Supercharts 的下一批核心能力已在 KCQ Core 公开排期，并在 Nebutra 工作台预留接线。"
+      : "从一张图开始，再让 Agent 帮你验证问题。";
+
   return (
     <UiLabelsProvider labels={{ common: { close: "关闭" } }}>
       <Dialog
@@ -51,12 +64,8 @@ export function WorkbenchHelp({
           finalFocus={returnFocus ? { current: returnFocus } : true}
         >
           <DialogHeader>
-            <DialogTitle>{feedback ? "反馈与建议" : "开始研究"}</DialogTitle>
-            <DialogDescription>
-              {feedback
-                ? "描述发生了什么，以及你期待的结果。"
-                : "从一张图开始，再让 Agent 帮你验证问题。"}
-            </DialogDescription>
+            <DialogTitle>{dialogTitle}</DialogTitle>
+            <DialogDescription>{dialogDescription}</DialogDescription>
           </DialogHeader>
           {feedback ? (
             <div className="kcq-help-body">
@@ -102,6 +111,32 @@ export function WorkbenchHelp({
                   前往 GitHub 检查并提交
                 </Button>
               )}
+            </div>
+          ) : roadmap ? (
+            <div className="kcq-help-body">
+              <ul className="kcq-roadmap-list">
+                {SUPERCHARTS_ROADMAP.map((item) => (
+                  <li key={item.issue} className="kcq-roadmap-card">
+                    <div className="kcq-roadmap-head">
+                      <span className="kcq-roadmap-tag">{item.tag}</span>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="kcq-roadmap-issue"
+                      >
+                        Core #{item.issue} ↗
+                      </a>
+                    </div>
+                    <strong>{item.title}</strong>
+                    <p>{item.summary}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="kcq-help-note">
+                以上模块在 KCQ Core 合入后将自动在当前工作台顶栏与布局菜单中点亮。也欢迎点击对应
+                Issue 投票或补充场景需求。
+              </p>
             </div>
           ) : (
             <div className="kcq-help-body">

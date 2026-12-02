@@ -1,39 +1,31 @@
 <!--
-  Developers (deck 5.5; restraint benchmark §4 row 5; research G1, G2, G4). The section grammar (components/page-section.vue):
-  heading, sub, the docs link, then one artifact, the code window (a hairline, no shadow, cobalt and
-  greys only). The snippets are highlighted by
-  Shiki at build time (virtual:kcq-code, scripts/landing-plugin.mjs): spans carry
-  `var(--shiki-token-*)`, mapped below onto KCQ tokens, so code follows the colour mode and the page
-  ships no highlighter. Tabs follow the WAI-ARIA tabs pattern; keyboard switching is instant
-  (CP 31). Copy confirms in place (VueUse useClipboard; icon morphs, label announced).
+  Fold 4 — TradingView `/lightweight-charts/` Open-Source Engine & Developer Portal:
+  - Monumental centered `.t-tv-section` H2 (`免费、开源且功能丰富` / `Free, open-source, and feature-rich`).
+  - Twin transparent bordered portal cards (`GitHub ↗` & `文档 ↗` with `#2962FF → #D500F9` gradient
+    titles, exact `tv-lwc-01-hero.png` layout) + 1-click `pnpm add @363045841yyt/klinechart`.
+  - `24px`-radius Shiki code showcase card + BYOK & Apache-2.0 trust strip.
 -->
 <script setup lang="ts">
+import { brand } from "@nebutra/brand/metadata";
 import { useClipboard, useResizeObserver } from "@vueuse/core";
 import code from "virtual:kcq-code";
-import { nextTick, onMounted, ref, watch } from "vue";
+import facts from "virtual:kcq-facts";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import CopyCommand from "../components/copy-command.vue";
 import KcqIcon from "../components/kcq-icon.vue";
-import PageSection from "../components/page-section.vue";
-import { docsPath } from "../links";
+import { docsPath, LINKS } from "../links";
 import type { PublicLocale } from "../routes";
 import { SNIPPETS as ALL_SNIPPETS } from "./developer-snippets";
 
-/** The deck's three tabs (5.5); the agent-tools snippet is published in /llms.txt instead. */
 const SNIPPETS = ALL_SNIPPETS.filter((snippet) => snippet.id !== "agent");
 
-const { t, locale } = useI18n();
+const { t, tm, rt, locale } = useI18n();
 const active = ref(0);
 const tabs = ref<HTMLButtonElement[]>([]);
 const highlighted = new Map(code.map((entry) => [entry.id, entry.html]));
 const { copy, copied } = useClipboard({ copiedDuring: 1500, legacy: true });
 
-/**
- * One indicator for the selected tab (ADR §1 P1 "layout"): it slides and stretches from the old
- * tab to the new one with transform only (position and width are translate and scale), so the
- * switch reads as one object moving and never triggers layout. Without script, the selected tab's
- * own underline stands in (CSS, `.code-tabs:not([data-indicator])`).
- */
 const tablist = ref<HTMLElement>();
 const indicator = ref<{ x: number; width: number } | null>(null);
 function place() {
@@ -59,99 +51,240 @@ function onKey(event: KeyboardEvent) {
   active.value = target;
   tabs.value[target]?.focus();
 }
+
+const trustFacts = computed(() =>
+  (tm("home.trust.facts") as unknown as string[]).map((fact) => rt(fact)),
+);
 </script>
 <template>
-  <PageSection id="developers" :heading="t('home.developers.heading')" :lede="t('home.developers.body')">
-    <template #head>
-      <div class="dev-actions">
+  <section id="developers" class="band tv-dev-band" aria-labelledby="developers-heading">
+    <div class="container tv-dev-stack">
+      <header class="tv-dev-head">
+        <h2 id="developers-heading" class="t-tv-section">
+          <span>{{ t("home.developers.line1") }}</span>
+          <span class="t-tv-gradient">{{ t("home.developers.line2") }}</span>
+        </h2>
+        <p class="t-lede tv-dev-lede">{{ t("home.developers.body") }}</p>
+      </header>
+
+      <!-- Twin TradingView Lightweight-Charts Portal Cards -->
+      <div class="tv-portal-pair">
+        <a class="tv-portal-card tv-card" :href="LINKS.github" rel="noopener">
+          <div class="tv-portal-meta">
+            <strong class="tv-portal-title t-tv-gradient">GitHub</strong>
+            <span class="tv-portal-sub">{{ t("home.developers.portalGithub", { license: facts.license }) }}</span>
+          </div>
+          <KcqIcon name="external" :size="18" class="tv-portal-ext" />
+        </a>
+
+        <a class="tv-portal-card tv-card" :href="docsPath(locale as PublicLocale)">
+          <div class="tv-portal-meta">
+            <strong class="tv-portal-title t-tv-gradient">{{ t("nav.docs") }}</strong>
+            <span class="tv-portal-sub">{{ t("home.developers.portalDocs") }}</span>
+          </div>
+          <KcqIcon name="external" :size="18" class="tv-portal-ext" />
+        </a>
+      </div>
+
+      <div class="tv-install-row">
         <CopyCommand
           :text="t('home.developers.install')"
           :label="t('home.developers.installCopy')"
           :done="t('home.developers.copied')"
         />
-        <a class="section-link" :href="docsPath(locale as PublicLocale)">
-          {{ t("home.developers.readme") }}
-          <KcqIcon class="button-arrow" name="arrow" />
-        </a>
       </div>
-    </template>
-    <div class="code-window">
-      <div
-        ref="tablist"
-        class="code-tabs"
-        role="tablist"
-        :aria-label="t('home.developers.tabs')"
-        :data-indicator="indicator ? '' : undefined"
-        @keydown="onKey"
-      >
-        <button
-          v-for="(snippet, index) in SNIPPETS"
-          :id="`tab-${snippet.id}`"
-          :key="snippet.id"
-          ref="tabs"
-          type="button"
-          role="tab"
-          class="code-tab t-label"
-          :aria-selected="active === index"
-          :aria-controls="`panel-${snippet.id}`"
-          :tabindex="active === index ? 0 : -1"
-          @click="active = index"
-        >
-          {{ snippet.label }}
-        </button>
-        <span
-          v-if="indicator"
-          class="code-tab-indicator"
-          aria-hidden="true"
-          :style="{ '--x': `${indicator.x}px`, '--w': indicator.width }"
-        />
-      </div>
-      <!-- Every panel sits in one grid cell, so the window is as tall as the longest snippet and a
-           tab switch never moves the page (the hidden ones keep their box, out of the a11y tree). -->
-      <div class="code-panels">
-        <div
-          v-for="(snippet, index) in SNIPPETS"
-          :id="`panel-${snippet.id}`"
-          :key="snippet.id"
-          role="tabpanel"
-          :aria-labelledby="`tab-${snippet.id}`"
-          class="code-panel"
-          :data-active="active === index || undefined"
-          :inert="active !== index || undefined"
-        >
-          <div class="code-bar">
-            <span class="code-file" translate="no">{{ snippet.file }}</span>
+
+      <!-- 2-Column TradingView 24px Code & Trust Grid -->
+      <div class="tv-dev-grid">
+        <div class="code-window tv-card">
+          <div
+            ref="tablist"
+            class="code-tabs"
+            role="tablist"
+            :aria-label="t('home.developers.tabs')"
+            :data-indicator="indicator ? '' : undefined"
+            @keydown="onKey"
+          >
             <button
+              v-for="(snippet, index) in SNIPPETS"
+              :id="`tab-${snippet.id}`"
+              :key="snippet.id"
+              ref="tabs"
               type="button"
-              class="code-copy t-label"
-              :data-copied="copied || undefined"
-              :aria-label="t('home.developers.copy')"
-              @click="copy(snippet.code)"
+              role="tab"
+              class="code-tab t-label"
+              :aria-selected="active === index"
+              :aria-controls="`panel-${snippet.id}`"
+              :tabindex="active === index ? 0 : -1"
+              @click="active = index"
             >
-              <span class="code-copy-icons" aria-hidden="true">
-                <KcqIcon name="copy" class="code-copy-idle" />
-                <KcqIcon name="check" class="code-copy-done" />
-              </span>
+              {{ snippet.label }}
             </button>
-            <span class="visually-hidden" aria-live="polite">{{ copied && active === index ? t("home.developers.copied") : "" }}</span>
+            <span
+              v-if="indicator"
+              class="code-tab-indicator"
+              aria-hidden="true"
+              :style="{ '--x': `${indicator.x}px`, '--w': indicator.width }"
+            />
           </div>
-          <!-- Build-time Shiki output of our own snippet source (no user input). -->
-          <pre class="code" tabindex="0" translate="no"><code v-html="highlighted.get(snippet.id)" /></pre>
+          <div class="code-panels">
+            <div
+              v-for="(snippet, index) in SNIPPETS"
+              :id="`panel-${snippet.id}`"
+              :key="snippet.id"
+              role="tabpanel"
+              :aria-labelledby="`tab-${snippet.id}`"
+              class="code-panel"
+              :data-active="active === index || undefined"
+              :inert="active !== index || undefined"
+            >
+              <div class="code-bar">
+                <span class="code-file" translate="no">{{ snippet.file }}</span>
+                <button
+                  type="button"
+                  class="code-copy-pill"
+                  :data-copied="copied || undefined"
+                  :aria-label="t('home.developers.copy')"
+                  @click="copy(snippet.code)"
+                >
+                  <KcqIcon :name="copied ? 'check' : 'code'" :size="13" />
+                  <span>{{ copied ? t("home.developers.copied") : t("home.developers.copy") }}</span>
+                </button>
+                <span class="visually-hidden" aria-live="polite">
+                  {{ copied && active === index ? t("home.developers.copied") : "" }}
+                </span>
+              </div>
+              <pre class="code" tabindex="0" translate="no"><code v-html="highlighted.get(snippet.id)" /></pre>
+            </div>
+          </div>
         </div>
+
+        <aside id="trust" class="tv-trust-card tv-card">
+          <div class="tv-trust-top">
+            <h3 class="tv-trust-title">{{ t("home.trust.heading") }}</h3>
+            <p class="tv-trust-body">{{ t("home.trust.body") }}</p>
+            <p class="tv-trust-detail">{{ t("home.trust.detail", { brand: brand.name }) }}</p>
+          </div>
+          <div class="tv-trust-bottom">
+            <ul class="fact-pills">
+              <li v-for="fact in trustFacts" :key="fact" class="fact-pill">{{ fact }}</li>
+            </ul>
+            <div class="tv-community-links">
+              <a :href="LINKS.github" rel="noopener" class="tv-comm-pill">
+                <span>GitHub</span>
+                <KcqIcon name="external" :size="12" />
+              </a>
+              <a :href="LINKS.qq" rel="noopener" class="tv-comm-pill">
+                <span>{{ t("home.community.qq") }}</span>
+                <KcqIcon name="external" :size="12" />
+              </a>
+              <a :href="LINKS.telegram" rel="noopener" class="tv-comm-pill">
+                <span>{{ t("home.community.telegram") }}</span>
+                <KcqIcon name="external" :size="12" />
+              </a>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
-  </PageSection>
+  </section>
 </template>
 <style scoped>
-.dev-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+.tv-dev-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 48px);
   min-width: 0;
-  max-width: 100%;
-  gap: var(--klc-space-12) var(--klc-space-16);
 }
-/* Token colours: only pairs that hold AA on the window ground (ink, ink-2, accent text). */
+.tv-dev-head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+  max-width: 54rem;
+  margin-inline: auto;
+}
+.tv-dev-head h2 {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.tv-dev-head h2 span {
+  display: block;
+  padding-bottom: 0.05em;
+}
+.tv-dev-lede {
+  max-width: 42rem;
+}
+
+/* Twin Portal Cards (exact TradingView /lightweight-charts/ hero pair) */
+.tv-portal-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 44rem;
+  width: 100%;
+  margin-inline: auto;
+}
+@media (min-width: 640px) {
+  .tv-portal-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.tv-portal-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px;
+  border-radius: 18px;
+  text-decoration: none;
+  transition: border-color var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tv-portal-card:hover {
+    border-color: var(--kcq-ink-2);
+    text-decoration: none;
+  }
+}
+.tv-portal-meta {
+  display: grid;
+  gap: 6px;
+}
+.tv-portal-title {
+  font-family: var(--kcq-font-display);
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.tv-portal-sub {
+  font-size: 14px;
+  color: var(--kcq-ink-soft);
+}
+.tv-portal-ext {
+  color: var(--kcq-ink-2);
+  margin-top: 2px;
+}
+
+.tv-install-row {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.tv-dev-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .tv-dev-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: stretch;
+  }
+}
+
 .code-window {
   --shiki-foreground: var(--kcq-ink);
   --shiki-background: transparent;
@@ -165,9 +298,6 @@ function onKey(event: KeyboardEvent) {
   --shiki-token-punctuation: var(--kcq-ink-2);
   --shiki-token-link: var(--kcq-accent-ink);
   min-width: 0;
-  max-width: 58rem;
-  border: 1px solid var(--kcq-rule);
-  border-radius: var(--klc-radius-lg);
   background: var(--kcq-surface);
   overflow: hidden;
 }
@@ -175,37 +305,24 @@ function onKey(event: KeyboardEvent) {
   position: relative;
   display: flex;
   overflow-x: auto;
-  padding-inline: var(--klc-space-8);
+  padding-inline: 12px;
   border-bottom: 1px solid var(--kcq-rule);
   scrollbar-width: none;
 }
 .code-tab {
   flex: none;
-  /* Flush against the tab strip's scroll edge: the ring draws inside. */
   outline-offset: -2px;
-  border-radius: var(--klc-radius-sm) var(--klc-radius-sm) 0 0;
-  min-height: var(--klc-density-touch);
-  padding-inline: var(--klc-space-12);
+  min-height: 44px;
+  padding-inline: 14px;
   border: 0;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   background: transparent;
   color: var(--kcq-ink-2);
   cursor: pointer;
-  transition-property: color, border-color;
-  transition-duration: var(--klc-motion-dur-fast);
-  transition-timing-function: var(--klc-motion-ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .code-tab:hover {
-    color: var(--kcq-ink);
-  }
 }
 .code-tab[aria-selected="true"] {
   color: var(--kcq-ink);
-}
-.code-tabs:not([data-indicator]) .code-tab[aria-selected="true"] {
-  border-bottom-color: var(--kcq-accent);
 }
 .code-tab-indicator {
   position: absolute;
@@ -233,101 +350,122 @@ function onKey(event: KeyboardEvent) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--klc-space-4) var(--klc-space-4) var(--klc-space-4) var(--klc-space-16);
+  gap: 8px;
+  padding: 12px 16px 6px;
 }
 .code-file {
-  font-size: var(--klc-text-12-font-size);
-  line-height: var(--klc-text-12-line-height);
+  font-size: 12px;
   color: var(--kcq-ink-2);
 }
-.code-copy {
-  display: inline-grid;
-  place-items: center;
-  width: var(--klc-density-comfortable);
-  height: var(--klc-density-comfortable);
-  padding: 0;
-  border: 0;
-  border-radius: var(--klc-radius-sm);
+/* TradingView `</> 获取这个图表` style code button */
+.code-copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--kcq-rule);
+  border-radius: 8px;
   background: transparent;
-  color: var(--kcq-ink-2);
+  color: var(--kcq-ink-soft);
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
-  transition-property: transform, color, background-color;
-  transition-duration: var(--klc-motion-dur-press);
-  transition-timing-function: var(--klc-motion-ease-out);
 }
-.code-copy[data-copied] {
+.code-copy-pill:hover,
+.code-copy-pill[data-copied] {
+  border-color: var(--kcq-accent);
   color: var(--kcq-ink);
 }
-.code-copy:active {
-  transform: scale(var(--kcq-press-icon));
-}
-@media (hover: hover) and (pointer: fine) {
-  .code-copy:hover {
-    color: var(--kcq-ink);
-    background: var(--kcq-hover);
-  }
-}
-.code-copy-icons {
-  display: inline-grid;
-}
-.code-copy-icons > * {
-  grid-area: 1 / 1;
-  transition-property: opacity, filter, transform;
-  transition-duration: 130ms;
-  transition-timing-function: var(--klc-motion-ease-out);
-}
-.code-copy-done {
-  opacity: 0;
-  filter: blur(2px);
-  transform: scale(0.6);
-  color: var(--kcq-ink);
-}
-[data-copied] .code-copy-idle {
-  opacity: 0;
-  filter: blur(2px);
-  transform: scale(0.98);
-}
-/* The check lands on the spring (300 / 30): the one tactile beat of a successful copy. */
-[data-copied] .code-copy-done {
-  opacity: 1;
-  filter: none;
-  transform: none;
-  transition-duration: 130ms, 130ms, var(--kcq-spring-duration);
-  transition-timing-function: var(--klc-motion-ease-out), var(--klc-motion-ease-out), var(--kcq-ease-spring);
-}
-/* Long lines scroll inside the pane only; the page never scrolls sideways. */
 .code {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--kcq-rule-strong) transparent;
   outline-offset: -2px;
-  border-radius: 0 0 var(--klc-radius-lg) var(--klc-radius-lg);
-  padding: var(--klc-space-4) var(--klc-space-16) var(--klc-space-24) 0;
-  font-size: var(--klc-text-copy-14-font-size);
+  padding: 6px 16px 24px 0;
+  font-size: 13.5px;
   line-height: 22px;
   color: var(--kcq-ink);
   tab-size: 2;
   counter-reset: line;
 }
-/* Line numbers in the gutter, not in the copied text (research G1). */
 .code :deep(.line) {
   counter-increment: line;
 }
 .code :deep(.line)::before {
   content: counter(line);
   display: inline-block;
-  width: var(--klc-space-48);
-  padding-right: var(--klc-space-16);
+  width: 44px;
+  padding-right: 14px;
   text-align: right;
   color: var(--kcq-ink-2);
   opacity: 0.6;
   user-select: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .code-copy-icons > * {
-    filter: none !important;
-    transform: none !important;
-  }
+
+/* Right Trust & BYOK Card */
+.tv-trust-card {
+  display: grid;
+  align-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 3vw, 36px);
+}
+.tv-trust-top {
+  display: grid;
+  gap: 14px;
+}
+.tv-trust-title {
+  font-family: var(--kcq-font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--kcq-ink);
+}
+.tv-trust-body {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--kcq-ink-soft);
+}
+.tv-trust-detail {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--kcq-ink-2);
+}
+.tv-trust-bottom {
+  display: grid;
+  gap: 16px;
+}
+.fact-pills,
+.tv-community-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fact-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--kcq-accent) 32%, var(--kcq-rule));
+  background: var(--kcq-accent-wash);
+  color: var(--kcq-accent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.tv-comm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--kcq-rule);
+  border-radius: 999px;
+  color: var(--kcq-ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.tv-comm-pill:hover {
+  border-color: var(--kcq-accent);
+  color: var(--kcq-accent-text);
+  text-decoration: none;
 }
 </style>

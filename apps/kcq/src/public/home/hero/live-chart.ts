@@ -15,9 +15,10 @@ import {
 import {
   createHttpMarketDataTransport,
   createMarketDataHost,
+  type InstrumentDescriptor,
 } from "@363045841yyt/klinechart-core/market-data";
 import { wrapHostedMarketFetch } from "../../../v1-wire-bridge";
-import { type Bar, HERO_INSTRUMENT, HERO_MARKETS, HERO_QUERY, type HeroMarket } from "./bars";
+import { type Bar, HERO_MARKETS, HERO_QUERY, type HeroMarket, type HeroMarketId } from "./bars";
 import { createHeroDataSource } from "./hero-data-source";
 
 /** Read live daily bars for any hero market; rejects on transport or protocol failure. */
@@ -82,6 +83,7 @@ export interface ChartGeometry {
 export interface HeroChart {
   readonly controller: ChartController;
   setBars(bars: readonly Bar[]): void;
+  setMarket(marketId: HeroMarketId, bars: readonly Bar[]): Promise<void>;
   setMode(mode: "light" | "dark"): void;
   geometry(): ChartGeometry;
   barAt(x: number): Bar | null;
@@ -95,7 +97,7 @@ const POINTER_EVENTS = ["pointerdown", "pointermove", "pointerup", "pointerleave
 
 export async function mountHeroChart(
   container: HTMLDivElement,
-  options: { bars: readonly Bar[]; mode: "light" | "dark" },
+  options: { marketId?: HeroMarketId; bars: readonly Bar[]; mode: "light" | "dark" },
 ): Promise<HeroChart> {
   const doc = container.ownerDocument;
   const scroller = doc.createElement("div");
@@ -113,10 +115,22 @@ export async function mountHeroChart(
   scroller.append(content);
   container.append(scroller, rightAxisLayer);
 
-  const feed = createHeroDataSource(options.bars);
+  let currentMarketId: HeroMarketId = options.marketId ?? "600519";
+  let switchSeq = 0;
+
+  const feed = createHeroDataSource(options.bars, currentMarketId);
   const marketDataContext = createMarketDataHost();
   marketDataContext.registerDataSource(feed.source);
-  const instrument = await marketDataContext.resolveInstrument(feed.source.id, HERO_INSTRUMENT.id);
+
+  const resolvedByMarket = new Map<HeroMarketId, InstrumentDescriptor>();
+  for (const market of HERO_MARKETS) {
+    const inst = await marketDataContext.resolveInstrument(feed.source.id, market.instrument.id);
+    resolvedByMarket.set(market.id, inst);
+  }
+
+  const initialMarket = HERO_MARKETS.find((item) => item.id === currentMarketId) ?? HERO_MARKETS[0]!;
+  const initialInstrument = resolvedByMarket.get(initialMarket.id)!;
+
   const definitions = createDefinitionRegistry();
   const runtime = createMarketRuntime({ market: marketDataContext, definitions, clock: systemClock });
   const controller = await createChartController({
@@ -125,7 +139,15 @@ export async function mountHeroChart(
     rightAxisLayer,
     xAxisCanvas,
     runtime,
-    symbols: [{ instrument, period: HERO_QUERY.period, adjust: HERO_QUERY.adjustment }],
+    layoutRestore: false,
+    symbols: [
+      {
+        instrument: initialInstrument,
+        period: HERO_QUERY.period,
+        adjust: initialMarket.adjustment,
+        incremental: false,
+      },
+    ],
     theme: options.mode,
     rightAxisWidth: 0,
     minKWidth: MIN_K_WIDTH,
@@ -223,9 +245,32 @@ export async function mountHeroChart(
     }),
   ];
 
+  async function setMarket(marketId: HeroMarketId, bars: readonly Bar[]): Promise<void> {
+    feed.setMarketBars(marketId, bars);
+    if (marketId === currentMarketId) return;
+    const market = HERO_MARKETS.find((item) => item.id === marketId);
+    const instrument = resolvedByMarket.get(marketId);
+    if (!market || !instrument) return;
+    currentMarketId = marketId;
+    const seq = ++switchSeq;
+    await controller.setPrimaryMarket({
+      instrument,
+      period: HERO_QUERY.period,
+      adjust: market.adjustment,
+      incremental: false,
+    });
+    if (seq !== switchSeq) return;
+    controller.resetPanePriceAxis("main");
+    fit();
+    notify();
+  }
+
   return {
     controller,
-    setBars: feed.setBars,
+    setBars(bars) {
+      feed.setMarketBars(currentMarketId, bars);
+    },
+    setMarket,
     setMode(mode) {
       controller.setTheme(mode);
     },

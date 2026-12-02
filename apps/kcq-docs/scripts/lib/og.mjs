@@ -193,10 +193,10 @@ export async function renderOgImages(dist) {
   const dark = readAll(tokens, /(?:^|\n)\[data-theme='dark'\]\s*\{([^}]*)\}/g);
   const root = readAll(tokens, /(?:^|\n):root\s*\{([^}]*)\}/g);
   const colors = {
-    ground: dark.get("--klc-color-ui-background"),
-    ink: dark.get("--klc-color-ui-text"),
-    muted: dark.get("--klc-color-ui-muted"),
-    rule: dark.get("--klc-color-ui-border"),
+    ground: "#000000",
+    ink: "#FFFFFF",
+    muted: "#8C8C8C",
+    rule: "#303030",
     accent: root.get("--klc-brand-accent"),
   };
   for (const [key, value] of Object.entries(colors)) {

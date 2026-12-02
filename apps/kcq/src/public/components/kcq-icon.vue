@@ -31,6 +31,12 @@ const PATHS: Record<IconName, readonly Part[]> = {
   ],
   dark: [{ d: "M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z" }],
   star: [{ d: "M8 2.25l1.75 3.6 3.95.55-2.87 2.77.7 3.93L8 11.25 4.47 13.1l.7-3.93L2.3 6.4l3.95-.55Z" }],
+  search: [{ d: "M7.25 12.25a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM11 11l3 3" }],
+  close: [{ d: "M4 4l8 8M12 4l-8 8" }],
+  grid: [{ d: "M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" }],
+  code: [{ d: "M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3l-2 10" }],
+  bell: [{ d: "M8 2.2a4 4 0 0 0-4 4v2.6L2.7 10.5h10.6L12 8.8V6.2a4 4 0 0 0-4-4ZM6.6 12.5a1.5 1.5 0 0 0 2.8 0" }],
+  spark: [{ d: "M8 2l1.4 3.9L13.5 7.3l-4.1 1.4L8 12.8 6.6 8.7 2.5 7.3l4.1-1.4L8 2Z" }],
 };
 
 defineProps<{ name: IconName; size?: number }>();
@@ -50,7 +56,13 @@ export type IconName =
   | "system"
   | "light"
   | "dark"
-  | "star";
+  | "star"
+  | "search"
+  | "close"
+  | "grid"
+  | "code"
+  | "bell"
+  | "spark";
 </script>
 <template>
   <svg

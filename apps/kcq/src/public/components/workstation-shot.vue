@@ -13,7 +13,7 @@ import shotLight1200 from "../home/workstation/workstation-light-1200.webp";
 import shotLight2400 from "../home/workstation/workstation-light-2400.webp";
 import type { ThemeMode } from "../theme";
 
-defineProps<{ alt: string }>();
+const props = withDefaults(defineProps<{ alt: string; eager?: boolean }>(), { eager: false });
 
 const CAPTURES: readonly { mode: ThemeMode; src: string; srcset: string }[] = [
   { mode: "light", src: shotLight1200, srcset: `${shotLight1200} 1200w, ${shotLight2400} 2400w` },
@@ -21,15 +21,9 @@ const CAPTURES: readonly { mode: ThemeMode; src: string; srcset: string }[] = [
 ];
 const sizes = "(min-width: 1344px) 1280px, calc(100vw - 64px)";
 
-/**
- * The capture loads when its frame is within a screen of the viewport, not at page load: the
- * browser's own lazy loading starts 1250–2500px early, which on phones is the first view's network.
- * The frame holds the capture's ratio, so nothing shifts; the caption carries the alt text.
- */
 const frame = ref<HTMLElement>();
-const near = ref(false);
-/** Each capture fades in once decoded (a loading state, ADR §1 P1), over the frame's own ground. */
-const loaded = reactive<Record<ThemeMode, boolean>>({ light: false, dark: false });
+const near = ref(props.eager);
+const loaded = reactive<Record<ThemeMode, boolean>>({ light: props.eager, dark: props.eager });
 const { stop } = useIntersectionObserver(
   frame,
   ([entry]) => {
@@ -53,8 +47,8 @@ const { stop } = useIntersectionObserver(
         :alt="alt"
         width="1440"
         height="852"
-        loading="lazy"
-        decoding="async"
+        :loading="eager ? 'eager' : 'lazy'"
+        :decoding="eager ? 'sync' : 'async'"
         :data-loaded="loaded[capture.mode] || undefined"
         @load="loaded[capture.mode] = true"
       />

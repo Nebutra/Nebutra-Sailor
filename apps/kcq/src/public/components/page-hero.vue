@@ -40,11 +40,26 @@ defineExpose({ root });
 </template>
 <style scoped>
 .page-hero {
+  position: relative;
+  overflow: clip;
   padding-block: var(--klc-space-48) var(--kcq-band-space);
+  background-image: radial-gradient(
+    52rem 20rem at 30% 0%,
+    rgba(41, 98, 255, 0.18),
+    rgba(124, 77, 255, 0.08) 52%,
+    transparent 88%
+  );
+}
+:root[data-theme="light"] .page-hero {
+  background-image: radial-gradient(
+    52rem 20rem at 30% 0%,
+    rgba(41, 98, 255, 0.08),
+    transparent 82%
+  );
 }
 @media (min-width: 1024px) {
   .page-hero {
-    padding-top: var(--klc-space-96);
+    padding-top: var(--klc-space-80);
   }
 }
 .page-hero-copy {
@@ -52,9 +67,10 @@ defineExpose({ root });
   justify-items: start;
   gap: var(--klc-space-24);
 }
-/* About 760px: a deck sentence in three lines at 56px (two lines of Han at 48px). */
 .page-hero-heading {
-  max-width: 47.5rem;
+  font-family: var(--kcq-font-display);
+  font-weight: 700;
+  max-width: 52rem;
 }
 .page-hero-lede,
 .page-hero-details {
