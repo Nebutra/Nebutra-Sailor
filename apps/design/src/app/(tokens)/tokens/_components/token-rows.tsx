@@ -1,16 +1,18 @@
 /**
- * Row renderers shared by the token pages.
+ * Row renderers shared by the token reference tables.
  *
- * These take a `MeasuredColor` or a `SimpleToken` — objects computed in
- * `src/lib/tokens` from the DTCG source — and render them. They contain no token
- * values of their own.
+ * Clean by default: every token name or Tailwind utility is one-click copyable
+ * via `CopyTokenPill`, and verbose JSON `$description` memos are no longer
+ * dumped below every row.
  */
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@nebutra/ui/primitives";
 import type { ReactNode } from "react";
+import { LocaleText } from "@/components/locale-provider";
 import type { MeasuredColor, Pairing, SimpleToken, Token } from "@/lib/tokens";
 import { formatRatio, TIER_LABEL } from "@/lib/tokens";
 import { Chip, Mono, Td, Th, Tr, VarName } from "./primitives";
+import { CopyTokenPill } from "./token-interactive";
 
 function ChipWithTooltip({
   tone = "neutral",
@@ -48,8 +50,7 @@ export function Swatch({
   title?: string;
 }) {
   const dimension = size === "lg" ? "h-14 w-14" : size === "sm" ? "h-5 w-5" : "h-9 w-9";
-  const tooltipLabel =
-    hex === null ? "Value resolves at runtime — cannot be painted at build time" : (title ?? hex);
+  const tooltipLabel = hex === null ? "Resolves at runtime via CSS var()" : (title ?? hex);
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -58,8 +59,8 @@ export function Swatch({
           tabIndex={0}
           className={
             hex === null
-              ? `${dimension} shrink-0 rounded-md bg-muted`
-              : `${dimension} shrink-0 rounded-md shadow-ambient-sm`
+              ? `${dimension} shrink-0 rounded-md border border-border bg-muted`
+              : `${dimension} shrink-0 rounded-md border border-border/60 shadow-ambient-sm`
           }
           style={hex === null ? undefined : { backgroundColor: hex }}
         />
@@ -76,7 +77,7 @@ export function OklchCell({ entry }: { entry: MeasuredColor }) {
   }
   const { l, c, h } = entry.oklch;
   return (
-    <span className="font-mono text-[12px] text-muted-foreground tabular-nums">
+    <span className="font-mono text-muted-foreground text-xs tabular-nums">
       L* {(l * 100).toFixed(1)} · C {c.toFixed(3)} · H {h.toFixed(1)}°
     </span>
   );
@@ -92,14 +93,13 @@ function verdictLabel(pairing: Pairing): string {
   const { verdict } = pairing;
   if (verdict.required === null) return formatRatio(verdict.ratio);
   if (verdict.passes) return formatRatio(verdict.ratio);
-  return `${formatRatio(verdict.ratio)} · below ${verdict.required}:1`;
+  return `${formatRatio(verdict.ratio)} · <${verdict.required}:1`;
 }
 
-/** One measured pairing, with the bar it is measured against. */
 export function PairingChip({ pairing }: { pairing: Pairing }) {
   const large =
     pairing.verdict.passes === false && pairing.verdict.passesLarge
-      ? " · clears the 3:1 large-text bar"
+      ? " · clears 3:1 large-text"
       : "";
   return (
     <ChipWithTooltip
@@ -114,11 +114,7 @@ export function PairingChip({ pairing }: { pairing: Pairing }) {
 
 export function PairingList({ entry }: { entry: MeasuredColor }) {
   if (entry.pairings.length === 0) {
-    return (
-      <span className="text-[12px] text-muted-foreground italic">
-        no backdrop declared in the source
-      </span>
-    );
+    return <span className="text-muted-foreground text-xs">—</span>;
   }
   return (
     <span className="flex flex-wrap gap-1">
@@ -129,7 +125,6 @@ export function PairingList({ entry }: { entry: MeasuredColor }) {
   );
 }
 
-/** Provenance: which file won, whether it is aliased, whether it is computed. */
 export function Provenance({ token }: { token: Token }) {
   return (
     <span className="flex flex-wrap items-center gap-1">
@@ -140,10 +135,7 @@ export function Provenance({ token }: { token: Token }) {
         {token.source}.json
       </ChipWithTooltip>
       {token.derivation ? (
-        <ChipWithTooltip
-          tone="accent"
-          tooltip={`Computed at build time by scripts/derive-border-tier.mjs in ${token.derivation.space} — this value is not written anywhere in the source`}
-        >
+        <ChipWithTooltip tone="accent" tooltip={`Derived in ${token.derivation.space}`}>
           computed
         </ChipWithTooltip>
       ) : null}
@@ -152,17 +144,9 @@ export function Provenance({ token }: { token: Token }) {
           → {token.aliasTarget}
         </ChipWithTooltip>
       ) : null}
-      {token.overrides.length > 0 ? (
-        <ChipWithTooltip
-          tone="warn"
-          tooltip={`Also declared in ${token.overrides.join(", ")} — this mode’s declaration wins`}
-        >
-          overrides {token.overrides.join("+")}
-        </ChipWithTooltip>
-      ) : null}
       {token.runtimeOnly ? (
-        <ChipWithTooltip tone="neutral" tooltip="Value contains var() — resolves in the browser">
-          runtime var()
+        <ChipWithTooltip tone="neutral" tooltip="Resolves in the browser via var()">
+          var()
         </ChipWithTooltip>
       ) : null}
     </span>
@@ -173,11 +157,19 @@ export function ColorTableHead() {
   return (
     <thead>
       <tr>
-        <Th className="w-[12.5rem]">Token</Th>
-        <Th className="w-[9rem]">Value</Th>
-        <Th className="w-[13rem]">OKLCH</Th>
-        <Th>Measured contrast</Th>
-        <Th className="w-[16rem]">Source</Th>
+        <Th className="w-[13rem]">
+          <LocaleText en="Token" zh="令牌" />
+        </Th>
+        <Th className="w-[9rem]">
+          <LocaleText en="Value" zh="色值" />
+        </Th>
+        <Th className="w-[12.5rem]">OKLCH</Th>
+        <Th>
+          <LocaleText en="Contrast" zh="实测对比度" />
+        </Th>
+        <Th className="w-[13rem]">
+          <LocaleText en="Source" zh="来源" />
+        </Th>
       </tr>
     </thead>
   );
@@ -185,14 +177,19 @@ export function ColorTableHead() {
 
 export function ColorRow({ entry, index }: { entry: MeasuredColor; index: number }) {
   const { token } = entry;
+  const copyTarget = token.cssVar ? `var(--${token.cssVar})` : token.resolved;
   return (
     <Tr index={index}>
       <Td>
-        <span className="flex items-center gap-3">
+        <span className="flex items-center gap-2.5">
           <Swatch hex={entry.hex} size="sm" />
           <span className="min-w-0">
-            <VarName name={token.cssVar} />
-            <span className="block text-[11px] text-muted-foreground">
+            {token.cssVar ? (
+              <CopyTokenPill label={`--${token.cssVar}`} value={copyTarget} />
+            ) : (
+              <VarName name={token.cssVar} />
+            )}
+            <span className="mt-0.5 block ps-2 text-2xs text-muted-foreground">
               {entry.role === "unknown" ? TIER_LABEL[token.tier] : entry.role}
             </span>
           </span>
@@ -201,20 +198,7 @@ export function ColorRow({ entry, index }: { entry: MeasuredColor; index: number
       <Td>
         <Mono>{token.resolved}</Mono>
         {entry.alpha < 1 ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <span
-                // biome-ignore lint/a11y/noNoninteractiveTabindex: a tooltip trigger has to be reachable by keyboard
-                tabIndex={0}
-                className="block w-fit text-[11px] text-muted-foreground"
-              >
-                α {entry.alpha} · over --background
-              </span>
-            </TooltipTrigger>
-            <TooltipContent className="text-xs">
-              Composited over the page background before measuring
-            </TooltipContent>
-          </Tooltip>
+          <span className="block text-2xs text-muted-foreground">α {entry.alpha}</span>
         ) : null}
       </Td>
       <Td>
@@ -230,92 +214,57 @@ export function ColorRow({ entry, index }: { entry: MeasuredColor; index: number
   );
 }
 
-/** Description straight out of the source, or a note that there is none. */
-export function DescriptionRow({ entry, index }: { entry: MeasuredColor; index: number }) {
-  if (!entry.token.slotDescription) return null;
-  return (
-    <tr className={index % 2 === 1 ? "bg-muted/35" : undefined}>
-      <td colSpan={5} className="pb-3 ps-3">
-        <p className="max-w-4xl text-[12px] text-muted-foreground leading-relaxed">
-          {entry.token.slotDescriptionBorrowed ? (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <span
-                  // biome-ignore lint/a11y/noNoninteractiveTabindex: a tooltip trigger has to be reachable by keyboard
-                  tabIndex={0}
-                  className="me-1.5 font-mono text-[11px] uppercase"
-                >
-                  slot:
-                </span>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-xs text-xs">
-                This mode’s declaration carries no description; the slot is documented in the other
-                mode
-              </TooltipContent>
-            </Tooltip>
-          ) : null}
-          {entry.token.slotDescription}
-        </p>
-      </td>
-    </tr>
-  );
+/** Kept as a clean no-op export so any legacy call site compiles without noise. */
+export function DescriptionRow(_props: { entry: MeasuredColor; index: number }) {
+  return null;
 }
 
-/** A non-colour token: value, how to use it, provenance. */
 export function SimpleRow({ item, index }: { item: SimpleToken; index: number }) {
+  const utilityOrFallback = item.use.utility ?? item.use.fallback;
   return (
     <Tr index={index}>
       <Td className="w-[14rem]">
-        <VarName name={item.token.cssVar} />
-      </Td>
-      <Td className="w-[16rem]">
-        <Mono>{item.token.resolved}</Mono>
-      </Td>
-      <Td className="w-[13rem]">
-        {item.use.utility ? (
-          <Mono>{item.use.utility}</Mono>
+        {item.token.cssVar ? (
+          <CopyTokenPill label={`--${item.token.cssVar}`} value={`var(--${item.token.cssVar})`} />
         ) : (
-          <span className="flex flex-col gap-0.5">
-            <Mono>{item.use.fallback}</Mono>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <span
-                  // biome-ignore lint/a11y/noNoninteractiveTabindex: a tooltip trigger has to be reachable by keyboard
-                  tabIndex={0}
-                  className="w-fit text-[11px] text-muted-foreground"
-                >
-                  no Tailwind utility
-                </span>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-xs text-xs">
-                {`No utility: ${item.use.requires} is not declared in an @theme block`}
-              </TooltipContent>
-            </Tooltip>
-          </span>
+          <VarName name={item.token.cssVar} />
         )}
       </Td>
+      <Td className="w-[15rem]">
+        <Mono>{item.token.resolved}</Mono>
+      </Td>
+      <Td className="w-[14rem]">
+        <CopyTokenPill value={utilityOrFallback} />
+      </Td>
       <Td>
-        <span className="flex flex-col gap-1">
-          <Provenance token={item.token} />
-          {item.token.slotDescription ? (
-            <span className="max-w-2xl text-[12px] text-muted-foreground leading-relaxed">
-              {item.token.slotDescription}
-            </span>
-          ) : null}
-        </span>
+        <Provenance token={item.token} />
       </Td>
     </Tr>
   );
 }
 
-export function SimpleTableHead({ valueLabel = "Value" }: { valueLabel?: string }) {
+export function SimpleTableHead({
+  valueLabel = "Value",
+  valueLabelZh = "参数值",
+}: {
+  valueLabel?: string;
+  valueLabelZh?: string;
+}) {
   return (
     <thead>
       <tr>
-        <Th>Token</Th>
-        <Th>{valueLabel}</Th>
-        <Th>Use</Th>
-        <Th>Source</Th>
+        <Th>
+          <LocaleText en="Token" zh="令牌" />
+        </Th>
+        <Th>
+          <LocaleText en={valueLabel} zh={valueLabelZh} />
+        </Th>
+        <Th>
+          <LocaleText en="Class / CSS" zh="推荐写法" />
+        </Th>
+        <Th>
+          <LocaleText en="Source" zh="来源" />
+        </Th>
       </tr>
     </thead>
   );

@@ -109,16 +109,6 @@ export const ECOSYSTEM: readonly EcosystemItem[] = [
     href: "/showcase",
   },
   {
-    id: "adoption",
-    name: "Adoption",
-    audience: ["develop"],
-    status: "beta",
-    summary:
-      "Which components the Nebutra products actually use, so you can tell what is settled from what is only offered.",
-    basis: "New on this site and still changing.",
-    href: "/adoption",
-  },
-  {
     id: "skill",
     name: "Agent skills",
     audience: ["agent"],

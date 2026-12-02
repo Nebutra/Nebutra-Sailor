@@ -1,114 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment } from "react";
+import type { ReactNode } from "react";
 import { LocaleText } from "@/components/locale-provider";
 import {
   aliases,
   assertStillMissing,
-  belowReference,
   elevationRamp,
   failures,
-  formatRatio,
   MODES,
   REGISTERED_COUNT,
   SOURCE_FILES,
   scales,
   semanticRoles,
   tokenSet,
-  unclaimed,
 } from "@/lib/tokens";
-import { Chip, Mono, Note, PageHeader, Panel, Section } from "./_components/primitives";
+import { Chip, Mono, PageHeader, Panel, Section } from "./_components/primitives";
+import { CollapsibleRawDrawer, TokenLayerFlowDiagram } from "./_components/token-interactive";
 
 export const metadata: Metadata = {
-  title: "Tokens",
+  title: "Foundations",
   description:
-    "Every token in the design system, generated from the DTCG source at build time — with computed OKLCH, measured contrast, and the layer each one belongs to.",
+    "Primitives, semantic roles, and live component surfaces across nine switchable design languages.",
 };
 
-const PAGES = [
-  {
-    href: "/tokens/color",
-    title: "Colour",
-    body: "The 12-step scales, the semantic roles, the brand aliases and the primitive palettes. Every step carries its resolved value, its computed OKLCH, and contrast measured against the backdrops the source pairs it with.",
-  },
-  {
-    href: "/tokens/elevation",
-    title: "Elevation",
-    body: "The shadow ramp on real surfaces in both modes at once, because the dark values are chosen independently rather than mirrored — which no table can show.",
-  },
-  {
-    href: "/tokens/shape",
-    title: "Shape and space",
-    body: "The radius ladder with its intent aliases, container widths, breakpoints — and a straight account of why there is no spacing scale here.",
-  },
-  {
-    href: "/tokens/type",
-    title: "Type",
-    body: "Font stacks rendered in themselves, letter-spacing and line-height applied to the same string. Font size is not tokenised, and the page says so.",
-  },
-  {
-    href: "/tokens/motion",
-    title: "Motion",
-    body: "Four duration rails named for intent, four easing curves, each animated at its own value and stopped under prefers-reduced-motion.",
-  },
-  {
-    href: "/tokens/layers",
-    title: "Layers",
-    body: "Which file is source and which is output, decided by reading each file's own header. Plus the nine values per mode that nobody wrote — the computed border tier.",
-  },
-  {
-    href: "/tokens/traps",
-    title: "Two traps",
-    body: "The two ways a correct token silently renders nothing, demonstrated live and side by side with the version that works.",
-  },
-  {
-    href: "/tokens/switchability",
-    title: "Switchability",
-    body: "Which Brand Package dimensions actually move a pixel — measured by the same CI guard that fails on inert dimensions, regenerated on every design-site build.",
-  },
-];
-
-function splitTokenSourcePath(path: string): { dir: string; file: string } {
-  const marker = "tokens/";
-  const idx = path.indexOf(marker);
-  if (idx !== -1) {
-    const splitAt = idx + marker.length;
-    return {
-      dir: path.slice(0, splitAt),
-      file: path.slice(splitAt),
-    };
-  }
-  const lastSlash = path.lastIndexOf("/");
-  if (lastSlash === -1) return { dir: "", file: path };
-  return {
-    dir: path.slice(0, lastSlash + 1),
-    file: path.slice(lastSlash + 1),
-  };
-}
-
-function SlashBreakPath({ value }: { value: string }) {
-  const parts = value.split("/");
-  return (
-    <>
-      {parts.map((part, i) => (
-        <Fragment key={`${part}-${i}`}>
-          {part}
-          {i < parts.length - 1 ? (
-            <>
-              /<wbr />
-            </>
-          ) : null}
-        </Fragment>
-      ))}
-    </>
-  );
+interface FoundationCard {
+  href: string;
+  titleEn: string;
+  titleZh: string;
+  bodyEn: string;
+  bodyZh: string;
+  preview: ReactNode;
 }
 
 export default function TokensIndexPage() {
   assertStillMissing("light");
 
-  const light = tokenSet("light");
-  const leftovers = unclaimed("light");
+  const lightCount = tokenSet("light").tokens.length;
 
   const summary = MODES.map((mode) => {
     const colours = [
@@ -119,191 +46,221 @@ export default function TokensIndexPage() {
     return {
       mode,
       total: tokenSet(mode).tokens.length,
-      required: failures(colours),
-      reference: belowReference(colours).length,
+      failingCount: failures(colours).length,
       modeSpecificShadows: elevationRamp(mode).filter((step) => step.otherMode !== null).length,
     };
   });
 
+  const totalContrastFailures = summary.reduce((acc, item) => acc + item.failingCount, 0);
+
+  const cards: readonly FoundationCard[] = [
+    {
+      href: "/tokens/color",
+      titleEn: "Color",
+      titleZh: "色彩系统",
+      bodyEn: "Neutral surfaces, semantic roles, and 12-step functional scales in light and dark.",
+      bodyZh: "亮暗独立调校的中性表面、语义角色与 12 阶功能色板。",
+      preview: (
+        <div className="flex items-center gap-2">
+          <span className="size-6 rounded-md border border-border bg-background" />
+          <span className="size-6 rounded-md border border-border bg-muted" />
+          <span className="size-6 rounded-md bg-foreground" />
+          <span className="size-6 rounded-md bg-primary" />
+          <span className="size-6 rounded-md bg-success" />
+        </div>
+      ),
+    },
+    {
+      href: "/tokens/type",
+      titleEn: "Type",
+      titleZh: "字体排印",
+      bodyEn:
+        "Display, UI, CJK, and monospace stacks paired with optical tracking and tabular figures.",
+      bodyZh: "西文标题、界面正文、中文混排与等宽代码字体栈及光学字距。",
+      preview: (
+        <div className="flex items-baseline gap-3">
+          <span className="font-heading text-2xl text-foreground tracking-display">Aa 永</span>
+          <span className="font-mono text-muted-foreground text-sm tabular-nums">0123.89</span>
+        </div>
+      ),
+    },
+    {
+      href: "/tokens/shape",
+      titleEn: "Shape & Space",
+      titleZh: "圆角与形态",
+      bodyEn:
+        "Concentric corner geometry, semantic radius aliases, and responsive container measures.",
+      bodyZh: "内外同心圆角几何、语义圆角角色与响应式容器尺度。",
+      preview: (
+        <div className="inline-flex rounded-panel border border-border bg-muted/60 p-1.5">
+          <div className="h-6 w-16 rounded-card border border-foreground/30 bg-card" />
+        </div>
+      ),
+    },
+    {
+      href: "/tokens/elevation",
+      titleEn: "Elevation",
+      titleZh: "阴影层级",
+      bodyEn: "Ambient, directional, and glass shadow ramps calibrated separately per mode.",
+      bodyZh: "针对亮色投影与暗色微光独立校准的阴影层级。",
+      preview: (
+        <div className="flex items-center gap-2.5">
+          <span className="h-6 w-10 rounded-md border border-border bg-card shadow-xs" />
+          <span className="h-6 w-10 rounded-md border border-border bg-card shadow-ambient-md" />
+        </div>
+      ),
+    },
+    {
+      href: "/tokens/motion",
+      titleEn: "Motion",
+      titleZh: "微动效令牌",
+      bodyEn: "Intent-named durations, spring physics, and reduced-motion contracts.",
+      bodyZh: "按交互意图命名的时长轨道、弹簧物理与减弱动态契约。",
+      preview: (
+        <svg aria-hidden="true" className="h-6 w-20 text-primary" fill="none" viewBox="0 0 80 24">
+          <title>Motion easing curve</title>
+          <path
+            d="M4 20 C 20 20, 22 4, 76 4"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeWidth="2"
+          />
+          <circle className="fill-primary" cx="76" cy="4" r="2.5" />
+        </svg>
+      ),
+    },
+    {
+      href: "/accessibility",
+      titleEn: "Accessibility",
+      titleZh: "无障碍规范",
+      bodyEn: "Measured WCAG contrast pairings, optical focus rings, and keyboard contracts.",
+      bodyZh: "构建期实测对比度门限、双层光学焦点环与全键盘可达契约。",
+      preview: (
+        <div className="flex items-center gap-2">
+          <Chip tone={totalContrastFailures === 0 ? "pass" : "fail"}>
+            {totalContrastFailures === 0 ? "WCAG AA · PASS" : `${totalContrastFailures} FAIL`}
+          </Chip>
+          <span className="font-mono text-2xs text-muted-foreground tabular-nums">
+            {lightCount} tokens
+          </span>
+        </div>
+      ),
+    },
+  ];
+
   return (
     <div>
-      <PageHeader eyebrow="tokens" title="Tokens">
+      <PageHeader eyebrow="tokens" title="Foundations" titleZh="基础令牌">
         <p>
           <LocaleText
-            en={
-              <>
-                {light.tokens.length} tokens per mode, read from four JSON files at build time and
-                rendered here with nothing typed in between. If a token is added to{" "}
-                <Mono>packages/design/design-tokens/tokens/**</Mono>, it appears on these pages at
-                the next build with no edit to this app. If one is renamed, the name changes here
-                too — the site and the token build import the <em>same</em> namer.
-              </>
-            }
-            zh={
-              <>
-                每个模式包含 {light.tokens.length} 个设计令牌，构建期直接读取下方四个 DTCG JSON
-                源文件并实时计算，中间零手写硬编码。向{" "}
-                <Mono>packages/design/design-tokens/tokens/**</Mono>{" "}
-                新增或重命名任意令牌后，下一次构建自动同步至此页面。
-              </>
-            }
-          />
-        </p>
-        <p>
-          <LocaleText
-            en="The point is not documentation. It is that a change to the design system has somewhere it becomes visible: a contrast ratio that drops below its bar shows up as a finding, and a shadow that stops resolving stops rendering on the elevation page."
-            zh="这里不仅是静态说明文档，更是设计系统的可视化验真台：任何跌破对比度门限的色彩配对都会作为告警浮现，任何失效的阴影变量都会在阴影页直观暴露。"
+            en="One three-layer token architecture across nine design languages: raw scales map to semantic roles, and components consume only roles."
+            zh="一套三层令牌架构驱动九种设计语言：底层色阶映射为语义角色，所有组件只消费语义角色。"
           />
         </p>
       </PageHeader>
 
-      <Section title="Where the numbers come from">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Object.entries(SOURCE_FILES).map(([key, path]) => {
-            const { dir, file } = splitTokenSourcePath(path);
-            return (
-              <Panel className="flex flex-col justify-between gap-2" key={key}>
-                <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest">
-                  {key}
-                </p>
-                <div className="mt-1 flex min-w-0 flex-col gap-1">
-                  {dir ? (
-                    <p className="m-0 font-mono text-2xs text-muted-foreground leading-snug">
-                      <SlashBreakPath value={dir} />
-                    </p>
-                  ) : null}
-                  <p className="m-0">
-                    <Mono className="font-medium text-foreground">
-                      <SlashBreakPath value={file} />
-                    </Mono>
-                  </p>
-                </div>
-              </Panel>
-            );
-          })}
-        </div>
-        <div className="mt-4">
-          <Note>
-            Everything downstream of those four files is generated —{" "}
-            <Mono>packages/design/tokens/styles.css</Mono> included. The{" "}
-            <Link className="underline decoration-dotted underline-offset-2" href="/tokens/layers">
-              layers page
-            </Link>{" "}
-            proves which is which by quoting each file's own header, and {REGISTERED_COUNT} of the
-            emitted variables are registered as Tailwind utilities.
-          </Note>
-        </div>
+      <Section
+        note={
+          <p>
+            <LocaleText
+              en="Switch any design language below to watch primitive scales rebind semantic CSS variables and reshape live components without touching component code."
+              zh="点击切换任意设计语言，直观观察原子尺度如何重绑定语义变量并实时改变真实组件形态。"
+            />
+          </p>
+        }
+        title="How tokens flow"
+        titleZh="三层令牌实时传导"
+      >
+        <TokenLayerFlowDiagram />
       </Section>
 
       <Section
-        title="Current state"
         note={
           <p>
-            Measured on this build. A required bar is one the source's own pairing has to clear; a
-            reference line is the 3:1 boundary figure, which WCAG 1.4.11 applies only where the
-            boundary is the sole means of identifying a component.
+            <LocaleText
+              en="Click any foundation to inspect interactive specimens and copy Tailwind utilities or CSS variables directly."
+              zh="进入任意视觉维度查看交互标本，并一键复制推荐的 Tailwind 工具类或 CSS 变量。"
+            />
           </p>
         }
+        title="Visual dimensions"
+        titleZh="六大视觉维度"
       >
-        <div className="grid gap-4 lg:grid-cols-2">
-          {summary.map((entry) => (
-            <Panel key={entry.mode} tone="muted">
-              <p className="mb-3 font-mono text-[11px] text-muted-foreground uppercase tracking-widest">
-                {entry.mode}
-              </p>
-              <dl className="space-y-2 text-[13px]">
-                <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-muted-foreground">tokens</dt>
-                  <dd className="font-mono tabular-nums">{entry.total}</dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-muted-foreground">pairings below a required bar</dt>
-                  <dd>
-                    {entry.required.length === 0 ? (
-                      <Chip tone="pass">none</Chip>
-                    ) : (
-                      <Chip tone="fail">{entry.required.length}</Chip>
-                    )}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-muted-foreground">below the 3:1 reference line</dt>
-                  <dd>
-                    <Chip tone="warn">{entry.reference}</Chip>
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-muted-foreground">mode-specific shadow steps</dt>
-                  <dd className="font-mono tabular-nums">{entry.modeSpecificShadows}</dd>
-                </div>
-              </dl>
-              {entry.required.length > 0 ? (
-                <ul className="mt-4 space-y-1.5">
-                  {entry.required.map(({ entry: measured, pairing }) => (
-                    <li
-                      key={`${measured.token.cssVar}-${pairing.backdrop.cssVar}`}
-                      className="text-[12.5px]"
-                    >
-                      <Mono>--{measured.token.cssVar}</Mono>{" "}
-                      <span className="text-muted-foreground">on</span>{" "}
-                      <Mono>--{pairing.backdrop.cssVar}</Mono>{" "}
-                      <span className="font-mono text-[12px] tabular-nums">
-                        {formatRatio(pairing.verdict.ratio)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </Panel>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Pages">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {PAGES.map((page) => (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {cards.map((card) => (
             <Link
-              key={page.href}
-              href={page.href}
-              className="rounded-panel bg-card p-5 shadow-ambient-sm transition-shadow duration-flow ease-out hover:shadow-ambient-md"
+              className="group flex flex-col justify-between gap-5 rounded-lg border border-border bg-card p-5 no-underline transition-[background-color,border-color,box-shadow] duration-micro ease-out hover:border-input hover:shadow-ambient-sm"
+              href={card.href}
+              key={card.href}
             >
-              <p className="font-medium text-[15px] text-foreground">{page.title}</p>
-              <p className="mt-2 text-[13px] text-muted-foreground leading-relaxed">{page.body}</p>
+              <div className="flex min-h-9 items-center">{card.preview}</div>
+              <div className="flex flex-col gap-1.5">
+                <h3 className="m-0 font-sans text-base text-foreground">
+                  <LocaleText en={card.titleEn} zh={card.titleZh} />
+                </h3>
+                <p className="m-0 text-muted-foreground text-xs leading-relaxed">
+                  <LocaleText en={card.bodyEn} zh={card.bodyZh} />
+                </p>
+              </div>
             </Link>
           ))}
         </div>
-      </Section>
 
-      <Section
-        title="Tokens no page claims"
-        note={
-          <p>
-            The complement of everything above. This list is rendered rather than swallowed: a group
-            added to the source shows up here immediately, with its value and its variable name, and
-            stays visible until it is given a proper page. A token existing in the source and
-            nowhere on this site is the one outcome that would defeat the point.
-          </p>
-        }
-      >
-        {leftovers.length === 0 ? (
-          <Panel tone="muted">
-            <p className="text-[13px] text-muted-foreground">
-              Every DTCG group in the source is rendered on one of the pages above.
-            </p>
-          </Panel>
-        ) : (
-          <Panel tone="muted">
-            <ul className="space-y-1.5">
-              {leftovers.map((token) => (
-                <li key={token.path.join(".")} className="text-[13px]">
-                  <Mono>--{token.cssVar ?? token.path.join("-")}</Mono>{" "}
-                  <span className="text-muted-foreground">{token.resolved}</span>{" "}
-                  <Chip tone="neutral">{token.group}</Chip>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        )}
+        <CollapsibleRawDrawer
+          labelEn="Inspect build metrics & DTCG source files"
+          labelZh="查看构建期实测指标与 DTCG 源文件"
+        >
+          <div className="grid gap-4 lg:grid-cols-2">
+            {summary.map((entry) => (
+              <Panel key={entry.mode} tone="muted">
+                <p className="m-0 mb-3 font-mono text-2xs text-muted-foreground uppercase tracking-widest">
+                  {entry.mode}
+                </p>
+                <dl className="m-0 space-y-2 text-xs">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted-foreground">
+                      <LocaleText en="Emitted tokens" zh="导出令牌总数" />
+                    </dt>
+                    <dd className="m-0 font-mono tabular-nums">{entry.total}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted-foreground">
+                      <LocaleText en="Tailwind registered utilities" zh="Tailwind 工具类映射" />
+                    </dt>
+                    <dd className="m-0 font-mono tabular-nums">{REGISTERED_COUNT}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted-foreground">
+                      <LocaleText en="Contrast failures" zh="对比度未达标配对" />
+                    </dt>
+                    <dd className="m-0">
+                      <Chip tone={entry.failingCount === 0 ? "pass" : "fail"}>
+                        {entry.failingCount === 0 ? "0" : entry.failingCount}
+                      </Chip>
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted-foreground">
+                      <LocaleText en="Mode-specific shadows" zh="模式独立阴影阶梯" />
+                    </dt>
+                    <dd className="m-0 font-mono tabular-nums">{entry.modeSpecificShadows}</dd>
+                  </div>
+                </dl>
+              </Panel>
+            ))}
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {Object.entries(SOURCE_FILES).map(([key, path]) => (
+              <div className="rounded-md border border-border bg-background px-3 py-2.5" key={key}>
+                <p className="m-0 font-mono text-2xs text-muted-foreground uppercase">{key}</p>
+                <p className="m-0 mt-1 break-all">
+                  <Mono>{path}</Mono>
+                </p>
+              </div>
+            ))}
+          </div>
+        </CollapsibleRawDrawer>
       </Section>
     </div>
   );

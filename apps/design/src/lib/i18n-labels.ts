@@ -49,6 +49,13 @@ export const NAV_ITEM_LABELS_ZH: Record<string, string> = {
   "Component registry": "组件注册表",
   Docs: "技术文档",
   Status: "服务状态",
+  Modality: "浮层与模态",
+  "Empty, loading, failed": "空态、加载与异常",
+  Forms: "表单与输入选型",
+  Tables: "数据表格",
+  Navigation: "导航层级",
+  Layout: "容器与版式",
+  Charts: "数据图表",
 };
 
 export function translateNavGroup(id: NavGroupId, fallback: string, isZh: boolean): string {

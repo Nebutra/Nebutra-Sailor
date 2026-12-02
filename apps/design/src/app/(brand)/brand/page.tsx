@@ -14,64 +14,42 @@ import {
   logoVariants,
 } from "@nebutra/brand";
 import type { Metadata } from "next";
+import { LocaleText } from "@/components/locale-provider";
 import { type LogoAsset, logoMarkup } from "@/lib/brand-assets";
 import { Mono, PageHeader, Section } from "../../(tokens)/tokens/_components/primitives";
 
 export const metadata: Metadata = {
-  title: "Brand — VI",
+  title: "Brand — Visual Identity",
   description:
-    "The visual identity, rendered from @nebutra/brand rather than described: logo, safety zone, colour scales, the gradient and its stops, and the motion language.",
+    "Official marks, clear-space geometry, color scales, Silk-Refraction gradient, and brand usage rules rendered live from @nebutra/brand.",
 };
-
-/**
- * The VI manual as a surface rather than as prose.
- *
- * The same material exists in design-docs as six MDX pages and about 1,700
- * lines of description — clearance ratios, minimum sizes, prohibited uses,
- * three colour scales, the gradient's stops. Every one of those values is
- * already a typed export of `@nebutra/brand`, which means the prose version had
- * exactly one job it could not do: stay true. A ratio written in a sentence and
- * a ratio used by the product are two facts that drift.
- *
- * So nothing on this page is typed in. The safety zone below is drawn by
- * calling `logoSafetyZone.calculate`, the swatches are the scale objects the
- * tokens are generated from, and the gradient is rendered by handing
- * `brandGradient.primary.css` to the browser. Change the manual and this page
- * changes with it; change this page and you cannot, because there is nothing
- * here to change.
- */
 
 const SAFETY_DEMO_HEIGHT = 64;
 
-/**
- * One logo file, inlined. Missing files show as a gap rather than failing the
- * build — reporting what is absent is this site's job.
- */
 function Asset({ asset, height }: { asset: LogoAsset; height: number }) {
   const markup = logoMarkup(asset, height);
   if (!markup) {
-    return <span className="font-mono text-[11px] text-muted-foreground">{asset}.svg missing</span>;
+    return <span className="font-mono text-2xs text-muted-foreground">{asset}.svg missing</span>;
   }
-  // biome-ignore lint/security/noDangerouslySetInnerHtml: brand asset read from disk at build time
   return <span dangerouslySetInnerHTML={{ __html: markup }} />;
 }
 
 function Swatches({ scale, name }: { scale: Record<string, string>; name: string }) {
   const steps = Object.entries(scale);
   return (
-    <div className="mb-8">
-      <div className="mb-2 flex items-baseline gap-3">
+    <div className="mb-8 last:mb-0">
+      <div className="mb-2.5 flex items-baseline gap-3">
         <Mono>{name}</Mono>
-        <span className="text-[12px] text-muted-foreground tabular-nums">{steps.length} steps</span>
+        <span className="text-muted-foreground text-xs tabular-nums">{steps.length} steps</span>
       </div>
-      <div className="grid grid-cols-6 gap-px overflow-hidden rounded-[var(--radius-md)] bg-border/50 sm:grid-cols-11">
+      <div className="grid grid-cols-6 gap-px overflow-hidden rounded-md border border-border bg-border/60 sm:grid-cols-11">
         {steps.map(([step, hex]) => (
           <div className="flex flex-col bg-card" key={step}>
             <span className="h-12" style={{ backgroundColor: hex }} />
-            <span className="pt-1.5 text-center font-mono text-[9px] text-muted-foreground">
+            <span className="pt-1.5 text-center font-mono text-2xs text-muted-foreground tabular-nums">
               {step}
             </span>
-            <span className="pb-1.5 text-center font-mono text-[8px] text-muted-foreground/70">
+            <span className="pb-1.5 text-center font-mono text-2xs text-muted-foreground/75">
               {hex}
             </span>
           </div>
@@ -86,146 +64,154 @@ export default function BrandPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="brand" title="Visual identity">
+      <PageHeader eyebrow="brand" title="Visual identity" titleZh="品牌视觉识别">
         <p>
-          Every value on this page is read from <Mono>@nebutra/brand</Mono> at build time — the same
-          module the product, the favicon pipeline and the OG-image generator import. The manual
-          describes the identity; this renders it, so the two cannot disagree.
+          <LocaleText
+            en={
+              <>
+                Official marks, clear-space geometry, brand color scales, and gradients rendered
+                directly from <Mono>@nebutra/brand</Mono>.
+              </>
+            }
+            zh={
+              <>
+                直接由 <Mono>@nebutra/brand</Mono>{" "}
+                唯一事实源实时渲染的品牌标志、安全间距几何、专属色阶与丝绸折射渐变。
+              </>
+            }
+          />
         </p>
       </PageHeader>
 
-      <Section title="Identity">
-        <dl className="grid max-w-2xl grid-cols-[10rem_minmax(0,1fr)] gap-y-2 text-[14px]">
-          <dt className="text-muted-foreground">Name</dt>
-          <dd className="text-foreground">{brand.name}</dd>
-          <dt className="text-muted-foreground">Domain</dt>
-          <dd className="text-foreground">
+      <Section title="Identity" titleZh="品牌核心元数据">
+        <dl className="m-0 grid max-w-2xl grid-cols-[9rem_minmax(0,1fr)] gap-y-2.5 text-sm">
+          <dt className="text-muted-foreground">
+            <LocaleText en="Name" zh="品牌名称" />
+          </dt>
+          <dd className="m-0 text-foreground">{brand.name}</dd>
+          <dt className="text-muted-foreground">
+            <LocaleText en="Primary domain" zh="主域名" />
+          </dt>
+          <dd className="m-0 text-foreground">
             <Mono>{brand.domains.landing.replace(/^https?:\/\//, "")}</Mono>
           </dd>
-          <dt className="text-muted-foreground">Tagline</dt>
-          <dd className="text-foreground">{brand.tagline}</dd>
+          <dt className="text-muted-foreground">
+            <LocaleText en="Tagline" zh="品牌主张" />
+          </dt>
+          <dd className="m-0 text-foreground">{brand.tagline}</dd>
         </dl>
       </Section>
 
       <Section
         note={
           <p>
-            <Mono>logoColorUsage.preferred</Mono> is <Mono>{logoColorUsage.preferred}</Mono>, and
-            this is that: the 正标, a multi-path export with real facet geometry and true gradients.
-            There is no component form of it because there is nothing to parameterise — it is
-            artwork, inlined here from the file the manual ships.
+            <LocaleText
+              en="Primary horizontal lockups in English and Chinese, accompanied by app-icon, monochrome, and inverted variants."
+              zh="中英文标准横版组合标志，以及产品导航栏图标、单色印刷稿与反白稿变体。"
+            />
           </p>
         }
-        title="Logo"
+        title="Logo system"
+        titleZh="标志与组合规范"
       >
-        <div className="mb-8 grid gap-3 sm:grid-cols-2">
-          <div className="flex min-h-[160px] items-center justify-center rounded-[var(--radius-lg)] bg-card p-8 shadow-ambient-sm">
+        <div className="mb-6 grid gap-4 sm:grid-cols-2">
+          <div className="flex min-h-40 items-center justify-center rounded-lg border border-border bg-card p-8">
             <span className="text-foreground">
               <Asset asset="logo-horizontal-en" height={56} />
             </span>
           </div>
-          <div className="flex min-h-[160px] items-center justify-center rounded-[var(--radius-lg)] bg-card p-8 shadow-ambient-sm">
+          <div className="flex min-h-40 items-center justify-center rounded-lg border border-border bg-card p-8">
             <span className="text-foreground">
               <Asset asset="logo-horizontal-zh" height={56} />
             </span>
           </div>
         </div>
 
-        {/* The trap, stated where it was fallen into. */}
-        <p className="mb-8 max-w-2xl rounded-[var(--radius-md)] bg-muted/60 p-4 text-[13px] text-muted-foreground leading-relaxed">
-          Not to be confused with <Mono>LogoEnColorSVG</Mono>, which is the mono path painted with a
-          synthetic gradient and a baked wordmark. Its own source calls it “not VI 正标”. This page
-          shipped it as the primary mark at first, which is how an identity page ends up showing
-          everything except the identity.
-        </p>
-
-        <div className="mb-8 grid gap-3 sm:grid-cols-3">
-          <div className="flex min-h-[150px] flex-col items-center justify-center gap-4 rounded-[var(--radius-lg)] bg-card p-6 shadow-ambient-sm">
+        <div className="mb-8 grid gap-4 sm:grid-cols-3">
+          <div className="flex min-h-36 flex-col items-center justify-center gap-4 rounded-lg border border-border bg-card p-6">
             <span className="text-foreground">
               <Asset asset="logo-app" height={52} />
             </span>
             <div className="text-center">
               <Mono>logo-app</Mono>
-              <p className="mt-1 text-muted-foreground text-xs">
-                应用侧变体（S2 + 彭罗斯三阶内井纯矢量，用于产品导航栏与 Favicon）
+              <p className="m-0 mt-1 text-muted-foreground text-xs">
+                <LocaleText
+                  en="App navigation & favicon mark"
+                  zh="应用侧导航栏与 Favicon 纯矢量标志"
+                />
               </p>
             </div>
           </div>
-          <div className="flex min-h-[150px] flex-col items-center justify-center gap-4 rounded-[var(--radius-lg)] bg-card p-6 shadow-ambient-sm">
+          <div className="flex min-h-36 flex-col items-center justify-center gap-4 rounded-lg border border-border bg-card p-6">
             <span className="text-foreground">
               <Asset asset="logo-mono" height={52} />
             </span>
             <div className="text-center">
               <Mono>logo-mono</Mono>
-              <p className="mt-1 text-[12px] text-muted-foreground">{logoColorUsage.rules.print}</p>
+              <p className="m-0 mt-1 text-muted-foreground text-xs">{logoColorUsage.rules.print}</p>
             </div>
           </div>
-          <div className="flex min-h-[150px] flex-col items-center justify-center gap-4 rounded-[var(--radius-lg)] bg-foreground p-6">
+          <div className="flex min-h-36 flex-col items-center justify-center gap-4 rounded-lg bg-foreground p-6">
             <span className="text-background">
               <Asset asset="logo-inverse" height={52} />
             </span>
             <div className="text-center">
-              <code className="font-mono text-[12px] text-background/70">logo-inverse</code>
-              <p className="mt-1 text-[12px] text-background/70">
+              <code className="font-mono text-background/75 text-xs">logo-inverse</code>
+              <p className="m-0 mt-1 text-background/75 text-xs">
                 {logoColorUsage.rules.darkBackground}
               </p>
             </div>
           </div>
         </div>
 
-        <p className="mb-8 max-w-2xl text-[13px] text-muted-foreground leading-relaxed">
-          {logoColorUsage.rules.complexBackground}
-        </p>
-
-        {/* Clearance drawn on the 正标, not on a stand-in. */}
-        <div className="mb-8">
-          <div className="mb-2 flex flex-wrap items-baseline gap-3">
-            <Mono>logoSafetyZone.ratio</Mono>
-            <span className="text-[12px] text-muted-foreground tabular-nums">
-              {logoSafetyZone.ratio} × logo height = {zone.margin}px at {SAFETY_DEMO_HEIGHT}px
-            </span>
-          </div>
-          <div className="inline-block rounded-[var(--radius-lg)] bg-muted">
-            <div
-              className="flex items-center justify-center rounded-[var(--radius-lg)] bg-card"
-              style={{ padding: zone.margin }}
-            >
-              <Asset asset="logo-color" height={SAFETY_DEMO_HEIGHT} />
+        {/* Clear-space geometry */}
+        <div className="mb-8 grid gap-6 lg:grid-cols-[auto_1fr] lg:items-center">
+          <div>
+            <div className="mb-2 flex items-baseline gap-2.5">
+              <Mono>logoSafetyZone</Mono>
+              <span className="text-muted-foreground text-xs tabular-nums">
+                {logoSafetyZone.ratio} × H ({zone.margin}px @ {SAFETY_DEMO_HEIGHT}px)
+              </span>
+            </div>
+            <div className="inline-block rounded-lg border border-border bg-muted p-0.5">
+              <div
+                className="flex items-center justify-center rounded-md bg-card"
+                style={{ padding: zone.margin }}
+              >
+                <Asset asset="logo-color" height={SAFETY_DEMO_HEIGHT} />
+              </div>
             </div>
           </div>
+
+          <dl className="m-0 grid max-w-xl grid-cols-[9.5rem_minmax(0,1fr)] gap-y-2 text-sm">
+            <dt className="text-muted-foreground">
+              <LocaleText en="Digital minimum" zh="数字端最小高度" />
+            </dt>
+            <dd className="m-0 text-foreground tabular-nums">
+              {logoMinSize.digital.minHeightPx}px
+            </dd>
+            <dt className="text-muted-foreground">
+              <LocaleText en="Print minimum" zh="印刷品最小高度" />
+            </dt>
+            <dd className="m-0 text-foreground tabular-nums">{logoMinSize.print.minHeightMm}mm</dd>
+            <dt className="text-muted-foreground">
+              <LocaleText en="Lockup variants" zh="标准版式" />
+            </dt>
+            <dd className="m-0 text-foreground">{Object.keys(logoVariants).join(" · ")}</dd>
+          </dl>
         </div>
 
-        <dl className="mb-8 grid max-w-2xl grid-cols-[10rem_minmax(0,1fr)] gap-y-2 text-[14px]">
-          <dt className="text-muted-foreground">Digital minimum</dt>
-          <dd className="text-foreground tabular-nums">
-            {logoMinSize.digital.minHeightPx}px height
-          </dd>
-          <dt className="text-muted-foreground">Print minimum</dt>
-          <dd className="text-foreground tabular-nums">{logoMinSize.print.minHeightMm}mm height</dd>
-          <dt className="text-muted-foreground">Lockups</dt>
-          <dd className="text-foreground">{Object.keys(logoVariants).join(" · ")}</dd>
-        </dl>
-
-        {/* Two editions is a fact about the trademark, and it decides which file
-            a document may use. It has no business being discoverable only by
-            reading the directory listing. */}
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           {Object.values(logoEditions).map((edition) => (
-            <div
-              className="rounded-[var(--radius-lg)] bg-card p-5 shadow-ambient-sm"
-              key={edition.version}
-            >
-              <p className="font-medium text-[15px] text-foreground">
+            <div className="rounded-lg border border-border bg-card p-5" key={edition.version}>
+              <p className="m-0 font-medium text-foreground text-sm">
                 {edition.name} · {edition.nameEn} v{edition.version}
               </p>
-              <p className="mt-1 text-[13px] text-muted-foreground leading-relaxed">
+              <p className="m-0 mt-1.5 text-muted-foreground text-xs leading-relaxed">
                 {edition.description}
               </p>
-              <p className="mt-3 text-[12px] text-muted-foreground">
+              <p className="m-0 mt-3 text-muted-foreground text-xs">
                 {edition.useCases.join(" · ")}
-              </p>
-              <p className="mt-2">
-                <Mono>{edition.directory}/</Mono>
               </p>
             </div>
           ))}
@@ -233,8 +219,16 @@ export default function BrandPage() {
       </Section>
 
       <Section
-        note={<p>Both scales are the objects the design tokens are generated from.</p>}
-        title="Colour"
+        note={
+          <p>
+            <LocaleText
+              en="Canonical brand scales feeding the design token generator."
+              zh="作为全站设计令牌上游输入的三组核心品牌色阶。"
+            />
+          </p>
+        }
+        title="Brand palette"
+        titleZh="品牌标准色阶"
       >
         <Swatches name="colors.primary — 云毓蓝" scale={colors.primary} />
         <Swatches name="colors.accent — 云毓青" scale={colors.accent} />
@@ -244,28 +238,21 @@ export default function BrandPage() {
       <Section
         note={
           <p>
-            The Silk-Refraction gradient keeps the trademark anchors (
-            <Mono>{colors.primary[500]}</Mono> and <Mono>{colors.accent[500]}</Mono>) locked in the
-            corners while buffering 72% of the centre through Glacier Silk (
-            <Mono>
-              {brandGradient.primary.stops
-                .slice(1, -1)
-                .map((stop) => stop.color)
-                .join(" → ")}
-            </Mono>
-            ) under an oblique cool-white skylight. Dark surfaces stay pure achromatic{" "}
-            <Mono>{colors.neutral[950]}</Mono> and carry <Mono>brandGradient.signature</Mono> only
-            on local keywords and hairlines.
+            <LocaleText
+              en="Silk-Refraction gradient for light hero surfaces, paired with restrained local signature highlights on dark obsidian canvases."
+              zh="亮色首屏采用丝绸折射渐变，暗色黑曜石画布仅在局部关键词与细线上点缀品牌高光。"
+            />
           </p>
         }
-        title="Gradient"
+        title="Brand gradients"
+        titleZh="丝绸折射与暗色签名渐变"
       >
         <div
-          className="mb-4 flex h-32 items-end rounded-[var(--radius-lg)] p-4"
+          className="mb-4 flex h-32 items-end rounded-lg p-4"
           style={{ background: brandGradient.primary.css }}
         >
           {/* allow-palette: ink pinned to read on an arbitrary computed brand gradient swatch */}
-          <span className="font-medium text-[13px] text-white">
+          <span className="font-medium text-sm text-white">
             {brandGradient.primary.angle}° · Silk-Refraction
           </span>
         </div>
@@ -273,32 +260,28 @@ export default function BrandPage() {
           {brandGradient.primary.stops.map((stop) => (
             <div className="flex items-center gap-2" key={`${stop.color}-${stop.position}`}>
               <span
-                className="size-6 rounded-[var(--radius-sm)]"
+                className="size-5 rounded-xs border border-border/50"
                 style={{ backgroundColor: stop.color }}
               />
-              <span className="font-mono text-[12px] text-muted-foreground">
+              <span className="font-mono text-muted-foreground text-xs tabular-nums">
                 {stop.color} · {stop.position}%
-                {"note" in stop && stop.note ? ` · ${stop.note}` : ""}
               </span>
             </div>
           ))}
         </div>
-        <p className="mt-4 max-w-2xl text-[13px] text-muted-foreground leading-relaxed">
-          {brandGradient.primary.usage}
-        </p>
 
         {/* allow-palette: canonical obsidian specimen demonstrating dark signature accent */}
         <div
-          className="mt-6 flex flex-col justify-between gap-3 rounded-[var(--radius-lg)] p-5"
+          className="mt-6 flex flex-col justify-between gap-3 rounded-lg p-5"
           style={{ backgroundColor: colors.neutral[950], color: colors.neutral[50] }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-mono opacity-70">
               brandGradient.signature · {brandGradient.signature.angle}° on {colors.neutral[950]}
             </span>
-            <span className="font-mono opacity-60">5%–10% local highlight · 0% surface tint</span>
+            <span className="font-mono opacity-60">5%–10% local highlight</span>
           </div>
-          <p className="font-semibold text-lg tracking-tight">
+          <p className="m-0 font-semibold text-lg tracking-tight">
             Ship{" "}
             <span
               className="bg-clip-text text-transparent"
@@ -308,7 +291,7 @@ export default function BrandPage() {
             </span>
             , not boilerplate.
           </p>
-          <div className="h-[2.5px] w-full overflow-hidden rounded-full bg-current/10">
+          <div className="h-0.5 w-full overflow-hidden rounded-full bg-current/10">
             <div
               className="h-full w-2/3 rounded-full"
               style={{ backgroundImage: brandGradient.signature.css }}
@@ -320,45 +303,43 @@ export default function BrandPage() {
       <Section
         note={
           <p>
-            Each pairing below is rendered with its own values, so the contrast claim is something
-            you can check by looking rather than something you have to trust.
+            <LocaleText
+              en="Pre-verified foreground and background pairings with measured contrast ratios."
+              zh="经对比度核验的官方前景色与背景色推荐组合。"
+            />
           </p>
         }
         title="Approved pairings"
+        titleZh="核准色彩配对"
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {allowedColorCombinations.map((combo) => (
             <div
-              className="flex min-h-[92px] flex-col justify-between rounded-[var(--radius-lg)] p-4"
+              className="flex min-h-24 flex-col justify-between rounded-lg border border-border/40 p-4"
               key={combo.name}
               style={{ background: combo.background, color: combo.foreground }}
             >
-              <span className="font-medium text-[14px]">{combo.name}</span>
-              <span className="font-mono text-[11px] opacity-80">{combo.contrast}</span>
+              <span className="font-medium text-sm">{combo.name}</span>
+              <span className="font-mono text-2xs opacity-80">{combo.contrast}</span>
             </div>
           ))}
         </div>
       </Section>
 
-      <Section
-        note={
-          <p>
-            The manual's prohibitions, kept as data so a rule cannot be quietly dropped from the
-            docs while staying in the manual.
-          </p>
-        }
-        title="Prohibited"
-      >
+      <Section title="Usage guardrails" titleZh="禁止误用规范">
         <div className="grid gap-6 lg:grid-cols-2">
           <div>
-            <p className="mb-3 font-medium text-[14px] text-foreground">
-              Logo · {logoProhibitedUses.length}
-            </p>
-            <ul className="flex flex-col gap-2">
+            <h3 className="m-0 mb-3 font-sans text-base text-foreground">
+              <LocaleText
+                en={`Logo guardrails (${logoProhibitedUses.length})`}
+                zh={`标志禁用项 (${logoProhibitedUses.length})`}
+              />
+            </h3>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
               {logoProhibitedUses.map((rule) => (
-                <li className="rounded-[var(--radius-md)] bg-muted/60 p-3" key={rule.id}>
-                  <span className="font-medium text-[13px] text-foreground">{rule.name}</span>
-                  <p className="mt-0.5 text-[12px] text-muted-foreground leading-relaxed">
+                <li className="rounded-md border border-border bg-card p-3.5" key={rule.id}>
+                  <span className="font-medium text-foreground text-xs">{rule.name}</span>
+                  <p className="m-0 mt-1 text-muted-foreground text-xs leading-relaxed">
                     {rule.description}
                   </p>
                 </li>
@@ -366,14 +347,17 @@ export default function BrandPage() {
             </ul>
           </div>
           <div>
-            <p className="mb-3 font-medium text-[14px] text-foreground">
-              Colour · {colorProhibitedUses.length}
-            </p>
-            <ul className="flex flex-col gap-2">
+            <h3 className="m-0 mb-3 font-sans text-base text-foreground">
+              <LocaleText
+                en={`Color guardrails (${colorProhibitedUses.length})`}
+                zh={`色彩禁用项 (${colorProhibitedUses.length})`}
+              />
+            </h3>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
               {colorProhibitedUses.map((rule) => (
-                <li className="rounded-[var(--radius-md)] bg-muted/60 p-3" key={rule.id}>
-                  <span className="font-medium text-[13px] text-foreground">{rule.name}</span>
-                  <p className="mt-0.5 text-[12px] text-muted-foreground leading-relaxed">
+                <li className="rounded-md border border-border bg-card p-3.5" key={rule.id}>
+                  <span className="font-medium text-foreground text-xs">{rule.name}</span>
+                  <p className="m-0 mt-1 text-muted-foreground text-xs leading-relaxed">
                     {rule.description}
                   </p>
                 </li>
@@ -383,20 +367,15 @@ export default function BrandPage() {
         </div>
       </Section>
 
-      <Section
-        note={
-          <p>
-            The brand easing curves. These are the control points the product's motion presets are
-            built from — <Mono>--ease-*</Mono> on the Motion page is where they reach components.
-          </p>
-        }
-        title="Motion language"
-      >
-        <div className="flex flex-col gap-3">
+      <Section title="Brand easing" titleZh="品牌缓动曲线">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {Object.entries(brandEasing).map(([name, points]) => (
-            <div className="flex items-baseline gap-4" key={name}>
+            <div
+              className="flex flex-col gap-1 rounded-lg border border-border bg-card p-4"
+              key={name}
+            >
               <Mono>{name}</Mono>
-              <span className="font-mono text-[12px] text-muted-foreground tabular-nums">
+              <span className="font-mono text-muted-foreground text-xs tabular-nums">
                 cubic-bezier({(points as readonly number[]).join(", ")})
               </span>
             </div>

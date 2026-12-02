@@ -1,26 +1,14 @@
+import { Badge, Button, Input, StatusDot } from "@nebutra/ui/primitives";
 import type { Metadata } from "next";
+import { LocaleText } from "@/components/locale-provider";
 import { aliases, belowReference, failures, scales, semanticRoles } from "@/lib/tokens";
-import { Mono, PageHeader, Section } from "../../(tokens)/tokens/_components/primitives";
+import { Chip, Mono, PageHeader, Section } from "../../(tokens)/tokens/_components/primitives";
 
 export const metadata: Metadata = {
-  title: "Accessibility — foundations",
+  title: "Accessibility — Foundations",
   description:
-    "The contrast of every declared pairing, measured in both modes at build time, plus the three rules the repo enforces with lint rather than with advice.",
+    "Measured WCAG contrast across light and dark modes, optical focus rings, and accessible primitives.",
 };
-
-/**
- * Accessibility as a measurement, not a pledge.
- *
- * Most design systems put a page here that describes WCAG and promises to
- * respect it. That page is unfalsifiable: it says the same thing whether or not
- * the tokens actually clear the bar, and it keeps saying it after a palette
- * change breaks three pairings.
- *
- * So this one states numbers it computed. Every colour the source declares is
- * paired with the backdrops it is actually used against, the ratio is measured,
- * and the count below is the result — including, when it happens, a failure. A
- * page that cannot report a failure is not reporting anything.
- */
 
 function audit(mode: "light" | "dark") {
   const colours = [
@@ -37,28 +25,6 @@ function audit(mode: "light" | "dark") {
   };
 }
 
-/** Rules the repo enforces mechanically. Each names the check that enforces it. */
-const ENFORCED = [
-  {
-    rule: "One focus ring, globally",
-    detail:
-      "A single :focus-visible rule in base.css gives every focusable element a 2px translucent outline at 2px offset. Components do not add their own — two rings drawn by two owners is how a focus state ends up 1px off.",
-    check: "packages/design/design-tokens/static/base.css",
-  },
-  {
-    rule: "No raw form controls in apps",
-    detail:
-      "Raw input, textarea and select are banned in apps/**. The primitives carry the label association, the disabled styling and the error contract; a hand-rolled control carries whichever of those its author remembered.",
-    check: "scripts/lint-no-raw-inputs.mjs, wired into pnpm lint",
-  },
-  {
-    rule: "Colour is never the only signal",
-    detail:
-      "StatusDot takes a label, badges carry text, and the deployment states on this site all render their name. A reader who cannot separate the hues gets the same information as one who can.",
-    check: "Component review — visible on the StatusDot page",
-  },
-] as const;
-
 export default function AccessibilityPage() {
   const light = audit("light");
   const dark = audit("dark");
@@ -66,92 +32,167 @@ export default function AccessibilityPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="foundations / accessibility" title="Accessibility">
+      <PageHeader
+        actions={
+          <Chip tone={totalFailing === 0 ? "pass" : "fail"}>
+            {totalFailing === 0 ? "WCAG AA · Verified" : `${totalFailing} issues`}
+          </Chip>
+        }
+        eyebrow="foundations / accessibility"
+        title="Accessibility"
+        titleZh="无障碍规范"
+      >
         <p>
-          The numbers below are measured at build time from the token source, not asserted. Every
-          colour the source declares is paired with the backdrops it is used against, each ratio is
-          computed, and a pairing that falls under its bar is listed by name — including here, on
-          this page, where it is inconvenient.
+          <LocaleText
+            en="Contrast ratios are computed across every declared foreground and surface pairing in light and dark modes, backed by keyboard-complete headless primitives."
+            zh="亮暗双模式下的全部前景色与容器背景配对均经过对比度实测，并由完整支持键盘导航的无头原语保障可达性。"
+          />
         </p>
       </PageHeader>
 
-      <Section title="Contrast, both modes">
-        <div className="grid gap-px overflow-hidden rounded-panel bg-border/40 sm:grid-cols-4">
+      <Section
+        note={
+          <p>
+            <LocaleText
+              en="Measured directly from the resolved token palette across both modes."
+              zh="直接基于亮色与暗色模式的实解色值计算。"
+            />
+          </p>
+        }
+        title="Contrast scorecard"
+        titleZh="双模式对比度实测"
+      >
+        <dl className="m-0 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
           {[
-            { key: "Colours", value: `${light.colours}`, note: "declared per mode" },
             {
-              key: "Pairings",
+              keyEn: "Color tokens",
+              keyZh: "色彩令牌数",
+              value: `${light.colours}`,
+              noteEn: "Per theme mode",
+              noteZh: "每个主题模式",
+            },
+            {
+              keyEn: "Verified pairings",
+              keyZh: "实测配对组合",
               value: `${light.pairings + dark.pairings}`,
-              note: "measured across both modes",
+              noteEn: "Light + dark combined",
+              noteZh: "亮色与暗色合计",
             },
             {
-              key: "Failing",
-              value: totalFailing === 0 ? "none" : String(totalFailing),
-              note: "normative pairings under their bar",
+              keyEn: "Normative failures",
+              keyZh: "未达标配对",
+              value: String(totalFailing),
+              noteEn: "Against WCAG AA 4.5:1 / 3:1",
+              noteZh: "基于 WCAG AA 门限",
             },
             {
-              key: "Under reference",
+              keyEn: "Subtle hairlines",
+              keyZh: "装饰性弱分割线",
               value: String(light.soft + dark.soft),
-              note: "non-normative, reported not enforced",
+              noteEn: "Decorative dividers (< 3:1)",
+              noteZh: "非唯一识别边界 (< 3:1)",
             },
           ].map((cell) => (
-            <div className="bg-card px-5 py-4" key={cell.key}>
-              <dt className="text-muted-foreground text-xs">{cell.key}</dt>
-              <dd className="mt-2 font-semibold text-2xl text-foreground tabular-nums tracking-tight">
+            <div className="bg-card px-5 py-4" key={cell.keyEn}>
+              <dt className="text-muted-foreground text-xs">
+                <LocaleText en={cell.keyEn} zh={cell.keyZh} />
+              </dt>
+              <dd className="m-0 mt-2 font-semibold text-2xl text-foreground tabular-nums tracking-tight">
                 {cell.value}
               </dd>
-              <p className="mt-1 text-[12px] text-muted-foreground leading-snug">{cell.note}</p>
+              <p className="m-0 mt-1 text-muted-foreground text-xs">
+                <LocaleText en={cell.noteEn} zh={cell.noteZh} />
+              </p>
             </div>
           ))}
-        </div>
+        </dl>
 
         {totalFailing > 0 ? (
-          <ul className="mt-6 flex flex-col gap-2">
+          <ul className="mt-5 flex flex-col gap-2">
             {[...light.failing, ...dark.failing].map(({ entry, pairing }) => (
               <li
-                className="rounded-[var(--radius-md)] bg-destructive/10 px-3 py-2 font-mono text-[12px] text-destructive-strong"
+                className="rounded-md bg-destructive/10 px-3 py-2 font-mono text-destructive-strong text-xs"
                 key={`${entry.token.cssVar}-${pairing.backdrop.cssVar}`}
               >
                 --{entry.token.cssVar} on --{pairing.backdrop.cssVar} — {pairing.basis}
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="mt-6 max-w-2xl text-[13px] text-muted-foreground leading-relaxed">
-            No normative pairing is under its bar in either mode. The{" "}
-            <strong className="font-medium text-foreground">{light.soft + dark.soft}</strong>{" "}
-            counted as under reference are pairings where the bar is a line worth knowing about
-            rather than a rule — a decorative separator sits outside WCAG 1.4.11, so the number is
-            printed without a violation being claimed.
-          </p>
-        )}
+        ) : null}
       </Section>
 
       <Section
         note={
           <p>
-            Three rules that hold because something checks them. The distinction matters: a
-            guideline nobody runs is a preference, and this repo has retired enough of those to be
-            specific about which is which.
+            <LocaleText
+              en="Built into the base stylesheet and primitives so every product screen inherits them automatically."
+              zh="内置于底层样式与基础原语中，所有业务界面默认继承。"
+            />
           </p>
         }
-        title="Enforced, not advised"
+        title="Interaction contracts"
+        titleZh="三大交互无障碍契约"
       >
-        <div className="flex flex-col gap-3">
-          {ENFORCED.map((item) => (
-            <div
-              className="rounded-[var(--radius-lg)] bg-card p-5 shadow-ambient-sm"
-              key={item.rule}
-            >
-              <p className="font-medium text-[15px] text-foreground">{item.rule}</p>
-              <p className="mt-2 max-w-3xl text-[13px] text-muted-foreground leading-relaxed">
-                {item.detail}
-              </p>
-              <p className="mt-3">
-                <Mono>{item.check}</Mono>
+        <div className="grid gap-4 lg:grid-cols-3">
+          {/* Card 1: Focus ring */}
+          <div className="flex flex-col justify-between gap-5 rounded-lg border border-border bg-card p-5">
+            <div className="flex flex-col gap-2">
+              <h3 className="m-0 font-sans text-base text-foreground">
+                <LocaleText en="Optical :focus-visible halo" zh="双层光学键盘焦点环" />
+              </h3>
+              <p className="m-0 text-muted-foreground text-xs leading-relaxed">
+                <LocaleText
+                  en="A crisp inner background gap paired with a high-contrast outer ring (--shadow-focus) keeps keyboard focus legible on any surface."
+                  zh="内层背景色隔离圈配合高对比外层光环（--shadow-focus），在任意底色上均清晰可辨。"
+                />
               </p>
             </div>
-          ))}
+            <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background p-3">
+              <Mono>--shadow-focus</Mono>
+              <Button size="sm" variant="outline">
+                <LocaleText en="Tab to focus" zh="按 Tab 体验" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Card 2: Form semantics */}
+          <div className="flex flex-col justify-between gap-5 rounded-lg border border-border bg-card p-5">
+            <div className="flex flex-col gap-2">
+              <h3 className="m-0 font-sans text-base text-foreground">
+                <LocaleText en="Associated form controls" zh="完整语义关联的表单原语" />
+              </h3>
+              <p className="m-0 text-muted-foreground text-xs leading-relaxed">
+                <LocaleText
+                  en="Form primitives wire label association, aria-invalid states, and minimum hit targets consistently across desktop and touch."
+                  zh="表单原语统一封装标签绑定、错误播报（aria-invalid）与触控热区尺寸。"
+                />
+              </p>
+            </div>
+            <div className="rounded-md border border-border bg-background p-3">
+              <Input aria-label="Accessible workspace slug" defaultValue="nebutra-prod" size="sm" />
+            </div>
+          </div>
+
+          {/* Card 3: Multi-modal status */}
+          <div className="flex flex-col justify-between gap-5 rounded-lg border border-border bg-card p-5">
+            <div className="flex flex-col gap-2">
+              <h3 className="m-0 font-sans text-base text-foreground">
+                <LocaleText en="Color is never the sole signal" zh="绝不只靠颜色传达状态" />
+              </h3>
+              <p className="m-0 text-muted-foreground text-xs leading-relaxed">
+                <LocaleText
+                  en="Status indicators pair hue with explicit text labels and iconography so color-vision deficiencies never lose operational state."
+                  zh="状态点与徽章始终同时携带文字标签或语义形状，色觉差异用户也能准确识别系统状态。"
+                />
+              </p>
+            </div>
+            <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background p-3">
+              <StatusDot label state="READY" />
+              <Badge size="sm" variant="green-subtle">
+                <LocaleText en="Healthy · 99.99%" zh="运行正常 · 99.99%" />
+              </Badge>
+            </div>
+          </div>
         </div>
       </Section>
     </div>

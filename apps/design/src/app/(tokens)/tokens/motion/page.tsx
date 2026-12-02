@@ -1,6 +1,7 @@
+import { ButtonLink } from "@nebutra/ui/primitives";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { DurationCarriers } from "@/components/duration-carriers";
+import { LocaleText } from "@/components/locale-provider";
 import { MotionRoleDemos } from "@/components/motion-role-demos";
 import { SpringCurveSvg } from "@/components/motion-spring-curve";
 import {
@@ -13,18 +14,16 @@ import {
 } from "@/lib/motion/roles";
 import { dampingRatio, describeFeel, springOvershoot } from "@/lib/motion/spring";
 import { durations, easings, motionComposites } from "@/lib/tokens";
-import { Mono, Note, PageHeader, Section, Table } from "../_components/primitives";
+import { Mono, PageHeader, Section, Table } from "../_components/primitives";
+import { CollapsibleRawDrawer, CopyTokenPill } from "../_components/token-interactive";
 import { SimpleRow, SimpleTableHead } from "../_components/token-rows";
 
 export const metadata: Metadata = {
-  title: "Motion — tokens",
+  title: "Motion — Foundations",
   description:
-    "Motion by role (enter, exit, swap, shared, press), three spring presets, stagger and distance scales, and the four duration rails — generated from the token source and played on the real thing.",
+    "Interaction motion roles, spring physics, duration rails, and reduced-motion contracts.",
 };
 
-/** Shared cycle for the duration rails, in ms. Just past the slowest rail, so
- *  the pause after the last arrival reads as a beat before the next pass rather
- *  than as dead time with four identical bars parked at the end. */
 const RAIL_CYCLE_MS = 900;
 
 function msOf(duration: string): number {
@@ -33,24 +32,6 @@ function msOf(duration: string): number {
   return duration.trim().endsWith("ms") ? value : value * 1000;
 }
 
-/**
- * Keyframes for the duration rails, generated from the token values.
- *
- * Two goes at this were wrong in opposite directions. `infinite alternate` at
- * each rail's own duration put 100ms on its own clock — five round trips a
- * second, read as a flicker, and four rails out of phase with nothing to
- * compare. Syncing them to a shared cycle fixed the comparison and created a
- * worse problem: with 100–500ms of travel inside a 900ms period, the rails sit
- * parked at an identical endpoint for about four fifths of every cycle. Almost
- * any glance at the page found four identical bars.
- *
- * A demonstration you have to catch at the right moment is not one. So the bar
- * now grows to a width proportional to its own duration, over that duration.
- * Moving, the four leave together and stop one after another. At rest — which
- * is most of the time, and unavoidable — they are four different lengths, in the
- * ratio of the tokens they stand for. There is no frame in which the page says
- * nothing.
- */
 function railKeyframes(values: string[]): string {
   const longest = Math.max(...values.map(msOf), 1);
   return values
@@ -78,16 +59,15 @@ function DurationBar({ duration, easing }: { duration: string; easing: string })
   );
 }
 
-/** Stagger as it reads on a timeline: five items, each starting one step after the last. */
 function StaggerStrip({ step, longest }: { step: ScaleStep; longest: number }) {
   const total = longest * 4;
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-baseline justify-between gap-3">
-        <Mono>{step.cssVar}</Mono>
+    <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4">
+      <div className="flex items-center justify-between gap-3">
+        <CopyTokenPill label={step.cssVar} value={`var(${step.cssVar})`} />
         <span className="font-mono text-muted-foreground text-xs tabular-nums">{step.value}</span>
       </div>
-      <div aria-hidden className="relative h-9">
+      <div aria-hidden className="relative mt-1 h-9">
         {[0, 1, 2, 3, 4].map((index) => (
           <span
             className="absolute h-1.5 rounded-full bg-primary"
@@ -100,29 +80,23 @@ function StaggerStrip({ step, longest }: { step: ScaleStep; longest: number }) {
           />
         ))}
       </div>
-      {step.description ? (
-        <p className="m-0 text-muted-foreground text-xs leading-snug">{step.description}</p>
-      ) : null}
     </div>
   );
 }
 
 function DistanceBar({ step, longest }: { step: ScaleStep; longest: number }) {
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-baseline justify-between gap-3">
-        <Mono>{step.cssVar}</Mono>
+    <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4">
+      <div className="flex items-center justify-between gap-3">
+        <CopyTokenPill label={step.cssVar} value={`var(${step.cssVar})`} />
         <span className="font-mono text-muted-foreground text-xs tabular-nums">{step.value}</span>
       </div>
-      <div aria-hidden className="h-1.5 rounded-full bg-muted">
+      <div aria-hidden className="mt-1 h-2 rounded-full bg-muted">
         <div
           className="h-full rounded-full bg-primary"
           style={{ width: `${(step.amount / longest) * 100}%` }}
         />
       </div>
-      {step.description ? (
-        <p className="m-0 text-muted-foreground text-xs leading-snug">{step.description}</p>
-      ) : null}
     </div>
   );
 }
@@ -133,73 +107,72 @@ export default function MotionPage() {
   const springs = springPresets();
   const staggers = staggerSteps();
   const distances = distanceSteps();
+  const curves = easings("light");
   const composites = motionComposites("light");
-  const roleRows = composites.filter(
-    (item) => item.token.group === "motion" && !item.token.name.startsWith("duration."),
-  );
-  const otherComposites = composites.filter((item) => !roleRows.includes(item));
+
+  const allRawMotionTokens = [
+    ...composites,
+    ...plainTokens("spring"),
+    ...plainTokens("stagger"),
+    ...plainTokens("distance"),
+    ...rails,
+    ...curves,
+  ];
 
   return (
     <div>
-      <PageHeader eyebrow="tokens / motion" title="Motion">
+      <PageHeader
+        actions={
+          <ButtonLink href="/motion-lab" size="sm" variant="outline">
+            <LocaleText en="Open Motion Lab" zh="打开动效实验室" />
+          </ButtonLink>
+        }
+        eyebrow="tokens / motion"
+        title="Motion"
+        titleZh="微动效令牌"
+      >
         <p>
-          Motion is specified by what is changing, not by how fast it should be. Five roles —{" "}
-          <Mono>enter</Mono>, <Mono>exit</Mono>, <Mono>swap</Mono>, <Mono>shared</Mono>,{" "}
-          <Mono>press</Mono> — each bundle a duration, a curve and a distance. Under them sit the
-          primitives: four duration rails, three springs, a stagger scale and a distance scale.
-        </p>
-        <p>
-          Behaviour first, numbers after. Every demo plays at 1× or 0.25×, and every role is shown
-          twice — with full motion and with reduced motion — because the second column is the
-          contract for anyone who asked for less. Try the springs live in the{" "}
-          <Link className="underline underline-offset-4" href="/motion-lab">
-            Motion Lab
-          </Link>
-          .
+          <LocaleText
+            en="Motion tokens are organized by interaction intent — enter, exit, swap, shared, and press — with built-in reduced-motion fallbacks."
+            zh="微动效按交互意图（进入、退出、切换、共享位移、按压）定义，并内置无障碍减弱动态降级策略。"
+          />
         </p>
       </PageHeader>
 
       <Section
-        title="Roles"
         note={
           <p>
-            A role answers one question — <em>what kind of change is this?</em> Reduced motion drops
-            every transform and keeps the opacity change, so a state change still reads as a change
-            instead of a snap. That is the policy in the token stylesheet; the right column is that
-            policy, not a mock-up of it.
+            <LocaleText
+              en="Compare full motion beside reduced motion at 1× or 0.25× playback speed."
+              zh="支持以 1× 或 0.25× 慢放对比完整动效与无障碍减弱动态（仅保留透明度过渡）的表现。"
+            />
           </p>
         }
+        title="Interaction roles"
+        titleZh="五大交互角色"
       >
-        <div className="mb-10">
-          <MotionRoleDemos roles={roles} />
-        </div>
-        <Table>
-          <SimpleTableHead />
-          <tbody>
-            {roleRows.map((item, index) => (
-              <SimpleRow key={item.token.path.join(".")} item={item} index={index} />
-            ))}
-          </tbody>
-        </Table>
+        <MotionRoleDemos roles={roles} />
       </Section>
 
       <Section
-        title="Springs"
         note={
           <p>
-            Only the physics is authored — <Mono>stiffness</Mono>, <Mono>damping</Mono>,{" "}
-            <Mono>mass</Mono>. The settle time and the CSS <Mono>linear()</Mono> curve are derived
-            from them when the tokens build, so the CSS curve and the JS parameters cannot drift
-            apart. The dashed line is the target.
+            <LocaleText
+              en="Authored from physical stiffness, damping, and mass so CSS linear() curves and JS springs stay identical."
+              zh="由刚度、阻尼与质量物理参数统一编译生成，确保 CSS 曲线与 JS 弹簧完全同源。"
+            />
           </p>
         }
+        title="Spring presets"
+        titleZh="弹簧物理预设"
       >
-        <div className="mb-8 grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3">
           {springs.map((spring) => {
             const overshoot = springOvershoot(spring.params) * 100;
+            const cssVar = `--spring-${spring.name}`;
             return (
               <figure
-                className="m-0 flex flex-col gap-3 rounded-[var(--radius-lg)] bg-card p-4 shadow-ambient-sm"
+                className="m-0 flex flex-col gap-3 rounded-lg border border-border bg-card p-4"
                 key={spring.name}
               >
                 <SpringCurveSvg
@@ -207,16 +180,14 @@ export default function MotionPage() {
                   params={spring.params}
                 />
                 <figcaption className="flex flex-col gap-1.5">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <Mono>--spring-{spring.name}</Mono>
+                  <div className="flex items-center justify-between gap-2">
+                    <CopyTokenPill label={cssVar} value={`var(${cssVar})`} />
                     <span className="font-mono text-muted-foreground text-xs tabular-nums">
                       {spring.duration.value}
                     </span>
                   </div>
-                  <span className="font-mono text-muted-foreground text-xs tabular-nums">
-                    ζ {dampingRatio(spring.params).toFixed(2)} · overshoot {overshoot.toFixed(1)}%
-                  </span>
-                  <span className="text-muted-foreground text-xs leading-snug">
+                  <span className="font-mono text-2xs text-muted-foreground tabular-nums">
+                    ζ {dampingRatio(spring.params).toFixed(2)} · overshoot {overshoot.toFixed(1)}% ·{" "}
                     {describeFeel(spring.params)}
                   </span>
                 </figcaption>
@@ -224,33 +195,85 @@ export default function MotionPage() {
             );
           })}
         </div>
-        <Table>
-          <SimpleTableHead />
-          <tbody>
-            {plainTokens("spring").map((item, index) => (
-              <SimpleRow key={item.token.path.join(".")} item={item} index={index} />
-            ))}
-          </tbody>
-        </Table>
       </Section>
 
       <Section
-        title="Stagger and distance"
         note={
           <p>
-            Stagger is the gap between consecutive siblings; distance is how far something travels.
-            Names are density and reach, not speed — most UI motion is <Mono>xs</Mono> or{" "}
-            <Mono>sm</Mono>, and a long distance reads as an event. Scrub a staggered entrance in
-            the{" "}
-            <Link className="underline underline-offset-4" href="/motion-lab#orchestration">
-              Motion Lab
-            </Link>
-            .
+            <LocaleText
+              en="Four duration rails tested on real UI controls, paired with easing curves."
+              zh="在真实控件上体验四档时长轨道与缓动曲线。"
+            />
           </p>
         }
+        title="Durations & easing"
+        titleZh="时长轨道与缓动曲线"
       >
-        <div className="mb-8 grid gap-8 md:grid-cols-2">
-          <div className="flex flex-col gap-6">
+        <div className="mb-8">
+          <DurationCarriers />
+        </div>
+
+        <style
+          dangerouslySetInnerHTML={{ __html: railKeyframes(rails.map((r) => r.token.resolved)) }}
+        />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="space-y-4 rounded-lg border border-border bg-card p-5">
+            <h3 className="m-0 font-sans text-base text-foreground">
+              <LocaleText en="Duration rails" zh="时长轨道" />
+            </h3>
+            {rails.map((rail) => {
+              const cssVar = rail.token.cssVar ?? "";
+              return (
+                <div key={cssVar}>
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <CopyTokenPill value={rail.use.utility ?? `var(--${cssVar})`} />
+                    <Mono className="text-muted-foreground">{rail.token.resolved}</Mono>
+                  </div>
+                  <DurationBar duration={rail.token.resolved} easing="var(--ease-out)" />
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="space-y-4 rounded-lg border border-border bg-card p-5">
+            <h3 className="m-0 font-sans text-base text-foreground">
+              <LocaleText en="Easing curves" zh="缓动曲线" />
+            </h3>
+            {curves.map((curve) => {
+              const cssVar = curve.token.cssVar ?? "";
+              return (
+                <div key={cssVar}>
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <CopyTokenPill value={curve.use.utility ?? `var(--${cssVar})`} />
+                    <Mono className="truncate text-muted-foreground">{curve.token.resolved}</Mono>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-muted">
+                    <div
+                      className="h-full w-1/3 rounded-full bg-primary motion-safe:animate-[token-sweep_600ms_infinite_alternate]"
+                      style={{ animationTimingFunction: curve.token.resolved }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        note={
+          <p>
+            <LocaleText
+              en="Sibling stagger intervals and spatial travel offsets."
+              zh="列表连续入场错峰间隔与空间位移幅度。"
+            />
+          </p>
+        }
+        title="Stagger & distance"
+        titleZh="错峰间隔与位移尺度"
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col gap-3">
             {staggers.map((step) => (
               <StaggerStrip
                 key={step.cssVar}
@@ -259,7 +282,7 @@ export default function MotionPage() {
               />
             ))}
           </div>
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-3">
             {distances.map((step) => (
               <DistanceBar
                 key={step.cssVar}
@@ -269,120 +292,23 @@ export default function MotionPage() {
             ))}
           </div>
         </div>
-        <Table>
-          <SimpleTableHead />
-          <tbody>
-            {[...plainTokens("stagger"), ...plainTokens("distance")].map((item, index) => (
-              <SimpleRow key={item.token.path.join(".")} item={item} index={index} />
-            ))}
-          </tbody>
-        </Table>
+
+        <CollapsibleRawDrawer
+          count={allRawMotionTokens.length}
+          labelEn="Inspect all raw motion CSS variables"
+          labelZh="查看全部微动效底层 CSS 变量表"
+        >
+          <Table>
+            <SimpleTableHead />
+            <tbody>
+              {allRawMotionTokens.map((item, index) => (
+                <SimpleRow index={index} item={item} key={item.token.path.join(".")} />
+              ))}
+            </tbody>
+          </Table>
+        </CollapsibleRawDrawer>
       </Section>
 
-      <Section title="Duration rails">
-        {/* The carriers first. A rail shows that one number exceeds another,
-            which the table already says in digits; what it cannot show is
-            whether a duration is right *for the job it is named after*, and
-            that is the only question a duration token raises. Each token names
-            its own carrier in its description, so each is played on one. */}
-        <div className="mb-10">
-          <DurationCarriers />
-        </div>
-
-        {/* Keyframes derived from the same token values the rows below print,
-            so a duration that changes in the source changes the motion here on
-            the next build rather than drifting away from its own label. */}
-        <style
-          dangerouslySetInnerHTML={{ __html: railKeyframes(rails.map((r) => r.token.resolved)) }}
-        />
-        <div className="mb-8 space-y-5">
-          {rails.map((rail) => (
-            <div key={rail.token.cssVar}>
-              <div className="mb-2 flex items-baseline gap-3">
-                <Mono>--{rail.token.cssVar}</Mono>
-                <span className="font-mono text-muted-foreground text-xs tabular-nums">
-                  {rail.token.resolved}
-                </span>
-              </div>
-              <DurationBar duration={rail.token.resolved} easing="var(--ease-out)" />
-            </div>
-          ))}
-        </div>
-        <Table>
-          <SimpleTableHead />
-          <tbody>
-            {rails.map((item, index) => (
-              <SimpleRow key={item.token.cssVar} item={item} index={index} />
-            ))}
-          </tbody>
-        </Table>
-      </Section>
-
-      <Section
-        title="Easing curves"
-        note={
-          <p>
-            Each curve below traverses at the same duration, so the difference you see is the curve
-            and nothing else. <Mono>spring</Mono> overshoots past its endpoint and settles — that is
-            the control points, not a rendering artefact.
-          </p>
-        }
-      >
-        <div className="mb-8 space-y-5">
-          {easings("light").map((curve) => (
-            <div key={curve.token.cssVar}>
-              <div className="mb-2 flex items-baseline gap-3">
-                <Mono>--{curve.token.cssVar}</Mono>
-                <span className="font-mono text-muted-foreground text-xs">
-                  {curve.token.resolved}
-                </span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full w-1/3 rounded-full bg-primary motion-safe:animate-[token-sweep_600ms_infinite_alternate]"
-                  style={{ animationTimingFunction: curve.token.resolved }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-        <Table>
-          <SimpleTableHead />
-          <tbody>
-            {easings("light").map((item, index) => (
-              <SimpleRow key={item.token.cssVar} item={item} index={index} />
-            ))}
-          </tbody>
-        </Table>
-      </Section>
-
-      <Section
-        title="Composites"
-        note={
-          <p>
-            The semantic <Mono>motion.duration.*</Mono> aliases over the rails, plus the two
-            shorthand tokens assembled from a duration and a curve. The shorthands have no Tailwind
-            utility because they set several properties at once; use them as a <Mono>var()</Mono>.
-          </p>
-        }
-      >
-        <Table>
-          <SimpleTableHead />
-          <tbody>
-            {otherComposites.map((item, index) => (
-              <SimpleRow key={item.token.path.join(".")} item={item} index={index} />
-            ))}
-          </tbody>
-        </Table>
-      </Section>
-
-      <Note>
-        Entrance animations in product code should go through <Mono>AnimateIn</Mono> from{" "}
-        <Mono>@nebutra/ui</Mono>, which already reaches for these rails. Writing a{" "}
-        <Mono>motion.div</Mono> with hand-typed numbers puts a fifth, unnamed rail into the system.
-      </Note>
-
-      {/* The one keyframe this page needs. Declared here, at the only place it is used. */}
       <style>{`@keyframes token-sweep { from { transform: translateX(0); } to { transform: translateX(200%); } }`}</style>
     </div>
   );

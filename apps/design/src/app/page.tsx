@@ -17,7 +17,7 @@ import { BAND } from "./(tokens)/tokens/_components/primitives";
  * you (three doors), and what else sits around the library.
  */
 
-const HOME_ECOSYSTEM = ["studio", "palette", "icons", "blocks", "motion-lab", "adoption"] as const;
+const HOME_ECOSYSTEM = ["studio", "palette", "icons", "blocks", "motion-lab", "registry"] as const;
 
 function Door({
   icon,
