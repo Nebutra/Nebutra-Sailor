@@ -10,16 +10,19 @@
       <img alt="{{brand.name}}" src="packages/design/brand/assets/logo/logo-horizontal-en.svg" width="260" />
     </picture>
   </a>
-  <h1>Sailor — Skip to production.</h1>
-  <p>The production layer for agent-built software: auth, billing for global and China rails, multi-tenancy and an AI gateway in one command, running locally with zero keys. You own the code. Open source under Apache-2.0.</p>
+  <h1>Sailor — The production harness for coding agents.</h1>
+  <p>Skip to production without AI slop or cross-tenant leaks: 91 auto-generated Postgres RLS policies, 52 shrink-only governance guards, 9 switchable design languages with Sailor Studio, auth, global + China billing, and a Hono AI gateway — one command, running locally with zero keys. You own the code. Apache-2.0.</p>
   <p>
     <a href="https://github.com/{{repo.full}}/actions/workflows/scaffold-nightly.yml"><img src="https://github.com/{{repo.full}}/actions/workflows/scaffold-nightly.yml/badge.svg" alt="Nightly: scaffold from zero" /></a>
     <a href="https://www.npmjs.com/package/create-sailor"><img src="https://img.shields.io/npm/v/create-sailor?label=create-sailor&color=18191c" alt="npm: create-sailor" /></a>
+    <a href="https://www.npmjs.com/package/nebutra"><img src="https://img.shields.io/npm/v/nebutra?label=nebutra&color=18191c" alt="npm: nebutra" /></a>
     <a href="#license"><img src="https://img.shields.io/badge/license-Apache--2.0-2e65ee" alt="License: Apache-2.0" /></a>
     <a href="https://github.com/{{repo.full}}/stargazers"><img src="https://img.shields.io/github/stars/{{repo.full}}?color=18191c" alt="GitHub stars" /></a>
   </p>
   <p>
     <a href="https://nebutra.com/sailor"><strong>Website</strong></a> ·
+    <a href="https://design.nebutra.com"><strong>Design System</strong></a> ·
+    <a href="https://studio.nebutra.com"><strong>Studio</strong></a> ·
     <a href="https://nebutra.com/docs"><strong>Docs</strong></a> ·
     <a href="https://nebutra.com/sailor/compare"><strong>Compare</strong></a> ·
     <a href="https://github.com/{{repo.full}}/discussions"><strong>Discussions</strong></a> ·
@@ -37,11 +40,20 @@ npx create-sailor@latest my-app
 cd my-app && pnpm dev        # app :3001 · site :3000 · gateway :3002
 ```
 
-**Your agent** (Claude Code, Cursor, Codex, …) — install the skill, then ask it to build:
+**Your agent** (Claude Code, Cursor, Codex, …) — install the skill and inspect UI/project contracts with zero config:
 
 ```bash
 npx skills add {{repo.full}} --skill sailor
+npx nebutra ui search button --format json
 ```
+
+### Why a production harness, not another starter?
+
+Coding agents can write 5,000 lines of boilerplate in ten minutes — and rot a codebase just as fast. Sailor gives agents executable rails they cannot silently bypass:
+
+- **No cross-tenant leaks:** add `/// @rls` on a Prisma model and Sailor generates Postgres row-level security policies (`91` today) verified by architecture tests.
+- **No AI frontend slop:** `@nebutra/ui` (Base UI + Radix + Motion), W3C DTCG tokens, `9` switchable design languages in [Sailor Studio](https://studio.nebutra.com), and `npx nebutra ui validate` enforce optical craft on every surface.
+- **No silent architecture drift:** `52` shrink-only governance guards (`pnpm lint`, `pnpm test:arch`) paired with `AGENTS.md`, `CLAUDE.md`, and `DESIGN.md` keep multi-agent repos clean past 100k lines.
 
 | In the box | Where it lives |
 | --- | --- |
@@ -50,10 +62,10 @@ npx skills add {{repo.full}} --skill sailor
 | One API: Hono gateway mounted in Next at `/api` (one process), or deployed on its own | `backends/gateway` |
 | Auth: Better Auth with organizations, plus an OIDC identity provider | `packages/iam/auth`, `apps/idp` |
 | One provider per domain — Resend, S3-compatible storage (R2 / OSS), QStash, Redis, pgvector search, Sentry, PostHog, Turnstile. A key makes it live; without one it falls back locally | `nebutra status --json` |
-| Guards an agent can't quietly break: `AGENTS.md` / `CLAUDE.md` / `DESIGN.md`, Biome and shrink-only lint ratchets | `pnpm lint` |
-| Design system: `@nebutra/ui`, W3C DTCG tokens, 541 Geist icons, 7 brand languages, Storybook | `packages/design` |
+| Guards an agent can't quietly break: `AGENTS.md` / `CLAUDE.md` / `DESIGN.md`, Biome, and 52 shrink-only governance ratchets | `pnpm lint` |
+| Design system: `@nebutra/ui`, W3C DTCG tokens, 541 Geist icons, 9 design languages (`factory`, `cosmos`, `gsap`, `linear`, `notion`, `raycast`, `stripe`, `vanta`, `vercel`), Sailor Studio, Storybook | `packages/design`, `design.nebutra.com` |
 | China switch: `NEBUTRA_LOCALE=cn` puts WeChat Pay / Alipay first at checkout, Aliyun first for SMS, and the project ships an ICP footer and an AIGC notice component; OSS goes through the S3 adapter | `@nebutra/contracts/market` |
-| CLI: `nebutra status` for agents, device-flow `nebutra login` | `npx nebutra` |
+| Agent-first CLI: `nebutra status --json`, `doctor --json`, zero-config `ui search\|component\|validate`, `theme list\|apply`, `studio preview\|pull --latest`, `login` | `npx nebutra` |
 
 **Not in the box:** a provider menu (one adapter per domain — write your own against the interface), a hosting choice (you get Next `standalone` builds and Dockerfiles), phone-first sign-in (Better Auth's phone plugin is not wired yet), template upgrades by three-way merge, mobile or desktop apps, and a small codebase — this is a full monorepo, not a 50-file starter. Side by side with other starters: [nebutra.com/sailor/compare](https://nebutra.com/sailor/compare).
 
@@ -80,7 +92,7 @@ One answer per layer — what Nebutra runs in production ([ADR 2026-09-24](docs/
 | Messaging | Resend · Twilio Verify + Aliyun SMS · QStash · Redis |
 | Storage | One S3-compatible adapter (Cloudflare R2, Aliyun OSS) |
 | Observability | Sentry · PostHog · OpenTelemetry |
-| UI | `@nebutra/ui` (Radix) · W3C DTCG tokens · Geist icons · Storybook |
+| UI | `@nebutra/ui` (Base UI + Radix + Motion) · W3C DTCG tokens · 9 design languages · Geist icons · Storybook |
 | AI | Vercel AI SDK · MCP · Python FastAPI service only for batch / ML work |
 | Tooling | pnpm · Turborepo · Biome · Vitest · Playwright · changesets |
 
@@ -325,20 +337,13 @@ We love our contributors! Here's how you can help:
 
 ## Versioning & Release Cadence
 
-Every published package is in the **0.x range** while public APIs are still
-settling. Per [SemVer §4](https://semver.org/#spec-item-4), the major-version-zero
-contract means **any 0.x release may include breaking changes** — pin to an
-exact version (`"nebutra": "0.3.1"`) rather than a caret range in production
-until we cut a 1.0.
+Sailor ships three coordinated version tracks driven by [changesets](https://github.com/changesets/changesets):
 
-- Versioning is driven by [changesets](https://github.com/changesets/changesets). Each PR that touches a published package must include a `.changeset/*.md` declaring patch/minor/major intent — CI enforces this gate.
-- Per-package `CHANGELOG.md` is generated by `changeset version` and committed alongside the version bump (see e.g. [`packages/ops/cli/CHANGELOG.md`](packages/ops/cli/CHANGELOG.md)).
-- The Release workflow is **manual** (`workflow_dispatch`) — no surprise releases on PR merges. We batch related changes and cut a coordinated release.
-- Pre-1.0 major API moves (e.g. CLI command renames, package categorization) ship as a **release candidate** first: `nebutra@0.4.0-rc.0` lands on the `next` dist-tag, soaks for ≥ 1 week, then graduates to `latest`. Install RCs with `npm i nebutra@next`.
-- npm publishes carry **provenance attestations** once npm trusted-publishing is enabled at the registry side (the workflow side is already wired — see [`release.yml`](.github/workflows/release.yml) `NPM_CONFIG_PROVENANCE: "true"`). Verify a published tarball with `npm view <pkg> --json | jq .dist.attestations`.
-
-We will signal **API stability** by cutting a `1.0.0` release. Until then,
-treat the surface as "production-ready in shape, evolving in detail."
+- **Core & runtime `@nebutra/*` packages** move together as one lockstep `fixed` group (currently **`5.x`** — e.g. `@nebutra/ui@5.0.0`, `@nebutra/mcp@5.0.0`, `@nebutra/billing@5.0.0`), enforced by `tests/architecture/sailor-version.test.ts`.
+- **CLI & scaffolder** version independently (`create-sailor` **`2.x`**, `nebutra` **`0.x`**) so CLI ergonomics can evolve without forcing major bumps on runtime packages.
+- **Experimental `labs` packages** stay in **`0.x`** (`status: "wip"`, `productionReady: false`) and are excluded from the core lockstep group.
+- Per-package `CHANGELOG.md` files are generated by `changeset version` alongside `pnpm package-versions:sync`, and the [Release workflow](.github/workflows/release.yml) runs manually (`workflow_dispatch`) only after `pnpm verify:customer-path` passes end-to-end.
+- npm releases publish via **OIDC Trusted Publishing with provenance attestations** (`NPM_CONFIG_PROVENANCE: "true"`). Verify any published tarball with `npm view <pkg> --json | jq .dist.attestations`.
 
 <br />
 

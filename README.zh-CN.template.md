@@ -10,17 +10,19 @@
       <img alt="{{brand.name}}" src="packages/design/brand/assets/logo/logo-horizontal-en.svg" width="260" />
     </picture>
   </a>
-  <h1>Sailor — Skip to production.</h1>
-  <p>给 AI 写出来的产品铺好上线的路：认证、全球 + 中国支付、多租户、AI 网关，一条命令，零密钥本地就能跑。代码归你。以 Apache-2.0 开源。</p>
-  <p>面向 AI 编码智能体的开源 SaaS 底座（Apache-2.0）：认证、银行卡与微信支付 / 支付宝收款、由 schema 生成行级安全（RLS）的多租户 Postgres、Hono API 网关——一条命令生成，空 <code>.env</code> 就能在本地跑起来。</p>
+  <h1>Sailor — AI 编程时代的生产级防呆护栏与全栈底座</h1>
+  <p>帮 Coding Agent 直接跨过“演示能跑、上线崩溃”的鸿沟：91 条由 schema 自动生成的 Postgres RLS 隔离策略、52 道只缩不涨的治理门禁、9 套一线大厂级设计语言与 Sailor Studio、认证、全球 + 中国双轨支付和 Hono AI 网关——一条命令，空 <code>.env</code> 本地即跑。代码归你，Apache-2.0 开源。</p>
   <p>
     <a href="https://github.com/{{repo.full}}/actions/workflows/scaffold-nightly.yml"><img src="https://github.com/{{repo.full}}/actions/workflows/scaffold-nightly.yml/badge.svg" alt="每晚从零生成并启动" /></a>
     <a href="https://www.npmjs.com/package/create-sailor"><img src="https://img.shields.io/npm/v/create-sailor?label=create-sailor&color=18191c" alt="npm: create-sailor" /></a>
+    <a href="https://www.npmjs.com/package/nebutra"><img src="https://img.shields.io/npm/v/nebutra?label=nebutra&color=18191c" alt="npm: nebutra" /></a>
     <a href="#许可证"><img src="https://img.shields.io/badge/license-Apache--2.0-2e65ee" alt="许可证：Apache-2.0" /></a>
     <a href="https://github.com/{{repo.full}}/stargazers"><img src="https://img.shields.io/github/stars/{{repo.full}}?color=18191c" alt="GitHub stars" /></a>
   </p>
   <p>
     <a href="https://nebutra.com/zh-Hans/sailor"><strong>官网</strong></a> ·
+    <a href="https://design.nebutra.com"><strong>设计系统</strong></a> ·
+    <a href="https://studio.nebutra.com"><strong>Studio</strong></a> ·
     <a href="https://nebutra.com/docs"><strong>文档</strong></a> ·
     <a href="https://nebutra.com/zh-Hans/sailor/compare"><strong>横向对比</strong></a> ·
     <a href="https://github.com/{{repo.full}}/discussions"><strong>讨论区</strong></a> ·
@@ -38,11 +40,20 @@ npx create-sailor@latest my-app
 cd my-app && pnpm dev        # 应用 :3001 · 官网 :3000 · 网关 :3002
 ```
 
-**交给你的智能体**（Claude Code、Cursor、Codex……）——装上 skill，再让它开工：
+**交给你的智能体**（Claude Code、Cursor、Codex……）——装上 skill，并零配置查询组件与项目契约：
 
 ```bash
 npx skills add {{repo.full}} --skill sailor
+npx nebutra ui search button --format json
 ```
+
+### 为什么是“生产级护栏”，而不是又一个脚手架模板？
+
+Coding Agent 十分钟就能写出 5000 行代码，也同样能在 2 万行后把仓库写烂。Sailor 为 Agent 提供无法绕过的可执行护栏：
+
+- **拦截跨租户数据泄露**：在 Prisma 模型上加一行 `/// @rls`，自动生成 Postgres 行级安全策略（当前 `91` 条）并由架构测试门禁兜底。
+- **消灭 AI 前端塑料感**：`@nebutra/ui`（Base UI + Radix + Motion）、W3C DTCG 令牌、[Sailor Studio](https://studio.nebutra.com) `9` 套可切换设计语言与 `npx nebutra ui validate` 保证每个页面符合生产级审美。
+- **防止多智能体架构腐化**：`52` 道只缩不涨的治理门禁（`pnpm lint`、`pnpm test:arch`）配合 `AGENTS.md` / `CLAUDE.md` / `DESIGN.md`，让代码库突破十万行依然边界清晰。
 
 | 开箱即有 | 代码位置 |
 | --- | --- |
@@ -51,10 +62,10 @@ npx skills add {{repo.full}} --skill sailor
 | 唯一的 API 入口：Hono 网关挂在 Next 的 `/api` 下（单进程），也可以单独部署 | `backends/gateway` |
 | 认证：Better Auth（含组织），外加一个 OIDC 身份提供方 | `packages/iam/auth`、`apps/idp` |
 | 每个领域只有一个供应商：Resend、S3 兼容存储（R2 / OSS）、QStash、Redis、pgvector 搜索、Sentry、PostHog、Turnstile。填上密钥就上线，没填就走本地降级 | `nebutra status --json` |
-| 智能体不容易悄悄写坏的护栏：`AGENTS.md` / `CLAUDE.md` / `DESIGN.md`，Biome 加只减不增的 lint 棘轮 | `pnpm lint` |
-| 设计系统：`@nebutra/ui`、W3C DTCG 设计令牌、541 个 Geist 图标、7 套品牌语言、Storybook | `packages/design` |
+| 智能体不容易悄悄写坏的护栏：`AGENTS.md` / `CLAUDE.md` / `DESIGN.md`，Biome 加 52 道只缩不涨的治理棘轮 | `pnpm lint` |
+| 设计系统：`@nebutra/ui`、W3C DTCG 设计令牌、541 个 Geist 图标、9 套设计语言（`factory`/`cosmos`/`gsap`/`linear`/`notion`/`raycast`/`stripe`/`vanta`/`vercel`）、Sailor Studio、Storybook | `packages/design`、`design.nebutra.com` |
 | 国内开关：`NEBUTRA_LOCALE=cn` 让结账优先走微信支付 / 支付宝、短信优先走阿里云，项目里还带 ICP 备案页脚和 AIGC 标识组件；OSS 走同一个 S3 适配器 | `@nebutra/contracts/market` |
-| CLI：给智能体读的 `nebutra status`，设备码方式的 `nebutra login` | `npx nebutra` |
+| Agent 优先 CLI：`nebutra status --json`、`doctor --json`、零配置 `ui search\|component\|validate`、`theme list\|apply`、`studio preview\|pull --latest`、`login` | `npx nebutra` |
 
 **暂时没有的：** 供应商菜单（每个领域只有一个适配器，换供应商请按接口自己写一个）；托管平台的选择（你拿到的是 Next `standalone` 构建产物和 Dockerfile）；手机号优先登录（Better Auth 的手机号插件还没接上）；三方合并式的模板升级；移动端和桌面端应用；以及“小”——这是一个完整的 monorepo，不是 50 个文件的入门模板。和其他脚手架的对比见 [nebutra.com/sailor/compare](https://nebutra.com/zh-Hans/sailor/compare)。
 
@@ -81,7 +92,7 @@ npx skills add {{repo.full}} --skill sailor
 | 消息 | Resend · Twilio Verify + 阿里云短信 · QStash · Redis |
 | 存储 | 一个 S3 兼容适配器（Cloudflare R2、阿里云 OSS） |
 | 可观测性 | Sentry · PostHog · OpenTelemetry |
-| UI | `@nebutra/ui`（Radix）· W3C DTCG 设计令牌 · Geist 图标 · Storybook |
+| UI | `@nebutra/ui`（Base UI + Radix + Motion）· W3C DTCG 设计令牌 · 9 套设计语言 · Geist 图标 · Storybook |
 | AI | Vercel AI SDK · MCP · 只有批处理 / ML 场景才用 Python FastAPI 服务 |
 | 工具链 | pnpm · Turborepo · Biome · Vitest · Playwright · changesets |
 
@@ -323,19 +334,13 @@ pnpm brand:apply
 
 ## 版本与发布节奏
 
-所有已发布的包目前都在 **0.x 版本区间**，公共 API 仍在收敛。按
-[SemVer §4](https://semver.org/lang/zh-CN/#spec-item-4)，主版本号为零意味着
-**任何 0.x 发布都可能包含破坏性变更**——在生产环境请精确锁定版本
-(`"nebutra": "0.3.1"`)，不要用 caret 范围，等我们切到 1.0 之后再放开。
+Sailor 通过 [changesets](https://github.com/changesets/changesets) 管理三条协同版本轨：
 
-- 版本由 [changesets](https://github.com/changesets/changesets) 驱动。每个改动已发布包的 PR 都必须包含 `.changeset/*.md` 声明 patch/minor/major 意图——CI 会强制这个 gate。
-- 每个包的 `CHANGELOG.md` 由 `changeset version` 生成并与版本号一同提交（例如 [`packages/ops/cli/CHANGELOG.md`](packages/ops/cli/CHANGELOG.md)）。
-- Release 工作流是**手动触发**（`workflow_dispatch`）——不会在 PR 合并后突然发版。我们会成批协调相关改动后才切版本。
-- 1.0 之前的重大 API 改动（例如 CLI 命令重命名、包的目录重新分类）会先发 **release candidate**：`nebutra@0.4.0-rc.0` 落在 `next` dist-tag，浸泡 ≥ 1 周后才升为 `latest`。安装 RC：`npm i nebutra@next`。
-- npm 发布会附带 **provenance attestation**（一旦 npm registry 端启用了 trusted-publishing；工作流端已经接好——见 [`release.yml`](.github/workflows/release.yml) 的 `NPM_CONFIG_PROVENANCE: "true"`）。验证已发布的 tarball：`npm view <pkg> --json | jq .dist.attestations`。
-
-我们会以发布 `1.0.0` 来标志 **API 稳定**。在那之前，请把当前的 API 理解为
-"形态可生产，细节仍在演进"。
+- **核心与运行时 `@nebutra/*` 包组**采用统一的 `fixed` 锁定版本轨（当前为 **`5.x`**，如 `@nebutra/ui@5.0.0`、`@nebutra/mcp@5.0.0`、`@nebutra/billing@5.0.0`），由 `tests/architecture/sailor-version.test.ts` 强制对齐。
+- **CLI 与脚手架**独立演进版本（`create-sailor` **`2.x`**、`nebutra` **`0.x`**），迭代体验不会迫使运行时包升级主版本。
+- **实验性 `labs` 包**保持在 **`0.x`**（`status: "wip"`、`productionReady: false`），不纳入核心锁定版本组。
+- 每个包的 `CHANGELOG.md` 由 `changeset version` 联动 `pnpm package-versions:sync` 生成；[Release 工作流](.github/workflows/release.yml) 为手动触发（`workflow_dispatch`），必须在端到端 `pnpm verify:customer-path` 门禁通过后才发版。
+- npm 发布已启用 **OIDC Trusted Publishing 与 provenance attestation**（`NPM_CONFIG_PROVENANCE: "true"`），可通过 `npm view <pkg> --json | jq .dist.attestations` 校验每个已发布包。
 
 <br />
 
