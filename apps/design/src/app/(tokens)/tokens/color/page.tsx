@@ -101,7 +101,7 @@ function SemanticGrid({ mode }: { mode: Mode }) {
   );
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid gap-3 sm:grid-cols-2">
       {SEMANTIC_SHOWCASE.map((item) => {
         const entry = roleMap.get(item.cssVar);
         const fgEntry = item.fgVar ? roleMap.get(item.fgVar) : undefined;
@@ -110,33 +110,33 @@ function SemanticGrid({ mode }: { mode: Mode }) {
         );
         return (
           <div
-            className="flex flex-col justify-between gap-3 rounded-md border border-border bg-background p-3"
+            className="flex flex-col justify-between gap-3 rounded-md border border-border bg-background p-3.5"
             key={item.cssVar}
           >
-            <div className="flex items-center justify-between gap-2">
-              <div
-                className="flex h-10 w-14 shrink-0 items-center justify-center rounded-sm border border-border/70 font-medium text-xs"
-                style={{
-                  backgroundColor: entry?.hex ?? undefined,
-                  color: fgEntry?.hex ?? undefined,
-                }}
-              >
-                {fgEntry ? "Aa" : ""}
+            <div className="flex items-center justify-between gap-2.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <div
+                  className="flex h-9 w-11 shrink-0 items-center justify-center rounded-sm border border-border/70 font-medium text-xs"
+                  style={{
+                    backgroundColor: entry?.hex ?? undefined,
+                    color: fgEntry?.hex ?? undefined,
+                  }}
+                >
+                  {fgEntry ? "Aa" : ""}
+                </div>
+                <span className="truncate font-medium text-foreground text-xs">
+                  <LocaleText en={item.labelEn} zh={item.labelZh} />
+                </span>
               </div>
               {primaryPairing ? (
                 <Chip tone={primaryPairing.verdict.passes ? "pass" : "warn"}>
                   {formatRatio(primaryPairing.verdict.ratio)}
                 </Chip>
               ) : entry?.hex ? (
-                <Mono className="text-muted-foreground">{entry.hex}</Mono>
+                <Mono className="shrink-0 text-muted-foreground">{entry.hex}</Mono>
               ) : null}
             </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="truncate text-neutral-11 text-xs">
-                <LocaleText en={item.labelEn} zh={item.labelZh} />
-              </span>
-              <CopyTokenPill value={item.utility} />
-            </div>
+            <CopyTokenPill className="w-full" value={item.utility} />
           </div>
         );
       })}
