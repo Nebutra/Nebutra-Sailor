@@ -35,7 +35,8 @@ describe("WorkbenchHeader", () => {
       />,
     );
     const trigger = screen.getByRole("button", { name: "账户与工作区菜单" });
-    expect(trigger.querySelector(".guest-avatar svg")).toBeTruthy();
+    const img = trigger.querySelector("img");
+    expect(img?.getAttribute("src")).toBe(dicebearAvatarUrl("nebutra-guest"));
 
     trigger.focus();
     fireEvent.click(trigger);
