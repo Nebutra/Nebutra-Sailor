@@ -4,7 +4,7 @@ import { MagnifyingGlass } from "@nebutra/icons";
 import { useTheme } from "@nebutra/tokens";
 import { EmptyState } from "@nebutra/ui/layout";
 import { Button, FilterPills, Input, Toaster } from "@nebutra/ui/primitives";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useDesignLocale } from "@/components/locale-provider";
 import { type BlockEntry, ShowcaseBlock } from "@/components/showcase-block";
 import { ShowcaseCard } from "@/components/showcase-card";
@@ -79,6 +79,7 @@ export function ShowcaseBrowser({
   const [tier, setTier] = useState<Tier>("all");
   const [status, setStatus] = useState<Status>("all");
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
 
   // Read the URL after mount, so the server render and the first client render agree.
   useEffect(() => {
@@ -92,14 +93,14 @@ export function ShowcaseBrowser({
     const params = new URLSearchParams();
     if (tier !== "all") params.set("tier", tier);
     if (status !== "all") params.set("status", status);
-    if (query.trim()) params.set("q", query.trim());
+    if (deferredQuery.trim()) params.set("q", deferredQuery.trim());
     const search = params.toString();
     window.history.replaceState(
       null,
       "",
       `${window.location.pathname}${search ? `?${search}` : ""}`,
     );
-  }, [tier, status, query]);
+  }, [tier, status, deferredQuery]);
 
   const all = useMemo<(CardItem & { kind: "item" | "block"; index: number })[]>(
     () => [
@@ -119,15 +120,15 @@ export function ShowcaseBrowser({
 
   // Tier counts respect the other two filters, so a pill never promises more than it shows.
   const countsFor = useMemo(() => {
-    const scoped = filterItems(all, { tier: "all", status, query });
+    const scoped = filterItems(all, { tier: "all", status, query: deferredQuery });
     const counts = new Map<ShowcaseTier, number>();
     for (const row of scoped) counts.set(row.tier, (counts.get(row.tier) ?? 0) + 1);
     return counts;
-  }, [all, status, query]);
+  }, [all, status, deferredQuery]);
 
   const visible = useMemo(
-    () => filterItems(all, { tier, status, query }),
-    [all, tier, status, query],
+    () => filterItems(all, { tier, status, query: deferredQuery }),
+    [all, tier, status, deferredQuery],
   );
   const visibleIds = useMemo(
     () => new Set(visible.map((row) => `${row.kind}:${row.id}`)),
@@ -157,7 +158,7 @@ export function ShowcaseBrowser({
   return (
     <div className="flex flex-col">
       <Toaster theme={resolvedTheme === "dark" ? "dark" : "light"} />
-      <div className="sticky top-28 lg:top-16 z-20 -mx-4 flex flex-col gap-3 border-hairline border-b bg-background/85 px-4 py-4 backdrop-blur-md md:-mx-8 md:px-8 lg:-mx-12 lg:px-12">
+      <div className="sticky top-28 lg:top-16 z-20 -mx-4 flex flex-col gap-3 border-hairline border-b bg-background/95 px-4 py-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12">
         <div className="max-w-md">
           <Input
             aria-label={t("Search the showcase", "搜索展厅组件与区块")}

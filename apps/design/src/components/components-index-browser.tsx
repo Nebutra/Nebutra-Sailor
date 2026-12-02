@@ -14,6 +14,7 @@ import {
   TooltipTrigger,
 } from "@nebutra/ui/primitives";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useDesignLocale } from "@/components/locale-provider";
 import { ComponentPreview } from "@/lib/components/previews";
@@ -45,11 +46,13 @@ const GROUP_NOTES_ZH: Record<GroupId, string> = {
 };
 
 export function ComponentsIndexBrowser({ groups }: { groups: readonly ComponentsGroupData[] }) {
+  const router = useRouter();
   const { isZh, t } = useDesignLocale();
   const [query, setQuery] = React.useState("");
   const [selectedGroup, setSelectedGroup] = React.useState<"all" | GroupId>("all");
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const deferredQuery = React.useDeferredValue(query);
+  const normalizedQuery = deferredQuery.trim().toLowerCase();
 
   const matchesQuery = React.useCallback(
     (entry: ComponentEntry) => {
@@ -94,9 +97,11 @@ export function ComponentsIndexBrowser({ groups }: { groups: readonly Components
     (group) => group.entries.some(matchesQuery) || (!normalizedQuery && group.gaps.length > 0),
   );
 
+  let cumulativeCards = 0;
+
   return (
     <div className="flex flex-col gap-10">
-      <div className="sticky top-28 lg:top-16 z-20 -mx-4 flex flex-col gap-3 border-hairline border-b bg-background/85 px-4 py-4 backdrop-blur-md md:-mx-8 md:px-8 lg:-mx-12 lg:px-12">
+      <div className="sticky top-28 lg:top-16 z-20 -mx-4 flex flex-col gap-3 border-hairline border-b bg-background/95 px-4 py-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="w-full max-w-md">
             <Input
@@ -183,31 +188,45 @@ export function ComponentsIndexBrowser({ groups }: { groups: readonly Components
 
             {filteredEntries.length > 0 ? (
               <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
-                {filteredEntries.map((entry) => (
-                  <li key={entry.slug}>
-                    <Link
-                      className="flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-hairline bg-muted/30 no-underline shadow-ambient-sm transition-[border-color,box-shadow,transform,scale] duration-flow ease-out hover:border-input hover:shadow-ambient-md active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
-                      href={`/components/${entry.slug}`}
+                {filteredEntries.map((entry) => {
+                  const cardIndex = cumulativeCards++;
+                  const eager = cardIndex < 12;
+                  const href = `/components/${entry.slug}`;
+                  return (
+                    <li
+                      className={
+                        eager
+                          ? undefined
+                          : "[contain-intrinsic-size:auto_224px] [content-visibility:auto]"
+                      }
+                      key={entry.slug}
                     >
-                      <div className="bg-dot-matrix flex min-h-[116px] items-center justify-center border-hairline border-b bg-card px-4 py-5">
-                        <div className="pointer-events-none flex w-full items-center justify-center [&>*]:justify-center">
-                          <ComponentPreview name={entry.name} slug={entry.slug} />
+                      <Link
+                        className="flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-hairline bg-muted/30 no-underline shadow-ambient-sm transition-[border-color,box-shadow,transform,scale] duration-flow ease-out hover:border-input hover:shadow-ambient-md active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
+                        href={href}
+                        onMouseEnter={() => router.prefetch(href)}
+                        prefetch={false}
+                      >
+                        <div className="bg-dot-matrix flex min-h-[116px] items-center justify-center border-hairline border-b bg-card px-4 py-5">
+                          <DeferredSpecimen eager={eager} name={entry.name} slug={entry.slug} />
                         </div>
-                      </div>
-                      <div className="flex flex-1 flex-col gap-1.5 p-4">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="font-medium text-foreground text-sm">{entry.name}</span>
-                          <span className="shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
-                            {t(`${entry.consumers} uses`, `${entry.consumers} 处引用`)}
+                        <div className="flex flex-1 flex-col gap-1.5 p-4">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="font-medium text-foreground text-sm">
+                              {entry.name}
+                            </span>
+                            <span className="shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
+                              {t(`${entry.consumers} uses`, `${entry.consumers} 处引用`)}
+                            </span>
+                          </div>
+                          <span className="text-muted-foreground text-xs leading-relaxed">
+                            {entry.blurb}
                           </span>
                         </div>
-                        <span className="text-muted-foreground text-xs leading-relaxed">
-                          {entry.blurb}
-                        </span>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             ) : null}
 
@@ -217,6 +236,44 @@ export function ComponentsIndexBrowser({ groups }: { groups: readonly Components
           </section>
         );
       })}
+    </div>
+  );
+}
+
+function DeferredSpecimen({ name, slug, eager }: { name: string; slug: string; eager: boolean }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = React.useState(eager);
+
+  React.useEffect(() => {
+    if (eager || visible) return;
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "320px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [eager, visible]);
+
+  return (
+    <div
+      className="pointer-events-none flex w-full items-center justify-center [&>*]:justify-center"
+      ref={ref}
+    >
+      {eager || visible ? (
+        <ComponentPreview name={name} slug={slug} />
+      ) : (
+        <div aria-hidden="true" className="h-8 w-28 rounded-[var(--radius-md)] bg-muted/45" />
+      )}
     </div>
   );
 }

@@ -23,15 +23,10 @@ import fontsByBrand from "./skin-fonts.generated.json";
 const STORAGE_KEY = "nebutra.design.brand";
 const CHANGE_EVENT = "nebutra.design.brandchange";
 
-/** How long the fallback blanket transition stays armed. Matches
+/** How long the paint-only colour transition stays armed. Matches
  *  --brand-morph-duration in morph.css, plus a frame so the last interpolation
  *  lands before it is removed. */
-const MORPH_MS = 460;
-
-/** How long a font may hold the switch. A proprietary family that will never
- *  resolve on this origin must not make the control look unresponsive; a
- *  dissolve of the fallback is a far better failure than one that does not run. */
-const FONT_BUDGET_MS = 220;
+const MORPH_MS = 160;
 
 let morphTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -56,79 +51,53 @@ function readStored(): string | null {
 }
 
 /**
- * Make the incoming typefaces resident before the snapshot is taken.
- *
- * Without this the dissolve photographs a fallback face and the real one swaps
- * in after the animation has finished — a jump landing on a settled page, which
- * is the one that actually reads as broken. `document.fonts.load` resolves
- * immediately for a face already resident, so the common path costs nothing.
+ * Warm incoming typefaces in the background without blocking input or DOM flip.
  */
-async function ensureFontsFor(id: string): Promise<void> {
+export function warmLanguageFonts(id: string): void {
+  if (typeof document === "undefined" || !document.fonts) return;
   const families = FONTS[id];
-  if (!families?.length || !document.fonts) return;
-  await Promise.race([
-    Promise.allSettled(
-      families.flatMap((family) => [
-        document.fonts.load(`400 1rem "${family}"`),
-        document.fonts.load(`600 1rem "${family}"`),
-      ]),
-    ),
-    new Promise((resolve) => setTimeout(resolve, FONT_BUDGET_MS)),
-  ]);
+  if (!families?.length) return;
+  for (const family of families) {
+    void document.fonts.load(`400 1rem "${family}"`).catch(() => undefined);
+    void document.fonts.load(`600 1rem "${family}"`).catch(() => undefined);
+  }
 }
 
-function supportsViewTransition(): boolean {
-  if (typeof document === "undefined") return false;
-  if (typeof document.startViewTransition !== "function") return false;
-  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 /**
- * Flip the language, with the change animated rather than cut.
+ * Flip the design language immediately on the current frame.
  *
- * The attribute swap rewrites some two hundred custom properties in one frame,
- * and custom properties do not interpolate — so the whole page used to change
- * between two frames and read as a reload. The properties that *read* those
- * variables do interpolate, so a blanket transition is armed just before the
- * flip and disarmed after: alive for the length of the change and no longer,
- * because leaving it on would put 400ms of lag on every hover afterwards.
+ * Earlier versions waited up to 220ms on `document.fonts.load` and then froze
+ * the root viewport in a 560ms `document.startViewTransition` cross-fade (or a
+ * 420ms `*` transition that included layout properties like `padding`, `gap` and
+ * `font-size`). That cost ~780ms per click and blocked pointer input mid-switch.
  *
- * Where the browser has view transitions, they replace that entirely. A
- * cross-fade carries the discrete changes a property transition cannot — the
- * typeface, gradients with different stop counts, shadow stacks of different
- * lengths — because by then they are pixels rather than properties. Only one of
- * the two ever runs: both together animate the same change twice, and two clocks
- * beating against each other is its own kind of jitter.
- *
- * `requestAnimationFrame` before writing the attribute matters on the fallback
- * path — set the class and the attribute in the same frame and the browser has
- * no previous computed value to transition from, so it cuts anyway.
+ * Instead, `data-brand` updates synchronously so click-to-paint latency stays
+ * under a single frame, fonts warm asynchronously, and `brand-morphing` runs a
+ * short 140ms paint-only colour interpolation with zero layout reflow.
  */
 export function applyLanguageAttribute(id: string, animate = true): void {
   const root = document.documentElement;
+  warmLanguageFonts(id);
 
   const write = () => {
     if (id === "factory") delete root.dataset.brand;
     else root.dataset.brand = id;
   };
 
-  if (!animate) {
+  if (!animate || prefersReducedMotion()) {
+    clearTimeout(morphTimer);
+    root.classList.remove("brand-morphing");
     write();
-  } else if (supportsViewTransition()) {
-    void ensureFontsFor(id).then(() => {
-      document.startViewTransition?.(() => {
-        write();
-      });
-    });
   } else {
-    void ensureFontsFor(id).then(() => {
-      root.classList.add("brand-morphing");
-      clearTimeout(morphTimer);
-      requestAnimationFrame(() => {
-        write();
-        morphTimer = setTimeout(() => root.classList.remove("brand-morphing"), MORPH_MS);
-      });
-    });
+    clearTimeout(morphTimer);
+    root.classList.add("brand-morphing");
+    write();
+    morphTimer = setTimeout(() => root.classList.remove("brand-morphing"), MORPH_MS);
   }
 
   try {
@@ -250,6 +219,8 @@ export function DesignLanguageSwitcher({
               )}
               key={language.id}
               onClick={() => select(language.id)}
+              onFocus={() => warmLanguageFonts(language.id)}
+              onPointerEnter={() => warmLanguageFonts(language.id)}
               type="button"
             >
               {language.shortName}

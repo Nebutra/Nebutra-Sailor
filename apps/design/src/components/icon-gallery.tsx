@@ -88,7 +88,11 @@ export function IconGallery() {
     return byCategory;
   }, []);
 
-  const filtered = React.useMemo(() => searchIcons(NAMES, query, category), [query, category]);
+  const deferredQuery = React.useDeferredValue(query);
+  const filtered = React.useMemo(
+    () => searchIcons(NAMES, deferredQuery, category),
+    [deferredQuery, category],
+  );
   const active = selected && filtered.includes(selected) ? selected : (filtered[0] ?? null);
 
   const flashTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -320,7 +324,7 @@ const IconCell = React.memo(function IconCell({
       aria-label={name}
       aria-pressed={selected}
       className={cn(
-        "group relative h-28 flex-col gap-0 rounded-none bg-card p-3 text-foreground focus-visible:z-10",
+        "group relative h-28 flex-col gap-0 rounded-none bg-card p-3 text-foreground [contain-intrinsic-size:auto_7rem] [content-visibility:auto] focus-visible:z-10",
         selected && "bg-accent",
       )}
       onClick={(event) => onPick(name, event.currentTarget.querySelector("svg"))}

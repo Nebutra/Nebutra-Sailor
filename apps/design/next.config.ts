@@ -2,16 +2,8 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const monorepoRoot = path.join(__dirname, "../..");
+const uiSrc = path.join(monorepoRoot, "packages/design/ui/src");
 
-/**
- * Repo files this app reads with `fs` at runtime. Next's file tracer only
- * follows imports and a few literal path patterns, so most of these never reach
- * the standalone tree on their own — and the walk-up locators in ui-source.ts,
- * tokens/model.ts, tokens/pipeline.ts and tokens/theme-registry.ts throw at
- * module load when their probe file is missing. Globs resolve from this app's
- * directory; the files land at the same repo-relative path under the standalone
- * root because outputFileTracingRoot is the monorepo root.
- */
 const RUNTIME_READ_FILES = [
   // ui-source.ts, showcase-source.ts, api-docs.ts (sources + the ui tsconfig)
   "../../packages/design/ui/src/**/*",
@@ -37,32 +29,52 @@ const RUNTIME_READ_FILES = [
 ];
 
 const nextConfig: NextConfig = {
-  // Env-gated, the same way apps/design-docs does it: the ECS deploy needs a
-  // standalone server.js, and a Vercel build ignores the setting anyway — but
-  // leaving it on unconditionally makes every local `next build` emit a
-  // standalone tree nobody asked for.
-  // Spread, not `output: … : undefined`. This package compiles with
-  // exactOptionalPropertyTypes, where an optional property still rejects an
-  // explicitly-passed undefined — so the ternary form fails to typecheck even
-  // though it is what apps/design-docs uses (that package does not enable the
-  // flag).
   ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
   outputFileTracingRoot: monorepoRoot,
   outputFileTracingIncludes: { "/**/*": RUNTIME_READ_FILES },
+  outputFileTracingExcludes: {
+    "*": ["**/@swc/core/**", "**/@swc/core-*/**", "**/@esbuild/**", "**/esbuild/**"],
+  },
   transpilePackages: [
     "@nebutra/health",
     "@nebutra/fonts",
+    "@nebutra/theme",
     "@nebutra/ui",
     "@nebutra/tokens",
     "@nebutra/icons",
     "@nebutra/design-tokens",
   ],
   turbopack: { root: monorepoRoot },
-  // Catalog demos (/showcase) use next/image with Unsplash photography; without
-  // this the dev overlay reports an "Invalid src prop" issue per card.
   images: { remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }] },
   experimental: {
-    optimizePackageImports: ["@nebutra/icons"],
+    webpackBuildWorker: true,
+    webpackMemoryOptimizations: true,
+    optimizePackageImports: [
+      "@nebutra/icons",
+      "@nebutra/brand",
+      "@nebutra/ui",
+      "@nebutra/ui/primitives",
+      "@nebutra/ui/components",
+      "@nebutra/ui/layout",
+      "@nebutra/ui/patterns",
+      "@nebutra/ui/hooks",
+    ],
+  },
+  webpack(config) {
+    // Resolve @nebutra/ui barrel entrypoints directly to pure TypeScript source barrels
+    // rather than pre-bundled monolithic tsup dist/*.js files so Webpack tree-shakes
+    // heavy optional primitives (recharts, shiki, mermaid, three, antd) out of the root layout.
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "@nebutra/ui$": path.join(uiSrc, "index.ts"),
+      "@nebutra/ui/primitives$": path.join(uiSrc, "primitives/index.ts"),
+      "@nebutra/ui/primitives/canonical$": path.join(uiSrc, "primitives/canonical.ts"),
+      "@nebutra/ui/layout$": path.join(uiSrc, "layout/index.ts"),
+      "@nebutra/ui/components$": path.join(uiSrc, "components/index.ts"),
+      "@nebutra/ui/patterns$": path.join(uiSrc, "patterns/index.ts"),
+      "@nebutra/ui/hooks$": path.join(uiSrc, "hooks/index.ts"),
+    };
+    return config;
   },
 };
 

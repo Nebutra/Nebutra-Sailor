@@ -24,10 +24,10 @@
   },
   "totals": {
     "apps": 14,
-    "tsxFiles": 1073,
-    "uiFiles": 712,
-    "uiRatio": 0.6636,
-    "hardcodedHex": 92,
+    "tsxFiles": 1074,
+    "uiFiles": 713,
+    "uiRatio": 0.6639,
+    "hardcodedHex": 97,
     "arbitraryFontSizes": 744
   },
   "apps": [
@@ -55,9 +55,9 @@
       "name": "design",
       "status": "wip",
       "graph": "labs",
-      "tsxFiles": 220,
-      "uiFiles": 183,
-      "uiRatio": 0.8318,
+      "tsxFiles": 221,
+      "uiFiles": 184,
+      "uiRatio": 0.8326,
       "hardcodedHex": 9,
       "arbitraryFontSizes": 0
     },
@@ -98,7 +98,7 @@
       "tsxFiles": 19,
       "uiFiles": 0,
       "uiRatio": 0,
-      "hardcodedHex": 0,
+      "hardcodedHex": 5,
       "arbitraryFontSizes": 0
     },
     {

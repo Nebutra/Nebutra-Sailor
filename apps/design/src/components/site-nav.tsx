@@ -14,7 +14,7 @@ import { ArrowUpRight, Menu } from "@nebutra/icons";
 import { Button, Sheet, SheetContent, SheetTitle, SheetTrigger } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
 import { useDesignLocale } from "@/components/locale-provider";
 import { translateNavGroup, translateNavItemLabel, translateSectionLabel } from "@/lib/i18n-labels";
@@ -51,6 +51,7 @@ function Section({
   pathname: string;
   onNavigate?: (() => void) | undefined;
 }) {
+  const router = useRouter();
   const { isZh } = useDesignLocale();
   const nested = section.level === 2;
   const listRef = React.useRef<HTMLUListElement | null>(null);
@@ -121,6 +122,9 @@ function Section({
                   aria-current={active ? "page" : undefined}
                   className={className}
                   href={item.href}
+                  {...(nested
+                    ? { onMouseEnter: () => router.prefetch(item.href), prefetch: false }
+                    : {})}
                   {...(onNavigate ? { onClick: onNavigate } : {})}
                 >
                   <span className="truncate">{displayLabel}</span>
