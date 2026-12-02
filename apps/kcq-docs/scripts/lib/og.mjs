@@ -124,7 +124,7 @@ export function card({ title, description, lang, wordmark, colors }) {
   const divider = Math.round(wordX + wordmark.width * scale + 22);
   const labelPath = textPath(label, divider + 22, 112, 26, f.title, f.hanTitle);
   const url = textPath(
-    `kcq.nebutra.com${lang === "zh" ? "/zh" : ""}/docs`,
+    `kcq.nebutra.com${lang === "zh" ? "/zh" : ""}/docs  ·  Powered by Nebutra`,
     PAD,
     H - 64,
     22,
@@ -190,7 +190,6 @@ function readAll(css, pattern) {
 export async function renderOgImages(dist) {
   const wordmark = JSON.parse(readFileSync(join(appRoot, "src/generated/wordmark.json"), "utf8"));
   const tokens = readFileSync(join(appRoot, "src/generated/tokens.css"), "utf8");
-  const dark = readAll(tokens, /(?:^|\n)\[data-theme='dark'\]\s*\{([^}]*)\}/g);
   const root = readAll(tokens, /(?:^|\n):root\s*\{([^}]*)\}/g);
   const colors = {
     ground: "#000000",

@@ -14,9 +14,9 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import opentype from "opentype.js";
 import sharp from "sharp";
-import { BRAND_SIGNAL_TOKENS, readVars } from "./landing-source.mjs";
+import { BRAND_SIGNAL_TOKENS } from "./landing-source.mjs";
 
-const [distDir, source] = process.argv.slice(2).map((dir) => resolve(dir));
+const [distDir] = process.argv.slice(2).map((dir) => resolve(dir));
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(resolve(root, "package.json"));
 const W = 1200;
@@ -39,9 +39,6 @@ const fonts = {
   mono: font(resolve(geistDir, "geist-mono/GeistMono-Regular.ttf")),
 };
 
-const tokens = (file) =>
-  readVars(readFileSync(resolve(source, "packages/core/design-tokens/css", file), "utf8"));
-const dark = tokens("theme.pro.dark.css");
 const color = {
   ground: "#000000",
   surface: "#0D1017",
@@ -223,7 +220,7 @@ function headingCard(html, page) {
     background: poster,
     svg: frame(
       `<path d="${headingPaths}" fill="${color.ink}"/>`,
-      "KCQ.NEBUTRA.COM  ·  APACHE-2.0  ·  BY NEBUTRA",
+      "KCQ.NEBUTRA.COM  ·  APACHE-2.0  ·  POWERED BY NEBUTRA",
     ),
     note: `${lines.length} lines`,
   };

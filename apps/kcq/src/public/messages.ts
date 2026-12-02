@@ -453,7 +453,7 @@ const en = {
     },
   },
   footer: {
-    endorsement: "by",
+    endorsement: "Powered by",
     product: "Product",
     developers: "Developers",
     agent: "Agent",
@@ -985,7 +985,7 @@ const zh: PublicMessages = {
     },
   },
   footer: {
-    endorsement: "by",
+    endorsement: "Powered by",
     product: "产品",
     developers: "开发者",
     agent: "Agent",

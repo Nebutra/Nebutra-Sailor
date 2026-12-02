@@ -16,7 +16,7 @@ ad-hoc `@theme inline` block.
 ## Decision
 
 1. **Endorsed brand, not a Nebutra skin.** KCQ keeps its own wordmark, name and palette.
-   Nebutra appears as an endorsement (`KLineChartQuant by Nebutra`) in footer, auth, and landing,
+   Nebutra appears as an endorsement (`KLineChartQuant Powered by Nebutra`) in footer, auth, and landing,
    never in the workspace chrome.
 2. **KCQ derives a Brand VI** from the wordmark: monogram `KCQ`, a candle glyph for
    icon/favicon/app icon, one brand accent and its light/dark ramps. It does not reuse 云毓蓝 as

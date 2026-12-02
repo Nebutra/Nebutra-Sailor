@@ -97,8 +97,8 @@
      paired with crisp pure-white (#FFFFFF) in explicit light mode. Only <html> carries data-theme
      (theme.test.ts guards it). */
   --kcq-page: #000000;
-  --kcq-surface: #0a0a0a;
-  --kcq-raised: #121212;
+  --kcq-surface: #0b0c0f;
+  --kcq-raised: #13151a;
   --kcq-control: #222222;
   --kcq-hover: rgba(255, 255, 255, 0.08);
   --kcq-ink: #ffffff;

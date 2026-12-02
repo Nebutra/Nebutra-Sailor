@@ -650,9 +650,11 @@ fieldset.chart-empty-actions {
   color: var(--klc-color-ui-muted);
   text-decoration: none;
 }
-.kcq-roadmap-issue:hover {
-  color: var(--klc-color-ui-text);
-  text-decoration: underline;
+@media (hover: hover) {
+  .kcq-roadmap-issue:hover {
+    color: var(--klc-color-ui-text);
+    text-decoration: underline;
+  }
 }
 .kcq-roadmap-card strong {
   font-size: 13px;
