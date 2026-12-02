@@ -110,7 +110,7 @@
   --kcq-accent: var(--klc-brand-accent);
   --kcq-accent-text: var(--klc-brand-accent-text);
   --kcq-accent-wash: color-mix(in oklab, var(--klc-brand-accent) 14%, transparent);
-  /* Cobalt deep enough for white 11–12px label text (≥ 4.5:1): chart price-label chips. */
+  /* Leaf Green deep enough for white 11–12px label text (≥ 4.5:1): chart price-label chips. */
   --kcq-accent-strong: color-mix(in oklab, var(--klc-brand-accent) 84%, #000);
   /* Accent as small text on raised surfaces (code), pulled toward ink to keep ≥ 4.5:1. */
   --kcq-accent-ink: color-mix(in oklab, var(--klc-brand-accent-text) 72%, var(--kcq-ink));

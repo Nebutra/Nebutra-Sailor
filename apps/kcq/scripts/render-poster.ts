@@ -26,7 +26,7 @@ import {
 } from "../src/public/home/field/field-shapes";
 import { createFieldScene } from "../src/public/home/field/scene";
 // @ts-expect-error: plain ESM build helper without types.
-import { readVars } from "./landing-source.mjs";
+import { BRAND_SIGNAL_TOKENS, readVars } from "./landing-source.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const source = process.env.KCQ_SOURCE_DIR;
@@ -36,7 +36,7 @@ const tokens = (file: string) =>
     string,
     string
   >;
-const accent = tokens("foundation.css").get("--klc-brand-accent")!;
+const accent = BRAND_SIGNAL_TOKENS.accent;
 
 const [WIDTH, HEIGHT] = POSTER_SIZE;
 const out = resolve(root, "src/public/home/hero/poster");

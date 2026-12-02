@@ -48,7 +48,7 @@ const { t } = useI18n();
               :src="session1920"
               :alt="t('investors.session.alt')"
               width="1920"
-              height="930"
+              height="854"
               fetchpriority="high"
               decoding="async"
             />

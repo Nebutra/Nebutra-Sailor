@@ -552,7 +552,7 @@ export function liveBarsPages(contract, { links }) {
       "## Endpoint",
       "",
       "```http",
-      `GET ${contract.base}/sources/{sourceId}/stream?instruments=tradingview%3ANASDAQ%3AAAPL&period=daily&adjustment=none&barAggregation=original`,
+      `GET ${contract.base}/sources/{sourceId}/stream?instruments=tradingview%3ANASDAQ%3AAAPL&period=D&adjustment=none&barAggregation=original`,
       "Accept: text/event-stream",
       "```",
       "",

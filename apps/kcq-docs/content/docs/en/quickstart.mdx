@@ -19,10 +19,12 @@ onScopeDispose(() => host.dispose())
   <KlineWorkbench
     style="height: 480px"
     :instrument="{ source: 'mock', id: 'mock:MOCK-100' }"
-    period="daily"
+    period="D"
   />
 </template>
 ```
+
+Standard timeframes follow Pine / TradingView literals (`'1'`, `'5'`, `'15'`, `'30'`, `'60'`, `'240'`, `'D'`, `'W'`, `'M'`, `'3M'`, `'12M'`). To mount a multi-tab workspace instead of a single chart, combine `useWorkspaceTabs`, `WorkspaceTabBar` and `WorkspaceContent` from `@363045841yyt/klinechart`.
 
 To connect an application data feed, create a market data host, register your `MarketDataSource`, and pass the host to `provideBrowserAppRuntime`. Select an instrument by its source and stable ID. Dispose of the host when your application no longer uses it.
 

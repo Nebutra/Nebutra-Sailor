@@ -63,7 +63,7 @@ describe("production market connectors", () => {
           source: "gotdx",
           channel: "bars",
           instrumentIds: ["gotdx:SZ:000001"],
-          period: "5min",
+          period: "5",
           adjustment: "none",
           barAggregation: "original",
         },

@@ -27,8 +27,8 @@ All chart state lives in one reactive kernel (`StateKernel`). Only actions can w
 - **Three rendering backends.** Drawing primitives are submitted once and rendered with WebGPU, WebGL2 or Canvas2D. If a backend is unavailable, the chart falls back in that order.
 - **Bindings for your framework.** Vue 3 components, a React wrapper, a `<kline-chart>` Web Component and headless Angular bindings all sit on the same framework-free core.
 - **A unified market-data model.** Built-in sources and your own providers go through one `MarketDataProvider` contract. You can also pass data inline.
-- **Indicators, drawings and markers.** Built-in indicators load on demand, drawing tools are included, and you can place your own semantic markers on the chart.
-- **Custom tooltips and legends.** Named slots replace the default tooltip and legend with your own markup.
+- **Indicators, drawings, alerts and scripts.** Built-in indicators load on demand, drawing tools and parameterized price alerts are included, and custom scripts run in QuickJS or worker mode.
+- **Multi-tab workspace and custom slots.** Compose `WorkspaceTabBar` and `WorkspaceContent` with `#application-menu`, `#toolbar-end`, `#legend` and `#kline-tooltip` slots, or query market and indicator state headlessly over HTTP.
 
 The chart engine and framework bindings use Apache-2.0. Script packages use AGPL-3.0-or-later; see the [package reference](/docs/reference/packages) for each package's license.
 

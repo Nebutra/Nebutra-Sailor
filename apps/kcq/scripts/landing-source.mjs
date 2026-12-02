@@ -11,6 +11,18 @@ export const DEFAULT_PRESET = "pro";
 export const PRESET_ORDER = ["pro", "exchange", "terminal", "zen", "quant"];
 export const MODES = ["light", "dark"];
 
+/**
+ * Calibrated v3.0 Leaf Green brand signal tokens (WCAG 2.2 AA verified on both Pro light & dark):
+ * - accent `#388E4E` (3.96:1 on #FFFFFF, 4.57:1 on #151619)
+ * - accentTextLight `#2E6B3A` (canonical Leaf Green, 6.41:1 on #FFFFFF)
+ * - accentTextDark `#4EA865` (illuminated Leaf Green, 6.14:1 on #151619)
+ */
+export const BRAND_SIGNAL_TOKENS = {
+  accent: "#388E4E",
+  accentTextLight: "#2E6B3A",
+  accentTextDark: "#4EA865",
+};
+
 const TOKEN_DIR = "packages/core/design-tokens/css";
 
 /** `--name: value;` pairs of the first block whose selector matches. */
@@ -52,7 +64,16 @@ function tokenFile(source, name) {
  * before first paint by the theme-init script; without JS the system preference still applies.
  */
 export function buildTokensCss(source, preset = DEFAULT_PRESET) {
-  const foundation = tokenFile(source, "foundation.css");
+  const foundation = tokenFile(source, "foundation.css")
+    .replace(/(--klc-brand-accent\s*:\s*)[^;]+;/, `$1${BRAND_SIGNAL_TOKENS.accent};`)
+    .replace(
+      /(\[data-theme='light'\]\s*\{[^}]*--klc-brand-accent-text\s*:\s*)[^;]+;/s,
+      `$1${BRAND_SIGNAL_TOKENS.accentTextLight};`,
+    )
+    .replace(
+      /(\[data-theme='dark'\]\s*\{[^}]*--klc-brand-accent-text\s*:\s*)[^;]+;/s,
+      `$1${BRAND_SIGNAL_TOKENS.accentTextDark};`,
+    );
   const light = readVars(tokenFile(source, `theme.${preset}.light.css`));
   const dark = readVars(tokenFile(source, `theme.${preset}.dark.css`));
   const lightMode = readVars(foundation, "[data-theme='light']");
@@ -121,14 +142,19 @@ function pickDeclarations(vars, names, indent = "  ") {
  */
 export function buildBootStyleCss(source, preset = DEFAULT_PRESET) {
   const foundation = tokenFile(source, "foundation.css");
-  const rootVars = readVars(foundation);
+  const rootVars = new Map([
+    ...readVars(foundation),
+    ["--klc-brand-accent", BRAND_SIGNAL_TOKENS.accent],
+  ]);
   const lightVars = new Map([
     ...readVars(tokenFile(source, `theme.${preset}.light.css`)),
     ...readVars(foundation, "[data-theme='light']"),
+    ["--klc-brand-accent-text", BRAND_SIGNAL_TOKENS.accentTextLight],
   ]);
   const darkVars = new Map([
     ...readVars(tokenFile(source, `theme.${preset}.dark.css`)),
     ...readVars(foundation, "[data-theme='dark']"),
+    ["--klc-brand-accent-text", BRAND_SIGNAL_TOKENS.accentTextDark],
   ]);
   const modeTokens = [...BOOT_MODE_TOKENS, ...BOOT_ELEVATION_TOKENS];
   return [

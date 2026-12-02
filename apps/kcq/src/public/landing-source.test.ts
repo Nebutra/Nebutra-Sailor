@@ -33,11 +33,17 @@ export function contrast(a: string, b: string): number {
 }
 
 describe("page colour pairs on the default preset", () => {
-  const accent = readVars(readFileSync(resolve(source, "packages/core/design-tokens/css/foundation.css"), "utf8"));
+  const generatedTokens = buildTokensCss(source);
+  const accent = readVars(generatedTokens);
   const accentText = {
-    light: readVars(readFileSync(resolve(source, "packages/core/design-tokens/css/foundation.css"), "utf8"), "[data-theme='light']").get("--klc-brand-accent-text")!,
-    dark: readVars(readFileSync(resolve(source, "packages/core/design-tokens/css/foundation.css"), "utf8"), "[data-theme='dark']").get("--klc-brand-accent-text")!,
+    light: readVars(generatedTokens, "[data-theme='light']").get("--klc-brand-accent-text")!,
+    dark: readVars(generatedTokens, "[data-theme='dark']").get("--klc-brand-accent-text")!,
   };
+  it("aligns brand accent tokens with the v3.0 Leaf Green visual identity", () => {
+    expect(accent.get("--klc-brand-accent")).toBe("#388E4E");
+    expect(accentText.light).toBe("#2E6B3A");
+    expect(accentText.dark).toBe("#4EA865");
+  });
   for (const mode of ["light", "dark"] as const) {
     it(`reaches AA in ${mode}`, () => {
       const v = css(`theme.pro.${mode}.css`);

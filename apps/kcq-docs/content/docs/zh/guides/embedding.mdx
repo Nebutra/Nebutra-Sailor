@@ -48,7 +48,7 @@ description: 设置图表尺寸，用受控属性驱动它，填充插槽、监�
 import { ref } from 'vue'
 import { KlineChart } from '@363045841yyt/klinechart'
 
-const symbols = ref([{ symbol: '000001', market: 'CN', source: 'gotdx', period: 'daily' }])
+const symbols = ref([{ symbol: '000001', market: 'CN', source: 'gotdx', period: 'D' }])
 const indicators = ref([
   { definitionId: 'ma', role: 'main' as const, enabled: true },
   { definitionId: 'macd', role: 'sub' as const, enabled: true },
@@ -112,7 +112,7 @@ const indicators = ref([
 | --- | --- |
 | `controllerReady` | `ChartController` |
 | `themeChange` | `'light' \| 'dark'` |
-| `kLineLevelChange` | 周期，例如 `'daily'` |
+| `kLineLevelChange` | 周期字面量，例如 `'D'` 或 `'5'` |
 | `kLineAdjustChange` | `'qfq' \| 'hfq' \| 'splits' \| 'none'` |
 | `zoomLevelChange` | `level`、`kWidth` |
 | `toggleFullscreen` | — |

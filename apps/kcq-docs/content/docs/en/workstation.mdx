@@ -13,11 +13,11 @@ The workstation uses your Nebutra account. Before you sign in, the account menu 
 
 The workstation checks your session again when the window regains focus and once a minute. If you sign out elsewhere or lose access to the active workspace, the page reloads.
 
-## Workspaces
+## Multi-tab workspace
 
-The account menu sits at the start of the chart toolbar. From there you see who you are signed in as and switch between your personal workspace and team workspaces.
+The circular account and workspace menu sits at the top-left of the multi-tab workspace bar (`WorkspaceTabBar`). Each tab runs an isolated chart with its own symbol, timeframe, drawings and indicator layout, and visitors can use the workspace immediately as guests before signing in.
 
-Layouts, watchlists, chart preferences, user scripts and agent sessions are kept per account and per workspace, so switching workspace gives you that workspace's charts. Switching reloads the page to drop cached state from the previous one.
+Layouts, tabs, watchlists, alerts, chart preferences, user scripts and agent sessions are kept per account and per workspace, so switching workspace gives you that workspace's charts. Switching reloads the page to drop cached state from the previous one.
 
 These preferences are stored in your browser. They are not synced to the cloud, and they do not follow you to another device.
 
@@ -46,11 +46,13 @@ The indicator catalog includes the upstream built-in scripts. Open the script ed
 
 The [Script API](/docs/reference/script-api) is imported from the pinned chart source. It covers plots, shared line drawings and `request.security` for data from another period. Historical and live data still depend on the selected connector's capabilities. The [package reference](/docs/reference/packages) lists each package's own license, including the AGPL script packages.
 
+## Price alerts
+
+Open the alerts panel on the right rail or right-click a price level on the chart to create price-crossing or parameterized script alerts. Alert message templates support live OHLCV and symbol placeholders with preview, and triggered rules surface in the notification stack.
+
 ## The agent
 
 The agent panel opens on the right of the chart. On the workstation it is preconfigured with Nebutra's managed model, so it works as soon as you sign in. No API key is stored in the browser, and your session is the only credential.
-
-Managed agent usage is paid from the active workspace's KCQ wallet. The wallet chip in the account navigation shows the balance, recent calls and a top-up link. If the balance runs out, a notice above the chart offers a top-up.
 
 You can also add your own model provider in the agent settings, as in the open-source chart.
 

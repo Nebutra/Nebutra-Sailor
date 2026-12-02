@@ -48,7 +48,7 @@ Changes are watched deeply, so you can mutate a reactive array or replace it.
 import { ref } from 'vue'
 import { KlineChart } from '@363045841yyt/klinechart'
 
-const symbols = ref([{ symbol: '000001', market: 'CN', source: 'gotdx', period: 'daily' }])
+const symbols = ref([{ symbol: '000001', market: 'CN', source: 'gotdx', period: 'D' }])
 const indicators = ref([
   { definitionId: 'ma', role: 'main' as const, enabled: true },
   { definitionId: 'macd', role: 'sub' as const, enabled: true },
@@ -112,7 +112,7 @@ Slots are a Vue feature. The React wrapper and the Web Component do not expose t
 | --- | --- |
 | `controllerReady` | `ChartController` |
 | `themeChange` | `'light' \| 'dark'` |
-| `kLineLevelChange` | period, such as `'daily'` |
+| `kLineLevelChange` | timeframe literal, such as `'D'` or `'5'` |
 | `kLineAdjustChange` | `'qfq' \| 'hfq' \| 'splits' \| 'none'` |
 | `zoomLevelChange` | `level`, `kWidth` |
 | `toggleFullscreen` | — |
