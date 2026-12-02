@@ -1,10 +1,11 @@
 import { createDefinitionRegistry, createMarketRuntime, systemClock } from "@363045841yyt/klinechart-core";
 /**
- * The /home hero chart: the real KCQ engine, headless (`createChartController`), on bars read
- * through the core market-data transport from the public read-only `/market/tdx` route.
+ * The /home hero Superchart: the real KCQ engine, headless (`createChartController`), on bars read
+ * through the core market-data transport from the public read-only `/market/{tdx,binance,python}`
+ * routes.
  *
  * This module is the one lazy chunk allowed to load the chart core on public pages
- * (scripts/public-boundary.mjs PUBLIC_LOCAL_ALLOWLIST). It never touches auth, the workbench, the
+ * (scripts/public-boundary.mjs PUBLIC_LAZY_ALLOWLIST). It never touches auth, the workbench, the
  * Vue chart package, the Agent runtime or persistence.
  */
 import {
@@ -16,17 +17,31 @@ import {
   createMarketDataHost,
 } from "@363045841yyt/klinechart-core/market-data";
 import { wrapHostedMarketFetch } from "../../../v1-wire-bridge";
-import { type Bar, HERO_FEED_PATH, HERO_INSTRUMENT, HERO_QUERY } from "./bars";
+import { type Bar, HERO_INSTRUMENT, HERO_MARKETS, HERO_QUERY, type HeroMarket } from "./bars";
 import { createHeroDataSource } from "./hero-data-source";
 
-/** Read the hero bars; rejects on any transport or protocol failure (the caller falls back). */
-export async function fetchLiveBars(origin: string, signal?: AbortSignal): Promise<Bar[]> {
+/** Read live daily bars for any hero market; rejects on transport or protocol failure. */
+export async function fetchMarketBars(
+  origin: string,
+  market: HeroMarket,
+  signal?: AbortSignal,
+): Promise<Bar[]> {
   const transport = createHttpMarketDataTransport({
-    baseUrl: origin + HERO_FEED_PATH,
-    sourceLabel: HERO_QUERY.sourceId,
+    baseUrl: origin + market.route,
+    sourceLabel: market.sourceId,
     fetchImpl: wrapHostedMarketFetch((input, init) => globalThis.fetch(input, init), origin),
   });
-  const series = await transport.fetchBars({ ...HERO_QUERY, instrument: HERO_INSTRUMENT }, signal);
+  const series = await transport.fetchBars(
+    {
+      sourceId: market.sourceId,
+      period: "D",
+      adjustment: market.adjustment,
+      barAggregation: "original",
+      limit: HERO_QUERY.limit,
+      instrument: market.instrument,
+    },
+    signal,
+  );
   const bars = series.items.map(({ timestamp, open, high, low, close, volume }) => ({
     timestamp,
     open,
@@ -39,7 +54,13 @@ export async function fetchLiveBars(origin: string, signal?: AbortSignal): Promi
   return bars;
 }
 
-/** One candle in chart-local CSS pixels: what the light field turns into emitters. */
+/** Default 600519 live-bar reader kept for direct callers. */
+export async function fetchLiveBars(origin: string, signal?: AbortSignal): Promise<Bar[]> {
+  const primary = HERO_MARKETS[0];
+  if (!primary) throw new Error("No hero markets configured");
+  return fetchMarketBars(origin, primary, signal);
+}
+
 export interface CandleGeometry {
   readonly timestamp: number;
   readonly x: number;
@@ -63,24 +84,19 @@ export interface HeroChart {
   setBars(bars: readonly Bar[]): void;
   setMode(mode: "light" | "dark"): void;
   geometry(): ChartGeometry;
-  /** The bar under a chart-local x, for the hover legend. */
   barAt(x: number): Bar | null;
-  /** Called after any viewport or data change, with fresh geometry. */
   onGeometry(listener: (geometry: ChartGeometry) => void): () => void;
   dispose(): Promise<void>;
 }
 
 const MIN_K_WIDTH = 1;
 const MAX_K_WIDTH = 24;
-
 const POINTER_EVENTS = ["pointerdown", "pointermove", "pointerup", "pointerleave", "pointercancel"] as const;
 
 export async function mountHeroChart(
   container: HTMLDivElement,
   options: { bars: readonly Bar[]; mode: "light" | "dark" },
 ): Promise<HeroChart> {
-  // The engine's own scaffold scrolls its axis hosts with the content; build the layout the Vue
-  // binding uses instead: a scroller for the plot, the price axis fixed beside it.
   const doc = container.ownerDocument;
   const scroller = doc.createElement("div");
   scroller.className = "hero-engine-scroller";
@@ -88,8 +104,6 @@ export async function mountHeroChart(
   content.className = "scroll-content";
   const canvasLayer = doc.createElement("div");
   canvasLayer.className = "hero-engine-canvas";
-  // The engine's time-axis labels are fixed to Chinese month names; the hero draws a localised
-  // axis from the same bar positions instead (hero-time-axis.vue), so this canvas stays hidden.
   const xAxisCanvas = doc.createElement("canvas");
   xAxisCanvas.hidden = true;
   const rightAxisLayer = doc.createElement("div");
@@ -116,9 +130,7 @@ export async function mountHeroChart(
     rightAxisWidth: 0,
     minKWidth: MIN_K_WIDTH,
     maxKWidth: MAX_K_WIDTH,
-    priceLabelWidth: 64,
-    // The engine draws its own (Chinese-only) time labels when given an axis band; the host keeps
-    // the band outside the engine instead (hero-chart.vue insets the scroller by the 24px axis band).
+    priceLabelWidth: 72,
     bottomAxisHeight: 0,
     initialZoomLevel: 1,
     settings: {
@@ -126,7 +138,8 @@ export async function mountHeroChart(
       showGridLines: true,
       showLastPriceCountdown: false,
       mainLeftAxisDisplaySetting: "none",
-      isAsiaMarket: true,
+      // TradingView standard candlestick convention across global & crypto markets.
+      isAsiaMarket: false,
     },
   }).catch((error: unknown) => {
     runtime.dispose();
@@ -137,12 +150,17 @@ export async function mountHeroChart(
     throw error;
   });
 
-  /** Fit every bar into the plot: kWidth + its 0.6 gap per bar (engine zoom.ts mapping). */
+  // Add a clean Moving Average overlay on the Superchart main pane.
+  await controller
+    .loadIndicators(["MA"])
+    .then(() => controller.addIndicator("MA", { p1: 7, p2: 25 }))
+    .catch(() => null);
+
   const fit = () => {
     const { plotWidth } = controller.viewport.peek();
     const count = Math.max(1, controller.data.peek().length);
     const levels = controller.getZoomLevelCount();
-    const kWidth = Math.min(MAX_K_WIDTH, Math.max(MIN_K_WIDTH, plotWidth / (count * 1.6)));
+    const kWidth = Math.min(MAX_K_WIDTH, Math.max(MIN_K_WIDTH, plotWidth / (count * 1.45)));
     const level = 1 + Math.floor(((kWidth - MIN_K_WIDTH) / (MAX_K_WIDTH - MIN_K_WIDTH)) * (levels - 1));
     controller.zoomToLevel(Math.max(1, level));
     controller.scrollToRight();
@@ -163,7 +181,8 @@ export async function mountHeroChart(
     const from = Math.max(0, viewport.visibleFrom);
     const to = Math.min(data.length, viewport.visibleTo);
     for (let index = from; index < to; index++) {
-      const bar = data[index]!;
+      const bar = data[index];
+      if (!bar) continue;
       const x = controller.getXAtLogicalIndex(index);
       if (x === null) continue;
       candles.push({
@@ -190,7 +209,6 @@ export async function mountHeroChart(
   let queued = 0;
   const notify = () => {
     if (queued) return;
-    // Coordinates are valid once the frame that applied the change has been drawn.
     queued = requestAnimationFrame(() => {
       queued = 0;
       const next = geometry();
@@ -216,7 +234,14 @@ export async function mountHeroChart(
       const index = controller.getLogicalIndexAtX(x);
       const bar = index === null ? undefined : controller.data.peek()[index];
       return bar
-        ? { timestamp: bar.timestamp, open: bar.open, high: bar.high, low: bar.low, close: bar.close, volume: bar.volume ?? 0 }
+        ? {
+            timestamp: bar.timestamp,
+            open: bar.open,
+            high: bar.high,
+            low: bar.low,
+            close: bar.close,
+            volume: bar.volume ?? 0,
+          }
         : null;
     },
     onGeometry(listener) {
@@ -233,8 +258,8 @@ export async function mountHeroChart(
         await controller.dispose();
       } finally {
         runtime.dispose();
-    definitions.dispose();
-    marketDataContext.dispose();
+        definitions.dispose();
+        marketDataContext.dispose();
         scroller.remove();
         rightAxisLayer.remove();
       }

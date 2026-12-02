@@ -12,15 +12,15 @@ export const PRESET_ORDER = ["pro", "exchange", "terminal", "zen", "quant"];
 export const MODES = ["light", "dark"];
 
 /**
- * Calibrated v3.0 Leaf Green brand signal tokens (WCAG 2.2 AA verified on both Pro light & dark):
- * - accent `#388E4E` (3.96:1 on #FFFFFF, 4.57:1 on #151619)
- * - accentTextLight `#2E6B3A` (canonical Leaf Green, 6.41:1 on #FFFFFF)
- * - accentTextDark `#4EA865` (illuminated Leaf Green, 6.14:1 on #151619)
+ * Calibrated TradingView Electric Blue brand signal tokens (WCAG 2.2 AA verified on Pro light & dark):
+ * - accent `#2962FF` (4.90:1 on #FFFFFF, 3.70:1 on #151619, 4.90:1 white ink on #2962FF)
+ * - accentTextLight `#1E53E5` (6.21:1 on #FFFFFF)
+ * - accentTextDark `#5B8CFF` (5.66:1 on #151619)
  */
 export const BRAND_SIGNAL_TOKENS = {
-  accent: "#388E4E",
-  accentTextLight: "#2E6B3A",
-  accentTextDark: "#4EA865",
+  accent: "#2962FF",
+  accentTextLight: "#1E53E5",
+  accentTextDark: "#5B8CFF",
 };
 
 const TOKEN_DIR = "packages/core/design-tokens/css";

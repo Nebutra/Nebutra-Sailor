@@ -6,7 +6,7 @@
       <stop offset="1" stop-color="#EDF1F5" stop-opacity="0.86"/>
     </linearGradient>
   </defs>
-  <circle cx="128" cy="128" r="124" fill="#2E6B3A"/>
+  <circle cx="128" cy="128" r="124" fill="#2962FF"/>
   <g transform="translate(54 54) scale(0.58)">
     <path fill="url(#kcq-mark-frost)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9" d="M46 16H78V66H112V190H78V240H46V190H12V66H46ZM180 16H244L178 128L244 240H180L128 152V104Z"/>
   </g>

@@ -20,7 +20,7 @@ same deploy (.github/workflows/deploy-kcq-fly.yml).
 
 - Never state an API, default or number that the pinned source does not contain. If a README and
   the code disagree, the code wins.
-- Design: KCQ tokens (`--klc-*`) only, one accent (Leaf Green), hairlines, three radii, no eyebrows.
+- Design: KCQ tokens (`--klc-*`) only, one accent (Electric Blue `#2962FF`), hairlines, three radii, no eyebrows.
   Headings DM Sans 500, body Geist, code Geist Mono; the wordmark is an Outfit outline.
 - The site CSP admits no inline script except the public pages' theme script (by hash), so
   `scripts/postbuild.mjs` moves Next's inline payload into deferred files. Do not add inline scripts.

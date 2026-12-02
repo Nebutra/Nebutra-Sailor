@@ -14,7 +14,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import opentype from "opentype.js";
 import sharp from "sharp";
-import { readVars } from "./landing-source.mjs";
+import { BRAND_SIGNAL_TOKENS, readVars } from "./landing-source.mjs";
 
 const [distDir, source] = process.argv.slice(2).map((dir) => resolve(dir));
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -43,11 +43,12 @@ const tokens = (file) =>
   readVars(readFileSync(resolve(source, "packages/core/design-tokens/css", file), "utf8"));
 const dark = tokens("theme.pro.dark.css");
 const color = {
-  ground: dark.get("--klc-color-chart-background"),
+  ground: "#0B0E14",
+  surface: "#131722",
   ink: dark.get("--klc-color-ui-text"),
   muted: dark.get("--klc-color-ui-muted"),
-  rule: dark.get("--klc-color-ui-border"),
-  accent: tokens("foundation.css").get("--klc-brand-accent"),
+  rule: "rgba(255, 255, 255, 0.10)",
+  accent: BRAND_SIGNAL_TOKENS.accent,
 };
 
 /** Pick the face per character: Han from Noto Sans SC, everything else from the display face. */
@@ -113,14 +114,14 @@ function capture(html, pattern, page) {
 
 const isHan = (text) => /[　-鿿]/.test(text);
 
-const greenMarkSvg = readFileSync(
-  resolve(root, "src/public/brand/kcq-button-mark-green.svg"),
+const blueMarkSvg = readFileSync(
+  resolve(root, "src/public/brand/kcq-button-mark-blue.svg"),
   "utf8",
 );
-const greenMarkPath = greenMarkSvg.match(/ d="([^"]+)"/)?.[1];
-if (!greenMarkPath) throw new Error("src/public/brand/kcq-button-mark-green.svg has no glyph path");
+const blueMarkPath = blueMarkSvg.match(/ d="([^"]+)"/)?.[1];
+if (!blueMarkPath) throw new Error("src/public/brand/kcq-button-mark-blue.svg has no glyph path");
 
-/** The canonical v3.0 Leaf Green lockup, rule and mono footer every card shares, around a card's body. */
+/** The canonical Electric Blue lockup, rule and mono footer every card shares, around a card's body. */
 const frame = (
   body,
   footer,
@@ -133,9 +134,9 @@ const frame = (
     </linearGradient>
   </defs>
   <g transform="translate(72 89) scale(0.140625)">
-    <circle cx="128" cy="128" r="124" fill="#2E6B3A"/>
+    <circle cx="128" cy="128" r="124" fill="#2962FF"/>
     <g transform="translate(54 54) scale(0.58)">
-      <path d="${greenMarkPath}" fill="url(#kcq-mark-frost)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
+      <path d="${blueMarkPath}" fill="url(#kcq-mark-frost)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
     </g>
   </g>
   <path d="${textPath("KLineChartQuant", 120, 120, 34, fonts.display, -0.02)}" fill="${color.ink}"/>
@@ -144,8 +145,39 @@ const frame = (
   <path d="${textPath(footer, 72, H - 64, 20, fonts.mono, 0.04)}" fill="${color.muted}"/>
 </svg>`;
 
-const poster = await sharp(resolve(root, "src/public/home/hero/poster/poster-dark-1600.webp"))
-  .resize(W, H, { fit: "cover", position: "right" })
+// TradingView-style Deep Obsidian + Electric Blue architectural background for /home & /investors cards.
+const poster = await sharp(
+  Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs>
+    <radialGradient id="og-aura" cx="920" cy="290" r="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2962FF" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#2962FF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#2962FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="og-glyph" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5B8CFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#2962FF" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+  <rect width="${W}" height="${H}" fill="${color.ground}"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1">
+    <line x1="680" y1="0" x2="680" y2="${H}"/>
+    <line x1="820" y1="0" x2="820" y2="${H}"/>
+    <line x1="960" y1="0" x2="960" y2="${H}"/>
+    <line x1="1100" y1="0" x2="1100" y2="${H}"/>
+    <line x1="620" y1="140" x2="${W}" y2="140"/>
+    <line x1="620" y1="280" x2="${W}" y2="280"/>
+    <line x1="620" y1="420" x2="${W}" y2="420"/>
+  </g>
+  <rect width="${W}" height="${H}" fill="url(#og-aura)"/>
+  <g transform="translate(804 166) scale(0.92)">
+    <circle cx="128" cy="128" r="136" fill="#131722" fill-opacity="0.72" stroke="#2962FF" stroke-opacity="0.38" stroke-width="1.5"/>
+    <g transform="translate(36 36) scale(0.72)">
+      <path d="${blueMarkPath}" fill="url(#og-glyph)"/>
+    </g>
+  </g>
+</svg>`),
+)
   .png()
   .toBuffer();
 

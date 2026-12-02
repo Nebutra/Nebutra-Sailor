@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 /** GOTDX reference for 000300 (CSI 300), as instruments/search returns it. */
 const INDEX = {
-  id: "gotdx:index:0:000300",
+  id: "gotdx:index:1:000300",
   symbol: "000300",
   exchange: "SH",
   providerRef: { kind: "index", market: 1 },

@@ -43,6 +43,7 @@ const { copy, copied, isSupported } = useClipboard({ copiedDuring: 1500, legacy:
 .copy {
   display: inline-flex;
   align-items: center;
+  min-width: 0;
   max-width: 100%;
 }
 .copy-command {

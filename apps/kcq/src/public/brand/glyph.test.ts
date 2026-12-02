@@ -27,7 +27,7 @@ describe("KCQ Candle-Chevron K glyph", () => {
     const { GLYPH_MATRIX_BANDS, MATRIX_BANDS, renderGlyphMatrixSvg } = await import(
       "../../glyph-matrix"
     );
-    expect(favicon).toContain('fill="#2E6B3A"');
+    expect(favicon).toContain('fill="#2962FF"');
     expect(favicon.match(/ d="([^"]+)"/)?.[1]).toBe(glyphPath256());
     expect(GLYPH_MATRIX_BANDS).toHaveLength(MATRIX_BANDS);
     expect(GLYPH_MATRIX_BANDS.every((band) => band.length > 0)).toBe(true);
@@ -53,12 +53,12 @@ describe("KCQ Candle-Chevron K glyph", () => {
     expect(top.row).toBeLessThan(bottom.row);
   });
 
-  it("keeps the v3.0 Leaf Green lockup mark and solid #0B0D12 app icon synced to canonical geometry", () => {
-    const greenMark = readFileSync(new URL("./kcq-button-mark-green.svg", import.meta.url), "utf8");
+  it("keeps the Electric Blue lockup mark and solid #0B0D12 app icon synced to canonical geometry", () => {
+    const blueMark = readFileSync(new URL("./kcq-button-mark-blue.svg", import.meta.url), "utf8");
     const appIcon = readFileSync(new URL("./kcq-app-icon-fullbleed.svg", import.meta.url), "utf8");
-    expect(greenMark).toContain('fill="#2E6B3A"');
-    expect(greenMark).toContain('id="kcq-mark-frost"');
-    expect(greenMark).toContain(glyphPath256());
+    expect(blueMark).toContain('fill="#2962FF"');
+    expect(blueMark).toContain('id="kcq-mark-frost"');
+    expect(blueMark).toContain(glyphPath256());
     expect(appIcon).toContain('fill="#0B0D12"');
     expect(appIcon).toContain('id="kcq-mark-frost"');
     expect(appIcon).toContain(glyphPath256());

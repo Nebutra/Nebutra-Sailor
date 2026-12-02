@@ -1,64 +1,123 @@
 /**
- * The page's one market feed: the hero's 600519 daily bars from the read-only `/market/tdx` route.
- * Shared and ref-counted (VueUse `createSharedComposable`): the hero starts it once the page is idle;
- * the nav dot, the trust diagram and the footer status read the same state instead of fetching
- * again. In prerender `createSharedComposable` falls back to a fresh instance per caller, and every
- * instance starts on the cached bars, so the HTML is the same for every route.
+ * Shared multi-market feed for `/home`: starts immediately with real cached 120-bar daily series
+ * for all four flagship markets (`600519`, `BTCUSDT`, `AAPL`, `NVDA`) and upgrades seamlessly to
+ * live bars from `/market/{tdx,binance,python}`.
  */
 import { createSharedComposable, tryOnScopeDispose } from "@vueuse/core";
-import { computed, ref, shallowRef } from "vue";
-import { type Bar, CACHED_BARS, HERO_QUERY, mergeBars, quoteOf, sameBars } from "../home/hero/bars";
+import { computed, reactive, ref, shallowRef } from "vue";
+import {
+  type Bar,
+  HERO_MARKETS,
+  HERO_QUERY,
+  type HeroMarketId,
+  mergeBars,
+  quoteOf,
+  sameBars,
+} from "../home/hero/bars";
 
-/** `idle` until the hero starts the feed (it never starts on pages without the hero). */
 export type FeedStatus = "idle" | "connecting" | "live" | "delayed";
 
 const REFRESH_MS = 60_000;
 const TIMEOUT_MS = 15_000;
 
 function useMarketFeedState() {
-  const bars = shallowRef<readonly Bar[]>(CACHED_BARS);
-  const status = ref<FeedStatus>("idle");
-  /** Feed requests this visit (each one is a GET-shaped read; the trust diagram pulses per request). */
+  const activeId = ref<HeroMarketId>("600519");
+  const seriesBySymbol = reactive<Record<HeroMarketId, readonly Bar[]>>({
+    "600519": HERO_MARKETS[0]!.cachedBars,
+    BTCUSDT: HERO_MARKETS[1]!.cachedBars,
+    AAPL: HERO_MARKETS[2]!.cachedBars,
+    NVDA: HERO_MARKETS[3]!.cachedBars,
+  });
+  const statusBySymbol = reactive<Record<HeroMarketId, FeedStatus>>({
+    "600519": "idle",
+    BTCUSDT: "idle",
+    AAPL: "idle",
+    NVDA: "idle",
+  });
   const requests = ref(0);
-  const quote = computed(() => quoteOf(bars.value));
-  let timer = 0;
-  let first: Promise<boolean> | undefined;
+  const activeMarket = computed(
+    () => HERO_MARKETS.find((item) => item.id === activeId.value) ?? HERO_MARKETS[0]!,
+  );
+  const bars = shallowRef<readonly Bar[]>(seriesBySymbol["600519"]);
+  const status = computed<FeedStatus>(() => statusBySymbol[activeId.value]);
+  const quote = computed(() => quoteOf(seriesBySymbol[activeId.value], activeMarket.value.timezone));
+  const quotes = computed(() => ({
+    "600519": quoteOf(seriesBySymbol["600519"], HERO_MARKETS[0]!.timezone),
+    BTCUSDT: quoteOf(seriesBySymbol.BTCUSDT, HERO_MARKETS[1]!.timezone),
+    AAPL: quoteOf(seriesBySymbol.AAPL, HERO_MARKETS[2]!.timezone),
+    NVDA: quoteOf(seriesBySymbol.NVDA, HERO_MARKETS[3]!.timezone),
+  }));
 
-  async function refresh(): Promise<boolean> {
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
-    requests.value += 1;
-    try {
-      const { fetchLiveBars } = await import("../home/hero/live-chart");
-      const live = await fetchLiveBars(window.location.origin, controller.signal);
-      // Live bars extend the cached ones; never a hole between the two (bars.ts mergeBars).
-      const next = mergeBars(CACHED_BARS, live).slice(-HERO_QUERY.limit);
-      // Same bars (a closed market): keep the reference, so nothing downstream redraws.
-      if (!sameBars(bars.value, next)) bars.value = next;
-      status.value = "live";
-      return true;
-    } catch {
-      // Keep the last good bars; the status says what they are.
-      if (status.value !== "live") status.value = "delayed";
-      return false;
-    } finally {
-      window.clearTimeout(timeout);
+  let timer = 0;
+  let started = false;
+  const inflight = new Map<HeroMarketId, Promise<boolean>>();
+
+  async function refreshSymbol(id: HeroMarketId): Promise<boolean> {
+    const existing = inflight.get(id);
+    if (existing) return existing;
+    const market = HERO_MARKETS.find((item) => item.id === id);
+    if (!market) return false;
+    if (statusBySymbol[id] === "idle") statusBySymbol[id] = "connecting";
+
+    const run = (async () => {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
+      requests.value += 1;
+      try {
+        const { fetchMarketBars } = await import("../home/hero/live-chart");
+        const live = await fetchMarketBars(window.location.origin, market, controller.signal);
+        const next = mergeBars(market.cachedBars, live).slice(-HERO_QUERY.limit);
+        if (!sameBars(seriesBySymbol[id], next)) {
+          seriesBySymbol[id] = next;
+          if (activeId.value === id) bars.value = next;
+        }
+        statusBySymbol[id] = "live";
+        return true;
+      } catch {
+        if (statusBySymbol[id] !== "live") statusBySymbol[id] = "delayed";
+        return false;
+      } finally {
+        window.clearTimeout(timeout);
+        inflight.delete(id);
+      }
+    })();
+
+    inflight.set(id, run);
+    return run;
+  }
+
+  function selectMarket(id: HeroMarketId) {
+    if (activeId.value === id) return;
+    activeId.value = id;
+    bars.value = seriesBySymbol[id];
+    if (started && statusBySymbol[id] === "idle") {
+      void refreshSymbol(id);
     }
   }
 
-  /** Idempotent; resolves with whether the first request returned live bars. */
   function start(): Promise<boolean> {
-    if (first) return first;
-    status.value = "connecting";
-    first = refresh();
-    timer = window.setInterval(() => {
-      if (!document.hidden) void refresh();
-    }, REFRESH_MS);
-    return first;
+    if (!started) {
+      started = true;
+      timer = window.setInterval(() => {
+        if (!document.hidden) void refreshSymbol(activeId.value);
+      }, REFRESH_MS);
+    }
+    return refreshSymbol(activeId.value);
   }
 
   tryOnScopeDispose(() => window.clearInterval(timer));
-  return { bars, status, quote, requests, start };
+  return {
+    activeId,
+    activeMarket,
+    bars,
+    status,
+    quote,
+    quotes,
+    seriesBySymbol,
+    requests,
+    selectMarket,
+    start,
+  };
 }
 
 export const useMarketFeed = createSharedComposable(useMarketFeedState);

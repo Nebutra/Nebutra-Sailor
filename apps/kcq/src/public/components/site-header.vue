@@ -292,6 +292,12 @@ const starsLabel = computed(() =>
 }
 .site-cta {
   margin-left: var(--klc-space-4);
+  border-radius: var(--klc-radius-full);
+}
+@media (min-width: 480px) {
+  .site-cta {
+    padding-inline: var(--klc-space-16);
+  }
 }
 /* Touch: the header's two buttons keep a 40px target (the bar is 64px tall). */
 @media (pointer: coarse) {

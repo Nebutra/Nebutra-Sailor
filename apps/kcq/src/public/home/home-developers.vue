@@ -12,11 +12,12 @@ import { useClipboard, useResizeObserver } from "@vueuse/core";
 import code from "virtual:kcq-code";
 import { nextTick, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import CopyCommand from "../components/copy-command.vue";
 import KcqIcon from "../components/kcq-icon.vue";
+import PageSection from "../components/page-section.vue";
 import { docsPath } from "../links";
 import type { PublicLocale } from "../routes";
 import { SNIPPETS as ALL_SNIPPETS } from "./developer-snippets";
-import PageSection from "../components/page-section.vue";
 
 /** The deck's three tabs (5.5); the agent-tools snippet is published in /llms.txt instead. */
 const SNIPPETS = ALL_SNIPPETS.filter((snippet) => snippet.id !== "agent");
@@ -62,10 +63,17 @@ function onKey(event: KeyboardEvent) {
 <template>
   <PageSection id="developers" :heading="t('home.developers.heading')" :lede="t('home.developers.body')">
     <template #head>
-      <a class="section-link" :href="docsPath(locale as PublicLocale)">
-        {{ t("home.developers.readme") }}
-        <KcqIcon class="button-arrow" name="arrow" />
-      </a>
+      <div class="dev-actions">
+        <CopyCommand
+          :text="t('home.developers.install')"
+          :label="t('home.developers.installCopy')"
+          :done="t('home.developers.copied')"
+        />
+        <a class="section-link" :href="docsPath(locale as PublicLocale)">
+          {{ t("home.developers.readme") }}
+          <KcqIcon class="button-arrow" name="arrow" />
+        </a>
+      </div>
     </template>
     <div class="code-window">
       <div
@@ -135,6 +143,14 @@ function onKey(event: KeyboardEvent) {
   </PageSection>
 </template>
 <style scoped>
+.dev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: var(--klc-space-12) var(--klc-space-16);
+}
 /* Token colours: only pairs that hold AA on the window ground (ink, ink-2, accent text). */
 .code-window {
   --shiki-foreground: var(--kcq-ink);
@@ -149,9 +165,10 @@ function onKey(event: KeyboardEvent) {
   --shiki-token-punctuation: var(--kcq-ink-2);
   --shiki-token-link: var(--kcq-accent-ink);
   min-width: 0;
-  max-width: 56rem;
+  max-width: 58rem;
   border: 1px solid var(--kcq-rule);
   border-radius: var(--klc-radius-lg);
+  background: var(--kcq-surface);
   overflow: hidden;
 }
 .code-tabs {

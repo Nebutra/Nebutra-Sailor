@@ -2,10 +2,10 @@ import { type CSSProperties, useId } from "react";
 import brand from "@/generated/brand.json";
 
 /**
- * The KCQ lockup: canonical Leaf Green (`#2E6B3A`) solid disc with faint frosted-glass
- * Candle-Chevron K glyph + `KLineChartQuant` wordmark (Outfit 600, v3.0 Leaf Green Lockup Standard)
- * as vector outlines generated from the font. The wordmark outline is one cached SVG drawn as a CSS
- * mask in currentColor, so it follows the theme and no display face loads. Never translated.
+ * The KCQ lockup: canonical Electric Blue (`#2962FF`) solid disc with frosted-glass
+ * Candle-Chevron K glyph + `KLineChartQuant` wordmark (Outfit 600) as vector outlines generated
+ * from the font. The wordmark outline is one cached SVG drawn as a CSS mask in currentColor, so it
+ * follows the theme and no display face loads. Never translated.
  */
 export function BrandMark() {
   const frostId = `kcq-mark-frost-${useId()}`;
@@ -30,7 +30,7 @@ export function BrandMark() {
             <stop offset="1" stopColor="#EDF1F5" stopOpacity="0.86" />
           </linearGradient>
         </defs>
-        <circle cx="128" cy="128" r="124" fill="#2E6B3A" />
+        <circle cx="128" cy="128" r="124" fill="#2962FF" />
         <g transform="translate(54 54) scale(0.58)">
           <path
             fill={`url(#${frostId})`}
