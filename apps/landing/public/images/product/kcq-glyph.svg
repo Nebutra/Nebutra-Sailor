@@ -1,43 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="64" height="64" role="img" aria-label="KLineChartQuant">
   <defs>
-    <clipPath id="kcq-tile-clip">
-      <rect x="0" y="0" width="256" height="256" rx="56"/>
-    </clipPath>
-    <linearGradient id="kcq-obsidian-base" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#141822"/>
-      <stop offset="48%" stop-color="#0B0D12"/>
-      <stop offset="100%" stop-color="#07080B"/>
-    </linearGradient>
-    <radialGradient id="kcq-axis-bloom-wide" cx="92" cy="128" r="118" fx="92" fy="128" gradientUnits="userSpaceOnUse" gradientTransform="translate(92 128) scale(0.55 1.15) translate(-92 -128)">
-      <stop offset="0%" stop-color="#5C8FF0" stop-opacity="0.58"/>
-      <stop offset="32%" stop-color="#4C77C6" stop-opacity="0.34"/>
-      <stop offset="68%" stop-color="#2B4B8A" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#0B0D12" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="kcq-wick-top" cx="92" cy="56" r="56" gradientUnits="userSpaceOnUse" gradientTransform="translate(92 56) scale(0.58 1.2) translate(-92 -56)">
-      <stop offset="0%" stop-color="#8AB4FF" stop-opacity="0.62"/>
-      <stop offset="45%" stop-color="#4C77C6" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#4C77C6" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="kcq-wick-bot" cx="92" cy="202" r="52" gradientUnits="userSpaceOnUse" gradientTransform="translate(92 202) scale(0.58 1.15) translate(-92 -202)">
-      <stop offset="0%" stop-color="#7EA9FA" stop-opacity="0.52"/>
-      <stop offset="45%" stop-color="#4C77C6" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#4C77C6" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="kcq-glass-rim" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-      <stop offset="22%" stop-color="#8AB4FF" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    <linearGradient id="kcq-mark-frost" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity="0.97"/>
+      <stop offset="0.65" stop-color="#F7F9FB" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#EDF1F5" stop-opacity="0.86"/>
     </linearGradient>
   </defs>
-  <g clip-path="url(#kcq-tile-clip)">
-    <rect x="0" y="0" width="256" height="256" fill="url(#kcq-obsidian-base)"/>
-    <rect x="0" y="0" width="256" height="256" fill="url(#kcq-axis-bloom-wide)"/>
-    <rect x="0" y="0" width="256" height="256" fill="url(#kcq-wick-top)"/>
-    <rect x="0" y="0" width="256" height="256" fill="url(#kcq-wick-bot)"/>
-  </g>
-  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="url(#kcq-glass-rim)" stroke-width="2"/>
-  <g transform="translate(55 51) scale(0.60)">
-    <path fill="#FFFFFF" d="M46 16H78V66H112V190H78V240H46V190H12V66H46ZM180 16H244L178 128L244 240H180L128 152V104Z"/>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#0B0D12"/>
+  <g transform="translate(54 54) scale(0.58)">
+    <path fill="url(#kcq-mark-frost)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9" d="M46 16H78V66H112V190H78V240H46V190H12V66H46ZM180 16H244L178 128L244 240H180L128 152V104Z"/>
   </g>
 </svg>

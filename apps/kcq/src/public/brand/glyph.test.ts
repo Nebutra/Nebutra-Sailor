@@ -1,6 +1,14 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { GLYPH, GLYPH_GRID, glyphContains, glyphDots, glyphPath, glyphShapes } from "./glyph";
+import {
+  GLYPH,
+  GLYPH_GRID,
+  glyphContains,
+  glyphDots,
+  glyphPath,
+  glyphPath256,
+  glyphShapes,
+} from "./glyph";
 
 describe("KCQ Candle-Chevron K glyph", () => {
   it("encodes the canonical 16-unit Candle-Chevron K with an open 1.0u optical channel", () => {
@@ -42,5 +50,17 @@ describe("KCQ Candle-Chevron K glyph", () => {
     const top = lit.find((dot) => dot.band === 0)!;
     const bottom = lit.find((dot) => dot.band === 3)!;
     expect(top.row).toBeLessThan(bottom.row);
+  });
+
+  it("keeps the v3.0 Leaf Green lockup mark and solid #0B0D12 app icon synced to canonical geometry", () => {
+    const greenMark = readFileSync(new URL("./kcq-button-mark-green.svg", import.meta.url), "utf8");
+    const appIcon = readFileSync(new URL("./kcq-app-icon-fullbleed.svg", import.meta.url), "utf8");
+    expect(greenMark).toContain('fill="#2E6B3A"');
+    expect(greenMark).toContain('id="kcq-mark-frost"');
+    expect(greenMark).toContain(glyphPath256());
+    expect(appIcon).toContain('fill="#0B0D12"');
+    expect(appIcon).toContain('id="kcq-mark-frost"');
+    expect(appIcon).toContain(glyphPath256());
+    expect(appIcon).not.toContain("radialGradient");
   });
 });

@@ -33,9 +33,17 @@ export const GLYPH = {
 const CANONICAL_PATH_16 =
   "M2.875 1H4.875V4.125H7V11.875H4.875V15H2.875V11.875H0.75V4.125H2.875ZM11.25 1H15.25L11.125 8L15.25 15H11.25L8 9.5V6.5Z";
 
+const CANONICAL_PATH_256 =
+  "M46 16H78V66H112V190H78V240H46V190H12V66H46ZM180 16H244L178 128L244 240H180L128 152V104Z";
+
 /** SVG path data in grid units (viewBox `0 0 16 16`). */
 export function glyphPath(): string {
   return CANONICAL_PATH_16;
+}
+
+/** SVG path data in canonical 256-unit coordinates (matching upstream `BRAND_MARK_PATH`). */
+export function glyphPath256(): string {
+  return CANONICAL_PATH_256;
 }
 
 function pointInPolygon(x: number, y: number, poly: readonly (readonly [number, number])[]): boolean {

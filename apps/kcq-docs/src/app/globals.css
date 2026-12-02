@@ -153,7 +153,7 @@ body {
   color: var(--kcq-ink);
 }
 .kcq-brand-glyph {
-  fill: currentColor;
+  display: block;
   flex: none;
 }
 .kcq-brand-word {

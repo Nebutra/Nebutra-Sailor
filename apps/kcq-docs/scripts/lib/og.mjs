@@ -132,8 +132,20 @@ export function card({ title, description, lang, wordmark, colors }) {
     f.hanBody,
   );
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs>
+    <linearGradient id="kcq-mark-frost" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity="0.97"/>
+      <stop offset="0.65" stop-color="#F7F9FB" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#EDF1F5" stop-opacity="0.86"/>
+    </linearGradient>
+  </defs>
   <rect width="${W}" height="${H}" fill="${colors.ground}"/>
-  <g transform="translate(${PAD} 82) scale(2.1)"><path d="${wordmark.glyph}" fill="${colors.ink}"/></g>
+  <g transform="translate(${PAD} 81) scale(0.140625)">
+    <circle cx="128" cy="128" r="124" fill="#2E6B3A"/>
+    <g transform="translate(54 54) scale(0.58)">
+      <path d="${wordmark.glyph256}" fill="url(#kcq-mark-frost)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
+    </g>
+  </g>
   <g transform="translate(${wordX} 112) scale(${scale})"><path d="${wordmark.d}" fill="${colors.ink}"/></g>
   <rect x="${divider}" y="84" width="1.5" height="34" fill="${colors.rule}"/>
   <path d="${labelPath}" fill="${colors.muted}"/>
