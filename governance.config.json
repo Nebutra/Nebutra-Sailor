@@ -499,10 +499,6 @@
         "count": 8
       },
       {
-        "file": "apps/design/src/components/pattern-specimens.tsx",
-        "count": 7
-      },
-      {
         "file": "apps/landing/src/components/landing/capability-cards/AIGatewayCard.tsx",
         "count": 7
       },
@@ -997,10 +993,6 @@
       {
         "file": "packages/design/ui/src/primitives/edit-tool.tsx",
         "count": 3
-      },
-      {
-        "file": "apps/design/src/components/modality-specimens.tsx",
-        "count": 2
       },
       {
         "file": "apps/forge/src/app/docs/page.tsx",

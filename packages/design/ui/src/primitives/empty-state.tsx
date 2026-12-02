@@ -60,18 +60,18 @@ export interface EmptyStateIconProps extends React.HTMLAttributes<HTMLDivElement
 }
 
 const variantClassName: Record<EmptyStateVariant, string> = {
-  "blank-slate": "border border-dashed border-border bg-background",
-  informational: "border border-border bg-card",
-  educational: "border border-border bg-card",
-  guide: "border border-border bg-muted/30",
-  "no-results": "border border-dashed border-border bg-background",
-  cleared: "border border-dashed border-border bg-muted/20",
-  permission: "border border-border bg-card",
-  error: "border border-destructive/25 bg-destructive/5",
+  "blank-slate": "border border-border/80 bg-card shadow-2xs",
+  informational: "border border-border bg-card shadow-2xs",
+  educational: "border border-border bg-card shadow-2xs",
+  guide: "border border-border/70 bg-muted/30",
+  "no-results": "border border-border/80 bg-card shadow-2xs",
+  cleared: "border border-border/70 bg-muted/20",
+  permission: "border border-border bg-card shadow-2xs",
+  error: "border border-destructive/25 bg-card shadow-2xs",
 };
 
 const iconToneClassName: Record<EmptyStateVariant, string> = {
-  "blank-slate": "text-muted-foreground",
+  "blank-slate": "text-foreground/80",
   informational: "text-primary",
   educational: "text-primary",
   guide: "text-primary",
@@ -119,7 +119,7 @@ const emptyStateCssVars = (size: EmptyStateSize) =>
     "--empty-state-description-line-height": `${emptyStateTokens.typography.descriptionLineHeight}px`,
   }) satisfies React.CSSProperties & Record<EmptyStateCssVar, string>;
 
-/** Decorative bordered icon tile, hidden from assistive technology. */
+/** Concentric double-frame architectural icon medallion, hidden from assistive technology. */
 const EmptyStateIcon = ({
   className,
   icon,
@@ -130,13 +130,14 @@ const EmptyStateIcon = ({
     ref={ref}
     aria-hidden="true"
     className={cn(
-      // A quiet bordered glyph tile, not a filled block: the icon is a hint, not the subject.
-      "flex size-10 shrink-0 items-center justify-center rounded-[var(--empty-state-icon-radius)] border border-border bg-background text-muted-foreground shadow-xs [&_svg]:size-5",
+      "flex size-11 shrink-0 items-center justify-center rounded-[calc(var(--empty-state-icon-radius)+2px)] border border-border/60 bg-muted/45 p-1",
       className,
     )}
     {...props}
   >
-    {icon}
+    <span className="flex size-full items-center justify-center rounded-[calc(var(--empty-state-icon-radius)-2px)] border border-border bg-background text-current shadow-2xs [&_svg]:size-4">
+      {icon}
+    </span>
   </div>
 );
 EmptyStateIcon.displayName = "EmptyState.Icon";
@@ -158,8 +159,6 @@ const EmptyStateRoot = ({
   ref,
   ...props
 }: EmptyStateRootProps & { ref?: React.Ref<HTMLElement> | undefined }) => {
-  // toArray keys the legacy action/link pair — rendering the bare array warned
-  // "each child in a list should have a unique key" on every EmptyState.
   const actions = children ?? React.Children.toArray([action, link].filter(Boolean));
   const hasActions = React.Children.toArray(actions).length > 0;
 
@@ -184,12 +183,12 @@ const EmptyStateRoot = ({
       >
         {icon ? <div className={iconToneClassName[variant]}>{icon}</div> : null}
 
-        <div className="space-y-[var(--empty-state-copy-gap)]">
-          <h3 className="font-[var(--empty-state-title-weight)] text-[length:var(--empty-state-title-size)] leading-[var(--empty-state-title-line-height)] text-foreground">
+        <div className="space-y-1">
+          <h3 className="text-balance font-[var(--empty-state-title-weight)] text-[length:var(--empty-state-title-size)] text-foreground leading-[var(--empty-state-title-line-height)] tracking-heading">
             {title}
           </h3>
           {description ? (
-            <p className="max-w-[var(--empty-state-description-max-width)] text-[length:var(--empty-state-description-size)] leading-[var(--empty-state-description-line-height)] text-muted-foreground">
+            <p className="max-w-[var(--empty-state-description-max-width)] text-pretty text-[length:var(--empty-state-description-size)] text-muted-foreground leading-relaxed">
               {description}
             </p>
           ) : null}
@@ -198,7 +197,7 @@ const EmptyStateRoot = ({
         {hasActions ? (
           <div
             className={cn(
-              "flex flex-wrap gap-[var(--empty-state-actions-gap)]",
+              "mt-1 flex flex-wrap gap-[var(--empty-state-actions-gap)]",
               align === "center" ? "justify-center" : "justify-start",
             )}
           >
@@ -249,8 +248,7 @@ export interface EmptyStateProps {
   /**
    * Where the preview sits. `behind` (default) fades it under a centred
    * message. `beside` gives it its own column, unmasked, with the message and
-   * its one action to the right — for a product glimpse that should be seen,
-   * not just hinted at (ElevenLabs' create cards). Stacks on a phone.
+   * its one action to the right.
    * @default "behind"
    */
   previewPlacement?: "behind" | "beside";
@@ -264,7 +262,6 @@ const toneVariant: Record<EmptyStateTone, EmptyStateVariant> = {
   subtle: "guide",
 };
 
-/** The simple form: props in, a composed Root out. */
 function EmptyStateSimple({
   title,
   description,
@@ -289,15 +286,17 @@ function EmptyStateSimple({
       return (
         <section
           className={cn(
-            "grid w-full items-center gap-8 overflow-hidden rounded-xl border border-border bg-card p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
+            "grid w-full items-center gap-8 overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card p-6 shadow-2xs sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
             className,
           )}
         >
           <div className="pointer-events-none select-none">{ghost}</div>
           <div className="flex flex-col items-start gap-1.5 text-start">
-            <h3 className="text-base text-foreground">{title}</h3>
+            <h3 className="text-base text-foreground tracking-heading">{title}</h3>
             {description ? (
-              <p className="max-w-sm text-pretty text-sm text-muted-foreground">{description}</p>
+              <p className="max-w-sm text-pretty text-muted-foreground text-sm leading-relaxed">
+                {description}
+              </p>
             ) : null}
             {action || secondaryAction ? (
               <div className="mt-4 flex flex-wrap gap-2">
@@ -312,9 +311,7 @@ function EmptyStateSimple({
     return (
       <section
         className={cn(
-          // One grid cell holds both layers, so the panel grows with whichever is
-          // taller — the message never clips on a narrow screen.
-          "grid w-full overflow-hidden rounded-xl border border-border bg-card",
+          "grid w-full overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card shadow-2xs",
           className,
         )}
       >
@@ -322,9 +319,11 @@ function EmptyStateSimple({
           {ghost}
         </div>
         <div className="[grid-area:1/1] flex flex-col items-center justify-center gap-1.5 px-6 py-8 text-center">
-          <h3 className="text-sm text-foreground">{title}</h3>
+          <h3 className="text-foreground text-sm tracking-heading">{title}</h3>
           {description ? (
-            <p className="max-w-md text-balance text-sm text-muted-foreground">{description}</p>
+            <p className="max-w-md text-balance text-muted-foreground text-sm leading-relaxed">
+              {description}
+            </p>
           ) : null}
           {action || secondaryAction ? (
             <div className="mt-3 flex flex-wrap justify-center gap-2">
@@ -340,7 +339,7 @@ function EmptyStateSimple({
   return (
     <EmptyStateRoot
       action={action}
-      className={cn(tone === "subtle" && "border-0 bg-transparent", className)}
+      className={cn(tone === "subtle" && "border-0 bg-transparent shadow-none", className)}
       description={description}
       icon={visual ? <EmptyStateIcon icon={visual} /> : undefined}
       link={secondaryAction}

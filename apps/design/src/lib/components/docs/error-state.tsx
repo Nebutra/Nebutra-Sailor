@@ -36,7 +36,7 @@ export function Playground(_: DemoProps) {
   ];
   return (
     <ComponentPlayground
-      caption="The retry callback records a request in this local example. It does not resolve the error automatically. With no onRetry the action disappears. errorId provides expandable diagnostic details."
+      caption="The retry callback records a request in this local example. It does not resolve the error automatically. With no onRetry the action disappears. errorId renders an inline copyable request identifier."
       code={(v) => {
         const body = jsx({
           name: "div",
