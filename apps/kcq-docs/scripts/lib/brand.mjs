@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import opentype from "opentype.js";
 import { buildTokensCss } from "../../../kcq/scripts/landing-source.mjs";
-import { glyphPath } from "../../../kcq/src/public/brand/glyph.ts";
+import { glyphPath, glyphPath256 } from "../../../kcq/src/public/brand/glyph.ts";
 import { APP_ROOT, KCQ_APP_ROOT } from "./source.mjs";
 
 const require = createRequire(resolve(APP_ROOT, "package.json"));
@@ -144,6 +144,7 @@ export function wordmark() {
   // The box keeps Q's tail; `capHeight` lets the component align the caps to the text centre.
   return {
     glyph: glyphPath(),
+    glyph256: glyphPath256(),
     d: pathData(path),
     viewBox: `${round(box.x1)} ${round(box.y1)} ${round(box.x2 - box.x1)} ${round(box.y2 - box.y1)}`,
     width: round(box.x2 - box.x1),

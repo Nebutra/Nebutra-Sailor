@@ -56,7 +56,7 @@ const wordmarkName = `wordmark.${createHash("sha256").update(wordmarkSvg).digest
 write(`public/docs/brand/${wordmarkName}`, wordmarkSvg);
 write(
   "src/generated/brand.json",
-  `${JSON.stringify({ wordmark: `/docs/brand/${wordmarkName}`, width: mark.width, height: mark.height, glyph: mark.glyph })}\n`,
+  `${JSON.stringify({ wordmark: `/docs/brand/${wordmarkName}`, width: mark.width, height: mark.height, glyph: mark.glyph, glyph256: mark.glyph256 })}\n`,
 );
 const fonts = copyFonts(resolve(APP_ROOT, "public/docs/fonts"));
 write("src/generated/fonts.css", fonts.css);

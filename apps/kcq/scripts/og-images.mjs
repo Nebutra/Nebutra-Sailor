@@ -113,20 +113,32 @@ function capture(html, pattern, page) {
 
 const isHan = (text) => /[　-鿿]/.test(text);
 
-const faviconGlyph = readFileSync(resolve(root, "public/favicon.svg"), "utf8").match(
-  / d="([^"]+)"/,
-)?.[1];
-if (!faviconGlyph) throw new Error("public/favicon.svg has no glyph path");
+const greenMarkSvg = readFileSync(
+  resolve(root, "src/public/brand/kcq-button-mark-green.svg"),
+  "utf8",
+);
+const greenMarkPath = greenMarkSvg.match(/ d="([^"]+)"/)?.[1];
+if (!greenMarkPath) throw new Error("src/public/brand/kcq-button-mark-green.svg has no glyph path");
 
-/** The frameless monochrome lockup, rule and mono footer every card shares, around a card's body. */
+/** The canonical v3.0 Leaf Green lockup, rule and mono footer every card shares, around a card's body. */
 const frame = (
   body,
   footer,
 ) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <g transform="translate(72 91) scale(1.95)">
-    <path d="${faviconGlyph}" fill="${color.ink}"/>
+  <defs>
+    <linearGradient id="kcq-mark-frost" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity="0.97"/>
+      <stop offset="0.65" stop-color="#F7F9FB" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#EDF1F5" stop-opacity="0.86"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(72 89) scale(0.140625)">
+    <circle cx="128" cy="128" r="124" fill="#2E6B3A"/>
+    <g transform="translate(54 54) scale(0.58)">
+      <path d="${greenMarkPath}" fill="url(#kcq-mark-frost)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
+    </g>
   </g>
-  <path d="${textPath("KLineChartQuant", 116, 120, 34, fonts.display, -0.02)}" fill="${color.ink}"/>
+  <path d="${textPath("KLineChartQuant", 120, 120, 34, fonts.display, -0.02)}" fill="${color.ink}"/>
   ${body}
   <rect x="72" y="${H - 104}" width="${W - 144}" height="1" fill="${color.rule}"/>
   <path d="${textPath(footer, 72, H - 64, 20, fonts.mono, 0.04)}" fill="${color.muted}"/>
@@ -307,11 +319,11 @@ for (const [page, card] of Object.entries(CARDS)) {
   console.log(`og image -> ${target.slice(distDir.length + 1)} (${note})`);
 }
 
-// Apple touch icon: full-bleed Optical Axis Obsidian icon (iOS applies its own corner mask).
+// Apple touch icon: full-bleed solid #0B0D12 obsidian tile + faint frosted-glass mark (iOS applies its own corner mask).
 const fullbleedIcon = readFileSync(resolve(root, "src/public/brand/kcq-app-icon-fullbleed.svg"));
 await sharp(fullbleedIcon)
   .resize(180, 180)
-  .flatten({ background: "#07080B" })
+  .flatten({ background: "#0B0D12" })
   .png()
   .toFile(resolve(distDir, "apple-touch-icon.png"));
 console.log("apple-touch-icon.png");

@@ -1,22 +1,34 @@
 <!--
-  The lockup: frameless monochrome Candle-Chevron K glyph + the `KLineChartQuant` wordmark in
-  Outfit 600 (Edition 02 Brand VI, ADR 0001). The name is never translated. `endorsed` adds "by" +
-  the Nebutra wordmark (the official mark, never typed text), which appears only outside workspace
-  chrome (Sailor ADR kcq-brand-architecture).
+  The lockup: canonical Leaf Green (`#2E6B3A`) solid disc with faint frosted-glass Candle-Chevron K
+  + the `KLineChartQuant` wordmark in Outfit 600 (v3.0 Leaf Green Lockup Standard). The name is
+  never translated. `endorsed` adds "by" + the Nebutra wordmark (the official mark, never typed
+  text), which appears only outside workspace chrome (Sailor ADR kcq-brand-architecture).
 -->
 <script setup lang="ts">
 import { brand } from "@nebutra/brand/metadata";
-import { glyphPath } from "../brand/glyph";
+import { useId } from "vue";
+import { glyphPath256 } from "../brand/glyph";
 import NebutraWordmark from "./nebutra-wordmark.vue";
 
 /** `endorsed` is the localized lead-in ("by"); the endorser is always the Nebutra wordmark. */
 defineProps<{ endorsed?: string }>();
-const path = glyphPath();
+const path256 = glyphPath256();
+const frostId = `kcq-mark-frost-${useId()}`;
 </script>
 <template>
   <span class="brand-mark">
-    <svg class="brand-glyph" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-      <path :d="path" />
+    <svg class="brand-glyph" viewBox="0 0 256 256" width="20" height="20" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient :id="frostId" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#FFFFFF" stop-opacity="0.97" />
+          <stop offset="0.65" stop-color="#F7F9FB" stop-opacity="0.92" />
+          <stop offset="1" stop-color="#EDF1F5" stop-opacity="0.86" />
+        </linearGradient>
+      </defs>
+      <circle cx="128" cy="128" r="124" fill="#2E6B3A" />
+      <g transform="translate(54 54) scale(0.58)">
+        <path :fill="`url(#${frostId})`" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9" :d="path256" />
+      </g>
     </svg>
     <span class="brand-word" translate="no">KLineChartQuant</span>
     <a
@@ -39,7 +51,8 @@ const path = glyphPath();
   color: var(--kcq-ink);
 }
 .brand-glyph {
-  fill: currentColor;
+  display: block;
+  flex: none;
 }
 .brand-word {
   font-family: var(--kcq-font-display);
