@@ -1,4 +1,12 @@
-import { createDefinitionRegistry, createMarketRuntime, systemClock } from "@363045841yyt/klinechart-core";
+import {
+  createDefinitionRegistry,
+  createMarketRuntime,
+  createPlotIndicatorDefinition,
+  type DefinitionRegistry,
+  type IndicatorSeries,
+  ShapeSize,
+  systemClock,
+} from "@363045841yyt/klinechart-core";
 /**
  * The /home hero Superchart: the real KCQ engine, headless (`createChartController`), on bars read
  * through the core market-data transport from the public read-only `/market/{tdx,binance,python}`
@@ -11,6 +19,8 @@ import { createDefinitionRegistry, createMarketRuntime, systemClock } from "@363
 import {
   type ChartController,
   createChartController,
+  DrawingInteractionController,
+  type DrawingToolId,
 } from "@363045841yyt/klinechart-core/controllers";
 import {
   createHttpMarketDataTransport,
@@ -85,6 +95,13 @@ export interface HeroChart {
   setBars(bars: readonly Bar[]): void;
   setMarket(marketId: HeroMarketId, bars: readonly Bar[]): Promise<void>;
   setMode(mode: "light" | "dark"): void;
+  applyStageStep(step: number, mainIndicator?: "BOLL" | "MA"): void;
+  setDrawingTool(toolId: DrawingToolId): void;
+  getDrawingTool(): DrawingToolId;
+  clearDrawings(): void;
+  undoDrawing(): boolean;
+  redoDrawing(): boolean;
+  fitVisibleBars(barsCount: number): void;
   geometry(): ChartGeometry;
   barAt(x: number): Bar | null;
   onGeometry(listener: (geometry: ChartGeometry) => void): () => void;
@@ -95,9 +112,210 @@ const MIN_K_WIDTH = 1;
 const MAX_K_WIDTH = 24;
 const POINTER_EVENTS = ["pointerdown", "pointermove", "pointerup", "pointerleave", "pointercancel"] as const;
 
+function registerHeroIndicators(definitions: DefinitionRegistry): void {
+  const registerOne = (
+    name: string,
+    position: "main" | "sub",
+    computeFn: (closes: readonly number[]) => IndicatorSeries,
+  ) => {
+    const sourceDef = { kind: "indicator" as const, name, position, inputs: {} };
+    const definition = createPlotIndicatorDefinition({
+      ...sourceDef,
+      source: "script",
+      document: {
+        identity: "user",
+        revision: 1,
+        source: `// ${name}`,
+        folder: "",
+        definition: sourceDef,
+      },
+      compute: ({ bars }) => ({ series: computeFn(bars.map((b) => b.close)) }),
+    });
+    definitions.register([
+      {
+        kind: "definition",
+        candidate: { key: name, origin: "third-party", identity: "native" },
+        definition,
+      },
+    ]);
+  };
+
+  const sma = (vals: readonly number[], period: number) =>
+    vals.map((_, idx) => {
+      if (idx + 1 < period) return undefined;
+      let sum = 0;
+      for (let j = idx - period + 1; j <= idx; j++) sum += vals[j] ?? 0;
+      return sum / period;
+    });
+
+  const ema = (vals: readonly number[], period: number) => {
+    const k = 2 / (period + 1);
+    const out: number[] = [];
+    let prev = vals[0] ?? 0;
+    for (const v of vals) {
+      prev = v * k + prev * (1 - k);
+      out.push(prev);
+    }
+    return out;
+  };
+
+  registerOne("MA", "main", (closes) => {
+    const ma7 = sma(closes, 7);
+    const ma25 = sma(closes, 25);
+    return {
+      plots: [
+        {
+          kind: "line",
+          id: "ma7",
+          label: "MA7",
+          visible: true,
+          offset: 0,
+          size: ShapeSize.auto,
+          dash: [],
+          data: ma7.map((v) => (v === undefined ? undefined : { value: v, color: "#FFB74D" })),
+        },
+        {
+          kind: "line",
+          id: "ma25",
+          label: "MA25",
+          visible: true,
+          offset: 0,
+          size: ShapeSize.auto,
+          dash: [],
+          data: ma25.map((v) => (v === undefined ? undefined : { value: v, color: "#2962FF" })),
+        },
+      ],
+      fills: [],
+    };
+  });
+
+  registerOne("BOLL", "main", (closes) => {
+    const period = 20;
+    const upper: (number | undefined)[] = [];
+    const mid: (number | undefined)[] = [];
+    const lower: (number | undefined)[] = [];
+    for (let i = 0; i < closes.length; i++) {
+      if (i + 1 < period) {
+        upper.push(undefined);
+        mid.push(undefined);
+        lower.push(undefined);
+        continue;
+      }
+      const win = closes.slice(i - period + 1, i + 1);
+      const mean = win.reduce((s, v) => s + v, 0) / period;
+      const sd = Math.sqrt(win.reduce((s, v) => s + (v - mean) ** 2, 0) / period);
+      mid.push(mean);
+      upper.push(mean + 2 * sd);
+      lower.push(mean - 2 * sd);
+    }
+    return {
+      plots: [
+        {
+          kind: "line",
+          id: "up",
+          label: "UP",
+          visible: true,
+          offset: 0,
+          size: ShapeSize.auto,
+          dash: [],
+          data: upper.map((v) => (v === undefined ? undefined : { value: v, color: "#E57373" })),
+        },
+        {
+          kind: "line",
+          id: "mid",
+          label: "MID",
+          visible: true,
+          offset: 0,
+          size: ShapeSize.auto,
+          dash: [],
+          data: mid.map((v) => (v === undefined ? undefined : { value: v, color: "#FFB74D" })),
+        },
+        {
+          kind: "line",
+          id: "dn",
+          label: "DN",
+          visible: true,
+          offset: 0,
+          size: ShapeSize.auto,
+          dash: [],
+          data: lower.map((v) => (v === undefined ? undefined : { value: v, color: "#64B5F6" })),
+        },
+      ],
+      fills: [
+        {
+          id: "boll_band",
+          from: "up",
+          to: "dn",
+          visible: true,
+          colors: mid.map((v) => (v === undefined ? null : "rgba(41, 98, 255, 0.06)")),
+        },
+      ],
+    };
+  });
+
+  registerOne("MACD", "sub", (closes) => {
+    const fast = ema(closes, 12);
+    const slow = ema(closes, 26);
+    const dif = fast.map((f, i) => f - (slow[i] ?? f));
+    const dea = ema(dif, 9);
+    const hist = dif.map((d, i) => (d - (dea[i] ?? d)) * 2);
+    return {
+      plots: [
+        {
+          kind: "columns",
+          id: "hist",
+          label: "BAR",
+          visible: true,
+          offset: 0,
+          baseline: 0,
+          size: ShapeSize.auto,
+          data: hist.map((v, i) => {
+            const prev = i > 0 ? (hist[i - 1] ?? 0) : 0;
+            const color =
+              v >= 0
+                ? v >= prev
+                  ? "#26A69A"
+                  : "rgba(38, 166, 154, 0.55)"
+                : v <= prev
+                  ? "#EF5350"
+                  : "rgba(239, 83, 80, 0.55)";
+            return { value: v, color };
+          }),
+        },
+        {
+          kind: "line",
+          id: "dif",
+          label: "DIF",
+          visible: true,
+          offset: 0,
+          size: ShapeSize.auto,
+          dash: [],
+          data: dif.map((v) => ({ value: v, color: "#42A5F5" })),
+        },
+        {
+          kind: "line",
+          id: "dea",
+          label: "DEA",
+          visible: true,
+          offset: 0,
+          size: ShapeSize.auto,
+          dash: [],
+          data: dea.map((v) => ({ value: v, color: "#FFB74D" })),
+        },
+      ],
+      fills: [],
+    };
+  });
+}
+
 export async function mountHeroChart(
   container: HTMLDivElement,
-  options: { marketId?: HeroMarketId; bars: readonly Bar[]; mode: "light" | "dark" },
+  options: {
+    marketId?: HeroMarketId;
+    bars: readonly Bar[];
+    mode: "light" | "dark";
+    preset?: "summary" | "workstation";
+  },
 ): Promise<HeroChart> {
   const doc = container.ownerDocument;
   const scroller = doc.createElement("div");
@@ -132,6 +350,7 @@ export async function mountHeroChart(
   const initialInstrument = resolvedByMarket.get(initialMarket.id)!;
 
   const definitions = createDefinitionRegistry();
+  registerHeroIndicators(definitions);
   const runtime = createMarketRuntime({ market: marketDataContext, definitions, clock: systemClock });
   const controller = await createChartController({
     container: scroller,
@@ -172,15 +391,27 @@ export async function mountHeroChart(
     throw error;
   });
 
-  // Add a clean Moving Average overlay on the Superchart main pane.
-  await controller
-    .loadIndicators(["MA"])
-    .then(() => controller.addIndicator("MA", { p1: 7, p2: 25 }))
-    .catch(() => null);
+  const isWorkstation = options.preset === "workstation";
+  const drawingSession = new DrawingInteractionController(controller);
+  drawingSession.setMagnetMode("off");
+  drawingSession.setContinuousDrawing(false);
+  controller.registerDrawingSession(drawingSession);
 
+  if (isWorkstation) {
+    await controller.loadIndicators(["BOLL", "MACD", "MA"]).catch(() => null);
+  } else {
+    // Add a clean Moving Average overlay on the Market Summary main pane.
+    await controller
+      .loadIndicators(["MA"])
+      .then(() => controller.addIndicator("MA", { p1: 7, p2: 25 }))
+      .catch(() => null);
+  }
+
+  let visibleBarsCap: number | null = isWorkstation ? 72 : null;
   const fit = () => {
     const { plotWidth } = controller.viewport.peek();
-    const count = Math.max(1, controller.data.peek().length);
+    const total = Math.max(1, controller.data.peek().length);
+    const count = visibleBarsCap ? Math.min(total, Math.max(16, visibleBarsCap)) : total;
     const levels = controller.getZoomLevelCount();
     const kWidth = Math.min(MAX_K_WIDTH, Math.max(MIN_K_WIDTH, plotWidth / (count * 1.45)));
     const level = 1 + Math.floor(((kWidth - MIN_K_WIDTH) / (MAX_K_WIDTH - MIN_K_WIDTH)) * (levels - 1));
@@ -260,8 +491,104 @@ export async function mountHeroChart(
       incremental: false,
     });
     if (seq !== switchSeq) return;
+    stageDrawingIds = [];
+    appliedStep = 0;
     controller.resetPanePriceAxis("main");
     fit();
+    notify();
+  }
+
+  let appliedStep = 0;
+  let appliedMainInd: "BOLL" | "MA" = "BOLL";
+  let stageDrawingIds: string[] = [];
+
+  function placeStageDrawings() {
+    for (const id of stageDrawingIds) {
+      try {
+        controller.removeDrawing(id);
+      } catch {}
+    }
+    stageDrawingIds = [];
+    const data = controller.data.peek();
+    if (data.length < 16) return;
+    const win = data.slice(-42);
+    let lowBar = win[0]!;
+    let highBar = win[0]!;
+    for (const b of win) {
+      if (b.low < lowBar.low) lowBar = b;
+      if (b.high > highBar.high) highBar = b;
+    }
+    const lastBar = win.at(-1)!;
+    const anchorStart = lowBar.timestamp === lastBar.timestamp ? win[0]! : lowBar;
+    const targetPrice = anchorStart.low + (highBar.high - anchorStart.low) * 0.58;
+    try {
+      const trend = controller.createDrawing({
+        kind: "trend-line",
+        paneId: "main",
+        anchors: [
+          { timestamp: anchorStart.timestamp, price: anchorStart.low },
+          { timestamp: lastBar.timestamp, price: targetPrice },
+        ],
+        style: { stroke: "#2962FF", strokeWidth: 2, strokeStyle: "solid" },
+      });
+      stageDrawingIds.push(trend.id);
+    } catch {}
+    try {
+      const level = controller.createDrawing({
+        kind: "horizontal-line",
+        paneId: "main",
+        anchors: [{ price: highBar.high }],
+        style: { stroke: "#7C4DFF", strokeWidth: 1.5, strokeStyle: "dashed" },
+      });
+      stageDrawingIds.push(level.id);
+    } catch {}
+  }
+
+  function applyStageStep(step: number, mainIndicator: "BOLL" | "MA" = appliedMainInd) {
+    const prevMain = appliedMainInd;
+    appliedMainInd = mainIndicator;
+    if (step === 0) {
+      controller.removeIndicatorsByDefinition("BOLL");
+      controller.removeIndicatorsByDefinition("MA");
+      controller.removeIndicatorsByDefinition("MACD");
+      for (const id of stageDrawingIds) {
+        try {
+          controller.removeDrawing(id);
+        } catch {}
+      }
+      stageDrawingIds = [];
+      appliedStep = 0;
+      notify();
+      return;
+    }
+    if (prevMain !== mainIndicator || appliedStep < 1) {
+      controller.removeIndicatorsByDefinition("BOLL");
+      controller.removeIndicatorsByDefinition("MA");
+      if (mainIndicator === "BOLL") {
+        controller.addIndicator("BOLL", {}, "main");
+      } else {
+        controller.addIndicator("MA", { p1: 7, p2: 25 }, "main");
+      }
+    }
+    if (step >= 2 && appliedStep < 2) {
+      controller.removeIndicatorsByDefinition("MACD");
+      controller.addIndicator("MACD");
+    } else if (step < 2 && appliedStep >= 2) {
+      controller.removeIndicatorsByDefinition("MACD");
+    }
+    if (step >= 3) {
+      if (appliedStep < 3 || stageDrawingIds.length === 0) {
+        placeStageDrawings();
+      }
+    } else if (stageDrawingIds.length > 0) {
+      for (const id of stageDrawingIds) {
+        try {
+          controller.removeDrawing(id);
+        } catch {}
+      }
+      stageDrawingIds = [];
+    }
+    appliedStep = step;
     notify();
   }
 
@@ -273,6 +600,28 @@ export async function mountHeroChart(
     setMarket,
     setMode(mode) {
       controller.setTheme(mode);
+    },
+    applyStageStep,
+    setDrawingTool(toolId) {
+      controller.setDrawingToolId(toolId);
+    },
+    getDrawingTool() {
+      return controller.getDrawingToolId();
+    },
+    clearDrawings() {
+      stageDrawingIds = [];
+      controller.clearDrawings();
+    },
+    undoDrawing() {
+      return controller.undoDrawing();
+    },
+    redoDrawing() {
+      return controller.redoDrawing();
+    },
+    fitVisibleBars(barsCount) {
+      visibleBarsCap = barsCount;
+      fit();
+      notify();
     },
     geometry,
     barAt(x) {

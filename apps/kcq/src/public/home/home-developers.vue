@@ -16,9 +16,11 @@ import CopyCommand from "../components/copy-command.vue";
 import KcqIcon from "../components/kcq-icon.vue";
 import { docsPath, LINKS } from "../links";
 import type { PublicLocale } from "../routes";
+import activity from "./community/activity.json";
 import { SNIPPETS as ALL_SNIPPETS } from "./developer-snippets";
 
 const SNIPPETS = ALL_SNIPPETS.filter((snippet) => snippet.id !== "agent");
+const YEARLY_COMMITS = activity.weeks.reduce((sum, [, count]) => sum + (count ?? 0), 0);
 
 const { t, tm, rt, locale } = useI18n();
 const active = ref(0);
@@ -71,7 +73,16 @@ const trustFacts = computed(() =>
       <div class="tv-portal-pair">
         <a class="tv-portal-card tv-card" :href="LINKS.github" rel="noopener">
           <div class="tv-portal-meta">
-            <strong class="tv-portal-title t-tv-gradient">GitHub</strong>
+            <div class="tv-portal-heading">
+              <strong class="tv-portal-title t-tv-gradient">GitHub</strong>
+              <span class="tv-portal-stat t-num" :aria-label="t('nav.stars', { stars: activity.stars, date: activity.fetchedAt.slice(0, 10) })">
+                <KcqIcon name="star" :size="12" />
+                <span>{{ activity.stars }}</span>
+              </span>
+              <span class="tv-portal-stat t-num">
+                {{ t("home.community.activity", { count: YEARLY_COMMITS }) }}
+              </span>
+            </div>
             <span class="tv-portal-sub">{{ t("home.developers.portalGithub", { license: facts.license }) }}</span>
           </div>
           <KcqIcon name="external" :size="18" class="tv-portal-ext" />
@@ -222,7 +233,7 @@ const trustFacts = computed(() =>
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
-  max-width: 44rem;
+  max-width: 56rem;
   width: 100%;
   margin-inline: auto;
 }
@@ -250,6 +261,27 @@ const trustFacts = computed(() =>
 .tv-portal-meta {
   display: grid;
   gap: 6px;
+  min-width: 0;
+}
+.tv-portal-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tv-portal-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--kcq-rule);
+  background: var(--kcq-control);
+  color: var(--kcq-ink-soft);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 .tv-portal-title {
   font-family: var(--kcq-font-display);
@@ -260,6 +292,7 @@ const trustFacts = computed(() =>
 .tv-portal-sub {
   font-size: 14px;
   color: var(--kcq-ink-soft);
+  text-wrap: pretty;
 }
 .tv-portal-ext {
   color: var(--kcq-ink-2);

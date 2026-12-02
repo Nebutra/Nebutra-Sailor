@@ -11,7 +11,6 @@ import facts from "virtual:kcq-facts";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { RouterLink, useRoute } from "vue-router";
-import activity from "../home/community/activity.json";
 import { docsPath } from "../links";
 import { APP_PATH, publicPath, type PublicLocale } from "../routes";
 import BrandMark from "./brand-mark.vue";
@@ -75,10 +74,6 @@ useIntersectionObserver(
   },
   { rootMargin: "-45% 0px -50% 0px" },
 );
-
-const starsLabel = computed(() =>
-  t("nav.stars", { stars: activity.stars, date: activity.fetchedAt.slice(0, 10) }),
-);
 </script>
 <template>
   <header class="site-header" :data-scrolled="props.scrolled || undefined">
@@ -131,16 +126,13 @@ const starsLabel = computed(() =>
           <KcqIcon name="search" :size="16" />
         </button>
         <a
-          class="button button-quiet site-github"
+          class="site-github-icon"
           :href="facts.upstream"
           rel="noopener"
-          :data-tooltip="starsLabel"
+          :aria-label="t('nav.github')"
+          :data-tooltip="t('nav.github')"
         >
-          {{ t("nav.github") }}
-          <span class="site-stars t-num" aria-hidden="true">
-            <KcqIcon name="star" :size="12" />{{ activity.stars }}
-          </span>
-          <span class="visually-hidden">{{ starsLabel }}</span>
+          <KcqIcon name="github" :size="18" />
         </a>
         <a class="button button-primary site-cta" :href="APP_PATH">
           {{ t("nav.app") }}
@@ -291,20 +283,25 @@ const starsLabel = computed(() =>
   gap: 8px;
   margin-left: auto;
 }
-.site-github,
 .site-cta {
   min-height: 36px;
   padding-inline: 12px;
   border-radius: 999px;
 }
-.site-github {
+.site-github-icon {
   position: relative;
   display: none;
-  gap: 8px;
-  padding-right: 5px;
-  border-color: var(--kcq-rule);
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: var(--kcq-ink-soft);
+  text-decoration: none;
+  transition:
+    color var(--klc-motion-dur-fast) var(--klc-motion-ease-out),
+    background-color var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
 }
-.site-github::after {
+.site-github-icon::after {
   content: attr(data-tooltip);
   position: absolute;
   top: calc(100% + 8px);
@@ -319,7 +316,6 @@ const starsLabel = computed(() =>
   color: var(--kcq-ink);
   font-size: 12px;
   line-height: 1.4;
-  font-variant-numeric: tabular-nums;
   opacity: 0;
   transform: scale(0.96);
   transform-origin: top right;
@@ -327,27 +323,20 @@ const starsLabel = computed(() =>
     opacity var(--klc-motion-dur-fast) var(--klc-motion-ease-out),
     transform var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
 }
-.site-github:focus-visible::after {
+.site-github-icon:focus-visible::after {
   opacity: 1;
   transform: scale(1);
 }
 @media (hover: hover) and (pointer: fine) {
-  .site-github:hover::after {
+  .site-github-icon:hover {
+    color: var(--kcq-ink);
+    background: var(--kcq-hover);
+    text-decoration: none;
+  }
+  .site-github-icon:hover::after {
     opacity: 1;
     transform: scale(1);
   }
-}
-.site-stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 24px;
-  padding-inline: 8px;
-  border-radius: 999px;
-  background: var(--kcq-control);
-  color: var(--kcq-ink-soft);
-  font-size: 12px;
-  line-height: 1;
 }
 @media (min-width: 480px) {
   .site-cta {
@@ -355,7 +344,7 @@ const starsLabel = computed(() =>
   }
 }
 @media (pointer: coarse) {
-  .site-github,
+  .site-github-icon,
   .site-cta,
   .site-home {
     min-height: var(--klc-density-comfortable);
@@ -368,8 +357,8 @@ const starsLabel = computed(() =>
   .tv-header-search-compact {
     display: none;
   }
-  .site-github {
-    display: inline-flex;
+  .site-github-icon {
+    display: inline-grid;
   }
 }
 @media (min-width: 1280px) {
@@ -391,6 +380,10 @@ const starsLabel = computed(() =>
   }
 }
 @media (max-width: 479px) {
+  .site-nav a {
+    padding-inline: 8px;
+    font-size: 13.5px;
+  }
   .site-cta .button-arrow {
     display: none;
   }
