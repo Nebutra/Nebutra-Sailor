@@ -22,18 +22,16 @@ describe("NEBUTRA_PACKAGE_VERSIONS registry", () => {
     const names = Object.keys(NEBUTRA_PACKAGE_VERSIONS);
     expect(names.length).toBeGreaterThan(10);
 
+    const packageIndex = indexWorkspacePackages();
+
     for (const name of names) {
       const range = NEBUTRA_PACKAGE_VERSIONS[name];
       expect(range, name).toMatch(/^\^\d+\.\d+\.\d+$/);
 
-      const pkgPath = findPackageJson(name);
-      expect(pkgPath, `manifest for ${name}`).not.toBeNull();
-      const manifest = JSON.parse(fs.readFileSync(pkgPath as string, "utf8")) as {
-        version: string;
-        private?: boolean;
-      };
-      expect(manifest.private, `${name} must not be private`).not.toBe(true);
-      expect(range).toBe(`^${manifest.version}`);
+      const manifest = packageIndex.get(name);
+      expect(manifest, `manifest for ${name}`).toBeDefined();
+      expect(manifest?.private, `${name} must not be private`).not.toBe(true);
+      expect(range).toBe(`^${manifest?.version}`);
     }
   });
 
@@ -69,7 +67,20 @@ describe("NEBUTRA_PACKAGE_VERSIONS registry", () => {
   });
 });
 
-function findPackageJson(packageName: string): string | null {
+const IGNORED_DIRS = new Set([
+  "node_modules",
+  "dist",
+  ".next",
+  "coverage",
+  ".turbo",
+  "src",
+  "tests",
+  "__tests__",
+  "templates",
+]);
+
+function indexWorkspacePackages(): Map<string, { version: string; private: boolean }> {
+  const index = new Map<string, { version: string; private: boolean }>();
   const packagesRoot = path.join(REPO_ROOT, "packages");
   const stack = [packagesRoot];
   while (stack.length > 0) {
@@ -81,12 +92,7 @@ function findPackageJson(packageName: string): string | null {
       continue;
     }
     for (const entry of entries) {
-      if (
-        entry.name === "node_modules" ||
-        entry.name === "dist" ||
-        entry.name === ".next" ||
-        entry.name === "coverage"
-      ) {
+      if (IGNORED_DIRS.has(entry.name)) {
         continue;
       }
       const full = path.join(dir, entry.name);
@@ -96,12 +102,21 @@ function findPackageJson(packageName: string): string | null {
       }
       if (entry.name !== "package.json") continue;
       try {
-        const manifest = JSON.parse(fs.readFileSync(full, "utf8")) as { name?: string };
-        if (manifest.name === packageName) return full;
+        const manifest = JSON.parse(fs.readFileSync(full, "utf8")) as {
+          name?: string;
+          version?: string;
+          private?: boolean;
+        };
+        if (manifest.name && manifest.version) {
+          index.set(manifest.name, {
+            version: manifest.version,
+            private: manifest.private === true,
+          });
+        }
       } catch {
         // ignore
       }
     }
   }
-  return null;
+  return index;
 }
