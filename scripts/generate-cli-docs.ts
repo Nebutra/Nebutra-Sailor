@@ -54,7 +54,7 @@ function parseArgs(): CliArgs {
 }
 
 function escapePipes(value: string): string {
-  return value.replace(/\|/g, "\\|");
+  return value.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 }
 
 function renderCommandSection(cmd: CommandMeta, parentPath = "", depth = 3): string {

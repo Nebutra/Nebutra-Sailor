@@ -22,6 +22,19 @@ async function getConfigDir() {
   return configDir;
 }
 
+const KNOWN_TIERS = ["FREE", "STARTER", "PRO", "TEAM", "BUSINESS", "ENTERPRISE"] as const;
+const KNOWN_TYPES = ["STANDARD", "SUBSCRIPTION", "PERPETUAL", "TRIAL", "INTERNAL"] as const;
+
+function canonicalizeLabel<const T extends readonly string[]>(
+  raw: string | undefined,
+  allowed: T,
+): T[number] | "CUSTOM" | "UNKNOWN" {
+  if (!raw) return "UNKNOWN";
+  const upper = raw.trim().toUpperCase();
+  const matched = allowed.find((item) => item === upper);
+  return matched ?? "CUSTOM";
+}
+
 /**
  * Validates the license key against the Nebutra API before writing it locally.
  * Returns tier info on success, throws on failure.
@@ -53,7 +66,10 @@ async function validateKeyRemotely(key: string): Promise<{ tier: string; type: s
     throw new Error("License key is not valid. Please check the key and try again.");
   }
 
-  return { tier: data.tier ?? "UNKNOWN", type: data.type ?? "UNKNOWN" };
+  return {
+    tier: canonicalizeLabel(data.tier, KNOWN_TIERS),
+    type: canonicalizeLabel(data.type, KNOWN_TYPES),
+  };
 }
 
 /**

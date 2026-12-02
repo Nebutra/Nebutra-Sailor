@@ -1,6 +1,5 @@
-import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,8 +18,7 @@ describe("CLI", () => {
   const tempDirs: string[] = [];
 
   async function makeTempDir(prefix: string): Promise<string> {
-    const dir = join(tmpdir(), `${prefix}-${randomBytes(6).toString("hex")}`);
-    await mkdir(dir, { recursive: true });
+    const dir = await mkdtemp(join(tmpdir(), `${prefix}-`));
     tempDirs.push(dir);
     return dir;
   }
@@ -181,11 +179,11 @@ describe("CLI", () => {
     const xdgDir = await makeTempDir("nebutra-license-xdg");
     const env = { ...process.env, XDG_CONFIG_HOME: xdgDir };
 
-    const jsonMissing = await runCli(["--format", "json", "license", "status"], env);
+    const jsonMissing = await runCliInDir(["--format", "json", "license", "status"], xdgDir, env);
     expect(jsonMissing.exitCode).toBe(3);
     expect(JSON.parse(jsonMissing.stdout)).toEqual({ active: false });
 
-    const quietMissing = await runCli(["--quiet", "license", "status"], env);
+    const quietMissing = await runCliInDir(["--quiet", "license", "status"], xdgDir, env);
     expect(quietMissing.exitCode).toBe(3);
     expect(quietMissing.stdout.trim()).toBe("");
   });

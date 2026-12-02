@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   encodePreset,
@@ -33,8 +33,17 @@ export function readPresetOption(input: string | undefined): Preset | null {
     return readPresetInput(value);
   }
   if (!value.startsWith("{") && !/^https?:\/\//.test(value)) {
-    if (existsSync(value) && statSync(value).isFile()) {
-      return readPresetInput(readFileSync(value, "utf8"));
+    try {
+      const fileContent = readFileSync(value, "utf8");
+      return readPresetInput(fileContent);
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      if (code && code !== "ENOENT" && code !== "EISDIR" && code !== "ENOTDIR") {
+        throw err;
+      }
+      if (err instanceof PresetCodeError) {
+        throw err;
+      }
     }
     if (value.endsWith(".json")) {
       throw new PresetCodeError(`Preset file not found: ${value}`);

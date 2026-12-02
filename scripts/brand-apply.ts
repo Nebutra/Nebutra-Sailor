@@ -881,11 +881,6 @@ export function updateComplianceDocs(config: BrandConfig, rootDir = ROOT): void 
   logStep("Updating compliance policy documents");
 
   const localeAppDir = path.join(rootDir, "apps", "web", "src", "app", "[locale]");
-  if (!fs.existsSync(localeAppDir)) {
-    logSkip("No scaffold compliance docs found");
-    return;
-  }
-
   const companyName = config.company.name || config.brand.name;
   const contactEmail = config.company.email;
   const defaultAddress = "Registered business address on file (see company registration)";
@@ -894,11 +889,18 @@ export function updateComplianceDocs(config: BrandConfig, rootDir = ROOT): void 
     process.env.NEXT_PUBLIC_AIGC_FILING_NUMBER?.trim() ||
     "Pending CAC filing / 待完成网信办算法备案";
 
+  let foundAny = false;
   for (const rel of COMPLIANCE_DOC_FILES) {
     const filePath = path.join(localeAppDir, rel);
-    if (!fs.existsSync(filePath)) continue;
-
-    const original = fs.readFileSync(filePath, "utf-8");
+    let original: string;
+    try {
+      original = fs.readFileSync(filePath, "utf-8");
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      if (code === "ENOENT" || code === "ENOTDIR") continue;
+      throw err;
+    }
+    foundAny = true;
     let next = original;
 
     const prevCompany = readFrontmatterString(next, "companyName");
@@ -928,6 +930,9 @@ export function updateComplianceDocs(config: BrandConfig, rootDir = ROOT): void 
       fs.writeFileSync(filePath, next, "utf-8");
       logSuccess(`Updated compliance doc ${rel}`);
     }
+  }
+  if (!foundAny) {
+    logSkip("No scaffold compliance docs found");
   }
 }
 
