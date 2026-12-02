@@ -64,4 +64,39 @@ describe("applyComplianceTemplates", () => {
     expect(envExample).toContain("NEXT_PUBLIC_ICP_NUMBER=");
     expect(envExample).not.toContain("NEXT_PUBLIC_ICP_BEIAN=");
   });
+
+  it("interpolates all policy placeholders from projectName and leaves zero raw mustache tokens", async () => {
+    targetDir = fs.mkdtempSync(path.join(os.tmpdir(), "create-sailor-compliance-vars-"));
+    fs.mkdirSync(path.join(targetDir, "apps", "web"), { recursive: true });
+
+    await applyComplianceTemplates(targetDir, "hybrid", { projectName: "acme-rocket" });
+
+    const localeDir = path.join(targetDir, "apps", "web", "src", "app", "[locale]");
+    const pages = [
+      "privacy/page.mdx",
+      "terms/page.mdx",
+      "aigc-disclosure/page.mdx",
+      "cross-border-data/page.mdx",
+      "pii-collection/page.mdx",
+    ];
+
+    for (const rel of pages) {
+      const content = fs.readFileSync(path.join(localeDir, rel), "utf8");
+      expect(content, `${rel} must not contain raw {{...}} tokens`).not.toMatch(
+        /\{\{[A-Z0-9_]+\}\}/,
+      );
+    }
+
+    const privacy = fs.readFileSync(path.join(localeDir, "privacy/page.mdx"), "utf8");
+    expect(privacy).toContain("Acme Rocket");
+    expect(privacy).toContain("hello@acme-rocket.com");
+
+    const terms = fs.readFileSync(path.join(localeDir, "terms/page.mdx"), "utf8");
+    expect(terms).toContain("Acme Rocket");
+    expect(terms).toContain("jurisdiction of incorporation");
+
+    const aigc = fs.readFileSync(path.join(localeDir, "aigc-disclosure/page.mdx"), "utf8");
+    expect(aigc).toContain("Pending CAC filing");
+    expect(aigc).toContain("hello@acme-rocket.com");
+  });
 });

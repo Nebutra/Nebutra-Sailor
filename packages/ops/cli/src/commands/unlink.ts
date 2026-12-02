@@ -9,16 +9,28 @@ interface UnlinkOptions {
   format?: string;
 }
 
-function findProjectRoot(start: string): string | null {
+export function findProjectRoot(start: string): string | null {
+  const ancestors: string[] = [];
   let current = start;
   const { root } = parse(current);
   while (true) {
-    if (existsSync(join(current, "package.json"))) return current;
-    if (current === root) return null;
+    ancestors.push(current);
+    if (current === root) break;
     const parent = dirname(current);
-    if (parent === current) return null;
+    if (parent === current) break;
     current = parent;
   }
+
+  for (const dir of ancestors) {
+    if (existsSync(join(dir, "nebutra.config.json"))) return dir;
+  }
+  for (const dir of ancestors) {
+    if (existsSync(join(dir, "pnpm-workspace.yaml"))) return dir;
+  }
+  for (const dir of ancestors) {
+    if (existsSync(join(dir, "package.json"))) return dir;
+  }
+  return null;
 }
 
 async function handleUnlink(options: UnlinkOptions) {
@@ -63,9 +75,12 @@ async function handleUnlink(options: UnlinkOptions) {
     return;
   }
 
-  let config: Record<string, any> = {};
+  let config: Record<string, unknown> = {};
   try {
-    config = JSON.parse(readFileSync(configPath, "utf-8"));
+    const parsed: unknown = JSON.parse(readFileSync(configPath, "utf-8"));
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      config = parsed as Record<string, unknown>;
+    }
   } catch {
     config = {};
   }

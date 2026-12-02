@@ -187,9 +187,9 @@ export const FLEET: readonly FleetServiceDefinition[] = [
     pm2Name: "design",
     port: 3109,
     runtime: "fly",
-    deployService: "design-docs",
+    deployService: "design",
     health: DEFAULT_HEALTH_PATH,
-    note: "Replaced design-docs at the design hostname. Deploy service id is still design-docs.",
+    note: "Design system workbench at the design hostname.",
   },
   {
     id: "@nebutra/studio",

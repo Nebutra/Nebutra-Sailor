@@ -23,7 +23,8 @@ pnpm --filter apps/web dev
 | `pnpm dev:web` | Just the product app (`@nebutra/web`) |
 | `pnpm dev:landing` | Just the marketing site |
 | `pnpm dev:api` | Just the gateway, standalone |
-| `pnpm dev:auth` | Just the Better Auth login center |
+| `pnpm dev:auth` | Just the Better Auth login center (`@nebutra/auth-center`) |
+| `pnpm dev:design` | Design system workbench (`@nebutra/design` + `@nebutra/ui`) |
 | `pnpm dev:storybook` / `pnpm dev:docs` | Component playground / this docs site |
 
 <Note>
@@ -87,18 +88,21 @@ pnpm --filter apps/web dev
 | `pnpm brand:init` | Initialize brand configuration |
 | `pnpm brand:apply` | Apply brand changes to all packages |
 | `pnpm brand:palette` | Interactive palette generator |
+| `pnpm brand:verify-tokens` | Verify brand token consistency across packages |
 
 ```bash
 # Generate a custom color palette
-node scripts/generate-palette.mjs --primary=#7C3AED --secondary=#F59E0B
+node scripts/generate-palette.mjs --primary=#0033FE --secondary=#0BF1C3
 ```
 
-## API & Types
+## API, CLI & Template Verification
 
 | Script | Description |
 |--------|-------------|
 | `pnpm generate:api-types` | Regenerate TypeScript types from OpenAPI spec |
-| `pnpm docs:cli` | Auto-generate CLI reference documentation |
+| `pnpm docs:cli` | Auto-generate `packages/ops/cli/CLI_REFERENCE.md` from CLI metadata (`--check` to verify) |
+| `pnpm package-versions:check` | Verify `@nebutra/preset` version map matches workspace `package.json` versions (`package-versions:sync` to update) |
+| `pnpm template:build` / `pnpm template:check` | Build and verify the `create-sailor` template snapshot |
 
 ## Preset & Configuration
 

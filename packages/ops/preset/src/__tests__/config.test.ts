@@ -15,8 +15,8 @@ describe("NebutraConfigSchema", () => {
     expect(result.locales).toEqual(["en"]);
     expect(result.defaultLocale).toBe("en");
     expect(result.deployTargets.web).toBe("fly");
+    expect(result.deployTargets.design).toBe("fly");
     expect(result.deployTargets.gateway).toBe("cloudflare-workers");
-    expect(result.deployTargets["python-ai"]).toBe("fly");
     // defaults = everything enabled
     expect(Object.values(result.apps).every(Boolean)).toBe(true);
     expect(Object.values(result.features).every(Boolean)).toBe(true);
@@ -26,7 +26,7 @@ describe("NebutraConfigSchema", () => {
     const result = NebutraConfigSchema.parse({
       apps: { web: true, blog: false },
       features: { billing: true, newsletter: false },
-      deployTargets: { gateway: "k8s", "python-ai": "aws" },
+      deployTargets: { gateway: "k8s", "sailor-docs": "cloudflare-workers" },
       theme: "vanta",
       locales: ["en", "zh"],
       defaultLocale: "zh",
@@ -36,7 +36,10 @@ describe("NebutraConfigSchema", () => {
     expect(result.defaultLocale).toBe("zh");
     expect(result.apps).toEqual({ web: true, blog: false });
     expect(result.features).toEqual({ billing: true, newsletter: false });
-    expect(result.deployTargets).toMatchObject({ gateway: "k8s", "python-ai": "aws" });
+    expect(result.deployTargets).toMatchObject({
+      gateway: "k8s",
+      "sailor-docs": "cloudflare-workers",
+    });
     expect(result.deployTargets.web).toBe("fly");
   });
 

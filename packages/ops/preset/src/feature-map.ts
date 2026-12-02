@@ -8,9 +8,18 @@ const APP_PACKAGE_MAP: Record<string, string> = {
   blog: "@nebutra/blog",
   admin: "@nebutra/admin",
   "api-gateway": "@nebutra/gateway",
+  gateway: "@nebutra/gateway",
+  auth: "@nebutra/auth-center",
+  idp: "@nebutra/idp",
+  design: "@nebutra/design",
   studio: "@nebutra/studio",
   storybook: "@nebutra/storybook",
   "sailor-docs": "@nebutra/sailor-docs",
+  router: "@nebutra/router",
+  forge: "@nebutra/forge",
+  kcq: "@nebutra/kcq",
+  "kcq-docs": "@nebutra/kcq-docs",
+  "mail-preview": "@nebutra/mail-preview",
 };
 
 export function getFeatureEnvVars(config: ResolvedConfig): Record<string, string> {

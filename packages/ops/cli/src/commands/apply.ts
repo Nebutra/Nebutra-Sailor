@@ -89,7 +89,7 @@ export function registerApplyCommand(program: Command): void {
     .option("--only <group>", "Change only one group of knobs: theme | fonts")
     .option("--no-build", "Write the preset without rebuilding the tokens")
     .option("--format <type>", "Output format: json or table")
-    .action(async (options: ApplyOptions) => {
+    .action(async (options: ApplyOptions, command: Command) => {
       const only = options.only as ApplyOnly | undefined;
       if (only && !(only in ONLY)) {
         logger.error(`--only takes "theme" or "fonts", not "${options.only}".`);
@@ -133,7 +133,8 @@ export function registerApplyCommand(program: Command): void {
         }
       }
 
-      if (options.format === "json") {
+      const format = options.format ?? (command?.optsWithGlobals?.()?.format as string | undefined);
+      if (format === "json") {
         console.log(JSON.stringify({ code: result.code, preset: result.preset }, null, 2));
         return;
       }

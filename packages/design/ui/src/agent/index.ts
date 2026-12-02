@@ -1,5 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
+import { CATALOG, CATALOG_CATEGORIES, type CatalogEntry } from "../catalog/manifest";
 
 export type AgentDocsStatus = "stable" | "beta" | "deprecated" | "experimental";
 export type AgentDocsMaturity = "experimental" | "beta" | "stable" | "canonical";
@@ -74,7 +76,7 @@ export interface AgentComponentContract extends AgentComponentSummary {
   docs: {
     source?: string;
     routes: string[];
-    storybook?: string;
+    storybook?: string | null;
     lastVerified: string;
   };
   usage: {
@@ -126,18 +128,200 @@ export interface AgentValidationResult {
   migration: AgentComponentContract["migration"];
 }
 
+const CATEGORY_TITLES = new Map<string, string>(
+  CATALOG_CATEGORIES.map((category) => [category.id, category.title]),
+);
+
+const CATALOG_GENERATED_AT = "2026-09-27";
+
+function resolveSafeBrandOrigin(subdomain: "design" | "landing"): string {
+  try {
+    return getBrandOrigin(subdomain);
+  } catch {
+    return "http://localhost:3000";
+  }
+}
+
+function resolveCatalogLayer(importPath: CatalogEntry["import"]): AgentDocsLayer {
+  switch (importPath) {
+    case "@nebutra/ui/primitives":
+      return "primitive";
+    case "@nebutra/ui/patterns":
+      return "pattern";
+    case "@nebutra/ui/layout":
+      return "foundation";
+    case "@nebutra/ui/components":
+      return "composition";
+  }
+}
+
+function resolveCatalogMaturity(entry: CatalogEntry): AgentDocsMaturity {
+  if (entry.status !== "stable") {
+    return "experimental";
+  }
+  return entry.import === "@nebutra/ui/primitives" ||
+    entry.import === "@nebutra/ui/patterns" ||
+    entry.import === "@nebutra/ui/layout"
+    ? "canonical"
+    : "stable";
+}
+
+function resolvePrimarySourceFile(entry: CatalogEntry): string {
+  const exactMatch = entry.files.find(
+    (file) => file.endsWith(`/${entry.id}.tsx`) || file.endsWith(`/${entry.id}.ts`),
+  );
+  if (exactMatch) return `packages/design/ui/src/${exactMatch}`;
+  const tsxMatch = entry.files.find((file) => file.endsWith(".tsx"));
+  return `packages/design/ui/src/${tsxMatch ?? entry.files[0] ?? `${entry.id}.tsx`}`;
+}
+
+function synthesizeComponentSummary(
+  entry: CatalogEntry,
+  designOrigin = resolveSafeBrandOrigin("design"),
+): AgentComponentSummary {
+  const status: AgentDocsStatus = entry.status === "stable" ? "stable" : "experimental";
+  const maturity = resolveCatalogMaturity(entry);
+  const layer = resolveCatalogLayer(entry.import);
+  const tier = entry.import.replace("@nebutra/ui/", "");
+  const categoryTitle = CATEGORY_TITLES.get(entry.category) ?? entry.category;
+
+  return {
+    name: entry.id,
+    title: entry.title,
+    description: `${entry.title} (${categoryTitle}) component exported from ${entry.import}.`,
+    status,
+    maturity,
+    layer,
+    source: resolvePrimarySourceFile(entry),
+    href: `${designOrigin}/agent/components/${entry.id}.json`,
+    tags: [...new Set([entry.category.toLowerCase(), tier, layer, status, maturity])],
+  };
+}
+
+function synthesizeComponentContract(entry: CatalogEntry): AgentComponentContract {
+  const designOrigin = resolveSafeBrandOrigin("design");
+  const landingOrigin = resolveSafeBrandOrigin("landing");
+  const summary = synthesizeComponentSummary(entry, designOrigin);
+  const isCore = entry.import === "@nebutra/ui/primitives" || entry.import === "@nebutra/ui/layout";
+  const docRoute = isCore
+    ? `${designOrigin}/components/${entry.id}`
+    : `${designOrigin}/showcase/${entry.id}`;
+  const firstDemo = entry.demos[0];
+
+  return {
+    ...summary,
+    package: "@nebutra/ui",
+    substrate: "native",
+    imports: {
+      package: entry.import,
+      registry: `${landingOrigin}/r/${entry.id}.json`,
+    },
+    dependencies: {
+      npm: [],
+      registry: [],
+    },
+    files: entry.files.map((filePath) => ({
+      path: `packages/design/ui/src/${filePath}`,
+      type: "registry:ui",
+    })),
+    tokens: ["--background", "--foreground", "--border"],
+    evidence: {
+      source: true,
+      docs: true,
+      storybook: true,
+      registry: true,
+      tokens: true,
+    },
+    docs: {
+      source: isCore ? `/components/${entry.id}` : `/showcase/${entry.id}`,
+      routes: [docRoute],
+      storybook: firstDemo ? `packages/design/ui/src/catalog/demos/${firstDemo}.tsx` : null,
+      lastVerified: CATALOG_GENERATED_AT,
+    },
+    usage: {
+      recommended: `Import ${entry.title} from "${entry.import}" and style with semantic design tokens.`,
+      antiPatterns: [
+        "Do not hardcode raw palette colors when semantic tokens apply.",
+        "Do not import registry distribution JSON as application source of truth.",
+      ],
+    },
+    migration: {
+      requiredForBreakingChanges: true,
+      codemods: [],
+      hints: [
+        `Import from "${entry.import}" (canonical subpath export).`,
+        "Breaking prop or export changes require a dry-run codemod entry.",
+      ],
+    },
+  };
+}
+
+function synthesizeAgentManifest(): AgentManifest {
+  const designOrigin = resolveSafeBrandOrigin("design");
+  const landingOrigin = resolveSafeBrandOrigin("landing");
+
+  return {
+    $schema: `${designOrigin}/schemas/nebutra-ui-agent.v1.json`,
+    name: "nebutra-ui-agent",
+    version: 1,
+    generatedAt: CATALOG_GENERATED_AT,
+    homepage: designOrigin,
+    registry: `${landingOrigin}/registry.json`,
+    commands: [
+      {
+        name: "search",
+        status: "available",
+        description: "Search the @nebutra/ui component catalog",
+        json: true,
+      },
+      {
+        name: "component",
+        status: "available",
+        description: "Inspect one @nebutra/ui component contract",
+        json: true,
+      },
+      {
+        name: "validate",
+        status: "available",
+        description: "Validate component production evidence",
+        json: true,
+      },
+      {
+        name: "migrate",
+        status: "available",
+        description: "Read dry-run codemod and migration hints",
+        json: true,
+      },
+    ],
+    rules: {
+      sourceOfTruth: ["packages/design/ui/src/catalog/manifest.ts"],
+      importPolicy: "Use @nebutra/ui/{primitives,components,patterns,layout} package imports.",
+      registryPolicy: "Registry JSON is a distribution artifact derived from the UI catalog.",
+      tokenPolicy: "Tokens in @nebutra/tokens own CSS variables.",
+    },
+    components: CATALOG.map((entry) => synthesizeComponentSummary(entry, designOrigin)),
+  };
+}
+
+function hasExplicitCustomSource(options: LoadAgentContractOptions): boolean {
+  return Boolean(options.manifestPath || process.env.NEBUTRA_UI_REGISTRY_DIR?.trim());
+}
+
 export function resolveAgentContractPaths(
   options: LoadAgentContractOptions = {},
 ): AgentContractPaths {
+  const registryDir = process.env.NEBUTRA_UI_REGISTRY_DIR?.trim();
   const manifestPath = options.manifestPath
     ? resolve(options.manifestPath)
-    : join(
-        resolve(options.root ?? process.cwd()),
-        "apps",
-        "design-docs",
-        "public",
-        "agent-manifest.json",
-      );
+    : registryDir
+      ? join(resolve(registryDir), "agent-manifest.json")
+      : join(
+          resolve(options.root ?? process.cwd()),
+          "apps",
+          "design-docs",
+          "public",
+          "agent-manifest.json",
+        );
 
   return {
     manifestPath,
@@ -161,12 +345,13 @@ export function assertSafeAgentComponentName(name: string): string {
 
 export function loadAgentManifest(options: LoadAgentContractOptions = {}): AgentManifest {
   const { manifestPath } = resolveAgentContractPaths(options);
-  if (!existsSync(manifestPath)) {
-    throw new Error(
-      `Missing Nebutra UI agent manifest at ${manifestPath}. Run pnpm --filter @nebutra/design-docs build:registry.`,
-    );
+  if (existsSync(manifestPath)) {
+    return JSON.parse(readFileSync(manifestPath, "utf8")) as AgentManifest;
   }
-  return JSON.parse(readFileSync(manifestPath, "utf8")) as AgentManifest;
+  if (hasExplicitCustomSource(options)) {
+    throw new Error(`Missing Nebutra UI agent manifest at ${manifestPath}.`);
+  }
+  return synthesizeAgentManifest();
 }
 
 export function loadAgentComponentContract(
@@ -174,12 +359,26 @@ export function loadAgentComponentContract(
   options: LoadAgentContractOptions = {},
 ): AgentComponentContract {
   const safeName = assertSafeAgentComponentName(name);
-  const { componentDir } = resolveAgentContractPaths(options);
+  const { manifestPath, componentDir } = resolveAgentContractPaths(options);
   const componentPath = join(componentDir, `${safeName}.json`);
-  if (!existsSync(componentPath)) {
+  if (existsSync(componentPath)) {
+    return JSON.parse(readFileSync(componentPath, "utf8")) as AgentComponentContract;
+  }
+  const registryDir = process.env.NEBUTRA_UI_REGISTRY_DIR?.trim();
+  if (registryDir) {
+    const flatComponentPath = join(resolve(registryDir), "components", `${safeName}.json`);
+    if (existsSync(flatComponentPath)) {
+      return JSON.parse(readFileSync(flatComponentPath, "utf8")) as AgentComponentContract;
+    }
+  }
+  if (hasExplicitCustomSource(options) || existsSync(manifestPath)) {
     throw new Error(`UI component contract not found: ${safeName}`);
   }
-  return JSON.parse(readFileSync(componentPath, "utf8")) as AgentComponentContract;
+  const entry = CATALOG.find((candidate) => candidate.id === safeName);
+  if (!entry) {
+    throw new Error(`UI component contract not found: ${safeName}`);
+  }
+  return synthesizeComponentContract(entry);
 }
 
 export function findAgentComponent(

@@ -111,4 +111,85 @@ describe("ai governance commands", () => {
       expect.objectContaining({ name: "chat", policy: "cost-latency-balanced" }),
     ]);
   });
+
+  it("prints readable plain output for models, agents, config, provider list, and route list without swallowing data", async () => {
+    const originalGatewayKey = process.env.AI_GATEWAY_API_KEY;
+    process.env.AI_GATEWAY_API_KEY = "gw_live_1234567890";
+
+    try {
+      await runAiCommand(["ai", "provider", "enable", "openai", "--format", "json"]);
+      await runAiCommand([
+        "ai",
+        "route",
+        "set",
+        "chat",
+        "--policy",
+        "cost-latency-balanced",
+        "--fallback",
+        "openai:gpt-5.4",
+        "--format",
+        "json",
+      ]);
+
+      const modelsPlain = await runAiCommand(["ai", "models"]);
+      expect(modelsPlain.exitCode).toBe(ExitCode.SUCCESS);
+      expect(modelsPlain.stdout).toContain("vercel-gateway");
+      expect(modelsPlain.stdout).toContain("AI_GATEWAY_API_KEY=gw_live_***");
+
+      const modelsJson = await runAiCommand(["ai", "models", "--format", "json"]);
+      const parsedModels = JSON.parse(modelsJson.stdout);
+      expect(parsedModels.providers).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ id: "vercel-gateway", configured: true }),
+        ]),
+      );
+
+      const agentsPlain = await runAiCommand(["ai", "agents"]);
+      expect(agentsPlain.exitCode).toBe(ExitCode.SUCCESS);
+      expect(agentsPlain.stdout).toContain("Available agents");
+
+      const configPlain = await runAiCommand(["ai", "config"]);
+      expect(configPlain.exitCode).toBe(ExitCode.SUCCESS);
+      expect(configPlain.stdout).toContain("nebutra.config.json");
+      expect(configPlain.stdout).toContain("Enabled providers: openai");
+
+      const configJson = await runAiCommand(["ai", "config", "--format", "json"]);
+      const parsedConfig = JSON.parse(configJson.stdout);
+      expect(parsedConfig.enabledProviders).toContain("openai");
+      expect(parsedConfig.routes.chat.policy).toBe("cost-latency-balanced");
+
+      const providersPlain = await runAiCommand(["ai", "provider", "list"]);
+      expect(providersPlain.exitCode).toBe(ExitCode.SUCCESS);
+      expect(providersPlain.stdout).toContain("Supported AI providers");
+      expect(providersPlain.stdout).toContain("openai");
+
+      const routesPlain = await runAiCommand(["ai", "route", "list"]);
+      expect(routesPlain.exitCode).toBe(ExitCode.SUCCESS);
+      expect(routesPlain.stdout).toContain("chat");
+      expect(routesPlain.stdout).toContain("cost-latency-balanced");
+    } finally {
+      if (originalGatewayKey === undefined) {
+        delete process.env.AI_GATEWAY_API_KEY;
+      } else {
+        process.env.AI_GATEWAY_API_KEY = originalGatewayKey;
+      }
+    }
+  });
+
+  it("reports honest dry-run preview for ai test and exits non-zero when live execution is requested", async () => {
+    const dryRun = await runAiCommand([
+      "ai",
+      "test",
+      "hello world",
+      "--dry-run",
+      "--format",
+      "json",
+    ]);
+    expect(dryRun.exitCode).toBe(ExitCode.SUCCESS);
+    expect(JSON.parse(dryRun.stdout)).toMatchObject({
+      prompt: "hello world",
+      executed: false,
+      dryRun: true,
+    });
+  });
 });

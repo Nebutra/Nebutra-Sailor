@@ -1,11 +1,11 @@
 import { promises as fs } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
 import pTimeout from "p-timeout";
 import pc from "picocolors";
+import { getConfigDir } from "./config-dir";
 import { logger } from "./logger";
 
-interface UpdateInfo {
+export interface UpdateInfo {
   currentVersion: string;
   latestVersion: string;
   isUpdate: boolean;
@@ -17,17 +17,23 @@ interface CacheEntry {
 }
 
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
-const CACHE_DIR = join(homedir(), ".nebutra");
-const CACHE_FILE = join(CACHE_DIR, "update-check.json");
 const NPM_REGISTRY_URL = "https://registry.npmjs.org/nebutra";
 const UPDATE_CHECK_TIMEOUT_MS = 5000;
+
+function getCacheDir(): string {
+  return getConfigDir();
+}
+
+function getCacheFile(): string {
+  return join(getCacheDir(), "update-check.json");
+}
 
 /**
  * Ensure the cache directory exists
  */
 async function ensureCacheDir(): Promise<void> {
   try {
-    await fs.mkdir(CACHE_DIR, { recursive: true });
+    await fs.mkdir(getCacheDir(), { recursive: true });
   } catch {
     // Silently ignore errors; we'll handle missing cache gracefully
   }
@@ -37,8 +43,9 @@ async function ensureCacheDir(): Promise<void> {
  * Read the cached update check result
  */
 async function readCache(): Promise<CacheEntry | null> {
+  const cacheFile = getCacheFile();
   try {
-    const content = await fs.readFile(CACHE_FILE, "utf-8");
+    const content = await fs.readFile(cacheFile, "utf-8");
     const entry = JSON.parse(content) as CacheEntry;
 
     // Check if cache is still valid
@@ -48,7 +55,7 @@ async function readCache(): Promise<CacheEntry | null> {
     }
 
     // Cache expired, remove it
-    await fs.unlink(CACHE_FILE).catch((error) => {
+    await fs.unlink(cacheFile).catch((error) => {
       logger.debug("Failed to remove expired update cache file", { error });
     });
     return null;
@@ -68,7 +75,7 @@ async function writeCache(latestVersion: string): Promise<void> {
       timestamp: Date.now(),
       latestVersion,
     };
-    await fs.writeFile(CACHE_FILE, JSON.stringify(entry, null, 2), "utf-8");
+    await fs.writeFile(getCacheFile(), JSON.stringify(entry, null, 2), "utf-8");
   } catch {
     // Silently ignore cache write errors; they don't affect functionality
   }
@@ -159,7 +166,6 @@ export async function checkForUpdate(currentVersion: string): Promise<UpdateInfo
     // Fetch from npm registry
     latestVersion = await fetchLatestVersion();
 
-    // Cache the result (even if null, to avoid hammering npm)
     if (latestVersion) {
       await writeCache(latestVersion);
     }
@@ -183,22 +189,27 @@ export async function checkForUpdate(currentVersion: string): Promise<UpdateInfo
 }
 
 /**
- * Print a styled update notification to stdout
+ * Print a styled update notification to stderr (never stdout, preserving JSON streams)
  */
 export function printUpdateNotification(info: UpdateInfo): void {
-  const width = 43;
+  const minInnerWidth = 41;
   const message = `Update available: ${info.currentVersion} → ${info.latestVersion}`;
   const command = "Run `npm i -g nebutra` to update";
+  const innerWidth = Math.max(minInnerWidth, message.length + 2, command.length + 2);
 
-  const padding = " ".repeat((width - message.length) / 2);
-  const commandPadding = " ".repeat((width - command.length) / 2);
+  const messageLeft = Math.max(0, Math.floor((innerWidth - message.length) / 2));
+  const messageRight = Math.max(0, innerWidth - message.length - messageLeft);
+  const commandLeft = Math.max(0, Math.floor((innerWidth - command.length) / 2));
+  const commandRight = Math.max(0, innerWidth - command.length - commandLeft);
 
   const _box = [
-    pc.cyan("╭" + "─".repeat(width - 2) + "╮"),
-    pc.cyan("│") + pc.yellow(padding + message + padding) + pc.cyan("│"),
-    pc.cyan("│") + pc.gray(commandPadding + command + commandPadding) + pc.cyan("│"),
-    pc.cyan("╰" + "─".repeat(width - 2) + "╯"),
+    pc.cyan(`╭${"─".repeat(Math.max(0, innerWidth))}╮`),
+    `${pc.cyan("│")}${pc.yellow(`${" ".repeat(messageLeft)}${message}${" ".repeat(messageRight)}`)}${pc.cyan("│")}`,
+    `${pc.cyan("│")}${pc.gray(`${" ".repeat(commandLeft)}${command}${" ".repeat(commandRight)}`)}${pc.cyan("│")}`,
+    pc.cyan(`╰${"─".repeat(Math.max(0, innerWidth))}╯`),
   ];
+
+  process.stderr.write(`${_box.join("\n")}\n`);
 }
 
 /**
@@ -206,7 +217,7 @@ export function printUpdateNotification(info: UpdateInfo): void {
  * Returns a function to call after the main command finishes
  * This allows the check to run in the background without slowing down the CLI
  */
-export async function maybeNotifyUpdate(currentVersion: string): Promise<() => void> {
+export async function maybeNotifyUpdate(currentVersion: string): Promise<() => Promise<void>> {
   let updateInfo: UpdateInfo | null = null;
 
   // Start the check in the background (don't await)
@@ -217,7 +228,7 @@ export async function maybeNotifyUpdate(currentVersion: string): Promise<() => v
   // Return a function that prints the notification if one was found
   return async () => {
     // Only display notifications in interactive TTY environments and not in CI
-    if (!process.stdout.isTTY || process.env.CI) {
+    if (!process.stdout.isTTY || !process.stderr.isTTY || process.env.CI) {
       return;
     }
 

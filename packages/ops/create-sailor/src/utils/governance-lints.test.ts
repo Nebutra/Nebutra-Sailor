@@ -1,8 +1,20 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
-import { applyGovernanceLints } from "./governance-lints";
+import {
+  applyGovernanceLints,
+  BRAND_LITERALS_BASELINE_ALLOWLIST,
+  BRAND_LITERALS_DEFAULTS,
+  filterBrandLiteralBaseline,
+  MICROCOPY_DEFAULTS,
+  RAW_INPUTS_DEFAULTS,
+  REPOSITORY_SEAM_DEFAULTS,
+} from "./governance-lints";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "../../../../..");
 
 // Wiring tests for applyGovernanceLints — proves the scaffold step:
 //   (a) always wires no-raw-inputs into the output's lint chain,
@@ -12,7 +24,9 @@ import { applyGovernanceLints } from "./governance-lints";
 //       shrink-only ratchet baselines for the current scaffold),
 //   (c2) microcopyRules section present with empty bannedPatterns + allowlist,
 //   (d) strips inherited monorepo path-hardcoded lint commands while preserving
-//       the biome head.
+//       the biome head,
+//   (e) filters @brand-exempt and comment-only files out of brandLiterals.allowlist,
+//   (f) has zero stale or deleted baseline entries against the live monorepo.
 
 function writePkg(dir: string, lint: string) {
   fs.writeFileSync(
@@ -68,10 +82,14 @@ describe("applyGovernanceLints (scaffold wiring)", () => {
     writePkg(dir, "biome check .");
     writeFile(
       dir,
-      "apps/web/src/app/[locale]/welcome/page.tsx",
+      "apps/web/src/app/api/admin/access-invites/route.ts",
       `export const title = "Nebutra";\n`,
     );
-    writeFile(dir, "apps/web/src/lib/api/client.ts", `export const title = "Product API";\n`);
+    writeFile(
+      dir,
+      "apps/web/src/components/api-keys/create-api-key-dialog.tsx",
+      `export const title = "Product API";\n`,
+    );
 
     await applyGovernanceLints(dir);
     const cfg = readGovernance(dir) as {
@@ -103,8 +121,10 @@ describe("applyGovernanceLints (scaffold wiring)", () => {
     const brandAllowlist = cfg.brandLiterals?.allowlist as string[];
     expect(Array.isArray(brandAllowlist)).toBe(true);
     expect(brandAllowlist.length).toBeGreaterThan(0);
-    expect(brandAllowlist).toContain("apps/web/src/app/[locale]/welcome/page.tsx");
-    expect(brandAllowlist).not.toContain("apps/web/src/lib/api/client.ts");
+    expect(brandAllowlist).toContain("apps/web/src/app/api/admin/access-invites/route.ts");
+    expect(brandAllowlist).not.toContain(
+      "apps/web/src/components/api-keys/create-api-key-dialog.tsx",
+    );
     for (const entry of brandAllowlist) {
       expect(entry).not.toMatch(/^\/|Nebutra-Sailor|node_modules/);
     }
@@ -126,11 +146,7 @@ describe("applyGovernanceLints (scaffold wiring)", () => {
   it("(c) always writes repositorySeam, brandLiterals and microcopyRules", async () => {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), "gov-wire-cfg-nodb-"));
     writePkg(dir, "biome check .");
-    writeFile(
-      dir,
-      "packages/integrations/email/src/templates/invitation.tsx",
-      `export const brand = "Nebutra";\n`,
-    );
+    writeFile(dir, "packages/integrations/email/src/index.ts", `export const brand = "Nebutra";\n`);
 
     await applyGovernanceLints(dir);
     const cfg = readGovernance(dir) as {
@@ -145,9 +161,7 @@ describe("applyGovernanceLints (scaffold wiring)", () => {
     // Brand-literals is always present.
     expect(cfg.brandLiterals).toBeDefined();
     expect((cfg.brandLiterals?.allowlist as string[]).length).toBeGreaterThan(0);
-    expect(cfg.brandLiterals?.allowlist).toContain(
-      "packages/integrations/email/src/templates/invitation.tsx",
-    );
+    expect(cfg.brandLiterals?.allowlist).toContain("packages/integrations/email/src/index.ts");
     // microcopyRules is always present — feature-independent.
     expect(cfg.microcopyRules).toBeDefined();
     expect((cfg.microcopyRules?.bannedPatterns as unknown[]).length).toBe(0);
@@ -181,5 +195,68 @@ describe("applyGovernanceLints (scaffold wiring)", () => {
     expect(readPkgLint(dir)).toBe(
       "biome check . && node scripts/governance/lint-no-raw-inputs.mjs && node scripts/governance/lint-repository-seam.mjs && node scripts/governance/lint-brand-literals.mjs && node scripts/governance/lint-microcopy.mjs",
     );
+  });
+
+  it("(e) filterBrandLiteralBaseline skips @brand-exempt and comment-only files", () => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), "gov-wire-filter-"));
+    const sampleDomain = ["nebutra", "com"].join(".");
+    // 1. Exempt via // @brand-exempt
+    writeFile(
+      dir,
+      "apps/idp/src/lib/oidc.ts",
+      `// @brand-exempt: protocol issuer\nexport const issuer = "https://${sampleDomain}";\n`,
+    );
+    // 2. Mentions Nebutra / domain only inside comments
+    writeFile(
+      dir,
+      "apps/mail-preview/src/app/layout.tsx",
+      `/**\n * Preview shell for Nebutra transactional emails (https://${sampleDomain}).\n */\n// Single-line Nebutra note\nexport const title = "Mail Preview";\n`,
+    );
+    // 3. Real code-line brand literal
+    writeFile(
+      dir,
+      "packages/integrations/email/src/index.ts",
+      `export const sender = "Nebutra <noreply@${sampleDomain}>";\n`,
+    );
+
+    const filtered = filterBrandLiteralBaseline(dir);
+    expect(filtered).not.toContain("apps/idp/src/lib/oidc.ts");
+    expect(filtered).not.toContain("apps/mail-preview/src/app/layout.tsx");
+    expect(filtered).toContain("packages/integrations/email/src/index.ts");
+  });
+
+  it("(f) live monorepo parity — zero deleted or stale entries across baselines", () => {
+    const rootGov = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, "governance.config.json"), "utf8"),
+    ) as {
+      brandLiterals: { allowlist: string[] };
+      microcopyRules: { excludePaths: string[] };
+    };
+
+    // No stale design-docs references in defaults
+    expect(RAW_INPUTS_DEFAULTS.whitelist).not.toContain("/design-docs/src/components/previews/");
+    expect(MICROCOPY_DEFAULTS.excludePaths).toEqual(rootGov.microcopyRules.excludePaths);
+    expect(BRAND_LITERALS_DEFAULTS.governedPaths).toContain("backends/gateway");
+
+    // Brand-literals baseline matches root governance.config.json and has 0 stale entries
+    expect([...BRAND_LITERALS_BASELINE_ALLOWLIST]).toEqual(rootGov.brandLiterals.allowlist);
+    for (const relPath of BRAND_LITERALS_BASELINE_ALLOWLIST) {
+      expect(fs.existsSync(path.join(REPO_ROOT, relPath)), `${relPath} must exist`).toBe(true);
+    }
+    expect(filterBrandLiteralBaseline(REPO_ROOT)).toEqual([...BRAND_LITERALS_BASELINE_ALLOWLIST]);
+
+    // Repository-seam baseline has 0 deleted or migrated entries
+    expect(REPOSITORY_SEAM_DEFAULTS.allowlist).not.toContain(
+      "backends/gateway/src/routes/webhooks/clerk.ts",
+    );
+    expect(REPOSITORY_SEAM_DEFAULTS.allowlist).not.toContain(
+      "packages/commerce/billing/src/credits/service.ts",
+    );
+    expect(REPOSITORY_SEAM_DEFAULTS.allowlist).not.toContain(
+      "packages/commerce/billing/src/usage/ledger.ts",
+    );
+    for (const relPath of REPOSITORY_SEAM_DEFAULTS.allowlist) {
+      expect(fs.existsSync(path.join(REPO_ROOT, relPath)), `${relPath} must exist`).toBe(true);
+    }
   });
 });

@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import { REPOSITORY_SEAM_DEFAULTS } from "../../utils/governance-lints";
 
 // Fixture test for the generalized, config-driven `lint-repository-seam` script
 // (gate: database) that create-sailor ships into scaffolded projects. Proves it:
@@ -209,5 +210,27 @@ export const handler = () => getTenantDb().subscription.update({ where: {}, data
 
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("backends/gateway/src/routes/billing/index.ts");
+  });
+
+  it("(e) REPOSITORY_SEAM_DEFAULTS passes lint-repository-seam with zero stale entries against live monorepo files", () => {
+    targetDir = fs.mkdtempSync(path.join(os.tmpdir(), "seam-lint-live-"));
+    for (const relPath of REPOSITORY_SEAM_DEFAULTS.allowlist) {
+      const srcPath = path.join(REPO_ROOT, relPath);
+      expect(fs.existsSync(srcPath), `${relPath} must exist in monorepo`).toBe(true);
+      writeFile(targetDir, relPath, fs.readFileSync(srcPath, "utf8"));
+    }
+    writeFile(
+      targetDir,
+      "governance.config.json",
+      JSON.stringify({ repositorySeam: REPOSITORY_SEAM_DEFAULTS }, null, 2),
+    );
+
+    const result = runLint(targetDir);
+
+    expect(result.stderr).toBe("");
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain(
+      `${REPOSITORY_SEAM_DEFAULTS.allowlist.length} known core-domain bypass(es), 0 new`,
+    );
   });
 });

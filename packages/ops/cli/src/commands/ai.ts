@@ -138,7 +138,12 @@ const PROVIDER_ENV_OVERRIDES: Record<string, string[]> = {
 /**
  * Format output based on requested format (json or human-readable)
  */
-function formatOutput(result: DelegateResult | JsonObject, format?: string, label?: string) {
+function formatOutput(
+  result: DelegateResult | JsonObject,
+  format?: string,
+  label?: string,
+  plainLines?: string[],
+) {
   if (format === "json") {
     const output = {
       command: label || "ai",
@@ -148,6 +153,8 @@ function formatOutput(result: DelegateResult | JsonObject, format?: string, labe
       ...result,
     };
     console.log(JSON.stringify(output, null, 2));
+  } else if (plainLines && plainLines.length > 0) {
+    console.log(plainLines.join("\n"));
   } else {
     if (result && typeof result === "object" && "stdout" in result && result.stdout) {
       console.log(result.stdout);
@@ -329,7 +336,8 @@ function maskApiKey(key: string | undefined): string {
  * List known AI providers and check which have API keys configured
  */
 async function handleAiModels(options: AiCommandOptions) {
-  if (options.format !== "json") {
+  const isJson = options.format === "json";
+  if (!isJson) {
     logger.info("Checking configured AI models and providers...");
   }
 
@@ -349,33 +357,48 @@ async function handleAiModels(options: AiCommandOptions) {
       keyVars: ["OPENROUTER_API_KEY"],
       configured: false,
     },
-    vercel: {
-      name: "Vercel AI SDK",
-      keyVars: ["VERCEL_AI_API_KEY"],
+    "vercel-gateway": {
+      name: "Vercel AI Gateway",
+      keyVars: ["AI_GATEWAY_API_KEY"],
       configured: false,
     },
   };
 
-  // Check which providers are configured
-  for (const provider of Object.values(providers)) {
-    provider.configured = provider.keyVars.some((envVar) => process.env[envVar]);
+  const nebutraConfig = readNebutraConfig();
+  const governance = summarizeAiConfig(nebutraConfig);
+  const catalog = getProviderCatalog();
+  for (const enabledId of governance.enabledProviders) {
+    if (!providers[enabledId] && catalog[enabledId]) {
+      providers[enabledId] = {
+        name: catalog[enabledId].name,
+        keyVars: catalog[enabledId].envVars,
+        configured: false,
+      };
+    }
   }
 
-  const output = {
-    providers: Object.entries(providers).map(([id, provider]) => ({
-      id,
-      name: provider.name,
-      configured: provider.configured,
-      keys: provider.keyVars.map((key) => ({
-        name: key,
-        value: maskApiKey(process.env[key]),
-      })),
+  // Check which providers are configured
+  for (const provider of Object.values(providers)) {
+    provider.configured = provider.keyVars.some((envVar) => Boolean(process.env[envVar]));
+  }
+
+  const providerEntries = Object.entries(providers).map(([id, provider]) => ({
+    id,
+    name: provider.name,
+    configured: provider.configured,
+    keys: provider.keyVars.map((key) => ({
+      name: key,
+      value: maskApiKey(process.env[key]),
     })),
-    configuredCount: Object.values(providers).filter((p) => p.configured).length,
-    totalProviders: Object.keys(providers).length,
+  }));
+
+  const output = {
+    providers: providerEntries,
+    configuredCount: providerEntries.filter((p) => p.configured).length,
+    totalProviders: providerEntries.length,
   };
 
-  if (!options.dryRun) {
+  if (!options.dryRun && !isJson) {
     if (output.configuredCount === 0) {
       logger.warn("No AI providers configured. Set API keys to enable AI features.");
     } else {
@@ -383,7 +406,16 @@ async function handleAiModels(options: AiCommandOptions) {
     }
   }
 
-  formatOutput(output, options.format, "ai:models");
+  const plainLines = [
+    `AI providers (${output.configuredCount}/${output.totalProviders} configured)`,
+    ...providerEntries.map((provider) => {
+      const statusLabel = (provider.configured ? "configured" : "missing key").padEnd(12);
+      const keysSummary = provider.keys.map((k) => `${k.name}=${k.value}`).join(", ");
+      return `  ${provider.id.padEnd(18)} ${statusLabel} ${keysSummary}`;
+    }),
+  ];
+
+  formatOutput(output, options.format, "ai:models", plainLines);
 }
 
 /**
@@ -391,7 +423,8 @@ async function handleAiModels(options: AiCommandOptions) {
  * Scan for available agents in backends/gateway
  */
 async function handleAiAgents(options: AiCommandOptions) {
-  if (options.format !== "json") {
+  const isJson = options.format === "json";
+  if (!isJson) {
     logger.info("Scanning for available agents...");
   }
 
@@ -429,7 +462,7 @@ async function handleAiAgents(options: AiCommandOptions) {
       count: agents.length,
     };
 
-    if (!options.dryRun) {
+    if (!options.dryRun && !isJson) {
       if (output.count === 0) {
         logger.info("No agents configured. Create agents in backends/gateway/src/routes/agents/");
       } else {
@@ -437,7 +470,18 @@ async function handleAiAgents(options: AiCommandOptions) {
       }
     }
 
-    formatOutput(output, options.format, "ai:agents");
+    const plainLines =
+      agents.length > 0
+        ? [
+            `Available agents (${agents.length})`,
+            ...agents.map((agent) => `  ${agent.name.padEnd(20)} ${agent.path}`),
+          ]
+        : [
+            "Available agents (0)",
+            "  No agents found (create route handlers in backends/gateway/src/routes/agents/).",
+          ];
+
+    formatOutput(output, options.format, "ai:agents", plainLines);
   } catch (error) {
     logger.error(
       `Failed to scan agents: ${error instanceof Error ? error.message : String(error)}`,
@@ -448,7 +492,7 @@ async function handleAiAgents(options: AiCommandOptions) {
 
 /**
  * Handle 'nebutra ai test <prompt>' command
- * Send a test prompt to the default AI model
+ * Report honest CLI status or dry-run preview without faking model execution
  */
 async function handleAiTest(prompt: string, options: AiCommandOptions) {
   if (!prompt || prompt.trim().length === 0) {
@@ -456,74 +500,116 @@ async function handleAiTest(prompt: string, options: AiCommandOptions) {
     process.exit(ExitCode.INVALID_ARGS);
   }
 
-  if (options.format !== "json") {
-    logger.info("Testing AI prompt against default model...");
-    logger.info("Note: Ensure API gateway is running on http://localhost:3001");
-  }
+  const isJson = options.format === "json";
+  const nebutraConfig = readNebutraConfig();
+  const governance = summarizeAiConfig(nebutraConfig);
+  const catalog = getProviderCatalog();
+
+  const candidateIds = [
+    ...new Set([
+      "openai",
+      "anthropic",
+      "openrouter",
+      "vercel-gateway",
+      ...governance.enabledProviders,
+    ]),
+  ];
+  const configuredProviders = candidateIds.filter((id) =>
+    (catalog[id]?.envVars ?? []).some((envVar) => Boolean(process.env[envVar])),
+  );
+
+  const message = options.dryRun
+    ? "Dry-run preview: CLI does not execute live model completions directly."
+    : "Direct CLI prompt execution is not available. Configure provider keys in .env.local and test against your app or gateway route.";
 
   const output = {
     prompt,
-    note: "To execute this test, the API gateway must be running locally. Run: pnpm --filter @nebutra/gateway dev",
-    endpoint: "http://localhost:3001/api/ai/test",
-    method: "POST",
-    payload: {
-      prompt: prompt.substring(0, 100),
-    },
+    executed: false,
+    dryRun: Boolean(options.dryRun),
+    configuredProviders,
+    enabledProviders: governance.enabledProviders,
+    routes: Object.keys(governance.routes),
+    message,
   };
 
-  if (!options.dryRun) {
-    logger.warn(
-      "AI test execution requires a running API gateway. Start it with: pnpm --filter @nebutra/gateway dev",
-    );
+  if (!isJson && !options.dryRun) {
+    logger.warn(message);
   }
 
-  formatOutput(output, options.format, "ai:test");
+  const plainLines = [
+    `AI prompt test (${options.dryRun ? "dry-run" : "not executed"})`,
+    `  Prompt: ${prompt.substring(0, 100)}`,
+    `  Configured key providers: ${configuredProviders.length > 0 ? configuredProviders.join(", ") : "none"}`,
+    `  Enabled in ${CONFIG_FILE}: ${governance.enabledProviders.length > 0 ? governance.enabledProviders.join(", ") : "none"}`,
+    `  Status: ${message}`,
+  ];
+
+  formatOutput(output, options.format, "ai:test", plainLines);
+
+  if (!options.dryRun) {
+    process.exit(ExitCode.INCOMPATIBLE);
+  }
 }
 
 /**
  * Handle 'nebutra ai config' command
- * Show current AI configuration
+ * Show current AI configuration from nebutra.config.json and environment
  */
 async function handleAiConfig(options: AiCommandOptions) {
-  if (options.format !== "json") {
+  const isJson = options.format === "json";
+  if (!isJson) {
     logger.info("Checking AI configuration...");
   }
 
-  const config: JsonObject = {
-    providers: {
-      openai: {
-        key: maskApiKey(process.env.OPENAI_API_KEY),
-        configured: !!process.env.OPENAI_API_KEY,
-      },
-      anthropic: {
-        key: maskApiKey(process.env.ANTHROPIC_API_KEY),
-        configured: !!process.env.ANTHROPIC_API_KEY,
-      },
-      openrouter: {
-        key: maskApiKey(process.env.OPENROUTER_API_KEY),
-        configured: !!process.env.OPENROUTER_API_KEY,
-      },
+  const configPath = getConfigPath();
+  const configExists = existsSync(configPath);
+  const nebutraConfig = readNebutraConfig();
+  const governance = summarizeAiConfig(nebutraConfig);
+
+  const providers: Record<string, { key: string; configured: boolean }> = {
+    openai: {
+      key: maskApiKey(process.env.OPENAI_API_KEY),
+      configured: Boolean(process.env.OPENAI_API_KEY),
     },
+    anthropic: {
+      key: maskApiKey(process.env.ANTHROPIC_API_KEY),
+      configured: Boolean(process.env.ANTHROPIC_API_KEY),
+    },
+    openrouter: {
+      key: maskApiKey(process.env.OPENROUTER_API_KEY),
+      configured: Boolean(process.env.OPENROUTER_API_KEY),
+    },
+    "vercel-gateway": {
+      key: maskApiKey(process.env.AI_GATEWAY_API_KEY),
+      configured: Boolean(process.env.AI_GATEWAY_API_KEY),
+    },
+  };
+
+  const catalog = getProviderCatalog();
+  for (const enabledId of governance.enabledProviders) {
+    if (!providers[enabledId] && catalog[enabledId]) {
+      const primaryVar = catalog[enabledId].envVars[0];
+      providers[enabledId] = {
+        key: maskApiKey(primaryVar ? process.env[primaryVar] : undefined),
+        configured: catalog[enabledId].envVars.some((envVar) => Boolean(process.env[envVar])),
+      };
+    }
+  }
+
+  const config: JsonObject = {
+    configPath,
+    configExists,
+    ...(typeof nebutraConfig.stack === "string" ? { stack: nebutraConfig.stack } : {}),
+    ...(typeof nebutraConfig.preset === "string" ? { preset: nebutraConfig.preset } : {}),
+    gateway: governance.gateway,
+    enabledProviders: governance.enabledProviders,
+    routes: governance.routes,
+    providers,
     environment: {
       NODE_ENV: process.env.NODE_ENV || "development",
       NEBUTRA_LOG_LEVEL: process.env.NEBUTRA_LOG_LEVEL || "info",
     },
   };
-
-  // Try to read nebutra.config.ts for preset info
-  try {
-    const configPath = resolve(process.cwd(), "nebutra.config.ts");
-    const fs = await import("node:fs");
-    if (fs.existsSync(configPath)) {
-      const content = fs.readFileSync(configPath, "utf-8");
-      const presetMatch = content.match(/preset:\s*["']([^"']+)["']/);
-      if (presetMatch) {
-        config.preset = presetMatch[1];
-      }
-    }
-  } catch {
-    // Ignore config read errors
-  }
 
   const configuredProviders = Object.entries(
     config.providers as Record<string, LegacyProviderConfig>,
@@ -531,15 +617,29 @@ async function handleAiConfig(options: AiCommandOptions) {
     .filter(([, provider]) => provider.configured)
     .map(([name]) => name);
 
-  if (!options.dryRun) {
-    if (configuredProviders.length === 0) {
-      logger.warn("No AI providers configured. Set environment variables to enable AI features.");
+  if (!options.dryRun && !isJson) {
+    if (configuredProviders.length === 0 && governance.enabledProviders.length === 0) {
+      logger.warn(
+        "No AI providers configured. Set environment variables or run `nebutra ai provider enable <id>`.",
+      );
     } else {
-      logger.success(`Configuration loaded: ${configuredProviders.join(", ")}`);
+      const summaryItems = [...new Set([...governance.enabledProviders, ...configuredProviders])];
+      logger.success(`Configuration loaded: ${summaryItems.join(", ")}`);
     }
   }
 
-  formatOutput(config, options.format, "ai:config");
+  const routeNames = Object.keys(governance.routes);
+  const plainLines = [
+    `AI configuration (${configExists ? CONFIG_FILE : `${CONFIG_FILE} not found`})`,
+    `  Config path: ${configPath}`,
+    `  Gateway: ${governance.gateway?.enabled ? `enabled (${governance.gateway.mode})` : "not initialized"}`,
+    `  Enabled providers: ${governance.enabledProviders.length > 0 ? governance.enabledProviders.join(", ") : "none"}`,
+    `  Configured env keys: ${configuredProviders.length > 0 ? configuredProviders.join(", ") : "none"}`,
+    `  Routes (${routeNames.length}): ${routeNames.length > 0 ? routeNames.join(", ") : "none"}`,
+    `  Environment: NODE_ENV=${process.env.NODE_ENV || "development"}, NEBUTRA_LOG_LEVEL=${process.env.NEBUTRA_LOG_LEVEL || "info"}`,
+  ];
+
+  formatOutput(config, options.format, "ai:config", plainLines);
 }
 
 async function handleProviderList(options: AiCommandOptions) {
@@ -576,7 +676,17 @@ async function handleProviderList(options: AiCommandOptions) {
     }
   }
 
-  formatOutput(output, options.format, "ai:provider:list");
+  const plainLines = [
+    `Supported AI providers (${output.enabledCount}/${output.totalProviders} enabled)`,
+    ...providers.map((provider) => {
+      const enabledTag = (provider.enabled ? "enabled" : "disabled").padEnd(9);
+      const keyTag = (provider.configured ? "key-set" : "no-key").padEnd(8);
+      const vars = provider.envVars.map((e) => e.name).join(", ");
+      return `  ${provider.id.padEnd(18)} ${enabledTag} ${keyTag} ${vars}`;
+    }),
+  ];
+
+  formatOutput(output, options.format, "ai:provider:list", plainLines);
 }
 
 async function handleProviderEnable(providers: string[], options: ProviderCommandOptions) {
@@ -700,7 +810,12 @@ async function handleGatewayStatus(options: AiCommandOptions) {
     }
   }
 
-  formatOutput(output, options.format, "ai:gateway:status");
+  const plainLines = [
+    `AI gateway: ${output.initialized ? `enabled (${ai.gateway?.mode ?? "local"})` : "not initialized"}`,
+    `  Config path: ${output.configPath}`,
+  ];
+
+  formatOutput(output, options.format, "ai:gateway:status", plainLines);
 }
 
 async function handleRouteSet(name: string, options: RouteSetOptions) {
@@ -765,7 +880,18 @@ async function handleRouteList(options: AiCommandOptions) {
     }
   }
 
-  formatOutput(output, options.format, "ai:route:list");
+  const plainLines =
+    routes.length > 0
+      ? [
+          `Configured AI routes (${routes.length})`,
+          ...routes.map(
+            (route) =>
+              `  ${route.name.padEnd(18)} policy=${route.policy}  fallback=${route.fallback.join(", ")}`,
+          ),
+        ]
+      : ["Configured AI routes (0)", "  No AI routes configured."];
+
+  formatOutput(output, options.format, "ai:route:list", plainLines);
 }
 
 /**

@@ -3,7 +3,7 @@ title: nebutra CLI
 description: 统一的 Nebutra 命令行工具——在已脚手架的 Sailor 项目里查看状态、跑 dev、管数据库、做代码生成。
 ---
 
-`nebutra` CLI 是在 [`create-sailor`](/docs/cli/create-sailor) 脚手架出来的项目里日常使用的工具。根据 Sailor Convergence ADR（2026-09-24），公开发布的这个包现在只服务模板购买者——运营方工具(`admin`、`community`、`growth`、`stats`)以及尚未完工的 `ecosystem` 已被移除,`create` 不再包一层 `create-sailor`(只有一个创建入口),`add` 被替换为针对声明式能力清单的 `sync`。
+`nebutra` CLI 是在 [`create-sailor`](/docs/cli/create-sailor) 脚手架出来的项目里日常使用的工具。根据 Sailor Convergence ADR（2026-09-24），旧版垂直业务命令（`community`、`growth`、`stats`、`ecosystem`）已被移除，`create` 不再包一层 `create-sailor`（只有一个创建入口），`add` 被替换为针对声明式能力清单的 `sync`。
 
 ## 安装
 
@@ -102,10 +102,11 @@ nebutra init --if-not-exists    # nebutra.config.json 已存在则跳过
 
 ### `nebutra doctor`
 
-检查 Node 版本、`nebutra.config.json`/`package.json` 是否存在、`.env` 是否存在,以及 monorepo 布局漂移(旧版 `apps/api-gateway/` vs `backends/gateway/`、未分类的 `packages/<name>/`)。
+检查 Node 版本、`nebutra.config.json`/`package.json` 是否存在、`.env` 是否存在、当前生效的 Sailor Studio 预设（`packages/design/tokens/project/preset`），以及 monorepo 布局漂移（旧版 `apps/api-gateway/` vs `backends/gateway/`、未分类的 `packages/<name>/`）。
 
 ```bash
 nebutra doctor
+nebutra doctor --json
 ```
 
 ## 数据库
@@ -189,26 +190,27 @@ nebutra e2e smoke --dry-run
 ## 代码生成
 
 ```bash
-nebutra generate app my-blog                 # 生成 Next.js app
-nebutra generate package notifications       # 生成 @nebutra/<name> 包
-nebutra generate route projects              # 在 backends/gateway 生成 Hono 路由
+nebutra generate app my-blog                                      # 生成 Next.js 16 + Tailwind v4 应用
+nebutra generate package notifications --category integrations    # 生成分类布局下的 @nebutra/<name> 包
+nebutra generate route projects                                   # 在 backends/gateway 生成 Hono 路由
 nebutra generate component PricingCard \
   --variants "primary,outlined" --sizes "sm,md,lg"
 ```
 
-别名：`nebutra gen`。均支持 `--dry-run` 与 `--yes`。
+别名：`nebutra gen`。有效包分类：`design`、`iam`、`commerce`、`integrations`、`platform`、`ops`、`ai`。均支持 `--dry-run` 与 `--yes`。
 
 ## 品牌、主题、国际化
 
 ```bash
 nebutra brand init
 nebutra brand apply
-nebutra brand palette --primary=#7C3AED --secondary=#F59E0B
+nebutra brand palette --primary=#0033FE --secondary=#0BF1C3
 nebutra brand sync
 nebutra brand verify
 
-nebutra theme list                # 列出设计语言(Brand Package)
-nebutra theme inspect <id>         # 查看某个设计语言的治理清单
+nebutra theme list                # 列出全部 9 套设计语言（factory、linear、vercel、stripe 等）
+nebutra theme inspect linear      # 查看某个设计语言的治理清单
+nebutra theme apply linear        # 将指定设计语言预设应用到当前项目
 
 nebutra i18n sync
 nebutra i18n validate
@@ -218,7 +220,7 @@ nebutra i18n status
 
 ## Sailor Studio（一条码，定项目的外观）
 
-根据 [ADR 2026-09-27 Sailor Studio](https://github.com/nebutra/nebutra-sailor/blob/main/docs/architecture/2026-09-27-sailor-studio.md)，一个项目的外观——基础设计语言加一小组旋钮式覆盖项——被压缩成一段短短的预设码，用下面两个命令中的一个应用。`init` 之后没人应该手改设计系统。
+根据 [ADR 2026-09-27 Sailor Studio](https://github.com/nebutra/nebutra-sailor/blob/main/docs/architecture/2026-09-27-sailor-studio.md)，一个项目的外观——基础设计语言加一小组旋钮式覆盖项——被压缩成一段短短的预设码，一条命令即可应用。`init` 之后无需手改设计系统底层文件。
 
 ```bash
 nebutra apply --preset <code>                 # 把预设应用到当前项目
@@ -227,9 +229,11 @@ nebutra apply --preset <code> --only fonts    # 只改字体这一组
 nebutra apply --preset <code> --no-build      # 只写入预设，不重新构建 tokens
 
 nebutra studio schema                          # 打印预设的 JSON Schema
-nebutra studio preview <preset>                 # 校验预设，打印 Studio 审阅链接
-nebutra studio preview <preset> --open          # 同时在浏览器里打开
-nebutra studio pull <preset>                    # 把一个预设（码、JSON、文件或 Studio 链接）应用到当前项目
+nebutra studio preview <preset>                # 校验预设，打印 Studio 审阅链接
+nebutra studio preview <preset> --open         # 同时在浏览器里打开
+nebutra studio list                            # 列出账号下保存的 Studio 外观预设
+nebutra studio pull <preset>                   # 把一个预设（码、JSON、文件或 Studio 链接）应用到当前项目
+nebutra studio pull --latest                   # 拉取并应用账号下最新保存的外观预设
 ```
 
 `create-sailor <dir> --preset <code>` 在脚手架阶段接受同样的码；不传就是出厂默认外观——脚手架依然什么都不问。
@@ -259,9 +263,14 @@ nebutra ui validate [name]          # 校验生产证据
 nebutra ui migrate <name>           # 干跑式 codemod / 迁移提示
 ```
 
-## 平台
+## 平台与管理员权限
 
 ```bash
+nebutra admin staff list
+nebutra admin staff whoami
+nebutra admin staff grant user@example.com --role operator --note "on-call rotation"
+nebutra admin staff revoke user@example.com --note "rotation ended"
+
 nebutra services status
 nebutra services logs <service>
 nebutra services restart <service>
@@ -275,7 +284,7 @@ nebutra secrets audit --tenant org_123
 nebutra secrets verify --tenant org_123
 ```
 
-`secrets` 通过 `@nebutra/vault`(AWS KMS + HKDF 信封加密)管理应用层加密密钥。
+`secrets` 面向已关联的平台网关（`NEBUTRA_API_URL` + `nebutra login`）；本地开发环境变量请使用 `nebutra sync` 与 `nebutra env`。
 
 ## 授权许可
 
@@ -284,7 +293,7 @@ nebutra license activate <key>
 nebutra license status
 ```
 
-`license` 是对已登录身份的内部检查(见 `nebutra login`),而不是一个独立的授权流程。
+在本地记录技术支持与商业账单密钥——Sailor 脚手架采用 Apache-2.0 开源协议，CLI 与脚手架中的任何功能均不受此命令门控。
 
 ## 工具类
 

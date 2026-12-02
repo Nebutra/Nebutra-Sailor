@@ -4,19 +4,27 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import {
+  applyGovernanceLints,
+  BRAND_LITERALS_BASELINE_ALLOWLIST,
+} from "../../utils/governance-lints";
 
-// Fixture test for the generalized, config-driven `lint-no-raw-inputs` script
-// that create-sailor ships into scaffolded projects. Proves it:
+// Fixture test for the generalized, config-driven `lint-no-raw-inputs` and
+// `lint-brand-literals` scripts that create-sailor ships into scaffolded
+// projects. Proves:
 //   (a) passes on a clean fixture,
 //   (b) catches an injected raw <input> violation,
 //   (c) honors governance.config.json (custom scanRoots + whitelist),
-//   (d) falls back to scaffold-layout defaults when config is absent.
+//   (d) falls back to scaffold-layout defaults when config is absent,
+//   (e) applyGovernanceLints + lint-brand-literals passes with zero stale entries
+//       against the live monorepo baseline + @brand-exempt / comment-only files.
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Repo root: packages/ops/create-sailor/src/steps/__tests__ → up 6 levels.
 const REPO_ROOT = path.resolve(__dirname, "../../../../../..");
 const LINT_SCRIPT = path.join(REPO_ROOT, "scripts/governance/lint-no-raw-inputs.mjs");
+const BRAND_LINT_SCRIPT = path.join(REPO_ROOT, "scripts/governance/lint-brand-literals.mjs");
 
 interface RunResult {
   status: number;
@@ -192,5 +200,48 @@ export default function Page() {
     expect(result.stderr).toContain("apps/web/src/app/page.tsx");
     // Test file exempt by default whitelist.
     expect(result.stderr).not.toContain("page.test.tsx");
+  });
+
+  it("(e) applyGovernanceLints + lint-brand-literals passes with zero stale entries against live monorepo carriers", async () => {
+    targetDir = fs.mkdtempSync(path.join(os.tmpdir(), "gov-brand-live-"));
+    for (const relPath of BRAND_LITERALS_BASELINE_ALLOWLIST) {
+      const srcPath = path.join(REPO_ROOT, relPath);
+      expect(fs.existsSync(srcPath), `${relPath} must exist in monorepo`).toBe(true);
+      writeFile(targetDir, relPath, fs.readFileSync(srcPath, "utf8"));
+    }
+    // Also inject an @brand-exempt file and a comment-only file under governedPaths:
+    writeFile(
+      targetDir,
+      "apps/web/src/app/global-error.tsx",
+      `// @brand-exempt: root error boundary\nexport const brand = "Nebutra";\n`,
+    );
+    writeFile(
+      targetDir,
+      "apps/web/src/lib/comment-only.ts",
+      `// Mentions Nebutra and https://${["nebutra", "com"].join(".")} in a comment only\nexport const ok = true;\n`,
+    );
+
+    await applyGovernanceLints(targetDir);
+
+    let stdout = "";
+    let stderr = "";
+    let status = 0;
+    try {
+      stdout = execFileSync("node", [BRAND_LINT_SCRIPT], {
+        cwd: targetDir,
+        encoding: "utf-8",
+      });
+    } catch (error) {
+      const e = error as { status?: number; stdout?: string; stderr?: string };
+      status = e.status ?? 1;
+      stdout = e.stdout ?? "";
+      stderr = e.stderr ?? "";
+    }
+
+    expect(stderr).toBe("");
+    expect(status).toBe(0);
+    expect(stdout).toContain(
+      `✓ brand-literals: ${BRAND_LITERALS_BASELINE_ALLOWLIST.length} known allowlisted file(s), 0 new`,
+    );
   });
 });

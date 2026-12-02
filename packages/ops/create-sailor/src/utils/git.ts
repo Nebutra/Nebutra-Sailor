@@ -281,6 +281,32 @@ function applyTemplateIgnore(stagedDir: string): void {
   }
 }
 
+/**
+ * Swap `X.for-template.<ext>` variants in place of `X.<ext>`, matching
+ * `scripts/template-build.ts` so local checkouts (`SAILOR_TEMPLATE_LOCAL_DIR`)
+ * and `main`-fallback clones produce the exact same template files as the
+ * pre-built mirror.
+ */
+function applyTemplateVariants(stagedDir: string): number {
+  const found: string[] = [];
+  const walk = (dir: string): void => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (COPY_SKIP_DIRS.has(entry.name)) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (/\.for-template\.[a-z0-9]+$/i.test(entry.name)) {
+        found.push(full);
+      }
+    }
+  };
+  walk(stagedDir);
+  for (const variant of found) {
+    fs.renameSync(variant, variant.replace(/\.for-template(\.[a-z0-9]+)$/i, "$1"));
+  }
+  return found.length;
+}
+
 // ---------------------------------------------------------------------------
 // Download
 // ---------------------------------------------------------------------------
@@ -591,6 +617,7 @@ async function stageTemplateSource(
     onProgress?.({ phase: "strip", source: label });
     try {
       applyTemplateIgnore(stagedDir);
+      applyTemplateVariants(stagedDir);
     } catch (error) {
       throw new Error(
         `Template downloaded, but .templateignore processing failed: ${
@@ -634,11 +661,13 @@ export async function cloneTemplate(
       onProgress?.({ phase: "extract", source: label });
       freshStagedDir();
       copyTemplateDir(localDir, stagedDir);
-      // A local checkout is "live source"-equivalent: apply .templateignore so
-      // the resulting layout matches what the `main` GitHub source produces.
+      // A local checkout is "live source"-equivalent: apply .templateignore and
+      // swap *.for-template.* variants so the resulting layout matches the built
+      // template branch.
       onProgress?.({ phase: "strip", source: label });
       try {
         applyTemplateIgnore(stagedDir);
+        applyTemplateVariants(stagedDir);
       } catch (error) {
         throw new Error(
           `Local template copied, but .templateignore processing failed: ${

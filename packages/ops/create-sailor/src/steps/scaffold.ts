@@ -189,7 +189,7 @@ export async function runScaffold(ctx: ScaffoldContext): Promise<void> {
   // pieces (ICP / 公安备案 footer, AIGC disclaimer and notices). Every scaffold
   // gets both; the China ones switch on at runtime with NEBUTRA_LOCALE=cn
   // (@nebutra/china-compliance) — region is not a scaffold decision.
-  await applyComplianceTemplates(resolvedTarget, "hybrid");
+  await applyComplianceTemplates(resolvedTarget, "hybrid", { projectName });
   emitJson(useJson, { event: "step", step: "compliance", status: "ok" });
 
   await generateEnvSecrets(resolvedTarget);

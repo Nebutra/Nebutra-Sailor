@@ -1,8 +1,11 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
 import { afterEach, describe, expect, it } from "vitest";
-import { runCli } from "./helpers.js";
+import { runCli, runCliInDir } from "./helpers.js";
+
+const designOrigin = getBrandOrigin("design");
 
 describe("ui command", () => {
   const fixtureRoots: string[] = [];
@@ -28,13 +31,13 @@ describe("ui command", () => {
       maturity: "canonical",
       layer: "primitive",
       source: "packages/design/ui/src/primitives/button.tsx",
-      href: "https://ui.nebutra.com/agent/components/button.json",
+      href: `${designOrigin}/agent/components/button.json`,
       tags: ["canonical", "primitive"],
       package: "@nebutra/ui",
       substrate: "native",
       imports: {
         package: "@nebutra/ui/primitives",
-        registry: "https://ui.nebutra.com/r/button.json",
+        registry: `${designOrigin}/r/button.json`,
       },
       dependencies: { npm: ["class-variance-authority"], registry: [] },
       files: [{ path: "components/ui/button.tsx", type: "registry:ui" }],
@@ -65,12 +68,12 @@ describe("ui command", () => {
     writeFileSync(
       manifestPath,
       JSON.stringify({
-        $schema: "https://ui.nebutra.com/schemas/nebutra-ui-agent.v1.json",
+        $schema: `${designOrigin}/schemas/nebutra-ui-agent.v1.json`,
         name: "nebutra-ui-agent",
         version: 1,
         generatedAt: "2026-07-06",
-        homepage: "https://ui.nebutra.com",
-        registry: "https://ui.nebutra.com/registry.json",
+        homepage: designOrigin,
+        registry: `${designOrigin}/registry.json`,
         commands: [],
         rules: {
           sourceOfTruth: [],
@@ -170,5 +173,35 @@ describe("ui command", () => {
     expect(parsed.component).toBe("button");
     expect(parsed.dryRun).toBe(true);
     expect(parsed.hints.length).toBeGreaterThan(0);
+  });
+
+  it("resolves built-in @nebutra/ui CATALOG without --manifest, including outside the monorepo and with global --format", async () => {
+    const externalDir = mkdtempSync(join(tmpdir(), "nebutra-cli-ui-external-"));
+    fixtureRoots.push(externalDir);
+
+    const search = await runCliInDir(
+      ["--format", "json", "ui", "search", "button", "--limit", "5"],
+      externalDir,
+    );
+    expect(search.exitCode).toBe(0);
+    const searchParsed = JSON.parse(search.stdout);
+    expect(searchParsed.total).toBeGreaterThanOrEqual(1);
+    expect(searchParsed.items[0].name).toBe("button");
+
+    const component = await runCliInDir(
+      ["ui", "component", "button", "--format", "json"],
+      externalDir,
+    );
+    expect(component.exitCode).toBe(0);
+    const componentParsed = JSON.parse(component.stdout);
+    expect(componentParsed.name).toBe("button");
+    expect(componentParsed.imports.package).toBe("@nebutra/ui/primitives");
+
+    const validate = await runCliInDir(
+      ["ui", "validate", "button", "--format", "json"],
+      externalDir,
+    );
+    expect(validate.exitCode).toBe(0);
+    expect(JSON.parse(validate.stdout)).toMatchObject({ name: "button", valid: true });
   });
 });

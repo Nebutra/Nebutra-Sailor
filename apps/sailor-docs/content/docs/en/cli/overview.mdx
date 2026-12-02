@@ -7,13 +7,13 @@ Nebutra ships three command-line tools, each with a distinct purpose.
 
 <CardGroup cols={3}>
   <Card title="create-sailor" icon="rocket" href="/cli/create-sailor">
-    Bootstrap a new project with an interactive wizard. Run once per project.
+    Bootstrap a new Sailor project in one zero-question command. Run once per project.
   </Card>
   <Card title="nebutra CLI" icon="terminal" href="/cli/nebutra-cli">
-    Day-to-day development: scaffold code, manage infra, run tests, and more.
+    Day-to-day workflows: capability status, Sailor Studio presets, UI contracts, db, and codegen.
   </Card>
   <Card title="pnpm scripts" icon="wrench" href="/cli/pnpm-scripts">
-    Turborepo-orchestrated scripts for build, lint, test, and deployment.
+    Turborepo-orchestrated scripts for build, lint, governance, test, and deployment.
   </Card>
 </CardGroup>
 
@@ -43,6 +43,8 @@ pnpm exec nebutra --help
 | Validate environment variables | `nebutra env validate` |
 | Check capability readiness (live / local-fallback / missing-key) | `nebutra status` |
 | Reconcile env keys against declared capabilities | `nebutra sync` |
+| Apply a Sailor Studio preset or design language | `nebutra studio pull` or `nebutra theme apply` |
+| Inspect `@nebutra/ui` component contracts | `nebutra ui search` / `nebutra ui component` |
 | Build, lint, typecheck, test | `pnpm build / lint / typecheck / test` |
 | Start a dev server | `pnpm dev` or `nebutra dev` |
 | Release packages with changesets | `pnpm release` |
@@ -71,7 +73,12 @@ All `nebutra` subcommands accept these flags:
 | `4` | Permission denied |
 | `5` | Conflict / already exists |
 | `6` | Network error (retryable) |
+| `7` | Timeout (retryable) |
+| `8` | Cancelled by user |
+| `9` | Configuration error |
 | `10` | Dry-run OK (no changes made) |
+| `11` | Incompatible environment or contract |
+| `12` | Resource exhausted |
 
 ## Environment variables
 

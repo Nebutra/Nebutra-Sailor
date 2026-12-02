@@ -1,17 +1,30 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
-import { findProjectRoot, mergePreset, readProjectPreset, writeProjectPreset } from "./apply";
+import { encodePreset } from "@nebutra/tokens/preset";
+import { Command } from "commander";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  findProjectRoot,
+  mergePreset,
+  readProjectPreset,
+  registerApplyCommand,
+  writeProjectPreset,
+} from "./apply";
 
 let root: string;
+const originalCwd = process.cwd();
 const project = () => {
   root = mkdtempSync(join(tmpdir(), "sailor-apply-"));
   mkdirSync(join(root, "packages/design/tokens"), { recursive: true });
   writeFileSync(join(root, "packages/design/tokens/package.json"), "{}");
   return root;
 };
-afterEach(() => root && rmSync(root, { recursive: true, force: true }));
+afterEach(() => {
+  process.chdir(originalCwd);
+  vi.restoreAllMocks();
+  if (root) rmSync(root, { recursive: true, force: true });
+});
 
 describe("nebutra apply", () => {
   it("finds the project from anywhere inside it", () => {
@@ -44,5 +57,27 @@ describe("nebutra apply", () => {
       sans: "Manrope",
     });
     expect(mergePreset(current, next, "theme")).toEqual({ base: "stripe", sans: "Inter" });
+  });
+
+  it("respects global --format json on the root program", async () => {
+    const dir = project();
+    process.chdir(dir);
+
+    const program = new Command();
+    program.option("--format <type>", "Output format");
+    registerApplyCommand(program);
+
+    let stdout = "";
+    vi.spyOn(console, "log").mockImplementation((msg?: unknown) => {
+      stdout += `${String(msg ?? "")}\n`;
+    });
+
+    await program.parseAsync(["--format", "json", "apply", "--preset", "linear", "--no-build"], {
+      from: "user",
+    });
+    expect(JSON.parse(stdout)).toEqual({
+      code: encodePreset({ base: "linear" }),
+      preset: { base: "linear" },
+    });
   });
 });

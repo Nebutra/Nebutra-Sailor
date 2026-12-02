@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -17,6 +17,17 @@ describe("create-sailor --preset", () => {
     const code = writeScaffoldPreset(target, readPresetOption("linear"));
     const file = join(target, "packages/design/tokens/project/preset");
     expect(readFileSync(file, "utf8").trim()).toBe(code);
+  });
+
+  it("accepts Sailor Studio share links and preset JSON files", () => {
+    target = mkdtempSync(join(tmpdir(), "sailor-scaffold-preset-inputs-"));
+    const fromLink = readPresetOption("https://studio.example.com/sailor/studio?preset=vercel");
+    expect(fromLink).toEqual({ base: "vercel" });
+
+    const jsonPath = join(target, "preset.json");
+    writeFileSync(jsonPath, JSON.stringify({ base: "linear", radius: "sm" }));
+    const fromFile = readPresetOption(jsonPath);
+    expect(fromFile).toEqual({ base: "linear", radius: "sm" });
   });
 
   it("writes nothing for factory: the House tokens are the default", () => {

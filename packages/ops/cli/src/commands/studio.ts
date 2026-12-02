@@ -123,7 +123,7 @@ export function registerStudioCommand(program: Command): void {
     .description("Validate a preset and print the Sailor Studio link to review it")
     .option("--open", "Open the link in the browser")
     .option("--json", "Machine-readable output")
-    .action((input: string, options: { open?: boolean; json?: boolean }) => {
+    .action((input: string, options: { open?: boolean; json?: boolean }, command: Command) => {
       let preview: StudioPreview;
       try {
         preview = previewOf(readPresetArgument(input));
@@ -131,7 +131,8 @@ export function registerStudioCommand(program: Command): void {
         fail(error);
       }
       if (options.open) openInBrowser(preview.reviewUrl);
-      if (options.json) {
+      const wantJson = Boolean(options.json || command?.optsWithGlobals?.()?.format === "json");
+      if (wantJson) {
         console.log(JSON.stringify(preview, null, 2));
         return;
       }
@@ -145,7 +146,7 @@ export function registerStudioCommand(program: Command): void {
     .command("list")
     .description("The looks you saved in Studio (nebutra login), newest first")
     .option("--json", "Machine-readable output")
-    .action(async (options: { json?: boolean }) => {
+    .action(async (options: { json?: boolean }, command: Command) => {
       let presets: SavedPreset[] | null;
       try {
         presets = await listAccountPresets();
@@ -157,7 +158,8 @@ export function registerStudioCommand(program: Command): void {
         logger.error("Not logged in. Run `nebutra login` to sync presets with Studio.");
         process.exit(ExitCode.PERMISSION_DENIED);
       }
-      if (options.json) {
+      const wantJson = Boolean(options.json || command?.optsWithGlobals?.()?.format === "json");
+      if (wantJson) {
         console.log(JSON.stringify({ presets }, null, 2));
         return;
       }
@@ -179,18 +181,50 @@ export function registerStudioCommand(program: Command): void {
     .option("--only <group>", "Change only one group of knobs: theme | fonts")
     .option("--no-build", "Write the preset without rebuilding the tokens")
     .option("--json", "Machine-readable output")
-    .action(async (input: string, options: { only?: string; build?: boolean; json?: boolean }) => {
-      let code: string;
-      try {
-        code = presetArgument(readPresetArgument(input));
-      } catch (error) {
-        fail(error);
-      }
-      // One apply path: the same command Studio hands a person.
-      const args = ["apply", "--preset", code];
-      if (options.only) args.push("--only", options.only);
-      if (options.build === false) args.push("--no-build");
-      if (options.json) args.push("--format", "json");
-      await program.parseAsync(args, { from: "user" });
-    });
+    .action(
+      async (
+        input: string | undefined,
+        options: { latest?: boolean; only?: string; build?: boolean; json?: boolean },
+        command: Command,
+      ) => {
+        let resolvedInput = input;
+        if (!resolvedInput) {
+          if (!options.latest) {
+            logger.error("Pass a preset (code, JSON, file, or Studio link) or --latest.");
+            process.exit(ExitCode.INVALID_ARGS);
+          }
+          let presets: SavedPreset[] | null;
+          try {
+            presets = await listAccountPresets();
+          } catch (error) {
+            logger.error(String(error instanceof Error ? error.message : error));
+            process.exit(ExitCode.ERROR);
+          }
+          if (presets === null) {
+            logger.error("Not logged in. Run `nebutra login` to pull your latest saved preset.");
+            process.exit(ExitCode.PERMISSION_DENIED);
+          }
+          const newest = presets[0];
+          if (!newest) {
+            logger.error("No saved looks yet. Save one in Sailor Studio.");
+            process.exit(ExitCode.NOT_FOUND);
+          }
+          resolvedInput = newest.code;
+        }
+
+        let code: string;
+        try {
+          code = presetArgument(readPresetArgument(resolvedInput));
+        } catch (error) {
+          fail(error);
+        }
+        const wantJson = Boolean(options.json || command?.optsWithGlobals?.()?.format === "json");
+        // One apply path: the same command Studio hands a person.
+        const args = ["apply", "--preset", code];
+        if (options.only) args.push("--only", options.only);
+        if (options.build === false) args.push("--no-build");
+        if (wantJson) args.push("--format", "json");
+        await program.parseAsync(args, { from: "user" });
+      },
+    );
 }

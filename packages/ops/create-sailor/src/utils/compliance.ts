@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { brandNameFromProject } from "./brand";
 
 /**
  * Compliance template bundle for create-sailor.
@@ -12,13 +13,110 @@ import path from "node:path";
  *  - "cn"     : Adds PIPL + AIGC disclaimer + ICP/PSB footers + PII list + cross-border
  *  - "hybrid" : Both — for SaaS serving both markets
  *
- * Placeholders (replaced by brand-apply step, NOT here):
- *   {{COMPANY_NAME}}, {{COMPANY_ADDRESS}}, {{COMPANY_CONTACT_EMAIL}}
+ * Policy variables (`{{COMPANY_NAME}}`, `{{COMPANY_ADDRESS}}`,
+ * `{{COMPANY_CONTACT_EMAIL}}`, `{{GOVERNING_JURISDICTION}}`,
+ * `{{AIGC_ALGORITHM_FILING_NUMBER}}`) are concretely interpolated at scaffold
+ * time from project / options defaults, and recorded in MDX frontmatter so
+ * subsequent `pnpm brand:apply` runs keep them synced with `brand.config.ts`.
  *
  * Silent-skip: if `apps/web` is absent (future headless variant), we no-op.
  */
 
 export type ComplianceRegion = "global" | "cn" | "hybrid";
+
+export interface ComplianceTemplateOptions {
+  projectName?: string;
+  companyName?: string;
+  companyAddress?: string;
+  contactEmail?: string;
+  governingJurisdiction?: string;
+  aigcAlgorithmFilingNumber?: string;
+}
+
+interface ResolvedComplianceVars {
+  companyName: string;
+  companyAddress: string;
+  contactEmail: string;
+  governingJurisdiction: string;
+  aigcAlgorithmFilingNumber: string;
+}
+
+function readTargetPackageName(targetDir: string): string | undefined {
+  try {
+    const raw = fs.readFileSync(path.join(targetDir, "package.json"), "utf8");
+    const pkg = JSON.parse(raw) as { name?: unknown };
+    if (typeof pkg.name === "string" && pkg.name.trim().length > 0) {
+      return pkg.name.trim();
+    }
+  } catch {
+    // ignore missing or malformed package.json
+  }
+  return undefined;
+}
+
+function toAsciiSlug(value: string): string {
+  return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function resolveComplianceVars(
+  targetDir: string,
+  region: ComplianceRegion,
+  options: ComplianceTemplateOptions = {},
+): ResolvedComplianceVars {
+  const inferredProject = options.projectName?.trim() || readTargetPackageName(targetDir);
+  const companyName =
+    options.companyName?.trim() ||
+    (inferredProject ? brandNameFromProject(inferredProject) : "Your Company");
+  const slug =
+    options.companyName?.trim() || inferredProject
+      ? toAsciiSlug(companyName) || "example"
+      : "example";
+  const contactEmail = options.contactEmail?.trim() || `hello@${slug}.com`;
+  const companyAddress =
+    options.companyAddress?.trim() ||
+    "Registered business address on file (see company registration)";
+  const governingJurisdiction =
+    options.governingJurisdiction?.trim() ||
+    (region === "cn"
+      ? "the People's Republic of China / 中华人民共和国"
+      : "the jurisdiction of incorporation / 公司注册地所在司法辖区");
+  const aigcAlgorithmFilingNumber =
+    options.aigcAlgorithmFilingNumber?.trim() ||
+    process.env.NEXT_PUBLIC_AIGC_FILING_NUMBER?.trim() ||
+    "Pending CAC filing / 待完成网信办算法备案";
+
+  return {
+    companyName,
+    companyAddress,
+    contactEmail,
+    governingJurisdiction,
+    aigcAlgorithmFilingNumber,
+  };
+}
+
+function renderPolicyMdx(template: string, vars: ResolvedComplianceVars): string {
+  const frontmatterMeta = [
+    `companyName: ${JSON.stringify(vars.companyName)}`,
+    `companyAddress: ${JSON.stringify(vars.companyAddress)}`,
+    `contactEmail: ${JSON.stringify(vars.contactEmail)}`,
+    `governingJurisdiction: ${JSON.stringify(vars.governingJurisdiction)}`,
+    `aigcFilingNumber: ${JSON.stringify(vars.aigcAlgorithmFilingNumber)}`,
+  ].join("\n");
+
+  const withFrontmatter = template.replace(/^(---\n[\s\S]*?)(\n---)/, `$1\n${frontmatterMeta}$2`);
+
+  return withFrontmatter
+    .replaceAll("{{COMPANY_NAME}}", vars.companyName)
+    .replaceAll("{{COMPANY_ADDRESS}}", vars.companyAddress)
+    .replaceAll("{{COMPANY_CONTACT_EMAIL}}", vars.contactEmail)
+    .replaceAll("{{GOVERNING_JURISDICTION}}", vars.governingJurisdiction)
+    .replaceAll("{{AIGC_ALGORITHM_FILING_NUMBER}}", vars.aigcAlgorithmFilingNumber);
+}
 
 const WEB_APP_REL = path.join("apps", "web");
 const COMPONENTS_REL = path.join("src", "components", "compliance");
@@ -841,11 +939,11 @@ async function injectFooter(targetDir: string, region: ComplianceRegion): Promis
       "}",
       "```",
       "",
-      "## Placeholders",
+      "## Policy Metadata",
       "",
-      "Policy MDX files contain `{{COMPANY_NAME}}`, `{{COMPANY_ADDRESS}}`,",
-      "`{{COMPANY_CONTACT_EMAIL}}`, `{{GOVERNING_JURISDICTION}}`, and",
-      "`{{AIGC_ALGORITHM_FILING_NUMBER}}`. These are filled by the `brand-apply` step.",
+      "Policy MDX files under `src/app/[locale]/` are pre-populated with concrete",
+      "company defaults at scaffold time and kept in sync with `brand.config.ts`",
+      "whenever `pnpm brand:apply` runs.",
       "",
     ].join("\n"),
   );
@@ -860,22 +958,22 @@ async function injectCookieBanner(targetDir: string, _region: ComplianceRegion):
 
 async function writePrivacyPolicyTemplate(
   targetDir: string,
-  _region: ComplianceRegion,
+  vars: ResolvedComplianceVars,
 ): Promise<void> {
   const web = webAppDir(targetDir);
   if (!fs.existsSync(web)) return;
   const target = path.join(web, LOCALE_APP_REL, "privacy", "page.mdx");
-  writeFileSafe(target, PRIVACY_MDX);
+  writeFileSafe(target, renderPolicyMdx(PRIVACY_MDX, vars));
 }
 
 async function writeTermsOfServiceTemplate(
   targetDir: string,
-  _region: ComplianceRegion,
+  vars: ResolvedComplianceVars,
 ): Promise<void> {
   const web = webAppDir(targetDir);
   if (!fs.existsSync(web)) return;
   const target = path.join(web, LOCALE_APP_REL, "terms", "page.mdx");
-  writeFileSafe(target, TERMS_MDX);
+  writeFileSafe(target, renderPolicyMdx(TERMS_MDX, vars));
 }
 
 async function injectIcpFooter(targetDir: string): Promise<void> {
@@ -924,25 +1022,34 @@ async function injectAigcDisclaimer(targetDir: string): Promise<void> {
   );
 }
 
-async function writeAigcDisclosureTemplate(targetDir: string): Promise<void> {
+async function writeAigcDisclosureTemplate(
+  targetDir: string,
+  vars: ResolvedComplianceVars,
+): Promise<void> {
   const web = webAppDir(targetDir);
   if (!fs.existsSync(web)) return;
   const target = path.join(web, LOCALE_APP_REL, "aigc-disclosure", "page.mdx");
-  writeFileSafe(target, AIGC_DISCLOSURE_MDX);
+  writeFileSafe(target, renderPolicyMdx(AIGC_DISCLOSURE_MDX, vars));
 }
 
-async function writePipelineCrossBorderNotice(targetDir: string): Promise<void> {
+async function writePipelineCrossBorderNotice(
+  targetDir: string,
+  vars: ResolvedComplianceVars,
+): Promise<void> {
   const web = webAppDir(targetDir);
   if (!fs.existsSync(web)) return;
   const target = path.join(web, LOCALE_APP_REL, "cross-border-data", "page.mdx");
-  writeFileSafe(target, CROSS_BORDER_MDX);
+  writeFileSafe(target, renderPolicyMdx(CROSS_BORDER_MDX, vars));
 }
 
-async function writePiiCollectionList(targetDir: string): Promise<void> {
+async function writePiiCollectionList(
+  targetDir: string,
+  vars: ResolvedComplianceVars,
+): Promise<void> {
   const web = webAppDir(targetDir);
   if (!fs.existsSync(web)) return;
   const target = path.join(web, LOCALE_APP_REL, "pii-collection", "page.mdx");
-  writeFileSafe(target, PII_COLLECTION_MDX);
+  writeFileSafe(target, renderPolicyMdx(PII_COLLECTION_MDX, vars));
 }
 
 // ---------------------------------------------------------------------------
@@ -952,22 +1059,25 @@ async function writePiiCollectionList(targetDir: string): Promise<void> {
 export async function applyComplianceTemplates(
   targetDir: string,
   region: ComplianceRegion,
+  options: ComplianceTemplateOptions = {},
 ): Promise<void> {
   try {
+    const vars = resolveComplianceVars(targetDir, region, options);
+
     // Always do: Footer + privacy policy template + cookie banner
     await injectFooter(targetDir, region);
     await injectCookieBanner(targetDir, region);
-    await writePrivacyPolicyTemplate(targetDir, region);
-    await writeTermsOfServiceTemplate(targetDir, region);
+    await writePrivacyPolicyTemplate(targetDir, vars);
+    await writeTermsOfServiceTemplate(targetDir, vars);
 
     // CN + hybrid: AIGC disclaimer + ICP footer + data export notice
     if (region === "cn" || region === "hybrid") {
       await injectIcpFooter(targetDir);
       await injectPublicSecurityFooter(targetDir);
       await injectAigcDisclaimer(targetDir);
-      await writeAigcDisclosureTemplate(targetDir);
-      await writePipelineCrossBorderNotice(targetDir);
-      await writePiiCollectionList(targetDir);
+      await writeAigcDisclosureTemplate(targetDir, vars);
+      await writePipelineCrossBorderNotice(targetDir, vars);
+      await writePiiCollectionList(targetDir, vars);
     }
   } catch (error) {
     console.error("applyComplianceTemplates failed:", error);

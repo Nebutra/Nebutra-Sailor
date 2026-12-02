@@ -45,25 +45,23 @@ const MONOREPO_ROOT_LINT_CMD_RE = /\bnode\s+scripts\/lint-[\w-]+\.mjs/;
 // Scaffold-layout defaults for governance.config.json. These mirror the
 // built-in DEFAULTS in scripts/governance/_config.mjs so the emitted file is an
 // explicit, editable starting point — but contain NO monorepo-absolute paths.
-const RAW_INPUTS_DEFAULTS = {
+export const RAW_INPUTS_DEFAULTS = {
   scanRoots: ["apps"],
   primitivesImport: "@nebutra/ui/primitives",
   // The scaffold ships docs-shell preview/demo components (e.g. the Fumadocs
-  // skeleton under apps/design-docs/src/components/previews/, kept by
-  // .templateignore) that intentionally render raw native form controls to
-  // demonstrate browser behavior. Storybook stories do the same. These are
-  // documentation demos, not product UI, so they are exempt — exactly as the
-  // monorepo's own lint-no-raw-inputs.mjs whitelists them.
+  // skeleton under apps/sailor-docs/src/components/previews/) and Storybook
+  // stories that intentionally render raw native form controls to demonstrate
+  // browser behavior. These are documentation demos, not product UI, so they
+  // are exempt — matching scripts/governance/_config.mjs.
   whitelist: [
     "/storybook/src/stories/",
-    "/design-docs/src/components/previews/",
     "/sailor-docs/src/components/previews/",
     "\\.test\\.tsx?$",
     "/__tests__/",
   ],
 };
 
-const REPOSITORY_SEAM_DEFAULTS = {
+export const REPOSITORY_SEAM_DEFAULTS = {
   coreDomains: [
     "^packages/.*/(billing|license|metering|auth|audit|permissions|identity|tenant)/",
     "^backends/gateway/src/routes/(billing|ai|admin|legal|integrations|webhooks)/",
@@ -77,27 +75,23 @@ const REPOSITORY_SEAM_DEFAULTS = {
   // rather than through a platform repository. These pre-existing bypasses are
   // the scaffold's starting baseline — the ratchet's job is to prevent NEW ones
   // and to flag any of these once they migrate. Mirrors the monorepo's own
-  // KNOWN_SEAM_BYPASS, filtered to the files that actually ship (internal-only
-  // files like the inngest functions and side packages are stripped by
-  // .templateignore, so they are intentionally absent here).
+  // repositorySeam baseline, filtered to the files that actually ship and still
+  // bypass the seam.
   allowlist: [
+    "apps/web/src/app/api/cofounder/room/[profileId]/form-team/route.ts",
     "apps/web/src/app/api/invitations/[invitationId]/accept/route.ts",
     "apps/web/src/app/api/onboarding/invite-members/route.ts",
-    "apps/web/src/app/api/startup-os/projects/[projectId]/runs/[runId]/execute/route.ts",
-    "apps/web/src/app/api/cofounder/room/[profileId]/form-team/route.ts",
     "apps/web/src/app/api/provider-keys/route.ts",
+    "apps/web/src/app/api/startup-os/projects/[projectId]/runs/[runId]/execute/route.ts",
     "backends/gateway/src/routes/admin/index.ts",
     "backends/gateway/src/routes/ai/api-keys.ts",
     "backends/gateway/src/routes/ai/usage.ts",
     "backends/gateway/src/routes/billing/index.ts",
     "backends/gateway/src/routes/integrations/index.ts",
     "backends/gateway/src/routes/legal/consent.ts",
-    "backends/gateway/src/routes/webhooks/clerk.ts",
     "backends/gateway/src/routes/webhooks/stripe.ts",
     "packages/commerce/license/src/issue-license.ts",
     "packages/commerce/license/src/validate-license.ts",
-    "packages/commerce/billing/src/credits/service.ts",
-    "packages/commerce/billing/src/usage/ledger.ts",
     "packages/iam/audit/src/index.ts",
     "packages/iam/auth/src/plugins/passkey-plugin.ts",
   ] as string[],
@@ -108,14 +102,13 @@ const REPOSITORY_SEAM_DEFAULTS = {
 // EMPTY: a fresh scaffold has no Nebutra-specific Chinese copy rules baked in.
 // Project operators add their own patterns to governance.config.json. The
 // allowlist is also empty — no pre-existing microcopy debt on a clean scaffold.
-const MICROCOPY_DEFAULTS = {
+export const MICROCOPY_DEFAULTS = {
   scanRoots: ["apps/web/src"],
   excludePaths: [
     "/api/",
     "\\.test\\.tsx?$",
     "/__tests__/",
     "/storybook/src/stories/",
-    "/design-docs/",
     "/sailor-docs/",
   ],
   // Project-specific banned copy patterns go here (array of { pattern, label }).
@@ -133,14 +126,21 @@ const MICROCOPY_DEFAULTS = {
 // on-touch, while new files fail immediately. Operators who add brand identity
 // to their apps must import from the brand package rather than hardcoding
 // strings.
-const BRAND_LITERALS_DEFAULTS = {
-  governedPaths: ["apps", "packages/commerce", "packages/integrations/email"],
+export const BRAND_LITERALS_DEFAULTS = {
+  governedPaths: [
+    "apps",
+    "packages/commerce",
+    "packages/integrations",
+    "packages/platform",
+    "packages/ops",
+    "packages/iam",
+    "backends/gateway",
+  ],
   allowExpressions: [
     "Nebutra",
     "云毓智能",
     "云毓",
-    "^https?://([a-z0-9-]+\\.)?nebutra\\.com(?:/|$)",
-    "^https?://([a-z0-9-]+\\.)?nebutra\\.ai(?:/|$)",
+    "nebutra\\.(com|ai|io|dev|app|net|org|co|cn|xyz)\\b",
     "#0033FE",
     "#0BF1C3",
   ],
@@ -156,115 +156,98 @@ const BRAND_LITERALS_DEFAULTS = {
   allowlist: [] as string[],
 };
 
-// Candidate shrink-only baseline for the current scaffold mirror. The final
-// generated allowlist is filtered against the actual scaffold output so cleaned
-// or option-pruned files are not written as stale debt.
-const BRAND_LITERALS_BASELINE_ALLOWLIST = [
-  "apps/design-docs/mdx-components.tsx",
-  "apps/design-docs/next.config.ts",
-  "apps/design-docs/src/__registry__/index.tsx",
-  "apps/design-docs/src/app/[lang]/docs/[[...slug]]/page.tsx",
-  "apps/design-docs/src/app/[lang]/docs/layout.tsx",
-  "apps/design-docs/src/app/[lang]/layout.tsx",
-  "apps/design-docs/src/app/[lang]/registry/[name]/page.tsx",
-  "apps/design-docs/src/app/[lang]/registry/page.tsx",
-  "apps/design-docs/src/app/og/docs/[...slug]/route.tsx",
-  "apps/design-docs/src/components/brand-overview-visuals.tsx",
-  "apps/design-docs/src/components/color-usage.tsx",
-  "apps/design-docs/src/components/component-preview.tsx",
-  "apps/design-docs/src/components/gradient-demos.tsx",
-  "apps/design-docs/src/components/introduction-hero.tsx",
-  "apps/design-docs/src/components/motion-demos.tsx",
-  "apps/design-docs/src/components/pattern-demos.tsx",
-  "apps/design-docs/src/components/registry/registry-card.tsx",
-  "apps/design-docs/src/lib/github.ts",
-  "apps/design-docs/src/lib/registry-strings.ts",
-  "apps/design-docs/src/lib/registry.ts",
-  "apps/idp/src/app/layout.tsx",
-  "apps/idp/src/app/oauth/authorize/page.tsx",
-  "apps/idp/src/app/page.tsx",
+// Candidate shrink-only baseline synced with root governance.config.json
+// brandLiterals.allowlist. The final generated allowlist is filtered against
+// the actual scaffold output via filterBrandLiteralBaseline() (matching
+// scripts/governance/lint-brand-literals.mjs) so stripped, migrated,
+// comment-only, or @brand-exempt files are never written as stale debt.
+export const BRAND_LITERALS_BASELINE_ALLOWLIST = [
+  "apps/admin/src/lib/auth.ts",
+  "apps/forge/src/app/api/docs/route.ts",
+  "apps/forge/src/components/base64-runner.tsx",
+  "apps/forge/src/components/catalog-runners.tsx",
+  "apps/forge/src/components/codec-mode-runner.tsx",
+  "apps/forge/src/components/json-format-runner.tsx",
+  "apps/forge/src/components/md-to-pdf-runner.tsx",
+  "apps/forge/src/components/p0-runners.tsx",
+  "apps/forge/src/components/site-footer.tsx",
+  "apps/forge/src/components/tool-workspace.tsx",
+  "apps/forge/src/components/word-count-runner.tsx",
   "apps/idp/src/lib/oidc.ts",
-  "apps/landing/src/app/[lang]/layout.tsx",
-  "apps/landing/src/app/api/blog/comments/route.ts",
-  "apps/landing/src/app/api/blog/reactions/route.ts",
+  "apps/landing/src/app/[lang]/(marketing)/about/innovation/page.tsx",
+  "apps/landing/src/app/[lang]/(marketing)/careers/page.tsx",
+  "apps/landing/src/app/[lang]/(marketing)/changelog/[version]/page.tsx",
+  "apps/landing/src/app/[lang]/(marketing)/features/[name]/page.tsx",
+  "apps/landing/src/app/[lang]/(marketing)/get-license/LicenseWizard.tsx",
+  "apps/landing/src/app/[lang]/(marketing)/ideas/page.tsx",
   "apps/landing/src/app/api/og/route.ts",
-  "apps/landing/src/components/auth/google-one-tap.tsx",
-  "apps/landing/src/components/cookie-consent-banner.tsx",
-  "apps/landing/src/i18n/request.ts",
-  "apps/landing/src/lib/analytics/emit.ts",
-  "apps/landing/src/lib/blog-fallback.ts",
+  "apps/landing/src/components/landing/features/glyphs/status-glyph.tsx",
+  "apps/landing/src/components/landing/features/glyphs/tts-glyph.tsx",
   "apps/landing/src/lib/constants/playbook-data.ts",
   "apps/landing/src/lib/constants/resources-data.ts",
   "apps/landing/src/lib/constants/solutions-data.ts",
-  "apps/landing/src/lib/docs-links.ts",
-  "apps/landing/src/lib/env.ts",
-  "apps/landing/src/lib/landing-content.ts",
-  "apps/landing/src/lib/seo/metadata.ts",
-  "apps/landing/src/lib/seo/site-routes.ts",
-  "apps/landing/src/lib/status-checks.ts",
-  "apps/landing/src/proxy.ts",
-  "apps/mail-preview/scripts/export.ts",
-  "apps/mail-preview/scripts/render-react-templates.ts",
-  "apps/mail-preview/src/app/api/send-test/route.ts",
+  "apps/landing/src/lib/seo/route-registry.ts",
+  "apps/landing/src/nebutra/studio/studio-workbench.tsx",
   "apps/mail-preview/src/app/layout.tsx",
-  "apps/mail-preview/src/lib/fixtures.ts",
-  "apps/web/next.config.ts",
-  "apps/web/src/app/(app)/checkout-return/page.tsx",
-  "apps/web/src/app/(app)/choose-plan/page.tsx",
-  "apps/web/src/app/(app)/settings/api-keys/page.tsx",
-  "apps/web/src/app/(app)/settings/notifications/page.tsx",
-  "apps/web/src/app/(app)/settings/provider-keys/page.tsx",
-  "apps/web/src/app/(auth)/desktop-auth/complete/page.tsx",
-  "apps/web/src/app/(public)/page.tsx",
-  "apps/web/src/app/[locale]/welcome/page.tsx",
-  "apps/web/src/app/api/account/email-change/route.ts",
+  "apps/sailor-docs/src/app/[lang]/[[...slug]]/page.tsx",
+  "apps/sailor-docs/src/app/[lang]/layout.tsx",
+  "apps/sailor-docs/src/app/og/docs/[...slug]/route.tsx",
   "apps/web/src/app/api/admin/access-invites/route.ts",
   "apps/web/src/app/api/blog/comments/route.ts",
   "apps/web/src/app/api/blog/reactions/route.ts",
-  "apps/web/src/app/api/me/public/route.ts",
   "apps/web/src/app/api/organizations/[orgId]/members/route.ts",
-  "apps/web/src/app/global-error.tsx",
-  "apps/web/src/components/ErrorBoundary.tsx",
   "apps/web/src/components/api-keys/create-api-key-dialog.tsx",
-  "apps/web/src/components/appearance/store.ts",
-  "apps/web/src/components/auth/auth-banner.tsx",
   "apps/web/src/components/auth/desktop-auth-complete-handoff.tsx",
-  "apps/web/src/components/auth/sign-up-form.tsx",
-  "apps/web/src/components/billing/billing-self-service.tsx",
-  "apps/web/src/components/navigation/public-page-chrome.tsx",
-  "apps/web/src/components/notifications/inbox-bell.tsx",
-  "apps/web/src/components/notifications/notification-inbox-preview.tsx",
-  "apps/web/src/components/notifications/notification-preference-matrix.tsx",
-  "apps/web/src/components/notifications/notification-runtime-banner.tsx",
   "apps/web/src/components/settings/security/security-capabilities.ts",
-  "apps/web/src/components/settings/security/security-settings-client.tsx",
-  "apps/landing/src/nebutra/studio/design-md-import.tsx",
-  "apps/landing/src/nebutra/studio/studio-workbench.tsx",
-  "apps/landing/src/nebutra/studio/theme-token-data.ts",
-  "apps/web/src/lib/api.ts",
-  "apps/web/src/lib/api/client.ts",
-  "apps/web/src/lib/env.ts",
-  "apps/web/src/lib/integrations/catalog.tsx",
-  "apps/web/src/lib/permissions.ts",
-  "apps/web/src/lib/public-url-defaults.ts",
-  "apps/web/src/lib/session-hint.ts",
-  "apps/web/src/lib/startup-os/company-context/generate.ts",
-  "apps/web/src/lib/startup-os/company-context/projection.ts",
-  "apps/web/src/lib/startup-os/conversation.ts",
-  "apps/web/src/lib/startup-os/execution.ts",
-  "apps/web/src/lib/startup-os/files.ts",
-  "apps/web/src/proxy.ts",
-  "packages/commerce/billing/src/index.ts",
+  "backends/gateway/src/agents/default-agents.ts",
+  "backends/gateway/src/app.ts",
+  "backends/gateway/src/routes/ai/gateway.ts",
   "packages/commerce/contracts/src/identity.ts",
   "packages/commerce/legal/src/components/CookieBanner.tsx",
-  "packages/commerce/legal/src/documents/config.ts",
-  "packages/commerce/legal/src/index.ts",
-  "packages/commerce/marketing/src/components/ProductHuntBadge.tsx",
   "packages/commerce/marketing/src/config/index.ts",
-  "packages/commerce/marketing/src/index.ts",
+  "packages/iam/auth/src/providers/better-auth.ts",
+  "packages/iam/auth/src/providers/better-auth/feishu-oauth.ts",
+  "packages/iam/auth/src/providers/better-auth/trusted-origins.ts",
+  "packages/iam/auth/src/utils/auth-center.ts",
+  "packages/iam/identity/src/adapters/nebutra.ts",
+  "packages/iam/identity/src/index.ts",
+  "packages/iam/identity/src/registry.ts",
+  "packages/iam/oauth/src/index.ts",
+  "packages/iam/oauth/src/provider.ts",
   "packages/integrations/email/src/index.ts",
-  "packages/integrations/email/src/templates/_layout.ts",
-  "packages/integrations/email/src/templates/invitation.tsx",
+  "packages/integrations/notifications/src/catalog.ts",
+  "packages/integrations/notifications/src/runtime.ts",
+  "packages/integrations/storage/src/r2.ts",
+  "packages/ops/cli/src/commands/ai.ts",
+  "packages/ops/cli/src/commands/brand.ts",
+  "packages/ops/cli/src/commands/completions.ts",
+  "packages/ops/cli/src/commands/generate.ts",
+  "packages/ops/cli/src/commands/init.ts",
+  "packages/ops/cli/src/commands/license.ts",
+  "packages/ops/cli/src/commands/link.ts",
+  "packages/ops/cli/src/commands/logout.ts",
+  "packages/ops/cli/src/commands/mcp-server.ts",
+  "packages/ops/cli/src/commands/metadata.ts",
+  "packages/ops/cli/src/commands/theme.ts",
+  "packages/ops/cli/src/commands/ui.ts",
+  "packages/ops/cli/src/index.ts",
+  "packages/ops/cli/src/utils/analytics-emit.ts",
+  "packages/ops/cli/src/utils/nebutra-versions.ts",
+  "packages/ops/create-sailor/src/steps/cli-setup.ts",
+  "packages/ops/create-sailor/src/steps/scaffold.ts",
+  "packages/ops/create-sailor/src/ui/banner.ts",
+  "packages/ops/create-sailor/src/utils/config.ts",
+  "packages/ops/create-sailor/src/utils/first-run.ts",
+  "packages/ops/create-sailor/src/utils/git.ts",
+  "packages/ops/create-sailor/src/utils/governance-lints.ts",
+  "packages/ops/create-sailor/src/utils/license-emit.ts",
+  "packages/ops/create-sailor/src/utils/nebutra-versions.ts",
+  "packages/ops/create-sailor/src/utils/welcome.ts",
+  "packages/ops/preset/src/config-loader.ts",
+  "packages/ops/preset/src/config.ts",
+  "packages/ops/preset/src/index.ts",
+  "packages/ops/preset/src/nebutra-package-versions.ts",
+  "packages/platform/router-supply/src/resolve.ts",
 ] as const;
 
 export interface GovernanceLintsResult {
@@ -296,11 +279,23 @@ function rebuildLintScript(existing: string | undefined, lints: string[]): strin
   return [head, ...lints].join(" && ");
 }
 
-function filterBrandLiteralBaseline(targetDir: string): string[] {
-  const pattern = new RegExp(BRAND_LITERALS_DEFAULTS.allowExpressions.join("|"));
+/**
+ * Filter candidate baseline entries using the exact same rules as
+ * `scripts/governance/lint-brand-literals.mjs`:
+ *   - Honor `knownExemptPatterns`
+ *   - Honor top-level `@brand-exempt` file-header escape hatch
+ *   - Ignore comment lines (`//`, `*`, `/*`) before matching literal patterns
+ */
+export function filterBrandLiteralBaseline(targetDir: string): string[] {
+  const literalRe = new RegExp(BRAND_LITERALS_DEFAULTS.allowExpressions.join("|"));
+  const commentRe = /^\s*(\/\/|\*|\/\*)/;
+  const exemptRes = BRAND_LITERALS_DEFAULTS.knownExemptPatterns.map((p) => new RegExp(p));
   return BRAND_LITERALS_BASELINE_ALLOWLIST.filter((relPath) => {
+    if (exemptRes.some((re) => re.test(relPath))) return false;
     try {
-      return pattern.test(fs.readFileSync(path.join(targetDir, relPath), "utf8"));
+      const src = fs.readFileSync(path.join(targetDir, relPath), "utf8");
+      if (/\/\/\s*@brand-exempt/.test(src)) return false;
+      return src.split("\n").some((line) => !commentRe.test(line) && literalRe.test(line));
     } catch {
       return false;
     }

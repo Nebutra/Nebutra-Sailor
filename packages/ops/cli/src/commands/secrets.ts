@@ -2,6 +2,7 @@ import { stdin as processStdin } from "node:process";
 import * as p from "@clack/prompts";
 import type { Command } from "commander";
 import pc from "picocolors";
+import { resolveAccessToken } from "../utils/credentials-store";
 import { ExitCode } from "../utils/exit-codes";
 import { debug, output, status } from "../utils/output";
 
@@ -35,6 +36,14 @@ interface AuditEntry {
   message?: string;
 }
 
+interface VaultConnection {
+  baseUrl: string;
+  token: string;
+}
+
+const VAULT_SETUP_HINT =
+  "For a hosted tenant vault, set NEBUTRA_API_URL and authenticate with `nebutra login`. For local project secrets, use `nebutra sync` or `.env.local`.";
+
 /**
  * Read input from stdin (used for secret values)
  */
@@ -55,45 +64,144 @@ async function readStdinSecure(): Promise<string> {
   });
 }
 
+function emitDryRun(
+  action: string,
+  details: Record<string, unknown>,
+  options: SecretsCommandOptions,
+): never {
+  const payload = {
+    mode: "dry-run",
+    action,
+    ...(options.tenant ? { tenant: options.tenant } : {}),
+    ...details,
+  };
+  if (options.format === "json") {
+    output(payload, { format: "json" });
+  } else {
+    status(`[dry-run] Would execute secrets ${action}`, "info");
+    for (const [k, v] of Object.entries(details)) {
+      if (v !== undefined) {
+        status(`  ${k}: ${String(v)}`, "info");
+      }
+    }
+  }
+  process.exit(ExitCode.DRY_RUN_OK);
+}
+
+async function requireVaultConnection(options: SecretsCommandOptions): Promise<VaultConnection> {
+  const rawApiUrl = process.env.NEBUTRA_API_URL?.trim();
+  if (!rawApiUrl) {
+    const message = `Tenant vault API is not configured (NEBUTRA_API_URL is not set). ${VAULT_SETUP_HINT}`;
+    if (options.format === "json") {
+      output(
+        {
+          error: "Vault API not configured",
+          message,
+          exitCode: ExitCode.CONFIG_ERROR,
+        },
+        { format: "json" },
+      );
+    } else {
+      status(message, "error");
+    }
+    process.exit(ExitCode.CONFIG_ERROR);
+  }
+
+  const resolved = await resolveAccessToken();
+  if (!resolved || resolved.expired) {
+    const reason = resolved?.expired ? "Access token has expired" : "Not logged in";
+    const message = `${reason}. Run \`nebutra login\` to access the hosted tenant vault, or use \`nebutra sync\` / \`.env.local\` for local secrets.`;
+    if (options.format === "json") {
+      output(
+        {
+          error: reason,
+          message,
+          exitCode: ExitCode.PERMISSION_DENIED,
+        },
+        { format: "json" },
+      );
+    } else {
+      status(message, "error");
+    }
+    process.exit(ExitCode.PERMISSION_DENIED);
+  }
+
+  return {
+    baseUrl: rawApiUrl.replace(/\/+$/, ""),
+    token: resolved.token,
+  };
+}
+
+async function vaultRequest<T>(
+  conn: VaultConnection,
+  path: string,
+  options: SecretsCommandOptions,
+  init: RequestInit = {},
+): Promise<T> {
+  const headers: Record<string, string> = {
+    authorization: `Bearer ${conn.token}`,
+    "content-type": "application/json",
+    ...(options.tenant ? { "x-tenant-id": options.tenant } : {}),
+  };
+
+  let res: Response;
+  try {
+    res = await fetch(`${conn.baseUrl}/api/v1/vault${path}`, {
+      ...init,
+      headers: {
+        ...headers,
+        ...(init.headers as Record<string, string> | undefined),
+      },
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch (error) {
+    status(
+      `Could not reach tenant vault at ${conn.baseUrl}: ${error instanceof Error ? error.message : String(error)}`,
+      "error",
+    );
+    process.exit(ExitCode.ERROR);
+  }
+
+  if (res.status === 401 || res.status === 403) {
+    status("Vault authentication rejected. Run `nebutra login` to refresh credentials.", "error");
+    process.exit(ExitCode.PERMISSION_DENIED);
+  }
+
+  if (res.status === 404) {
+    status(`Requested secret or vault endpoint not found (${path}).`, "error");
+    process.exit(ExitCode.NOT_FOUND);
+  }
+
+  if (!res.ok) {
+    status(`Vault API returned HTTP ${res.status}.`, "error");
+    process.exit(ExitCode.ERROR);
+  }
+
+  return (await res.json()) as T;
+}
+
 /**
  * `nebutra secrets list` — List encrypted secrets (metadata only)
  */
 async function handleList(options: SecretsCommandOptions): Promise<void> {
-  status("Fetching secret metadata...", "info");
+  if (options.dryRun) {
+    emitDryRun("list", { endpoint: "/api/v1/vault/secrets" }, options);
+  }
 
-  // Mock secret list (in real implementation, would query vault service)
-  const mockSecrets: SecretMetadata[] = [
-    {
-      key: "openai_key",
-      tenant: options.tenant || "org_123",
-      createdAt: "2024-03-15T10:30:00Z",
-      updatedAt: "2024-03-30T14:22:00Z",
-      description: "OpenAI API key for embeddings",
-      masked: true,
-    },
-    {
-      key: "stripe_sk",
-      tenant: options.tenant || "org_123",
-      createdAt: "2024-03-10T08:15:00Z",
-      updatedAt: "2024-03-25T09:45:00Z",
-      description: "Stripe secret key",
-      masked: true,
-    },
-    {
-      key: "github_token",
-      tenant: options.tenant || "org_123",
-      createdAt: "2024-03-20T16:30:00Z",
-      updatedAt: "2024-03-29T11:20:00Z",
-      description: "GitHub API token",
-      masked: true,
-    },
-  ];
+  const conn = await requireVaultConnection(options);
+  if (options.format !== "json") {
+    status("Fetching secret metadata...", "info");
+  }
+
+  const data = await vaultRequest<{ secrets: SecretMetadata[] }>(conn, "/secrets", options);
+  const secrets = data.secrets ?? [];
 
   if (options.format === "json") {
-    output(mockSecrets, { format: "json" });
+    output(secrets, { format: "json" });
+  } else if (secrets.length === 0) {
+    status("No secrets stored in tenant vault.", "info");
   } else {
-    status("Secrets for tenant: " + (options.tenant || "org_123"), "info");
-    for (const secret of mockSecrets) {
+    for (const secret of secrets) {
       const desc = secret.description ? ` — ${secret.description}` : "";
       status(`${pc.cyan(secret.key)}${pc.gray(desc)}`, "info");
       status(`  Updated: ${secret.updatedAt}`, "info");
@@ -110,10 +218,31 @@ async function handleSet(key: string, options: SecretsCommandOptions): Promise<v
     process.exit(ExitCode.INVALID_ARGS);
   }
 
-  let value: string;
+  if (options.value !== undefined && options.value.trim().length === 0) {
+    status("Secret value cannot be empty", "error");
+    process.exit(ExitCode.INVALID_ARGS);
+  }
 
-  if (options.value) {
+  if (options.value && options.format !== "json") {
     status("WARNING: Using --value flag exposes secret in shell history. Prefer stdin.", "warn");
+  }
+
+  if (options.dryRun) {
+    emitDryRun(
+      "set",
+      {
+        key,
+        ...(options.description ? { description: options.description } : {}),
+        endpoint: `/api/v1/vault/secrets/${encodeURIComponent(key)}`,
+      },
+      options,
+    );
+  }
+
+  const conn = await requireVaultConnection(options);
+
+  let value: string;
+  if (options.value) {
     value = options.value;
   } else {
     status("Enter secret value (will not echo). Press Ctrl+D when done:", "info");
@@ -130,20 +259,25 @@ async function handleSet(key: string, options: SecretsCommandOptions): Promise<v
     process.exit(ExitCode.INVALID_ARGS);
   }
 
-  status(`Setting secret ${pc.cyan(key)}...`, "info");
+  await vaultRequest<unknown>(conn, `/secrets/${encodeURIComponent(key)}`, options, {
+    method: "PUT",
+    body: JSON.stringify({
+      value,
+      ...(options.description ? { description: options.description } : {}),
+    }),
+  });
 
-  if (options.dryRun) {
-    status(
-      `Would encrypt and store secret ${key} for tenant ${options.tenant || "org_123"}`,
-      "info",
+  if (options.format === "json") {
+    output(
+      {
+        key,
+        ...(options.tenant ? { tenant: options.tenant } : {}),
+        stored: true,
+      },
+      { format: "json" },
     );
-    return;
-  }
-
-  // Mock set operation
-  status(`Secret ${pc.cyan(key)} encrypted and stored successfully`, "success");
-  if (options.description) {
-    status(`Description: ${options.description}`, "info");
+  } else {
+    status(`Secret ${pc.cyan(key)} encrypted and stored in tenant vault`, "success");
   }
 }
 
@@ -156,27 +290,43 @@ async function handleGet(key: string, options: SecretsCommandOptions): Promise<v
     process.exit(ExitCode.INVALID_ARGS);
   }
 
-  status(`Retrieving secret ${pc.cyan(key)}...`, "info");
+  if (options.dryRun) {
+    emitDryRun(
+      "get",
+      {
+        key,
+        unmask: Boolean(options.unmask),
+        endpoint: `/api/v1/vault/secrets/${encodeURIComponent(key)}`,
+      },
+      options,
+    );
+  }
 
-  // Mock get operation
-  const secretValue = "sk_live_abc123xyz789...";
-  const displayValue = options.unmask ? secretValue : "***masked***";
+  const conn = await requireVaultConnection(options);
+  const query = options.unmask ? "?unmask=true" : "";
+  const data = await vaultRequest<{
+    key: string;
+    tenant?: string;
+    value?: string;
+    encrypted?: boolean;
+  }>(conn, `/secrets/${encodeURIComponent(key)}${query}`, options);
 
-  if (!options.unmask) {
+  const displayValue = options.unmask ? (data.value ?? "") : "***masked***";
+  if (!options.unmask && options.format !== "json") {
     status(`Secret value is ${pc.yellow("masked")}. Use --unmask to display.`, "warn");
   }
 
-  const output_data = {
-    key,
-    tenant: options.tenant || "org_123",
+  const payload = {
+    key: data.key ?? key,
+    ...(data.tenant || options.tenant ? { tenant: data.tenant ?? options.tenant } : {}),
     value: displayValue,
-    encrypted: true,
+    encrypted: data.encrypted ?? true,
   };
 
   if (options.format === "json") {
-    output(output_data, { format: "json" });
+    output(payload, { format: "json" });
   } else {
-    status(`${pc.cyan(key)}: ${displayValue}`, "info");
+    status(`${pc.cyan(payload.key)}: ${displayValue}`, "info");
   }
 }
 
@@ -189,9 +339,27 @@ async function handleRotate(key: string, options: SecretsCommandOptions): Promis
     process.exit(ExitCode.INVALID_ARGS);
   }
 
+  if (options.dryRun) {
+    emitDryRun(
+      "rotate",
+      {
+        key,
+        endpoint: `/api/v1/vault/secrets/${encodeURIComponent(key)}/rotate`,
+      },
+      options,
+    );
+  }
+
   const isInteractive = process.stdin.isTTY === true && process.stdout.isTTY === true;
 
-  if (!options.yes && !options.dryRun && isInteractive) {
+  if (!options.yes && !isInteractive) {
+    status("Key rotation requires --yes confirmation", "error");
+    process.exit(ExitCode.INVALID_ARGS);
+  }
+
+  const conn = await requireVaultConnection(options);
+
+  if (!options.yes && isInteractive) {
     const confirmed = await p.confirm({
       message: `Rotate encryption key for ${pc.cyan(key)}? This will re-encrypt with new key material.`,
       initialValue: false,
@@ -203,80 +371,62 @@ async function handleRotate(key: string, options: SecretsCommandOptions): Promis
     }
   }
 
-  if (!options.yes && !options.dryRun && !isInteractive) {
-    status("Key rotation requires --yes confirmation", "error");
-    process.exit(ExitCode.INVALID_ARGS);
+  const result = await vaultRequest<{ key?: string; keyVersion?: string }>(
+    conn,
+    `/secrets/${encodeURIComponent(key)}/rotate`,
+    options,
+    { method: "POST" },
+  );
+
+  if (options.format === "json") {
+    output(
+      { key: result.key ?? key, rotated: true, keyVersion: result.keyVersion },
+      { format: "json" },
+    );
+  } else {
+    status(`Encryption key for ${pc.cyan(key)} rotated`, "success");
+    if (result.keyVersion) {
+      status(`New key version: ${pc.dim(result.keyVersion)}`, "info");
+    }
   }
-
-  status(`Rotating encryption key for ${pc.cyan(key)}...`, "info");
-
-  if (options.dryRun) {
-    status(`Would rotate encryption key for ${key}`, "info");
-    return;
-  }
-
-  // Mock rotation
-  status(`Encryption key for ${pc.cyan(key)} rotated successfully`, "success");
-  status(`New key version: ${pc.dim("v2")}`, "info");
 }
 
 /**
  * `nebutra secrets audit` — Secret access audit log
  */
 async function handleAudit(options: SecretsCommandOptions): Promise<void> {
-  status("Fetching audit log...", "info");
+  const limit = Number.isFinite(Number(options.limit)) ? Number(options.limit) : 50;
 
-  // Mock audit log
-  const mockAudit: AuditEntry[] = [
-    {
-      timestamp: "2024-03-30T14:52:00Z",
-      action: "read",
-      key: "openai_key",
-      actor: "api_service",
-      success: true,
-    },
-    {
-      timestamp: "2024-03-30T14:22:00Z",
-      action: "write",
-      key: "openai_key",
-      actor: "claude_user",
-      success: true,
-    },
-    {
-      timestamp: "2024-03-30T13:45:00Z",
-      action: "read",
-      key: "stripe_sk",
-      actor: "billing_worker",
-      success: true,
-    },
-    {
-      timestamp: "2024-03-30T11:30:00Z",
-      action: "rotate",
-      key: "github_token",
-      actor: "admin_user",
-      success: true,
-    },
-    {
-      timestamp: "2024-03-30T10:15:00Z",
-      action: "read",
-      key: "unknown_key",
-      actor: "unauthorized_service",
-      success: false,
-      message: "Key not found",
-    },
-  ];
-
-  let filtered = mockAudit;
-
-  if (options.limit) {
-    filtered = filtered.slice(0, options.limit);
+  if (options.dryRun) {
+    emitDryRun(
+      "audit",
+      {
+        limit,
+        ...(options.since ? { since: options.since } : {}),
+        endpoint: "/api/v1/vault/audit",
+      },
+      options,
+    );
   }
 
+  const conn = await requireVaultConnection(options);
+  const params = new URLSearchParams({ limit: String(limit) });
+  if (options.since) params.set("since", options.since);
+
+  const data = await vaultRequest<{ entries: AuditEntry[] }>(
+    conn,
+    `/audit?${params.toString()}`,
+    options,
+  );
+  const entries = data.entries ?? [];
+
   if (options.format === "json") {
-    output(filtered, { format: "json" });
+    output(entries, { format: "json" });
+  } else if (entries.length === 0) {
+    status("No audit log entries found.", "info");
   } else {
     status("Secret Access Audit Log", "info");
-    for (const entry of filtered) {
+    for (const entry of entries) {
       const icon = entry.success ? pc.green("✓") : pc.red("✖");
       status(
         `${icon} ${entry.timestamp} ${pc.cyan(entry.action)} ${entry.key}`,
@@ -291,52 +441,71 @@ async function handleAudit(options: SecretsCommandOptions): Promise<void> {
  * `nebutra secrets verify` — Verify vault configuration
  */
 async function handleVerify(options: SecretsCommandOptions): Promise<void> {
-  status("Verifying vault configuration...", "info");
+  if (options.dryRun) {
+    emitDryRun("verify", { endpoint: "/api/v1/vault/health" }, options);
+  }
 
-  const checks: Array<{ name: string; healthy: boolean; message: string }> = [];
+  const rawApiUrl = process.env.NEBUTRA_API_URL?.trim();
+  const resolved = await resolveAccessToken();
+  const validToken = resolved && !resolved.expired ? resolved.token : null;
 
-  // Check KMS connectivity
-  checks.push({
-    name: "KMS Connectivity",
-    healthy: true,
-    message: "Connected to AWS KMS",
-  });
+  if (!rawApiUrl || !validToken) {
+    const checks = [
+      {
+        name: "NEBUTRA_API_URL",
+        healthy: Boolean(rawApiUrl),
+        message: rawApiUrl
+          ? `Configured (${rawApiUrl})`
+          : "Not set — set NEBUTRA_API_URL for hosted tenant vault or use `nebutra sync` / `.env.local` locally",
+      },
+      {
+        name: "Auth Session",
+        healthy: Boolean(validToken),
+        message: validToken
+          ? `Authenticated (${resolved?.source})`
+          : "Not logged in — run `nebutra login` for hosted tenant vault",
+      },
+    ];
 
-  // Check key availability
-  checks.push({
-    name: "Master Key",
-    healthy: true,
-    message: "Master encryption key available",
-  });
+    if (options.format === "json") {
+      output({ healthy: false, checks, hint: VAULT_SETUP_HINT }, { format: "json" });
+    } else {
+      status("Vault Configuration Check", "info");
+      for (const check of checks) {
+        const icon = check.healthy ? pc.green("✓") : pc.red("✖");
+        status(`${icon} ${check.name}: ${check.message}`, check.healthy ? "success" : "error");
+      }
+      status(VAULT_SETUP_HINT, "info");
+    }
 
-  // Check envelope encryption support
-  checks.push({
-    name: "Envelope Encryption",
-    healthy: true,
-    message: "HKDF envelope encryption configured",
-  });
+    process.exit(!rawApiUrl ? ExitCode.CONFIG_ERROR : ExitCode.PERMISSION_DENIED);
+  }
 
-  // Check secret storage backend
-  checks.push({
-    name: "Storage Backend",
-    healthy: true,
-    message: "PostgreSQL backend healthy",
-  });
+  const conn: VaultConnection = {
+    baseUrl: rawApiUrl.replace(/\/+$/, ""),
+    token: validToken,
+  };
+  const health = await vaultRequest<{
+    healthy: boolean;
+    checks?: Array<{ name: string; healthy: boolean; message: string }>;
+  }>(conn, "/health", options);
 
   if (options.format === "json") {
-    output(checks, { format: "json" });
+    output(health, { format: "json" });
   } else {
     status("Vault Configuration Check", "info");
-    for (const check of checks) {
+    for (const check of health.checks ?? []) {
       const icon = check.healthy ? pc.green("✓") : pc.red("✖");
       status(`${icon} ${check.name}: ${check.message}`, check.healthy ? "success" : "error");
     }
-
-    const allHealthy = checks.every((c) => c.healthy);
     status(
-      `Overall: ${allHealthy ? pc.green("HEALTHY") : pc.red("UNHEALTHY")}`,
-      allHealthy ? "success" : "error",
+      `Overall: ${health.healthy ? pc.green("HEALTHY") : pc.red("UNHEALTHY")}`,
+      health.healthy ? "success" : "error",
     );
+  }
+
+  if (!health.healthy) {
+    process.exit(ExitCode.CONFIG_ERROR);
   }
 }
 
@@ -373,7 +542,7 @@ export function registerSecretsCommand(program: Command): void {
           description: options.description,
           value: options.value,
           since: options.since,
-          limit: options.limit ?? 50,
+          limit: options.limit !== undefined ? Number(options.limit) : 50,
         };
 
         try {

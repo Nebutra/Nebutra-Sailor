@@ -93,11 +93,19 @@ export const CAPABILITY_TABLE: Record<string, CapabilitySpec> = {
     providers: [
       {
         id: "s3-compatible",
-        envKeys: ["S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY", "S3_ENDPOINT"],
+        envKeys: ["S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"],
+      },
+      {
+        id: "r2",
+        envKeys: ["R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"],
+      },
+      {
+        id: "aws-s3",
+        envKeys: ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"],
       },
     ],
     degrade: { kind: "fallback", provider: "local" },
-    next: "set S3_ACCESS_KEY_ID/S3_SECRET_ACCESS_KEY/S3_ENDPOINT (or AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY) for S3/R2 storage",
+    next: "set S3_ACCESS_KEY_ID/S3_SECRET_ACCESS_KEY, R2_ACCESS_KEY_ID/R2_SECRET_ACCESS_KEY, or AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY for S3/R2 storage",
   },
   queue: {
     providers: [{ id: "qstash", envKeys: ["QSTASH_TOKEN"] }],

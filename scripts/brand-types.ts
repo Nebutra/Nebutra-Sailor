@@ -681,7 +681,6 @@ export function defaultBrandAnswers(
     repoOwner: slug,
     repoName: slug,
     social: { twitter: "", github: "", discord: "", linkedin: "" },
-    features: { web3: false, ecommerce: false, recsys: false },
     packageScope: "@nebutra",
     ...overrides,
   };

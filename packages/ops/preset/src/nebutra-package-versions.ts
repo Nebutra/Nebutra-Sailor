@@ -27,6 +27,8 @@ export const NEBUTRA_PACKAGE_VERSIONS: Record<string, string> = {
   // Design layer (consumed by every scaffolded app)
   "@nebutra/ui": "^4.0.1",
   "@nebutra/tokens": "^4.0.1",
+  "@nebutra/theme": "^4.0.1",
+  "@nebutra/fonts": "^4.0.1",
   "@nebutra/icons": "^4.0.1",
   "@nebutra/brand": "^4.0.1",
   "@nebutra/design-tokens": "^4.0.1",
@@ -53,13 +55,29 @@ export const NEBUTRA_PACKAGE_VERSIONS: Record<string, string> = {
   "@nebutra/webhooks": "^4.0.1",
   "@nebutra/uploads": "^4.0.1",
   "@nebutra/email": "^4.0.1",
+  "@nebutra/integration-vault": "^4.0.1",
 
   // AI
   "@nebutra/agents": "^4.0.1",
+  "@nebutra/agent-runtime": "^4.0.1",
+  "@nebutra/ai-providers": "^4.0.1",
+  "@nebutra/atelier-canvas": "^4.0.1",
+  "@nebutra/event-log": "^4.0.1",
+  "@nebutra/execution-policy": "^4.0.1",
+  "@nebutra/knowledge-rag": "^4.0.1",
   "@nebutra/mcp": "^4.0.1",
+  "@nebutra/reel": "^4.0.1",
+  "@nebutra/sandbox-runtime": "^4.0.1",
+  "@nebutra/tool-registry": "^4.0.1",
 
   // Platform
+  "@nebutra/capability-kit": "^4.0.1",
+  "@nebutra/errors": "^4.0.1",
+  "@nebutra/graph-model": "^4.0.1",
   "@nebutra/logger": "^4.0.1",
+  "@nebutra/provider-factory": "^4.0.1",
+  "@nebutra/tenant-store": "^4.0.1",
+  "@nebutra/trace-store": "^4.0.1",
 };
 
 /**
