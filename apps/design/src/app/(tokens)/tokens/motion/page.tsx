@@ -62,7 +62,7 @@ function DurationBar({ duration, easing }: { duration: string; easing: string })
 function StaggerStrip({ step, longest }: { step: ScaleStep; longest: number }) {
   const total = longest * 4;
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4">
+    <div className="flex flex-col gap-2 rounded-lg border border-hairline bg-card p-4">
       <div className="flex items-center justify-between gap-3">
         <CopyTokenPill label={step.cssVar} value={`var(${step.cssVar})`} />
         <span className="font-mono text-muted-foreground text-xs tabular-nums">{step.value}</span>
@@ -86,7 +86,7 @@ function StaggerStrip({ step, longest }: { step: ScaleStep; longest: number }) {
 
 function DistanceBar({ step, longest }: { step: ScaleStep; longest: number }) {
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4">
+    <div className="flex flex-col gap-2 rounded-lg border border-hairline bg-card p-4">
       <div className="flex items-center justify-between gap-3">
         <CopyTokenPill label={step.cssVar} value={`var(${step.cssVar})`} />
         <span className="font-mono text-muted-foreground text-xs tabular-nums">{step.value}</span>
@@ -172,7 +172,7 @@ export default function MotionPage() {
             const cssVar = `--spring-${spring.name}`;
             return (
               <figure
-                className="m-0 flex flex-col gap-3 rounded-lg border border-border bg-card p-4"
+                className="m-0 flex flex-col gap-3 rounded-lg border border-hairline bg-card p-4"
                 key={spring.name}
               >
                 <SpringCurveSvg
@@ -217,7 +217,7 @@ export default function MotionPage() {
           dangerouslySetInnerHTML={{ __html: railKeyframes(rails.map((r) => r.token.resolved)) }}
         />
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="space-y-4 rounded-lg border border-border bg-card p-5">
+          <div className="space-y-4 rounded-lg border border-hairline bg-card p-5">
             <h3 className="m-0 font-sans text-base text-foreground">
               <LocaleText en="Duration rails" zh="时长轨道" />
             </h3>
@@ -235,7 +235,7 @@ export default function MotionPage() {
             })}
           </div>
 
-          <div className="space-y-4 rounded-lg border border-border bg-card p-5">
+          <div className="space-y-4 rounded-lg border border-hairline bg-card p-5">
             <h3 className="m-0 font-sans text-base text-foreground">
               <LocaleText en="Easing curves" zh="缓动曲线" />
             </h3>

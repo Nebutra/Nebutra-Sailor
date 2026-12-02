@@ -1,6 +1,13 @@
 "use client";
 
-import { AnimateIn, AnimateInGroup, AnimateSwap, Badge, Button } from "@nebutra/ui/primitives";
+import {
+  AnimateIn,
+  AnimateInGroup,
+  AnimateSwap,
+  Badge,
+  Button,
+  Card,
+} from "@nebutra/ui/primitives";
 import * as React from "react";
 import {
   Aside,
@@ -21,14 +28,6 @@ const SLIDE_PRESETS = new Set([
   "slideFromTop",
   "slideFromBottom",
 ]);
-
-function Card({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="rounded-lg bg-background p-4 text-foreground text-sm shadow-ambient-sm">
-      {children}
-    </div>
-  );
-}
 
 export default function AnimateInDemo({ derived }: DemoProps) {
   const presets = derived.axes.preset ?? [];
@@ -55,15 +54,19 @@ export default function AnimateInDemo({ derived }: DemoProps) {
             {presets.map((preset) => (
               <Specimen key={preset} label={preset}>
                 {SLIDE_PRESETS.has(preset) ? (
-                  <div className="h-20 w-36 overflow-hidden rounded-lg bg-muted/60">
-                    <AnimateIn key={`${preset}-${run}`} preset={preset as never}>
-                      <Card>{preset}</Card>
+                  <div className="flex h-20 w-36 items-center overflow-hidden rounded-lg bg-muted/60 p-2">
+                    <AnimateIn className="w-full" key={`${preset}-${run}`} preset={preset as never}>
+                      <Card className="px-3 py-2 text-sm" padding="sm">
+                        {preset}
+                      </Card>
                     </AnimateIn>
                   </div>
                 ) : (
                   <div className="w-36">
                     <AnimateIn key={`${preset}-${run}`} preset={preset as never}>
-                      <Card>{preset}</Card>
+                      <Card className="px-3 py-2 text-sm" padding="sm">
+                        {preset}
+                      </Card>
                     </AnimateIn>
                   </div>
                 )}
@@ -93,7 +96,9 @@ export default function AnimateInDemo({ derived }: DemoProps) {
               >
                 {Array.from({ length: 6 }, (_, i) => (
                   <AnimateIn key={i} preset="fadeUp">
-                    <Card>Item {i + 1}</Card>
+                    <Card className="px-3 py-2 text-sm" padding="sm">
+                      Item {i + 1}
+                    </Card>
                   </AnimateIn>
                 ))}
               </AnimateInGroup>
@@ -116,7 +121,9 @@ export default function AnimateInDemo({ derived }: DemoProps) {
             <Specimen key={delay} label={`delay={${delay}}`}>
               <div className="w-32">
                 <AnimateIn delay={delay} key={`${delay}-${run}`} preset="emerge">
-                  <Card>{delay}s</Card>
+                  <Card className="px-3 py-2 text-sm tabular-nums" padding="sm">
+                    {delay}s
+                  </Card>
                 </AnimateIn>
               </div>
             </Specimen>
@@ -138,7 +145,7 @@ export default function AnimateInDemo({ derived }: DemoProps) {
               </ControlButton>
             ))}
           </Row>
-          <div className="min-h-24 rounded-lg bg-background p-4">
+          <div className="min-h-24 rounded-lg border border-hairline bg-background p-4">
             <AnimateSwap preset="swap" swapKey={swapIndex}>
               <div className="flex flex-col gap-2">
                 <div className="font-medium text-foreground text-sm">{panes[swapIndex]}</div>
@@ -157,16 +164,18 @@ export default function AnimateInDemo({ derived }: DemoProps) {
         note="inView defers the animation until the element enters the viewport, once."
         title="Scroll-triggered"
       >
-        <div className="h-40 overflow-y-auto rounded-lg bg-background p-4">
-          <div className="h-32 text-muted-foreground text-sm">Scroll down inside this box.</div>
+        <div className="h-44 overflow-y-auto rounded-lg border border-hairline bg-background p-4">
+          <div className="h-28 text-muted-foreground text-sm">Scroll down inside this box.</div>
           <AnimateInGroup className="flex flex-col gap-2" inView stagger="normal">
             {Array.from({ length: 5 }, (_, i) => (
               <AnimateIn inView key={i} preset="emerge">
-                <Card>Revealed on scroll — {i + 1}</Card>
+                <Card className="px-3 py-2 text-sm" padding="sm">
+                  Revealed on scroll — {i + 1}
+                </Card>
               </AnimateIn>
             ))}
           </AnimateInGroup>
-          <div className="h-32" />
+          <div className="h-24" />
         </div>
       </State>
 
@@ -202,9 +211,10 @@ export default function AnimateInDemo({ derived }: DemoProps) {
       <Aside title="Why raw motion.div is banned">
         <p>
           CLAUDE.md forbids <code>motion.div</code> with hand-typed values. The reason is on this
-          page: the presets carry the brand's durations and easings, and they read reduced-motion
-          for you. A hand-written <code>initial={"{{ opacity: 0, y: 20 }}"}</code> does neither, and
-          there are currently ten presets it would have to keep in step with by hand.
+          page: the presets carry the brand&apos;s durations and easings, and they read
+          reduced-motion for you. A hand-written <code>initial={"{{ opacity: 0, y: 20 }}"}</code>{" "}
+          does neither, and there are currently ten presets it would have to keep in step with by
+          hand.
         </p>
       </Aside>
     </DemoPage>

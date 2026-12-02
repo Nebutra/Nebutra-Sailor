@@ -3,18 +3,16 @@ import type * as React from "react";
 import { AgentConsumeBar, type AgentSpecAxis } from "@/components/agent-consume-bar";
 import { ApiBlocks } from "@/components/component-api-table";
 import { InstallCard } from "@/components/component-code";
-import { A11yList, DoDont, KeyboardTable } from "@/components/component-guidance";
-import { ComponentMaintainers } from "@/components/component-maintainers";
+import { ComponentDetailTabs } from "@/components/component-detail-tabs";
 import { ComponentSection } from "@/components/component-section";
-import { UsedBy } from "@/components/component-used-by";
 import { LocaleText } from "@/components/locale-provider";
 import { apiForEntry } from "@/lib/components/api-docs";
 import { mergeCva } from "@/lib/components/api-merge";
+import { getComponentBlurb } from "@/lib/components/blurbs-zh";
 import { importLine } from "@/lib/components/code-gen";
 import type { DemoProps, Derived } from "@/lib/components/derived";
 import { LIVE_DOCS } from "@/lib/components/docs";
 import { GUIDANCE } from "@/lib/components/guidance";
-import { PreviewTheme } from "@/lib/components/preview-theme";
 import type { ComponentEntry } from "@/lib/components/registry";
 import { COMPONENTS, COMPONENTS_BY_SLUG, GROUPS } from "@/lib/components/registry";
 import {
@@ -123,14 +121,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const apiBlocks = blocks.map((block) => mergeCva(block, derived.cva));
   const guidance = GUIDANCE[entry.slug];
 
-  const importLine = importLineFor(entry, group?.importPath ?? "@nebutra/ui");
-
-  const axes = [
-    ...Object.values(derived.cva).flatMap((spec) =>
-      Object.entries(spec.variants).map(([name, values]) => ({ name, count: values.length })),
-    ),
-    ...Object.entries(derived.axes).map(([name, values]) => ({ name, count: values.length })),
-  ];
+  const canonicalImport = importLineFor(entry, group?.importPath ?? "@nebutra/ui");
 
   const specAxes: AgentSpecAxis[] = [
     ...Object.values(derived.cva).flatMap((spec) =>
@@ -139,25 +130,35 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
     ...Object.entries(derived.axes).map(([name, values]) => ({ name, values })),
   ];
 
+  const primaryPropCount = apiBlocks[0]
+    ? apiBlocks[0].props.length + apiBlocks[0].signatures.length
+    : 0;
+
   return (
     <div className="flex flex-col">
       <PageHeader eyebrow={`components / ${entry.slug}`} title={entry.name}>
-        <p>{entry.blurb}</p>
+        <p>
+          <LocaleText en={getComponentBlurb(entry, false)} zh={getComponentBlurb(entry, true)} />
+        </p>
       </PageHeader>
 
-      <div className="-mt-4 mb-12 max-w-3xl">
-        <InstallCard importLine={importLine} />
-        <AgentConsumeBar
-          axes={specAxes}
-          blurb={entry.blurb}
-          covers={entry.covers}
-          importLine={importLine}
-          name={entry.name}
-          slug={entry.slug}
-          sourceFile={derived.sourceFile}
-          {...(guidance?.a11y
-            ? { a11y: guidance.a11y.map((item) => `${item.title}: ${item.body}`) }
-            : {})}
+      <div className="-mt-3 mb-10 max-w-4xl">
+        <InstallCard
+          actions={
+            <AgentConsumeBar
+              axes={specAxes}
+              blurb={entry.blurb}
+              covers={entry.covers}
+              importLine={canonicalImport}
+              name={entry.name}
+              slug={entry.slug}
+              sourceFile={derived.sourceFile}
+              {...(guidance?.a11y
+                ? { a11y: guidance.a11y.map((item) => `${item.title}: ${item.body}`) }
+                : {})}
+            />
+          }
+          importLine={canonicalImport}
         />
       </div>
 
@@ -167,7 +168,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             <p>
               <LocaleText
                 en="Change a prop and the component and the code beside it change together."
-                zh="调整右侧属性，左侧预览与下方代码同步更新。"
+                zh="调整右侧属性，左侧交互预览与可复制代码实时同步更新。"
               />
             </p>
           }
@@ -177,51 +178,12 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         </ComponentSection>
       ) : null}
 
-      <PreviewTheme>
-        <ComponentSection title="Examples">
-          <Demo derived={derived} />
-        </ComponentSection>
-        {live ? <live.StatesMatrix derived={derived} /> : null}
-      </PreviewTheme>
-
-      <ComponentSection
-        note={
-          <p>
-            Read from the TypeScript types in{" "}
-            <code className="break-all font-mono text-sm">{derived.sourceFile}</code> when this site
-            is built, so it changes when the component does.
-          </p>
-        }
-        title="API"
-      >
-        <ApiBlocks blocks={apiBlocks} unresolved={unresolved} />
-      </ComponentSection>
-
-      {guidance?.keyboard || guidance?.a11y ? (
-        <ComponentSection title="Keyboard and accessibility">
-          <div className="flex flex-col gap-10">
-            {guidance.keyboard ? <KeyboardTable rows={guidance.keyboard} /> : null}
-            {guidance.a11y ? <A11yList items={guidance.a11y} /> : null}
-          </div>
-        </ComponentSection>
-      ) : null}
-
-      {guidance?.dos && guidance.donts ? (
-        <ComponentSection title="Do and don't">
-          <DoDont donts={guidance.donts} dos={guidance.dos} />
-        </ComponentSection>
-      ) : null}
-
-      <ComponentSection title="Used in">
-        <UsedBy entry={entry} />
-      </ComponentSection>
-
-      <ComponentMaintainers
-        axes={axes}
-        demoFile={`apps/design/src/lib/components/demos/${entry.slug}.tsx`}
-        registryFile="apps/design/src/lib/components/registry.ts"
-        sourceFile={derived.sourceFile}
-        storyFile={derived.storyFile}
+      <ComponentDetailTabs
+        apiContent={<ApiBlocks blocks={apiBlocks} unresolved={unresolved} />}
+        apiPropCount={primaryPropCount}
+        examplesContent={<Demo derived={derived} />}
+        guidance={guidance}
+        statesContent={live ? <live.StatesMatrix derived={derived} /> : null}
       />
     </div>
   );

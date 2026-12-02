@@ -1,32 +1,11 @@
 "use client";
 
-/**
- * Each duration rail on the thing it actually governs.
- *
- * A bar sliding across a track shows that one number is bigger than another,
- * which the table above already says in digits. What it cannot show is the only
- * question worth asking of a duration token: does this feel right *for the job
- * it is named after*. 100ms is correct for a button press and absurd for a hero
- * entrance, and no amount of animating a rectangle communicates that.
- *
- * The tokens name their own carriers — the source descriptions read "hover,
- * focus, toggle, button press", "modal open, dropdown reveal, tab switch",
- * "slide-in, expand, accordion, drawer", "landing reveal". So each one is
- * demonstrated on one of those, using the real component, driven by the real
- * token. They run on one clock so the four can be compared in a single pass,
- * and the pass repeats because a motion demo you cannot re-watch is a motion
- * demo you have to catch.
- */
-
 import { ChevronDown } from "@nebutra/icons";
 import { Badge, Button, StatusDot } from "@nebutra/ui/primitives";
 import * as React from "react";
+import { useDesignLocale } from "@/components/locale-provider";
 
-/** One pass, then a beat before the next. Long enough that the 500ms carrier
- *  finishes and is legible at rest before everything resets. */
 const CYCLE_MS = 2600;
-
-/** When each carrier flips inside the cycle — all together, as the rails do. */
 const START_MS = 400;
 
 function useCycle(): boolean {
@@ -66,55 +45,61 @@ function Carrier({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-[var(--radius-lg)] bg-card p-5 shadow-ambient-sm">
+    <div className="flex flex-col gap-3 rounded-[var(--radius-lg)] border border-hairline bg-card p-5 shadow-ambient-sm">
       <div className="flex items-baseline justify-between gap-3">
-        <code className="font-mono text-xs text-foreground">--{token}</code>
-        <code className="font-mono text-xs text-muted-foreground tabular-nums">{value}</code>
+        <code className="font-mono text-foreground text-xs">--{token}</code>
+        <code className="font-mono text-muted-foreground text-xs tabular-nums">{value}</code>
       </div>
       <div className="flex min-h-[104px] items-center justify-center overflow-hidden">
         {children}
       </div>
-      <p className="text-xs text-muted-foreground leading-snug">{job}</p>
+      <p className="m-0 text-muted-foreground text-xs leading-snug">{job}</p>
     </div>
   );
 }
 
 export function DurationCarriers() {
+  const { t } = useDesignLocale();
   const on = useCycle();
 
   return (
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      {/* micro — the press. The only duration a finger can out-run: at 100ms the
-          state has changed before you have finished pressing. */}
       <Carrier
-        job="Micro-feedback: hover, focus, toggle, button press"
+        job={t(
+          "Micro-feedback: hover, focus, toggle, button press",
+          "微反馈轨道：悬停、聚焦、开关切换与按钮按压",
+        )}
         token="duration-micro"
         value="100ms"
       >
         <Button
-          className="transition-[transform,background-color,box-shadow] ease-out"
+          className="shrink-0 whitespace-nowrap transition-[transform,background-color,box-shadow] ease-out"
           size="sm"
           style={{
             transitionDuration: "var(--duration-micro)",
             transform: on ? "translateY(1px) scale(0.97)" : "none",
           }}
+          type="button"
         >
-          Deploy
+          {t("Deploy", "立即部署")}
         </Button>
       </Carrier>
 
-      {/* flow — the switch. Long enough to be followed, short enough that it is
-          not an event. */}
       <Carrier
-        job="State flow: modal open, dropdown reveal, tab switch"
+        job={t(
+          "State flow: modal open, dropdown reveal, tab switch",
+          "状态流转轨道：对话框开启、下拉菜单展开与标签切换",
+        )}
         token="duration-flow"
         value="200ms"
       >
         <div className="relative w-full max-w-[180px]">
           <div className="flex rounded-[var(--radius-md)] bg-muted p-1 text-xs">
-            <span className="relative z-10 flex-1 py-1 text-center text-foreground">Overview</span>
+            <span className="relative z-10 flex-1 py-1 text-center text-foreground">
+              {t("Overview", "概览")}
+            </span>
             <span className="relative z-10 flex-1 py-1 text-center text-muted-foreground">
-              Logs
+              {t("Logs", "日志")}
             </span>
             <span
               className="absolute inset-y-1 w-[calc(50%-0.25rem)] rounded-[var(--radius-sm)] bg-card shadow-ambient-sm transition-transform ease-out"
@@ -127,18 +112,19 @@ export function DurationCarriers() {
         </div>
       </Carrier>
 
-      {/* reveal — the expand. The one duration where the eye is tracking a
-          moving edge rather than a state change. */}
       <Carrier
-        job="Content unveil: slide-in, expand, accordion, drawer"
+        job={t(
+          "Content unveil: slide-in, expand, accordion, drawer",
+          "内容展开轨道：面板滑入、折叠手风琴与抽屉展开",
+        )}
         token="duration-reveal"
         value="300ms"
       >
-        <div className="w-full max-w-[200px] overflow-hidden rounded-[var(--radius-md)] bg-muted/60">
-          <div className="flex items-center justify-between px-3 py-2 text-xs text-foreground">
-            Build settings
+        <div className="w-full max-w-[200px] overflow-hidden rounded-[var(--radius-md)] border border-hairline bg-muted/40">
+          <div className="flex items-center justify-between px-3 py-2 text-foreground text-xs">
+            <span>{t("Build settings", "构建设置")}</span>
             <ChevronDown
-              className="size-3.5 transition-transform ease-out"
+              className="size-3.5 shrink-0 transition-transform ease-out"
               style={{
                 transitionDuration: "var(--duration-reveal)",
                 transform: on ? "rotate(180deg)" : "none",
@@ -154,22 +140,26 @@ export function DurationCarriers() {
           >
             <div className="overflow-hidden">
               <div className="px-3 pb-2 text-2xs text-muted-foreground">
-                Framework preset, root directory, install command.
+                {t(
+                  "Framework preset, root directory, install command.",
+                  "框架预设、根目录与依赖安装命令。",
+                )}
               </div>
             </div>
           </div>
         </div>
       </Carrier>
 
-      {/* cinematic — the entrance. At 500ms this is the only one that reads as a
-          moment rather than a response; used on a button it would feel broken. */}
       <Carrier
-        job="Hero-grade entrance: landing reveal, large delight moments"
+        job={t(
+          "Hero-grade entrance: landing reveal, large delight moments",
+          "舞台叙事轨道：首屏揭幕与大尺寸视觉入场",
+        )}
         token="duration-cinematic"
         value="500ms"
       >
         <div
-          className="flex w-full max-w-[200px] flex-col gap-2 rounded-[var(--radius-md)] bg-muted/60 p-3 transition-[opacity,transform,filter] ease-out"
+          className="flex w-full max-w-[200px] flex-col gap-2 rounded-[var(--radius-md)] border border-hairline bg-muted/40 p-3 transition-[opacity,transform,filter] ease-out"
           style={{
             transitionDuration: "var(--duration-cinematic)",
             opacity: on ? 1 : 0,
@@ -179,9 +169,11 @@ export function DurationCarriers() {
         >
           <div className="flex items-center gap-2">
             <StatusDot label state="READY" />
-            <Badge variant="success">live</Badge>
+            <Badge variant="success">{t("live", "运行中")}</Badge>
           </div>
-          <span className="text-xs text-foreground">sailor-web deployed</span>
+          <span className="text-foreground text-xs">
+            {t("edge-service deployed", "边缘服务已上线")}
+          </span>
         </div>
       </Carrier>
     </div>

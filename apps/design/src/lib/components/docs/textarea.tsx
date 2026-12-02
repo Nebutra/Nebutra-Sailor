@@ -82,6 +82,7 @@ export function Playground({ derived }: DemoProps) {
           readOnly: Boolean(v.readOnly),
           required: Boolean(v.required),
           resizable: Boolean(v.resizable),
+          ...(v.resizable ? {} : { className: "resize-none" }),
           ...present({
             placeholder: String(v.placeholder) || undefined,
             description: String(v.description) || undefined,
@@ -116,6 +117,7 @@ export function StatesMatrix({ derived }: DemoProps) {
         <div className="w-48">
           <Textarea
             aria-label={`${size} ${state} release notes`}
+            className="resize-none"
             defaultValue={state === "empty" ? "" : "Improved workspace search."}
             disabled={state === "disabled"}
             placeholder="What changed?"

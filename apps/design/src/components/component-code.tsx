@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * A copyable code block, and the install/import card at the top of a page.
+ * A copyable code block, and the compact import/install command bar at the top of a page.
  *
  * Deliberately unhighlighted: a component page has dozens of snippets and a
  * colourful one in every section turns the page into a code editor. Mono,
@@ -14,6 +14,7 @@
 import { CopyButton } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
+import { useDesignLocale } from "@/components/locale-provider";
 import { Segmented } from "./segmented";
 
 /** The one frame for code on this site. */
@@ -61,14 +62,15 @@ export function CodeBlock({
   /** Drop the frame: the block sits inside a container that already draws one. */
   bare?: boolean;
 }) {
+  const { t } = useDesignLocale();
   const body = (
     <>
       <div className={cn(BAR, "border-hairline border-b")}>
-        <figcaption className={LABEL}>{label ?? "Code"}</figcaption>
+        <figcaption className={LABEL}>{label ?? t("Code", "代码")}</figcaption>
         <CopyButton
           className={cn("text-muted-foreground", PRESS)}
           showToast={false}
-          tooltipText="Copy code"
+          tooltipText={t("Copy code", "复制代码")}
           value={code}
         />
       </div>
@@ -95,46 +97,54 @@ type Manager = (typeof MANAGERS)[number]["id"];
 const MANAGER_IDS = MANAGERS.map((m) => m.id);
 
 /**
- * The two lines a reader needs before anything else: how to get the package
- * and what to import. The package-manager choice is remembered for the page
- * only; it is not worth a persisted preference.
+ * Compact studio bar at the top of a component page: canonical import on top,
+ * package-manager install switch and optional AI spec actions in a single
+ * hairline utility strip below.
  */
-export function InstallCard({ importLine }: { importLine: string }) {
+export function InstallCard({
+  importLine,
+  actions,
+}: {
+  importLine: string;
+  actions?: React.ReactNode | undefined;
+}) {
+  const { t } = useDesignLocale();
   const [manager, setManager] = React.useState<Manager>("pnpm");
   const command = MANAGERS.find((m) => m.id === manager)?.command ?? MANAGERS[0].command;
 
   return (
     <CodeFrame>
-      <div className={cn(BAR, "border-hairline border-b")}>
-        <span className={LABEL}>Install</span>
-        <Segmented
-          label="Package manager"
-          onValueChange={setManager}
-          options={MANAGER_IDS}
-          value={manager}
+      <div className="flex items-center justify-between gap-3 px-3.5 py-2">
+        <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-foreground text-xs sm:text-ui">
+          {importLine}
+        </code>
+        <CopyButton
+          className={cn("shrink-0 text-muted-foreground", PRESS)}
+          showToast={false}
+          tooltipText={t("Copy import", "复制导入语句")}
+          value={importLine}
         />
       </div>
-      <Line copyLabel="Copy install command" value={command} />
-      <div className={cn(BAR, "border-hairline border-y")}>
-        <span className={LABEL}>Import</span>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-hairline border-t bg-muted/30 px-3 py-1.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <Segmented
+            label={t("Package manager", "包管理器")}
+            onValueChange={setManager}
+            options={MANAGER_IDS}
+            value={manager}
+          />
+          <code className="min-w-0 truncate font-mono text-muted-foreground text-xs">
+            {command}
+          </code>
+          <CopyButton
+            className={cn("shrink-0 text-muted-foreground", PRESS)}
+            showToast={false}
+            tooltipText={t("Copy install command", "复制安装命令")}
+            value={command}
+          />
+        </div>
+        {actions ? <div className="flex flex-wrap items-center gap-1.5">{actions}</div> : null}
       </div>
-      <Line copyLabel="Copy import" value={importLine} />
     </CodeFrame>
-  );
-}
-
-function Line({ value, copyLabel }: { value: string; copyLabel: string }) {
-  return (
-    <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-      <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-foreground text-sm">
-        {value}
-      </code>
-      <CopyButton
-        className={cn("shrink-0 text-muted-foreground", PRESS)}
-        showToast={false}
-        tooltipText={copyLabel}
-        value={value}
-      />
-    </div>
   );
 }

@@ -3,8 +3,8 @@ import {
   ComponentsIndexBrowser,
 } from "@/components/components-index-browser";
 import { LocaleText } from "@/components/locale-provider";
-import { COMPONENTS, componentsInGroup, coveredNames, GROUPS } from "@/lib/components/registry";
-import { componentExports, storyFor, type UiExport } from "@/lib/components/ui-source";
+import { COMPONENTS, componentsInGroup, GROUPS } from "@/lib/components/registry";
+import { componentExports, type UiExport } from "@/lib/components/ui-source";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata = {
@@ -18,28 +18,17 @@ interface GroupView {
   label: string;
   note: string;
   importPath: string;
-  barrel: string;
   exports: UiExport[];
-  covered: UiExport[];
-  gaps: UiExport[];
 }
 
 function buildGroups(): GroupView[] {
-  const claimed = coveredNames();
-
-  return GROUPS.map((group) => {
-    const exports = componentExports(group.barrel);
-    return {
-      id: group.id,
-      label: group.label,
-      note: group.note,
-      importPath: group.importPath,
-      barrel: group.barrel,
-      exports,
-      covered: exports.filter((e) => claimed.has(e.name)),
-      gaps: exports.filter((e) => !claimed.has(e.name)),
-    };
-  });
+  return GROUPS.map((group) => ({
+    id: group.id,
+    label: group.label,
+    note: group.note,
+    importPath: group.importPath,
+    exports: componentExports(group.barrel),
+  }));
 }
 
 function registryDrift(groups: GroupView[]): { name: string; slug: string; group: string }[] {
@@ -63,20 +52,15 @@ export default function ComponentsIndexPage() {
   const groups = buildGroups();
   const drift = registryDrift(groups);
 
-  const browserGroups: ComponentsGroupData[] = groups.map((group) => ({
-    id: group.id,
-    label: group.label,
-    note: group.note,
-    importPath: group.importPath,
-    totalExports: group.exports.length,
-    coveredCount: group.covered.length,
-    entries: componentsInGroup(group.id),
-    gaps: group.gaps.map((gap) => ({
-      name: gap.name,
-      file: gap.file,
-      hasStory: storyFor(gap.file.replace(/^.*?ui\/src\//, "")) !== null,
-    })),
-  }));
+  const browserGroups: ComponentsGroupData[] = groups
+    .map((group) => ({
+      id: group.id,
+      label: group.label,
+      note: group.note,
+      importPath: group.importPath,
+      entries: componentsInGroup(group.id),
+    }))
+    .filter((group) => group.entries.length > 0);
 
   return (
     <div className="flex flex-col gap-8 pt-10 pb-8">

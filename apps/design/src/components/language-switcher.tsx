@@ -35,6 +35,8 @@ import {
 import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
 import { type Mode, PaletteDots } from "@/components/language-gallery";
+import { useDesignLocale } from "@/components/locale-provider";
+import { translateLanguageTagline } from "@/lib/i18n-labels";
 import { useMounted } from "@/lib/use-mounted";
 
 /** The site's mode once the stored theme is known; light until then. */
@@ -67,6 +69,7 @@ export interface LanguageSwitcherProps {
 
 export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitcherProps) {
   const { active, select } = useDesignLanguage();
+  const { isZh, t } = useDesignLocale();
   const mode = useSiteMode();
   const [open, setOpen] = React.useState(false);
   const current = LANGUAGES.find((language) => language.id === active) ?? LANGUAGES[0];
@@ -75,6 +78,7 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
   useShortcut(shortcut ? toggle : noop);
 
   if (!current) return null;
+  const currentTagline = translateLanguageTagline(current.id, current.tagline, isZh);
 
   // The design system's menu, not a hand-rolled one: it brings the roving
   // focus, typeahead and portal the old hand-written menu re-implemented.
@@ -82,7 +86,7 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
     <DropdownMenu onOpenChange={setOpen} open={open}>
       <DropdownMenuTrigger asChild>
         <button
-          aria-label={`Design language: ${current.name}`}
+          aria-label={t(`Design language: ${current.name}`, `设计语言：${current.name}`)}
           className={cn(
             // A crumb, not a field: no border, no fill at rest, the tint on
             // hover and while open is the only thing that says "press me".
@@ -102,10 +106,10 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-[min(19rem,calc(100vw-2rem))]" sideOffset={8}>
         <DropdownMenuLabel className="flex items-baseline justify-between gap-3 px-2 py-1.5">
-          <span>Design language</span>
+          <span>{t("Design language", "设计语言")}</span>
           {shortcut ? (
             <span className="hidden items-center gap-1.5 font-normal text-2xs text-muted-foreground md:inline-flex">
-              Switch <Kbd small>L</Kbd>
+              {t("Switch", "快捷键")} <Kbd small>L</Kbd>
             </span>
           ) : null}
         </DropdownMenuLabel>
@@ -124,10 +128,10 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
-        {current.tagline ? (
+        {currentTagline ? (
           <>
             <DropdownMenuSeparator />
-            <p className="m-0 px-2 py-1.5 text-muted-foreground text-xs">{current.tagline}</p>
+            <p className="m-0 px-2 py-1.5 text-muted-foreground text-xs">{currentTagline}</p>
           </>
         ) : null}
       </DropdownMenuContent>
@@ -136,22 +140,3 @@ export function LanguageSwitcher({ shortcut = false, className }: LanguageSwitch
 }
 
 function noop() {}
-
-/** The active language's name and tagline, for prose that refers to it. */
-export function ActiveLanguageCaption({ className }: { className?: string }) {
-  const { active } = useDesignLanguage();
-  const mode = useSiteMode();
-  const current = LANGUAGES.find((language) => language.id === active) ?? LANGUAGES[0];
-  if (!current) return null;
-  return (
-    <span className={cn("inline-flex items-center gap-2", className)}>
-      <PaletteDots id={current.id} mode={mode} />
-      <span>
-        <span className="font-medium text-foreground">{current.name}</span>
-        {current.tagline ? (
-          <span className="text-muted-foreground"> — {current.tagline}</span>
-        ) : null}
-      </span>
-    </span>
-  );
-}

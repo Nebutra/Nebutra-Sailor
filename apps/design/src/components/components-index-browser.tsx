@@ -1,41 +1,23 @@
 "use client";
 
-import { ChevronDown, MagnifyingGlass } from "@nebutra/icons";
+import { MagnifyingGlass } from "@nebutra/icons";
 import { EmptyState } from "@nebutra/ui/layout";
-import {
-  Button,
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-  FilterPills,
-  Input,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@nebutra/ui/primitives";
+import { Button, FilterPills, Input } from "@nebutra/ui/primitives";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useDesignLocale } from "@/components/locale-provider";
+import { COMPONENT_BLURBS_ZH, getComponentBlurb } from "@/lib/components/blurbs-zh";
 import { ComponentPreview } from "@/lib/components/previews";
 import type { ComponentEntry, GroupId } from "@/lib/components/registry";
 import { translateSectionLabel } from "@/lib/i18n-labels";
-
-export interface SerializedGap {
-  name: string;
-  file: string;
-  hasStory: boolean;
-}
 
 export interface ComponentsGroupData {
   id: GroupId;
   label: string;
   note: string;
   importPath: string;
-  totalExports: number;
-  coveredCount: number;
   entries: ComponentEntry[];
-  gaps: SerializedGap[];
 }
 
 const GROUP_NOTES_ZH: Record<GroupId, string> = {
@@ -57,8 +39,9 @@ export function ComponentsIndexBrowser({ groups }: { groups: readonly Components
   const matchesQuery = React.useCallback(
     (entry: ComponentEntry) => {
       if (!normalizedQuery) return true;
+      const zhBlurb = COMPONENT_BLURBS_ZH[entry.slug] ?? "";
       const haystack =
-        `${entry.name} ${entry.slug} ${entry.blurb} ${entry.covers.join(" ")}`.toLowerCase();
+        `${entry.name} ${entry.slug} ${entry.blurb} ${zhBlurb} ${entry.covers.join(" ")}`.toLowerCase();
       return haystack.includes(normalizedQuery);
     },
     [normalizedQuery],
@@ -81,7 +64,7 @@ export function ComponentsIndexBrowser({ groups }: { groups: readonly Components
       count: totalMatched,
     },
     ...groups
-      .filter((group) => group.entries.length > 0 || group.gaps.length > 0)
+      .filter((group) => group.entries.length > 0)
       .map((group) => ({
         value: group.id,
         label: translateSectionLabel(group.label, isZh),
@@ -93,9 +76,7 @@ export function ComponentsIndexBrowser({ groups }: { groups: readonly Components
     (group) => selectedGroup === "all" || group.id === selectedGroup,
   );
 
-  const hasAnyVisibleCards = visibleGroups.some(
-    (group) => group.entries.some(matchesQuery) || (!normalizedQuery && group.gaps.length > 0),
-  );
+  const hasAnyVisibleCards = visibleGroups.some((group) => group.entries.some(matchesQuery));
 
   let cumulativeCards = 0;
 
@@ -151,7 +132,7 @@ export function ComponentsIndexBrowser({ groups }: { groups: readonly Components
 
       {visibleGroups.map((group) => {
         const filteredEntries = group.entries.filter(matchesQuery);
-        if (filteredEntries.length === 0 && (normalizedQuery || group.gaps.length === 0)) {
+        if (filteredEntries.length === 0) {
           return null;
         }
 
@@ -174,65 +155,56 @@ export function ComponentsIndexBrowser({ groups }: { groups: readonly Components
                   </span>
                 </h2>
                 <code className="font-mono text-muted-foreground text-xs">{group.importPath}</code>
-                <span className="text-muted-foreground text-xs tabular-nums">
-                  {t(
-                    `${group.coveredCount} / ${group.totalExports} barrel exports documented`,
-                    `已覆盖 ${group.coveredCount} / ${group.totalExports} 个桶文件导出`,
-                  )}
-                </span>
               </div>
               <p className="m-0 max-w-prose text-muted-foreground text-sm">
                 {isZh ? GROUP_NOTES_ZH[group.id] : group.note}
               </p>
             </div>
 
-            {filteredEntries.length > 0 ? (
-              <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
-                {filteredEntries.map((entry) => {
-                  const cardIndex = cumulativeCards++;
-                  const eager = cardIndex < 12;
-                  const href = `/components/${entry.slug}`;
-                  return (
-                    <li
-                      className={
-                        eager
-                          ? undefined
-                          : "[contain-intrinsic-size:auto_224px] [content-visibility:auto]"
-                      }
-                      key={entry.slug}
+            <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
+              {filteredEntries.map((entry) => {
+                const cardIndex = cumulativeCards++;
+                const eager = cardIndex < 12;
+                const href = `/components/${entry.slug}`;
+                const extraCount = entry.covers.length - 1;
+                return (
+                  <li
+                    className={
+                      eager
+                        ? undefined
+                        : "[contain-intrinsic-size:auto_224px] [content-visibility:auto]"
+                    }
+                    key={entry.slug}
+                  >
+                    <Link
+                      className="flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-hairline bg-muted/30 no-underline shadow-ambient-sm transition-[border-color,box-shadow,transform,scale] duration-flow ease-out hover:border-input hover:shadow-ambient-md active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
+                      href={href}
+                      onMouseEnter={() => router.prefetch(href)}
+                      prefetch={false}
                     >
-                      <Link
-                        className="flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-hairline bg-muted/30 no-underline shadow-ambient-sm transition-[border-color,box-shadow,transform,scale] duration-flow ease-out hover:border-input hover:shadow-ambient-md active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
-                        href={href}
-                        onMouseEnter={() => router.prefetch(href)}
-                        prefetch={false}
-                      >
-                        <div className="bg-dot-matrix flex min-h-[116px] items-center justify-center border-hairline border-b bg-card px-4 py-5">
-                          <DeferredSpecimen eager={eager} name={entry.name} slug={entry.slug} />
-                        </div>
-                        <div className="flex flex-1 flex-col gap-1.5 p-4">
-                          <div className="flex items-baseline justify-between gap-2">
-                            <span className="font-medium text-foreground text-sm">
-                              {entry.name}
-                            </span>
-                            <span className="shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
-                              {t(`${entry.consumers} uses`, `${entry.consumers} 处引用`)}
-                            </span>
-                          </div>
-                          <span className="text-muted-foreground text-xs leading-relaxed">
-                            {entry.blurb}
+                      <div className="bg-dot-matrix flex min-h-[116px] items-center justify-center border-hairline border-b bg-card px-4 py-5">
+                        <DeferredSpecimen eager={eager} name={entry.name} slug={entry.slug} />
+                      </div>
+                      <div className="flex flex-1 flex-col gap-1.5 p-4">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="min-w-0 truncate font-medium text-foreground text-sm">
+                            {entry.name}
                           </span>
+                          {extraCount > 0 ? (
+                            <span className="shrink-0 whitespace-nowrap rounded-sm bg-muted px-1.5 py-0.5 font-mono text-2xs text-muted-foreground tabular-nums">
+                              {t(`+${extraCount} parts`, `+${extraCount} 子组件`)}
+                            </span>
+                          ) : null}
                         </div>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : null}
-
-            {!normalizedQuery && group.gaps.length > 0 ? (
-              <Gaps gaps={group.gaps} groupId={group.id} />
-            ) : null}
+                        <span className="text-muted-foreground text-xs leading-relaxed">
+                          {getComponentBlurb(entry, isZh)}
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         );
       })}
@@ -275,57 +247,5 @@ function DeferredSpecimen({ name, slug, eager }: { name: string; slug: string; e
         <div aria-hidden="true" className="h-8 w-28 rounded-[var(--radius-md)] bg-muted/45" />
       )}
     </div>
-  );
-}
-
-function Gaps({ gaps, groupId }: { gaps: readonly SerializedGap[]; groupId: string }) {
-  const { t } = useDesignLocale();
-  const withStoryCount = gaps.filter((gap) => gap.hasStory).length;
-  const storylessCount = gaps.length - withStoryCount;
-
-  return (
-    <Collapsible className="rounded-[var(--radius-lg)] border border-hairline bg-muted/20 p-4">
-      <CollapsibleTrigger asChild>
-        <Button
-          className="group h-auto w-full justify-between px-0 py-0.5 text-start"
-          variant="ghost"
-        >
-          <span className="font-medium text-foreground text-sm">
-            {t(
-              `${gaps.length} export${gaps.length === 1 ? "" : "s"} in this barrel have no standalone page yet`,
-              `该导出桶中尚有 ${gaps.length} 个符号未建立独立文档页`,
-            )}
-          </span>
-          <ChevronDown
-            aria-hidden
-            className="size-4 shrink-0 text-muted-foreground transition-[transform,rotate] duration-flow ease-out group-data-[state=open]:rotate-180 motion-reduce:transition-none"
-          />
-        </Button>
-      </CollapsibleTrigger>
-      <CollapsibleContent>
-        <p className="mt-3 max-w-prose text-muted-foreground text-sm leading-relaxed">
-          {t(
-            `Derived directly from the TypeScript barrel at build time. ${withStoryCount} have a colocated Storybook story; ${storylessCount} do not.`,
-            `构建期自动比对导出桶生成，其中 ${withStoryCount} 个已有 Storybook 用例，${storylessCount} 个待补齐。`,
-          )}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {gaps.map((gap) => (
-            <Tooltip key={`${groupId}-${gap.name}`}>
-              <TooltipTrigger asChild>
-                <code
-                  // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users need to reach gap file tooltips
-                  tabIndex={0}
-                  className="rounded bg-background px-1.5 py-0.5 font-mono text-2xs text-muted-foreground"
-                >
-                  {gap.name}
-                </code>
-              </TooltipTrigger>
-              <TooltipContent className="font-mono text-xs">{gap.file}</TooltipContent>
-            </Tooltip>
-          ))}
-        </div>
-      </CollapsibleContent>
-    </Collapsible>
   );
 }

@@ -58,6 +58,27 @@ export const NAV_ITEM_LABELS_ZH: Record<string, string> = {
   Charts: "数据图表",
 };
 
+export const LANGUAGE_TAGLINES_ZH: Record<string, string> = {
+  factory: "零皮肤修饰的基准令牌源",
+  cosmos: "温暖社论排版与柔和有机圆角",
+  gsap: "高饱和表现力与胶囊控件几何",
+  linear: "高密度键盘优先工程工作台",
+  notion: "纸感画布与克制工具栏层级",
+  raycast: "冷峻金属微光与紧凑命令面板",
+  stripe: "精准金融级层次、微阴影与清晰度",
+  vanta: "柔和圆润表面与现代安全合规气质",
+  vercel: "极简高对比黑白发丝线秩序",
+};
+
+export function translateLanguageTagline(
+  id: string,
+  fallback: string | null | undefined,
+  isZh: boolean,
+): string | null {
+  if (!fallback) return null;
+  return isZh ? (LANGUAGE_TAGLINES_ZH[id] ?? fallback) : fallback;
+}
+
 export function translateNavGroup(id: NavGroupId, fallback: string, isZh: boolean): string {
   return isZh ? (GROUP_LABELS_ZH[id] ?? fallback) : fallback;
 }

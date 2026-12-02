@@ -21,6 +21,7 @@ import {
   DialogTitle,
   DialogTrigger,
   Drawer,
+  DrawerBody,
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
@@ -36,6 +37,7 @@ import {
   Select,
   Separator,
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetFooter,
@@ -119,7 +121,7 @@ export function ModalitySpecimens() {
   return (
     <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
       {/* Dialog */}
-      <div className="flex flex-col justify-between gap-3.5 rounded-lg border border-border bg-card p-4 shadow-2xs">
+      <div className="flex flex-col justify-between gap-3.5 rounded-lg border border-hairline bg-card p-4 shadow-2xs">
         <div className="space-y-2.5">
           <SpatialDiagram kind="dialog" />
           <div>
@@ -162,7 +164,7 @@ export function ModalitySpecimens() {
       </div>
 
       {/* Sheet */}
-      <div className="flex flex-col justify-between gap-3.5 rounded-lg border border-border bg-card p-4 shadow-2xs">
+      <div className="flex flex-col justify-between gap-3.5 rounded-lg border border-hairline bg-card p-4 shadow-2xs">
         <div className="space-y-2.5">
           <SpatialDiagram kind="sheet" />
           <div>
@@ -192,7 +194,7 @@ export function ModalitySpecimens() {
                 )}
               </SheetDescription>
             </SheetHeader>
-            <div className="my-5 flex flex-col gap-4">
+            <SheetBody className="flex flex-col gap-4">
               <Field htmlFor="sheet-domain" label={t("Production domain", "生产域名")}>
                 <Input defaultValue={brand.domains.api} id="sheet-domain" />
               </Field>
@@ -218,7 +220,7 @@ export function ModalitySpecimens() {
                   {t("Require signed commits", "强制要求签名提交")}
                 </span>
               </Toggle>
-            </div>
+            </SheetBody>
             <SheetFooter>
               <Button size="sm">{t("Save changes", "保存配置")}</Button>
             </SheetFooter>
@@ -227,7 +229,7 @@ export function ModalitySpecimens() {
       </div>
 
       {/* Drawer */}
-      <div className="flex flex-col justify-between gap-3.5 rounded-lg border border-border bg-card p-4 shadow-2xs">
+      <div className="flex flex-col justify-between gap-3.5 rounded-lg border border-hairline bg-card p-4 shadow-2xs">
         <div className="space-y-2.5">
           <SpatialDiagram kind="drawer" />
           <div>
@@ -259,18 +261,20 @@ export function ModalitySpecimens() {
                 )}
               </DrawerDescription>
             </DrawerHeader>
-            <div className="mx-auto flex w-full max-w-md items-center justify-between rounded-md border border-border bg-background px-4 py-3 mb-6">
-              <StatusDot label state="READY" />
-              <span className="font-mono text-muted-foreground text-xs tabular-nums">
-                205 static routes · 14.2s
-              </span>
-            </div>
+            <DrawerBody>
+              <div className="flex w-full items-center justify-between rounded-md border border-hairline bg-muted/30 px-4 py-3">
+                <StatusDot label state="READY" />
+                <span className="font-mono text-muted-foreground text-xs tabular-nums">
+                  206 static routes · 14.2s
+                </span>
+              </div>
+            </DrawerBody>
           </DrawerContent>
         </Drawer>
       </div>
 
       {/* Popover */}
-      <div className="flex flex-col justify-between gap-3.5 rounded-lg border border-border bg-card p-4 shadow-2xs">
+      <div className="flex flex-col justify-between gap-3.5 rounded-lg border border-hairline bg-card p-4 shadow-2xs">
         <div className="space-y-2.5">
           <SpatialDiagram kind="popover" />
           <div>
@@ -383,16 +387,18 @@ export function EmptyStateSpecimens() {
   );
 
   return (
-    <div className="rounded-xl border border-border bg-muted/30 p-2 sm:p-3">
-      {/* Recessed Workspace Header */}
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-3 px-2 py-1">
+    <div className="overflow-hidden rounded-xl border border-hairline bg-card shadow-2xs">
+      {/* Unified Single-Row Panel Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-hairline border-b bg-muted/20 px-4 py-2.5">
         <div className="flex items-center gap-2.5">
           <span className="font-medium text-foreground text-sm tracking-heading">
             {t("Production deployments", "生产环境部署流水线")}
           </span>
-          <Badge className="tabular-nums" size="sm" variant="secondary">
-            {panelState === "populated" ? `${filteredRows.length} active` : panelState}
-          </Badge>
+          {panelState === "populated" ? (
+            <Badge className="tabular-nums" size="sm" variant="secondary">
+              {t(`${filteredRows.length} active`, `${filteredRows.length} 个活跃`)}
+            </Badge>
+          ) : null}
         </div>
 
         <Tabs
@@ -410,40 +416,42 @@ export function EmptyStateSpecimens() {
         />
       </div>
 
-      {/* Unified Inner Workspace Surface */}
+      {/* Cohesive Single-Surface Panel Body */}
       {panelState === "empty" ? (
-        <EmptyState
-          action={
-            <Button onClick={triggerSimulatedLoad} prefix={<Sparkles />} size="sm">
-              {t("Deploy starter template", "一键部署示例模板")}
-            </Button>
-          }
-          description={t(
-            "Connect a Git repository or deploy a starter template — every push automatically builds an isolated edge preview.",
-            "关联 Git 仓库或直接部署模板——每次代码推送都会自动构建隔离的边缘预览环境。",
-          )}
-          preview="table"
-          secondaryAction={
-            <Button onClick={triggerSimulatedLoad} size="sm" variant="outline">
-              {t("Connect Git repository", "连接 Git 仓库")}
-            </Button>
-          }
-          title={t("No deployments yet", "暂无部署记录")}
-        />
+        <div className="py-2">
+          <EmptyState
+            action={
+              <Button onClick={triggerSimulatedLoad} prefix={<Sparkles />} size="sm">
+                {t("Deploy starter template", "一键部署示例模板")}
+              </Button>
+            }
+            description={t(
+              "Connect a Git repository or deploy a starter template — every push automatically builds an isolated edge preview.",
+              "关联 Git 仓库或直接部署模板——每次代码推送都会自动构建隔离的边缘预览环境。",
+            )}
+            icon={<Inbox />}
+            secondaryAction={
+              <Button onClick={triggerSimulatedLoad} size="sm" variant="outline">
+                {t("Connect Git repository", "连接 Git 仓库")}
+              </Button>
+            }
+            title={t("No deployments yet", "暂无部署记录")}
+            tone="subtle"
+          />
+        </div>
       ) : null}
 
       {panelState === "skeleton" ? (
         <div
           aria-busy="true"
           aria-label={t("Loading deployment rows", "正在加载部署列表")}
-          className="overflow-hidden rounded-lg border border-border bg-card shadow-2xs"
           role="status"
         >
-          <div className="flex items-center justify-between gap-3 border-border border-b px-4 py-3">
+          <div className="flex items-center justify-between gap-3 border-hairline border-b px-4 py-3">
             <Skeleton className="h-8 w-56 rounded-md" />
             <Skeleton className="h-5 w-20 rounded-sm" />
           </div>
-          <div className="divide-y divide-border">
+          <div className="divide-y divide-hairline">
             {[0, 1, 2, 3].map((row) => (
               <div
                 className="grid grid-cols-[1.2fr_1.8fr_auto] items-center gap-4 px-4 py-3.5"
@@ -462,33 +470,39 @@ export function EmptyStateSpecimens() {
       ) : null}
 
       {panelState === "loading" ? (
-        <LoadingState
-          message={t(
-            "Establishing secure session with edge control plane…",
-            "正在与边缘控制平面建立安全连接…",
-          )}
-        />
+        <div className="bg-muted/15 p-5">
+          <LoadingState
+            message={t(
+              "Establishing secure session with edge control plane…",
+              "正在与边缘控制平面建立安全连接…",
+            )}
+          />
+        </div>
       ) : null}
 
       {panelState === "error" ? (
-        <ErrorState
-          errorId="dpl_7Hq2xR"
-          message={t(
-            "The control-plane gateway timed out after 10s while reading deployment history. Running workloads are unaffected.",
-            "控制平面网关在读取部署历史时响应超时（10s），线上运行中的边缘实例不受影响。",
-          )}
-          onRetry={triggerSimulatedLoad}
-          title={t("Couldn’t load deployments", "无法加载部署记录")}
-        />
+        <div className="bg-muted/15 p-5">
+          <ErrorState
+            errorId="dpl_7Hq2xR"
+            message={t(
+              "The control-plane gateway timed out after 10s while reading deployment history. Running workloads are unaffected.",
+              "控制平面网关在读取部署历史时响应超时（10s），线上运行中的边缘实例不受影响。",
+            )}
+            onRetry={triggerSimulatedLoad}
+            title={t("Couldn’t load deployments", "无法加载部署记录")}
+          />
+        </div>
       ) : null}
 
       {panelState === "populated" ? (
-        <div className="overflow-hidden rounded-lg border border-border bg-card shadow-2xs">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-border border-b px-4 py-2.5">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-hairline border-b px-4 py-2.5">
             <div className="w-full max-w-xs">
               <Input
                 aria-label={t("Filter deployments", "筛选部署记录")}
-                onChange={(e) => setFilterQuery(e.target.value)}
+                clearable
+                onClear={() => setFilterQuery("")}
+                onValueChange={setFilterQuery}
                 placeholder={t("Filter by service or commit…", "按服务名或提交说明筛选…")}
                 prefix={<MagnifyingGlass />}
                 size="sm"
@@ -517,7 +531,7 @@ export function EmptyStateSpecimens() {
               tone="subtle"
             />
           ) : (
-            <div className="divide-y divide-border">
+            <div className="divide-y divide-hairline">
               {filteredRows.map((row) => (
                 <div
                   className="grid grid-cols-1 items-center gap-2 px-4 py-3 transition-colors duration-micro hover:bg-muted/35 sm:grid-cols-[1.1fr_1.8fr_auto]"
@@ -560,13 +574,13 @@ export function FormSpecimens() {
 
   return (
     <form
-      className="max-w-3xl overflow-hidden rounded-xl border border-border bg-card shadow-2xs"
+      className="max-w-3xl overflow-hidden rounded-xl border border-hairline bg-card shadow-2xs"
       onSubmit={(event) => {
         event.preventDefault();
         setSaved(true);
       }}
     >
-      <div className="flex items-center justify-between gap-3 border-border border-b px-6 py-4">
+      <div className="flex items-center justify-between gap-3 border-hairline border-b px-6 py-4">
         <div>
           <h3 className="m-0 font-sans text-foreground text-sm tracking-heading">
             {t("Service deployment policy", "服务发布策略配置")}
@@ -613,6 +627,7 @@ export function FormSpecimens() {
         <div className="sm:col-span-2">
           <Field htmlFor="pattern-notes" label={t("Release summary", "变更说明")}>
             <Textarea
+              className="resize-none"
               id="pattern-notes"
               onChange={() => setSaved(false)}
               placeholder={t(
@@ -639,7 +654,7 @@ export function FormSpecimens() {
         </RadioGroup>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 border-border border-t bg-muted/25 px-6 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-hairline border-t bg-muted/25 px-6 py-3.5">
         <Toggle checked={autoRollback} onChange={setAutoRollback} size="small">
           <span className="text-muted-foreground text-xs">
             {t("Immediate: auto-rollback on 5xx spike", "即时生效：5xx 激增时自动回滚")}
@@ -658,8 +673,8 @@ export function FormSpecimens() {
 export function TableSpecimens() {
   const { t } = useDesignLocale();
   return (
-    <div className="max-w-3xl overflow-hidden rounded-xl border border-border bg-card shadow-2xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-border border-b px-5 py-3.5">
+    <div className="max-w-3xl overflow-hidden rounded-xl border border-hairline bg-card shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-hairline border-b px-5 py-3.5">
         <div className="flex items-center gap-2">
           <span className="font-medium text-foreground text-sm tracking-heading">
             {t("Edge PoP telemetry", "全球边缘节点遥测")}
@@ -758,7 +773,7 @@ export function NavigationSpecimens() {
   const activeContent = viewBody[view] ?? viewBody.overview;
 
   return (
-    <div className="flex max-w-3xl flex-col gap-5 rounded-xl border border-border bg-card p-5 shadow-2xs sm:p-6">
+    <div className="flex max-w-3xl flex-col gap-5 rounded-xl border border-hairline bg-card p-5 shadow-2xs sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Breadcrumb>
           <BreadcrumbList>
@@ -800,7 +815,7 @@ export function NavigationSpecimens() {
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/80 bg-muted/30 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/35 px-4 py-3">
           <span className="text-neutral-11 text-xs">{activeContent?.note}</span>
           <span className="font-mono font-medium text-foreground text-xs tabular-nums">
             {activeContent?.metric}
@@ -867,7 +882,7 @@ export function LayoutSpecimens() {
   }, []);
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5 shadow-2xs sm:p-6">
+    <div className="rounded-xl border border-hairline bg-card p-5 shadow-2xs sm:p-6">
       <div className="flex flex-col gap-4 overflow-hidden" ref={track}>
         {CONTAINER_ROWS.map((row) => (
           <div className="flex flex-col gap-1.5" key={row.token}>

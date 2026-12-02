@@ -77,7 +77,7 @@ export default function FieldDemo() {
             />
           </Field>
           <Field description="Markdown supported." htmlFor="field-notes" label="Notes">
-            <Textarea id="field-notes" rows={3} />
+            <Textarea className="resize-none" id="field-notes" rows={3} />
           </Field>
         </Stack>
       </State>

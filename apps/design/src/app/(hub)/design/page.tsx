@@ -1,279 +1,444 @@
-// @brand-exempt: design-system documentation copy; it names the product in prose and carries no brand colour or domain literal.
-import { ArrowUpRight } from "@nebutra/icons";
+// @brand-exempt: design-system documentation copy; product name flows through brand.name from @nebutra/brand/metadata.
+import { brand } from "@nebutra/brand/metadata";
+import { ArrowRight } from "@nebutra/icons";
+import { Badge, Button } from "@nebutra/ui/primitives";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EcosystemCard } from "@/components/ecosystem-card";
+import type { ReactNode } from "react";
 import { LocaleText } from "@/components/locale-provider";
-import { ecosystemItem } from "@/lib/ecosystem";
-import { PATTERNS } from "@/lib/pattern-data";
-import { LANDING_ORIGIN, SITE_NAME, SITE_ORIGIN } from "@/lib/site";
-import { aliases, failures, scales, semanticRoles } from "@/lib/tokens";
-import { PageHeader, Section } from "../../(tokens)/tokens/_components/primitives";
+import { SITE_NAME } from "@/lib/site";
+import {
+  aliases,
+  durations,
+  easings,
+  failures,
+  formatRatio,
+  scales,
+  semanticRoles,
+} from "@/lib/tokens";
+import { BAND, Mono, PageHeader } from "../../(tokens)/tokens/_components/primitives";
 
 export const metadata: Metadata = {
   title: "Design",
-  description: `Principles, tokens, patterns, and design tools for ${SITE_NAME} products.`,
+  description: `Core visual principles and live token proof for ${SITE_NAME}.`,
 };
 
-const LINK_CELL =
-  "group relative flex flex-col gap-1.5 bg-background p-5 transition-colors duration-micro has-[a]:hover:bg-card";
-const CELL_TITLE =
-  "inline-flex items-center gap-1.5 font-medium text-base text-foreground no-underline after:absolute after:inset-0";
+function HubSection({
+  id,
+  title,
+  titleZh,
+  note,
+  children,
+}: {
+  id: string;
+  title: string;
+  titleZh: string;
+  note?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className={`${BAND} scroll-mt-20 border-hairline border-t py-11`} id={id}>
+      <h2
+        className="m-0 text-2xl text-foreground leading-heading tracking-heading"
+        id={`${id}-heading`}
+      >
+        <LocaleText en={title} zh={titleZh} />
+      </h2>
+      {note ? (
+        <div className="mt-2.5 mb-7 max-w-2xl space-y-2 text-neutral-11 text-sm leading-relaxed sm:text-base [&_p]:m-0">
+          {note}
+        </div>
+      ) : (
+        <div className="mb-7" />
+      )}
+      {children}
+    </section>
+  );
+}
 
-const FOUNDATIONS = [
-  {
-    href: "/tokens",
-    labelEn: "Overview",
-    labelZh: "三层架构总览",
-    bodyEn: "How primitives flow into semantic roles and live components.",
-    bodyZh: "原子尺度如何映射为语义角色并驱动真实组件。",
-  },
-  {
-    href: "/tokens/color",
-    labelEn: "Color",
-    labelZh: "色彩系统",
-    bodyEn: "Neutral surfaces first, one intentional accent for focus and action.",
-    bodyZh: "中性灰阶优先，单一强调色承载焦点与主操作。",
-  },
-  {
-    href: "/tokens/type",
-    labelEn: "Type",
-    labelZh: "字体排印",
-    bodyEn: "Display, UI, CJK, and monospace faces with tabular numerals.",
-    bodyZh: "兼顾中英混排、光学字距与等宽数字对齐的字体栈。",
-  },
-  {
-    href: "/tokens/shape",
-    labelEn: "Shape & Space",
-    labelZh: "圆角与形态",
-    bodyEn: "Concentric corner radii and responsive container widths.",
-    bodyZh: "同心圆角几何与统一容器宽度阶梯。",
-  },
-  {
-    href: "/tokens/elevation",
-    labelEn: "Elevation",
-    labelZh: "阴影层级",
-    bodyEn: "Light shadows and dark surface highlights tuned independently.",
-    bodyZh: "亮暗双模式独立校准的环境光与浮层阴影。",
-  },
-  {
-    href: "/tokens/motion",
-    labelEn: "Motion",
-    labelZh: "微动效令牌",
-    bodyEn: "Durations, spring physics, and easing curves that explain state changes.",
-    bodyZh: "清晰表达空间来源与状态过渡的时长与曲线。",
-  },
-] as const;
+interface ContrastSample {
+  label: string;
+  lightRatio: string;
+  darkRatio: string;
+}
 
-function contrastFailures(): number {
-  return failures([
-    ...semanticRoles("light"),
+function measuredPairings(): {
+  failing: number;
+  totalChecked: number;
+  samples: ContrastSample[];
+} {
+  const lightSemantics = semanticRoles("light");
+  const darkSemantics = semanticRoles("dark");
+  const allLight = [
+    ...lightSemantics,
     ...scales("light").flatMap((scale) => scale.steps),
     ...aliases("light"),
-  ]).length;
+  ];
+  const allDark = [
+    ...darkSemantics,
+    ...scales("dark").flatMap((scale) => scale.steps),
+    ...aliases("dark"),
+  ];
+
+  const failing = failures(allLight).length + failures(allDark).length;
+  const totalChecked =
+    allLight.reduce((sum, item) => sum + item.pairings.filter((p) => p.normative).length, 0) +
+    allDark.reduce((sum, item) => sum + item.pairings.filter((p) => p.normative).length, 0);
+
+  const ratioFor = (entries: typeof lightSemantics, cssVar: string): string => {
+    const found = entries.find((entry) => entry.token.cssVar === cssVar);
+    const ratio = found?.pairings[0]?.verdict.ratio;
+    return ratio !== undefined ? formatRatio(ratio) : "—";
+  };
+
+  const samples: ContrastSample[] = [
+    {
+      label: "foreground / background",
+      lightRatio: ratioFor(lightSemantics, "foreground"),
+      darkRatio: ratioFor(darkSemantics, "foreground"),
+    },
+    {
+      label: "primary-fg / primary",
+      lightRatio: ratioFor(lightSemantics, "primary"),
+      darkRatio: ratioFor(darkSemantics, "primary"),
+    },
+    {
+      label: "secondary-fg / secondary",
+      lightRatio: ratioFor(lightSemantics, "secondary"),
+      darkRatio: ratioFor(darkSemantics, "secondary"),
+    },
+  ];
+
+  return { failing, totalChecked, samples };
+}
+
+function ProofLink({ href, en, zh }: { href: string; en: string; zh: string }) {
+  return (
+    <Link
+      className="group inline-flex w-fit items-center gap-1.5 font-medium text-foreground text-xs no-underline underline-offset-4 hover:underline"
+      href={href}
+    >
+      <LocaleText en={en} zh={zh} />
+      <ArrowRight
+        aria-hidden="true"
+        className="size-3.5 text-muted-foreground transition-[transform,translate] duration-micro ease-out group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 rtl:rotate-180"
+      />
+    </Link>
+  );
 }
 
 export default function DesignPage() {
-  const failing = contrastFailures();
-
-  const principles = [
-    {
-      titleEn: "Quiet surfaces, intentional accent",
-      titleZh: "克制底色，聚焦唯一强调",
-      bodyEn:
-        "Working screens stay calm and grayscale so data leads. Primary accent appears only where focus or commitment is required.",
-      bodyZh: "工作台界面保持克制的中性灰阶让数据成为主角；主强调色仅在焦点状态与关键操作处出现。",
-      href: "/tokens/color",
-      proofEn: "Color",
-      proofZh: "查看色彩系统",
-    },
-    {
-      titleEn: "Design language as a live switch",
-      titleZh: "设计语言即切换，而非重写",
-      bodyEn:
-        "Components bind exclusively to semantic roles. Changing the active language updates palette, typography, and corner geometry together.",
-      bodyZh:
-        "所有组件只绑定语义角色，切换设计语言即可同步重塑色彩、字体与圆角气质，零业务代码侵入。",
-      href: "/tokens",
-      proofEn: "Foundations",
-      proofZh: "体验三层传导",
-    },
-    {
-      titleEn: "Contrast verified, never assumed",
-      titleZh: "对比度经实测保障，而非目测",
-      bodyEn:
-        failing === 0
-          ? "Every declared text and surface pairing clears WCAG contrast bars across both light and dark modes."
-          : `${failing} declared pairings currently require attention on the accessibility report.`,
-      bodyZh:
-        failing === 0
-          ? "每一组前景色与容器背景在亮色与暗色模式下均通过构建期 WCAG 对比度实测。"
-          : `当前有 ${failing} 组配对需在无障碍页面进一步核查。`,
-      href: "/accessibility",
-      proofEn: "Accessibility",
-      proofZh: "查看无障碍规范",
-    },
-    {
-      titleEn: "Motion clarifies spatial continuity",
-      titleZh: "微动效只为交代空间因果",
-      bodyEn:
-        "Transitions orient the eye to where an overlay came from or where selection moved — never decorative bounce.",
-      bodyZh: "过渡动画用于交代浮层来源与选中态位移，拒绝喧宾夺主的装饰性弹跳。",
-      href: "/tokens/motion",
-      proofEn: "Motion",
-      proofZh: "查看微动效令牌",
-    },
-  ] as const;
+  const { failing, totalChecked, samples } = measuredPairings();
+  const microDuration =
+    durations("light").find((d) => d.token.name === "micro")?.token.resolved ?? "120ms";
+  const fastDuration =
+    durations("light").find((d) => d.token.name === "fast")?.token.resolved ?? "180ms";
+  const outCurve = easings("light").find((e) => e.token.name === "out")?.token.resolved ?? "ease";
 
   return (
     <div className="flex flex-col">
       <PageHeader eyebrow="/design" title="Design" titleZh="设计原则">
         <p>
           <LocaleText
-            en="How Nebutra products look, feel, and behave — backed by live tokens, composition patterns, and interactive tools."
-            zh="定义 Nebutra 产品的视觉秩序与交互手感——由实时令牌、组合模式与交互工作台共同支撑。"
+            en={`How ${brand.name} interfaces earn clarity — four enforceable principles backed by live tokens, measured contrast, and spatial motion.`}
+            zh={`定义 ${brand.name} 产品的视觉秩序与交互直觉——四条可验证的核心原则，由实时令牌、对比度实测与空间微动效直接驱动。`}
           />
         </p>
       </PageHeader>
 
-      <Section title="Principles" titleZh="核心原则">
-        <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-          {principles.map((item) => (
-            <div className={LINK_CELL} key={item.titleEn}>
-              <h3 className="m-0 font-sans text-base text-foreground">
-                <LocaleText en={item.titleEn} zh={item.titleZh} />
-              </h3>
-              <p className="m-0 text-neutral-11 text-sm leading-relaxed">
-                <LocaleText en={item.bodyEn} zh={item.bodyZh} />
-              </p>
-              <Link className={`${CELL_TITLE} mt-2 text-muted-foreground text-xs`} href={item.href}>
-                <LocaleText en={item.proofEn} zh={item.proofZh} />
-              </Link>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section
+      <HubSection
+        id="principles"
         note={
           <p>
             <LocaleText
-              en="Visual tokens rendered live in light and dark modes with one-click class copying."
-              zh="亮暗双模式实时渲染的视觉基础令牌，支持一键复制类名与变量。"
+              en="Every specimen below binds to live CSS variables — switch the design language or theme in the top bar to watch each proof adapt."
+              zh="下方每组视觉实证均直接绑定运行时语义令牌——切换顶栏的设计语言或亮暗模式即可实时观察响应。"
             />
           </p>
         }
-        title="Foundations"
-        titleZh="基础规范"
+        title="Core principles"
+        titleZh="核心原则与视觉实证"
       >
-        <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {FOUNDATIONS.map((item) => (
-            <div className={LINK_CELL} key={item.href}>
-              <Link className={CELL_TITLE} href={item.href}>
-                <LocaleText en={item.labelEn} zh={item.labelZh} />
-              </Link>
+        <div className="grid gap-px overflow-hidden rounded-lg border border-hairline bg-hairline lg:grid-cols-2">
+          {/* 1. Signal vs. Noise neutral hierarchy */}
+          <article className="flex min-w-0 flex-col justify-between gap-5 bg-background p-6">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="m-0 font-sans text-base text-foreground">
+                  <LocaleText en="Quiet surfaces, intentional accent" zh="克制底色，聚焦唯一强调" />
+                </h3>
+                <span className="shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
+                  01
+                </span>
+              </div>
               <p className="m-0 text-neutral-11 text-sm leading-relaxed">
-                <LocaleText en={item.bodyEn} zh={item.bodyZh} />
+                <LocaleText
+                  en="Operational screens stay grayscale so user data leads. Accent ink appears once per view — where focus or commitment happens."
+                  zh="业务工作台保持安静的中性灰阶让数据成为主角；主强调色在单一视口仅出现一次，锚定焦点状态与核心提交动作。"
+                />
               </p>
             </div>
-          ))}
-        </div>
-      </Section>
 
-      <Section
-        note={
-          <p>
-            <LocaleText
-              en="Interactive composition sandboxes and clear selection rules for recurring UI decisions."
-              zh="针对高频界面决策的交互沙盒与组件选型准则。"
-            />
-          </p>
-        }
-        title="Patterns"
-        titleZh="设计模式"
-      >
-        <ul className="m-0 grid list-none gap-px overflow-hidden rounded-lg border border-border bg-border p-0 sm:grid-cols-2 lg:grid-cols-3">
-          {PATTERNS.map((pattern) => (
-            <li className={LINK_CELL} key={pattern.slug}>
-              <Link className={CELL_TITLE} href={`/patterns/${pattern.slug}`}>
-                {pattern.titleZh ? (
-                  <LocaleText en={pattern.title} zh={pattern.titleZh} />
-                ) : (
-                  pattern.title
-                )}
-              </Link>
-              <p className="m-0 line-clamp-2 text-neutral-11 text-sm leading-relaxed">
-                {pattern.introZh ? (
-                  <LocaleText en={pattern.intro} zh={pattern.introZh} />
-                ) : (
-                  pattern.intro.split(/(?<=\.)\s/)[0]
-                )}
+            <div className="bg-dot-matrix flex flex-col gap-3 rounded-md border border-hairline p-4">
+              <div className="flex items-center justify-between gap-2 text-2xs text-muted-foreground">
+                <span className="font-mono">neutral-1..12 + 1 primary CTA</span>
+                <span className="tabular-nums">
+                  <LocaleText en="90% neutral · 10% signal" zh="90% 中性灰阶 · 10% 焦点强调" />
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-hairline bg-card px-3.5 py-2.5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-success" />
+                  <div className="min-w-0">
+                    <p className="m-0 truncate font-medium text-foreground text-xs">
+                      prod-gateway-ap-east
+                    </p>
+                    <p className="m-0 font-mono text-2xs text-muted-foreground tabular-nums">
+                      99.98% · 18ms p95
+                    </p>
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <Badge size="sm" variant="secondary">
+                    <LocaleText en="Synced" zh="已同步" />
+                  </Badge>
+                  <Button size="sm">
+                    <LocaleText en="Promote" zh="发布上线" />
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            <ProofLink en="Inspect color system" href="/tokens/color" zh="查看色彩系统" />
+          </article>
+
+          {/* 2. Semantic Role vs. Hardcoded Hex skin-switch proof */}
+          <article className="flex min-w-0 flex-col justify-between gap-5 bg-background p-6">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="m-0 font-sans text-base text-foreground">
+                  <LocaleText en="Design language as a live switch" zh="设计语言即切换，而非重写" />
+                </h3>
+                <span className="shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
+                  02
+                </span>
+              </div>
+              <p className="m-0 text-neutral-11 text-sm leading-relaxed">
+                <LocaleText
+                  en="Components consume semantic roles, never raw palette stops. Switching the active language updates color, type, and corner radii in one frame."
+                  zh="组件严格绑定语义角色而非硬编码色值；切换设计语言即可同步重塑色彩、字体与同心圆角几何，零业务代码改动。"
+                />
               </p>
-            </li>
-          ))}
-        </ul>
-      </Section>
+            </div>
 
-      <Section
-        note={
-          <p>
-            <LocaleText
-              en="Interactive workbenches for exploring palettes, motion physics, and icons before writing code."
-              zh="在编写代码前探索色阶配对、动效物理与矢量图标的交互工具。"
+            <div className="bg-dot-matrix grid gap-2.5 rounded-md border border-hairline p-4 sm:grid-cols-2">
+              <div className="flex flex-col justify-between gap-2 rounded-[var(--radius-md)] border border-hairline bg-card p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <Badge size="sm" variant="green-subtle">
+                    <LocaleText en="Semantic role" zh="语义绑定" />
+                  </Badge>
+                  <Mono>--primary</Mono>
+                </div>
+                <div className="flex items-center gap-2 pt-1">
+                  <span className="inline-flex h-6 items-center rounded-[var(--radius-sm)] bg-primary px-2.5 font-medium text-2xs text-primary-foreground">
+                    <LocaleText en="Adapts live" zh="随主题自适应" />
+                  </span>
+                  <span className="font-mono text-2xs text-muted-foreground">--radius-sm</span>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between gap-2 rounded-md border border-hairline border-dashed bg-muted/40 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <Badge size="sm" variant="secondary">
+                    <LocaleText en="Hardcoded literal" zh="硬编码字面量" />
+                  </Badge>
+                  <code className="font-mono text-2xs text-muted-foreground line-through">
+                    rounded-xl
+                  </code>
+                </div>
+                <p className="m-0 text-muted-foreground text-xs leading-snug">
+                  <LocaleText
+                    en="Frozen across skins; ignores radius & contrast rules."
+                    zh="在皮肤切换时僵死失效，脱离圆角与对比度治理。"
+                  />
+                </p>
+              </div>
+            </div>
+
+            <ProofLink en="Explore token architecture" href="/tokens" zh="体验三层令牌传导" />
+          </article>
+
+          {/* 3. Measured Contrast pair badge strip */}
+          <article className="flex min-w-0 flex-col justify-between gap-5 bg-background p-6">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="m-0 font-sans text-base text-foreground">
+                  <LocaleText
+                    en="Contrast verified, never assumed"
+                    zh="对比度经实测保障，而非目测"
+                  />
+                </h3>
+                <span className="shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
+                  03
+                </span>
+              </div>
+              <p className="m-0 text-neutral-11 text-sm leading-relaxed">
+                <LocaleText
+                  en={
+                    failing === 0
+                      ? `All ${totalChecked} normative foreground/surface pairings clear WCAG 2.2 AA across light and dark modes.`
+                      : `${failing} of ${totalChecked} declared pairings currently require attention on the accessibility report.`
+                  }
+                  zh={
+                    failing === 0
+                      ? `全站 ${totalChecked} 组规范前景色与容器配对在亮色与暗色双模式下 100% 通过构建期 WCAG 2.2 对比度实测。`
+                      : `全站 ${totalChecked} 组声明配对中当前有 ${failing} 组需在无障碍报告中核查。`
+                  }
+                />
+              </p>
+            </div>
+
+            <div className="bg-dot-matrix flex flex-col gap-2 rounded-md border border-hairline p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-2xs text-muted-foreground">
+                  <LocaleText en="Computed from DTCG source" zh="由 DTCG 令牌源实时解算" />
+                </span>
+                <Badge size="sm" variant={failing === 0 ? "green-subtle" : "amber-subtle"}>
+                  <span className="tabular-nums">
+                    {failing === 0 ? (
+                      <LocaleText
+                        en={`${totalChecked} / ${totalChecked} WCAG AA`}
+                        zh={`${totalChecked} / ${totalChecked} 实测达标`}
+                      />
+                    ) : (
+                      `${failing} flagged`
+                    )}
+                  </span>
+                </Badge>
+              </div>
+              <div className="divide-y divide-hairline rounded-[var(--radius-md)] border border-hairline bg-card px-3">
+                {samples.map((sample) => (
+                  <div
+                    className="flex items-center justify-between gap-3 py-2 text-xs"
+                    key={sample.label}
+                  >
+                    <code className="min-w-0 truncate font-mono text-2xs text-foreground">
+                      {sample.label}
+                    </code>
+                    <span className="shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
+                      L {sample.lightRatio} · D {sample.darkRatio}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <ProofLink
+              en="Read accessibility audit"
+              href="/accessibility"
+              zh="查看无障碍实测报告"
             />
-          </p>
-        }
-        title="Tools"
-        titleZh="设计工具"
-      >
-        <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {(["studio", "palette", "motion-lab", "icons", "figma", "code-connect"] as const).map(
-            (id) => (
-              <EcosystemCard item={ecosystemItem(id)} key={id} />
-            ),
-          )}
-        </div>
-      </Section>
+          </article>
 
-      <Section title="Resources" titleZh="品牌与索引">
-        <ul className="m-0 grid list-none gap-px overflow-hidden rounded-lg border border-border bg-border p-0 sm:grid-cols-3">
-          <li className={LINK_CELL}>
-            <Link className={CELL_TITLE} href="/brand">
-              <LocaleText en="Brand identity" zh="品牌识别系统" />
-            </Link>
+          {/* 4. Causal Spatial Motion principle specimen */}
+          <article className="flex min-w-0 flex-col justify-between gap-5 bg-background p-6">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="m-0 font-sans text-base text-foreground">
+                  <LocaleText
+                    en="Motion clarifies spatial continuity"
+                    zh="微动效只为交代空间因果"
+                  />
+                </h3>
+                <span className="shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
+                  04
+                </span>
+              </div>
+              <p className="m-0 text-neutral-11 text-sm leading-relaxed">
+                <LocaleText
+                  en="Transitions explain where an overlay originated or where focus moved — asymmetric ease-out timing, compositor-only properties, and instant reduced-motion calm."
+                  zh="过渡仅用于交代浮层锚点来源与焦点位移——非对称出画时序、纯合成器属性动画，并原生尊重减弱动态偏好。"
+                />
+              </p>
+            </div>
+
+            <div className="bg-dot-matrix flex flex-col gap-2.5 rounded-md border border-hairline p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-2xs text-muted-foreground tabular-nums">
+                <span>--ease-out: {outCurve}</span>
+                <span>transform · opacity</span>
+              </div>
+              <div className="flex flex-col gap-2 rounded-[var(--radius-md)] border border-hairline bg-card p-3">
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span className="text-foreground">
+                    <LocaleText en="Overlay enter (origin 0.96 → 1)" zh="浮层锚点入场 (0.96 → 1)" />
+                  </span>
+                  <Mono>{fastDuration}</Mono>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                  <div className="h-full w-3/4 rounded-full bg-primary" />
+                </div>
+                <div className="flex items-center justify-between gap-3 pt-1 text-xs">
+                  <span className="text-neutral-11">
+                    <LocaleText en="Micro press & dismiss exit" zh="微交互反馈与快速收起" />
+                  </span>
+                  <Mono>{microDuration}</Mono>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                  <div className="h-full w-1/2 rounded-full bg-foreground/50" />
+                </div>
+              </div>
+            </div>
+
+            <ProofLink en="Inspect motion tokens" href="/tokens/motion" zh="查看微动效令牌" />
+          </article>
+        </div>
+      </HubSection>
+
+      <HubSection id="next-steps" title="Continue deeper" titleZh="继续深入">
+        <div className="grid gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-2">
+          <Link
+            className="group flex flex-col justify-between gap-2 bg-background p-6 no-underline transition-colors duration-micro hover:bg-card"
+            href="/tokens"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-medium text-base text-foreground">
+                <LocaleText en="Foundations & tokens" zh="基础令牌总览" />
+              </span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 shrink-0 text-muted-foreground transition-[transform,translate] duration-micro ease-out group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 rtl:rotate-180"
+              />
+            </div>
             <p className="m-0 text-neutral-11 text-sm leading-relaxed">
               <LocaleText
-                en="Marks, wordmarks, clear-space geometry, and brand palette."
-                zh="品牌图形标志、标准字、安全间距几何与品牌专属色板。"
+                en="Inspect the 3-tier token pipeline across color, typography, concentric shape, elevation, and motion."
+                zh="检视色彩、中英字体排印、同心圆角几何、阴影层级与微动效的三层令牌架构。"
               />
             </p>
-          </li>
-          <li className={LINK_CELL}>
-            <a className={CELL_TITLE} href={`${SITE_ORIGIN}/llms.txt`}>
-              llms.txt
-              <ArrowUpRight aria-hidden className="size-3.5 text-muted-foreground" />
-            </a>
+          </Link>
+
+          <Link
+            className="group flex flex-col justify-between gap-2 bg-background p-6 no-underline transition-colors duration-micro hover:bg-card"
+            href="/patterns/modality"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-medium text-base text-foreground">
+                <LocaleText en="Interaction patterns" zh="交互设计模式" />
+              </span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 shrink-0 text-muted-foreground transition-[transform,translate] duration-micro ease-out group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 rtl:rotate-180"
+              />
+            </div>
             <p className="m-0 text-neutral-11 text-sm leading-relaxed">
               <LocaleText
-                en="Plain-text index of tokens, components, and specs for coding agents."
-                zh="面向 AI 编程 Agent 的纯文本组件与令牌全站索引。"
+                en="Selection matrices and live composition sandboxes for modality, forms, data tables, and navigation."
+                zh="模态浮层、表单校验、数据视图与导航架构的组件选型准则与交互沙盒。"
               />
             </p>
-          </li>
-          <li className={LINK_CELL}>
-            <a className={CELL_TITLE} href={LANDING_ORIGIN} rel="noreferrer" target="_blank">
-              Nebutra
-              <ArrowUpRight aria-hidden className="size-3.5 text-muted-foreground" />
-            </a>
-            <p className="m-0 text-neutral-11 text-sm leading-relaxed">
-              <LocaleText
-                en="The flagship product suite built on this system."
-                zh="基于本设计系统构建的 Nebutra 产品矩阵官网。"
-              />
-            </p>
-          </li>
-        </ul>
-      </Section>
+          </Link>
+        </div>
+      </HubSection>
     </div>
   );
 }

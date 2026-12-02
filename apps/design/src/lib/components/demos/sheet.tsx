@@ -304,6 +304,11 @@ export default function SheetDemo() {
                 <SheetTitle>Unsaved edits</SheetTitle>
                 <SheetDescription>Click the backdrop: nothing happens.</SheetDescription>
               </SheetHeader>
+              <SheetBody>
+                <p className="m-0 text-muted-foreground text-sm">
+                  Use Escape or the close button to leave without losing accidental backdrop clicks.
+                </p>
+              </SheetBody>
             </SheetContent>
           </Sheet>
           <Sheet disablePointerDismissal={false}>
@@ -315,6 +320,11 @@ export default function SheetDemo() {
                 <SheetTitle>Read-only details</SheetTitle>
                 <SheetDescription>Click the backdrop to close this.</SheetDescription>
               </SheetHeader>
+              <SheetBody>
+                <p className="m-0 text-muted-foreground text-sm">
+                  Opt in to backdrop dismissal when the panel carries no unsaved form state.
+                </p>
+              </SheetBody>
             </SheetContent>
           </Sheet>
         </Row>
@@ -337,6 +347,11 @@ export default function SheetDemo() {
                 <SheetTitle>Inspector</SheetTitle>
                 <SheetDescription>No backdrop dims the page.</SheetDescription>
               </SheetHeader>
+              <SheetBody>
+                <p className="m-0 text-muted-foreground text-sm">
+                  Keep the underlying workspace legible when inspecting selected items.
+                </p>
+              </SheetBody>
             </SheetContent>
           </Sheet>
           <Sheet>
@@ -348,6 +363,11 @@ export default function SheetDemo() {
                 <SheetTitle>Terms</SheetTitle>
                 <SheetDescription>Close it from the footer or with Escape.</SheetDescription>
               </SheetHeader>
+              <SheetBody>
+                <p className="m-0 text-muted-foreground text-sm">
+                  When hiding the corner close control, always provide an explicit footer action.
+                </p>
+              </SheetBody>
               <SheetFooter>
                 <SheetClose asChild>
                   <Button>Done</Button>
@@ -386,6 +406,11 @@ export default function SheetDemo() {
                     Close with Escape and check where the focus ring lands.
                   </SheetDescription>
                 </SheetHeader>
+                <SheetBody>
+                  <p className="m-0 text-muted-foreground text-sm">
+                    Tab cycles between the close button and footer controls while open.
+                  </p>
+                </SheetBody>
                 <SheetFooter>
                   <SheetClose asChild>
                     <Button variant="outline">Cancel</Button>

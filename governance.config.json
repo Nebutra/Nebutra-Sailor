@@ -1548,10 +1548,6 @@
         "count": 1
       },
       {
-        "file": "apps/design/src/lib/components/preview-theme.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/forge/src/app/global-error.tsx",
         "count": 1
       },
@@ -2443,10 +2439,6 @@
       {
         "file": "packages/design/ui/src/primitives/radio-group.tsx",
         "count": 2
-      },
-      {
-        "file": "apps/design/src/app/(tokens)/tokens/_components/primitives.tsx",
-        "count": 1
       },
       {
         "file": "apps/forge/src/components/p0-runners.tsx",

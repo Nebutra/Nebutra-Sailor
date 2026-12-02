@@ -3,6 +3,7 @@
 import {
   Button,
   Sheet,
+  SheetBody,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -18,7 +19,7 @@ export function SheetMobileDemo() {
         <SheetHeader>
           <SheetTitle>Share this page</SheetTitle>
         </SheetHeader>
-        <div className="py-4">Share options here</div>
+        <SheetBody>Share options here</SheetBody>
       </SheetContent>
     </Sheet>
   );

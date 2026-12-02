@@ -1,27 +1,18 @@
 "use client";
 
-/**
- * What happens to an animation when you click again halfway through it.
- *
- * Real interfaces are interrupted constantly: a toggle clicked twice, a menu
- * closed while it is still opening. The animation has to decide what the block
- * does *now*. Three answers, same spring, same clicks:
- *
- *   Restart   jump back to the start of the new leg and run it from the top
- *   Retarget  start the new leg from where the block is, but with no memory of
- *             how fast it was going (a fresh WAAPI animation)
- *   Spring    keep position and velocity, change only the goal (`lib/motion/sim.ts`)
- *
- * Each lane traces its position against time. Restart draws a cliff, Retarget a
- * kink, Spring a smooth bend. Under reduced motion the lanes snap instead.
- */
-
 import { Button, ToggleGroup, ToggleGroupItem } from "@nebutra/ui/primitives";
+import { cn } from "@nebutra/ui/utils";
 import * as React from "react";
+import { useDesignLocale } from "@/components/locale-provider";
 import { pickOne, type Speed, SpeedToggle, usePrefersReducedMotion } from "@/components/motion-kit";
 import type { SpringPreset } from "@/lib/motion/roles";
 import { advanceSpring, isAtRest, type SpringState } from "@/lib/motion/sim";
-import { type SpringParams, springSettleMs, springToLinear } from "@/lib/motion/spring";
+import {
+  type PresetName,
+  type SpringParams,
+  springSettleMs,
+  springToLinear,
+} from "@/lib/motion/spring";
 
 /** How much history a trace shows. Presentation only, not a motion value. */
 const WINDOW_MS = 2000;
@@ -31,23 +22,41 @@ const PLOT = { width: 320, height: 96, padding: 8, min: -0.1, max: 1.35 } as con
 
 type LaneId = "restart" | "retarget" | "spring";
 
-const LANES: { id: LaneId; title: string; caption: string }[] = [
+const LANES: readonly {
+  id: LaneId;
+  title: string;
+  titleZh: string;
+  caption: string;
+  captionZh: string;
+}[] = [
   {
     id: "restart",
     title: "Restart",
-    caption: "Jumps to the start of the new leg and runs it again. The block teleports.",
+    titleZh: "重置起点 (Restart)",
+    caption: "Jumps to the start of the new leg and runs from zero. The block teleports.",
+    captionZh: "强制跳回新目标的起点重新播放，方块发生生硬瞬移断层。",
   },
   {
     id: "retarget",
     title: "Retarget",
-    caption: "Starts the new leg from where it is, with its speed forgotten. A kink in the curve.",
+    titleZh: "无速度重定向 (Retarget)",
+    caption: "Starts from the current position with velocity discarded — leaves a sharp kink.",
+    captionZh: "从当前位置出发但丢弃原有速度，位移曲线出现明显折角顿挫。",
   },
   {
     id: "spring",
     title: "Spring",
-    caption: "Keeps position and velocity; only the goal changes. The curve bends and carries on.",
+    titleZh: "动量继承弹簧 (Spring)",
+    caption: "Preserves both position and velocity; only the goal moves, bending smoothly.",
+    captionZh: "完整保留当前位置与瞬时速度，仅更新目标终点，轨迹平滑转向收敛。",
   },
 ];
+
+const PRESET_ZH: Record<PresetName, string> = {
+  snappy: "清脆",
+  smooth: "顺滑",
+  bouncy: "弹性",
+};
 
 interface Sample {
   t: number;
@@ -74,7 +83,17 @@ function tracePath(samples: Sample[], now: number): string {
     .join(" ");
 }
 
-function Trace({ samples, clicks, now }: { samples: Sample[]; clicks: number[]; now: number }) {
+function Trace({
+  samples,
+  clicks,
+  now,
+  label,
+}: {
+  samples: Sample[];
+  clicks: number[];
+  now: number;
+  label: string;
+}) {
   const lineY = (v: number) =>
     PLOT.height -
     PLOT.padding -
@@ -83,12 +102,12 @@ function Trace({ samples, clicks, now }: { samples: Sample[]; clicks: number[]; 
     PLOT.padding + ((t - (now - WINDOW_MS)) / WINDOW_MS) * (PLOT.width - PLOT.padding * 2);
   return (
     <svg
-      aria-label="Position over time"
+      aria-label={label}
       className="block h-auto w-full"
       role="img"
       viewBox={`0 0 ${PLOT.width} ${PLOT.height}`}
     >
-      <title>Position over time</title>
+      <title>{label}</title>
       {[0, 1].map((v) => (
         <line
           className="stroke-border"
@@ -125,6 +144,7 @@ function Trace({ samples, clicks, now }: { samples: Sample[]; clicks: number[]; 
 }
 
 export function MotionInterruptTest({ presets }: { presets: SpringPreset[] }) {
+  const { isZh, t } = useDesignLocale();
   const [presetName, setPresetName] = React.useState(
     presets.find((preset) => preset.name === "smooth")?.name ?? presets[0]?.name ?? "",
   );
@@ -163,7 +183,6 @@ export function MotionInterruptTest({ presets }: { presets: SpringPreset[] }) {
     const dt = Math.max(0, (time - last.current) / 1000);
     last.current = time;
 
-    // Springs work in percent of travel so the rest threshold is a small distance.
     const goal = target.current * 100;
     sim.current = advanceSpring(sim.current, goal, p, dt * s);
     if (isAtRest(sim.current, goal)) sim.current = { position: goal, velocity: 0 };
@@ -251,48 +270,62 @@ export function MotionInterruptTest({ presets }: { presets: SpringPreset[] }) {
         run.playbackRate = s;
         animations.current.retarget = run;
       }
-      // The spring lane needs nothing here: the loop reads the new goal.
     }
     startLoop();
   };
 
+  const traceLabel = t("Position over time", "位移-时间轨迹");
+
   return (
     <div className="flex flex-col gap-6">
       {reduced ? (
-        <p className="m-0 rounded-[var(--radius-md)] bg-muted px-3 py-2 text-muted-foreground text-xs">
-          Your system asks for reduced motion, so every lane snaps to the goal. The traces show a
-          step instead of a curve.
+        <p className="m-0 rounded-[var(--radius-md)] border border-hairline bg-muted/40 px-3 py-2 text-muted-foreground text-xs">
+          {t(
+            "System reduced motion is active — each lane snaps immediately to the goal, drawing a step function.",
+            "系统已启用「减弱动态效果」，各通道将直接跳变至目标位置，轨迹呈阶跃折线。",
+          )}
         </p>
       ) : null}
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={move} type="button">
-          Move — click it again mid-flight
+        <Button className="shrink-0 whitespace-nowrap" onClick={move} type="button">
+          {t("Move — click again mid-flight", "触发位移 — 运动中途再次点击")}
         </Button>
         <ToggleGroup
-          aria-label="Spring preset"
+          aria-label={t("Spring preset", "弹簧预设")}
           onValueChange={(next) => setPresetName((current) => pickOne(next) ?? current)}
           size="sm"
           type="single"
           value={presetName}
         >
           {presets.map((preset) => (
-            <ToggleGroupItem key={preset.name} value={preset.name}>
-              {preset.name}
+            <ToggleGroupItem
+              className="shrink-0 whitespace-nowrap"
+              key={preset.name}
+              value={preset.name}
+            >
+              {isZh ? PRESET_ZH[preset.name] : preset.name}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
         <SpeedToggle onSpeedChange={setSpeed} speed={speed} />
       </div>
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-5 lg:grid-cols-3">
         {LANES.map((lane) => (
           <div className="flex min-w-0 flex-col gap-3" key={lane.id}>
             <div className="flex flex-col gap-0.5">
-              <span className="text-2xs text-muted-foreground uppercase tracking-label">
-                {lane.title}
+              <span
+                className={cn(
+                  "font-medium text-2xs text-foreground",
+                  !isZh && "uppercase tracking-label",
+                )}
+              >
+                {isZh ? lane.titleZh : lane.title}
               </span>
-              <span className="text-neutral-11 text-xs leading-snug">{lane.caption}</span>
+              <span className="text-neutral-11 text-xs leading-snug">
+                {isZh ? lane.captionZh : lane.caption}
+              </span>
             </div>
-            <div className="flex h-14 items-center rounded-[var(--radius-lg)] bg-muted/50 px-4">
+            <div className="flex h-14 items-center rounded-[var(--radius-lg)] border border-hairline bg-muted/30 px-4">
               <div className="w-full">
                 <div
                   className="w-[calc(100%-2rem)]"
@@ -307,8 +340,13 @@ export function MotionInterruptTest({ presets }: { presets: SpringPreset[] }) {
                 </div>
               </div>
             </div>
-            <div className="rounded-[var(--radius-lg)] bg-muted/50 p-2">
-              <Trace clicks={clicks.current} now={now} samples={samples.current[lane.id]} />
+            <div className="rounded-[var(--radius-lg)] border border-hairline bg-muted/30 p-2">
+              <Trace
+                clicks={clicks.current}
+                label={traceLabel}
+                now={now}
+                samples={samples.current[lane.id]}
+              />
             </div>
           </div>
         ))}

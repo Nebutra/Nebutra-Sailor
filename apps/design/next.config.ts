@@ -17,15 +17,11 @@ const RUNTIME_READ_FILES = [
   "../../packages/design/tokens/recipe.css",
   // brand-assets.ts
   "../../packages/design/brand/assets/logo/*.svg",
-  // copywriting page
-  "../../governance.config.json",
   // site-stats.ts workspacePackage() (develop page)
   "../../packages/design/*/package.json",
   "../../packages/ops/create-sailor/package.json",
   // showcase-source.ts readBlockSource; `*` stands in for the "(showcase)" group
   "./src/app/*/showcase/_blocks/**/*",
-  // tokens/switchability page
-  "./src/lib/generated/switchability.json",
 ];
 
 const nextConfig: NextConfig = {
@@ -46,6 +42,15 @@ const nextConfig: NextConfig = {
   ],
   turbopack: { root: monorepoRoot },
   images: { remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }] },
+  async redirects() {
+    return [
+      { source: "/tokens/layers", destination: "/tokens", permanent: true },
+      { source: "/tokens/switchability", destination: "/tokens", permanent: true },
+      { source: "/tokens/traps", destination: "/tokens", permanent: true },
+      { source: "/copywriting", destination: "/design", permanent: true },
+      { source: "/adoption", destination: "/components", permanent: true },
+    ];
+  },
   experimental: {
     webpackBuildWorker: true,
     webpackMemoryOptimizations: true,

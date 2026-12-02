@@ -167,19 +167,26 @@ export default function ButtonDemo({ derived }: DemoProps) {
       </State>
 
       <State
-        breaks="A long label breaking the button box instead of the row, or a button row that stops wrapping at narrow widths."
+        breaks="A long label bursting past its narrow container instead of truncating cleanly, or a button row that stops wrapping at narrow widths."
+        code={`<Button className="max-w-full min-w-0">
+  <span className="min-w-0 truncate">{label}</span>
+</Button>`}
         id="overflow"
-        note="The label does not wrap — the button grows. In a constrained column the row wraps instead."
+        note="Constrain dynamic labels with max-w-full and an inner min-w-0 truncate span so the button stays inside a narrow column; in a row, siblings wrap cleanly first."
         title="Overflow — long label"
       >
         <Stack>
-          <div className="max-w-sm rounded-lg bg-background p-3">
-            <Button>{LONG_LABEL}</Button>
+          <div className="w-full max-w-sm min-w-0 rounded-lg border border-hairline bg-background p-3">
+            <Button className="max-w-full min-w-0">
+              <span className="min-w-0 truncate">{LONG_LABEL}</span>
+            </Button>
           </div>
-          <div className="max-w-sm rounded-lg bg-background p-3">
-            <Row>
+          <div className="w-full max-w-sm min-w-0 rounded-lg border border-hairline bg-background p-3">
+            <Row className="min-w-0">
               <Button variant="outline">Cancel</Button>
-              <Button>{LONG_LABEL}</Button>
+              <Button className="max-w-full min-w-0">
+                <span className="min-w-0 truncate">{LONG_LABEL}</span>
+              </Button>
             </Row>
           </div>
         </Stack>

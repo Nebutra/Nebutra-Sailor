@@ -110,13 +110,13 @@ function SemanticGrid({ mode }: { mode: Mode }) {
         );
         return (
           <div
-            className="flex flex-col justify-between gap-3 rounded-md border border-border bg-background p-3.5"
+            className="flex flex-col justify-between gap-3 rounded-md border border-hairline bg-background p-3.5"
             key={item.cssVar}
           >
             <div className="flex items-center justify-between gap-2.5">
               <div className="flex min-w-0 items-center gap-2.5">
                 <div
-                  className="flex h-9 w-11 shrink-0 items-center justify-center rounded-sm border border-border/70 font-medium text-xs"
+                  className="flex h-9 w-11 shrink-0 items-center justify-center rounded-sm border border-hairline font-medium text-xs"
                   style={{
                     backgroundColor: entry?.hex ?? undefined,
                     color: fgEntry?.hex ?? undefined,
@@ -175,7 +175,7 @@ function ScaleMatrix({ mode }: { mode: Mode }) {
                   <div
                     // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard-accessible swatch inspection
                     tabIndex={0}
-                    className="h-9 rounded-sm border border-border/70 transition-colors duration-micro ease-out hover:border-foreground/50"
+                    className="h-9 rounded-sm border border-hairline transition-colors duration-micro ease-out hover:border-foreground/50"
                     style={{ backgroundColor: step.hex ?? undefined }}
                   />
                 </TooltipTrigger>
@@ -263,7 +263,7 @@ export default function ColorTokensPage() {
                 </tbody>
               </Table>
             </div>
-            <div className="dark rounded-lg border border-border bg-card p-4 text-foreground sm:p-5">
+            <div className="dark -mx-4 border-hairline border-t bg-card px-4 pt-5 pb-2 text-foreground sm:-mx-6 sm:px-6">
               <p className="m-0 mb-3 font-medium text-foreground text-sm">
                 <LocaleText en="Dark (.dark)" zh="暗色模式 (.dark)" />
               </p>
@@ -293,7 +293,7 @@ export default function ColorTokensPage() {
         titleZh="12 阶功能色板"
       >
         <div className="flex flex-col gap-4">
-          <div className="rounded-lg border border-border bg-card p-5">
+          <div className="rounded-lg border border-hairline bg-card p-5">
             <p className="m-0 mb-4 flex items-baseline gap-2 text-sm">
               <span className="font-medium text-foreground">
                 <LocaleText en="Light" zh="亮色模式" />
@@ -302,7 +302,7 @@ export default function ColorTokensPage() {
             </p>
             <ScaleMatrix mode="light" />
           </div>
-          <div className="dark rounded-lg border border-border bg-background p-5 text-foreground">
+          <div className="dark rounded-lg border border-hairline bg-background p-5 text-foreground">
             <p className="m-0 mb-4 flex items-baseline gap-2 text-sm">
               <span className="font-medium text-foreground">
                 <LocaleText en="Dark" zh="暗色模式" />
@@ -335,7 +335,7 @@ export default function ColorTokensPage() {
               </div>
             ))}
 
-            <div className="border-border border-t pt-6">
+            <div className="border-hairline border-t pt-6">
               <h3 className="m-0 mb-4 font-sans text-base text-foreground">
                 <LocaleText en="Primitive palettes" zh="底层原子色阶" />
               </h3>
@@ -348,7 +348,7 @@ export default function ColorTokensPage() {
                     <div className="flex flex-wrap gap-2.5">
                       {palette.steps.map((step) => (
                         <div
-                          className="flex items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1.5"
+                          className="flex items-center gap-2 rounded-md border border-hairline bg-background px-2.5 py-1.5"
                           key={step.token.name}
                         >
                           <Swatch hex={step.hex} size="sm" />

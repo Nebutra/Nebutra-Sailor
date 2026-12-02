@@ -42,7 +42,7 @@ export default function ShapePage() {
         titleZh="同心圆角几何与圆角阶梯"
       >
         {/* Live concentric nesting demonstration */}
-        <div className="mb-6 rounded-panel border border-border bg-muted/50 p-4">
+        <div className="mb-6 rounded-panel border border-hairline bg-muted/50 p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <span className="text-muted-foreground text-xs">
               <LocaleText
@@ -52,7 +52,7 @@ export default function ShapePage() {
             </span>
             <CopyTokenPill value="rounded-panel" />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-border bg-card p-4 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-hairline bg-card p-4 shadow-xs">
             <div className="flex items-center gap-2">
               <span className="font-medium text-foreground text-sm">
                 <LocaleText en="Inner card surface" zh="内层卡片容器" />
@@ -78,7 +78,7 @@ export default function ShapePage() {
               const copyTarget = step.use.utility ?? `var(--${cssVar})`;
               return (
                 <div
-                  className="flex flex-col justify-between gap-3 rounded-lg border border-border bg-card p-4"
+                  className="flex flex-col justify-between gap-3 rounded-lg border border-hairline bg-card p-4"
                   key={cssVar}
                 >
                   <div
@@ -130,7 +130,7 @@ export default function ShapePage() {
             const cssVar = step.token.cssVar ?? "";
             const copyTarget = step.use.utility ?? `var(--${cssVar})`;
             return (
-              <div className="rounded-lg border border-border bg-card p-4" key={cssVar}>
+              <div className="rounded-lg border border-hairline bg-card p-4" key={cssVar}>
                 <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-baseline gap-2.5">
                     <Mono>--{cssVar}</Mono>
@@ -157,7 +157,7 @@ export default function ShapePage() {
             const name = bp.token.name.split(".").at(-1) ?? cssVar;
             return (
               <div
-                className="flex flex-col gap-1 rounded-lg border border-border bg-card p-3.5"
+                className="flex flex-col gap-1 rounded-lg border border-hairline bg-card p-3.5"
                 key={cssVar}
               >
                 <span className="font-mono font-semibold text-foreground text-sm">{name}:</span>

@@ -55,7 +55,7 @@ export default function TypePage() {
             const copyTarget = stack.use.utility ?? `var(--${cssVar})`;
             return (
               <div
-                className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-card p-5"
+                className="flex flex-col justify-between gap-4 rounded-lg border border-hairline bg-card p-5"
                 key={cssVar}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -105,7 +105,7 @@ export default function TypePage() {
         title="Type scale"
         titleZh="字号与行高阶梯"
       >
-        <div className="divide-y divide-border rounded-lg border border-border bg-card">
+        <div className="divide-y divide-hairline rounded-lg border border-hairline bg-card">
           {scale.map((step) => (
             <div
               className="grid items-baseline gap-3 px-4 py-3.5 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-6 sm:px-5"
@@ -152,7 +152,7 @@ export default function TypePage() {
             {trackingSteps.map((step) => {
               const cssVar = step.token.cssVar ?? "";
               return (
-                <div className="rounded-lg border border-border bg-card p-5" key={cssVar}>
+                <div className="rounded-lg border border-hairline bg-card p-5" key={cssVar}>
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="font-mono text-muted-foreground text-xs tabular-nums">
                       {step.token.resolved}
@@ -174,7 +174,7 @@ export default function TypePage() {
             {leadingSteps.map((step) => {
               const cssVar = step.token.cssVar ?? "";
               return (
-                <div className="rounded-lg border border-border bg-card p-5" key={cssVar}>
+                <div className="rounded-lg border border-hairline bg-card p-5" key={cssVar}>
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="font-mono text-muted-foreground text-xs tabular-nums">
                       {step.token.resolved}

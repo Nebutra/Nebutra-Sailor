@@ -63,7 +63,7 @@ export function CollapsibleRawDrawer({
   const { t } = useDesignLocale();
 
   return (
-    <div className="mt-6 rounded-lg border border-border bg-card/50">
+    <div className="mt-6 rounded-lg border border-hairline bg-card/50">
       <div className="flex items-center justify-between px-4 py-2.5">
         <Button
           aria-expanded={open}
@@ -89,7 +89,7 @@ export function CollapsibleRawDrawer({
           ) : null}
         </Button>
       </div>
-      {open ? <div className="border-border border-t px-4 py-4 sm:px-6">{children}</div> : null}
+      {open ? <div className="border-hairline border-t px-4 py-4 sm:px-6">{children}</div> : null}
     </div>
   );
 }
@@ -105,7 +105,7 @@ export function TokenLayerFlowDiagram() {
   const [projectName, setProjectName] = React.useState("sailor-edge");
 
   const primitives = [
-    { name: "neutral-2", swatchClass: "bg-neutral-2 border border-border", copy: "bg-neutral-2" },
+    { name: "neutral-2", swatchClass: "bg-neutral-2 border border-hairline", copy: "bg-neutral-2" },
     { name: "neutral-12", swatchClass: "bg-neutral-12", copy: "text-neutral-12" },
     { name: "blue-9", swatchClass: "bg-blue-9", copy: "bg-blue-9" },
     {
@@ -121,7 +121,7 @@ export function TokenLayerFlowDiagram() {
       roleZh: "容器表面",
       cssVar: "--card",
       utility: "bg-card",
-      previewClass: "bg-card border border-border",
+      previewClass: "bg-card border border-hairline",
     },
     {
       roleEn: "Primary ink",
@@ -149,7 +149,7 @@ export function TokenLayerFlowDiagram() {
       roleZh: "控件阴影",
       cssVar: "--shadow-xs",
       utility: "shadow-xs",
-      previewClass: "rounded-sm bg-background shadow-xs border border-border",
+      previewClass: "rounded-sm bg-background shadow-xs border border-hairline",
     },
   ] as const;
 
@@ -159,7 +159,7 @@ export function TokenLayerFlowDiagram() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_auto_1.15fr_auto_1.25fr] lg:items-stretch">
         {/* Layer 1: Primitives */}
-        <div className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-card p-5">
+        <div className="flex flex-col justify-between gap-4 rounded-lg border border-hairline bg-card p-5">
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-2xs text-muted-foreground uppercase tracking-wider">
@@ -178,14 +178,11 @@ export function TokenLayerFlowDiagram() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-2 pt-1">
+          <div className="divide-y divide-hairline border-hairline border-t pt-1">
             {primitives.map((item) => (
-              <div
-                className="flex items-center justify-between gap-2 rounded-md border border-border/70 bg-background px-2.5 py-2"
-                key={item.name}
-              >
+              <div className="flex items-center justify-between gap-2 py-2" key={item.name}>
                 <span className="flex items-center gap-2.5 whitespace-nowrap">
-                  <span className={cn("size-4 shrink-0 rounded-xs", item.swatchClass)} />
+                  <span className={cn("size-3.5 shrink-0 rounded-xs", item.swatchClass)} />
                   <span className="font-mono text-foreground text-xs">{item.name}</span>
                 </span>
                 <CopyTokenPill value={item.copy} />
@@ -203,7 +200,7 @@ export function TokenLayerFlowDiagram() {
         </div>
 
         {/* Layer 2: Semantic Roles */}
-        <div className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-card p-5">
+        <div className="flex flex-col justify-between gap-4 rounded-lg border border-hairline bg-card p-5">
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-2xs text-muted-foreground uppercase tracking-wider">
@@ -222,14 +219,11 @@ export function TokenLayerFlowDiagram() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-2 pt-1">
+          <div className="divide-y divide-hairline border-hairline border-t pt-1">
             {roles.map((role) => (
-              <div
-                className="flex items-center justify-between gap-2 rounded-md border border-border/70 bg-background px-2.5 py-1.5"
-                key={role.cssVar}
-              >
+              <div className="flex items-center justify-between gap-2 py-1.5" key={role.cssVar}>
                 <span className="flex min-w-0 items-center gap-2.5">
-                  <span className={cn("size-4 shrink-0 rounded-xs", role.previewClass)} />
+                  <span className={cn("size-3.5 shrink-0 rounded-xs", role.previewClass)} />
                   <span className="truncate text-neutral-11 text-xs">
                     {t(role.roleEn, role.roleZh)}
                   </span>
@@ -249,7 +243,7 @@ export function TokenLayerFlowDiagram() {
         </div>
 
         {/* Layer 3: Live Component */}
-        <div className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-background p-5">
+        <div className="flex flex-col justify-between gap-4 rounded-lg border border-hairline bg-muted/20 p-5">
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-2xs text-muted-foreground uppercase tracking-wider">
@@ -268,7 +262,7 @@ export function TokenLayerFlowDiagram() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3.5 rounded-card border border-border bg-card p-4 shadow-xs">
+          <div className="flex flex-col gap-3.5 rounded-card border border-hairline bg-card p-4 shadow-xs">
             <div className="flex items-center justify-between gap-2">
               <span className="font-heading font-medium text-foreground text-sm tracking-heading">
                 {t("Production release", "生产环境发布")}

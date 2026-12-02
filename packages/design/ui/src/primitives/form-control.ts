@@ -13,11 +13,11 @@ type FormControlSlot = "input" | "textarea" | "select";
 
 export const formControlFocusClassNames = {
   input:
-    "outline-none focus:border-ring focus:ring-[length:var(--input-focus-ring-width)] focus:ring-ring/18",
+    "outline-none focus:border-ring/70 focus:ring-[length:var(--input-focus-ring-width)] focus:ring-ring/18",
   textarea:
-    "outline-none focus:border-ring focus:ring-[length:var(--textarea-focus-ring-width)] focus:ring-ring/18",
+    "outline-none focus:border-ring/70 focus:ring-[length:var(--textarea-focus-ring-width)] focus:ring-ring/18",
   select:
-    "outline-none focus:border-ring focus:ring-[length:var(--select-focus-ring-width)] focus:ring-ring/18",
+    "outline-none focus:border-ring/70 focus:ring-[length:var(--select-focus-ring-width)] focus:ring-ring/18",
 } as const satisfies Record<FormControlSlot, string>;
 
 export const formControlInvalidClassNames = {

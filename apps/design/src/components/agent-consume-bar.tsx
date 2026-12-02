@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * Human + AI Agent quick-consumption bar mounted alongside `InstallCard` on `/components/[slug]`.
+ * Human + AI Agent quick-consumption toolbar mounted inside `InstallCard` on `/components/[slug]`.
  *
- * Emits a structured, copy-ready Markdown specification (`Copy AI Spec` / `复制 AI 规范`)
+ * Emits a structured, copy-ready Markdown specification (`Copy AI spec` / `复制 AI 规范`)
  * with canonical imports, covered exports, CVA/TypeScript axes, source path, and
- * repository UI governance rules, plus 1-click `Copy Import` and `/llms.txt` access.
+ * repository UI governance rules, plus `/llms.txt` access.
  */
 
 import { brand } from "@nebutra/brand/metadata";
@@ -86,39 +86,26 @@ export function AgentConsumeBar(props: AgentConsumeBarProps) {
   const spec = React.useMemo(() => buildMarkdownSpec(props), [props]);
 
   return (
-    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-hairline bg-muted/30 px-3 py-2">
-      <div className="flex items-center gap-2 text-muted-foreground text-xs">
-        <Robot aria-hidden className="size-3.5 shrink-0 text-foreground" />
-        <span className="font-medium text-foreground">{t("Agent spec", "组件规范导出")}</span>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-1.5">
-        <CopyButton
-          copiedLabel={t("Copied", "已复制")}
-          label={t("Copy spec", "复制规范")}
-          showToast={false}
-          size="sm"
-          successMessage={t("Spec copied", "规范已复制")}
-          value={spec}
-          variant="secondary"
-        />
-        <CopyButton
-          copiedLabel={t("Copied", "已复制")}
-          label={t("Copy import", "复制 Import")}
-          showToast={false}
-          size="sm"
-          successMessage={t("Import copied", "导入语句已复制")}
-          value={props.importLine}
-          variant="outline"
-        />
-        <a
-          className="inline-flex h-7 items-center gap-1 rounded-[var(--radius-sm)] px-2 font-mono text-muted-foreground text-xs no-underline transition-colors duration-micro hover:bg-muted hover:text-foreground"
-          href="/llms.txt"
-        >
-          llms.txt
-          <ArrowUpRight aria-hidden className="size-3" />
-        </a>
-      </div>
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="inline-flex items-center gap-1.5 pe-0.5 text-muted-foreground text-xs">
+        <Robot aria-hidden className="size-3.5 shrink-0" />
+      </span>
+      <CopyButton
+        copiedLabel={t("Copied", "已复制")}
+        label={t("Copy AI spec", "复制 AI 规范")}
+        showToast={false}
+        size="sm"
+        successMessage={t("Spec copied", "规范已复制")}
+        value={spec}
+        variant="secondary"
+      />
+      <a
+        className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-[var(--radius-sm)] px-2 font-mono text-muted-foreground text-xs no-underline transition-colors duration-micro hover:bg-muted hover:text-foreground"
+        href="/llms.txt"
+      >
+        llms.txt
+        <ArrowUpRight aria-hidden className="size-3" />
+      </a>
     </div>
   );
 }
