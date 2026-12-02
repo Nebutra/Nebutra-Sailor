@@ -14,19 +14,9 @@ export interface ErrorStateProps {
 }
 
 /**
- * ErrorState — inline error display with optional retry action.
+ * ErrorState — poised error panel with copyable request identifier and optional retry action.
  *
  * @status stable
- * @planned apps/web dashboard — React Error Boundary fallback, failed fetch/mutation states.
- *
- * @example
- * ```tsx
- * <ErrorState
- *   title="Failed to load projects"
- *   message={error.message}
- *   onRetry={refetch}
- * />
- * ```
  */
 export function ErrorState({
   title = "Couldn’t Load Resource",
@@ -37,9 +27,9 @@ export function ErrorState({
   const stableIdProps = errorId === undefined ? {} : { errorId };
 
   return (
-    <div className="px-4 py-6">
+    <div className="w-full">
       {onRetry ? (
-        <ErrorSurface title={title} action="Try Again" onAction={onRetry} {...stableIdProps}>
+        <ErrorSurface action="Try Again" onAction={onRetry} title={title} {...stableIdProps}>
           {message}
         </ErrorSurface>
       ) : (

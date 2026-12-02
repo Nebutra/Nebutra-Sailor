@@ -15,39 +15,36 @@ export interface LoadingStateProps {
 }
 
 const spinnerSize = {
-  small: 16,
-  medium: 24,
-  large: 32,
+  small: 14,
+  medium: 16,
+  large: 18,
 } as const;
 
 /**
- * LoadingState — centred spinner for async content loading.
+ * LoadingState — poised centered activity state for async panels and Suspense boundaries.
  *
- * Mounted means pending, so the spinner itself waits
- * interaction.pending.showDelayMs before appearing: a fast load never flashes
- * one. The block keeps its height while it waits, so nothing shifts when it
- * does appear.
+ * Mounted means pending, so the indicator waits `interaction.pending.showDelayMs`
+ * before painting so fast loads never flash.
  *
  * @status stable
- * @planned apps/web dashboard — React Suspense fallback boundaries for async data routes.
- *
- * @example
- * ```tsx
- * <LoadingState message="Fetching projects…" />
- * ```
  */
 export function LoadingState({ message, size = "large" }: LoadingStateProps) {
   const visible = usePendingVisible(true);
   return (
     <div
       className={cn(
-        "flex w-full flex-col items-center justify-center py-10 transition-opacity duration-flow ease-out",
+        "flex w-full flex-col items-center justify-center rounded-[var(--radius-lg)] border border-border/75 bg-card px-6 py-10 transition-opacity duration-flow ease-out",
         visible ? "opacity-100" : "opacity-0",
       )}
     >
-      {/* The block already waits out the pending delay, so the spinner paints at once. */}
-      <Spinner immediate size={spinnerSize[size]} tone="foreground" label={message ?? "Loading"} />
-      {message && <p className="mt-3 text-sm text-muted-foreground">{message}</p>}
+      <div className="flex size-10 items-center justify-center rounded-[calc(var(--radius-md)+2px)] border border-border/60 bg-muted/45 p-1">
+        <div className="flex size-full items-center justify-center rounded-[var(--radius-sm)] border border-border bg-background shadow-2xs">
+          <Spinner immediate label={message ?? "Loading"} size={spinnerSize[size]} tone="default" />
+        </div>
+      </div>
+      {message ? (
+        <p className="mt-3 text-center text-muted-foreground text-xs leading-relaxed">{message}</p>
+      ) : null}
     </div>
   );
 }

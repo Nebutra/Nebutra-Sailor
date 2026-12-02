@@ -24,11 +24,11 @@
   },
   "totals": {
     "apps": 14,
-    "tsxFiles": 1074,
-    "uiFiles": 713,
-    "uiRatio": 0.6639,
-    "hardcodedHex": 90,
-    "arbitraryFontSizes": 753
+    "tsxFiles": 1073,
+    "uiFiles": 712,
+    "uiRatio": 0.6636,
+    "hardcodedHex": 92,
+    "arbitraryFontSizes": 744
   },
   "apps": [
     {
@@ -55,11 +55,11 @@
       "name": "design",
       "status": "wip",
       "graph": "labs",
-      "tsxFiles": 221,
-      "uiFiles": 184,
-      "uiRatio": 0.8326,
-      "hardcodedHex": 7,
-      "arbitraryFontSizes": 9
+      "tsxFiles": 220,
+      "uiFiles": 183,
+      "uiRatio": 0.8318,
+      "hardcodedHex": 9,
+      "arbitraryFontSizes": 0
     },
     {
       "name": "forge",

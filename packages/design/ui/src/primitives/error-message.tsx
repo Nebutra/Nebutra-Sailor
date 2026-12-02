@@ -4,6 +4,7 @@ import { Warning as AlertCircle, External as ExternalLink } from "@nebutra/icons
 import type * as React from "react";
 import { cn } from "../utils/cn";
 import { Button, ButtonLink } from "./button";
+import { CopyButton } from "./copy-button";
 
 // =============================================================================
 // Types
@@ -101,9 +102,9 @@ const iconSize: Record<NonNullable<ErrorMessageProps["size"]>, number> = {
 };
 
 const surfaceSize: Record<ErrorSize, string> = {
-  small: "gap-2 rounded-[var(--radius-md)] p-3 text-sm",
-  medium: "gap-3 rounded-[var(--radius-lg)] p-4 text-sm",
-  large: "gap-3 rounded-[var(--radius-lg)] p-5 text-base",
+  small: "gap-3 rounded-[var(--radius-md)] p-3.5 text-sm",
+  medium: "gap-3.5 rounded-[var(--radius-lg)] p-4 text-sm sm:p-5",
+  large: "gap-4 rounded-[var(--radius-lg)] p-5 text-base sm:p-6",
 };
 
 const surfaceIconSize: Record<ErrorSize, number> = {
@@ -124,21 +125,6 @@ function getActionTarget(link: string | undefined): React.AnchorHTMLAttributes<H
 // ErrorMessage
 // =============================================================================
 
-/**
- * ErrorMessage — inline error indicator with icon, optional label, and action link.
- *
- * @example
- * // Simple inline error
- * <ErrorMessage>This email is already in use.</ErrorMessage>
- *
- * @example
- * // With label prefix
- * <ErrorMessage label="Email Error">This email is already in use.</ErrorMessage>
- *
- * @example
- * // Structured with action link
- * <ErrorMessage error={{ message: "The request failed.", action: "Contact Us", link: "/contact" }} />
- */
 export const ErrorMessage = ({
   ref,
   children,
@@ -148,8 +134,6 @@ export const ErrorMessage = ({
   className,
 }: ErrorMessageProps & { ref?: React.Ref<HTMLSpanElement> | undefined }) => {
   const sz = size;
-
-  // Resolve content from either `error` prop or `children`
   const message = error?.message ?? children;
 
   return (
@@ -157,12 +141,12 @@ export const ErrorMessage = ({
       ref={ref}
       role="alert"
       className={cn(
-        "inline-flex items-center gap-1.5 text-destructive-strong starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none",
+        "inline-flex items-center gap-1.5 text-destructive-strong transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none starting:-translate-y-0.5 starting:opacity-0",
         textSize[sz],
         className,
       )}
     >
-      <AlertCircle size={iconSize[sz]} aria-hidden="true" className="shrink-0" />
+      <AlertCircle aria-hidden="true" className="shrink-0" size={iconSize[sz]} />
 
       <span>
         {label && <span className="font-medium">{label}:&nbsp;</span>}
@@ -171,13 +155,13 @@ export const ErrorMessage = ({
           <>
             {" "}
             <a
-              href={error.link}
               className="underline underline-offset-2 hover:no-underline"
-              target="_blank"
+              href={error.link}
               rel="noopener noreferrer"
+              target="_blank"
             >
               {error.action}
-              <ExternalLink size={10} aria-hidden="true" className="ms-0.5 inline" />
+              <ExternalLink aria-hidden="true" className="ms-0.5 inline" size={10} />
             </a>
           </>
         )}
@@ -188,10 +172,9 @@ export const ErrorMessage = ({
 ErrorMessage.displayName = "ErrorMessage";
 
 /**
- * Error — block-level error surface for failed sections, panels, and route boundaries.
- *
- * Use `ErrorMessage` only for legacy inline text. Field validation should prefer
- * the owning form/input primitive.
+ * Error — calm, neutral-first block error surface with concentric destructive
+ * medallion and inline one-click copyable request/trace identifier (zero raw
+ * `<details>` browser chrome).
  */
 const ErrorSurface = ({
   children,
@@ -220,76 +203,97 @@ const ErrorSurface = ({
   const resolvedRole = role ?? (live === "assertive" ? "alert" : "status");
   const ariaLive = live === "off" ? undefined : live;
 
+  const diagnosticDisplay = resolvedErrorId
+    ? error?.code
+      ? `${resolvedErrorId} · ${error.code}`
+      : resolvedErrorId
+    : null;
+
   return (
     <div
       ref={ref}
-      role={resolvedRole}
       aria-live={ariaLive}
       className={cn(
-        "flex w-full border border-destructive/25 bg-destructive/5 text-foreground starting:opacity-0 starting:-translate-y-0.5 transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none",
+        "flex w-full items-start border border-border bg-card text-foreground shadow-2xs transition-[opacity,transform,translate] duration-flow ease-out motion-reduce:transition-none starting:-translate-y-0.5 starting:opacity-0",
         surfaceSize[size],
         className,
       )}
+      role={resolvedRole}
       {...props}
     >
       <span
         aria-hidden="true"
-        className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-destructive/20 bg-background text-destructive-strong"
+        className="flex size-9 shrink-0 items-center justify-center rounded-[calc(var(--radius-md)+1px)] border border-destructive/20 bg-destructive/8 p-1"
       >
-        <AlertCircle size={surfaceIconSize[size]} />
+        <span className="flex size-full items-center justify-center rounded-[calc(var(--radius-md)-2px)] bg-background text-destructive-strong shadow-2xs">
+          <AlertCircle size={surfaceIconSize[size]} />
+        </span>
       </span>
 
       <div className="min-w-0 flex-1">
         {label && showLabel ? (
-          <p className="mb-1 text-xs font-medium uppercase tracking-normal text-destructive-strong">
-            {label}
-          </p>
+          <p className="mb-1 font-medium text-destructive-strong text-xs">{label}</p>
         ) : null}
 
         {resolvedTitle ? (
-          <p className="font-semibold leading-6 text-foreground">{resolvedTitle}</p>
+          <p className="font-medium text-foreground text-sm leading-snug tracking-heading">
+            {resolvedTitle}
+          </p>
         ) : null}
 
         {message ? (
-          <p className={cn("leading-5 text-muted-foreground", resolvedTitle && "mt-1")}>
+          <p
+            className={cn(
+              "text-pretty text-muted-foreground text-xs leading-relaxed",
+              resolvedTitle && "mt-1",
+            )}
+          >
             {message}
           </p>
         ) : null}
 
-        {resolvedErrorId ? (
-          <details className="mt-3 text-xs text-muted-foreground">
-            <summary className="cursor-pointer select-none text-foreground">
-              Diagnostic details
-            </summary>
-            <code className="mt-2 block overflow-x-auto rounded-[var(--radius-sm)] border bg-background px-2 py-1 font-mono text-xs text-muted-foreground">
-              {errorIdLabel}: {resolvedErrorId}
-              {error?.code ? ` (${error.code})` : ""}
-            </code>
-          </details>
-        ) : null}
+        {diagnosticDisplay || resolvedAction ? (
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 border-border/70 border-t pt-3">
+            {diagnosticDisplay && resolvedErrorId ? (
+              <div className="flex min-w-0 items-center gap-1.5">
+                <span className="shrink-0 text-2xs text-muted-foreground">{errorIdLabel}</span>
+                <CopyButton
+                  className="h-6 max-w-full gap-1.5 rounded-[var(--radius-sm)] border border-border/80 bg-muted/50 px-2 font-mono text-2xs text-foreground tabular-nums hover:bg-muted"
+                  copiedLabel={false}
+                  iconPosition="trailing"
+                  label={diagnosticDisplay}
+                  showToast={false}
+                  size="tiny"
+                  value={resolvedErrorId}
+                  variant="ghost"
+                />
+              </div>
+            ) : null}
 
-        {resolvedAction ? (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {resolvedLink ? (
-              <ButtonLink
-                href={resolvedLink}
-                size="sm"
-                variant="outline"
-                {...getActionTarget(resolvedLink)}
-              >
-                {resolvedAction}
-              </ButtonLink>
-            ) : (
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                loading={actionLoading}
-                onClick={onAction}
-              >
-                {resolvedAction}
-              </Button>
-            )}
+            {resolvedAction ? (
+              <div className="flex shrink-0 flex-wrap gap-2">
+                {resolvedLink ? (
+                  <ButtonLink
+                    href={resolvedLink}
+                    size="sm"
+                    variant="outline"
+                    {...getActionTarget(resolvedLink)}
+                  >
+                    {resolvedAction}
+                  </ButtonLink>
+                ) : (
+                  <Button
+                    loading={actionLoading}
+                    onClick={onAction}
+                    size="sm"
+                    type="button"
+                    variant="outline"
+                  >
+                    {resolvedAction}
+                  </Button>
+                )}
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>
