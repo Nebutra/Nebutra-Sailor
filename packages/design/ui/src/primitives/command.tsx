@@ -212,6 +212,26 @@ const CommandEmpty = ({
 }) => <CommandPrimitive.Empty ref={ref} className="py-6 text-center text-sm" {...props} />;
 CommandEmpty.displayName = CommandPrimitive.Empty.displayName;
 
+function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
+  if (typeof ref === "function") {
+    ref(value);
+  } else if (ref && typeof ref === "object") {
+    (ref as React.MutableRefObject<T | null>).current = value;
+  }
+}
+
+function scrollWithinCommandList(target: HTMLElement) {
+  const list = target.closest<HTMLElement>("[cmdk-list]");
+  if (!list) return;
+  const listRect = list.getBoundingClientRect();
+  const itemRect = target.getBoundingClientRect();
+  if (itemRect.top < listRect.top) {
+    list.scrollTop -= listRect.top - itemRect.top;
+  } else if (itemRect.bottom > listRect.bottom) {
+    list.scrollTop += itemRect.bottom - listRect.bottom;
+  }
+}
+
 /** Groups related items under an optional `heading`, hidden when none of its items match. */
 const CommandGroup = ({
   className,
@@ -221,7 +241,15 @@ const CommandGroup = ({
   ref?: React.Ref<React.ElementRef<typeof CommandPrimitive.Group>> | undefined;
 }) => (
   <CommandPrimitive.Group
-    ref={ref}
+    ref={(node) => {
+      if (node) {
+        const heading = node.querySelector<HTMLElement>("[cmdk-group-heading]");
+        if (heading) {
+          heading.scrollIntoView = () => scrollWithinCommandList(heading);
+        }
+      }
+      assignRef(ref, node);
+    }}
     className={cn(
       "overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground",
       className,
@@ -259,7 +287,12 @@ const CommandItem = ({
   ref?: React.Ref<React.ElementRef<typeof CommandPrimitive.Item>> | undefined;
 }) => (
   <CommandPrimitive.Item
-    ref={ref}
+    ref={(node) => {
+      if (node) {
+        node.scrollIntoView = () => scrollWithinCommandList(node);
+      }
+      assignRef(ref, node);
+    }}
     className={cn(overlayPrimitiveClassNames.commandItem, className)}
     {...props}
   />

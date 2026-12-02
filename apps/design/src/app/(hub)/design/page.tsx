@@ -232,27 +232,29 @@ export default function DesignPage() {
             </div>
 
             <div className="bg-dot-matrix grid gap-2.5 rounded-md border border-hairline p-4 sm:grid-cols-2">
-              <div className="flex flex-col justify-between gap-2 rounded-[var(--radius-md)] border border-hairline bg-card p-3">
-                <div className="flex items-center justify-between gap-2">
-                  <Badge size="sm" variant="green-subtle">
+              <div className="flex min-w-0 flex-col justify-between gap-2.5 rounded-[var(--radius-md)] border border-hairline bg-card p-3">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <Badge className="shrink-0 whitespace-nowrap" size="sm" variant="green-subtle">
                     <LocaleText en="Semantic role" zh="语义绑定" />
                   </Badge>
-                  <Mono>--primary</Mono>
+                  <Mono className="shrink-0 whitespace-nowrap">--primary</Mono>
                 </div>
-                <div className="flex items-center gap-2 pt-1">
-                  <span className="inline-flex h-6 items-center rounded-[var(--radius-sm)] bg-primary px-2.5 font-medium text-2xs text-primary-foreground">
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-[var(--radius-sm)] bg-primary px-2.5 font-medium text-2xs text-primary-foreground">
                     <LocaleText en="Adapts live" zh="随主题自适应" />
                   </span>
-                  <span className="font-mono text-2xs text-muted-foreground">--radius-sm</span>
+                  <span className="shrink-0 whitespace-nowrap font-mono text-2xs text-muted-foreground">
+                    --radius-sm
+                  </span>
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between gap-2 rounded-md border border-hairline border-dashed bg-muted/40 p-3">
-                <div className="flex items-center justify-between gap-2">
-                  <Badge size="sm" variant="secondary">
-                    <LocaleText en="Hardcoded literal" zh="硬编码字面量" />
+              <div className="flex min-w-0 flex-col justify-between gap-2.5 rounded-md border border-hairline border-dashed bg-muted/40 p-3">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <Badge className="shrink-0 whitespace-nowrap" size="sm" variant="secondary">
+                    <LocaleText en="Hardcoded" zh="硬编码" />
                   </Badge>
-                  <code className="font-mono text-2xs text-muted-foreground line-through">
+                  <code className="shrink-0 whitespace-nowrap font-mono text-2xs text-muted-foreground line-through">
                     rounded-xl
                   </code>
                 </div>

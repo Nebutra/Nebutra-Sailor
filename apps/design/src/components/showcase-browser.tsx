@@ -186,14 +186,14 @@ export function ShowcaseBrowser({
 
   return (
     <div className="flex flex-col">
-      <div className="sticky top-28 z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 border-hairline border-t border-b bg-background/95 px-4 py-3 backdrop-blur-sm md:-mx-8 md:px-8 lg:top-16 lg:-mx-12 lg:px-12">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-          <FilterPills
-            onValueChange={(value) => handleTierChange(value as Tier)}
-            options={tierPills}
-            size="sm"
-            value={tier}
-          />
+      <div className="sticky top-28 z-20 -mx-4 flex flex-col gap-2.5 border-hairline border-t border-b bg-background/95 px-4 py-2.5 backdrop-blur-sm md:-mx-8 md:px-8 lg:top-16 lg:-mx-12 lg:px-12">
+        <FilterPills
+          onValueChange={(value) => handleTierChange(value as Tier)}
+          options={tierPills}
+          size="sm"
+          value={tier}
+        />
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <FilterPills
             onValueChange={(value) => handleStatusChange(value as Status)}
             options={statusPills}
@@ -201,19 +201,19 @@ export function ShowcaseBrowser({
             value={status}
             variant="subtle"
           />
-        </div>
-        <div className="w-full sm:w-60">
-          <Input
-            aria-label={t("Search the showcase", "搜索展厅组件与区块")}
-            clearable
-            onChange={(event) => setQuery(event.target.value)}
-            onClear={() => setQuery("")}
-            placeholder={t("Filter showcase…", "搜索组件、模式与区块…")}
-            prefix={<MagnifyingGlass aria-hidden="true" />}
-            size="sm"
-            type="search"
-            value={query}
-          />
+          <div className="w-full sm:w-56">
+            <Input
+              aria-label={t("Search the showcase", "搜索展厅组件与区块")}
+              clearable
+              onChange={(event) => setQuery(event.target.value)}
+              onClear={() => setQuery("")}
+              placeholder={t("Filter showcase…", "搜索组件、模式与区块…")}
+              prefix={<MagnifyingGlass aria-hidden="true" />}
+              size="sm"
+              type="search"
+              value={query}
+            />
+          </div>
         </div>
       </div>
 
