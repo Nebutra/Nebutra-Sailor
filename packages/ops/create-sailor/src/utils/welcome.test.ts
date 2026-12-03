@@ -29,6 +29,10 @@ describe("generateWelcomePage", () => {
     expect(nextSteps).toContain("pnpm brand:apply");
     expect(nextSteps).not.toContain("pnpm sailor");
     expect(nextSteps).not.toContain("get-license");
+    expect(nextSteps).not.toContain("](/docs)");
+    expect(nextSteps).toContain("https://nebutra.com/docs");
+    expect(nextSteps).toContain("https://nebutra.com/sailor/studio");
+    expect(nextSteps).toContain("https://design.nebutra.com");
     expect(nextSteps).toContain("https://nebutra.com/licensing");
 
     // `pnpm dev` is a zero-config preview (PGlite, seeded on first start); a

@@ -4,10 +4,9 @@ import path from "node:path";
 /**
  * Next-steps cheat sheet for create-sailor.
  *
- * The in-app welcome page ships with the template itself
- * (`apps/web/src/vite-app/routes/welcome.tsx`, the page a fresh project's `/`
- * opens on): it reads the brand name and the capability readiness `pnpm dev`
- * hands it, so there is nothing to generate there. This writes the same
+ * A fresh scaffold opens signed-in users on the Workspace Overview (`/`) and
+ * keeps the local preview capability checklist at `/welcome`
+ * (`apps/web/src/vite-app/routes/welcome.tsx`). This writes the matching
  * guidance as `.sailor/next-steps.md` for terminals, CI logs and editors.
  */
 
@@ -24,7 +23,8 @@ function renderWhatYouCanDoNext(): string {
 - Write your marketing site's words in \`apps/landing/messages/en.json\` -> \`site\`
   (plus \`zh-Hans.json\` / \`zh-Hant.json\` for Chinese); its structure and config
   — plan ids, prices, links — stay in \`apps/landing/src/content/site.ts\`
-- Your account, workspace and sessions: \`/settings\` in the product app
+- Your workspace overview (\`/\`), billing (\`/billing\`), and account settings (\`/settings\`)
+  are ready in the product app
 - For China deployments, set \`NEBUTRA_LOCALE=cn\` and see \`packages/ops/china-compliance/README.md\`
 `;
 }
@@ -66,13 +66,15 @@ Then:
    pnpm db:seed
    \`\`\`
 
-The welcome page lives at \`apps/web/src/vite-app/routes/welcome.tsx\`; delete it
-(and point \`routes/index.tsx\` elsewhere) once you have your own home page.
+Your workspace overview lives at \`apps/web/src/vite-app/routes/workspace-overview.tsx\`,
+and the local preview checklist lives at \`apps/web/src/vite-app/routes/welcome.tsx\`.
 ${renderWhatYouCanDoNext()}
 
 ## Resources
 
-- [Documentation](/docs)
+- [Documentation](https://nebutra.com/docs)
+- [Sailor Studio](https://nebutra.com/sailor/studio)
+- [Design System](https://design.nebutra.com)
 - [GitHub](https://github.com/nebutra/nebutra-sailor)
 - [Licensing](https://nebutra.com/licensing)
 `;

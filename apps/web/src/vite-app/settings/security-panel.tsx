@@ -1,7 +1,10 @@
-import { Badge, Button, Card } from "@nebutra/ui/primitives";
+import { EmptyState } from "@nebutra/ui/layout";
+import { Badge, Button, Card, Skeleton } from "@nebutra/ui/primitives";
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useFormatter } from "next-intl";
+import { useAppCopy } from "@/vite-app/i18n/use-app-copy";
 import { authRequest } from "./auth-api";
-import { describeDevice } from "./devices";
+import { parseDevice } from "./devices";
 
 interface AuthSession {
   id: string;
@@ -39,16 +42,28 @@ export function signedInSessionsQueryOptions() {
   return queryOptions({ queryKey: SESSIONS_KEY, queryFn: loadSessions });
 }
 
-const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
-
-function formatDate(value: string): string {
-  const time = Date.parse(value);
-  return Number.isNaN(time) ? "" : dateFormat.format(time);
+function SessionsSkeleton() {
+  return (
+    <div className="divide-y divide-border rounded-lg border border-border">
+      {[0, 1, 2].map((index) => (
+        <div key={index} className="flex items-center justify-between gap-4 px-4 py-3.5">
+          <div className="min-w-0 flex-1 space-y-2">
+            <Skeleton width={172} height={15} />
+            <Skeleton width={236} height={13} />
+          </div>
+          <Skeleton width={68} height={28} className="rounded-md" />
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export function SecurityPanel() {
   const queryClient = useQueryClient();
   const sessions = useQuery(signedInSessionsQueryOptions());
+  const t = useAppCopy("settings.security");
+  const tDevice = useAppCopy("settings.devices");
+  const format = useFormatter();
 
   const revokeOne = useMutation({
     mutationFn: (token: string) =>
@@ -65,50 +80,92 @@ export function SecurityPanel() {
     [];
   const failure = revokeOne.error ?? revokeOthers.error;
 
+  const formatDate = (value: string): string => {
+    const time = Date.parse(value);
+    if (Number.isNaN(time)) return "";
+    return format.dateTime(new Date(time), { dateStyle: "medium", timeStyle: "short" });
+  };
+
+  const formatDeviceLabel = (userAgent: string | null | undefined): string => {
+    const parsed = parseDevice(userAgent);
+    if (parsed.kind === "unknown") return tDevice("unknown");
+    const browser =
+      parsed.browser === "Command line"
+        ? tDevice("commandLine")
+        : parsed.browser === "Browser"
+          ? tDevice("browser")
+          : parsed.browser;
+    return parsed.os ? tDevice("onOs", { browser, os: parsed.os }) : browser;
+  };
+
   return (
     <Card padding="md">
       <Card.Header className="sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Card.Title as="h2" className="text-base">
-            Where you're signed in
+            {t("title")}
           </Card.Title>
-          <Card.Description>
-            Sign out anywhere you don't recognise, or anywhere you've stopped using.
-          </Card.Description>
+          <Card.Description>{t("description")}</Card.Description>
         </div>
         {others.length > 0 ? (
           <Button
             type="button"
             variant="outline"
             size="sm"
-            className="shrink-0"
+            className="shrink-0 whitespace-nowrap"
+            loading={revokeOthers.isPending}
             disabled={revokeOthers.isPending}
             onClick={() => revokeOthers.mutate()}
           >
-            {revokeOthers.isPending ? "Signing out…" : "Sign out everywhere else"}
+            {revokeOthers.isPending ? t("signingOutOthers") : t("signOutOthers")}
           </Button>
         ) : null}
       </Card.Header>
       <Card.Content>
-        {sessions.isPending ? <p className="text-sm text-neutral-11">Loading…</p> : null}
+        {sessions.isPending ? <SessionsSkeleton /> : null}
         {sessions.isError ? (
-          <p role="alert" className="text-sm text-destructive-strong">
-            Your sessions didn't load. {sessions.error.message}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3">
+            <p role="alert" className="text-sm text-destructive-strong">
+              {t("loadError")} {sessions.error.message}
+            </p>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => void sessions.refetch()}
+            >
+              {t("retry")}
+            </Button>
+          </div>
         ) : null}
-        {sessions.data ? (
-          <ul className="divide-y divide-neutral-6 rounded-[var(--radius-md)] border border-neutral-6">
+        {sessions.data && sessions.data.sessions.length === 0 ? (
+          <EmptyState preview="list" title={t("emptyTitle")} description={t("emptyBody")} />
+        ) : null}
+        {sessions.data && sessions.data.sessions.length > 0 ? (
+          <ul className="divide-y divide-border rounded-lg border border-border">
             {sessions.data.sessions.map((session) => {
               const current = session.token === sessions.data.currentToken;
+              const signedInDate = formatDate(session.createdAt);
               return (
-                <li key={session.id} className="flex items-center gap-4 px-4 py-3">
+                <li key={session.id} className="flex items-center gap-4 px-4 py-3.5">
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2 text-sm font-medium text-neutral-12">
-                      <span className="truncate">{describeDevice(session.userAgent)}</span>
-                      {current ? <Badge variant="gray">This device</Badge> : null}
+                    <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-foreground">
+                      <span className="truncate">{formatDeviceLabel(session.userAgent)}</span>
+                      {current ? (
+                        <Badge
+                          variant="green-subtle"
+                          size="sm"
+                          className="shrink-0 whitespace-nowrap"
+                        >
+                          {t("thisDevice")}
+                        </Badge>
+                      ) : null}
                     </p>
-                    <p className="truncate text-sm text-neutral-11">
-                      {[session.ipAddress, `Signed in ${formatDate(session.createdAt)}`]
+                    <p className="mt-0.5 truncate text-xs tabular-nums text-neutral-11">
+                      {[
+                        session.ipAddress,
+                        signedInDate ? t("signedInAt", { date: signedInDate }) : null,
+                      ]
                         .filter(Boolean)
                         .join(" · ")}
                     </p>
@@ -118,10 +175,12 @@ export function SecurityPanel() {
                       type="button"
                       variant="ghost"
                       size="sm"
+                      className="shrink-0 whitespace-nowrap"
+                      loading={revokeOne.isPending && revokeOne.variables === session.token}
                       disabled={revokeOne.isPending && revokeOne.variables === session.token}
                       onClick={() => revokeOne.mutate(session.token)}
                     >
-                      Sign out
+                      {t("signOutOne")}
                     </Button>
                   )}
                 </li>
@@ -131,12 +190,12 @@ export function SecurityPanel() {
         ) : null}
         {failure ? (
           <p role="alert" className="mt-3 text-sm text-destructive-strong">
-            That session is still signed in. {failure.message}
+            {t("revokeError")} {failure.message}
           </p>
         ) : null}
         {revokeOthers.isSuccess && others.length === 0 ? (
           <p role="status" className="mt-3 text-sm text-neutral-11">
-            Signed out everywhere else.
+            {t("signedOutOthers")}
           </p>
         ) : null}
       </Card.Content>

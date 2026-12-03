@@ -1,7 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import enCopy from "../i18n/en.json";
+import zhCopy from "../i18n/zh-Hans.json";
+import { buildReturnToPath, sanitizeReturnTo } from "../navigation-helpers";
 import { describeDevice } from "../settings/devices";
+import { formatOrgRole, normalizeOrgRole } from "../settings/role";
 
 const viteApp = path.resolve(__dirname, "..");
 const read = (relative: string) => readFileSync(path.join(viteApp, relative), "utf8");
@@ -24,10 +28,31 @@ describe("product shell template variants", () => {
     const shell = read("app-shell.for-template.tsx");
     expect(shell).not.toMatch(/startup-os|Startup OS/);
     expect(shell).not.toContain("react-query-devtools");
+    expect(shell).toContain('APP_HOME = "/"');
     expect(read("product-routes.for-template.ts")).not.toContain("startup-os");
     // The root and the router reach products only through these two modules.
     expect(read("routes/__root.tsx")).not.toMatch(/startup-os|react-query-devtools/);
     expect(read("router.tsx")).not.toContain("startup-os");
+  });
+
+  it("eliminates the production /welcome trap and preserves returnTo in sign-in gate", () => {
+    const templateIndex = read("routes/index.for-template.tsx");
+    expect(templateIndex).toContain("WorkspaceOverview");
+    expect(templateIndex).toContain("isLocalPreview()");
+
+    const welcome = read("routes/welcome.tsx");
+    expect(welcome).toContain("to={APP_HOME}");
+    expect(welcome).not.toContain('search={{ tab: "profile" }}');
+    expect(welcome).not.toContain("Start the preview with");
+
+    const root = read("routes/__root.tsx");
+    expect(root).toContain("AuthenticatedWorkspaceProvider");
+    expect(root).toContain('to="/sign-in"');
+    expect(root).toContain("returnTo");
+    expect(root).not.toContain('href="/sign-in"');
+
+    const billing = read("routes/billing.tsx");
+    expect(billing).not.toContain('className=""');
   });
 });
 
@@ -55,8 +80,35 @@ describe("customer-facing settings and shell copy", () => {
     );
   });
 
-  it("keeps the heading release checks wait for", () => {
-    expect(read("routes/settings.tsx")).toContain(">Settings</h1>");
+  it("keeps the Settings heading in EN and provides matching zh-Hans copy", () => {
+    expect(enCopy.settings.title).toBe("Settings");
+    expect(zhCopy.settings.title).toBe("设置");
+    expect(read("routes/settings.tsx")).toContain('<PageHeader title={t("title")}');
+  });
+});
+
+describe("normalizeOrgRole & formatOrgRole", () => {
+  it.each([
+    ["org:owner", "owner", "Owner"],
+    ["ORG:ADMIN", "admin", "Admin"],
+    ["org:billing_admin", "billing_admin", "Billing Admin"],
+    ["member", "member", "Member"],
+    ["org:viewer", "viewer", "Viewer"],
+    [null, "", ""],
+  ])("%s → (%s, %s)", (input, normalized, formatted) => {
+    expect(normalizeOrgRole(input)).toBe(normalized);
+    expect(formatOrgRole(input)).toBe(formatted);
+  });
+});
+
+describe("returnTo sanitization", () => {
+  it("preserves safe in-app paths and rejects open redirects or sign-in loops", () => {
+    expect(sanitizeReturnTo("/billing", "/")).toBe("/billing");
+    expect(sanitizeReturnTo("/settings?tab=workspace", "/")).toBe("/settings?tab=workspace");
+    expect(buildReturnToPath("/settings", "?tab=security")).toBe("/settings?tab=security");
+    expect(sanitizeReturnTo("//evil.example/steal", "/")).toBe("/");
+    expect(sanitizeReturnTo("https://evil.example", "/")).toBe("/");
+    expect(sanitizeReturnTo("/sign-in?mode=sign-up", "/")).toBe("/");
   });
 });
 

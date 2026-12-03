@@ -6,8 +6,9 @@
  * declarations and type-checks every package — correct for CI and publishing,
  * and more than two minutes on a fresh clone, almost all of it declarations
  * (`@nebutra/ui` alone: 76 s with them, 5 s without). A dev server needs none
- * of that, so this builds the same packages in dependency order with each
- * package's own build script, rewritten per `&&` step:
+ * of that, so this builds only the packages the preview apps actually reach
+ * from their dev entry points, in dependency order, with each package's own
+ * build script rewritten per `&&` step:
  *
  *   tsup …          → tsup … --no-dts --no-clean  (JavaScript only; keep old .d.ts)
  *   tsc …           → tsc … --noCheck        (emit without type-checking)
@@ -29,6 +30,7 @@ export interface WorkspacePackage {
   dir: string;
   deps: string[];
   buildScript: string | undefined;
+  devScript?: string | undefined;
 }
 
 const STAMP = ".sailor-dev-build";
@@ -93,19 +95,229 @@ export function readWorkspace(root: string): Map<string, WorkspacePackage> {
       peerDependencies?: Record<string, string>;
     }>(path.join(dir, "package.json"));
     if (!pkg?.name) continue;
+    // Runtime JavaScript builds only need `dependencies` and `peerDependencies`;
+    // test/storybook `devDependencies` never load in the dev server runtime.
     const deps = Object.entries({
       ...pkg.peerDependencies,
-      ...pkg.devDependencies,
       ...pkg.dependencies,
     })
       .filter(([, range]) => range.startsWith("workspace:"))
       .map(([name]) => name);
-    packages.set(pkg.name, { name: pkg.name, dir, deps, buildScript: pkg.scripts?.build });
+    packages.set(pkg.name, {
+      name: pkg.name,
+      dir,
+      deps,
+      buildScript: pkg.scripts?.build,
+      devScript: pkg.scripts?.dev,
+    });
   }
   return packages;
 }
 
-/** Every workspace package the apps depend on (the apps themselves run from source). */
+// ---------------------------------------------------------------------------
+// Source-level reachability for preview apps
+// ---------------------------------------------------------------------------
+
+const SOURCE_EXTS = [
+  "",
+  ".ts",
+  ".tsx",
+  ".js",
+  ".mjs",
+  ".cjs",
+  ".css",
+  "/index.ts",
+  "/index.tsx",
+  "/index.js",
+  "/index.mjs",
+];
+
+const TRACE_SKIP_DIRS = new Set([
+  "node_modules",
+  "dist",
+  ".turbo",
+  ".next",
+  "build",
+  "coverage",
+  "__tests__",
+]);
+
+const IMPORT_PATTERN =
+  /(?:^|[;\n])\s*import\s+["']([^"']+)["']|(?:^|[;\n])\s*(?:import|export)\s+(type\s+)?[^;]*?\sfrom\s+["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|require\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["']/g;
+
+function stripComments(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+}
+
+function packageScopeName(specifier: string): string | null {
+  if (!specifier.startsWith("@")) return null;
+  const parts = specifier.split("/");
+  return parts.length >= 2 ? `${parts[0]}/${parts[1]}` : null;
+}
+
+function resolveLocalModule(appDir: string, fromFile: string, specifier: string): string | null {
+  const withoutJs = specifier.replace(/\.(js|mjs|cjs|jsx)$/, "");
+  let base: string;
+  if (withoutJs.startsWith("@/")) {
+    base = path.join(appDir, "src", withoutJs.slice(2));
+  } else if (withoutJs.startsWith(".")) {
+    base = path.resolve(path.dirname(fromFile), withoutJs);
+  } else {
+    return null;
+  }
+
+  for (const ext of SOURCE_EXTS) {
+    const candidate = base + ext;
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
+function readViteAliases(appDir: string): Record<string, string> {
+  const viteConfig = path.join(appDir, "vite.config.ts");
+  if (!fs.existsSync(viteConfig)) return {};
+  const text = stripComments(fs.readFileSync(viteConfig, "utf8"));
+  const aliases: Record<string, string> = {};
+  const aliasRe = /["']([^"']+)["']\s*:\s*path\.resolve\(\s*__dirname\s*,\s*["']([^"']+)["']\s*\)/g;
+  for (const match of text.matchAll(aliasRe)) {
+    const key = match[1];
+    const target = match[2];
+    if (!key || !target || key === "@") continue;
+    const resolved = path.resolve(appDir, target);
+    if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
+      aliases[key] = resolved;
+    }
+  }
+  return aliases;
+}
+
+function collectNonTestSourceFiles(dir: string, acc: string[] = []): string[] {
+  if (!fs.existsSync(dir)) return acc;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (TRACE_SKIP_DIRS.has(entry.name) || entry.name.startsWith(".")) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      collectNonTestSourceFiles(full, acc);
+    } else if (
+      /\.(ts|tsx|js|mjs|cjs|css)$/.test(entry.name) &&
+      !/\.(test|spec|stories)\./.test(entry.name)
+    ) {
+      acc.push(full);
+    }
+  }
+  return acc;
+}
+
+/**
+ * Traces workspace packages actually reached at runtime from a set of app entry
+ * files, skipping pure `import type` references and stripped/unused modules.
+ */
+function traceReachableWorkspaceDeps(
+  appDir: string,
+  entries: string[],
+  workspace: Map<string, WorkspacePackage>,
+  aliases: Record<string, string> = {},
+): string[] {
+  const visited = new Set<string>();
+  const direct = new Set<string>();
+
+  const visit = (file: string) => {
+    if (visited.has(file)) return;
+    visited.add(file);
+
+    let raw: string;
+    try {
+      raw = fs.readFileSync(file, "utf8");
+    } catch {
+      return;
+    }
+
+    const text = stripComments(raw);
+    IMPORT_PATTERN.lastIndex = 0;
+    for (const match of text.matchAll(IMPORT_PATTERN)) {
+      const sideEffect = match[1];
+      const isTypeOnly = Boolean(match[2]);
+      const spec = sideEffect ?? match[3] ?? match[4] ?? match[5] ?? match[6];
+      if (!spec || (!sideEffect && isTypeOnly)) continue;
+
+      const aliasedFile = aliases[spec];
+      if (aliasedFile) {
+        visit(aliasedFile);
+        continue;
+      }
+
+      const pkgName = packageScopeName(spec);
+      if (pkgName && workspace.has(pkgName)) {
+        direct.add(pkgName);
+        continue;
+      }
+
+      const local = resolveLocalModule(appDir, file, spec);
+      if (local) visit(local);
+    }
+  };
+
+  for (const entry of entries) {
+    if (fs.existsSync(entry) && fs.statSync(entry).isFile()) {
+      visit(entry);
+    }
+  }
+
+  return [...direct];
+}
+
+/**
+ * Returns the direct workspace dependencies a preview app actually imports when
+ * running its `dev` server.
+ *
+ * `apps/web/package.json` still lists legacy Next.js / demo workspace packages
+ * (`@nebutra/cinema`, `@nebutra/reel`, `@nebutra/atelier-canvas`,
+ * `@nebutra/startup-os`, `@nebutra/gateway`, …) that the Vite product app never
+ * imports — and in a scaffolded template, stripped product routes leave unused
+ * manifest entries behind in the lockfile-pinned manifests. Tracing from the
+ * real dev server entry cuts cold-start prebuilds without modifying manifests
+ * or drifting `pnpm-lock.yaml`.
+ */
+function directRuntimeDepsForApp(
+  pkg: WorkspacePackage,
+  workspace: Map<string, WorkspacePackage>,
+): string[] {
+  const devScript = pkg.devScript ?? "";
+  let traced: string[] = [];
+
+  if (/\bvite\b/.test(devScript)) {
+    const mainEntry = path.join(pkg.dir, "src/main.tsx");
+    if (fs.existsSync(mainEntry)) {
+      traced = traceReachableWorkspaceDeps(
+        pkg.dir,
+        [mainEntry],
+        workspace,
+        readViteAliases(pkg.dir),
+      );
+    }
+  } else if (/\bsrc\/node\.ts\b/.test(devScript)) {
+    const nodeEntry = path.join(pkg.dir, "src/node.ts");
+    if (fs.existsSync(nodeEntry)) {
+      traced = traceReachableWorkspaceDeps(pkg.dir, [nodeEntry], workspace);
+    }
+  } else if (/\bnext\s+dev\b/.test(devScript)) {
+    const entries = [
+      path.join(pkg.dir, "next.config.ts"),
+      path.join(pkg.dir, "next.config.mjs"),
+      ...collectNonTestSourceFiles(path.join(pkg.dir, "src")),
+    ];
+    if (entries.length > 0) {
+      traced = traceReachableWorkspaceDeps(pkg.dir, entries, workspace);
+    }
+  }
+
+  // Fallback to manifest deps when no known dev entry matched (e.g. unit fixtures).
+  return traced.length > 0 ? traced : pkg.deps;
+}
+
+/** Every workspace package the preview apps actually reach at runtime (not the apps themselves). */
 export function packagesToBuild(
   workspace: Map<string, WorkspacePackage>,
   apps: string[],
@@ -118,7 +330,17 @@ export function packagesToBuild(
       visit(dep);
     }
   };
-  for (const app of apps) visit(app);
+
+  for (const app of apps) {
+    const pkg = workspace.get(app);
+    if (!pkg) continue;
+    for (const dep of directRuntimeDepsForApp(pkg, workspace)) {
+      if (needed.has(dep) || !workspace.has(dep)) continue;
+      needed.add(dep);
+      visit(dep);
+    }
+  }
+
   for (const app of apps) needed.delete(app);
   return [...needed].flatMap((name) => workspace.get(name) ?? []);
 }

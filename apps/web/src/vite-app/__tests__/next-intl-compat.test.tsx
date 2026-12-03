@@ -27,20 +27,33 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
+function readHook<T>(fn: () => T): T {
+  let captured!: T;
+  function Probe() {
+    captured = fn();
+    return null;
+  }
+  renderToStaticMarkup(<Probe />);
+  return captured;
+}
+
 describe("next-intl compat for the Vite product app", () => {
   it("serves catalog messages and the translator methods shared components call", () => {
-    const tp = compat.useTranslations("copy.billingPlans");
+    const { tp, missing } = readHook(() => ({
+      tp: compat.useTranslations("copy.billingPlans"),
+      missing: compat.useTranslations("copy")("no.such.key"),
+    }));
     expect(tp("free.name")).toBe("Free");
     expect(Array.isArray(tp.raw("free.features"))).toBe(true);
     expect(typeof tp.rich).toBe("function");
     expect(typeof tp.markup).toBe("function");
     expect(tp.has("free.name")).toBe(true);
     // A missing key renders its path rather than throwing.
-    expect(compat.useTranslations("copy")("no.such.key")).toBe("copy.no.such.key");
+    expect(missing).toBe("copy.no.such.key");
   });
 
   it("formats relative time with next-intl's signature (a date, not a number and unit)", () => {
-    const format = compat.useFormatter();
+    const format = readHook(() => compat.useFormatter());
     const label = format.relativeTime(new Date(Date.now() - 3 * 60_000), new Date());
     expect(label).toBe("3 minutes ago");
   });
@@ -57,6 +70,22 @@ describe("next-intl compat for the Vite product app", () => {
     expect(html).toContain("Active plan");
     expect(html).toContain("1 project");
     expect(html).not.toContain("copy.billingPlans");
+  });
+
+  it("switches live between en and zh-Hans catalogs", () => {
+    try {
+      compat.setViteLocale("zh-Hans");
+      const { locale, freeName } = readHook(() => ({
+        locale: compat.useLocale(),
+        freeName: compat.useTranslations("copy.billingPlans")("free.name"),
+      }));
+      expect(locale).toBe("zh-Hans");
+      expect(freeName).not.toBe("copy.billingPlans.free.name");
+      expect(freeName).not.toBe("Free");
+    } finally {
+      compat.setViteLocale("en");
+      expect(compat.getViteLocale()).toBe("en");
+    }
   });
 
   it("covers every name the app imports from next-intl and every translator method it calls", () => {
@@ -84,7 +113,7 @@ describe("next-intl compat for the Vite product app", () => {
     for (const name of imported) {
       expect(exported.has(name), `next-compat/intl.ts must export ${name}`).toBe(true);
     }
-    const t = compat.useTranslations();
+    const t = readHook(() => compat.useTranslations());
     for (const method of methods) {
       expect(typeof (t as unknown as Record<string, unknown>)[method], `t.${method}`).toBe(
         "function",

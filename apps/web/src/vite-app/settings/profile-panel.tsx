@@ -2,6 +2,7 @@ import { useAuthContext } from "@nebutra/auth/react/context";
 import { Avatar, Button, Card, Field, Input } from "@nebutra/ui/primitives";
 import { type FormEvent, useEffect, useState } from "react";
 import { useReloadSession } from "@/vite-app/auth-provider";
+import { useAppCopy } from "@/vite-app/i18n/use-app-copy";
 import { authRequest } from "./auth-api";
 
 const NAME_MAX = 64;
@@ -11,6 +12,7 @@ type Status = { kind: "saved" } | { kind: "error"; message: string } | null;
 export function ProfilePanel() {
   const { user } = useAuthContext();
   const reloadSession = useReloadSession();
+  const t = useAppCopy("settings.profile");
   const savedName = user?.name ?? "";
   const [name, setName] = useState(savedName);
   const [saving, setSaving] = useState(false);
@@ -22,7 +24,7 @@ export function ProfilePanel() {
   }, [savedName]);
 
   const trimmed = name.trim();
-  const invalid = trimmed.length === 0 ? "Enter a name." : null;
+  const invalid = trimmed.length === 0 ? t("nameRequired") : null;
   const unchanged = trimmed === savedName;
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -37,14 +39,14 @@ export function ProfilePanel() {
     } catch (error) {
       setStatus({
         kind: "error",
-        message: `Your name wasn't saved. ${error instanceof Error ? error.message : ""}`.trim(),
+        message: `${t("saveFailed")} ${error instanceof Error ? error.message : ""}`.trim(),
       });
     } finally {
       setSaving(false);
     }
   }
 
-  const displayName = savedName || user?.email || "Your account";
+  const displayName = savedName || user?.email || t("accountFallback");
 
   return (
     <div className="space-y-6">
@@ -54,9 +56,10 @@ export function ProfilePanel() {
             size="lg"
             title={displayName}
             {...(user?.imageUrl ? { src: user.imageUrl } : {})}
+            className="shrink-0"
           />
           <div className="min-w-0">
-            <p className="truncate text-base font-semibold text-neutral-12">{displayName}</p>
+            <p className="truncate text-base font-semibold text-foreground">{displayName}</p>
             {user?.email ? <p className="truncate text-sm text-neutral-11">{user.email}</p> : null}
           </div>
         </div>
@@ -66,15 +69,13 @@ export function ProfilePanel() {
         <form onSubmit={onSubmit} noValidate>
           <Card.Header>
             <Card.Title as="h2" className="text-base">
-              Display name
+              {t("displayNameTitle")}
             </Card.Title>
-            <Card.Description>
-              How you appear across the app and to people you work with.
-            </Card.Description>
+            <Card.Description>{t("displayNameDescription")}</Card.Description>
           </Card.Header>
           <Card.Content>
             <Field
-              label="Name"
+              label={t("nameLabel")}
               htmlFor="profile-name"
               {...(!unchanged && invalid ? { error: invalid } : {})}
             >
@@ -95,8 +96,8 @@ export function ProfilePanel() {
           <Card.Footer className="justify-between gap-4">
             <div className="min-h-5 text-sm">
               {status?.kind === "saved" ? (
-                <p role="status" className="text-neutral-11">
-                  Saved.
+                <p role="status" className="text-success-strong">
+                  {t("saved")}
                 </p>
               ) : null}
               {status?.kind === "error" ? (
@@ -109,9 +110,11 @@ export function ProfilePanel() {
               type="submit"
               variant="ink"
               size="sm"
+              loading={saving}
               disabled={saving || unchanged || Boolean(invalid)}
+              className="shrink-0 whitespace-nowrap"
             >
-              {saving ? "Saving…" : "Save"}
+              {saving ? t("saving") : t("save")}
             </Button>
           </Card.Footer>
         </form>
@@ -120,12 +123,12 @@ export function ProfilePanel() {
       <Card padding="md">
         <Card.Header>
           <Card.Title as="h2" className="text-base">
-            Email
+            {t("emailTitle")}
           </Card.Title>
-          <Card.Description>The address you sign in with.</Card.Description>
+          <Card.Description>{t("emailDescription")}</Card.Description>
         </Card.Header>
         <Card.Content>
-          <p className="text-sm font-medium text-neutral-12">{user?.email ?? "—"}</p>
+          <p className="text-sm font-medium text-foreground">{user?.email ?? "—"}</p>
         </Card.Content>
       </Card>
     </div>
