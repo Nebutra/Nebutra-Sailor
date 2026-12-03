@@ -1,141 +1,159 @@
 ---
 title: Dashboard Customization
-description: Add new dashboard sections, customize sidebar navigation, handle empty/loading/error states, and gate features by plan.
+description: Add new product routes in apps/web/src/vite-app, customize shell navigation, handle pending/error states, and gate features by permission or plan.
 ---
 
-The authenticated dashboard lives in `apps/web/src/app/(dashboard)/`. Every page in that route group automatically gets the shared sidebar, header, and authentication guard.
+The authenticated product app runs on **Vite + React + TanStack Router + TanStack Query** inside `apps/web/src/vite-app/`. Every route mounted under `rootRoute` (`apps/web/src/vite-app/routes/__root.tsx`) automatically inherits `ProductShell` — the shared header navigation, Better Auth session guard, and default pending/error/404 boundaries.
 
-## Anatomy of a dashboard page
+## Anatomy of `apps/web/src/vite-app/`
 
 ```
-apps/web/src/app/(dashboard)/
-  layout.tsx          ← shared sidebar + header shell
-  analytics/
-    page.tsx          ← your new section
-    loading.tsx       ← optional Suspense fallback
-    error.tsx         ← optional error boundary
+apps/web/src/vite-app/
+├── router.tsx                 ← TanStack Router + QueryClient context + default states
+├── app-shell.tsx              ← APP_NAV links, APP_HOME, AppDevtools
+├── product-routes.ts          ← register your own product routes here
+├── route-states.tsx           ← shared RoutePending, RouteError, RouteNotFound
+└── routes/
+    ├── __root.tsx             ← ProductShell (auth guard + top nav + <Outlet />)
+    ├── welcome.tsx            ← /welcome zero-key start & capability status screen
+    ├── workspace.tsx          ← /workspace entry redirect
+    ├── settings.tsx           ← /settings (profile, security, workspace)
+    ├── billing.tsx            ← /billing (Creem + WeChat Pay / Alipay)
+    └── sign-in.tsx            ← /sign-in
 ```
 
-A standard page has four responsibilities:
+A standard product route has three responsibilities:
 
-1. **Auth guard** — reject unauthenticated requests server-side
-2. **Tenant context** — resolve the current organization
-3. **Data fetch** — load data in the Server Component
-4. **Render** — compose layout primitives and feature components
+1. **Auth & shell** — handled automatically by `rootRoute` (`ProductShell` checks `useAuthContext()`)
+2. **Typed data fetch** — query `backends/gateway` via `@tanstack/react-query` and `browserApiClient` (`apps/web/src/lib/api/browser-client.ts`)
+3. **Render** — compose `@nebutra/ui/layout` primitives (`PageHeader`, `EmptyState`, `ErrorState`) and feature components under `apps/web/src/components/`
 
-```typescript
-// apps/web/src/app/(dashboard)/analytics/page.tsx
-import { PageHeader } from "@nebutra/ui/layout";
-import { requireAuth, getTenantContext } from "@/lib/auth";
+```tsx
+// apps/web/src/vite-app/routes/analytics.tsx
+import { ErrorState, PageHeader } from "@nebutra/ui/layout";
+import { useQuery } from "@tanstack/react-query";
+import { createRoute } from "@tanstack/react-router";
+import { browserApiClient } from "@/lib/api/browser-client";
+import { RoutePending } from "@/vite-app/route-states";
+import { rootRoute } from "./__root";
 
-export default async function AnalyticsPage() {
-  await requireAuth();
-  const { tenantId, plan } = await getTenantContext();
+function AnalyticsRoute() {
+  const usage = useQuery({
+    queryKey: ["analytics", "usage", "api_calls", 30],
+    queryFn: async () => {
+      const { data, error } = await browserApiClient.GET("/api/v1/analytics/usage", {
+        params: { query: { meterId: "api_calls", days: 30 } },
+      });
+      if (error || !data) throw new Error("Failed to load analytics");
+      return data;
+    },
+  });
+
+  if (usage.isPending) return <RoutePending />;
+  if (usage.isError) {
+    return <ErrorState message={usage.error.message} onRetry={() => void usage.refetch()} />;
+  }
 
   return (
-    <div className="space-y-6">
+    <section className="space-y-6">
       <PageHeader
         title="Analytics"
-        description="Track usage and performance across your organization"
-        actions={<ExportButton />}
+        description="Track usage and performance across your workspace"
       />
-      {/* page content */}
-    </div>
+      {/* feature content */}
+    </section>
   );
 }
+
+export const analyticsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/analytics",
+  component: AnalyticsRoute,
+});
 ```
 
-## Adding a new dashboard section
+## Adding a new product route
 
 <Steps>
-  <Step title="Create the route directory">
-    ```bash
-    mkdir -p apps/web/src/app/\(dashboard\)/my-section
-    ```
-  </Step>
-  <Step title="Create page.tsx">
-    ```typescript
-    // apps/web/src/app/(dashboard)/my-section/page.tsx
+  <Step title="Create the route module">
+    Add a new file under `apps/web/src/vite-app/routes/`:
+
+    ```tsx
+    // apps/web/src/vite-app/routes/my-section.tsx
     import { PageHeader } from "@nebutra/ui/layout";
-    import { requireAuth, getTenantContext } from "@/lib/auth";
+    import { createRoute } from "@tanstack/react-router";
+    import { rootRoute } from "./__root";
 
-    export const metadata = {
-      title: "My Section",
-    };
-
-    export default async function MySectionPage() {
-      await requireAuth();
-      const { tenantId } = await getTenantContext();
-
+    function MySectionRoute() {
       return (
-        <div className="space-y-6">
+        <section className="space-y-6">
           <PageHeader
             title="My Section"
-            description="Manage your widgets"
+            description="Manage your workspace resources"
           />
           {/* Add your content components here */}
-        </div>
+        </section>
       );
     }
+
+    export const mySectionRoute = createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/my-section",
+      component: MySectionRoute,
+    });
     ```
   </Step>
-  <Step title="Add to sidebar navigation">
-    Open `apps/web/src/components/sidebar/nav-items.ts` and add an entry to the appropriate nav group:
+  <Step title="Register the route in product-routes.ts">
+    Export your route in `apps/web/src/vite-app/product-routes.ts` so `router.tsx` includes it in `routeTree`:
 
-    ```typescript
-    // apps/web/src/components/sidebar/nav-items.ts
-    export const mainNavItems: NavItem[] = [
-      // ... existing items
-      {
-        title: "My Section",
-        href: "/my-section",
-        icon: "layers",          // any @nebutra/icons (Geist) name
-        group: "product",        // "product" | "settings" | "admin"
-      },
-    ];
+    ```ts
+    // apps/web/src/vite-app/product-routes.ts
+    import { mySectionRoute } from "./routes/my-section";
+
+    export const productRoutes = [mySectionRoute] as const;
     ```
   </Step>
-  <Step title="Add loading and error states">
-    ```typescript
-    // apps/web/src/app/(dashboard)/my-section/loading.tsx
-    import { LoadingState } from "@nebutra/ui/layout";
-    export default function Loading() {
-      return <LoadingState message="Loading your data…" />;
-    }
-    ```
+  <Step title="Add a link to APP_NAV in app-shell.tsx">
+    Open `apps/web/src/vite-app/app-shell.tsx` and append an entry to `APP_NAV`:
 
-    ```typescript
-    // apps/web/src/app/(dashboard)/my-section/error.tsx
-    "use client";
-    import { ErrorState } from "@nebutra/ui/layout";
-    export default function Error({ error, reset }: { error: Error; reset: () => void }) {
-      return <ErrorState message={error.message} onRetry={reset} />;
-    }
+    ```ts
+    // apps/web/src/vite-app/app-shell.tsx
+    export const APP_NAV = [
+      ...(import.meta.env.VITE_SAILOR_PREVIEW ? [{ to: "/welcome", label: "Get started" }] : []),
+      { to: "/my-section", label: "My Section" },
+      { to: "/settings", label: "Settings" },
+      { to: "/billing", label: "Billing" },
+    ] as const;
+    ```
+  </Step>
+  <Step title="Customize loading and error boundaries (optional)">
+    `router.tsx` already configures `RoutePending` (with a 200ms delay / 400ms minimum duration to prevent skeleton flashes), `RouteError`, and `RouteNotFound` from `apps/web/src/vite-app/route-states.tsx` as defaults for every route. You can override `pendingComponent` or `errorComponent` per route when needed:
+
+    ```ts
+    export const mySectionRoute = createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/my-section",
+      component: MySectionRoute,
+      pendingComponent: () => <RoutePending />,
+    });
     ```
   </Step>
 </Steps>
 
 ## Layout primitives
 
-`@nebutra/ui/layout` provides four ready-made state components. Use them consistently rather than building custom variants.
+`@nebutra/ui/layout` provides ready-made state and header components. Use them consistently rather than building ad-hoc variants.
 
 ### PageHeader
 
 ```tsx
 import { PageHeader } from "@nebutra/ui/layout";
+import { Button } from "@nebutra/ui/primitives";
 
 <PageHeader
   title="Billing"
   description="Manage your subscription and invoices"
-  actions={
-    <button type="button" className="btn-primary">
-      Upgrade Plan
-    </button>
-  }
-  breadcrumbs={[
-    { label: "Settings", href: "/settings" },
-    { label: "Billing" },
-  ]}
+  actions={<Button variant="primary">Upgrade Plan</Button>}
 />
 ```
 
@@ -143,112 +161,74 @@ import { PageHeader } from "@nebutra/ui/layout";
 
 ```tsx
 import { EmptyState } from "@nebutra/ui/layout";
+import { Button } from "@nebutra/ui/primitives";
 
 <EmptyState
-  icon="inbox"
-  title="No invoices yet"
-  description="Invoices will appear here once your first billing cycle completes."
-  action={<CreateButton />}
+  title="Start by creating your first report"
+  description="Scheduled usage snapshots appear here after the first billing cycle."
+  action={<Button>Create report</Button>}
 />
 ```
 
-### LoadingState
+### LoadingState & ErrorState
 
 ```tsx
-import { LoadingState } from "@nebutra/ui/layout";
+import { ErrorState, LoadingState } from "@nebutra/ui/layout";
 
 <LoadingState message="Fetching your reports…" />
-```
-
-### ErrorState
-
-```tsx
-import { ErrorState } from "@nebutra/ui/layout";
 
 <ErrorState
   message="Failed to load billing data"
-  onRetry={() => router.refresh()}
+  onRetry={() => void query.refetch()}
 />
 ```
 
-## Feature gating by plan
+## Feature and permission gating
 
-Use `<PlanGate>` to conditionally render content based on the tenant's subscription plan. The component resolves the plan server-side and renders nothing (or a fallback) for ineligible tenants.
+Use `<PermissionGate>` from `apps/web/src/components/PermissionGate.tsx` to gate UI affordances based on the user's CASL permissions, or check the current plan returned by `GET /api/v1/billing/self-service`:
 
 ```tsx
-import { PlanGate } from "@/components/plan-gate";
+import { PermissionGate } from "@/components/PermissionGate";
 
-// Show only to "pro" and "enterprise" users
-<PlanGate plans={["pro", "enterprise"]}>
+<PermissionGate action="read" resource="AnalyticsUsage">
   <AdvancedAnalyticsPanel />
-</PlanGate>
-
-// Show an upgrade prompt to free users
-<PlanGate
-  plans={["pro", "enterprise"]}
-  fallback={<UpgradeBanner feature="Advanced Analytics" />}
->
-  <AdvancedAnalyticsPanel />
-</PlanGate>
+</PermissionGate>
 ```
 
 <Warning>
-  `<PlanGate>` is a UI convenience only. Always enforce plan restrictions at the API level using `requirePermission` in your Hono routes. Never rely on client-side gating alone.
+  UI gates are display conveniences only. Always enforce authorization and plan entitlements in your Hono gateway routes (`backends/gateway/src/routes/`) using `requirePermission` middleware.
 </Warning>
 
-## Sidebar navigation structure
+## Organizing feature components
 
-```typescript
-// apps/web/src/components/sidebar/nav-items.ts
-
-export interface NavItem {
-  title: string;
-  href: string;
-  icon: string;           // @nebutra/icons (Geist) name
-  group: NavGroup;
-  plans?: Plan[];         // if set, only show for these plans
-  badge?: string;         // optional badge text e.g. "New", "Beta"
-}
-
-type NavGroup = "product" | "settings" | "admin";
-type Plan = "free" | "starter" | "pro" | "enterprise";
-```
-
-The sidebar renders items grouped by `group`. Items with a `plans` restriction are hidden from tenants on other plans — but this is **display-only**. The route itself must also be gated.
-
-## File structure for a new section
-
-A complete dashboard section with a detail page follows this structure:
+Keep route files thin and place reusable feature components in `apps/web/src/components/<feature>/`:
 
 ```
-apps/web/src/app/(dashboard)/
-  reports/
-    page.tsx              ← list view
-    loading.tsx
-    error.tsx
-    [reportId]/
-      page.tsx            ← detail view
-      loading.tsx
-  _components/            ← section-local components (underscore = not a route)
-    report-card.tsx
-    report-filters.tsx
+apps/web/src/
+├── vite-app/
+│   ├── app-shell.tsx
+│   ├── product-routes.ts
+│   └── routes/
+│       └── reports.tsx
+└── components/
+    └── reports/
+        ├── report-card.tsx
+        └── report-filters.tsx
 ```
 
 <Tip>
-  Develop section-local components in Storybook before wiring them into the page. Run `pnpm --filter @nebutra/storybook dev` and create a story at `apps/storybook/src/stories/Reports.stories.tsx`.
+  Develop feature components in Storybook before wiring them into a route. Run `pnpm --filter @nebutra/storybook dev` and add stories under `apps/storybook/src/stories/`.
 </Tip>
 
 ## Using AnimateIn for page entrance
 
-Wrap content sections with `AnimateIn` for a polished entrance animation. Use `inView` for content below the fold.
+Wrap content sections with `AnimateIn` / `AnimateInGroup` from `@nebutra/ui/components` instead of hand-authored `motion.div` springs:
 
 ```tsx
 import { AnimateIn, AnimateInGroup } from "@nebutra/ui/components";
+import { PageHeader } from "@nebutra/ui/layout";
 
-export default async function ReportsPage() {
-  await requireAuth();
-  const reports = await fetchReports();
-
+export function ReportsView({ reports }: { reports: Array<{ id: string; name: string }> }) {
   return (
     <div className="space-y-6">
       <AnimateIn preset="emerge">
@@ -274,10 +254,10 @@ export default async function ReportsPage() {
     Back to the full customization map
   </Card>
   <Card title="Theming" icon="paintbrush" href="/customization/theming">
-    Tokens, light/dark, and multi-theme presets
+    Tokens, light/dark mode, and 9 built-in Brand Packages
   </Card>
   <Card title="Onboarding" icon="route" href="/customization/onboarding">
-    Customize the new-user setup flow
+    Customize the /welcome screen and OnboardingWizard steps
   </Card>
   <Card title="Build a Feature" icon="hammer" href="/recipes/build-a-feature">
     Full recipe: analytics dashboard end-to-end

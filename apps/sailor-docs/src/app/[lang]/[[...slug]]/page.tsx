@@ -42,6 +42,8 @@ export default async function Page({ params }: PageProps) {
 
   const MDX = (page.data as { body: React.ComponentType<{ components: MDXComponents }> }).body;
   const components = useMDXComponents({});
+  const pagePath = page.path.replace(/\\/g, "/");
+  const markdownUrl = `${BASE_PATH}/llms.mdx/docs/${pagePath}`;
 
   return (
     <DocsPage
@@ -49,9 +51,9 @@ export default async function Page({ params }: PageProps) {
       lastUpdate={(page.data as { lastModified?: Date }).lastModified}
       editOnGithub={{
         repo: "Nebutra-Sailor",
-        owner: "TsekaLuk",
+        owner: "Nebutra",
         sha: "main",
-        path: `apps/sailor-docs/content/docs/${page.path}`,
+        path: `apps/sailor-docs/content/docs/${pagePath}`,
       }}
       breadcrumb={{
         enabled: true,
@@ -77,10 +79,11 @@ export default async function Page({ params }: PageProps) {
       )}
       {(page.data as { status?: string }).status === "deprecated" && <DeprecatedBanner />}
       <div className="gap-2 pt-2 pb-6 flex flex-row items-center border-b">
-        <LLMCopyButton markdownUrl={`${BASE_PATH}/llms.mdx/docs/${page.path}`} />
+        <LLMCopyButton markdownUrl={markdownUrl} lang={lang} />
         <ViewOptions
-          markdownUrl={`${BASE_PATH}/llms.mdx/docs/${page.path}`}
-          githubUrl={`https://github.com/Nebutra/Nebutra-Sailor/blob/main/apps/sailor-docs/content/docs/${page.path}`}
+          markdownUrl={markdownUrl}
+          githubUrl={`https://github.com/Nebutra/Nebutra-Sailor/blob/main/apps/sailor-docs/content/docs/${pagePath}`}
+          lang={lang}
         />
         {(page.data as { figma?: string }).figma && (
           <FigmaLink href={(page.data as { figma: string }).figma} />
@@ -95,20 +98,17 @@ export default async function Page({ params }: PageProps) {
 }
 
 /**
- * `source.generateParams()` alone never includes the empty-slug case — the
- * docs tree has no `index.mdx` for any language, by design (see
- * docs-fallback.ts). In server mode that was fine: a request for the zone
- * root or `/zh` fell through to `resolvePage`'s fallback logic at request
- * time. A static export has no request time — every path that should exist
- * must be enumerated here so `next build` actually writes a file for it.
- * Appending one empty-slug entry per configured language makes `/en`
- * (→ the zone root, after scripts/postbuild-static-export.mjs drops the
- * `/en` prefix) and `/zh` real prerendered pages instead of a 404-by-omission.
+ * Enumerate every prerendered page across configured languages, ensuring each
+ * language's empty-slug Docs Home (`/` and `/zh`) is included exactly once even
+ * if a language temporarily omits `index.mdx` and relies on `docs-fallback.ts`.
  */
 export async function generateStaticParams() {
   const pages = source.generateParams();
-  const roots = i18n.languages.map((lang) => ({ lang, slug: [] as string[] }));
-  return [...pages, ...roots];
+  const hasRoot = new Set(pages.filter((p) => !p.slug || p.slug.length === 0).map((p) => p.lang));
+  const missingRoots = i18n.languages
+    .filter((lang) => !hasRoot.has(lang))
+    .map((lang) => ({ lang, slug: [] as string[] }));
+  return [...pages, ...missingRoots];
 }
 
 export async function generateMetadata({ params }: PageProps) {

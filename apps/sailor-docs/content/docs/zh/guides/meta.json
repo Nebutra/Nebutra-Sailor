@@ -1,0 +1,12 @@
+{
+  "title": "认证与核心指南",
+  "pages": [
+    "authentication",
+    "multi-tenancy",
+    "vibe-coding",
+    "webhooks",
+    "rate-limits",
+    "error-handling",
+    "..."
+  ]
+}

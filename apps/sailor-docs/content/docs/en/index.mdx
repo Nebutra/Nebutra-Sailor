@@ -1,0 +1,57 @@
+---
+title: Nebutra Sailor Docs
+description: The open-source (Apache-2.0) production layer for agent-built software — auth, multi-tenancy, global + China billing, 9 design languages, and an AI gateway in one command.
+---
+
+Skip to production with one converged SaaS stack. Scaffold locally with zero keys, inspect capabilities with `nebutra status`, and turn real providers on whenever you're ready.
+
+```bash
+npx create-sailor@latest my-app
+cd my-app && pnpm dev
+```
+
+Using Claude Code, Cursor, Codex, or another coding agent? Install the official Sailor Agent Skill first so your agent follows the exact scaffold, RLS, gateway, and design-system contracts:
+
+```bash
+npx skills add Nebutra/Nebutra-Sailor
+```
+
+## Start building
+
+<CardGroup cols={2}>
+  <Card title="Installation & Zero-Key Preview" icon="rocket" href="/getting-started/installation">
+    Scaffold a full monorepo in one command and boot locally on PGlite with zero provider keys.
+  </Card>
+  <Card title="Sailor Studio & Design System" icon="palette" href="/customization/theming">
+    Switch between 9 built-in design languages via Brand Packages or pull a custom Studio preset.
+  </Card>
+  <Card title="CLI & Agent Skill" icon="terminal" href="/cli/agent-skill">
+    Use `create-sailor`, `nebutra status`, and the official Agent Skill for agent-native workflows.
+  </Card>
+  <Card title="Core Architecture" icon="layers" href="/concepts/architecture">
+    Understand the Vite + TanStack Router app, Hono API gateway, `@nebutra/ui`, and package layout.
+  </Card>
+</CardGroup>
+
+## Production capabilities
+
+<CardGroup cols={3}>
+  <Card title="Auth & Multi-Tenancy" icon="shield-check" href="/guides/authentication">
+    Better Auth sessions, organizations, CASL RBAC scopes, and tenant context propagation.
+  </Card>
+  <Card title="Database & Generated RLS" icon="database" href="/database/rls">
+    Prisma 7 + PostgreSQL with `getTenantDb(tenantId)` and `/// @rls` generated row-level security.
+  </Card>
+  <Card title="Billing & Payments" icon="credit-card" href="/payments/overview">
+    Creem merchant-of-record cards plus WeChat Pay and Alipay for mainland China rails.
+  </Card>
+  <Card title="AI & Agents" icon="sparkles" href="/ai/overview">
+    Tenant-scoped `/api/v1/ai` gateway routes, streaming responses, and pgvector embeddings.
+  </Card>
+  <Card title="Deployment & Operations" icon="server" href="/deployment/overview">
+    Deploy with Docker, Vercel, or Cloudflare and verify schema drift with `pnpm db:deploy`.
+  </Card>
+  <Card title="Gateway API & Packages" icon="code" href="/api-reference/overview">
+    Inspect the Hono OpenAPI endpoints and direct `@nebutra/*` TypeScript workspace packages.
+  </Card>
+</CardGroup>

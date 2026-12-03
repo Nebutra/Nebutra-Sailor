@@ -41,7 +41,7 @@ There is nothing to choose. Every project gets the same stack:
 
 Every capability runs locally out of the box — console email, an in-memory queue, local storage —
 so `pnpm dev` works immediately with an empty `.env`. Add a provider key later to take a capability
-live; `nebutra status` (see [nebutra CLI](/docs/cli/nebutra-cli)) reports what's live, what's
+live; `nebutra status` (see [nebutra CLI](/cli/nebutra-cli)) reports what's live, what's
 running on a local fallback, and what still needs a key.
 
 China deployments are a runtime locale, not a scaffold flag: set `NEBUTRA_LOCALE=cn` to turn on the
@@ -107,5 +107,5 @@ live.
 <Note>
   `create-sailor` is a one-time tool — there is no `nebutra create` that wraps it; this is the
   single creation entry point. For day-to-day tasks inside the scaffolded project (checking
-  capability status, running migrations, managing infra), use the [`nebutra` CLI](/docs/cli/nebutra-cli).
+  capability status, running migrations, managing infra), use the [`nebutra` CLI](/cli/nebutra-cli).
 </Note>

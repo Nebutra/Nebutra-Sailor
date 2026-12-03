@@ -150,82 +150,68 @@ import { browserApiClient } from "@/lib/api/browser-client";
 
 ---
 
-## 第 4 阶段：前端——Server Component
+## 第 4 阶段：前端——TanStack Router 路由
 
 <Steps>
-  <Step title="创建页面目录">
-    ```bash
-    mkdir -p apps/web/src/app/\(dashboard\)/analytics
-    ```
-  </Step>
-  <Step title="创建 page.tsx">
-    ```typescript
-    // apps/web/src/app/(dashboard)/analytics/page.tsx
-    import { Suspense } from "react";
-    import { PageHeader } from "@nebutra/ui/layout";
-    import { LoadingState, ErrorState } from "@nebutra/ui/layout";
-    import { requireAuth, getTenantContext } from "@/lib/auth";
-    import { getTypedApi } from "@/lib/api/client";
-    import { AnalyticsChart } from "./_components/analytics-chart";
+  <Step title="创建路由模块">
+    在 `apps/web/src/vite-app/routes/` 下通过 `@tanstack/react-router`、`@tanstack/react-query` 与 `browserApiClient` 定义路由：
 
-    export const metadata = { title: "分析" };
+    ```tsx
+    // apps/web/src/vite-app/routes/analytics.tsx
+    import { ErrorState, PageHeader } from "@nebutra/ui/layout";
+    import { useQuery } from "@tanstack/react-query";
+    import { createRoute } from "@tanstack/react-router";
+    import { AnalyticsChart } from "@/components/analytics/analytics-chart";
+    import { browserApiClient } from "@/lib/api/browser-client";
+    import { RoutePending } from "@/vite-app/route-states";
+    import { rootRoute } from "./__root";
 
-    async function AnalyticsData() {
-      const { tenantId } = await getTenantContext();
-      const api = await getTypedApi();
-
-      const { data, error } = await api.GET("/api/v1/analytics/usage", {
-        params: { query: { meterId: "api_calls", days: 30 } },
-        next: { revalidate: 300 },   // 缓存 5 分钟
+    function AnalyticsRoute() {
+      const usage = useQuery({
+        queryKey: ["analytics", "usage", "api_calls", 30],
+        staleTime: 5 * 60 * 1000, // 缓存 5 分钟
+        queryFn: async () => {
+          const { data, error } = await browserApiClient.GET("/api/v1/analytics/usage", {
+            params: { query: { meterId: "api_calls", days: 30 } },
+          });
+          if (error || !data?.success) {
+            throw new Error("加载分析数据失败");
+          }
+          return data.data;
+        },
       });
 
-      if (error || !data?.success) {
-        return <ErrorState message="加载分析数据失败" />;
+      if (usage.isPending) return <RoutePending />;
+      if (usage.isError) {
+        return <ErrorState message={usage.error.message} onRetry={() => void usage.refetch()} />;
       }
 
-      return <AnalyticsChart series={data.data.series} />;
-    }
-
-    export default async function AnalyticsPage() {
-      await requireAuth();
-
       return (
-        <div className="space-y-6">
+        <section className="space-y-6">
           <PageHeader
             title="分析"
             description="过去 30 天的 API 使用情况"
           />
-          <Suspense fallback={<LoadingState message="正在加载使用数据…" />}>
-            <AnalyticsData />
-          </Suspense>
-        </div>
+          <AnalyticsChart series={usage.data.series} />
+        </section>
       );
     }
+
+    export const analyticsRoute = createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/analytics",
+      component: AnalyticsRoute,
+    });
     ```
   </Step>
-  <Step title="创建 loading.tsx">
-    ```typescript
-    // apps/web/src/app/(dashboard)/analytics/loading.tsx
-    import { LoadingState } from "@nebutra/ui/layout";
-    export default function Loading() {
-      return <LoadingState message="正在加载分析数据…" />;
-    }
-    ```
-  </Step>
-  <Step title="创建 error.tsx">
-    ```typescript
-    // apps/web/src/app/(dashboard)/analytics/error.tsx
-    "use client";
-    import { ErrorState } from "@nebutra/ui/layout";
-    export default function Error({
-      error,
-      reset,
-    }: {
-      error: Error;
-      reset: () => void;
-    }) {
-      return <ErrorState message={error.message} onRetry={reset} />;
-    }
+  <Step title="在 product-routes.ts 中注册路由">
+    从 `apps/web/src/vite-app/product-routes.ts` 导出 `analyticsRoute`，`apps/web/src/vite-app/router.tsx` 会将其挂载在 `rootRoute` 下（自动继承 `ProductShell`、认证守卫、`RoutePending` 与 `RouteError`）：
+
+    ```ts
+    // apps/web/src/vite-app/product-routes.ts
+    import { analyticsRoute } from "./routes/analytics";
+
+    export const productRoutes = [analyticsRoute] as const;
     ```
   </Step>
 </Steps>
@@ -234,16 +220,16 @@ import { browserApiClient } from "@/lib/api/browser-client";
 
 ## 第 5 阶段：图表组件
 
-图表组件是 Client Component（Recharts 需要浏览器环境）。它从 CSS 变量读取颜色，因此能自动适应明暗模式和活跃主题预设。
+将图表组件放在 `apps/web/src/components/analytics/` 下。它从 CSS 变量读取颜色，因此能自动适应明暗模式和当前启用的 Brand Package。
 
 <Steps>
   <Step title="创建组件目录和文件">
     ```bash
-    mkdir -p apps/web/src/app/\(dashboard\)/analytics/_components
+    mkdir -p apps/web/src/components/analytics
     ```
 
     ```tsx
-    // apps/web/src/app/(dashboard)/analytics/_components/analytics-chart.tsx
+    // apps/web/src/components/analytics/analytics-chart.tsx
     "use client";
 
     import {
@@ -374,47 +360,43 @@ import { browserApiClient } from "@/lib/api/browser-client";
   <Step title="API 路由权限守卫（已在第 2 阶段完成）">
     第 2 阶段添加的 `requirePermission("read", "AnalyticsUsage")` 中间件已经足够。它对规则中未授予 `AnalyticsUsage` 上 `read` 权限的角色返回 HTTP 403。
   </Step>
-  <Step title="为 VIEWER 角色添加 UI 页面权限守卫">
+  <Step title="按权限控制 UI 路由展示">
     ```tsx
-    // apps/web/src/app/(dashboard)/analytics/page.tsx
-    import { PlanGate } from "@/components/plan-gate";
+    // apps/web/src/vite-app/routes/analytics.tsx
+    import { EmptyState } from "@nebutra/ui/layout";
+    import { PermissionGate } from "@/components/PermissionGate";
 
-    // 在页面组件内，用以下代码包裹内容：
-    <PlanGate
-      plans={["starter", "pro", "enterprise"]}
+    // 在 AnalyticsRoute 中包裹图表内容：
+    <PermissionGate
+      action="read"
+      resource="AnalyticsUsage"
       fallback={
         <EmptyState
-          icon="lock"
-          title="免费套餐不包含分析功能"
-          description="升级到 Starter 或更高套餐以访问使用量分析。"
-          action={<UpgradeButton />}
+          title="无权查看数据分析"
+          description="请联系组织管理员授予分析读取权限。"
         />
       }
     >
-      <Suspense fallback={<LoadingState message="正在加载使用数据…" />}>
-        <AnalyticsData />
-      </Suspense>
-    </PlanGate>
+      <AnalyticsChart series={usage.data.series} />
+    </PermissionGate>
     ```
   </Step>
 </Steps>
 
 ---
 
-## 第 7 阶段：侧边栏导航
+## 第 7 阶段：顶栏外壳导航
 
-```typescript
-// apps/web/src/components/sidebar/nav-items.ts
-export const mainNavItems: NavItem[] = [
-  // ... 现有条目
-  {
-    title: "分析",
-    href:  "/analytics",
-    icon:  "chart-line",
-    group: "product",
-    plans: ["starter", "pro", "enterprise"],  // 对免费套餐用户隐藏
-  },
-];
+将 `/analytics` 条目加入 `apps/web/src/vite-app/app-shell.tsx` 的 `APP_NAV`：
+
+```ts
+// apps/web/src/vite-app/app-shell.tsx
+export const APP_NAV = [
+  ...(import.meta.env.VITE_SAILOR_PREVIEW ? [{ to: "/welcome", label: "Get started" }] : []),
+  { to: "/analytics", label: "分析" },
+  { to: "/settings", label: "设置" },
+  { to: "/billing", label: "账单" },
+] as const;
 ```
 
 ---
@@ -527,7 +509,7 @@ pnpm --filter @nebutra/web e2e
 ```tsx
 // apps/storybook/src/stories/AnalyticsChart.stories.tsx
 import type { Meta, StoryObj } from "@storybook/react";
-import { AnalyticsChart } from "../../web/src/app/(dashboard)/analytics/_components/analytics-chart";
+import { AnalyticsChart } from "../../web/src/components/analytics/analytics-chart";
 
 // 生成 30 天的合成数据
 function generateSeries(days = 30) {
@@ -590,10 +572,10 @@ pnpm --filter @nebutra/storybook dev
 | 1 | `UsageSnapshot` Prisma 模型 |
 | 2 | `GET /api/v1/analytics/usage` Hono 端点 |
 | 3 | 自动生成的 TypeScript 类型 |
-| 4 | `AnalyticsPage` React Server Component |
+| 4 | `analyticsRoute` TanStack Router 路由（`apps/web/src/vite-app/routes/analytics.tsx`） |
 | 5 | 使用 Token 颜色的 `AnalyticsChart` Recharts 组件 |
-| 6 | `AnalyticsUsage` 上的 `read` RBAC 规则 + 套餐限制 |
-| 7 | 侧边栏导航条目 |
+| 6 | `AnalyticsUsage` CASL 权限规则 + `<PermissionGate>` |
+| 7 | `apps/web/src/vite-app/app-shell.tsx` 中的 `APP_NAV` 条目 |
 | 8 | Vitest 单元测试 + Playwright E2E 测试 |
 | 9 | 带合成数据的 Storybook 故事 |
 
@@ -611,7 +593,7 @@ pnpm --filter @nebutra/storybook dev
   <Card title="权限指南" icon="lock" href="/zh/guides/multi-tenancy">
     深入了解 RBAC 和 ABAC
   </Card>
-  <Card title="API 参考" icon="code" href="/zh/api-reference">
+  <Card title="API 参考" icon="code" href="/zh/api-reference/overview">
     所有端点的完整 OpenAPI 规范
   </Card>
 </CardGroup>

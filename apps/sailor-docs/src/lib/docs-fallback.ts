@@ -29,8 +29,8 @@ export interface PageLookup {
 }
 
 /**
- * The docs tree has no `index.mdx`, so `/<lang>` (host root) has to land on an
- * authored page. Which language serves it is derived — see `rootRedirectFor`.
+ * Last-resort root slug when neither the requested language nor the default
+ * language defines a root `index.mdx` landing page.
  */
 export const DOCS_ROOT_SLUGS = ["getting-started", "installation"] as const;
 
@@ -71,13 +71,14 @@ export function xDefaultLanguage(source: PageLookup, slugs: readonly string[]): 
 }
 
 /**
- * Which page `/<lang>` (empty slug) serves. Prefers the requested language's own
- * copy of the entry page and falls back to the default language's, because the
- * entry page is one of the pages the zh tree does not carry yet — the old
- * unconditional `/${lang}/getting-started/installation` made the Chinese docs
- * root a 404.
+ * Fallback page for `/<lang>` (empty slug) when `source.getPage([], lang)` missed.
+ * Prefers the default language's own Docs Home (`index.mdx`) when it exists;
+ * otherwise falls back to `DOCS_ROOT_SLUGS`.
  */
 export function rootFallbackFor(source: PageLookup, lang: string): FallbackPage | undefined {
+  if (lang !== i18n.defaultLanguage && source.getPage([], i18n.defaultLanguage)) {
+    return { slugs: [], language: i18n.defaultLanguage };
+  }
   const slugs = [...DOCS_ROOT_SLUGS];
   if (source.getPage(slugs, lang)) return { slugs, language: lang };
   if (source.getPage(slugs, i18n.defaultLanguage)) {

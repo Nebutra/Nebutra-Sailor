@@ -1,0 +1,12 @@
+{
+  "title": "Auth, Tenancy & Guides",
+  "pages": [
+    "authentication",
+    "multi-tenancy",
+    "vibe-coding",
+    "webhooks",
+    "rate-limits",
+    "error-handling",
+    "..."
+  ]
+}

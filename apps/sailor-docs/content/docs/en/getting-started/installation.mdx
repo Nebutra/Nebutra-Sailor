@@ -13,12 +13,10 @@ scaffold** — it asks for nothing but a project directory.
 npx create-sailor my-app
 ```
 
-There is no configuration wizard: every project gets the same converged stack (Next.js 16 +
-Tailwind v4, the Hono gateway mounted in-process, Postgres + Prisma, Better Auth, Creem +
-WeChat Pay/Alipay for payments, Resend, S3-compatible storage, QStash, Redis). Every capability
+There is no configuration wizard: every project gets the same converged stack (`apps/web` on Vite + React + TanStack Router + Tailwind v4, `apps/landing` on Next.js 16, the Hono gateway in `backends/gateway`, Postgres + Prisma 7, Better Auth, Creem + WeChat Pay/Alipay for payments, Resend, S3-compatible storage, QStash, Redis). Every capability
 degrades to a local implementation with no keys set, so `pnpm dev` works immediately against an
-empty `.env`. See [create-sailor](/docs/cli/create-sailor) for the full flag reference and what
-gets generated, and [nebutra status](/docs/cli/nebutra-cli) for checking which capabilities are
+empty `.env`. See [create-sailor](/cli/create-sailor) for the full flag reference and what
+gets generated, and [nebutra status](/cli/nebutra-cli) for checking which capabilities are
 live vs. running on a local fallback.
 
 ## Next steps

@@ -34,7 +34,7 @@ npx create-sailor .
 - **监控 / 分析 / 验证码**：Sentry、PostHog、Turnstile
 - **MCP**：内置上下文服务器
 
-每项能力开箱即用本地实现——控制台打印邮件、内存队列、本地存储——所以空 `.env` 下 `pnpm dev` 就能直接跑起来。之后想让某项能力上线，加一个服务商密钥即可；`nebutra status`（见 [nebutra CLI](/docs/cli/nebutra-cli)）会报告哪些已上线、哪些在跑本地兜底、哪些还缺密钥。
+每项能力开箱即用本地实现——控制台打印邮件、内存队列、本地存储——所以空 `.env` 下 `pnpm dev` 就能直接跑起来。之后想让某项能力上线，加一个服务商密钥即可；`nebutra status`（见 [nebutra CLI](/zh/cli/nebutra-cli)）会报告哪些已上线、哪些在跑本地兜底、哪些还缺密钥。
 
 面向中国大陆的部署是运行时的 locale，而不是脚手架标志：设置 `NEBUTRA_LOCALE=cn` 即可打开 ICP 备案页脚、AIGC 生成内容标识、手机号优先登录——这些能力在每个脚手架里都存在,只是运行时门控。
 
@@ -86,5 +86,5 @@ pnpm dev
 `pnpm dev` 在没有任何外部服务的情况下,靠本地兜底就能跑起来。要接入真实服务商,把密钥加到 `.env.local`,再跑一次 `nebutra status` 确认每项能力都已上线。
 
 <Note>
-  `create-sailor` 是一次性工具——不存在再包一层的 `nebutra create`,这就是唯一的创建入口。项目创建之后的日常任务(查看能力状态、跑迁移、管理基础设施)请使用 [`nebutra` CLI](/docs/cli/nebutra-cli)。
+  `create-sailor` 是一次性工具——不存在再包一层的 `nebutra create`,这就是唯一的创建入口。项目创建之后的日常任务(查看能力状态、跑迁移、管理基础设施)请使用 [`nebutra` CLI](/zh/cli/nebutra-cli)。
 </Note>

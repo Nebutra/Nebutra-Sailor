@@ -53,7 +53,7 @@ backends/
 └── rust/                Rust —— 沙箱运行时
 ```
 
-**新增后端默认进入 `backends/gateway`**，除非满足 [TS-by-Default ADR](/docs/architecture/backend-language-policy) 的例外条件。
+**新增后端默认进入 `backends/gateway`**，除非满足 [TS-by-Default ADR](/zh/architecture/backend-language-policy) 的例外条件。
 
 每个 Python 模块属于三种生命周期之一 —— `active`（有真实调用者，参与 CI）、`stub`（接口保留、`src/` 为空）、`incubator`（移出 workspaces 与 CI）。
 
@@ -90,7 +90,7 @@ import { PageHeader, EmptyState, LoadingState } from "@nebutra/ui/layout";
 | 2 —— 营销 | `@phosphor-icons/react/light` | **仅限** `apps/landing/**`，提供 AI 品牌所需的细描 / 双色调权重 |
 | 3 —— 弃用 | `lucide-react` | **禁止新增任何引用**——现有引用将逐步迁移 |
 
-详见 [Linting 规则](/docs/customization/linting-rules)。
+详见 [Linting 规则](/zh/customization/linting-rules)。
 
 ## `infra/`、`workflows/`、`e2e/`、`tests/`
 
@@ -133,7 +133,7 @@ tests/
 
 | 你想要…… | 放置位置 |
 |----------|----------|
-| 新增控制台页面 | `apps/web/src/app/(dashboard)/` |
+| 新增产品应用路由 | `apps/web/src/vite-app/routes/`（在 `product-routes.ts` 和 `app-shell.tsx` 中注册） |
 | 新增营销页面 | `apps/landing/src/app/[lang]/` |
 | 新增 API 路由 | `backends/gateway/src/routes/` |
 | 新增 Python 服务 | `backends/python/<name>/`（README 必须引用 ADR 例外理由） |
@@ -172,16 +172,16 @@ pnpm turbo run typecheck --filter=apps/web
 ## 相关内容
 
 <CardGroup cols={2}>
-  <Card title="后端语言策略" icon="server" href="/zh/docs/architecture/backend-language-policy">
+  <Card title="后端语言策略" icon="server" href="/zh/architecture/backend-language-policy">
     TS-by-Default ADR —— 何时（且仅何时）可以引入 Python。
   </Card>
-  <Card title="Lint 规则" icon="shield" href="/zh/docs/customization/linting-rules">
+  <Card title="Lint 规则" icon="shield" href="/zh/customization/linting-rules">
     Lint 强制治理：表单控件、焦点环、图标层级。
   </Card>
-  <Card title="本地开发" icon="laptop" href="/zh/docs/development/local-dev">
+  <Card title="本地开发" icon="laptop" href="/zh/development/local-dev">
     开发环境分步配置指南。
   </Card>
-  <Card title="开发概览" icon="map" href="/zh/docs/development/overview">
+  <Card title="开发概览" icon="map" href="/zh/development/overview">
     前置条件与快速开始。
   </Card>
 </CardGroup>

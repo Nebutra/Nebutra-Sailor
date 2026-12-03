@@ -11,20 +11,20 @@ decision; this page covers day-to-day use.
 ## Architecture
 
 ```
-┌─────────────────────────────────────┐
-│          Application Code           │
-│  (Next.js Server Components, API)   │
-└────────────────┬────────────────────┘
-                 │ import { db } from "@nebutra/db"
-┌────────────────▼────────────────────┐
-│            Prisma Client            │
-│     (type-safe query builder)       │
-└────────────────┬────────────────────┘
-                 │ PostgreSQL wire protocol
-┌────────────────▼────────────────────┐
-│         PostgreSQL Database         │
-│  pgvector · generated RLS           │
-└─────────────────────────────────────┘
+┌───────────────────────────────────────────┐
+│             Application Code              │
+│       (backends/gateway, jobs, CLI)       │
+└────────────────────┬──────────────────────┘
+                     │ import { getTenantDb, getSystemDb } from "@nebutra/db"
+┌────────────────────▼──────────────────────┐
+│            Prisma 7 Client                │
+│     (@prisma/adapter-pg + pg.Pool)        │
+└────────────────────┬──────────────────────┘
+                     │ PostgreSQL wire protocol
+┌────────────────────▼──────────────────────┐
+│           PostgreSQL Database             │
+│     pgvector · generated RLS policies     │
+└───────────────────────────────────────────┘
 ```
 
 `packages/platform/db/prisma/schema.prisma` is the **single source**: tables, and each table's
@@ -71,8 +71,9 @@ Never run `pnpm db:push` against a production or staging database. It applies sc
 ## Multi-tenancy
 
 A table's access rule is inferred from its `tenantId` / `organizationId` column (or declared
-explicitly). Queries are scoped using PostgreSQL Row-Level Security (RLS) via the `withRls` helper
-from `@nebutra/tenant`. See the [RLS guide](/database/rls) for details.
+explicitly with `/// @rls`). Queries are scoped using PostgreSQL Row-Level Security (RLS) via
+`getTenantDb(tenantId)` from `@nebutra/db` (or `withTenantContext` from `@nebutra/db/rls` for
+multi-query transactions). See the [RLS guide](/database/rls) for details.
 
 <CardGroup cols={2}>
   <Card title="Using the DB Client" icon="code" href="/database/use-client">

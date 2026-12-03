@@ -6,72 +6,65 @@ import { source } from "@/lib/source";
 export const revalidate = false;
 
 /**
- * Split an optional leading language segment off the slug.
+ * Parse a markdown mirror slug into `(language, pageSlugs)`.
  *
- * Callers disagreed about whether to include one, and the handler ignored the
- * question entirely: `source.getPage(slug)` with `["en", "getting-started", ...]`
- * finds nothing, so every `Accept: text/markdown` request 404'd — the whole
- * content-negotiation path was dead. The `.mdx` suffix route took the other
- * branch and dropped the language instead, so `/zh/<slug>.mdx` answered in
- * English. Accepting both shapes here makes the handler right for either caller.
+ * Supports both:
+ *  - Canonical static-export paths emitted from `page.path`, e.g.
+ *    `["en", "index.mdx"]` or `["zh", "getting-started", "installation.mdx"]`
+ *  - Extensionless / locale-omitted paths forwarded by server-mode rewrites,
+ *    e.g. `["getting-started", "installation"]` or `["zh", "database", "rls"]`
  */
-function splitLanguage(slug: string[] | undefined): { language: string; slugs: string[] } {
-  const segments = slug ?? [];
-  const [first, ...rest] = segments;
+function parseMarkdownSlug(slug: string[] | undefined): { language: string; slugs: string[] } {
+  const segments = [...(slug ?? [])];
+  if (segments.length > 0) {
+    const lastIndex = segments.length - 1;
+    segments[lastIndex] = segments[lastIndex].replace(/\.mdx?$/, "");
+  }
 
-  return i18n.languages.includes(first as (typeof i18n.languages)[number])
-    ? { language: first as string, slugs: rest }
-    : { language: i18n.defaultLanguage, slugs: segments };
+  const [first, ...rest] = segments;
+  const hasLang =
+    typeof first === "string" && i18n.languages.includes(first as (typeof i18n.languages)[number]);
+
+  const language = hasLang ? first : i18n.defaultLanguage;
+  const slugs = hasLang ? rest : segments;
+
+  if (slugs.length > 0 && slugs[slugs.length - 1] === "index") {
+    slugs.pop();
+  }
+
+  return { language, slugs };
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = await params;
-  const { language, slugs } = splitLanguage(slug);
+  const { language, slugs } = parseMarkdownSlug(slug);
   const page = source.getPage(slugs, language);
 
   if (!page) notFound();
 
   return new Response(await getLLMText(page), {
     headers: {
-      "Content-Type": "text/markdown",
+      "Content-Type": "text/markdown; charset=utf-8",
     },
   });
 }
 
 /**
- * Drop any param whose `slug` is a strict prefix of another param's `slug`.
+ * Emit one static markdown file per page at its exact `page.path` under
+ * `/llms.mdx/docs/` (e.g. `en/index.mdx`, `zh/getting-started/installation.mdx`).
  *
- * This route returns raw text via a Route Handler, so `output: "export"`
- * writes its static output as a literal file named after the slug (unlike an
- * HTML page, which always gets an `index.html` inside a directory). A
- * section that has both an index page AND child pages — `content/docs/en/
- * getting-started/index.mdx` alongside `content/docs/en/getting-started/quickstart.mdx` — needs a
- * file at `getting-started` AND a directory at `getting-started/` for its children, which
- * collides (`EISDIR`) and fails the whole export. Skipping the index-only
- * param for those sections is the narrow fix: the section's own rendered
- * HTML page (`/getting-started`) is unaffected — only its raw-markdown mirror at
- * `/llms.mdx/docs/getting-started` is dropped, in favor of every child page's mirror
- * still working.
+ * Including both the leading language segment and the `.mdx` filename:
+ *  1. Matches the exact URL `LLMCopyButton` and `ViewOptions` request
+ *     (`${BASE_PATH}/llms.mdx/docs/${page.path}`).
+ *  2. Prevents EN and ZH slugs from colliding in static export.
+ *  3. Eliminates `EISDIR` collisions between `index.mdx` and sibling child
+ *     pages in the same directory.
  */
-function withoutIndexCollisions<T extends { slug?: string[]; lang?: string }>(params: T[]): T[] {
-  // Scoped per language: an "en"-only section's index page must not be
-  // dropped just because some unrelated "zh" page happens to share a slug
-  // prefix.
-  const byLang = new Map<string, string[][]>();
-  for (const p of params) {
-    const lang = p.lang ?? "";
-    const list = byLang.get(lang) ?? [];
-    list.push(p.slug ?? []);
-    byLang.set(lang, list);
-  }
-  const isPrefixOfAnother = (lang: string, slug: string[]) =>
-    (byLang.get(lang) ?? []).some(
-      (other) =>
-        other.length > slug.length && slug.every((segment, index) => other[index] === segment),
-    );
-  return params.filter((p) => !isPrefixOfAnother(p.lang ?? "", p.slug ?? []));
-}
-
 export function generateStaticParams() {
-  return withoutIndexCollisions(source.generateParams());
+  return source
+    .getLanguages()
+    .flatMap(({ pages }) => pages)
+    .map((page) => ({
+      slug: page.path.replace(/\\/g, "/").split("/"),
+    }));
 }

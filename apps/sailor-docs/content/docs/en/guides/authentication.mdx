@@ -80,7 +80,7 @@ Keep `BETTER_AUTH_SECRET` identical across RP apps.
 ### Device authorization (CLI login)
 
 The auth center also mounts Better Auth's `deviceAuthorization` + `bearer` plugins, used by
-`nebutra login` (see [nebutra CLI](/docs/cli/nebutra-cli)) — a separate, opt-in surface from the
+`nebutra login` (see [nebutra CLI](/cli/nebutra-cli)) — a separate, opt-in surface from the
 cookie-based session flow above, gated behind `AuthConfig.options.deviceAuthorization` so it exists
 only on `apps/auth`, not on every app that constructs a Better Auth instance.
 

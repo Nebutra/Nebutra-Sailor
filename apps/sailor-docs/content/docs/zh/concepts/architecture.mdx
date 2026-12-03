@@ -5,25 +5,22 @@ description: Nebutra-Sailor 项目的构建方式——monorepo 结构、请求�
 
 ## 概览
 
-脚手架出来的项目是一个 **Turborepo monorepo**：Next.js 16 应用、Hono API 网关，以及共享的
-`@nebutra/*` 包（设计系统、权限、计费、认证……）。根据
+脚手架出来的项目是一个 **Turborepo monorepo**：基于 **Vite + React + TanStack Router** 的产品应用（`apps/web/src/vite-app`）、Next.js 16 营销与登录中心应用、Hono API 网关（`backends/gateway`），以及共享的 `@nebutra/*` 包（设计系统、权限、计费、认证……）。根据
 [ADR 2026-09-24 Sailor 收敛](https://github.com/nebutra/nebutra-sailor/blob/main/docs/architecture/2026-09-24-sailor-convergence.md)，
-`backends/gateway` 是**唯一**应该放业务端点的地方——`apps/web` 的路由处理器被限制在 Next 本身
-需要的范围内（认证回调、OG 路由、框架钩子）。
+`backends/gateway` 是**唯一**应该放业务端点的地方。
 
 ```
 浏览器
    │
    ▼
-apps/web（Next.js 16）
-   ├─ 页面 / Server Components
-   └─ app/api/[[...route]]  ──▶  backends/gateway（Hono），进程内挂载
-                                   （GATEWAY_MODE=embedded，默认）
+apps/web（Vite + React + TanStack Router，src/vite-app/）
+   ├─ TanStack Router 路由 + TanStack Query
+   └─ /api/* 代理 ──▶ backends/gateway（Hono + OpenAPI）
                                         │
                            ┌────────────┼────────────┐
                            ▼            ▼             ▼
                       PostgreSQL      Redis        AI 服务商
-                     （Prisma，RLS）  （缓存/队列）   （网关）
+                   （Prisma 7，RLS） （缓存/队列）   （网关）
 ```
 
 模板不选部署平台——`create-sailor` 实际生成了什么（`Dockerfile.web`、`docker-compose.yml`）以及
@@ -33,10 +30,10 @@ apps/web（Next.js 16）
 
 | 应用 | 框架 | 角色 |
 |-----|------|------|
-| `web` | Next.js 16 | 已认证的产品应用；默认托管网关 |
+| `web` | Vite + React + TanStack Router | 已认证的产品应用（`apps/web/src/vite-app`） |
 | `landing` | Next.js 16 | 公开营销站 |
 | `auth` | Next.js 16 | Better Auth 登录中心 |
-| `mail-preview` | — | 事务性邮件模板的本地预览服务 |
+| `mail-preview` | Next.js 16 | 事务性邮件模板的本地预览服务 |
 | `backends/gateway` | Hono | 唯一的业务 API |
 
 Nebutra 自己的实例还额外跑着 `studio`（Sanity CMS）和 `storybook`——默认脚手架不包含这两个。
@@ -45,12 +42,13 @@ Nebutra 自己的实例还额外跑着 `studio`（Sanity CMS）和 `storybook`�
 
 | Package | 描述 |
 |---------|------|
-| `@nebutra/ui` | 组件库——Radix + Nebutra primitives |
-| `@nebutra/tokens` | 运行时 CSS 设计 token |
+| `@nebutra/ui` | 组件库——基于 Base UI（`@base-ui/react`）+ Radix 兼容层 + Motion（`framer-motion`）+ `@nebutra/tokens` 的原语、布局与业务模式 |
+| `@nebutra/tokens` | 运行时 CSS 设计 token（从 DTCG JSON 编译生成的 `styles.css`） |
+| `@nebutra/theme` | 9 套内置 Brand Package（`factory`、`cosmos`、`gsap`、`linear`、`notion`、`raycast`、`stripe`、`vanta`、`vercel`） |
 | `@nebutra/auth` | Better Auth 服务端实例 + 服务间 JWT（`signServiceToken` / `verifyServiceToken`） |
 | `@nebutra/permissions` | RBAC/ABAC——CASL，进程内 |
-| `@nebutra/db` | Prisma 客户端（`getSystemDb`、`getTenantDb`） |
-| `@nebutra/tenant` | 租户上下文（`getCurrentTenant`）+ RLS 助手（`withRls`） |
+| `@nebutra/db` | Prisma 7 客户端（`getTenantDb`、`getSystemDb`）+ 交互式 RLS 事务（`@nebutra/db/rls`） |
+| `@nebutra/tenant` | 租户上下文（`getCurrentTenant`）+ 租户会话隔离核心（`@nebutra/tenant/isolation`） |
 | `@nebutra/billing` | 结账、权益、用量计量 |
 | `@nebutra/queue` | QStash，开发环境内存降级 |
 | `@nebutra/metering` | 用量计量 → ClickHouse |

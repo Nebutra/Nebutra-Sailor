@@ -66,6 +66,14 @@ describe("fallbackPageFor", () => {
     });
   });
 
+  it("prefers the default language index.mdx at the zh root when en has a Docs Home", () => {
+    const withHome = fakeSource(["en:", "en:getting-started/installation"]);
+    expect(fallbackPageFor(withHome, [], "zh")).toEqual({
+      slugs: [],
+      language: "en",
+    });
+  });
+
   it("404s the docs root rather than looping when no language has the entry page", () => {
     expect(fallbackPageFor(fakeSource([]), [], "zh")).toBeUndefined();
   });

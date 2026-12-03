@@ -14,9 +14,13 @@ export const source = loader({
 });
 
 export function getPageImage(page: InferPageType<typeof source>) {
-  const segments = [...(page.slugs || []), "image.webp"];
+  const lang = page.locale ?? i18n.defaultLanguage;
+  const segments = [lang, ...(page.slugs || []), "image.webp"];
   return {
     segments,
+    // Resolved against `metadataBase` (`https://nebutra.com/docs`) by Next.js
+    // metadata serialization — do not prepend `BASE_PATH` here or it doubles
+    // into `/docs/docs/og/docs/...`.
     url: `/og/docs/${segments.join("/")}`,
   };
 }

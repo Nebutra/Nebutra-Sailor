@@ -79,8 +79,8 @@ setTheme("dark"); // "light" | "dark" | "system"
 |------|---------------|
 | New Brand Package | `packages/design/tokens/brands/<id>/brand.json` + an entry in `packages/design/theme/src/languages.meta.json`, then `node packages/design/theme/scripts/sync-languages.mjs` (writes the generated `languages.json` — do not hand-edit it) |
 | New UI primitive | `packages/design/ui/src/components/` + Storybook story |
-| New dashboard section | `apps/web/src/app/(dashboard)/[section]/page.tsx` |
-| Modify onboarding steps | `apps/web/src/app/(onboarding)/` |
+| New product route / section | `apps/web/src/vite-app/routes/<section>.tsx` + register in `product-routes.ts` & `app-shell.tsx` |
+| Modify welcome / onboarding | `apps/web/src/vite-app/routes/welcome.tsx` & `apps/web/src/components/onboarding/` |
 | A look no preset can express | `packages/design/tokens/project/brand.json` (overrides the preset), then `pnpm --filter @nebutra/tokens build` |
 
 ## Token architecture at a glance

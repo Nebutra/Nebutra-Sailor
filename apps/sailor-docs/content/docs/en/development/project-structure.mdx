@@ -53,7 +53,7 @@ backends/
 └── rust/                Rust — sandbox runtime
 ```
 
-**New backend work goes in `backends/gateway`** unless the [TS-by-Default ADR](/docs/architecture/backend-language-policy) exception applies.
+**New backend work goes in `backends/gateway`** unless the [TS-by-Default ADR](/architecture/backend-language-policy) exception applies.
 
 Each Python module has exactly one of three lifecycle tiers — `active` (has real callers, builds in CI), `stub` (interface preserved, `src/` empty), or `incubator` (excluded from workspaces and CI).
 
@@ -90,7 +90,7 @@ Three icon libraries are allowed; each has a single, well-defined slot:
 | 2 — marketing | `@phosphor-icons/react/light` | **Only** inside `apps/landing/**` for thin/duotone AI-brand emphasis |
 | 3 — deprecated | `lucide-react` | **Zero new imports allowed** — existing references will be migrated |
 
-See [Linting rules](/docs/customization/linting-rules) for details.
+See [Linting rules](/customization/linting-rules) for details.
 
 ## `infra/`, `workflows/`, `e2e/`, `tests/`
 
@@ -133,7 +133,7 @@ tests/
 
 | You want to... | Where to put it |
 |---------------|----------------|
-| Add a new dashboard page | `apps/web/src/app/(dashboard)/` |
+| Add a new product route | `apps/web/src/vite-app/routes/` (register in `product-routes.ts` and `app-shell.tsx`) |
 | Add a new marketing page | `apps/landing/src/app/[lang]/` |
 | Add a new API route | `backends/gateway/src/routes/` |
 | Add a new Python service | `backends/python/<name>/` (must cite ADR justification) |
@@ -172,16 +172,16 @@ pnpm turbo run typecheck --filter=apps/web
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Backend Language Policy" icon="server" href="/docs/architecture/backend-language-policy">
+  <Card title="Backend Language Policy" icon="server" href="/architecture/backend-language-policy">
     TS-by-Default ADR — when (and only when) Python is acceptable.
   </Card>
-  <Card title="Linting Rules" icon="shield" href="/docs/customization/linting-rules">
+  <Card title="Linting Rules" icon="shield" href="/customization/linting-rules">
     Lint-enforced governance: form controls, focus rings, icon tiers.
   </Card>
-  <Card title="Local Development" icon="laptop" href="/docs/development/local-dev">
+  <Card title="Local Development" icon="laptop" href="/development/local-dev">
     Step-by-step environment setup guide.
   </Card>
-  <Card title="Development Overview" icon="map" href="/docs/development/overview">
+  <Card title="Development Overview" icon="map" href="/development/overview">
     Prerequisites and quick start.
   </Card>
 </CardGroup>

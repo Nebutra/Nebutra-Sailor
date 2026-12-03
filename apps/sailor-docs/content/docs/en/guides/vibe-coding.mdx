@@ -18,6 +18,10 @@ This guide covers:
 
 ---
 
+<Tip>
+  Using Claude Code, Cursor, Codex, or another agent that supports Agent Skills? Install the official Sailor Agent Skill first (`npx skills add Nebutra/Nebutra-Sailor`) — see [Sailor Agent Skill](/cli/agent-skill).
+</Tip>
+
 ## 1. Clone & Configure
 
 ```bash
@@ -104,7 +108,7 @@ Refactor the billing page to use @nebutra/ui components
 
 **Cursor-specific patterns:**
 - Use `@codebase` to search the entire monorepo before generating
-- Use `@file` to pin specific context (e.g., `@apps/web/src/app/(dashboard)/settings/page.tsx`)
+- Use `@file` to pin specific context (e.g., `@apps/web/src/vite-app/routes/settings.tsx`)
 - Enable **Auto-run** for terminal commands in safe dev environments
 
 ---

@@ -5,7 +5,6 @@ import logoColorMark from "@nebutra/brand/assets/logo/logo-app.svg";
 import { brand } from "@nebutra/brand/metadata";
 import { FontFaces, fontClassName } from "@nebutra/tokens/fonts";
 import type * as PageTree from "fumadocs-core/page-tree";
-import { Banner } from "fumadocs-ui/components/banner";
 import { I18nProvider } from "fumadocs-ui/contexts/i18n";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { RootProvider } from "fumadocs-ui/provider/next";
@@ -16,6 +15,8 @@ import type { ReactNode } from "react";
 import { AskAiWidget } from "@/components/ask-ai-widget";
 import { CjkSearchDialog } from "@/components/cjk-search-dialog";
 import { htmlLangForLanguage, i18n } from "@/lib/i18n";
+import { source } from "@/lib/source";
+import "../globals.css";
 
 /**
  * Home link for a language: the zone root when the locale is hidden from URLs,
@@ -24,9 +25,6 @@ import { htmlLangForLanguage, i18n } from "@/lib/i18n";
 function zoneRootPath(lang: string): string {
   return i18n.hideLocale === "default-locale" && lang === i18n.defaultLanguage ? "/" : `/${lang}`;
 }
-
-import { source } from "@/lib/source";
-import "../globals.css";
 
 const logoColorMarkSrc =
   typeof logoColorMark === "string" ? logoColorMark : (logoColorMark as { src: string }).src;
@@ -44,37 +42,6 @@ export const metadata: Metadata = {
     "Product documentation for Nebutra Sailor. Skip to production: the open-source (Apache-2.0) production layer for agent-built software.",
 };
 
-// ----------------------------------------------------------------------
-// HYBRID ARCHITECTURE EXAMPLE:
-// Using Low-Level API to dynamically filter/extend the static Page Tree
-// ----------------------------------------------------------------------
-function filterSidebarTree(
-  tree: PageTree.Root,
-  userRole: "guest" | "admin" | "pro" = "guest",
-): PageTree.Root {
-  // 1. Shallow clone the children to avoid mutating the global static tree
-  const modifiedTree = { ...tree, children: [...tree.children] };
-
-  // 2. Example: Dynamically inject an external Support/Community link for SaaS
-  const supportLink: PageTree.Item = {
-    type: "page",
-    name: "Help Center (External) ↗",
-    url: "https://support.nebutra.com",
-    external: true,
-  };
-  modifiedTree.children.push(supportLink);
-
-  // 3. Example: Filter out Admin/Pro folders if user doesn't have the role
-  // In a real app, `userRole` would come from `await currentUser()` etc.
-  if (userRole !== "admin") {
-    modifiedTree.children = modifiedTree.children.filter(
-      (node) => !(node.type === "folder" && node.name === "Admin Guides"),
-    );
-  }
-
-  return modifiedTree;
-}
-
 export default async function RootLayout({
   children,
   params,
@@ -84,18 +51,13 @@ export default async function RootLayout({
 }) {
   const { lang } = await params;
 
-  // Simulated dynamic user role fetching in a SaaS environment
-  // const session = await getSession();
-  const userRole = "pro"; // Hardcoded for demo
+  const pageTree = source.pageTree[lang as keyof typeof source.pageTree] as
+    | PageTree.Root
+    | undefined;
 
-  // Apply our custom Low-Level tree modification
-  const originalTree = source.pageTree[lang as keyof typeof source.pageTree] as PageTree.Root;
-
-  if (!originalTree) {
+  if (!pageTree) {
     notFound();
   }
-
-  const dynamicTree = filterSidebarTree(originalTree, userRole);
 
   return (
     <html lang={htmlLangForLanguage(lang)} className={`${fontClassName}`} suppressHydrationWarning>
@@ -133,7 +95,7 @@ export default async function RootLayout({
             ]}
           >
             <DocsLayout
-              tree={dynamicTree}
+              tree={pageTree}
               nav={{
                 title: (
                   <div className="flex items-center gap-2">
@@ -179,35 +141,6 @@ export default async function RootLayout({
                 url: zoneRootPath(lang),
                 transparentMode: "top",
               }}
-              sidebar={{
-                tabs: {
-                  transform: (option) => {
-                    // Apply localized titles to automatically generated tabs.
-                    // URLs lost their /docs prefix (clean-subdomain pattern), so
-                    // the Overview tab now matches `/<lang>` exactly.
-                    if (option.url.includes("/foundations")) {
-                      return { ...option, title: lang === "zh" ? "设计基础" : "Foundations" };
-                    }
-                    if (option.url.includes("/components")) {
-                      return { ...option, title: lang === "zh" ? "组件" : "Components" };
-                    }
-                    if (option.url === `/${lang}` || option.url === `/${lang}/`) {
-                      return { ...option, title: lang === "zh" ? "概览" : "Overview" };
-                    }
-                    return option;
-                  },
-                },
-                banner: (
-                  // changeLayout=false: Banner default injects --fd-banner-height
-                  // for a full-page top bar; we only want the rainbow notice in
-                  // the sidebar, otherwise the whole docs shell gets a blank gap.
-                  <Banner variant="rainbow" changeLayout={false}>
-                    {lang === "zh"
-                      ? "欢迎使用 Nebutra Sailor Docs 🎉"
-                      : "Welcome to Nebutra Sailor Docs 🎉"}
-                  </Banner>
-                ),
-              }}
               i18n={true}
               githubUrl="https://github.com/Nebutra/Nebutra-Sailor"
             >
@@ -215,7 +148,7 @@ export default async function RootLayout({
             </DocsLayout>
           </I18nProvider>
         </RootProvider>
-        <AskAiWidget />
+        <AskAiWidget lang={lang} />
       </body>
     </html>
   );

@@ -1,0 +1,57 @@
+---
+title: Nebutra Sailor 文档
+description: 面向 Agent 构建软件的开源（Apache-2.0）生产层——一条命令集成认证、多租户、全球 + 中国支付、9 套设计语言与 AI 网关。
+---
+
+用一套收敛后的 SaaS 技术栈直接迈向生产。零密钥本地启动预览，通过 `nebutra status` 检查各项能力状态，准备好后随时填入密钥切到真实服务商。
+
+```bash
+npx create-sailor@latest my-app
+cd my-app && pnpm dev
+```
+
+如果你使用 Claude Code、Cursor、Codex 或其他编程 Agent，建议先安装官方 Sailor Agent Skill，让 Agent 自动遵守脚手架、行级安全、Hono 网关和设计系统约束：
+
+```bash
+npx skills add Nebutra/Nebutra-Sailor
+```
+
+## 快速起步
+
+<CardGroup cols={2}>
+  <Card title="安装与零密钥预览" icon="rocket" href="/zh/getting-started/installation">
+    一条命令生成完整 monorepo，无需配置外部数据库或密钥，直接基于 PGlite 本地运行。
+  </Card>
+  <Card title="Sailor Studio 与设计系统" icon="palette" href="/zh/customization/theming">
+    在 9 套内置设计语言（Brand Packages）间一键切换，或通过 Studio 预设码同步外观。
+  </Card>
+  <Card title="CLI 与 Agent Skill" icon="terminal" href="/zh/cli/agent-skill">
+    结合 `create-sailor`、`nebutra status` 与官方 Agent Skill，搭建 Agent 原生开发流。
+  </Card>
+  <Card title="核心架构" icon="layers" href="/zh/concepts/architecture">
+    了解 Vite + TanStack Router 产品应用、Hono API 网关、`@nebutra/ui` 与包边界。
+  </Card>
+</CardGroup>
+
+## 生产级核心能力
+
+<CardGroup cols={3}>
+  <Card title="认证与多租户" icon="shield-check" href="/zh/guides/authentication">
+    Better Auth 会话、组织管理、CASL RBAC 权限范围与租户上下文传递。
+  </Card>
+  <Card title="数据库与生成式 RLS" icon="database" href="/zh/database/rls">
+    Prisma 7 + PostgreSQL，`getTenantDb(tenantId)` 与 `/// @rls` 自动生成行级安全策略。
+  </Card>
+  <Card title="计费与支付" icon="credit-card" href="/zh/payments/overview">
+    面向全球的 Creem（记录商户模式）加上面向中国大陆的微信支付与支付宝。
+  </Card>
+  <Card title="AI 与智能体" icon="sparkles" href="/zh/ai/overview">
+    按租户隔离与限流的 `/api/v1/ai` 网关、流式响应以及 pgvector 嵌入向量。
+  </Card>
+  <Card title="部署与运维" icon="server" href="/zh/deployment/overview">
+    支持 Docker、Vercel 与 Cloudflare 部署，并通过 `pnpm db:deploy` 强制防漂移校验。
+  </Card>
+  <Card title="网关 API 与包参考" icon="code" href="/zh/api-reference/overview">
+    查阅 Hono OpenAPI 端点与可直接导入的 `@nebutra/*` TypeScript 包。
+  </Card>
+</CardGroup>
