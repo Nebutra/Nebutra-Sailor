@@ -4742,6 +4742,175 @@
       "resetAria": "恢复默认外观",
       "openStudio": "进入定制"
     },
+    "appDemo": {
+      "pageTitle": "工作空间控制台",
+      "pageDescription": "体验多租户工作空间、用量分析、成员权限、双轨计费与安全审计台。",
+      "demoBadge": "交互演示",
+      "sampleDataBadge": "示例数据",
+      "backToSite": "返回官网",
+      "switchWorkspace": "切换工作空间",
+      "workspacesLabel": "演示工作空间",
+      "wsCore": "核心团队",
+      "wsEnterprise": "企业集群",
+      "planPro": "专业版",
+      "planBusiness": "企业版",
+      "navAria": "工作空间导航",
+      "themeHintTitle": "实时设计语言预览",
+      "themeHintBody": "点击底部切换栏，即可用 9 套设计语言实时查看整套工作台界面。",
+      "tabs": {
+        "overview": "概览",
+        "analytics": "用量分析",
+        "team": "成员与权限",
+        "billing": "订阅与账单",
+        "security": "密钥与审计"
+      },
+      "overview": {
+        "title": "工作空间概览",
+        "subtitle": "覆盖认证、计费与接口调用的多租户实时动态",
+        "stats": {
+          "members": "活跃席位",
+          "requests": "近 30 天请求",
+          "latency": "P95 延迟",
+          "mrr": "月经常性收入",
+          "deltaSeats": "本周 +4",
+          "deltaRequests": "环比 +18.4%",
+          "deltaLatency": "99.98% 可用率",
+          "deltaMrr": "净留存 114%"
+        },
+        "chartTitle": "近 14 天请求趋势",
+        "chartSubtitle": "按租户隔离的多区域网关吞吐量",
+        "chartStart": "14 天前",
+        "chartEnd": "今天",
+        "feedTitle": "最近动态",
+        "filters": {
+          "all": "全部",
+          "auth": "认证",
+          "billing": "计费",
+          "api": "接口"
+        },
+        "events": {
+          "deploy": {
+            "title": "生产版本 2.4 发布校验通过",
+            "meta": "美东与亚太节点零停机滚动完成",
+            "status": "健康",
+            "time": "2 分钟前"
+          },
+          "sso": {
+            "title": "通行密钥与两步验证策略已生效",
+            "meta": "已自动覆盖当前工作空间全部成员",
+            "status": "已校验",
+            "time": "16 分钟前"
+          },
+          "invoice": {
+            "title": "本月订阅账单已完成自动结算",
+            "meta": "发票回执已通过计费管道自动发送",
+            "status": "已支付",
+            "time": "1 小时前"
+          },
+          "webhook": {
+            "title": "签名 Webhook 批次投递确认",
+            "meta": "184 条事件中位延迟 78 毫秒完成送达",
+            "status": "已送达",
+            "time": "2 小时前"
+          },
+          "key": {
+            "title": "受限服务端接口密钥已完成轮换",
+            "meta": "旧密钥已即时吊销，无失败请求",
+            "status": "已轮换",
+            "time": "5 小时前"
+          }
+        }
+      },
+      "analytics": {
+        "title": "用量与分析",
+        "subtitle": "按租户隔离的事件计量、活跃留存与网关健康状态",
+        "totalEvents": "事件总量",
+        "activeUsers": "活跃用户",
+        "conversions": "付费转化",
+        "projectedRevenue": "30 天收入",
+        "regionsTitle": "区域流量分布",
+        "regionsSubtitle": "过去 30 天边缘节点路由请求占比",
+        "regionUs": "北美东部",
+        "regionEu": "欧洲中部",
+        "regionAp": "亚太东部",
+        "endpointsTitle": "高频接口表现",
+        "colEndpoint": "接口路径",
+        "colCalls": "调用量",
+        "colLatency": "P95 耗时",
+        "colSuccess": "成功率"
+      },
+      "team": {
+        "title": "成员与权限",
+        "subtitle": "工作空间隔离的角色控制、通行密钥与两步验证状态",
+        "inviteButton": "模拟邀请成员",
+        "invitedButton": "已加入邀请队列",
+        "filterAll": "全部",
+        "filterAdmins": "管理员",
+        "filterMfa": "已开两步验证",
+        "mfaOn": "已开两步验证",
+        "pendingInvite": "待接受邀请",
+        "roles": {
+          "owner": "所有者",
+          "admin": "管理员",
+          "developer": "开发者",
+          "viewer": "只读成员"
+        },
+        "members": {
+          "aria": "陈雅宁",
+          "marcus": "林致远",
+          "sora": "高桥空",
+          "elena": "周明澈",
+          "david": "朴知行"
+        }
+      },
+      "billing": {
+        "title": "订阅与账单",
+        "subtitle": "按席位透明计费，原生支持全球银行卡与中国本地支付",
+        "monthly": "按月计费",
+        "yearly": "按年计费（省 17%）",
+        "activeBadge": "生效中",
+        "renewalMonthly": "按月自动续费 · 随时两步取消",
+        "renewalYearly": "按年计费 · 立赠两个月",
+        "seatsLabel": "工作空间已用席位",
+        "primaryRail": "默认银行卡",
+        "localRail": "微信支付与支付宝",
+        "localRailDesc": "中国大陆结账自动启用本地支付通道",
+        "defaultBadge": "默认",
+        "readyBadge": "已就绪",
+        "invoicesTitle": "近期账单记录",
+        "paidBadge": "已支付"
+      },
+      "security": {
+        "title": "接口密钥与审计日志",
+        "subtitle": "细粒度作用域凭证与不可篡改的敏感操作安全记录",
+        "keysTitle": "有效接口密钥",
+        "copyLabel": "复制",
+        "copiedLabel": "已复制",
+        "auditTitle": "安全审计日志",
+        "auditRows": {
+          "passkey": {
+            "action": "已注册通行密钥",
+            "target": "MacBook Pro · 触控 ID",
+            "time": "14 分钟前"
+          },
+          "role": {
+            "action": "成员角色升级为管理员",
+            "target": "林致远",
+            "time": "2 小时前"
+          },
+          "webhook": {
+            "action": "Webhook 签名密钥校验通过",
+            "target": "账单支付回调通道",
+            "time": "6 小时前"
+          },
+          "export": {
+            "action": "已导出工作空间审计包",
+            "target": "JSONL · 412 条记录",
+            "time": "1 天前"
+          }
+        }
+      }
+    },
     "features": {
       "eyebrow": "功能",
       "title": "团队第一天就需要的，都已就绪",

@@ -1094,10 +1094,6 @@
         "count": 2
       },
       {
-        "file": "apps/web/src/app/(public)/page.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/web/src/components/cofounder-match/room-view.tsx",
         "count": 2
       },
@@ -1263,10 +1259,6 @@
       },
       {
         "file": "apps/web/src/app/(app)/admin/page.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/app/demo/embed/page.tsx",
         "count": 1
       },
       {
@@ -2000,10 +1992,6 @@
       {
         "file": "apps/landing/src/nebutra/data/roadmap.ts",
         "count": 8
-      },
-      {
-        "file": "apps/web/src/app/(public)/page.tsx",
-        "count": 2
       }
     ]
   },
@@ -2902,7 +2890,6 @@
       "apps/web/src/app/(app)/settings/shortcuts/page.tsx": 5,
       "apps/web/src/app/(app)/tenants/page.tsx": 5,
       "apps/web/src/app/(app)/usage/page.tsx": 6,
-      "apps/web/src/app/(public)/page.tsx": 4,
       "apps/web/src/app/select-org/select-org-client.tsx": 1,
       "apps/web/src/components/billing/billing-self-service.tsx": 3,
       "apps/web/src/components/billing/order-history.tsx": 1,
@@ -3002,10 +2989,6 @@
         "count": 1
       },
       {
-        "file": "apps/web/src/app/(public)/page.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/web/src/app/checkout/checkout-panel.tsx",
         "count": 4
       },
@@ -3020,10 +3003,6 @@
       {
         "file": "apps/web/src/app/demo/cinema/page.tsx",
         "count": 5
-      },
-      {
-        "file": "apps/web/src/app/demo/embed/page.tsx",
-        "count": 2
       },
       {
         "file": "apps/web/src/app/demo/layer0/page.tsx",
