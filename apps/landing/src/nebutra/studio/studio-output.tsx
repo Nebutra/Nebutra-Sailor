@@ -11,6 +11,7 @@ import {
   CopyButton,
 } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
+import { useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
 import { contrastLevel, contrastRatio } from "./contrast";
 import { channelsToCss, type TokenRow } from "./theme-token-data";
@@ -50,7 +51,8 @@ const copyProps = {
   size: "tiny",
   showToast: false,
   timeout: 1200,
-  className: "h-7 shrink-0 border-border/70 bg-card/70 px-2 text-2xs",
+  className:
+    "h-7 shrink-0 whitespace-nowrap rounded-[max(2px,calc(var(--radius-md)-4px))] border-border/70 bg-card/70 px-2 text-2xs",
 } as const;
 
 function Block({
@@ -66,7 +68,7 @@ function Block({
 }) {
   return (
     <section className="grid min-w-0 gap-2">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex min-w-0 items-center justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-foreground text-xs">{title}</h3>
           {hint ? <p className="text-2xs text-muted-foreground">{hint}</p> : null}
@@ -78,28 +80,42 @@ function Block({
   );
 }
 
-function Command({ command }: { command: string }) {
+function Command({ command, copyLabel }: { command: string; copyLabel: string }) {
   return (
     <div className="flex min-w-0 items-center gap-2 rounded-[var(--radius-md)] border border-border bg-background py-1.5 pr-1.5 pl-3">
       <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-2xs text-foreground">
         {command}
       </code>
-      <CopyButton {...copyProps} value={command} label="Copy" />
+      <CopyButton {...copyProps} value={command} label={copyLabel} />
     </div>
   );
 }
 
-function ContrastRow({ label, fg, bg }: { label: string; fg?: string; bg?: string }) {
+function ContrastRow({
+  label,
+  fg,
+  bg,
+  failLabel,
+}: {
+  label: string;
+  fg?: string;
+  bg?: string;
+  failLabel: string;
+}) {
   const ratio = fg && bg ? contrastRatio(fg, bg) : null;
   if (ratio === null) return null;
   const level = contrastLevel(ratio);
   return (
-    <div className="flex items-center justify-between gap-3 text-xs">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="flex items-center gap-2">
+    <div className="flex min-w-0 items-center justify-between gap-3 text-xs">
+      <span className="min-w-0 truncate text-muted-foreground">{label}</span>
+      <span className="flex shrink-0 items-center gap-2">
         <span className="font-mono text-foreground tabular-nums">{ratio.toFixed(2)}:1</span>
-        <Badge variant={level === "Fail" ? "red-subtle" : "green-subtle"} size="sm">
-          {level}
+        <Badge
+          variant={level === "Fail" ? "red-subtle" : "green-subtle"}
+          size="sm"
+          className="shrink-0 whitespace-nowrap"
+        >
+          {level === "Fail" ? failLabel : level}
         </Badge>
       </span>
     </div>
@@ -119,49 +135,51 @@ export function StudioOutput({
   /** The template site, wearing this look. */
   siteUrl: string;
 }) {
+  const t = useTranslations("sailorStudio");
   const argument = presetArgument(preset);
   const value = (name: string) => rows.find((row) => row.name === name)?.value;
   const [tokensOpen, setTokensOpen] = useState(false);
+  const copyLabel = t("output.copy");
 
   return (
     <div className="grid min-w-0 gap-5">
       <Block
-        title="Your preset"
-        hint="The whole look, as one code"
-        action={<CopyButton {...copyProps} value={argument} label="Copy" />}
+        title={t("output.yourPreset")}
+        hint={t("output.yourPresetHint")}
+        action={<CopyButton {...copyProps} value={argument} label={copyLabel} />}
       >
-        <div className="truncate rounded-[var(--radius-md)] border border-border bg-background px-3 py-2 font-mono text-foreground text-lg tracking-wide">
+        <div className="truncate rounded-[var(--radius-md)] border border-border bg-background px-3 py-2 font-mono text-foreground text-lg tabular-nums tracking-wide">
           {argument}
         </div>
       </Block>
 
       <Block
-        title="Hand to your agent"
-        hint="Paste into Claude Code, Codex or Cursor — it applies this look and can propose the next"
-        action={<CopyButton {...copyProps} value={agentPrompt(preset)} label="Copy" />}
+        title={t("output.handToAgent")}
+        hint={t("output.handToAgentHint")}
+        action={<CopyButton {...copyProps} value={agentPrompt(preset)} label={copyLabel} />}
       >
         <pre className="whitespace-pre-wrap rounded-[var(--radius-md)] border border-border bg-background px-3 py-2 font-mono text-2xs text-muted-foreground leading-relaxed">
           {agentPrompt(preset)}
         </pre>
       </Block>
 
-      <Block title="Existing project" hint="Run it at the project root">
-        <Command command={applyCommand(preset)} />
+      <Block title={t("output.existingProject")} hint={t("output.existingProjectHint")}>
+        <Command command={applyCommand(preset)} copyLabel={copyLabel} />
       </Block>
 
-      <Block title="New project">
-        <Command command={createCommand(preset)} />
+      <Block title={t("output.newProject")}>
+        <Command command={createCommand(preset)} copyLabel={copyLabel} />
       </Block>
 
       <Block
-        title="Share"
-        hint="Opens Studio on this look"
+        title={t("output.share")}
+        hint={t("output.shareHint")}
         action={
           <CopyButton
             {...copyProps}
             value={shareUrl}
-            label="Copy link"
-            copiedLabel="Link copied"
+            label={t("output.copyLink")}
+            copiedLabel={t("output.linkCopied")}
             iconType="link"
           />
         }
@@ -175,28 +193,31 @@ export function StudioOutput({
         rel="noopener"
         variant="secondary"
         size="sm"
-        className="w-full"
+        className="w-full whitespace-nowrap"
         suffix={<ArrowUpRight className="size-3.5" />}
       >
-        See it as a site
+        {t("output.seeSite")}
       </ButtonLink>
 
-      <Block title="Contrast" hint="WCAG ratio for the three pairs that carry text">
+      <Block title={t("output.contrast")} hint={t("output.contrastHint")}>
         <div className="grid gap-1.5">
           <ContrastRow
-            label="Text on canvas"
+            label={t("output.textOnCanvas")}
             fg={value("--foreground")}
             bg={value("--background")}
+            failLabel={t("output.contrastFail")}
           />
           <ContrastRow
-            label="Muted text"
+            label={t("output.mutedText")}
             fg={value("--muted-foreground")}
             bg={value("--background")}
+            failLabel={t("output.contrastFail")}
           />
           <ContrastRow
-            label="Button label"
+            label={t("output.buttonLabel")}
             fg={value("--primary-foreground")}
             bg={value("--primary")}
+            failLabel={t("output.contrastFail")}
           />
         </div>
       </Block>
@@ -206,10 +227,13 @@ export function StudioOutput({
         onOpenChange={setTokensOpen}
         className="border-border/70 border-t pt-3"
       >
-        <CollapsibleTrigger className="flex h-8 w-full items-center justify-between rounded-[var(--radius-md)] text-left font-medium text-muted-foreground text-xs hover:text-foreground">
-          <span>Tokens — the values the preview resolves</span>
+        <CollapsibleTrigger className="flex h-8 w-full min-w-0 items-center justify-between gap-2 rounded-[var(--radius-md)] text-left font-medium text-muted-foreground text-xs transition-colors hover:text-foreground">
+          <span className="min-w-0 truncate">{t("output.tokensTrigger")}</span>
           <ChevronDown
-            className={cn("size-4 transition-transform duration-flow", tokensOpen && "rotate-180")}
+            className={cn(
+              "size-4 shrink-0 transition-transform duration-flow",
+              tokensOpen && "rotate-180",
+            )}
           />
         </CollapsibleTrigger>
         <CollapsibleContent>
@@ -225,7 +249,7 @@ export function StudioOutput({
                 />
                 <div className="flex min-w-0 justify-between gap-2">
                   <span className="truncate font-mono text-foreground">{row.name}</span>
-                  <span className="truncate font-mono text-2xs text-muted-foreground">
+                  <span className="truncate font-mono text-2xs text-muted-foreground tabular-nums">
                     {row.value}
                   </span>
                 </div>

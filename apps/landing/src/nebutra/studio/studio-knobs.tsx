@@ -26,9 +26,13 @@ import {
   SelectValue,
   ToggleGroup,
   ToggleGroupItem,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
 } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
-import { type ReactNode, useState } from "react";
+import { useTranslations } from "next-intl";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 /**
  * The knobs a preset turns — one control per knob, each offering exactly the
@@ -41,7 +45,7 @@ import { type ReactNode, useState } from "react";
 
 type Knob = Exclude<keyof Preset, "base">;
 
-/** A handful of starting points; any colour can be picked or typed. */
+/** A handful of starting points; any color can be picked or typed. */
 const SWATCHES = [
   "#2e65ee",
   "#7c3aed",
@@ -53,7 +57,24 @@ const SWATCHES = [
   "#18191c",
 ];
 
-const HEX_RE = /^#[0-9a-f]{6}$/i;
+const HEX_3_RE = /^#?([0-9a-f]{3})$/i;
+const HEX_6_RE = /^#?([0-9a-f]{6})$/i;
+
+/**
+ * Normalize a 3- or 6-digit hex color input (with or without leading `#`)
+ * to canonical lowercase `#rrggbb`. Returns `null` for partial/invalid input.
+ */
+export function normalizeHexInput(raw: string): string | null {
+  const trimmed = raw.trim();
+  const six = HEX_6_RE.exec(trimmed);
+  if (six?.[1]) return `#${six[1].toLowerCase()}`;
+  const three = HEX_3_RE.exec(trimmed);
+  if (three?.[1]) {
+    const [r, g, b] = three[1].toLowerCase();
+    return `#${r}${r}${g}${g}${b}${b}`;
+  }
+  return null;
+}
 
 /** Knobs that sit under "More". */
 const SECONDARY_KNOBS: readonly Knob[] = [
@@ -65,29 +86,51 @@ const SECONDARY_KNOBS: readonly Knob[] = [
   "tintLogo",
 ];
 
-const LABELS: Record<string, string> = {
-  base: "Default",
-  none: "None",
-  sm: "S",
-  md: "M",
-  lg: "L",
-  full: "Full",
-  cool: "Cool",
-  neutral: "Neutral",
-  warm: "Warm",
-  compact: "Compact",
-  comfortable: "Comfortable",
-  spacious: "Spacious",
-  light: "Light",
-  dark: "Dark",
-  off: "Off",
-  on: "On",
-};
-
-/** Off unless asked: a language's brand colour belongs to its own mark, not yours. */
+/** Off unless asked: a language's brand color belongs to its own mark, not yours. */
 const LOGO_TINT = ["off", "on"] as const;
 
-const label = (value: string | number) => LABELS[String(value)] ?? String(value);
+type TranslatedValueKey =
+  | "base"
+  | "none"
+  | "sm"
+  | "md"
+  | "lg"
+  | "full"
+  | "cool"
+  | "neutral"
+  | "warm"
+  | "compact"
+  | "comfortable"
+  | "spacious"
+  | "light"
+  | "dark"
+  | "off"
+  | "on"
+  | "sans";
+
+const TRANSLATED_VALUE_KEYS = new Set<TranslatedValueKey>([
+  "base",
+  "none",
+  "sm",
+  "md",
+  "lg",
+  "full",
+  "cool",
+  "neutral",
+  "warm",
+  "compact",
+  "comfortable",
+  "spacious",
+  "light",
+  "dark",
+  "off",
+  "on",
+  "sans",
+]);
+
+function isTranslatedValueKey(key: string): key is TranslatedValueKey {
+  return TRANSLATED_VALUE_KEYS.has(key as TranslatedValueKey);
+}
 
 /** How many knobs differ from the language. */
 export const changedKnobs = (preset: Preset) =>
@@ -97,31 +140,39 @@ function Row({
   title,
   changed,
   onReset,
+  defaultLabel,
+  resetLabel,
+  resetAriaLabel,
   children,
 }: {
   title: string;
   changed: boolean;
   onReset: () => void;
+  defaultLabel: string;
+  resetLabel: string;
+  resetAriaLabel: string;
   children: ReactNode;
 }) {
   return (
     <div className="grid min-w-0 gap-2">
-      <div className="flex h-6 items-center justify-between gap-3">
-        <span className="font-medium text-foreground text-xs">{title}</span>
+      <div className="flex h-6 min-w-0 items-center justify-between gap-3">
+        <span className="min-w-0 truncate font-medium text-foreground text-xs">{title}</span>
         {changed ? (
           <Button
             type="button"
             variant="ghost"
             size="tiny"
             onClick={onReset}
-            aria-label={`Reset ${title.toLowerCase()} to the default`}
-            prefix={<RotateCounterClockwise />}
-            className="-mr-2 text-muted-foreground hover:text-foreground"
+            aria-label={resetAriaLabel}
+            prefix={<RotateCounterClockwise className="size-3.5" />}
+            className="-mr-2 shrink-0 whitespace-nowrap text-muted-foreground hover:text-foreground"
           >
-            Reset
+            {resetLabel}
           </Button>
         ) : (
-          <span className="text-2xs text-muted-foreground">Default</span>
+          <span className="shrink-0 whitespace-nowrap text-2xs text-muted-foreground">
+            {defaultLabel}
+          </span>
         )}
       </div>
       {children}
@@ -134,11 +185,15 @@ function Segmented<T extends string | number>({
   ariaLabel,
   value,
   options,
+  formatLabel,
+  numeric,
   onChange,
 }: {
   ariaLabel: string;
   value: T | undefined;
   options: readonly T[];
+  formatLabel: (option: T) => string;
+  numeric?: boolean;
   onChange: (value: T) => void;
 }) {
   const choices = options.filter((o) => o !== "base");
@@ -157,9 +212,12 @@ function Segmented<T extends string | number>({
         <ToggleGroupItem
           key={String(option)}
           value={String(option)}
-          className="h-7 min-w-0 flex-1 rounded-[calc(var(--radius-md)-2px)] px-1.5 text-2xs hover:text-foreground"
+          className={cn(
+            "h-7 min-w-0 flex-1 whitespace-nowrap rounded-[max(2px,calc(var(--radius-md)-2px))] px-1.5 text-2xs hover:text-foreground",
+            numeric && "tabular-nums",
+          )}
         >
-          {label(option)}
+          {formatLabel(option)}
         </ToggleGroupItem>
       ))}
     </ToggleGroup>
@@ -170,11 +228,13 @@ function Choice<T extends string | number>({
   ariaLabel,
   value,
   options,
+  formatLabel,
   onChange,
 }: {
   ariaLabel: string;
   value: T | "base";
   options: readonly T[];
+  formatLabel: (option: T | "base") => string;
   onChange: (value: T) => void;
 }) {
   return (
@@ -186,12 +246,12 @@ function Choice<T extends string | number>({
       }}
     >
       <SelectTrigger size="small" className="h-8 w-full" aria-label={ariaLabel}>
-        <SelectValue>{label(value)}</SelectValue>
+        <SelectValue>{formatLabel(value)}</SelectValue>
       </SelectTrigger>
       <SelectContent>
         {options.map((option) => (
           <SelectItem key={String(option)} value={String(option)}>
-            {label(option)}
+            {formatLabel(option)}
           </SelectItem>
         ))}
       </SelectContent>
@@ -199,13 +259,96 @@ function Choice<T extends string | number>({
   );
 }
 
+/**
+ * Hex color field with local draft state so typing, Backspace, and pasting
+ * with or without `#` work smoothly while live-applying valid 3- or 6-digit hex.
+ */
+function ExactAccentInput({
+  color,
+  ariaLabel,
+  placeholder,
+  onApply,
+}: {
+  color: string | undefined;
+  ariaLabel: string;
+  placeholder: string;
+  onApply: (hex: string | undefined) => void;
+}) {
+  const [draft, setDraft] = useState(color ?? "");
+  const lastAppliedRef = useRef<string | undefined>(color);
+
+  useEffect(() => {
+    if (color !== lastAppliedRef.current) {
+      lastAppliedRef.current = color;
+      setDraft(color ?? "");
+    }
+  }, [color]);
+
+  const commitDraft = () => {
+    const trimmed = draft.trim();
+    if (trimmed === "") {
+      lastAppliedRef.current = undefined;
+      setDraft("");
+      if (color !== undefined) onApply(undefined);
+      return;
+    }
+    const normalized = normalizeHexInput(trimmed);
+    if (normalized) {
+      lastAppliedRef.current = normalized;
+      setDraft(normalized);
+      if (color !== normalized) onApply(normalized);
+    } else {
+      lastAppliedRef.current = color;
+      setDraft(color ?? "");
+    }
+  };
+
+  return (
+    <Input
+      aria-label={ariaLabel}
+      size="sm"
+      placeholder={placeholder}
+      spellCheck={false}
+      autoComplete="off"
+      autoCorrect="off"
+      autoCapitalize="off"
+      maxLength={9}
+      value={draft}
+      onValueChange={(value) => {
+        setDraft(value);
+        if (value.trim() === "") {
+          lastAppliedRef.current = undefined;
+          onApply(undefined);
+          return;
+        }
+        const normalized = normalizeHexInput(value);
+        if (normalized) {
+          lastAppliedRef.current = normalized;
+          onApply(normalized);
+        }
+      }}
+      onBlur={commitDraft}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          commitDraft();
+        }
+      }}
+      className="font-mono tabular-nums"
+    />
+  );
+}
+
 export function StudioKnobs({
   preset,
   onChange,
+  onResetAll,
 }: {
   preset: Preset;
   onChange: (next: Preset) => void;
+  onResetAll?: () => void;
 }) {
+  const t = useTranslations("sailorStudio");
   const set = <K extends Knob>(key: K, value: Preset[K] | "base" | undefined) => {
     const next: Record<string, unknown> = { ...preset };
     if (value === undefined || value === "base") delete next[key];
@@ -213,41 +356,86 @@ export function StudioKnobs({
     onChange(next as unknown as Preset);
   };
   const reset = (key: Knob) => () => set(key, undefined);
+  const handleResetAll = () => {
+    if (onResetAll) onResetAll();
+    else onChange({ base: preset.base });
+  };
+
+  const formatOption = (value: string | number) => {
+    const key = String(value);
+    return isTranslatedValueKey(key) ? t(`knobs.values.${key}`) : key;
+  };
+
   const color = preset.brandColor;
   const custom = color !== undefined && !SWATCHES.includes(color);
+  const totalChanged = changedKnobs(preset);
   const moreChanged = SECONDARY_KNOBS.filter((k) => preset[k] !== undefined).length;
   const [moreOpen, setMoreOpen] = useState(moreChanged > 0);
+  const defaultLabel = t("knobs.default");
+  const resetLabel = t("knobs.reset");
 
   return (
     <div className="grid min-w-0 gap-5">
-      <Row title="Accent colour" changed={color !== undefined} onReset={reset("brandColor")}>
+      {totalChanged > 0 ? (
+        <div className="flex min-w-0 items-center justify-between gap-2 rounded-[var(--radius-md)] border border-border/80 bg-muted/40 px-2.5 py-1.5">
+          <span className="min-w-0 truncate text-2xs text-muted-foreground tabular-nums">
+            {t("knobs.customizedCount", { count: totalChanged })}
+          </span>
+          <Button
+            type="button"
+            variant="ghost"
+            size="tiny"
+            onClick={handleResetAll}
+            prefix={<RotateCounterClockwise className="size-3.5" />}
+            className="-mr-1 shrink-0 whitespace-nowrap text-muted-foreground hover:text-foreground"
+          >
+            {t("knobs.resetAll")}
+          </Button>
+        </div>
+      ) : null}
+
+      <Row
+        title={t("knobs.accentColor")}
+        changed={color !== undefined}
+        onReset={reset("brandColor")}
+        defaultLabel={defaultLabel}
+        resetLabel={resetLabel}
+        resetAriaLabel={t("aria.resetKnob", { title: t("knobs.accentColor") })}
+      >
         <div className="flex flex-wrap items-center gap-1.5">
           <ToggleGroup
             type="single"
-            aria-label="Accent colour"
+            aria-label={t("aria.accentColor")}
             value={custom ? "custom" : (color ?? "")}
             onValueChange={(next) => {
-              if (typeof next === "string" && HEX_RE.test(next)) set("brandColor", next);
+              const normalized = typeof next === "string" ? normalizeHexInput(next) : null;
+              if (normalized) set("brandColor", normalized);
             }}
             className="flex flex-wrap items-center gap-1.5 bg-transparent p-0"
           >
             {SWATCHES.map((swatch) => (
-              <ToggleGroupItem
-                key={swatch}
-                value={swatch}
-                aria-label={`Accent ${swatch}`}
-                className="size-7 min-w-0 rounded-full border-2 border-transparent p-0 ring-1 ring-border ring-inset data-[state=on]:border-foreground"
-                style={{ background: swatch }}
-              />
+              <Tooltip key={swatch}>
+                <TooltipTrigger asChild>
+                  <ToggleGroupItem
+                    value={swatch}
+                    aria-label={t("aria.accentSwatch", { hex: swatch })}
+                    className="size-7 min-w-0 rounded-full border-2 border-transparent p-0 ring-1 ring-border ring-inset transition-[border-color,transform] duration-micro ease-out data-[state=on]:border-foreground"
+                    style={{ background: swatch }}
+                  />
+                </TooltipTrigger>
+                <TooltipContent side="bottom" className="font-mono text-2xs tabular-nums">
+                  {swatch}
+                </TooltipContent>
+              </Tooltip>
             ))}
           </ToggleGroup>
-          {/* Any colour: the swatch opens the themed picker. */}
+          {/* Any color: the swatch opens the themed picker. */}
           <ColorPickerPopover
             value={color ?? "#2e65ee"}
             onChange={(hex) => set("brandColor", hex.toLowerCase())}
             side="bottom"
             align="start"
-            labels={{ trigger: "Pick any accent colour" }}
+            labels={{ trigger: t("aria.pickAnyAccent") }}
             triggerClassName="size-7"
             triggerSelected={custom}
             triggerFill={
@@ -259,29 +447,53 @@ export function StudioKnobs({
         </div>
       </Row>
 
-      <Row title="Neutrals" changed={preset.neutral !== undefined} onReset={reset("neutral")}>
+      <Row
+        title={t("knobs.neutrals")}
+        changed={preset.neutral !== undefined}
+        onReset={reset("neutral")}
+        defaultLabel={defaultLabel}
+        resetLabel={resetLabel}
+        resetAriaLabel={t("aria.resetKnob", { title: t("knobs.neutrals") })}
+      >
         <Segmented
-          ariaLabel="Neutrals"
+          ariaLabel={t("aria.neutrals")}
           value={preset.neutral}
           options={PRESET_NEUTRALS}
+          formatLabel={formatOption}
           onChange={(v) => set("neutral", v)}
         />
       </Row>
 
-      <Row title="Corner radius" changed={preset.radius !== undefined} onReset={reset("radius")}>
+      <Row
+        title={t("knobs.cornerRadius")}
+        changed={preset.radius !== undefined}
+        onReset={reset("radius")}
+        defaultLabel={defaultLabel}
+        resetLabel={resetLabel}
+        resetAriaLabel={t("aria.resetKnob", { title: t("knobs.cornerRadius") })}
+      >
         <Segmented
-          ariaLabel="Corner radius"
+          ariaLabel={t("aria.cornerRadius")}
           value={preset.radius}
           options={PRESET_RADII}
+          formatLabel={formatOption}
           onChange={(v) => set("radius", v)}
         />
       </Row>
 
-      <Row title="Density" changed={preset.density !== undefined} onReset={reset("density")}>
+      <Row
+        title={t("knobs.density")}
+        changed={preset.density !== undefined}
+        onReset={reset("density")}
+        defaultLabel={defaultLabel}
+        resetLabel={resetLabel}
+        resetAriaLabel={t("aria.resetKnob", { title: t("knobs.density") })}
+      >
         <Segmented
-          ariaLabel="Density"
+          ariaLabel={t("aria.density")}
           value={preset.density}
           options={PRESET_DENSITIES}
+          formatLabel={formatOption}
           onChange={(v) => set("density", v)}
         />
       </Row>
@@ -291,90 +503,133 @@ export function StudioKnobs({
         onOpenChange={setMoreOpen}
         className="border-border/70 border-t pt-3"
       >
-        <CollapsibleTrigger className="flex h-8 w-full items-center justify-between rounded-[var(--radius-md)] text-left font-medium text-muted-foreground text-xs hover:text-foreground">
-          <span>
-            More — type, exact colour, first visit
+        <CollapsibleTrigger className="flex h-8 w-full min-w-0 items-center justify-between gap-2 rounded-[var(--radius-md)] text-left font-medium text-muted-foreground text-xs transition-colors hover:text-foreground">
+          <span className="min-w-0 truncate">
+            {t("knobs.moreTrigger")}
             {moreChanged > 0 ? (
-              <span className="ml-1.5 text-foreground">· {moreChanged} changed</span>
+              <span className="ml-1.5 text-foreground tabular-nums">
+                {t("knobs.moreChanged", { count: moreChanged })}
+              </span>
             ) : null}
           </span>
           <ChevronDown
-            className={cn("size-4 transition-transform duration-flow", moreOpen && "rotate-180")}
+            className={cn(
+              "size-4 shrink-0 transition-transform duration-flow",
+              moreOpen && "rotate-180",
+            )}
           />
         </CollapsibleTrigger>
         <CollapsibleContent>
           <div className="grid gap-5 pt-3">
-            <Row title="Exact accent" changed={color !== undefined} onReset={reset("brandColor")}>
-              <Input
-                aria-label="Accent colour hex"
-                size="sm"
-                placeholder="#rrggbb"
-                value={color ?? ""}
-                onValueChange={(value) => {
-                  const hex = value.startsWith("#") ? value : `#${value}`;
-                  if (HEX_RE.test(hex)) set("brandColor", hex.toLowerCase());
-                  if (value === "") set("brandColor", undefined);
-                }}
-                className="font-mono"
+            <Row
+              title={t("knobs.exactAccent")}
+              changed={color !== undefined}
+              onReset={reset("brandColor")}
+              defaultLabel={defaultLabel}
+              resetLabel={resetLabel}
+              resetAriaLabel={t("aria.resetKnob", { title: t("knobs.exactAccent") })}
+            >
+              <ExactAccentInput
+                color={color}
+                ariaLabel={t("aria.accentColorHex")}
+                placeholder={t("knobs.hexPlaceholder")}
+                onApply={(hex) => set("brandColor", hex)}
               />
             </Row>
-            <Row title="Body face" changed={preset.sans !== undefined} onReset={reset("sans")}>
+            <Row
+              title={t("knobs.bodyFace")}
+              changed={preset.sans !== undefined}
+              onReset={reset("sans")}
+              defaultLabel={defaultLabel}
+              resetLabel={resetLabel}
+              resetAriaLabel={t("aria.resetKnob", { title: t("knobs.bodyFace") })}
+            >
               <Choice
-                ariaLabel="Body face"
+                ariaLabel={t("aria.bodyFace")}
                 value={preset.sans ?? "base"}
                 options={PRESET_SANS}
+                formatLabel={formatOption}
                 onChange={(v) => set("sans", v)}
               />
             </Row>
             <Row
-              title="Heading face"
+              title={t("knobs.headingFace")}
               changed={preset.heading !== undefined}
               onReset={reset("heading")}
+              defaultLabel={defaultLabel}
+              resetLabel={resetLabel}
+              resetAriaLabel={t("aria.resetKnob", { title: t("knobs.headingFace") })}
             >
               <Choice
-                ariaLabel="Heading face"
+                ariaLabel={t("aria.headingFace")}
                 value={preset.heading ?? "base"}
                 options={PRESET_HEADINGS}
+                formatLabel={formatOption}
                 onChange={(v) => set("heading", v)}
               />
             </Row>
             <Row
-              title="Heading weight"
+              title={t("knobs.headingWeight")}
               changed={preset.headingWeight !== undefined}
               onReset={reset("headingWeight")}
+              defaultLabel={defaultLabel}
+              resetLabel={resetLabel}
+              resetAriaLabel={t("aria.resetKnob", { title: t("knobs.headingWeight") })}
             >
               <Segmented
-                ariaLabel="Heading weight"
+                ariaLabel={t("aria.headingWeight")}
                 value={preset.headingWeight}
                 options={PRESET_WEIGHTS}
+                formatLabel={formatOption}
+                numeric
                 onChange={(v) => set("headingWeight", v)}
               />
             </Row>
-            <Row title="Code face" changed={preset.mono !== undefined} onReset={reset("mono")}>
+            <Row
+              title={t("knobs.codeFace")}
+              changed={preset.mono !== undefined}
+              onReset={reset("mono")}
+              defaultLabel={defaultLabel}
+              resetLabel={resetLabel}
+              resetAriaLabel={t("aria.resetKnob", { title: t("knobs.codeFace") })}
+            >
               <Choice
-                ariaLabel="Code face"
+                ariaLabel={t("aria.codeFace")}
                 value={preset.mono ?? "base"}
                 options={PRESET_MONOS}
+                formatLabel={formatOption}
                 onChange={(v) => set("mono", v)}
               />
             </Row>
-            <Row title="First visit in" changed={preset.mode !== undefined} onReset={reset("mode")}>
+            <Row
+              title={t("knobs.firstVisitIn")}
+              changed={preset.mode !== undefined}
+              onReset={reset("mode")}
+              defaultLabel={defaultLabel}
+              resetLabel={resetLabel}
+              resetAriaLabel={t("aria.resetKnob", { title: t("knobs.firstVisitIn") })}
+            >
               <Segmented
-                ariaLabel="Mode a visitor sees first"
+                ariaLabel={t("aria.firstVisitMode")}
                 value={preset.mode}
                 options={PRESET_MODES}
+                formatLabel={formatOption}
                 onChange={(v) => set("mode", v)}
               />
             </Row>
             <Row
-              title="Logo in the brand colour"
+              title={t("knobs.tintLogo")}
               changed={preset.tintLogo !== undefined}
               onReset={reset("tintLogo")}
+              defaultLabel={defaultLabel}
+              resetLabel={resetLabel}
+              resetAriaLabel={t("aria.resetKnob", { title: t("knobs.tintLogo") })}
             >
               <Segmented
-                ariaLabel="Paint the wordmark in the language's brand colour"
+                ariaLabel={t("aria.tintLogo")}
                 value={preset.tintLogo ? "on" : "off"}
                 options={LOGO_TINT}
+                formatLabel={formatOption}
                 onChange={(v) => set("tintLogo", v === "on" ? true : undefined)}
               />
             </Row>

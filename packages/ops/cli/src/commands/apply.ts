@@ -18,7 +18,7 @@ const TOKENS = ["packages", "design", "tokens"] as const;
 
 /** Knobs `--only` limits the change to; the rest keep the project's current values. */
 const ONLY: Record<"theme" | "fonts", readonly (keyof Preset)[]> = {
-  theme: ["base", "brandColor", "neutral", "radius", "density", "mode"],
+  theme: ["base", "brandColor", "neutral", "radius", "density", "mode", "tintLogo"],
   fonts: ["sans", "heading", "mono", "headingWeight"],
 };
 

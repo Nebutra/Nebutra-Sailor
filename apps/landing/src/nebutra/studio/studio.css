@@ -113,6 +113,138 @@
   container: theme-preview / inline-size;
 }
 
+/*
+ * Artboard and language-thumbnail isolation.
+ *
+ * Studio sits inside <html class="dark" data-brand="nebutra-site">. Without
+ * explicit mode-scoped resets here, a light-mode preview inherits the host's
+ * dark --edge-* hairlines (white 6% on white cards → invisible borders), dark
+ * status foregrounds, and :root-resolved --shadow-* aliases carrying
+ * nebutra-site's heavy elevation.
+ *
+ * :where() keeps specificity at (0,0,0): it beats inherited values from <html>
+ * while always yielding to the carrier's [data-brand="studio"] rules.
+ */
+:where(.theme-preview-artboard, .studio-thumb) {
+  isolation: isolate;
+  --border-default: hsl(var(--border));
+  --font-weight-heading: 600;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+  --shadow-ambient-sm: var(--elevation-ambient-sm);
+  --shadow-ambient-md: var(--elevation-ambient-md);
+  --shadow-ambient-lg: var(--elevation-ambient-lg);
+  --shadow-sheen: var(--elevation-sheen);
+  --shadow-ambient-glow: var(--elevation-ambient-glow);
+}
+
+:where(.theme-preview-artboard[data-mode="light"], .studio-thumb[data-mode="light"]) {
+  color-scheme: light;
+  --edge-faint: rgb(0 0 0 / 0.04);
+  --edge-soft: rgb(0 0 0 / 0.07);
+  --edge-medium: rgb(0 0 0 / 0.12);
+  --halo-faint: rgb(0 0 0 / 0.03);
+  --success: 142 71% 29%;
+  --success-foreground: 0 0% 100%;
+  --success-strong: 142 71% 27%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 222 47% 11%;
+  --warning-strong: 38 92% 30%;
+  --destructive-strong: 0 84% 45%;
+  --info: 228 85% 56%;
+  --info-foreground: 0 0% 100%;
+  --info-strong: 228 80% 47%;
+  --elevation-ambient-sm:
+    0 1px 2px -1px hsl(222 47% 11% / 0.06), 0 6px 16px -6px hsl(222 47% 11% / 0.12);
+  --elevation-ambient-md:
+    0 2px 4px -2px hsl(222 47% 11% / 0.06), 0 12px 32px -10px hsl(222 47% 11% / 0.14);
+  --elevation-ambient-lg:
+    0 4px 8px -4px hsl(222 47% 11% / 0.06), 0 24px 56px -18px hsl(222 47% 11% / 0.16);
+  --elevation-glass-sm:
+    inset 0 1px 0 rgb(255 255 255 / 0.5), 0 1px 2px -1px hsl(222 47% 11% / 0.06),
+    0 6px 16px -6px hsl(222 47% 11% / 0.12);
+  --elevation-glass-md:
+    inset 0 1px 0 rgb(255 255 255 / 0.5), 0 2px 4px -2px hsl(222 47% 11% / 0.06),
+    0 12px 32px -10px hsl(222 47% 11% / 0.14);
+  --elevation-glass-lg:
+    inset 0 1px 0 rgb(255 255 255 / 0.5), 0 4px 8px -4px hsl(222 47% 11% / 0.06),
+    0 24px 56px -18px hsl(222 47% 11% / 0.16);
+  --elevation-sheen: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  --elevation-ambient-glow: 0 0 80px hsl(222 47% 11% / 0.1);
+  --ds-gray-100: hsla(0, 0%, 95%, 1);
+  --ds-gray-200: hsla(0, 0%, 92%, 1);
+  --ds-gray-500: hsla(0, 0%, 79%, 1);
+  --ds-gray-600: hsla(0, 0%, 66%, 1);
+  --ds-gray-700: hsla(0, 0%, 56%, 1);
+  --ds-gray-1000: hsla(0, 0%, 9%, 1);
+  --ds-background-100: hsla(0, 0%, 100%, 1);
+}
+
+:where(.theme-preview-artboard[data-mode="dark"], .studio-thumb[data-mode="dark"]) {
+  color-scheme: dark;
+  --edge-faint: rgb(255 255 255 / 0.04);
+  --edge-soft: rgb(255 255 255 / 0.06);
+  --edge-medium: rgb(255 255 255 / 0.1);
+  --halo-faint: rgb(255 255 255 / 0.03);
+  --success: 142 60% 42%;
+  --success-foreground: 222 14% 9%;
+  --success-strong: 142 60% 42%;
+  --warning: 38 80% 52%;
+  --warning-foreground: 222 14% 9%;
+  --warning-strong: 38 80% 52%;
+  --destructive-strong: 0 80% 66%;
+  --info: 228 95% 72%;
+  --info-foreground: 222 14% 9%;
+  --info-strong: 228 95% 72%;
+  --elevation-ambient-sm: 0 1px 2px -1px rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.5);
+  --elevation-ambient-md: 0 2px 4px -2px rgb(0 0 0 / 0.4), 0 12px 32px -10px rgb(0 0 0 / 0.55);
+  --elevation-ambient-lg: 0 4px 8px -4px rgb(0 0 0 / 0.4), 0 24px 56px -18px rgb(0 0 0 / 0.6);
+  --elevation-glass-sm:
+    inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.4),
+    0 6px 16px -6px rgb(0 0 0 / 0.5);
+  --elevation-glass-md:
+    inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.4),
+    0 12px 32px -10px rgb(0 0 0 / 0.55);
+  --elevation-glass-lg:
+    inset 0 1px 0 rgb(255 255 255 / 0.08), 0 4px 8px -4px rgb(0 0 0 / 0.4),
+    0 24px 56px -18px rgb(0 0 0 / 0.6);
+  --elevation-sheen: inset 0 1px 0 rgb(0 0 0 / 0.12);
+  --elevation-ambient-glow: 0 0 80px rgb(255 255 255 / 0.06);
+  --ds-gray-100: hsla(0, 0%, 10%, 1);
+  --ds-gray-200: hsla(0, 0%, 12%, 1);
+  --ds-gray-500: hsla(0, 0%, 27%, 1);
+  --ds-gray-600: hsla(0, 0%, 53%, 1);
+  --ds-gray-700: hsla(0, 0%, 56%, 1);
+  --ds-gray-1000: hsla(0, 0%, 93%, 1);
+  --ds-background-100: hsla(0, 0%, 4%, 1);
+}
+
+/*
+ * Apply the carrier's typography across artboard descendants without letting
+ * host @layer base rules override it, while keeping headings and monospace
+ * surfaces (code/pre/kbd/samp/.font-mono) on their dedicated faces.
+ */
+.theme-preview-artboard,
+.theme-preview-artboard :not(:is(h1, h2, h3, h4, h5, h6, code, pre, kbd, samp, .font-mono)) {
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.theme-preview-artboard :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading, var(--font-sans, ui-sans-serif, system-ui, sans-serif));
+}
+
+.theme-preview-artboard :is(code, pre, kbd, samp, .font-mono),
+.theme-preview-artboard :is(code, pre, kbd, samp, .font-mono) * {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+}
+
+.theme-preview-artboard p {
+  font-size: var(--text-base, 0.875rem);
+}
+
 .theme-preview-grid,
 .theme-pricing-grid,
 .theme-stats-grid,

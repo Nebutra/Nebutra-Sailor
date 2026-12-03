@@ -5706,5 +5706,196 @@
   "getLicenseMeta": {
     "title": "选择支持方案 — {brandName}",
     "description": "Sailor 基于 Apache-2.0 免费开源。可登记接收发布通知，或选购团队版 / 企业版支持方案。"
+  },
+  "sailorStudio": {
+    "title": "Sailor 工作室",
+    "aria": {
+      "studio": "Sailor 工作室",
+      "controls": "工作室控制面板",
+      "steps": "步骤",
+      "preview": "预览",
+      "previewPage": "预览页面",
+      "previewWidth": "预览宽度",
+      "catalogFrame": "组件目录",
+      "yourPresets": "你的预设",
+      "category": "分类",
+      "searchComponents": "搜索组件",
+      "searchLanguages": "搜索设计语言",
+      "accentColor": "强调色",
+      "accentColorHex": "强调色十六进制值",
+      "accentSwatch": "强调色 {hex}",
+      "pickAnyAccent": "选择任意强调色",
+      "neutrals": "中性色倾向",
+      "cornerRadius": "圆角",
+      "density": "间距密度",
+      "bodyFace": "正文字体",
+      "headingFace": "标题字体",
+      "headingWeight": "标题字重",
+      "codeFace": "代码字体",
+      "firstVisitMode": "访客首次打开的色彩模式",
+      "tintLogo": "使用该设计语言的品牌色绘制徽标",
+      "resetKnob": "将{title}重置为默认值",
+      "deletePreset": "删除 {name}",
+      "trend": "{title}趋势"
+    },
+    "controls": {
+      "hide": "收起面板",
+      "show": "展开面板",
+      "nextStep": "下一步：{step}"
+    },
+    "steps": {
+      "look": {
+        "label": "外观",
+        "title": "选择一种外观",
+        "hint": "先选定一种设计语言，下一步可以按需微调。"
+      },
+      "adjust": {
+        "label": "微调",
+        "title": "调成你的风格",
+        "hint": "四个核心旋钮即可改变页面的整体气质。"
+      },
+      "apply": {
+        "label": "应用",
+        "title": "应用到项目",
+        "hint": "一条命令，适用于新项目或现有项目。"
+      }
+    },
+    "suites": {
+      "dashboard": "控制台",
+      "pricing": "定价页",
+      "forms": "注册页",
+      "aiChat": "AI 对话",
+      "components": "全部组件"
+    },
+    "viewports": {
+      "desktop": "桌面端，1440 × 1024",
+      "laptop": "笔记本，1280 × 800",
+      "phone": "手机端，390 × 844"
+    },
+    "mode": {
+      "switchToLight": "切换为浅色预览",
+      "switchToDark": "切换为深色预览"
+    },
+    "look": {
+      "searchPlaceholder": "搜索设计语言",
+      "empty": "没有找到匹配“{query}”的设计语言。"
+    },
+    "knobs": {
+      "default": "默认",
+      "reset": "重置",
+      "resetAll": "全部重置",
+      "customizedCount": "{count} 项自定义",
+      "accentColor": "强调色",
+      "neutrals": "中性色",
+      "cornerRadius": "圆角",
+      "density": "密度",
+      "moreTrigger": "更多 — 字体、精确色值、默认模式",
+      "moreChanged": "· 已修改 {count} 项",
+      "exactAccent": "精确强调色",
+      "bodyFace": "正文字体",
+      "headingFace": "标题字体",
+      "headingWeight": "标题字重",
+      "codeFace": "代码字体",
+      "firstVisitIn": "默认首屏模式",
+      "tintLogo": "徽标使用品牌色",
+      "values": {
+        "base": "默认",
+        "none": "无",
+        "sm": "小",
+        "md": "中",
+        "lg": "大",
+        "full": "胶囊",
+        "cool": "冷色",
+        "neutral": "中性",
+        "warm": "暖色",
+        "compact": "紧凑",
+        "comfortable": "舒适",
+        "spacious": "宽松",
+        "light": "浅色",
+        "dark": "深色",
+        "off": "关",
+        "on": "开",
+        "sans": "跟随正文"
+      }
+    },
+    "applyBar": {
+      "asDesigned": "原版设计",
+      "changes": "{count} 项修改",
+      "copy": "复制",
+      "copyLink": "复制链接",
+      "linkCopied": "已复制链接",
+      "seeSite": "预览站点"
+    },
+    "proposal": {
+      "agent": "你的 Agent",
+      "intro": "提议了这套外观。",
+      "changed": "你已做了调整 — 将新命令交回给它即可。",
+      "unchanged": "查看效果，满意后复制命令交回确认。",
+      "copyUpdated": "复制更新后的命令",
+      "approveCopy": "确认 · 复制命令",
+      "copied": "已复制 — 粘贴给你的 Agent",
+      "dismiss": "关闭"
+    },
+    "presets": {
+      "heading": "你的预设",
+      "saveLook": "保存当前外观",
+      "saving": "保存中",
+      "save": "保存",
+      "cancel": "取消",
+      "namePlaceholder": "给这套外观起个名字（可选）",
+      "nameLabel": "预设名称",
+      "empty": "还没有保存任何预设。保存后你的 Agent 可以直接拉取。",
+      "signedOutBody": "登录即可保存外观，让你的 Agent 通过以下命令直接拉取：",
+      "signIn": "登录",
+      "saveError": "无法保存当前外观，请重试。",
+      "deleteError": "无法删除该预设，请重试。",
+      "delete": "删除预设",
+      "time": {
+        "justNow": "刚刚",
+        "minutes": "{count} 分钟前",
+        "hours": "{count} 小时前",
+        "days": "{count} 天前"
+      }
+    },
+    "output": {
+      "yourPreset": "你的预设代码",
+      "yourPresetHint": "整套外观浓缩为一段代码",
+      "handToAgent": "交给你的 Agent",
+      "handToAgentHint": "粘贴到 Claude Code、Codex 或 Cursor — 它会直接应用这套外观并继续迭代",
+      "existingProject": "现有项目",
+      "existingProjectHint": "在项目根目录运行",
+      "newProject": "新建项目",
+      "share": "分享链接",
+      "shareHint": "打开并加载这套外观",
+      "copy": "复制",
+      "copyLink": "复制链接",
+      "linkCopied": "已复制链接",
+      "seeSite": "预览站点",
+      "contrast": "对比度",
+      "contrastHint": "三组核心文字配色的 WCAG 对比度",
+      "textOnCanvas": "画布正文",
+      "mutedText": "次要文字",
+      "buttonLabel": "按钮文字",
+      "contrastFail": "不通过",
+      "tokensTrigger": "令牌 — 预览实时解析的 CSS 变量"
+    },
+    "catalog": {
+      "allComponents": "全部组件",
+      "backToComponents": "组件列表",
+      "searchPlaceholder": "搜索组件…",
+      "noMatches": "没有找到匹配“{query}”的组件。",
+      "noDemo": "暂无示例",
+      "noDemoDetail": "此组件暂未提供示例。",
+      "demoCount": "{count} 个示例",
+      "stable": "稳定",
+      "experimental": "实验性",
+      "fromImport": "导出自 {path}。展开示例代码查看精确导入路径，或用命令直接添加到项目。",
+      "copyAddCommand": "复制添加命令",
+      "previewTab": "预览",
+      "codeTab": "代码",
+      "sourceUnavailable": "暂无法获取源码。",
+      "renderFailed": "{id} 渲染失败",
+      "demoMissing": "找不到 {id}"
+    }
   }
 }
