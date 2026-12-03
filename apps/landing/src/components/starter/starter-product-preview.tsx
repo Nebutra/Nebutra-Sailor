@@ -147,10 +147,10 @@ export function StarterProductPreview({ brandName }: { brandName: string }) {
                     <TabsTrigger
                       key={item.id}
                       value={item.id}
-                      className="flex-1 justify-start gap-2 rounded-[var(--radius-md)] px-2.5 text-sm md:flex-none"
+                      icon={<Icon size={15} aria-hidden="true" />}
+                      className="h-9 flex-1 justify-start rounded-[var(--radius-md)] px-2.5 text-sm md:w-full md:flex-none"
                     >
-                      <Icon size={15} aria-hidden="true" className="shrink-0" />
-                      <span className="truncate">{item.label}</span>
+                      {item.label}
                     </TabsTrigger>
                   );
                 })}

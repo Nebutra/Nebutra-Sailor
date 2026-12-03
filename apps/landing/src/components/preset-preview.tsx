@@ -59,7 +59,7 @@ const BASE_OPTIONS: BaseOption[] = PRESET_BASES.map((id) => {
     pkg?.roles?.action ?? pkg?.modes?.light?.roles?.action ?? pkg?.modes?.dark?.roles?.action;
   return {
     id,
-    name: pkg?.name ?? id,
+    name: id === "factory" ? "Factory" : (pkg?.name ?? id),
     dualMode: pkg ? isDualModeBrand(pkg) : true,
     darkDefault: Boolean(pkg?.darkDefault),
     swatch: swatch ? `hsl(${swatch})` : "hsl(var(--primary))",

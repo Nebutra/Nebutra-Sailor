@@ -95,20 +95,20 @@ describe("UI/UX audit remediation invariants", () => {
   // the Nebutra site's own home at page.tsx is the Journal and loads no sections.
   // Since #726 the template home is the server-rendered starter site: its sections are
   // server components composed in order, so there is nothing to lazy-load on the client.
-  it("composes the localized marketing page from the starter sections", () => {
+  it("composes the localized marketing pages from the starter sections", () => {
     const marketingPage = readFromRepo(
       "apps/landing/src/app/[lang]/(marketing)/page.for-template.tsx",
     );
-    for (const section of [
-      "StarterHero",
-      "StarterFeatures",
-      "StarterPricing",
-      "StarterFaq",
-      "StarterCta",
-    ]) {
+    for (const section of ["StarterHero", "StarterFeatures", "StarterCta"]) {
       expect(marketingPage).toContain(`<${section} locale={lang} />`);
     }
     expect(marketingPage).not.toContain('"use client"');
+
+    const pricingPage = readFromRepo(
+      "apps/landing/src/app/[lang]/(marketing)/pricing/page.for-template.tsx",
+    );
+    expect(pricingPage).toContain("<StarterPricing locale={lang} level={1} />");
+    expect(pricingPage).toContain("<StarterFaq locale={lang} />");
   });
 
   it("defines page-level marketing metadata on localized home route", () => {
