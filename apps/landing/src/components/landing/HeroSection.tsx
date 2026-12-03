@@ -1,5 +1,5 @@
 import { ArrowRight, Play } from "@nebutra/icons";
-import { AuroraBackground, Button } from "@nebutra/ui/primitives";
+import { Button } from "@nebutra/ui/primitives";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getStartedHref } from "@/lib/app-url";
@@ -22,10 +22,6 @@ export async function HeroSection() {
   return (
     <section className="relative isolate w-full overflow-visible bg-transparent pb-8 pt-24 lg:pt-32">
       <HeroBackgroundVideo />
-      {/* Turned down from vivid/0.6. The wash carried diagonal streaks across the
-          full width of the headline, and a background that competes with the one
-          line the page exists to deliver is a background doing the wrong job. */}
-      <AuroraBackground intensity={0.3} position="top" variant="subtle" />
 
       <div className="relative z-10 w-full min-w-0 px-4 sm:px-6">
         <div className="mx-auto flex w-full max-w-wide min-w-0 flex-col items-center justify-center text-center">

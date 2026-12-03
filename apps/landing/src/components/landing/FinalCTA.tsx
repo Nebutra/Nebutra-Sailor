@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "@nebutra/icons";
-import { AuroraBackground, Button, Heading } from "@nebutra/ui/primitives";
+import { Button, Heading } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { createPublicDocsUrl } from "@/lib/docs-links";
 import { heroContent } from "@/lib/landing-content";
@@ -28,9 +28,8 @@ export function FinalCTA() {
   return (
     <section
       data-testid="footer-final-cta"
-      className="relative w-full overflow-hidden bg-background text-foreground"
+      className="relative w-full overflow-hidden border-t border-border bg-background text-foreground"
     >
-      <AuroraBackground variant="vivid" position="bottom" intensity={0.5} />
       <AnimateIn
         preset="emerge"
         inView

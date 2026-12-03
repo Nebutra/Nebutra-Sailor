@@ -36,112 +36,102 @@ export function AIGatewayCard() {
       ctaHref={createPublicDocsUrl("ai/overview")}
       icon={<Sparkles />}
     >
-      {/* Vercel Bleed AnimatedBeam Canvas — expanded vertical space */}
       <div
         ref={containerRef}
-        className="w-full max-w-[380px] mt-auto relative flex flex-col items-center justify-center gap-8 py-8"
+        className="relative mt-auto flex w-full max-w-[380px] flex-col items-center justify-center gap-8 py-6"
       >
-        {/* Code Window Mockup */}
+        {/* Real @nebutra/agents + @nebutra/ai-providers snippet */}
         <div
           style={{ boxShadow: "var(--ring-hairline)" }}
-          className="w-full max-w-[340px] bg-background dark:bg-muted border border-border rounded-[var(--radius-card)] overflow-hidden z-20"
+          className="z-20 w-full max-w-[356px] overflow-hidden rounded-[var(--radius-card)] border border-border bg-card"
         >
-          <div className="flex items-center px-4 py-2.5 bg-muted/30/[0.02] border-b border-border/50">
+          <div className="flex items-center justify-between border-b border-border/60 bg-muted/40 px-4 py-2.5">
             <div className="flex gap-1.5">
-              <div className="h-2.5 w-2.5 rounded-full bg-border/80 dark:bg-muted" />
-              <div className="h-2.5 w-2.5 rounded-full bg-border/80 dark:bg-muted" />
-              <div className="h-2.5 w-2.5 rounded-full bg-border/80 dark:bg-muted" />
+              <div className="size-2.5 rounded-full bg-border" />
+              <div className="size-2.5 rounded-full bg-border" />
+              <div className="size-2.5 rounded-full bg-border" />
             </div>
-            <span className="ml-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground">
-              endpoint.ts
-            </span>
+            <span className="font-mono text-[11px] text-muted-foreground">routes/ai/chat.ts</span>
           </div>
-          <div className="p-5 font-mono text-[12px] leading-relaxed text-foreground dark:text-muted-foreground">
+          <div className="overflow-x-auto p-4 font-mono text-[11.5px] leading-relaxed text-foreground">
             <div>
-              <span className="text-primary">import</span> {`{ createEdgeRouter }`}{" "}
+              <span className="text-primary">import</span> {"{ runWithFallback, streamText }"}{" "}
               <span className="text-primary">from</span>{" "}
-              <span className="text-success-strong">'@nebutra/ai';</span>
-            </div>
-            <div className="mt-3 font-medium text-muted-foreground dark:text-muted-foreground">
-              {"// Auto-fallback & latency routing"}
+              <span className="text-success-strong">'@nebutra/agents';</span>
             </div>
             <div>
-              <span className="text-primary">export const</span> POST ={" "}
-              <span className="text-[var(--brand-tertiary)]">createEdgeRouter</span>({`{`}
+              <span className="text-primary">import</span> {"{ resolveFrontierModel }"}{" "}
+              <span className="text-primary">from</span>{" "}
+              <span className="text-success-strong">'@nebutra/ai-providers';</span>
             </div>
-            <div className="pl-4">
-              strategy: <span className="text-success-strong">'lowest-latency'</span>,
+            <div className="mt-2.5 text-muted-foreground">
+              {"// Provider fallback + per-tenant metering"}
             </div>
-            <div className="pl-4">
-              models: [<span className="text-success-strong">'gpt-5.5'</span>,{" "}
-              <span className="text-success-strong">'claude-sonnet-4.6'</span>],
+            <div>
+              <span className="text-primary">const</span> model ={" "}
+              <span className="text-primary">await</span> resolveFrontierModel(
+              <span className="text-success-strong">'flagship'</span>);
             </div>
-            <div className="pl-4">
-              stream: <span className="text-primary">true</span>
+            <div>
+              <span className="text-primary">export const</span> reply = runWithFallback(
+              {"({ provider }) =>"}
             </div>
-            <div>{`});`}</div>
+            <div className="pl-3">{"streamText(messages, { model, provider })"}</div>
+            <div>);</div>
           </div>
         </div>
 
-        <div className="w-full flex items-center justify-between z-10 px-4 mt-2">
+        <div className="z-10 mt-1 flex w-full items-center justify-between px-4">
           {/* Source Node */}
           <div
             ref={appRef}
-            className="z-10 flex h-16 w-16 flex-shrink-0 flex-col items-center justify-center rounded-[var(--radius-card)] border border-border bg-background dark:bg-background"
+            className="z-10 flex size-16 shrink-0 flex-col items-center justify-center rounded-[var(--radius-card)] border border-border bg-card"
             style={{ boxShadow: "var(--ring-hairline)" }}
           >
             <span
-              className="text-center text-[11px] font-semibold leading-tight text-foreground dark:text-foreground"
+              className="text-center text-[11px] font-semibold leading-tight text-foreground"
               style={{ letterSpacing: "var(--tracking-tight)" }}
             >
-              Your
+              Hono
               <br />
-              SaaS
+              Gateway
             </span>
           </div>
 
-          {/* External Providers */}
-          <div className="flex flex-col gap-3 z-10">
+          {/* Connected Providers */}
+          <div className="z-10 flex flex-col gap-2.5">
             <div
               ref={openaiRef}
-              className="flex items-center gap-2.5 rounded-full border border-border/50 bg-background px-4 py-1.5 shadow-sm dark:bg-background"
+              className="flex items-center gap-2.5 rounded-full border border-border/70 bg-card px-3.5 py-1.5 shadow-xs"
             >
-              <OpenAIIcon size={14} className="h-3.5 w-3.5 shrink-0" />
-              <span className="text-[11px] font-semibold tracking-wide text-foreground/80 dark:text-muted-foreground">
-                OpenAI
-              </span>
+              <OpenAIIcon size={14} className="size-3.5 shrink-0" />
+              <span className="text-xs font-medium text-foreground">OpenAI</span>
             </div>
             <div
               ref={anthropicRef}
-              className="flex items-center gap-2.5 rounded-full border border-border/50 bg-background px-4 py-1.5 shadow-sm dark:bg-background"
+              className="flex items-center gap-2.5 rounded-full border border-border/70 bg-card px-3.5 py-1.5 shadow-xs"
             >
-              <AnthropicIcon size={14} className="h-3.5 w-3.5 shrink-0" />
-              <span className="text-[11px] font-semibold tracking-wide text-foreground/80 dark:text-muted-foreground">
-                Anthropic
-              </span>
+              <AnthropicIcon size={14} className="size-3.5 shrink-0" />
+              <span className="text-xs font-medium text-foreground">Anthropic</span>
             </div>
             <div
               ref={geminiRef}
-              className="flex items-center gap-2.5 rounded-full border border-border/50 bg-background px-4 py-1.5 shadow-sm dark:bg-background"
+              className="flex items-center gap-2.5 rounded-full border border-border/70 bg-card px-3.5 py-1.5 shadow-xs"
             >
-              <GeminiIcon size={14} className="h-3.5 w-3.5 shrink-0" />
-              <span className="text-[11px] font-semibold tracking-wide text-foreground/80 dark:text-muted-foreground">
-                Gemini
-              </span>
+              <GeminiIcon size={14} className="size-3.5 shrink-0" />
+              <span className="text-xs font-medium text-foreground">Gemini</span>
             </div>
             <div
               ref={deepseekRef}
-              className="flex items-center gap-2.5 rounded-full border border-border/50 bg-background px-4 py-1.5 shadow-sm dark:bg-background"
+              className="flex items-center gap-2.5 rounded-full border border-border/70 bg-card px-3.5 py-1.5 shadow-xs"
             >
-              <DeepSeekIcon size={14} className="h-3.5 w-3.5 shrink-0" />
-              <span className="text-[11px] font-semibold tracking-wide text-foreground/80 dark:text-muted-foreground">
-                DeepSeek
-              </span>
+              <DeepSeekIcon size={14} className="size-3.5 shrink-0" />
+              <span className="text-xs font-medium text-foreground">DeepSeek</span>
             </div>
           </div>
         </div>
 
-        {/* Rendering the connection lines */}
+        {/* Connection beams */}
         <AnimatedBeam
           containerRef={containerRef}
           fromRef={appRef}

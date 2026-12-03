@@ -1,15 +1,16 @@
 import { CheckCircle, LogoGithub as Github } from "@nebutra/icons";
 import { AnimateIn, AnimateInGroup } from "@nebutra/ui/components";
-import { AuroraBackground, Badge, Button, Card } from "@nebutra/ui/primitives";
+import { Badge, Button, Card } from "@nebutra/ui/primitives";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import Link from "next/link";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { Link } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 import { getExchangeRate } from "@/lib/pricing/exchange-rates";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { REPO_URL } from "@/nebutra/data/repo";
 
 /** Team support subscription, USD/year. Mirrors docs/legal/commercial-support.md §2. */
 const COMMERCIAL_BASE_PRICE_USD = 2000;
@@ -126,8 +127,6 @@ export default async function LicensingPage({ params }: { params: Promise<{ lang
     >
       {/* Hero Section */}
       <section className="relative mx-auto max-w-4xl px-4 pt-32 pb-20 text-center sm:px-6 lg:px-8 mt-16">
-        <AuroraBackground variant="subtle" />
-
         <AnimateIn preset="emerge" inView>
           <h1
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-8"
@@ -223,7 +222,9 @@ export default async function LicensingPage({ params }: { params: Promise<{ lang
                 asChild
               >
                 <a
-                  href="https://github.com/nebutra-sailor"
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2"
                 >
                   <Github className="h-4 w-4" />

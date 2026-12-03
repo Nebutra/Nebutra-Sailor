@@ -66,6 +66,19 @@ export function changelogTagClassName(tag: string | undefined): string {
 
 const RELEASES: readonly StaticChangelogRelease[] = [
   {
+    version: "2.1",
+    date: "2026-10-16",
+    tag: "Major",
+    title: "Apache-2.0 License, Sailor Studio & 9 Design Languages",
+    summary:
+      "The entire Sailor repository, npm packages, and create-sailor output move to Apache-2.0, paired with Sailor Studio, 9 switchable design languages, and a converged zero-key local stack.",
+    highlights: [
+      "Apache-2.0 across the board — repository, @nebutra/* packages, CLI, and every scaffolded project are free for commercial and closed-source use",
+      "Sailor Studio & 9 design languages — factory, cosmos, gsap, linear, notion, raycast, stripe, vanta, and vercel powered by W3C DTCG tokens",
+      "Converged zero-key stack — Better Auth organizations, Creem + WeChat Pay / Alipay billing, 91 generated Postgres RLS policies, and PGlite local dev in create-sailor v2.1.0",
+    ],
+  },
+  {
     version: "1.7",
     date: "2026-05-12",
     tag: "Refactor",

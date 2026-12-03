@@ -1,6 +1,7 @@
 "use client";
 
-import { MagnifyingGlass } from "@nebutra/icons";
+import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
+import { MagnifyingGlass, Menu } from "@nebutra/icons";
 import { Button } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import dynamic from "next/dynamic";
@@ -8,29 +9,22 @@ import { useTranslations } from "next-intl";
 import type * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
+import { PUBLIC_DOCS_BASE_URL } from "@/lib/docs-links";
 import { ROUTES } from "@/nebutra/routes";
 import { SiteMenu } from "@/nebutra/shell/site-menu";
 import { ThemedLogo, ThemedLogomark } from "@/nebutra/shell/themed-logo";
-import { pageAt } from "@/site-map";
+import { hereOnly, pageAt } from "@/site-map";
 
 /**
- * a16z-style chrome: a thin top bar — the mono mark top-left opens the
- * navigation, the wordmark sits centred, search sits top-right — and a
- * navigation drawer that is fully hidden until asked for. Hovering the mark
- * slides the drawer out; leaving it slides it back. A click pins it open,
- * which is also how touch screens and keyboards reach it.
+ * a16z-style chrome: a thin top bar — the mono mark + subtle menu cue top-left
+ * opens the navigation drawer, the wordmark sits centred, restrained desktop
+ * quick links and search sit top-right — and a navigation drawer that stays
+ * hidden until asked for. Hovering the mark slides the drawer out; leaving it
+ * slides it back. A click pins it open for touch screens and keyboards.
  *
  * One bar, one logo position. The bar sits above the drawer, so the mark never
  * moves or disappears; opening the drawer crossfades the centred wordmark into a
- * second one beside the mark, after a fixed gap — the drawer's own top row. The page
- * behind is dimmed by a scrim that fades with the drawer, never cut off. All of
- * it is transform/opacity on the brand duration and easing tokens, and reduced
- * motion drops the glide (`motion-safe`).
- */
-/**
- * The search palette (cmdk + a dialog) loads after hydration, not with the
- * page: nobody searches before the first paint, and it was ~15 KB gzip of every
- * page's first load. It is still mounted up front, so ⌘K opens it at once.
+ * second one beside the mark, after a fixed gap — the drawer's own top row.
  */
 const SiteSearch = dynamic(() => import("./site-search").then((m) => m.SiteSearch), {
   ssr: false,
@@ -41,6 +35,32 @@ const FADE =
 /** Hover intent: a pointer crossing the mark on its way elsewhere opens nothing. */
 const OPEN_DELAY_MS = 120;
 const CLOSE_DELAY_MS = 240;
+
+type QuickLink = {
+  key: "sailor" | "studio" | "design" | "docs" | "solutions";
+  href: string;
+  external?: true;
+  site?: "nebutra";
+};
+
+const QUICK_LINKS: readonly QuickLink[] = hereOnly([
+  { key: "sailor", href: ROUTES.sailor },
+  { key: "studio", href: ROUTES.studio },
+  { key: "design", href: getBrandOrigin("design"), external: true, site: "nebutra" },
+  { key: "docs", href: PUBLIC_DOCS_BASE_URL, external: true },
+  { key: "solutions", href: "/solutions" },
+]);
+
+function isQuickLinkActive(pathname: string, link: QuickLink): boolean {
+  if (link.external) return false;
+  if (link.key === "sailor") {
+    return (
+      pathname === ROUTES.sailor ||
+      (pathname.startsWith(`${ROUTES.sailor}/`) && !pathname.startsWith(ROUTES.studio))
+    );
+  }
+  return pathname === link.href || pathname.startsWith(`${link.href}/`);
+}
 
 export function SiteHeader({ brandName, mailto }: { brandName: string; mailto: string }) {
   const pathname = usePathname() ?? "";
@@ -54,10 +74,10 @@ export function SiteHeader({ brandName, mailto }: { brandName: string; mailto: s
   const asideRef = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const clear = () => {
+  const clear = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
-  };
+  }, []);
   const hoverOpen = () => {
     clear();
     if (open) return;
@@ -120,9 +140,7 @@ export function SiteHeader({ brandName, mailto }: { brandName: string; mailto: s
           <Button
             type="button"
             variant="ghost"
-            shape="square"
-            iconSize="lg"
-            className="size-10"
+            className="h-10 shrink-0 gap-2 px-2.5 whitespace-nowrap"
             aria-label={open ? t("nav.closeNavigation") : t("nav.openNavigation")}
             aria-expanded={Boolean(open)}
             aria-controls="site-drawer"
@@ -132,7 +150,19 @@ export function SiteHeader({ brandName, mailto }: { brandName: string; mailto: s
             }}
           >
             <ThemedLogomark size={compact ? 20 : 24} />
+            <Menu className="size-4 text-muted-foreground" aria-hidden="true" />
           </Button>
+          {/* Subtle affordance beside the mark when closed so touch and first-time visitors see it opens the directory. */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-y-0 left-full ml-1 hidden items-center whitespace-nowrap text-xs font-medium text-muted-foreground sm:flex",
+              FADE,
+              open ? "translate-x-1 opacity-0" : "translate-x-0 opacity-100",
+            )}
+          >
+            {t("nav.menu")}
+          </span>
           {/* Open: the wordmark beside the mark, out of flow so the bar never reflows, one gap (ml-2) after it, fading in with an 8px slide. */}
           <Link
             href={ROUTES.home}
@@ -167,13 +197,52 @@ export function SiteHeader({ brandName, mailto }: { brandName: string; mailto: s
           <ThemedLogo size={wordmark} />
         </Link>
 
-        <div className="flex items-center justify-end gap-2 sm:gap-4">
+        <div className="flex items-center justify-end gap-2 sm:gap-3">
+          {!compact && QUICK_LINKS.length > 0 ? (
+            <nav
+              aria-label={t("nav.siteNavigation")}
+              className={cn(
+                "mr-1 hidden items-center gap-5 lg:flex",
+                FADE,
+                open ? "pointer-events-none opacity-0" : "opacity-100",
+              )}
+            >
+              {QUICK_LINKS.map((item) => {
+                const label = t(`nav.quickLinks.${item.key}`);
+                const active = isQuickLinkActive(pathname, item);
+                const linkClass = cn(
+                  "shrink-0 whitespace-nowrap text-sm font-medium transition-colors duration-micro",
+                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                );
+                return item.external ? (
+                  <a
+                    key={item.key}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {label}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={linkClass}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </nav>
+          ) : null}
           <Button
             type="button"
             variant="ghost"
             shape="square"
             iconSize="md"
-            className="size-10"
+            className="size-10 shrink-0"
             aria-label={t("nav.searchSite")}
             onClick={() => setSearching(true)}
           >

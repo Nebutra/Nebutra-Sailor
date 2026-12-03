@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   );
 }
 
-async function Latest() {
-  const posts = (await essays()).filter((p) => p.slug !== FEATURED).slice(0, 6);
+async function Latest({ lang }: { lang: string }) {
+  const posts = (await essays(lang)).filter((p) => p.slug !== FEATURED).slice(0, 6);
   return <EssayGrid posts={posts.map(toCard)} />;
 }
 
@@ -64,13 +64,13 @@ export default async function SiteHome({ params }: { params: Promise<{ lang: str
       </Band>
 
       <Band>
-        <EssayFeature />
+        <EssayFeature lang={lang} />
       </Band>
 
       <Band>
         <Intro title={t("latest.title")} cn={zh ? undefined : t("latest.titleCn")} />
         <div className="mt-12">
-          <Latest />
+          <Latest lang={lang} />
         </div>
         <More href={ROUTES.journal}>{t("latest.viewAll")}</More>
       </Band>

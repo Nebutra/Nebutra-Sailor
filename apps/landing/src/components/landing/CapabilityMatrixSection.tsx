@@ -1,8 +1,8 @@
 "use client";
 
-import { AuroraBackground, Heading } from "@nebutra/ui/primitives";
+import { Heading } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
-import { AnimateIn, AnimateInGroup } from "./AnimateIn";
+import { RevealGroup } from "@/shared/animation/reveal-group";
 import { AIGatewayCard, BillingCard, MultiTenantCard, RBACCard } from "./capability-cards";
 
 export function CapabilityMatrixSection() {
@@ -13,34 +13,31 @@ export function CapabilityMatrixSection() {
       id="capabilities"
       className="relative w-full scroll-mt-24 overflow-hidden bg-background py-24"
     >
-      {/* Ambient aurora background */}
-      <AuroraBackground variant="subtle" position="center" intensity={0.4} />
-
       <div className="relative z-10 px-8 xl:px-16">
         {/* Section header, as the site's Intro sets one: left on the page grid, the label in
             sentence case above it, no badge pill. */}
-        <AnimateIn preset="emerge" inView className="mb-16 md:mb-20">
+        <div className="mb-16 md:mb-20">
           <p className="mb-4 text-sm text-muted-foreground">{t("badge")}</p>
           <Heading level={2} display className="max-w-3xl">
             {t("title")}
           </Heading>
-        </AnimateIn>
+        </div>
 
-        {/* 2x2 Capability Bento */}
-        <AnimateInGroup inView stagger="normal" className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <AnimateIn preset="fadeUp" className="h-full">
+        {/* 2x2 Capability Bento — CSS/IntersectionObserver RevealGroup (zero GSAP, respects reduced motion) */}
+        <RevealGroup className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="h-full">
             <MultiTenantCard />
-          </AnimateIn>
-          <AnimateIn preset="fadeUp" className="h-full">
+          </div>
+          <div className="h-full">
             <AIGatewayCard />
-          </AnimateIn>
-          <AnimateIn preset="fadeUp" className="h-full">
+          </div>
+          <div className="h-full">
             <RBACCard />
-          </AnimateIn>
-          <AnimateIn preset="fadeUp" className="h-full">
+          </div>
+          <div className="h-full">
             <BillingCard />
-          </AnimateIn>
-        </AnimateInGroup>
+          </div>
+        </RevealGroup>
       </div>
     </section>
   );

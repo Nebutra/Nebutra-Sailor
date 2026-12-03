@@ -13,7 +13,7 @@ import {
   Lightning as Zap,
 } from "@nebutra/icons";
 import { AnimateIn } from "@nebutra/ui/components";
-import { AuroraBackground, Button } from "@nebutra/ui/primitives";
+import { Button } from "@nebutra/ui/primitives";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -93,7 +93,6 @@ export default async function InnovationPage({ params }: { params: Promise<{ lan
     <main id="main-content" className="flex flex-col flex-1 bg-background">
       {/* 1. Hero — R&D Manifesto */}
       <section className="relative pt-32 md:pt-48 pb-24 md:pb-32 overflow-hidden">
-        <AuroraBackground variant="vivid" position="top" intensity={0.6} />
         <div className="relative container mx-auto px-4 max-w-wide">
           <span className="text-sm text-muted-foreground mb-8 block">{t("hero.eyebrow")}</span>
           <AnimateIn preset="fadeUp">
@@ -118,7 +117,6 @@ export default async function InnovationPage({ params }: { params: Promise<{ lan
 
       {/* 2. Harness Timeline — AI Stack 三层演化 (Russian-doll nested layers) */}
       <section className="relative py-24 md:py-32 border-y border-border/50 bg-muted/10 overflow-hidden">
-        <AuroraBackground variant="subtle" position="center" intensity={0.4} />
         <div className="relative container mx-auto px-4 max-w-wide">
           <div className="max-w-3xl mb-16 md:mb-20">
             <span className="text-sm text-muted-foreground mb-4 block">{t("harness.eyebrow")}</span>
@@ -547,7 +545,6 @@ export default async function InnovationPage({ params }: { params: Promise<{ lan
 
       {/* 8. CTA */}
       <section className="relative py-32 md:py-48 border-t border-border/50 overflow-hidden">
-        <AuroraBackground variant="vivid" position="bottom" intensity={0.7} />
         <div className="relative container mx-auto px-4 text-center max-w-4xl">
           <div className="inline-block mb-6 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
             <span className="text-sm text-primary">{t("cta.eyebrow")}</span>

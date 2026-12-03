@@ -119,17 +119,11 @@
    * @nebutra/tokens/styles.css (imported above) so every app shares one
    * implementation. Do not re-declare them here — a layered copy would lose
    * to the unlayered token rule anyway, which is how this file previously
-   * carried a second, silently-dead copy. */
-
-  @view-transition {
-    navigation: auto;
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 180ms;
-    animation-timing-function: ease-out;
-  }
+   * carried a second, silently-dead copy.
+   *
+   * Route entrances are handled once by PageTransition (`.site-page-enter`),
+   * so do not register `@view-transition { navigation: auto }` here or every
+   * navigation double-animates. */
 }
 /*---break---
  */

@@ -51,7 +51,7 @@ export const FEATURE_GROUP_TOKENS: Record<string, FeatureGroupTokens> = {
     auroraColors: ["var(--brand-accent)", "hsl(var(--primary))", "#06b6d4", "#38bdf8"],
     ambient: "subtle",
     icon: Droplet,
-    docsPath: "design/tokens",
+    docsPath: "customization/theming",
   },
   commerce: {
     auroraColors: ["var(--status-success)", "#06b6d4", "#34d399", "#0ea5e9"],
@@ -63,7 +63,7 @@ export const FEATURE_GROUP_TOKENS: Record<string, FeatureGroupTokens> = {
     auroraColors: ["var(--status-success)", "#3b82f6", "#22d3ee", "#34d399"],
     ambient: "subtle",
     icon: Api,
-    docsPath: "development/api-gateway",
+    docsPath: "api-reference/overview",
   },
   ops: {
     auroraColors: ["var(--status-warning)", "var(--status-success)", "#fbbf24", "#84cc16"],

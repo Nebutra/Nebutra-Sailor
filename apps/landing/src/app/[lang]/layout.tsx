@@ -155,43 +155,33 @@ export default async function LangLayout({ children, params }: LangLayoutProps) 
   const messages = await getCachedMessages(locale);
 
   // Only ship the namespaces that are actually consumed by client components
-  // ("use client") to the browser — server-only namespaces (metadata, hero,
-  // featuresPage, comingSoon, roadmapMeta, blogMeta, getLicenseMeta,
-  // changelogMeta, licensing, notFound, ui, logoStrip, icpFooter) are stripped
-  // to keep the JS bundle lean (~979 keys → client-relevant subset).
-  //
-  // solutionsCatalog (hero/useCases/FAQ for the solution detail pages) is
-  // deliberately NOT listed here — it is read server-side only. The client-only
-  // mega-menu / mobile drawer read the small `solutionsNav` / `resourcesCatalog`
-  // namespaces instead (group + item label/tagline only).
-  const CLIENT_NAMESPACES = [
-    "siteShell",
-    "siteMap",
-    "nav",
-    "licenseWizard",
-    // legalPages is NOT here: 34 KB, read on the client only by the contact
-    // form, which gets its own provider in (legal)/contact/page.tsx.
-    "monorepoTree",
-    "microLanding",
-    // landing / blogShowcase / stats / features are NOT here: no
-    // client component reads them (they render on the server), and they were
-    // ~10 KB of every page's HTML in every locale.
-    "designSystem",
-    "cta",
-    "footer",
-    "useCases",
-    // Market × language picker (Navbar chrome) — client-only
-    "MarketLocalePicker",
-    // Navbar mega-menu / mobile drawer (template chrome) — client-only, small
-    "solutionsNav",
-    "resourcesCatalog",
-    // The template's own starter site — StarterFooter/StarterNav/StarterPricing
-    // ("use client") read messages/en.json -> site.* via useTranslations().
-    "site",
-    // compliance.icp: two labels for the ICP record StarterFooter renders when
-    // NEXT_PUBLIC_ICP_NUMBER is set.
-    "compliance",
-  ] as const;
+  // ("use client") on this site variant. Page-scoped client forms/wizards
+  // (`legalPages.contact.form`, `licenseWizard`, `solutionsCatalog.vcDirectory`)
+  // mount their own narrow <NextIntlClientProvider> on their own routes so
+  // every other page stays lean.
+  const CLIENT_NAMESPACES =
+    SITE_ID === "template"
+      ? ([
+          "site",
+          "compliance",
+          "MarketLocalePicker",
+          "footer",
+          "cta",
+          "nav",
+          "solutionsNav",
+          "resourcesCatalog",
+          "notFound",
+        ] as const)
+      : ([
+          "siteShell",
+          "siteMap",
+          "microLanding.capability",
+          "microLanding.cta",
+          "cta",
+          "footer",
+          "MarketLocalePicker",
+          "notFound",
+        ] as const);
 
   const clientMessages = pickMessages(messages, CLIENT_NAMESPACES);
 
