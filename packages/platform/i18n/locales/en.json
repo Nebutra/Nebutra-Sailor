@@ -1509,6 +1509,178 @@
       "events": "Events",
       "users": "Users"
     },
+    "publicConsole": {
+      "seoTitle": "{brandName} — Live Console",
+      "seoDescription": "Explore {brandName}'s multi-tenant workspace, analytics, billing, team access, and audit trail in an interactive sandbox.",
+      "sandboxBadge": "Live sandbox",
+      "sampleDataBadge": "Sample data",
+      "liveDataBadge": "Live metrics",
+      "signIn": "Sign in",
+      "openWorkspace": "Open workspace",
+      "switchWorkspace": "Switch workspace",
+      "workspacesLabel": "Sample workspaces",
+      "navAria": "Console sections",
+      "planPro": "Pro",
+      "planBusiness": "Business",
+      "tabs": {
+        "overview": "Overview",
+        "analytics": "Analytics",
+        "team": "Team & Access",
+        "billing": "Billing",
+        "security": "API & Audit"
+      },
+      "ctaCard": {
+        "title": "Bring your own team",
+        "body": "Sign in to connect real data, invite teammates, and deploy your own workspace.",
+        "action": "Sign in to start"
+      },
+      "overview": {
+        "title": "Workspace overview",
+        "subtitle": "Multi-tenant activity across authentication, billing, and APIs",
+        "stats": {
+          "members": "Active seats",
+          "requests": "API calls (30d)",
+          "latency": "P95 latency",
+          "mrr": "Monthly recurring",
+          "deltaSeats": "+4 this week",
+          "deltaRequests": "+18.4%",
+          "deltaLatency": "99.98% uptime",
+          "deltaMrr": "Net retention 114%"
+        },
+        "chartTitle": "14-day request volume",
+        "chartSubtitle": "Tenant-isolated gateway throughput across all regions",
+        "chartStart": "14 days ago",
+        "chartEnd": "Today",
+        "feedTitle": "Recent activity",
+        "filters": {
+          "all": "All",
+          "auth": "Auth",
+          "billing": "Billing",
+          "api": "API"
+        },
+        "events": {
+          "deploy": {
+            "title": "Production release 2.4 verified",
+            "meta": "Zero-downtime rollout across US-East and AP-East",
+            "status": "Healthy",
+            "time": "2m ago"
+          },
+          "sso": {
+            "title": "Passkey and 2FA policy enforced",
+            "meta": "Applied to all workspace members automatically",
+            "status": "Verified",
+            "time": "16m ago"
+          },
+          "invoice": {
+            "title": "Monthly subscription invoice settled",
+            "meta": "Receipt dispatched via automated billing rail",
+            "status": "Paid",
+            "time": "1h ago"
+          },
+          "webhook": {
+            "title": "Signed webhook batch acknowledged",
+            "meta": "184 events delivered in 78 ms median latency",
+            "status": "Delivered",
+            "time": "2h ago"
+          },
+          "key": {
+            "title": "Scoped server API key rotated",
+            "meta": "Previous secret revoked with zero failed calls",
+            "status": "Rotated",
+            "time": "5h ago"
+          }
+        }
+      },
+      "analytics": {
+        "title": "Usage & analytics",
+        "subtitle": "Tenant-scoped event metering, retention, and gateway health",
+        "totalEvents": "Total events",
+        "activeUsers": "Active users",
+        "conversions": "Conversions",
+        "projectedRevenue": "30-day revenue",
+        "regionsTitle": "Traffic by region",
+        "regionsSubtitle": "Edge-routed requests over the last 30 days",
+        "regionUs": "US-East",
+        "regionEu": "EU-Central",
+        "regionAp": "AP-East",
+        "endpointsTitle": "Top API endpoints",
+        "colEndpoint": "Endpoint",
+        "colCalls": "Calls",
+        "colLatency": "P95",
+        "colSuccess": "Success"
+      },
+      "team": {
+        "title": "Team & access",
+        "subtitle": "Workspace-isolated roles, passkeys, and two-factor enforcement",
+        "inviteButton": "Simulate invite",
+        "invitedButton": "Invite queued",
+        "filterAll": "All",
+        "filterAdmins": "Admins",
+        "filterMfa": "2FA active",
+        "mfaOn": "2FA active",
+        "pendingInvite": "Pending invite",
+        "roles": {
+          "owner": "Owner",
+          "admin": "Admin",
+          "developer": "Developer",
+          "viewer": "Viewer"
+        },
+        "members": {
+          "aria": "Aria Chen",
+          "marcus": "Marcus Vance",
+          "sora": "Sora Takahashi",
+          "elena": "Elena Rostova",
+          "david": "David Park"
+        }
+      },
+      "billing": {
+        "title": "Plan & billing",
+        "subtitle": "Seat-based subscriptions with global card and China local payment rails",
+        "monthly": "Monthly",
+        "yearly": "Yearly (-17%)",
+        "activeBadge": "Active",
+        "renewalMonthly": "Renews monthly · cancel anytime in two clicks",
+        "renewalYearly": "Billed annually · includes two months free",
+        "seatsLabel": "Included workspace seats",
+        "primaryRail": "Primary card",
+        "localRail": "WeChat Pay & Alipay",
+        "localRailDesc": "Enabled automatically for mainland China checkout",
+        "defaultBadge": "Default",
+        "readyBadge": "Ready",
+        "invoicesTitle": "Recent invoices",
+        "paidBadge": "Paid"
+      },
+      "security": {
+        "title": "API keys & audit trail",
+        "subtitle": "Scoped credentials and tamper-evident logs for every sensitive workspace action",
+        "keysTitle": "Active API keys",
+        "copyLabel": "Copy",
+        "copiedLabel": "Copied",
+        "auditTitle": "Security audit log",
+        "auditRows": {
+          "passkey": {
+            "action": "Passkey registered",
+            "target": "MacBook Pro · Touch ID",
+            "time": "14m ago"
+          },
+          "role": {
+            "action": "Role updated to Admin",
+            "target": "Marcus Vance",
+            "time": "2h ago"
+          },
+          "webhook": {
+            "action": "Webhook signing secret verified",
+            "target": "billing.invoice.paid",
+            "time": "6h ago"
+          },
+          "export": {
+            "action": "Workspace audit bundle exported",
+            "target": "JSONL · 412 events",
+            "time": "1d ago"
+          }
+        }
+      }
+    },
     "cofounderMatchDiscoverDeck": {
       "joinTheCofounderPool": "Join the cofounder pool",
       "becomeDiscoverableToOther": "Become discoverable to other founders — opt in to start matching. You’re opt-out by default; leave anytime.",
