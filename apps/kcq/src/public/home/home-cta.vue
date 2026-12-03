@@ -211,7 +211,9 @@ const portals = computed(() => [
   color: var(--kcq-accent-text);
   text-decoration: none;
 }
-.tv-accent-link:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .tv-accent-link:hover {
+    text-decoration: underline;
+  }
 }
 </style>

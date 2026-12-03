@@ -21,6 +21,7 @@ import {
   buildSsrPreview,
   HERO_MARKETS,
   type HeroMarketId,
+  miniAreaChart,
   sparklinePoints,
   tradingDate,
 } from "./bars";
@@ -110,6 +111,26 @@ function marketName(id: HeroMarketId): string {
 function currencyOf(id: HeroMarketId): string {
   return CURRENCY_BY_MARKET[id];
 }
+
+const marketById = (id: HeroMarketId) => HERO_MARKETS.find((item) => item.id === id)!;
+
+const cnPulse = computed(() => miniAreaChart(feed.seriesBySymbol["600519"]));
+const cryptoPulse = computed(() => miniAreaChart(feed.seriesBySymbol.BTCUSDT));
+const usTechPulse = computed(() => {
+  const nvda = miniAreaChart(feed.seriesBySymbol.NVDA);
+  const aapl = miniAreaChart(feed.seriesBySymbol.AAPL);
+  const nvdaMag = Math.max(4, Math.abs(nvda.returnPct) + 10);
+  const aaplMag = Math.max(4, Math.abs(aapl.returnPct) + 10);
+  const nvdaShare = Math.round((nvdaMag / (nvdaMag + aaplMag)) * 100);
+  return {
+    nvda,
+    aapl,
+    nvdaShare,
+    aaplShare: 100 - nvdaShare,
+  };
+});
+const cnAreaGradId = `kcq-cn-pulse-${useId()}`;
+const cryptoAreaGradId = `kcq-crypto-pulse-${useId()}`;
 
 let chart: HeroChart | undefined;
 let disposed = false;
@@ -445,6 +466,173 @@ onBeforeUnmount(() => {
         </a>
       </aside>
     </div>
+
+    <!-- TradingView 3-Up Cross-Asset Market Pulse Row (home-02-y900.png & home-03-y1800.png) -->
+    <div class="tv-pulse-grid" :aria-label="t('home.summary.pulse.regionLabel')">
+      <!-- Card 1: China Core Equities Mini-Area Card -->
+      <button
+        type="button"
+        class="tv-pulse-card tv-card"
+        :data-active="feed.activeId.value === '600519' || undefined"
+        @click="onRowSelect('600519')"
+      >
+        <span class="tv-pulse-head">
+          <span class="tv-pulse-title-group">
+            <span class="tv-pulse-logo" aria-hidden="true">
+              <img :src="marketById('600519').logo" alt="" width="28" height="28" decoding="sync" />
+            </span>
+            <span class="tv-pulse-title">{{ t("home.summary.pulse.cnTitle") }}</span>
+            <span class="tv-code-badge t-num" translate="no">600519</span>
+          </span>
+          <span
+            class="tv-pulse-delta t-num"
+            :data-trend="(feed.quotes.value['600519']?.changePercent ?? 0) >= 0 ? 'up' : 'down'"
+          >
+            {{ signedPct(feed.quotes.value["600519"]?.changePercent ?? 0) }}
+          </span>
+        </span>
+
+        <span class="tv-pulse-quote t-num">
+          <strong>{{ price(feed.quotes.value["600519"]?.last ?? 0) }}</strong>
+          <small translate="no">CNY</small>
+        </span>
+
+        <svg class="tv-pulse-area" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient :id="cnAreaGradId" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--kcq-accent)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--kcq-accent)" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path v-if="cnPulse.areaPath" :d="cnPulse.areaPath" :fill="`url(#${cnAreaGradId})`" />
+          <path
+            v-if="cnPulse.linePath"
+            :d="cnPulse.linePath"
+            fill="none"
+            stroke="var(--kcq-accent)"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <span class="tv-pulse-range t-num">
+          <span>{{ t("home.summary.pulse.range60d") }} {{ price(cnPulse.low) }}</span>
+          <span class="tv-range-gauge" aria-hidden="true">
+            <span class="tv-range-dot" :style="{ left: `${cnPulse.positionPct}%` }" />
+          </span>
+          <span>{{ price(cnPulse.high) }}</span>
+        </span>
+      </button>
+
+      <!-- Card 2: 24/7 Spot Crypto Mini-Area Card -->
+      <button
+        type="button"
+        class="tv-pulse-card tv-card"
+        :data-active="feed.activeId.value === 'BTCUSDT' || undefined"
+        @click="onRowSelect('BTCUSDT')"
+      >
+        <span class="tv-pulse-head">
+          <span class="tv-pulse-title-group">
+            <span class="tv-pulse-logo" aria-hidden="true">
+              <img :src="marketById('BTCUSDT').logo" alt="" width="28" height="28" decoding="sync" />
+            </span>
+            <span class="tv-pulse-title">{{ t("home.summary.pulse.cryptoTitle") }}</span>
+            <span class="tv-code-badge t-num" translate="no">BTCUSDT</span>
+          </span>
+          <span
+            class="tv-pulse-delta t-num"
+            :data-trend="(feed.quotes.value.BTCUSDT?.changePercent ?? 0) >= 0 ? 'up' : 'down'"
+          >
+            {{ signedPct(feed.quotes.value.BTCUSDT?.changePercent ?? 0) }}
+          </span>
+        </span>
+
+        <span class="tv-pulse-quote t-num">
+          <strong>{{ price(feed.quotes.value.BTCUSDT?.last ?? 0) }}</strong>
+          <small translate="no">USDT</small>
+        </span>
+
+        <svg class="tv-pulse-area" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient :id="cryptoAreaGradId" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--kcq-up)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--kcq-up)" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path v-if="cryptoPulse.areaPath" :d="cryptoPulse.areaPath" :fill="`url(#${cryptoAreaGradId})`" />
+          <path
+            v-if="cryptoPulse.linePath"
+            :d="cryptoPulse.linePath"
+            fill="none"
+            stroke="var(--kcq-up)"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <span class="tv-pulse-range t-num">
+          <span>{{ t("home.summary.pulse.range60d") }} {{ price(cryptoPulse.low) }}</span>
+          <span class="tv-range-gauge" aria-hidden="true">
+            <span class="tv-range-dot" :style="{ left: `${cryptoPulse.positionPct}%` }" />
+          </span>
+          <span>{{ price(cryptoPulse.high) }}</span>
+        </span>
+      </button>
+
+      <!-- Card 3: US Tech Relative Momentum Card (home-03-y1800.png Dominance Bar Style) -->
+      <div class="tv-pulse-card tv-pulse-compare tv-card">
+        <div class="tv-pulse-head">
+          <span class="tv-pulse-title">{{ t("home.summary.pulse.usTitle") }}</span>
+          <span class="tv-pulse-sub">{{ t("home.summary.pulse.usSub") }}</span>
+        </div>
+
+        <div class="tv-dominance-stats t-num">
+          <div class="tv-dom-stat">
+            <span class="tv-dom-label"><i class="is-nvda" aria-hidden="true" />NVDA</span>
+            <strong>{{ signedPct(usTechPulse.nvda.returnPct) }}</strong>
+          </div>
+          <div class="tv-dom-stat">
+            <span class="tv-dom-label"><i class="is-aapl" aria-hidden="true" />AAPL</span>
+            <strong>{{ signedPct(usTechPulse.aapl.returnPct) }}</strong>
+          </div>
+        </div>
+
+        <div class="tv-dominance-bar" aria-hidden="true">
+          <span class="tv-dom-seg is-nvda" :style="{ width: `${usTechPulse.nvdaShare}%` }" />
+          <span class="tv-dom-seg is-aapl" :style="{ width: `${usTechPulse.aaplShare}%` }" />
+        </div>
+
+        <div class="tv-dom-rows">
+          <button
+            v-for="id in (['NVDA', 'AAPL'] as const)"
+            :key="id"
+            type="button"
+            class="tv-dom-row"
+            :data-active="feed.activeId.value === id || undefined"
+            @click="onRowSelect(id)"
+          >
+            <span class="tv-pulse-logo" aria-hidden="true">
+              <img :src="marketById(id).logo" alt="" width="26" height="26" decoding="sync" />
+            </span>
+            <span class="tv-dom-sym">
+              <strong>{{ marketName(id) }}</strong>
+              <span class="tv-code-badge t-num" translate="no">{{ id }}</span>
+            </span>
+            <span class="tv-dom-quote t-num">
+              <strong>{{ price(feed.quotes.value[id]?.last ?? 0) }} <small>USD</small></strong>
+              <span
+                class="tv-watch-delta"
+                :data-trend="(feed.quotes.value[id]?.changePercent ?? 0) >= 0 ? 'up' : 'down'"
+              >
+                {{ signedPct(feed.quotes.value[id]?.changePercent ?? 0) }}
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 <style scoped>
@@ -469,9 +657,14 @@ onBeforeUnmount(() => {
   color: var(--kcq-ink);
   text-decoration: none;
 }
-.tv-summary-heading-link:hover {
-  color: var(--kcq-accent-text);
-  text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+  .tv-summary-heading-link:hover {
+    color: var(--kcq-accent-text);
+    text-decoration: none;
+  }
+  .tv-summary-heading-link:hover .tv-summary-chevron {
+    transform: translateX(3px);
+  }
 }
 .tv-summary-h2 {
   font-family: var(--kcq-font-display);
@@ -482,9 +675,6 @@ onBeforeUnmount(() => {
 }
 .tv-summary-chevron {
   transition: transform var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
-}
-.tv-summary-heading-link:hover .tv-summary-chevron {
-  transform: translateX(3px);
 }
 
 .tv-category-pills {
@@ -983,8 +1173,244 @@ onBeforeUnmount(() => {
   color: var(--kcq-accent-text);
   text-decoration: none;
 }
-.tv-watchlist-more:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .tv-watchlist-more:hover {
+    text-decoration: underline;
+  }
+}
+
+/* TradingView 3-Up Cross-Asset Pulse Row */
+.tv-pulse-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .tv-pulse-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.tv-pulse-card {
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--klc-motion-dur-fast) var(--klc-motion-ease-out),
+    background-color var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
+}
+.tv-pulse-compare {
+  cursor: default;
+}
+.tv-pulse-card[data-active] {
+  border-color: color-mix(in oklab, var(--kcq-accent) 60%, var(--kcq-rule));
+}
+@media (hover: hover) and (pointer: fine) {
+  button.tv-pulse-card:hover {
+    border-color: var(--kcq-rule-strong);
+    background: var(--kcq-hover);
+  }
+}
+.tv-pulse-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.tv-pulse-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.tv-pulse-logo {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--kcq-rule);
+}
+.tv-pulse-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tv-pulse-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--kcq-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tv-pulse-sub {
+  font-size: 12px;
+  color: var(--kcq-ink-2);
+  white-space: nowrap;
+}
+.tv-pulse-delta {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tv-pulse-delta[data-trend="up"] {
+  color: var(--kcq-up);
+}
+.tv-pulse-delta[data-trend="down"] {
+  color: var(--kcq-down);
+}
+.tv-pulse-quote {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.tv-pulse-quote strong {
+  font-family: var(--kcq-font-display);
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--kcq-ink);
+}
+.tv-pulse-quote small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--kcq-ink-2);
+}
+.tv-pulse-area {
+  width: 100%;
+  height: 68px;
+}
+.tv-pulse-range {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--kcq-ink-2);
+}
+.tv-range-gauge {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--kcq-control);
+}
+.tv-range-dot {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--kcq-accent);
+  transform: translate(-50%, -50%);
+}
+
+/* Dominance / Comparison Pulse Card (home-03-y1800.png) */
+.tv-dominance-stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.tv-dom-stat {
+  display: grid;
+  gap: 2px;
+}
+.tv-dom-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--kcq-ink-2);
+}
+.tv-dom-label i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+.tv-dom-label i.is-nvda,
+.tv-dom-seg.is-nvda {
+  background: var(--kcq-accent);
+}
+.tv-dom-label i.is-aapl,
+.tv-dom-seg.is-aapl {
+  background: var(--kcq-up);
+}
+.tv-dom-stat strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--kcq-ink);
+}
+.tv-dominance-bar {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.tv-dom-seg {
+  height: 100%;
+  border-radius: 999px;
+}
+.tv-dom-rows {
+  display: grid;
+  gap: 4px;
+}
+.tv-dom-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.tv-dom-row[data-active] {
+  background: var(--kcq-control);
+  border-color: var(--kcq-rule);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tv-dom-row:not([data-active]):hover {
+    background: var(--kcq-hover);
+  }
+}
+.tv-dom-sym {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.tv-dom-sym strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kcq-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tv-dom-quote {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+}
+.tv-dom-quote strong {
+  color: var(--kcq-ink);
+}
+.tv-dom-quote small {
+  font-size: 10px;
+  color: var(--kcq-ink-2);
 }
 
 @media (max-width: 479px) {

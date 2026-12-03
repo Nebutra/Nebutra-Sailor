@@ -50,6 +50,8 @@ describe("landing chart data source", () => {
     const signal = new AbortController().signal;
     const moutai = await source.instruments.resolve(HERO_MARKETS[0]!.instrument.id, signal);
     const btc = await source.instruments.resolve(HERO_MARKETS[1]!.instrument.id, signal);
+    expect(moutai.sessionId).toBe("CN");
+    expect(btc.sessionId).toBe("BINANCE_SPOT");
 
     const moutaiFrames = vi.fn();
     const btcFrames = vi.fn();

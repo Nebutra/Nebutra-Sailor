@@ -63,9 +63,9 @@ const chapter = computed(() => {
 const DOCK_ITEMS = [
   { key: "agent", href: "#agent", active: true },
   { key: "summary", href: "#summary", active: false },
+  { key: "ideas", href: "#ideas", active: false },
+  { key: "performance", href: "#performance", active: false },
   { key: "scripts", href: "#developers", active: false },
-  { key: "rendering", href: "#rendering", active: false },
-  { key: "labs", href: "#labs", active: false },
 ] as const;
 
 const METRIC_ICONS: readonly IconName[] = ["grid", "search", "spark", "bell"];
@@ -144,7 +144,6 @@ const progress = computed(() =>
 );
 const state = (index: number) =>
   index < step.value ? "done" : index === running.value ? "running" : "queued";
-const format = (input: object) => JSON.stringify(input);
 const { copy, copied, text: copiedText } = useClipboard({ copiedDuring: 1600, legacy: true });
 </script>
 <template>
@@ -247,7 +246,7 @@ const { copy, copied, text: copiedText } = useClipboard({ copiedDuring: 1600, le
                       <KcqIcon v-if="state(index) === 'done'" name="check" :size="12" />
                     </span>
                     <span class="call-head">
-                      <span class="call-name" translate="no" :title="format(call.input)">{{ call.tool }}</span>
+                      <span class="call-name" translate="no">{{ call.tool }}</span>
                       <span class="call-safety" :data-safety="call.safety">{{ t(`home.agent.safety.${call.safety}`) }}</span>
                     </span>
                     <span class="call-result">
@@ -709,9 +708,13 @@ const { copy, copied, text: copiedText } = useClipboard({ copiedDuring: 1600, le
   text-align: left;
   cursor: copy;
 }
-.suggestion[data-copied],
-.suggestion:hover {
+.suggestion[data-copied] {
   color: var(--kcq-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .suggestion:hover {
+    color: var(--kcq-ink);
+  }
 }
 .console-note {
   padding: 0 16px 12px;

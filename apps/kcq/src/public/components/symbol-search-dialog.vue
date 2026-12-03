@@ -118,9 +118,8 @@ onMounted(() => window.addEventListener("keydown", onWindowKey));
 onBeforeUnmount(() => window.removeEventListener("keydown", onWindowKey));
 </script>
 <template>
-  <Teleport to="body">
+  <Teleport v-if="open" to="body">
     <div
-      v-if="open"
       class="tv-search-backdrop"
       role="presentation"
       @click.self="emit('close')"
