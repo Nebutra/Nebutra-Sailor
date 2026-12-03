@@ -43,14 +43,16 @@ function originFromUrl(raw: string | undefined): string | null {
   }
 }
 
-/** App / auth hosts the navbar session probe and sign-out hop talk to. */
+/** App / auth / API hosts that navbar probes, sign-out, and Studio presets talk to. */
 function firstPartyConnectOrigins(): string[] {
   const origins = new Set<string>();
   for (const raw of [
     process.env.NEXT_PUBLIC_APP_URL,
     process.env.NEXT_PUBLIC_AUTH_URL,
+    process.env.NEXT_PUBLIC_API_URL,
     getBrandOrigin("app"),
     getBrandOrigin("auth"),
+    getBrandOrigin("api"),
   ]) {
     const origin = originFromUrl(raw);
     if (origin) origins.add(origin);
@@ -190,7 +192,8 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [],
       afterFiles: [{ source: "/sitemap.xml", destination: "/sitemap-index.xml" }],
-      fallback: [{ source: "/api/:path*", destination: `${apiOrigin}/:path*` }],
+      // Gateway routes live under /api/* (e.g. /api/v1/studio/presets), so preserve the /api prefix.
+      fallback: [{ source: "/api/:path*", destination: `${apiOrigin}/api/:path*` }],
     };
   },
 
@@ -252,6 +255,7 @@ const nextConfig: NextConfig = {
       // floating-ui runtime, ~25 KB gzip) loaded on every page.
       "@nebutra/ui/layout",
       "@nebutra/ui/patterns",
+      "@nebutra/ui/hooks",
       "@nebutra/icons",
       "@nebutra/brand",
     ],

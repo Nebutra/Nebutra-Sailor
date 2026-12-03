@@ -1,4 +1,6 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pickMessages } from "@nebutra/i18n/messages";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { sitePageMeta } from "@/nebutra/seo";
 import { StudioWorkbench } from "@/nebutra/studio/studio-workbench";
@@ -22,9 +24,20 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function StudioPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   setRequestLocale(lang);
+  const [messages, tStudio] = await Promise.all([
+    getMessages({ locale: lang }),
+    getTranslations({ locale: lang, namespace: "sailorStudio" }),
+  ]);
+
   return (
-    <section className="flex min-h-0 flex-1 flex-col" aria-label="Sailor Studio">
-      <StudioWorkbench />
-    </section>
+    <main
+      id="main-content"
+      className="flex min-h-0 flex-1 flex-col"
+      aria-label={tStudio("aria.studio")}
+    >
+      <NextIntlClientProvider locale={lang} messages={pickMessages(messages, ["sailorStudio"])}>
+        <StudioWorkbench />
+      </NextIntlClientProvider>
+    </main>
   );
 }

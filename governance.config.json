@@ -2700,10 +2700,6 @@
         "count": 3
       },
       {
-        "file": "apps/landing/src/nebutra/studio/studio-workbench.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/sailor-docs/src/components/feedback/client.tsx",
         "count": 2
       },

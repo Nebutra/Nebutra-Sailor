@@ -5782,5 +5782,197 @@
       },
       "backToStatus": "Back to status"
     }
+  },
+  "sailorStudio": {
+    "title": "Sailor Studio",
+    "aria": {
+      "studio": "Sailor Studio",
+      "controls": "Studio controls",
+      "steps": "Steps",
+      "preview": "Preview",
+      "previewPage": "Preview page",
+      "previewWidth": "Preview width",
+      "catalogFrame": "Component catalog",
+      "yourPresets": "Your presets",
+      "category": "Category",
+      "searchComponents": "Search components",
+      "searchLanguages": "Search languages",
+      "accentColor": "Accent color",
+      "accentColorHex": "Accent color hex",
+      "accentSwatch": "Accent {hex}",
+      "pickAnyAccent": "Pick any accent color",
+      "neutrals": "Neutrals",
+      "cornerRadius": "Corner radius",
+      "density": "Density",
+      "bodyFace": "Body face",
+      "headingFace": "Heading face",
+      "headingWeight": "Heading weight",
+      "codeFace": "Code face",
+      "firstVisitMode": "Mode a visitor sees first",
+      "tintLogo": "Paint the wordmark in the language's brand color",
+      "resetKnob": "Reset {title} to default",
+      "deletePreset": "Delete {name}",
+      "trend": "{title} trend"
+    },
+    "controls": {
+      "hide": "Hide controls",
+      "show": "Show controls",
+      "nextStep": "Next: {step}"
+    },
+    "steps": {
+      "look": {
+        "label": "Look",
+        "title": "Choose a look",
+        "hint": "A design language to start from. You can adjust it next."
+      },
+      "adjust": {
+        "label": "Adjust",
+        "title": "Make it yours",
+        "hint": "Four knobs change most of what a page reads as."
+      },
+      "apply": {
+        "label": "Apply",
+        "title": "Put it on a project",
+        "hint": "One command, for a new project or one you already have."
+      }
+    },
+    "suites": {
+      "dashboard": "Dashboard",
+      "pricing": "Pricing",
+      "forms": "Sign-up",
+      "aiChat": "AI chat",
+      "components": "All components"
+    },
+    "viewports": {
+      "desktop": "Desktop, 1440 × 1024",
+      "laptop": "Laptop, 1280 × 800",
+      "phone": "Phone, 390 × 844"
+    },
+    "mode": {
+      "switchToLight": "Preview in light mode",
+      "switchToDark": "Preview in dark mode"
+    },
+    "look": {
+      "searchPlaceholder": "Search languages",
+      "empty": "Nothing matches “{query}”."
+    },
+    "knobs": {
+      "default": "Default",
+      "reset": "Reset",
+      "resetAll": "Reset all",
+      "customizedCount": "{count, plural, one {# change} other {# changes}}",
+      "accentColor": "Accent color",
+      "neutrals": "Neutrals",
+      "cornerRadius": "Corner radius",
+      "density": "Density",
+      "moreTrigger": "More — type, exact color, first visit",
+      "moreChanged": "· {count} changed",
+      "exactAccent": "Exact accent",
+      "hexPlaceholder": "#rrggbb",
+      "bodyFace": "Body face",
+      "headingFace": "Heading face",
+      "headingWeight": "Heading weight",
+      "codeFace": "Code face",
+      "firstVisitIn": "First visit in",
+      "tintLogo": "Logo in the brand color",
+      "values": {
+        "base": "Default",
+        "none": "None",
+        "sm": "S",
+        "md": "M",
+        "lg": "L",
+        "full": "Full",
+        "cool": "Cool",
+        "neutral": "Neutral",
+        "warm": "Warm",
+        "compact": "Compact",
+        "comfortable": "Comfortable",
+        "spacious": "Spacious",
+        "light": "Light",
+        "dark": "Dark",
+        "off": "Off",
+        "on": "On",
+        "sans": "Same as body"
+      }
+    },
+    "applyBar": {
+      "asDesigned": "As designed",
+      "changes": "{count, plural, one {# change} other {# changes}}",
+      "copy": "Copy",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied",
+      "seeSite": "See it as a site"
+    },
+    "proposal": {
+      "agent": "Your agent",
+      "intro": "proposed this look.",
+      "changed": "You have changed it — hand back the new command.",
+      "unchanged": "Look it over; approve by handing the command back.",
+      "copyUpdated": "Copy updated command",
+      "approveCopy": "Approve · copy command",
+      "copied": "Copied — paste it to your agent",
+      "dismiss": "Dismiss"
+    },
+    "presets": {
+      "heading": "Your presets",
+      "saveLook": "Save this look",
+      "saving": "Saving",
+      "save": "Save",
+      "cancel": "Cancel",
+      "namePlaceholder": "Name this look (optional)",
+      "nameLabel": "Preset name",
+      "empty": "Nothing saved yet. Your agent can pull what you save here.",
+      "signedOutBody": "Sign in to save looks so your agent can pull them with",
+      "signIn": "Sign in",
+      "saveError": "Could not save this look. Try again.",
+      "deleteError": "Could not delete that preset. Try again.",
+      "delete": "Delete preset",
+      "time": {
+        "justNow": "just now",
+        "minutes": "{count}m ago",
+        "hours": "{count}h ago",
+        "days": "{count}d ago"
+      }
+    },
+    "output": {
+      "yourPreset": "Your preset",
+      "yourPresetHint": "The whole look, as one code",
+      "handToAgent": "Hand to your agent",
+      "handToAgentHint": "Paste into Claude Code, Codex, or Cursor — it applies this look and can propose the next",
+      "existingProject": "Existing project",
+      "existingProjectHint": "Run it at the project root",
+      "newProject": "New project",
+      "share": "Share",
+      "shareHint": "Opens Studio on this look",
+      "copy": "Copy",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied",
+      "seeSite": "See it as a site",
+      "contrast": "Contrast",
+      "contrastHint": "WCAG ratio for the three pairs that carry text",
+      "textOnCanvas": "Text on canvas",
+      "mutedText": "Muted text",
+      "buttonLabel": "Button label",
+      "contrastFail": "Fail",
+      "tokensTrigger": "Tokens — the values the preview resolves"
+    },
+    "catalog": {
+      "allComponents": "All components",
+      "backToComponents": "Components",
+      "searchPlaceholder": "Search components…",
+      "noMatches": "No component matches “{query}”.",
+      "noDemo": "No demo yet",
+      "noDemoDetail": "This component has no demo yet.",
+      "demoCount": "{count, plural, one {# demo} other {# demos}}",
+      "stable": "Stable",
+      "experimental": "Experimental",
+      "fromImport": "From {path}. Open a demo's code for the exact imports, or add it to a project with its command.",
+      "copyAddCommand": "Copy add command",
+      "previewTab": "Preview",
+      "codeTab": "Code",
+      "sourceUnavailable": "Source unavailable.",
+      "renderFailed": "{id} failed to render",
+      "demoMissing": "{id} is missing"
+    }
   }
 }

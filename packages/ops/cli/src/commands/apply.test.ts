@@ -49,14 +49,30 @@ describe("nebutra apply", () => {
   });
 
   it("--only fonts keeps the colours, --only theme keeps the faces", () => {
-    const current = { base: "linear" as const, brandColor: "#7c3aed", sans: "Inter" as const };
+    const current = {
+      base: "linear" as const,
+      brandColor: "#7c3aed",
+      tintLogo: true,
+      sans: "Inter" as const,
+    };
     const next = { base: "stripe" as const, sans: "Manrope" as const };
     expect(mergePreset(current, next, "fonts")).toEqual({
       base: "linear",
       brandColor: "#7c3aed",
+      tintLogo: true,
       sans: "Manrope",
     });
     expect(mergePreset(current, next, "theme")).toEqual({ base: "stripe", sans: "Inter" });
+  });
+
+  it("--only theme applies tintLogo parity with full apply", () => {
+    const current = { base: "factory" as const, sans: "Geist" as const };
+    const next = { base: "linear" as const, tintLogo: true, sans: "Inter" as const };
+    expect(mergePreset(current, next, "theme")).toEqual({
+      base: "linear",
+      tintLogo: true,
+      sans: "Geist",
+    });
   });
 
   it("respects global --format json on the root program", async () => {

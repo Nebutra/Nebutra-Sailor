@@ -1,5 +1,6 @@
 "use client";
 
+import { parsePreset } from "@nebutra/tokens/preset";
 import { CATALOG, CATALOG_CATEGORIES, type CatalogEntry } from "@nebutra/ui/catalog";
 import { loadDemo } from "@nebutra/ui/catalog/loaders";
 import {
@@ -13,16 +14,18 @@ import {
   TabsTrigger,
 } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
+import { useTranslations } from "next-intl";
 import {
   Component,
   type ComponentType,
   type ReactNode,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import { carrierForPreset } from "@/lib/preset-carrier";
+import { paintedCarrierForPreset } from "@/lib/preset-carrier";
 import { type FrameState, type FromFrame, isToFrame } from "./frame-protocol";
 
 /**
@@ -35,7 +38,7 @@ import { type FrameState, type FromFrame, isToFrame } from "./frame-protocol";
 
 const INITIAL: FrameState = {
   preset: { base: "factory" },
-  dark: false,
+  dark: true,
   category: "all",
   query: "",
   entry: null,
@@ -48,11 +51,51 @@ function post(message: FromFrame) {
   window.parent.postMessage(message, window.location.origin);
 }
 
-/** Paint the look onto the whole document, so portals wear it too. */
-function usePaintedLook(state: FrameState) {
-  useEffect(() => {
+/**
+ * Parse `#preset=...&mode=dark|light` passed by CatalogFrame on initial load
+ * so the first hydrated frame paints the requested look without flashing.
+ */
+function readInitialStateFromHash(): FrameState | null {
+  if (typeof window === "undefined") return null;
+  const rawHash = window.location.hash.replace(/^#/, "");
+  if (!rawHash) return null;
+  const params = new URLSearchParams(rawHash);
+  const rawPreset = params.get("preset");
+  const rawMode = params.get("mode");
+  if (!rawPreset && rawMode !== "dark" && rawMode !== "light") return null;
+
+  let preset = INITIAL.preset;
+  if (rawPreset) {
+    try {
+      preset = parsePreset(rawPreset);
+    } catch {
+      preset = INITIAL.preset;
+    }
+  }
+  const dark =
+    rawMode === "dark"
+      ? true
+      : rawMode === "light"
+        ? false
+        : document.documentElement.classList.contains("dark");
+
+  return {
+    ...INITIAL,
+    preset,
+    dark,
+  };
+}
+
+/**
+ * Paint the look onto the whole document, so portals wear it too.
+ * Uses `paintedCarrierForPreset` (not `carrierForPreset`) so plain Factory
+ * overrides the host page's `nebutra-site` `.dark` rules explicitly.
+ */
+function usePaintedLook(state: FrameState, ready: boolean) {
+  useLayoutEffect(() => {
+    if (!ready) return;
     const html = document.documentElement;
-    const carrier = carrierForPreset(state.preset, "html");
+    const carrier = paintedCarrierForPreset(state.preset, "html");
     let style = document.getElementById(CARRIER_STYLE_ID);
     if (!style) {
       style = document.createElement("style");
@@ -65,7 +108,7 @@ function usePaintedLook(state: FrameState) {
     html.classList.toggle("dark", state.dark);
     html.classList.toggle("light", !state.dark);
     html.style.colorScheme = state.dark ? "dark" : "light";
-  }, [state.preset, state.dark]);
+  }, [state.preset, state.dark, ready]);
 }
 
 function matches(entry: CatalogEntry, state: FrameState): boolean {
@@ -77,16 +120,17 @@ function matches(entry: CatalogEntry, state: FrameState): boolean {
     .includes(q);
 }
 
-class DemoBoundary extends Component<{ id: string; children: ReactNode }, { failed: boolean }> {
+class DemoBoundary extends Component<
+  { id: string; failedLabel: string; children: ReactNode },
+  { failed: boolean }
+> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
   render() {
     if (this.state.failed) {
-      return (
-        <p className="font-mono text-2xs text-muted-foreground">{this.props.id} failed to render</p>
-      );
+      return <p className="font-mono text-2xs text-muted-foreground">{this.props.failedLabel}</p>;
     }
     return this.props.children;
   }
@@ -94,8 +138,10 @@ class DemoBoundary extends Component<{ id: string; children: ReactNode }, { fail
 
 /** Mount a demo when it comes near the viewport, never before. */
 function LazyDemo({ id }: { id: string }) {
+  const t = useTranslations("sailorStudio");
   const ref = useRef<HTMLDivElement>(null);
   const [Demo, setDemo] = useState<ComponentType | null>(null);
+  const missingLabel = t("catalog.demoMissing", { id });
 
   useEffect(() => {
     const node = ref.current;
@@ -107,7 +153,7 @@ function LazyDemo({ id }: { id: string }) {
           if (!cancelled) setDemo(() => component);
         },
         () => {
-          if (!cancelled) setDemo(() => () => <span className="text-2xs">{id} is missing</span>);
+          if (!cancelled) setDemo(() => () => <span className="text-2xs">{missingLabel}</span>);
         },
       );
     };
@@ -129,12 +175,12 @@ function LazyDemo({ id }: { id: string }) {
       cancelled = true;
       observer.disconnect();
     };
-  }, [id]);
+  }, [id, missingLabel]);
 
   return (
     <div ref={ref} className="flex w-full items-center justify-center">
       {Demo ? (
-        <DemoBoundary id={id}>
+        <DemoBoundary id={id} failedLabel={t("catalog.renderFailed", { id })}>
           {/* A column, so a demo that returns several siblings stacks them. Full
               width, so a demo that fills its container (w-full, aspect boxes,
               canvases) has something to fill instead of measuring zero. */}
@@ -207,6 +253,7 @@ function FitThumb({ children }: { children: ReactNode }) {
 }
 
 function EntryCard({ entry, onOpen }: { entry: CatalogEntry; onOpen: () => void }) {
+  const t = useTranslations("sailorStudio");
   const demo = entry.demos[0];
   return (
     <li className="flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card">
@@ -220,7 +267,7 @@ function EntryCard({ entry, onOpen }: { entry: CatalogEntry; onOpen: () => void 
           </FitThumb>
         ) : (
           <span className="absolute inset-0 flex items-center justify-center text-muted-foreground text-xs">
-            No demo yet
+            {t("catalog.noDemo")}
           </span>
         )}
       </div>
@@ -232,14 +279,14 @@ function EntryCard({ entry, onOpen }: { entry: CatalogEntry; onOpen: () => void 
       >
         <span className="min-w-0">
           <span className="block truncate font-medium text-foreground text-sm">{entry.title}</span>
-          <span className="block truncate text-muted-foreground text-xs">
-            {categoryTitle.get(entry.category)} · {entry.demos.length}{" "}
-            {entry.demos.length === 1 ? "demo" : "demos"}
+          <span className="block truncate text-muted-foreground text-xs tabular-nums">
+            {categoryTitle.get(entry.category)} ·{" "}
+            {t("catalog.demoCount", { count: entry.demos.length })}
           </span>
         </span>
         {entry.status === "experimental" ? (
-          <Badge variant="gray-subtle" size="sm">
-            Experimental
+          <Badge variant="gray-subtle" size="sm" className="shrink-0 whitespace-nowrap">
+            {t("catalog.experimental")}
           </Badge>
         ) : null}
       </Button>
@@ -252,6 +299,7 @@ interface RegistryItem {
 }
 
 function DemoCode({ id }: { id: string }) {
+  const t = useTranslations("sailorStudio");
   const [source, setSource] = useState<string | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -268,7 +316,9 @@ function DemoCode({ id }: { id: string }) {
     };
   }, [id]);
   if (source === null) return <div className="h-32 animate-pulse bg-muted/60" />;
-  if (!source) return <p className="p-4 text-muted-foreground text-xs">Source unavailable.</p>;
+  if (!source) {
+    return <p className="p-4 text-muted-foreground text-xs">{t("catalog.sourceUnavailable")}</p>;
+  }
   return (
     <CodeBlock language="tsx" filename={`${id}.tsx`} maxHeight={420}>
       {source}
@@ -277,6 +327,7 @@ function DemoCode({ id }: { id: string }) {
 }
 
 function DemoPanel({ id }: { id: string }) {
+  const t = useTranslations("sailorStudio");
   const [view, setView] = useState<"preview" | "code">("preview");
   const install = `npx shadcn@latest add ${window.location.origin}/r/${id}.json`;
   return (
@@ -291,14 +342,19 @@ function DemoPanel({ id }: { id: string }) {
         <div className="flex items-center gap-2">
           <CopyButton
             value={install}
-            label="Copy add command"
+            label={t("catalog.copyAddCommand")}
             variant="tertiary"
             size="tiny"
             showToast={false}
+            className="shrink-0 whitespace-nowrap"
           />
           <TabsList>
-            <TabsTrigger value="preview">Preview</TabsTrigger>
-            <TabsTrigger value="code">Code</TabsTrigger>
+            <TabsTrigger value="preview" className="whitespace-nowrap">
+              {t("catalog.previewTab")}
+            </TabsTrigger>
+            <TabsTrigger value="code" className="whitespace-nowrap">
+              {t("catalog.codeTab")}
+            </TabsTrigger>
           </TabsList>
         </div>
       </header>
@@ -315,25 +371,29 @@ function DemoPanel({ id }: { id: string }) {
 }
 
 function EntryDetail({ entry }: { entry: CatalogEntry }) {
+  const t = useTranslations("sailorStudio");
   return (
     <div className="mx-auto flex w-full max-w-content flex-col gap-5 p-6">
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-2xl text-foreground">{entry.title}</h2>
-          <Badge variant={entry.status === "stable" ? "green-subtle" : "gray-subtle"} size="sm">
-            {entry.status === "stable" ? "Stable" : "Experimental"}
+          <Badge
+            variant={entry.status === "stable" ? "green-subtle" : "gray-subtle"}
+            size="sm"
+            className="shrink-0 whitespace-nowrap"
+          >
+            {entry.status === "stable" ? t("catalog.stable") : t("catalog.experimental")}
           </Badge>
-          <Badge variant="outline" size="sm">
+          <Badge variant="outline" size="sm" className="shrink-0 whitespace-nowrap">
             {categoryTitle.get(entry.category)}
           </Badge>
         </div>
         <p className="text-muted-foreground text-sm">
-          From <code className="font-mono text-foreground text-xs">{entry.import}</code>. Open a
-          demo's code for the exact imports, or add it to a project with its command.
+          {t("catalog.fromImport", { path: entry.import })}
         </p>
       </div>
       {entry.demos.length === 0 ? (
-        <p className="text-muted-foreground text-sm">This component has no demo yet.</p>
+        <p className="text-muted-foreground text-sm">{t("catalog.noDemoDetail")}</p>
       ) : (
         entry.demos.map((id) => <DemoPanel key={id} id={id} />)
       )}
@@ -342,13 +402,27 @@ function EntryDetail({ entry }: { entry: CatalogEntry }) {
 }
 
 export function StudioFrame() {
+  const t = useTranslations("sailorStudio");
   const [state, setState] = useState<FrameState>(INITIAL);
-  usePaintedLook(state);
+  const [synced, setSynced] = useState(false);
+
+  // Read initial hash synchronously before the first paint so dark presets
+  // never flash light while waiting for the parent's postMessage handshake.
+  useLayoutEffect(() => {
+    const fromHash = readInitialStateFromHash();
+    if (fromHash) {
+      setState(fromHash);
+      setSynced(true);
+    }
+  }, []);
+
+  usePaintedLook(state, synced);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || !isToFrame(event.data)) return;
       setState(event.data.state);
+      setSynced(true);
     };
     window.addEventListener("message", onMessage);
     post({ type: "studio:ready" });
@@ -375,7 +449,9 @@ export function StudioFrame() {
   return (
     <div className="flex flex-col gap-8 p-6">
       {groups.length === 0 ? (
-        <p className="text-muted-foreground text-sm">No component matches “{state.query}”.</p>
+        <p className="text-muted-foreground text-sm">
+          {t("catalog.noMatches", { query: state.query })}
+        </p>
       ) : null}
       {groups.map((group) => (
         <section key={group.id} className="flex flex-col gap-3">
