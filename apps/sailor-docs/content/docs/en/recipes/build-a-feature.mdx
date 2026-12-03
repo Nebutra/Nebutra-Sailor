@@ -150,82 +150,68 @@ import { browserApiClient } from "@/lib/api/browser-client";
 
 ---
 
-## Phase 4: Frontend — Server Component
+## Phase 4: Frontend — TanStack Router route
 
 <Steps>
-  <Step title="Create the page directory">
-    ```bash
-    mkdir -p apps/web/src/app/\(dashboard\)/analytics
-    ```
-  </Step>
-  <Step title="Create page.tsx">
-    ```typescript
-    // apps/web/src/app/(dashboard)/analytics/page.tsx
-    import { Suspense } from "react";
-    import { PageHeader } from "@nebutra/ui/layout";
-    import { LoadingState, ErrorState } from "@nebutra/ui/layout";
-    import { requireAuth, getTenantContext } from "@/lib/auth";
-    import { getTypedApi } from "@/lib/api/client";
-    import { AnalyticsChart } from "./_components/analytics-chart";
+  <Step title="Create the route module">
+    Add the route under `apps/web/src/vite-app/routes/` using `@tanstack/react-router` and `@tanstack/react-query` with `browserApiClient`:
 
-    export const metadata = { title: "Analytics" };
+    ```tsx
+    // apps/web/src/vite-app/routes/analytics.tsx
+    import { ErrorState, PageHeader } from "@nebutra/ui/layout";
+    import { useQuery } from "@tanstack/react-query";
+    import { createRoute } from "@tanstack/react-router";
+    import { AnalyticsChart } from "@/components/analytics/analytics-chart";
+    import { browserApiClient } from "@/lib/api/browser-client";
+    import { RoutePending } from "@/vite-app/route-states";
+    import { rootRoute } from "./__root";
 
-    async function AnalyticsData() {
-      const { tenantId } = await getTenantContext();
-      const api = await getTypedApi();
-
-      const { data, error } = await api.GET("/api/v1/analytics/usage", {
-        params: { query: { meterId: "api_calls", days: 30 } },
-        next: { revalidate: 300 },   // cache for 5 minutes
+    function AnalyticsRoute() {
+      const usage = useQuery({
+        queryKey: ["analytics", "usage", "api_calls", 30],
+        staleTime: 5 * 60 * 1000, // cache for 5 minutes
+        queryFn: async () => {
+          const { data, error } = await browserApiClient.GET("/api/v1/analytics/usage", {
+            params: { query: { meterId: "api_calls", days: 30 } },
+          });
+          if (error || !data?.success) {
+            throw new Error("Failed to load analytics data");
+          }
+          return data.data;
+        },
       });
 
-      if (error || !data?.success) {
-        return <ErrorState message="Failed to load analytics data" />;
+      if (usage.isPending) return <RoutePending />;
+      if (usage.isError) {
+        return <ErrorState message={usage.error.message} onRetry={() => void usage.refetch()} />;
       }
 
-      return <AnalyticsChart series={data.data.series} />;
-    }
-
-    export default async function AnalyticsPage() {
-      await requireAuth();
-
       return (
-        <div className="space-y-6">
+        <section className="space-y-6">
           <PageHeader
             title="Analytics"
             description="API usage over the last 30 days"
           />
-          <Suspense fallback={<LoadingState message="Loading usage data…" />}>
-            <AnalyticsData />
-          </Suspense>
-        </div>
+          <AnalyticsChart series={usage.data.series} />
+        </section>
       );
     }
+
+    export const analyticsRoute = createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/analytics",
+      component: AnalyticsRoute,
+    });
     ```
   </Step>
-  <Step title="Create loading.tsx">
-    ```typescript
-    // apps/web/src/app/(dashboard)/analytics/loading.tsx
-    import { LoadingState } from "@nebutra/ui/layout";
-    export default function Loading() {
-      return <LoadingState message="Loading analytics…" />;
-    }
-    ```
-  </Step>
-  <Step title="Create error.tsx">
-    ```typescript
-    // apps/web/src/app/(dashboard)/analytics/error.tsx
-    "use client";
-    import { ErrorState } from "@nebutra/ui/layout";
-    export default function Error({
-      error,
-      reset,
-    }: {
-      error: Error;
-      reset: () => void;
-    }) {
-      return <ErrorState message={error.message} onRetry={reset} />;
-    }
+  <Step title="Register the route in product-routes.ts">
+    Export `analyticsRoute` from `apps/web/src/vite-app/product-routes.ts` so `apps/web/src/vite-app/router.tsx` mounts it under `rootRoute` (which automatically provides `ProductShell`, auth guarding, `RoutePending`, and `RouteError`):
+
+    ```ts
+    // apps/web/src/vite-app/product-routes.ts
+    import { analyticsRoute } from "./routes/analytics";
+
+    export const productRoutes = [analyticsRoute] as const;
     ```
   </Step>
 </Steps>
@@ -234,16 +220,16 @@ import { browserApiClient } from "@/lib/api/browser-client";
 
 ## Phase 5: Chart component
 
-The chart component is a Client Component (Recharts requires the browser). It reads colors from CSS variables so it automatically adapts to light/dark mode and the active theme preset.
+Place the chart component under `apps/web/src/components/analytics/`. It reads colors from CSS variables so it automatically adapts to light/dark mode and the active Brand Package.
 
 <Steps>
   <Step title="Create the component directory and file">
     ```bash
-    mkdir -p apps/web/src/app/\(dashboard\)/analytics/_components
+    mkdir -p apps/web/src/components/analytics
     ```
 
     ```tsx
-    // apps/web/src/app/(dashboard)/analytics/_components/analytics-chart.tsx
+    // apps/web/src/components/analytics/analytics-chart.tsx
     "use client";
 
     import {
@@ -374,47 +360,43 @@ The chart component is a Client Component (Recharts requires the browser). It re
   <Step title="Gate the API route (already done in Phase 2)">
     The `requirePermission("read", "AnalyticsUsage")` middleware added in Phase 2 is sufficient. It returns HTTP 403 for any role whose rules don't grant `read` on `AnalyticsUsage`.
   </Step>
-  <Step title="Gate the UI page for VIEWER role">
+  <Step title="Gate the UI route by permission">
     ```tsx
-    // apps/web/src/app/(dashboard)/analytics/page.tsx
-    import { PlanGate } from "@/components/plan-gate";
+    // apps/web/src/vite-app/routes/analytics.tsx
+    import { EmptyState } from "@nebutra/ui/layout";
+    import { PermissionGate } from "@/components/PermissionGate";
 
-    // Inside the page component, wrap the content:
-    <PlanGate
-      plans={["starter", "pro", "enterprise"]}
+    // Inside AnalyticsRoute, wrap the chart view:
+    <PermissionGate
+      action="read"
+      resource="AnalyticsUsage"
       fallback={
         <EmptyState
-          icon="lock"
-          title="Analytics not available on free plan"
-          description="Upgrade to Starter or higher to access usage analytics."
-          action={<UpgradeButton />}
+          title="Analytics access restricted"
+          description="Ask an organization admin to grant analytics read access."
         />
       }
     >
-      <Suspense fallback={<LoadingState message="Loading usage data…" />}>
-        <AnalyticsData />
-      </Suspense>
-    </PlanGate>
+      <AnalyticsChart series={usage.data.series} />
+    </PermissionGate>
     ```
   </Step>
 </Steps>
 
 ---
 
-## Phase 7: Sidebar navigation
+## Phase 7: Shell navigation
 
-```typescript
-// apps/web/src/components/sidebar/nav-items.ts
-export const mainNavItems: NavItem[] = [
-  // ... existing items
-  {
-    title: "Analytics",
-    href:  "/analytics",
-    icon:  "chart-line",
-    group: "product",
-    plans: ["starter", "pro", "enterprise"],  // hide from free plan
-  },
-];
+Add the `/analytics` link to `APP_NAV` in `apps/web/src/vite-app/app-shell.tsx`:
+
+```ts
+// apps/web/src/vite-app/app-shell.tsx
+export const APP_NAV = [
+  ...(import.meta.env.VITE_SAILOR_PREVIEW ? [{ to: "/welcome", label: "Get started" }] : []),
+  { to: "/analytics", label: "Analytics" },
+  { to: "/settings", label: "Settings" },
+  { to: "/billing", label: "Billing" },
+] as const;
 ```
 
 ---
@@ -527,7 +509,7 @@ Create a story so the chart can be developed and reviewed in isolation.
 ```tsx
 // apps/storybook/src/stories/AnalyticsChart.stories.tsx
 import type { Meta, StoryObj } from "@storybook/react";
-import { AnalyticsChart } from "../../web/src/app/(dashboard)/analytics/_components/analytics-chart";
+import { AnalyticsChart } from "../../web/src/components/analytics/analytics-chart";
 
 // Generate 30 days of synthetic data
 function generateSeries(days = 30) {
@@ -590,10 +572,10 @@ You've built a complete, production-ready feature end-to-end:
 | 1 | `UsageSnapshot` Prisma model |
 | 2 | `GET /api/v1/analytics/usage` Hono endpoint |
 | 3 | Auto-generated TypeScript types |
-| 4 | `AnalyticsPage` React Server Component |
+| 4 | `analyticsRoute` TanStack Router route (`apps/web/src/vite-app/routes/analytics.tsx`) |
 | 5 | `AnalyticsChart` Recharts component with token colors |
-| 6 | `analytics:read` RBAC scope + plan gating |
-| 7 | Sidebar nav entry |
+| 6 | `AnalyticsUsage` CASL rule + `<PermissionGate>` |
+| 7 | `APP_NAV` entry in `apps/web/src/vite-app/app-shell.tsx` |
 | 8 | Vitest unit test + Playwright E2E test |
 | 9 | Storybook story with synthetic data |
 
@@ -611,7 +593,7 @@ Use this recipe as a template when building any data-driven dashboard section.
   <Card title="Permissions Guide" icon="lock" href="/guides/multi-tenancy">
     Deep dive into RBAC and ABAC
   </Card>
-  <Card title="API Reference" icon="code" href="/api-reference">
+  <Card title="API Reference" icon="code" href="/api-reference/overview">
     Full OpenAPI spec for all endpoints
   </Card>
 </CardGroup>

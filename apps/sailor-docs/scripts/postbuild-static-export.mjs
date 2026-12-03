@@ -14,14 +14,10 @@
 //     "no-prefix" route in the App Router tree — `[lang]` is always present
 //     — src/app/[lang]/layout.tsx), so this script folds `out/en/**` up to
 //     `out/**`.
-//  2. The bare zone root (`/`, which is `/docs` once mounted under
-//     basePath) had no page of its own — src/lib/docs-fallback.ts's
-//     `rootFallbackFor` serves the "getting-started/installation" content
-//     in its place. `generateStaticParams` in
-//     src/app/[lang]/[[...slug]]/page.tsx now includes that empty-slug case
-//     per language so `next build` actually renders it (`out/en.html`,
-//     `out/zh.html`); this script gives each a real `index.html` in the
-//     shape every other page already has.
+//  2. Each configured language owns a real Docs Home (`content/docs/<lang>/
+//     index.mdx`), which `next build` writes as `out/en.html` and
+//     `out/zh.html`; this script gives each a real `index.html` in the shape
+//     every other page already has.
 //
 // Then the whole tree is nested under `docs/`, matching this zone's
 // `basePath` (next.config.ts) — `next build` does not do this on its own;
@@ -32,16 +28,9 @@
 // `output: "export"` cannot run at all) is reproduced below as a real
 // Cloudflare Workers static-assets `_redirects` file — see `writeRedirects`.
 //
-// The `<slug>.mdx` content-negotiation shortcut (previously Next
-// `rewrites()`) is NOT reproduced: Workers static-assets `_redirects` follows
-// the Netlify `_redirects` spec, whose `*` splat may only appear as a whole
-// trailing path segment (`/old/*  /new/:splat`) — it cannot strip a `.mdx`
-// suffix off the middle of a segment (`installation.mdx` is one segment, not
-// `installation` plus a separately-matchable tail), so a rule like
-// `/*.mdx  /llms.mdx/docs/:splat` is not expressible here, and a
-// plausible-looking-but-wrong rule that silently no-ops on every request is
-// worse than an honest gap. The canonical, non-shortcut path still works:
-// `/llms.mdx/docs/<lang>/<slug>` for raw Markdown.
+// Raw Markdown mirrors live at `/docs/llms.mdx/docs/<lang>/<...slug>.mdx`
+// (emitted directly by `src/app/llms.mdx/docs/[[...slug]]/route.ts` from
+// `page.path`), and `_headers` serves them with `Content-Type: text/markdown`.
 
 import {
   cpSync,
@@ -103,6 +92,13 @@ function writeRedirects(dir) {
   return TAXONOMY_REDIRECTS.length;
 }
 
+function writeHeaders(dir) {
+  const contents = ["/docs/llms.mdx/*", "  Content-Type: text/markdown; charset=utf-8", ""].join(
+    "\n",
+  );
+  writeFileSync(join(dir, "_headers"), contents);
+}
+
 function main() {
   assertExists(outDir, "the static export output (out/)");
 
@@ -134,6 +130,18 @@ function main() {
   assertExists(join(outDir, "getting-started", "installation.html"), "the folded English tree");
   assertExists(join(outDir, "zh", "index.html"), "the zh zone root");
   assertExists(join(outDir, "index.html"), "the folded zone root");
+  assertExists(join(outDir, "llms.mdx", "docs", "en", "index.mdx"), "the EN home markdown mirror");
+  assertExists(join(outDir, "llms.mdx", "docs", "zh", "index.mdx"), "the ZH home markdown mirror");
+  assertExists(
+    join(outDir, "llms.mdx", "docs", "en", "getting-started", "installation.mdx"),
+    "the EN installation markdown mirror",
+  );
+  assertExists(join(outDir, "og", "docs", "en", "image.webp"), "the EN home OG image");
+  assertExists(join(outDir, "og", "docs", "zh", "image.webp"), "the ZH home OG image");
+  assertExists(
+    join(outDir, "og", "docs", "en", "getting-started", "installation", "image.webp"),
+    "the EN installation OG image",
+  );
 
   // 3. Nest under docs/, matching next.config.ts's basePath. This is a
   // Workers static-assets deploy with no route bound to a hostname
@@ -151,12 +159,13 @@ function main() {
     writeFileSync(join(distDir, "404.html"), readFileSync(notFoundHtml));
   }
 
-  // 4. `_redirects` lives at the assets root (`wrangler.jsonc`'s
+  // 4. `_redirects` and `_headers` live at the assets root (`wrangler.jsonc`'s
   // `assets.directory`), not nested under `docs/` — Workers static assets
-  // reads it from the root of the directory it serves, and it must contain
-  // the full public path (`/docs/...`) on both sides since nothing else adds
-  // that prefix at request time in this deploy.
+  // reads them from the root of the directory it serves, and `_redirects` must
+  // contain the full public path (`/docs/...`) on both sides since nothing else
+  // adds that prefix at request time in this deploy.
   const redirectCount = writeRedirects(distDir);
+  writeHeaders(distDir);
 
   // biome-ignore lint/suspicious/noConsole: build script - stdout is expected.
   console.log(

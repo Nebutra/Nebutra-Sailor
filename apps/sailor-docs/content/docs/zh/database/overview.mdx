@@ -10,20 +10,20 @@ Nebutra-Sailor 用 **Prisma** 做 ORM，**PostgreSQL** 做数据库引擎——�
 ## 架构
 
 ```
-┌─────────────────────────────────────┐
-│            应用程序代码              │
-│  (Next.js Server Components, API)   │
-└────────────────┬────────────────────┘
-                 │ import { db } from "@nebutra/db"
-┌────────────────▼────────────────────┐
-│            Prisma 客户端             │
-│       （类型安全的查询构建器）        │
-└────────────────┬────────────────────┘
-                 │ PostgreSQL 协议
-┌────────────────▼────────────────────┐
-│         PostgreSQL 数据库           │
-│  pgvector · 生成式 RLS              │
-└─────────────────────────────────────┘
+┌───────────────────────────────────────────┐
+│               应用程序代码                 │
+│        (backends/gateway、后台任务)        │
+└────────────────────┬──────────────────────┘
+                     │ import { getTenantDb, getSystemDb } from "@nebutra/db"
+┌────────────────────▼──────────────────────┐
+│             Prisma 7 客户端                │
+│       (@prisma/adapter-pg + pg.Pool)      │
+└────────────────────┬──────────────────────┘
+                     │ PostgreSQL 协议
+┌────────────────────▼──────────────────────┐
+│            PostgreSQL 数据库               │
+│        pgvector · 生成式 RLS 策略          │
+└───────────────────────────────────────────┘
 ```
 
 `packages/platform/db/prisma/schema.prisma` 是**唯一来源**：所有表，以及每张表的访问规则（写
@@ -67,9 +67,9 @@ PostgreSQL 的 `pgvector` 扩展支撑着 AI 嵌入检索（`@nebutra/search`，
 
 ## 多租户
 
-一张表的访问规则从它的 `tenantId` / `organizationId` 列推断（或者显式声明）。查询通过
-`@nebutra/tenant` 的 `withRls` 助手，用 PostgreSQL 行级安全（RLS）自动限定范围。详情见
-[RLS 指南](/zh/database/rls)。
+一张表的访问规则从它的 `tenantId` / `organizationId` 列自动推断（或用 `/// @rls` 显式声明）。查询通过
+`@nebutra/db` 的 `getTenantDb(tenantId)`（或多查询事务使用 `@nebutra/db/rls` 的 `withTenantContext`），
+用 PostgreSQL 行级安全（RLS）自动限定范围。详情见[RLS 指南](/zh/database/rls)。
 
 <CardGroup cols={2}>
   <Card title="使用数据库客户端" icon="code" href="/zh/database/use-client">

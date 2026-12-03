@@ -1,0 +1,4 @@
+{
+  "title": "Architecture Decisions",
+  "pages": ["multi-schema", "backend-language-policy", "ai-providers", "..."]
+}

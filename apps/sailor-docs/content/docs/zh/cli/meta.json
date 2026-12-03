@@ -1,0 +1,4 @@
+{
+  "title": "CLI 与 Agent 技能",
+  "pages": ["overview", "create-sailor", "nebutra-cli", "agent-skill", "pnpm-scripts", "..."]
+}

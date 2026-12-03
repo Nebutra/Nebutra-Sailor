@@ -1,0 +1,113 @@
+---
+title: Sailor Agent Skill
+description: 安装官方 Nebutra Sailor Agent Skill，让 Claude Code、Cursor、Codex 等编程 Agent 准确完成脚手架搭建、本地运行与业务扩展。
+---
+
+Nebutra Sailor 在仓库中内置了官方 [Agent Skill](https://github.com/Nebutra/Nebutra-Sailor/tree/main/skills/sailor)（`skills/sailor/SKILL.md`）。安装后，编程 Agent 即可掌握 Sailor 的完整命令规范、JSON 输出结构、架构边界与治理约束，无需在每次对话中重复解释技术栈。
+
+## 安装方式
+
+```bash
+npx skills add Nebutra/Nebutra-Sailor
+```
+
+<Note>
+  安装 Skill 只是把 Sailor 的工作流规则教给 Agent，并不会全局安装 `create-sailor` 或 `nebutra` CLI。Skill 会直接通过 npm 调用它们（`npx create-sailor@latest …` 与 `npx nebutra@latest …`）。运行环境要求：**Node.js >= 22** 与 **pnpm 11**（`npm i -g pnpm@11`）。
+</Note>
+
+## 触发场景
+
+当你让 Agent 执行以下任务时，Sailor Skill 会自动激活：
+
+- 使用 `create-sailor` 从零创建生产级 SaaS 项目
+- 在已有 Sailor 项目中开发（通过根目录或父目录的 `nebutra.config.json` 识别）
+- 让某项能力上线（运行 `nebutra status`、配置 `.env.local`、`nebutra sync`）
+- 新增后端接口、带 `/// @rls` 规则的 Prisma 数据表、产品页面或 `@nebutra/ui` 组件
+- 配置中国大陆部署（`NEBUTRA_LOCALE=cn`、微信支付/支付宝、阿里云短信、`NEXT_PUBLIC_ICP_NUMBER`）
+
+在已生成的项目中，Skill 会优先读取项目根目录的 `AGENTS.md` 与 `CLAUDE.md`——若项目本地规则与 Skill 存在差异，以项目文件为准。
+
+## Skill 内置的核心工作流
+
+### 1. 预览与脚手架（`--dry-run --json`）
+
+Skill 会先以 dry-run 预览计划，再执行非交互式生成，并解析结构化 NDJSON 事件：
+
+```bash
+# 仅打印计划步骤，不写入文件
+npx create-sailor@latest my-app --dry-run --json
+
+# 非交互式完成脚手架、依赖安装与 git 初始化
+npx create-sailor@latest my-app --yes --json
+```
+
+Skill 强制遵守的脚手架约定：
+- 绝不向用户主目录或文件系统根目录生成项目（触发 `UNSAFE_TARGET_DIR` 保护）。
+- 不编造数据库、服务商或地区参数——`create-sailor` 是零提问脚手架，以 `--help` 为唯一事实源。
+- 支持通过 `--preset <code>` 应用 Sailor Studio 预设码或 9 套内置设计语言（`factory`、`cosmos`、`gsap`、`linear`、`notion`、`raycast`、`stripe`、`vanta`、`vercel`）。
+
+### 2. 零密钥本地预览
+
+```bash
+cd my-app
+pnpm dev
+```
+
+无需 Docker、外部 PostgreSQL 或任何第三方密钥即可启动：
+- 产品应用（`apps/web`）：`http://localhost:3001`（访问 `/welcome`）
+- 营销站（`apps/landing`）：`http://localhost:3000`
+- API 网关（`backends/gateway`）：`http://localhost:3002`
+- 本地预览数据库：PGlite（`DATABASE_URL="pglite:"`，数据位于 `.nebutra/pglite/`），预置演示账号 `admin@example.com` / `preview-demo`
+
+### 3. 能力上线闭环：读取、配置、复查
+
+Skill 通过确定性循环将各项能力切换至真实服务商：
+
+```bash
+npx nebutra@latest status --json
+```
+
+每项能力都会返回三种状态之一：
+- `live` — 服务商密钥已就绪并生效
+- `local-fallback` — 运行在本地兜底实现上（控制台邮件、内存队列、本地磁盘存储、开发认证）
+- `missing-key` — 尚未启用，`missing` 字段会列出需要补充到 `.env.local` 的环境变量
+
+填入真实密钥后（Skill 绝不会伪造或提交密钥），重启 `pnpm dev` 并重新运行 `npx nebutra@latest status --json` 验证状态已变为 `live`。也可运行 `npx nebutra@latest sync --json` 让 `.env.example` 与 `.env.local` 和 `nebutra.config.json` 保持一致。
+
+### 4. 设备流登录（可选）
+
+仅在需要买家身份或模板更新时使用，本地运行和生产部署均无需登录：
+
+```bash
+npx nebutra@latest login --json         # 输出 verification_uri_complete 与 user_code
+npx nebutra@latest login --poll --json  # 阻塞等待浏览器确认
+npx nebutra@latest whoami
+```
+
+## Skill 强制遵守的工程硬规则
+
+| 层级 | 强制约束 |
+|------|----------|
+| **单服务商收敛** | 每个领域只保留一个主服务商，不在已有实现旁另起炉灶（例如不并存 Stripe 与 Creem、不并存 Clerk 与 Better Auth）。仅在法规或网络要求时并行内置成对适配器（Creem + 微信支付/支付宝、Twilio Verify + 阿里云短信、统一 S3 适配器兼容 R2 与 OSS）。 |
+| **API 边界** | 所有业务接口必须写在 `backends/gateway`（Hono），不散落在前端路由处理器中。 |
+| **数据库与 RLS** | `packages/platform/db/prisma/schema.prisma` 是唯一事实源。每张表必须具备自动推断或显式声明的 `/// @rls` 规则；`prisma/generated/rls.sql` 由 `prisma generate` 生成，绝不手写策略或迁移 SQL。 |
+| **UI 与设计 Token** | 统一使用 `@nebutra/ui/primitives`、`@nebutra/ui/layout`、`@nebutra/ui/components` 和 `@nebutra/icons`——禁止引入 `lucide-react`、禁止裸写 `<input>`/`<select>`、禁止硬编码十六进制色值，并使用语义工具类（`bg-background`、`text-foreground`）而非 `bg-[var(--background)]`。 |
+| **治理门禁** | `pnpm lint` 同时执行 Biome 与 `governance.config.json` 棘轮校验。豁免清单只减不增，Agent 必须直接修复违规代码而非添加豁免。 |
+| **交付验证** | 按变更范围执行 `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build` 并如实汇报运行结果。 |
+
+## 相关文档
+
+<CardGroup cols={2}>
+  <Card title="create-sailor" icon="rocket" href="/zh/cli/create-sailor">
+    完整的脚手架参数参考与 NDJSON 事件格式说明。
+  </Card>
+  <Card title="nebutra CLI" icon="terminal" href="/zh/cli/nebutra-cli">
+    日常项目命令：`status`、`sync`、`theme`、`studio` 与 `db`。
+  </Card>
+  <Card title="Vibe Coding 指南" icon="sparkles" href="/zh/guides/vibe-coding">
+    Claude Code、Cursor、Codex、Windsurf 等 AI 工具的上下文配置指南。
+  </Card>
+  <Card title="Lint 与治理规则" icon="shield" href="/zh/customization/linting-rules">
+    了解 `pnpm lint` 自动执行的架构与 UI 门禁规则。
+  </Card>
+</CardGroup>

@@ -86,19 +86,19 @@ function OrgSwitcher() {
 
 ## 数据隔离实践
 
-使用 `withRls` 时，所有数据查询自动限定到当前租户：
+使用 `@nebutra/db` 的 `getTenantDb(tenantId)` 时，所有数据查询都会自动限定到当前租户：
 
 ```typescript
-import { withRls, getCurrentTenant } from "@nebutra/tenant";
-import { prisma } from "@/lib/db";
+import { getTenantDb } from "@nebutra/db";
+import { getCurrentTenant } from "@nebutra/tenant";
 
-export async function getProjects() {
+export async function getContents() {
   const tenant = getCurrentTenant();
-  const db = withRls(prisma, tenant.tenantId);
+  const db = getTenantDb(tenant.tenantId);
 
-  // 此查询仅返回当前租户的项目
-  // WHERE tenant_id = '...' 子句由 PostgreSQL RLS 注入
-  return db.project.findMany({
+  // 此查询仅返回当前租户的数据——
+  // PostgreSQL RLS 策略自动按 `tenant_id` / `organization_id` 过滤。
+  return db.content.findMany({
     orderBy: { createdAt: "desc" },
   });
 }

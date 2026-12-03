@@ -18,6 +18,10 @@ Nebutra-Sailor 从一开始就针对所有主流 AI 编码工具进行了深度�
 
 ---
 
+<Tip>
+  如果你使用 Claude Code、Cursor、Codex 或其他支持 Agent Skill 的工具，建议先安装官方 Sailor Agent Skill（`npx skills add Nebutra/Nebutra-Sailor`）——详见[Sailor Agent Skill](/zh/cli/agent-skill)。
+</Tip>
+
 ## 1. 克隆与配置
 
 ```bash
@@ -103,7 +107,7 @@ Cursor 将 `.cursor/rules/*.mdc` 文件作为项目规则读取。`nebutra.mdc` 
 
 **Cursor 专属技巧：**
 - 生成前使用 `@codebase` 搜索整个 monorepo
-- 使用 `@file` 固定特定上下文（如 `@apps/web/src/app/(dashboard)/settings/page.tsx`）
+- 使用 `@file` 固定特定上下文（如 `@apps/web/src/vite-app/routes/settings.tsx`）
 - 在安全的开发环境中启用 **Auto-run** 自动执行终端命令
 
 ---

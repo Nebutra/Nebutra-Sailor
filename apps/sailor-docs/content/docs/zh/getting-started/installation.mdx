@@ -13,9 +13,7 @@ description: 用 create-sailor 生成一个 Nebutra-Sailor 项目。
 npx create-sailor my-app
 ```
 
-没有配置向导：每个项目拿到的都是同一套收敛后的技术栈（Next.js 16 + Tailwind v4、进程内挂载的
-Hono 网关、Postgres + Prisma、Better Auth、Creem + 微信支付/支付宝的支付组合、Resend、
-兼容 S3 的存储、QStash、Redis）。没有配置任何 key 时，每项能力都会降级到本地实现，所以空的
+没有配置向导：每个项目拿到的都是同一套收敛后的技术栈（`apps/web` 基于 Vite + React + TanStack Router + Tailwind v4，`apps/landing` 基于 Next.js 16，`backends/gateway` Hono 网关、Postgres + Prisma 7、Better Auth、Creem + 微信支付/支付宝的支付组合、Resend、兼容 S3 的存储、QStash、Redis）。没有配置任何 key 时，每项能力都会降级到本地实现，所以空的
 `.env` 也能直接 `pnpm dev` 跑起来。完整的 flag 参考和生成内容见
 [create-sailor](/zh/cli/create-sailor)；查看哪些能力已经 live、哪些还在本地降级见
 [nebutra status](/zh/cli/nebutra-cli)。

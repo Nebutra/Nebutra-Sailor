@@ -1,0 +1,4 @@
+{
+  "title": "Database & RLS",
+  "pages": ["overview", "use-client", "rls", "schema-migrations", "providers", "studio", "..."]
+}

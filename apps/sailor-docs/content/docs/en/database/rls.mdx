@@ -14,31 +14,49 @@ Application-level `WHERE tenantId = ?` clauses work but have one critical weakne
 | `WHERE tenantId = ?` | Application code | Full data leak across tenants |
 | Row-Level Security | PostgreSQL engine | Query returns empty set — safe by default |
 
-## How `withRls` works
+## How `getTenantDb` and `withTenantContext` work
 
-`withRls` from `@nebutra/tenant` returns a Prisma client extension that:
+`@nebutra/db` does **not** export a bare `db` singleton. Every tenant-scoped query goes through `getTenantDb(tenantId)` (for single-operation queries) or `withTenantContext` from `@nebutra/db/rls` (for multi-statement interactive transactions). Each call:
 
 1. Opens a PostgreSQL transaction
-2. Sets the session-local variable `app.current_tenant_id` to the provided `tenantId`
-3. Executes the query — PostgreSQL evaluates RLS policies using this variable
-4. Tears down the session variable on completion
+2. Switches to the configured non-`BYPASSRLS` role (`SET LOCAL ROLE`) when `APP_DB_ROLE` is set
+3. Sets the transaction-local session variable `app.current_tenant_id` via `set_config(..., true)`
+4. Executes your query — PostgreSQL evaluates the generated RLS policy against that tenant ID
+5. Clears the transaction-local context automatically on commit or rollback
 
 ```typescript
-import { db } from "@nebutra/db";
-import { getCurrentTenant, withRls } from "@nebutra/tenant";
+import { getTenantDb } from "@nebutra/db";
+import { getCurrentTenant } from "@nebutra/tenant";
 
 const tenant = getCurrentTenant();
-const tenantDb = withRls(db, tenant.id);
+const db = getTenantDb(tenant.tenantId);
 
 // PostgreSQL enforces: only rows WHERE tenant_id = 'org_abc123'
-const projects = await tenantDb.project.findMany();
+const contents = await db.content.findMany();
 ```
 
-Under the hood, `withRls` executes:
+For multi-query transactions that must share a single RLS-scoped transaction, use `withTenantContext` from `@nebutra/db/rls`:
+
+```typescript
+import { getSystemDb } from "@nebutra/db";
+import { withTenantContext } from "@nebutra/db/rls";
+import { getCurrentTenant } from "@nebutra/tenant";
+
+const tenant = getCurrentTenant();
+const result = await withTenantContext(getSystemDb(), tenant.tenantId, async (tx) => {
+  const item = await tx.content.create({
+    data: { title: "Launch post", organizationId: tenant.tenantId },
+  });
+  return tx.content.findMany({ where: { id: item.id } });
+});
+```
+
+Under the hood, each scoped transaction executes:
 
 ```sql
-SET LOCAL app.current_tenant_id = 'org_abc123';
-SELECT * FROM projects;  -- RLS policy filters automatically
+SET LOCAL ROLE "app_user"; -- when APP_DB_ROLE is configured
+SELECT set_config('app.current_tenant_id', 'org_abc123', true);
+SELECT * FROM contents;    -- RLS policy filters automatically
 ```
 
 ## Policies are generated, never hand-written
@@ -104,20 +122,34 @@ Never omit `@@index([tenantId])` on large tables. Without an index, PostgreSQL p
 
 ## Bypassing RLS for administrative operations
 
-Some operations — such as cross-tenant analytics, billing jobs, or admin dashboards — need to query across all tenants. Use a separate database role with `BYPASSRLS` for these, not the application service role.
+Some operations — such as webhook handlers that resolve the organization from the payload, cross-tenant analytics, billing jobs, or admin dashboards — intentionally operate outside a tenant session. Use `getSystemDb()` from `@nebutra/db` (the explicit escape hatch) and document the call with an `AUDIT(no-tenant)` comment:
 
-```typescript packages/platform/db/src/admin.ts
-// Admin client — bypasses RLS entirely
-// ONLY for internal background jobs and admin tooling
+```typescript
+import { getSystemDb } from "@nebutra/db";
+
+// AUDIT(no-tenant): Webhook payload is the sole source of truth for the
+// organization; there is no request-scoped tenant session yet.
+const db = getSystemDb();
+const subscription = await db.subscription.findFirst({
+  where: { externalId: webhookEvent.subscriptionId },
+});
+```
+
+If an external script needs a dedicated Prisma 7 client pointed at an admin URL (a role with `BYPASSRLS`), pass a `pg.Pool` through `@prisma/adapter-pg` — Prisma 7 requires an explicit adapter instead of the removed `datasources` option:
+
+```typescript
+import { PrismaPg } from "@prisma/adapter-pg";
+import pg from "pg";
+import { PrismaClient } from "./generated/prisma/client.js";
+
+const pool = new pg.Pool({ connectionString: process.env.DATABASE_ADMIN_URL });
 export const adminDb = new PrismaClient({
-  datasources: {
-    db: { url: process.env.DATABASE_ADMIN_URL },
-  },
+  adapter: new PrismaPg(pool),
 });
 ```
 
 <Warning>
-Never expose the `adminDb` client through a user-facing API route. It bypasses all tenant isolation. Restrict it to background workers, cron jobs, and internal admin tooling only.
+Never use `getSystemDb()` or an admin `PrismaClient` in a user-facing endpoint without explicit authorization checks. It bypasses tenant RLS isolation — reserve it for webhooks, background workers, cron jobs, and internal admin tooling.
 </Warning>
 
 ## Performance: indexes on `tenantId`
@@ -156,7 +188,7 @@ WHERE tablename = 'projects';
 
 <CardGroup cols={2}>
   <Card title="Using the DB Client" icon="code" href="/database/use-client">
-    How to use withRls in server components and API routes
+    How to use `getTenantDb` and `getSystemDb` in gateway routes and jobs
   </Card>
   <Card title="Multi-Tenancy" icon="building" href="/concepts/tenants">
     Tenant context, AsyncLocalStorage, and isolation strategy

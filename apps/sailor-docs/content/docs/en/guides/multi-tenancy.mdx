@@ -86,19 +86,19 @@ function OrgSwitcher() {
 
 ## Data isolation in practice
 
-All data queries are automatically scoped to the current tenant when using `withRls`:
+All data queries are automatically scoped to the current tenant when using `getTenantDb(tenantId)` from `@nebutra/db`:
 
 ```typescript
-import { withRls, getCurrentTenant } from "@nebutra/tenant";
-import { prisma } from "@/lib/db";
+import { getTenantDb } from "@nebutra/db";
+import { getCurrentTenant } from "@nebutra/tenant";
 
-export async function getProjects() {
+export async function getContents() {
   const tenant = getCurrentTenant();
-  const db = withRls(prisma, tenant.tenantId);
+  const db = getTenantDb(tenant.tenantId);
 
-  // This query ONLY returns projects for the current tenant
-  // The WHERE tenant_id = '...' clause is injected by PostgreSQL RLS
-  return db.project.findMany({
+  // This query ONLY returns rows for the current tenant —
+  // PostgreSQL RLS enforces `tenant_id` / `organization_id` automatically.
+  return db.content.findMany({
     orderBy: { createdAt: "desc" },
   });
 }

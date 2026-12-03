@@ -81,8 +81,8 @@ setTheme("dark"); // "light" | "dark" | "system"
 |------|-----------|
 | 新建 Brand Package | `packages/design/tokens/brands/<id>/brand.json` + 在 `packages/design/theme/src/languages.meta.json` 中添加条目，然后运行 `node packages/design/theme/scripts/sync-languages.mjs`（会重新生成 `languages.json`——不要手动编辑它） |
 | 新建 UI 原语组件 | `packages/design/ui/src/components/` + Storybook 故事 |
-| 新建仪表板板块 | `apps/web/src/app/(dashboard)/[section]/page.tsx` |
-| 修改引导步骤 | `apps/web/src/app/(onboarding)/` |
+| 新建产品应用页面 / 板块 | `apps/web/src/vite-app/routes/<section>.tsx`，并在 `product-routes.ts` 与 `app-shell.tsx` 注册 |
+| 修改欢迎页 / 引导步骤 | `apps/web/src/vite-app/routes/welcome.tsx` 与 `apps/web/src/components/onboarding/` |
 | preset 表达不了的外观 | `packages/design/tokens/project/brand.json`（覆盖 preset），然后运行 `pnpm --filter @nebutra/tokens build` |
 
 ## Token 架构一览

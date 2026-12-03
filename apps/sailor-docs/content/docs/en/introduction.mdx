@@ -71,16 +71,14 @@ product.
 
 Nebutra-Sailor is a [Turborepo](https://turbo.build) monorepo. `backends/gateway` — the sole
 business API; see [Architecture](/concepts/architecture) — runs on
-[Hono](https://hono.dev) with OpenAPI, mounted in-process inside `apps/web` at
-`app/api/[[...route]]` by default (`GATEWAY_MODE=embedded`) or standalone
-(`GATEWAY_MODE=external`). The frontend apps run on Next.js 16 with Tailwind v4.
+[Hono](https://hono.dev) with OpenAPI. The authenticated product app (`apps/web`) runs on **Vite + React + TanStack Router** (`apps/web/src/vite-app`) with Tailwind v4, while the marketing site (`apps/landing`) and auth center (`apps/auth`) run on Next.js 16.
 
 A default scaffold includes:
 
 | App | Description |
 |-----|-------------|
-| `web` | The authenticated dashboard (Next.js 16), with the gateway mounted at `/api/[[...route]]` |
-| `landing` | The public marketing site |
+| `web` | The authenticated product app (Vite + React + TanStack Router in `apps/web/src/vite-app`) |
+| `landing` | The public marketing site (Next.js 16) |
 | `auth` | The Better Auth login center |
 | `mail-preview` | Local preview server for transactional email templates |
 | `backends/gateway` | The Hono REST API — the only place business endpoints belong |
@@ -91,6 +89,7 @@ playground) — neither ships in the default scaffold.
 
 ## Get support
 
-- **GitHub Issues**: [github.com/nebutra/nebutra-sailor](https://github.com/nebutra/nebutra-sailor/issues) — bug reports and feature requests
-- **Email**: [tseka@nebutra.com](mailto:tseka@nebutra.com) — for support plans and partnership inquiries
+- **GitHub Issues**: [github.com/Nebutra/Nebutra-Sailor/issues](https://github.com/Nebutra/Nebutra-Sailor/issues) — bug reports and feature requests
+- **GitHub Discussions**: [github.com/Nebutra/Nebutra-Sailor/discussions](https://github.com/Nebutra/Nebutra-Sailor/discussions) — architecture Q&A and community support
+- **Commercial & Partnerships**: [hello@nebutra.com](mailto:hello@nebutra.com) — support plans and enterprise inquiries
 - **Licensing**: Apache-2.0, free for any use — see [Licensing](/licensing)

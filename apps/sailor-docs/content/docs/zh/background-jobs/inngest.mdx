@@ -1,13 +1,13 @@
 ---
 title: Inngest
-description: 具备自动重试、事件扇出和本地开发服务器的持久多步骤后台函数——由 @nebutra/event-bus 提供支持。
+description: 具备自动重试、事件扇出和本地开发服务器的持久多步骤后台函数——由 backends/gateway 内置的 Inngest SDK 驱动。
 ---
 
 ## 概述
 
 Inngest 是 Nebutra 的主要后台任务系统。它将每个函数步骤视为持久检查点——如果某个步骤失败，只有该步骤会被重试，而不是整个任务。这使其非常适合多步骤工作流，如入职流程、报表生成流水线和通知序列。
 
-Nebutra 通过 `@nebutra/event-bus` 封装 Inngest，在整个 Monorepo 中预配置客户端并统一暴露。
+Inngest 客户端以及所有已注册函数都位于 API 网关内部（`backends/gateway/src/inngest/`）：`client.ts` 构造原生 `inngest` SDK 客户端（`new Inngest({ id: "nebutra-api-gateway" })`，自动读取 `INNGEST_EVENT_KEY` / `INNGEST_SIGNING_KEY`），`index.ts` 将函数汇总为 `inngestFunctions` 并通过 `inngest/hono` 的 `serve()` 挂载。
 
 ## 配置步骤
 
@@ -20,7 +20,7 @@ Nebutra 通过 `@nebutra/event-bus` 封装 Inngest，在整个 Monorepo 中预�
   </Step>
 
   <Step title="注册 Inngest 接口">
-    API 网关已暴露 `POST /api/inngest`。这是 Inngest 调用以执行函数的 URL。在 [Inngest 控制台](https://app.inngest.com) 的 **Apps → Add App** 中注册：
+    API 网关已暴露 `GET/POST/PUT /api/inngest`。这是 Inngest 调用以执行函数的 URL。在 [Inngest 控制台](https://app.inngest.com) 的 **Apps → Add App** 中注册：
 
     ```
     https://api.yourdomain.com/api/inngest
@@ -30,37 +30,43 @@ Nebutra 通过 `@nebutra/event-bus` 封装 Inngest，在整个 Monorepo 中预�
   </Step>
 
   <Step title="定义你的第一个函数">
+    新增函数放在 `backends/gateway/src/inngest/functions/` 目录下，从 `../client.js` 导入共享客户端，并使用 `getSystemDb()` 访问数据库：
+
     ```typescript
-    // packages/integrations/event-bus/src/functions/welcome-email.ts
-    import { inngest } from "@nebutra/event-bus";
-    import { db } from "@nebutra/db";
-    import { email } from "@nebutra/email";
+    // backends/gateway/src/inngest/functions/welcome-email.ts
+    import { inngest } from "../client.js";
+    import { getSystemDb } from "@nebutra/db";
+    import { sendWelcomeEmail as sendWelcomeEmailNotification } from "@nebutra/email";
 
     export const sendWelcomeEmail = inngest.createFunction(
       { id: "send-welcome-email", retries: 3 },
       { event: "user/signed-up" },
       async ({ event, step }) => {
+        // AUDIT(no-tenant): 后台任务从事件载荷定位用户
+        const db = getSystemDb();
         const user = await step.run("fetch-user", async () => {
           return db.user.findUnique({ where: { id: event.data.userId } });
         });
 
         await step.run("send-email", async () => {
-          return email.send({
+          return sendWelcomeEmailNotification({
             to: user.email,
-            template: "welcome",
-            data: { userName: user.name },
+            firstName: user.firstName,
+            orgName: user.orgName,
           });
         });
       }
     );
     ```
+
+    随后将其加入 `backends/gateway/src/inngest/index.ts` 导出的 `inngestFunctions` 数组中。
   </Step>
 
   <Step title="发送事件">
     ```typescript
-    import { inngest } from "@nebutra/event-bus";
+    import { inngest } from "../client.js"; // 在 backends/gateway 内导入
 
-    // 在服务端代码的任意位置调用
+    // 在网关服务端代码的任意位置调用
     await inngest.send({
       name: "user/signed-up",
       data: { userId: "user_abc123" },
@@ -74,7 +80,7 @@ Nebutra 通过 `@nebutra/event-bus` 封装 Inngest，在整个 Monorepo 中预�
 ### 基本函数
 
 ```typescript
-import { inngest } from "@nebutra/event-bus";
+import { inngest } from "../client.js"; // 在 backends/gateway/src/inngest/functions/ 内导入
 
 export const myFunction = inngest.createFunction(
   {
@@ -224,7 +230,7 @@ await step.run("validate", async () => {
 ## 发送带数据的事件
 
 ```typescript
-import { inngest } from "@nebutra/event-bus";
+import { inngest } from "../client.js"; // 在 backends/gateway/src/inngest/functions/ 内导入
 
 // 发送单个事件
 await inngest.send({

@@ -1,0 +1,4 @@
+{
+  "title": "Billing & Payments",
+  "pages": ["overview", "manage-plans", "subscriptions", "paywall", "webhooks", "..."]
+}

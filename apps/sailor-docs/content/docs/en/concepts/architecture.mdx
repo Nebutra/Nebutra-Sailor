@@ -5,25 +5,22 @@ description: How a Nebutra-Sailor project is built — monorepo structure, reque
 
 ## Overview
 
-A scaffolded project is a **Turborepo monorepo**: Next.js 16 apps, a Hono API gateway, and shared
-`@nebutra/*` packages (design system, permissions, billing, auth, …). Per
+A scaffolded project is a **Turborepo monorepo**: a **Vite + React + TanStack Router** product app (`apps/web/src/vite-app`), Next.js 16 marketing/auth apps, a Hono API gateway (`backends/gateway`), and shared `@nebutra/*` packages (design system, permissions, billing, auth, …). Per
 [ADR 2026-09-24 Sailor convergence](https://github.com/nebutra/nebutra-sailor/blob/main/docs/architecture/2026-09-24-sailor-convergence.md),
-`backends/gateway` is the **only** place business endpoints live — `apps/web` route handlers are
-limited to what's intrinsically Next (auth callbacks, OG routes, framework hooks).
+`backends/gateway` is the **only** place business endpoints live.
 
 ```
 Browser
    │
    ▼
-apps/web (Next.js 16)
-   ├─ pages / Server Components
-   └─ app/api/[[...route]]  ──▶  backends/gateway (Hono), mounted in-process
-                                   (GATEWAY_MODE=embedded, the default)
+apps/web (Vite + React + TanStack Router, src/vite-app/)
+   ├─ TanStack Router routes + TanStack Query
+   └─ /api/* proxy ──▶ backends/gateway (Hono + OpenAPI)
                                         │
                            ┌────────────┼────────────┐
                            ▼            ▼             ▼
                       PostgreSQL      Redis      AI providers
-                     (Prisma, RLS)  (cache/queue)  (gateway)
+                    (Prisma 7, RLS) (cache/queue)  (gateway)
 ```
 
 The template makes no deployment-platform choice — see
@@ -34,10 +31,10 @@ The template makes no deployment-platform choice — see
 
 | App | Framework | Role |
 |-----|-----------|------|
-| `web` | Next.js 16 | The authenticated product app; hosts the gateway by default |
+| `web` | Vite + React + TanStack Router | The authenticated product app (`apps/web/src/vite-app`) |
 | `landing` | Next.js 16 | Public marketing site |
 | `auth` | Next.js 16 | Better Auth login center |
-| `mail-preview` | — | Local preview server for transactional email templates |
+| `mail-preview` | Next.js 16 | Local preview server for transactional email templates |
 | `backends/gateway` | Hono | The sole business API |
 
 Nebutra's own instance additionally runs `studio` (Sanity CMS) and `storybook` — neither ships in
@@ -47,12 +44,13 @@ the default scaffold.
 
 | Package | Description |
 |---------|-------------|
-| `@nebutra/ui` | Component library — Radix + Nebutra primitives |
-| `@nebutra/tokens` | Runtime CSS design tokens |
+| `@nebutra/ui` | Component library — Base UI (`@base-ui/react`) + Radix compatibility + Motion (`framer-motion`) + `@nebutra/tokens` primitives, layouts, and patterns |
+| `@nebutra/tokens` | Runtime CSS design tokens (`styles.css` compiled from DTCG JSON) |
+| `@nebutra/theme` | 9 built-in Brand Packages (`factory`, `cosmos`, `gsap`, `linear`, `notion`, `raycast`, `stripe`, `vanta`, `vercel`) |
 | `@nebutra/auth` | Better Auth server instance + service-to-service JWTs (`signServiceToken` / `verifyServiceToken`) |
 | `@nebutra/permissions` | RBAC/ABAC — CASL, in-process |
-| `@nebutra/db` | Prisma client (`getSystemDb`, `getTenantDb`) |
-| `@nebutra/tenant` | Tenant context (`getCurrentTenant`) + RLS helper (`withRls`) |
+| `@nebutra/db` | Prisma 7 client (`getTenantDb`, `getSystemDb`) + interactive RLS transactions (`@nebutra/db/rls`) |
+| `@nebutra/tenant` | Tenant context (`getCurrentTenant`) + tenant session isolation core (`@nebutra/tenant/isolation`) |
 | `@nebutra/billing` | Checkout, entitlements, usage metering |
 | `@nebutra/queue` | QStash, in-memory fallback in dev |
 | `@nebutra/metering` | Usage metering → ClickHouse |

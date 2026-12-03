@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const yaml = require("js-yaml");
@@ -9,56 +10,37 @@ const yaml = require("js-yaml");
 Object.defineProperty(yaml, "safeLoad", { value: yaml.load, configurable: true, writable: true });
 Object.defineProperty(yaml, "safeDump", { value: yaml.dump, configurable: true, writable: true });
 
-const { readFiles, scanURLs, validateFiles } = await import("next-validate-link");
+const { readFiles, validateFiles } = await import("next-validate-link");
 
-const cwd = process.cwd();
-const supportedLanguages = ["en", "zh"];
+const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const defaultLanguage = "en";
 
-const files = await readFiles("content/docs/**/*.{md,mdx}", {
+// Always resolve content relative to apps/sailor-docs regardless of caller CWD
+// (supports both `node apps/sailor-docs/scripts/lint-links.mjs` from repo root
+// and `pnpm --filter @nebutra/sailor-docs lint:links`).
+const files = await readFiles(path.join(appRoot, "content/docs/**/*.{md,mdx}"), {
   pathToUrl,
 });
 
-const docsRoutes = new Map();
+if (files.length === 0) {
+  console.error(`sailor-docs link lint error: no MDX files found under ${appRoot}/content/docs.`);
+  process.exit(1);
+}
+
+// Build the exact set of real public docs URLs (NO `/docs/*` double-prefix,
+// NO `/en/*` hidden-locale prefix, NO catch-all regex fallback, and NO
+// folder-prefix guessing for directories without an `index.mdx`).
+const scanned = {
+  urls: new Map(),
+  fallbackUrls: [],
+};
+
 for (const file of files) {
   const route = pathToUrl(file.path);
   if (!route) {
     continue;
   }
-
-  docsRoutes.set(route, toPopulateValue(route));
-
-  const segments = route
-    .replace(/^\/[^/]+\/?/, "")
-    .split("/")
-    .filter(Boolean);
-  const lang = route.split("/")[1];
-  for (let index = 1; index < segments.length; index += 1) {
-    const prefix = `/${lang}/${segments.slice(0, index).join("/")}`;
-    docsRoutes.set(prefix, toPopulateValue(prefix));
-  }
-}
-
-const scanned = await scanURLs({
-  preset: "next",
-  cwd,
-  populate: {
-    "[lang]": supportedLanguages.map((lang) => ({ value: { lang } })),
-    "[lang]/[[...slug]]": [...docsRoutes.values()],
-  },
-});
-
-for (const route of docsRoutes.keys()) {
   scanned.urls.set(route, {});
-  if (route.startsWith("/en/")) {
-    scanned.urls.set(route.replace(/^\/en/, ""), {});
-    scanned.urls.set(route.replace(/^\/en/, "/docs"), {});
-  }
-
-  for (const lang of supportedLanguages) {
-    if (route.startsWith(`/${lang}/`)) {
-      scanned.urls.set(route.replace(new RegExp(`^/${lang}`), `/${lang}/docs`), {});
-    }
-  }
 }
 
 const results = await validateFiles(files, {
@@ -66,6 +48,8 @@ const results = await validateFiles(files, {
   markdown: {
     components: {
       Card: { attributes: ["href"] },
+      Link: { attributes: ["href"] },
+      a: { attributes: ["href"] },
     },
   },
   checkRelativePaths: "as-url",
@@ -82,27 +66,26 @@ const invalidLinks = invalidFiles.reduce((total, result) => total + result.error
 
 if (invalidLinks === 0) {
   // biome-ignore lint/suspicious/noConsole: CLI lint script - stdout is expected.
-  console.log(`sailor-docs link lint passed (${files.length} files scanned).`);
+  console.log(`sailor-docs link lint passed (${files.length} files scanned, 0 broken links).`);
   process.exit(0);
 }
 
-console.warn(
-  `::warning::sailor-docs link lint found ${invalidLinks} invalid local links in ${invalidFiles.length} files; keeping advisory to avoid CI noise from existing docs debt.`,
+console.error(
+  `sailor-docs link lint failed: found ${invalidLinks} broken internal link(s) across ${invalidFiles.length} file(s):`,
 );
 
-for (const result of invalidFiles.slice(0, 20)) {
-  for (const error of result.errors.slice(0, 5)) {
+for (const result of invalidFiles) {
+  const displayPath = path.relative(appRoot, result.file).split(path.sep).join("/");
+  for (const error of result.errors) {
     const reason = error.reason instanceof Error ? error.reason.message : error.reason;
-    console.warn(`${result.file}:${error.line}:${error.column} ${error.url} (${reason})`);
+    console.error(`  ${displayPath}:${error.line}:${error.column}  ${error.url}  (${reason})`);
   }
 }
 
-if (invalidFiles.length > 20) {
-  console.warn(`... ${invalidFiles.length - 20} more files omitted.`);
-}
+process.exit(1);
 
 function pathToUrl(filePath) {
-  const relativePath = path.relative(cwd, path.resolve(cwd, filePath)).split(path.sep).join("/");
+  const relativePath = path.relative(appRoot, path.resolve(filePath)).split(path.sep).join("/");
   const match = /^content\/docs\/([^/]+)\/(.+)\.mdx?$/.exec(relativePath);
   if (!match) {
     return undefined;
@@ -110,10 +93,9 @@ function pathToUrl(filePath) {
 
   const [, lang, slugPath] = match;
   const slug = slugPath.replace(/\/index$/, "").replace(/^index$/, "");
-  return slug ? `/${lang}/${slug}` : `/${lang}`;
-}
 
-function toPopulateValue(route) {
-  const [, lang, ...slug] = route.split("/");
-  return slug.length > 0 ? { value: { lang, slug } } : { value: { lang } };
+  if (lang === defaultLanguage) {
+    return slug ? `/${slug}` : "/";
+  }
+  return slug ? `/${lang}/${slug}` : `/${lang}`;
 }

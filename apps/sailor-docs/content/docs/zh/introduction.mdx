@@ -67,16 +67,14 @@ Nebutra-Sailor 是一个开源（Apache-2.0）的 **monorepo 模板**，用一�
 ## 平台架构
 
 Nebutra-Sailor 是一个 [Turborepo](https://turbo.build) monorepo。`backends/gateway`——唯一的业务
-API，见 [ADR 2026-09-24](https://github.com/nebutra/nebutra-sailor/blob/main/docs/architecture/2026-09-24-sailor-convergence.md)——基于 [Hono](https://hono.dev) 和
-OpenAPI 构建，默认挂载在 `apps/web` 内的 `app/api/[[...route]]`（`GATEWAY_MODE=embedded`），也可
-独立运行（`GATEWAY_MODE=external`）。前端应用使用 Next.js 16 和 Tailwind v4。
+API，见[架构概览](/zh/concepts/architecture)——基于 [Hono](https://hono.dev) 和 OpenAPI 构建。已认证的产品应用（`apps/web`）运行在 **Vite + React + TanStack Router**（`apps/web/src/vite-app`）与 Tailwind v4 上，营销站（`apps/landing`）与登录中心（`apps/auth`）运行在 Next.js 16 上。
 
 默认脚手架包含：
 
 | 应用 | 描述 |
 |-----|------|
-| `web` | 已认证的仪表板（Next.js 16），网关挂载在 `/api/[[...route]]` |
-| `landing` | 公开营销站 |
+| `web` | 已认证的产品应用（Vite + React + TanStack Router，源码位于 `apps/web/src/vite-app`） |
+| `landing` | 公开营销站（Next.js 16） |
 | `auth` | Better Auth 登录中心 |
 | `mail-preview` | 事务性邮件模板的本地预览服务 |
 | `backends/gateway` | Hono REST API——业务端点唯一应该存在的地方 |
@@ -87,6 +85,7 @@ Nebutra 自己的实例还额外跑着 `studio`（Sanity CMS）和 `storybook`�
 
 ## 获取支持
 
-- **GitHub Issues**: [github.com/nebutra/nebutra-sailor](https://github.com/nebutra/nebutra-sailor/issues) — Bug 报告和功能请求
-- **邮件**: [tseka@nebutra.com](mailto:tseka@nebutra.com) — 付费支持与合作咨询
-- **许可**: Apache-2.0，任何用途免费——见 [许可](/zh/licensing)
+- **GitHub Issues**: [github.com/Nebutra/Nebutra-Sailor/issues](https://github.com/Nebutra/Nebutra-Sailor/issues) — Bug 报告和功能请求
+- **GitHub Discussions**: [github.com/Nebutra/Nebutra-Sailor/discussions](https://github.com/Nebutra/Nebutra-Sailor/discussions) — 架构讨论与社区交流
+- **商业支持与合作**: [hello@nebutra.com](mailto:hello@nebutra.com) — 付费支持方案与企业合作咨询
+- **许可**: Apache-2.0，任何用途免费——见[许可](/zh/licensing)

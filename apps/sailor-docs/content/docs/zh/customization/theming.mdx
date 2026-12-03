@@ -9,7 +9,7 @@ Nebutra-Sailor 的主题系统由三个独立的层级组合而成：
 |------|----|------|
 | **运行时 Token** | `@nebutra/tokens` | CSS 变量——颜色、间距、字体排版 |
 | **明暗模式** | `@nebutra/tokens`（next-themes） | `ThemeProvider` + `useTheme` |
-| **Brand Package** | `@nebutra/theme` | 7 种内置设计语言，通过 `data-brand` 属性应用 |
+| **Brand Package** | `@nebutra/theme` | 9 种内置设计语言，通过 `data-brand` 属性应用 |
 
 ## 编辑 CSS 变量
 
@@ -194,7 +194,7 @@ const { resolvedTheme } = useTheme();
 
 ## Brand Package
 
-`@nebutra/theme` 内置 7 个 **Brand Package**——它们是完整的设计语言（角色、chrome 组件配方、层级、区域、字体，作为一个整体应用，而非单纯换色）：`gsap`、`linear`、`notion`、`raycast`、`stripe`、`vanta`、`vercel`。每个 Brand Package 通过 `<html>` 上的 `data-brand` 属性应用，作用域由 `skins.css` 限定（由 `emit-skins.mjs` 根据各 Package 的 `emit-css.ts` 生成）。
+`@nebutra/theme` 内置 **9** 套 **Brand Package**——完整的设计语言（颜色角色、chrome 组件配方、层级、区域与字体作为一个整体生效，而非单纯换色）：`factory`（默认原生 token 皮肤）、`cosmos`、`gsap`、`linear`、`notion`、`raycast`、`stripe`、`vanta` 与 `vercel`。每套设计语言通过 `<html>` 上的 `data-brand` 属性应用，作用域由 `skins.css` 限定（由 `emit-skins.mjs` 根据各 Package 的 `emit-css.ts` 生成）。
 
 ### 切换 Brand Package
 

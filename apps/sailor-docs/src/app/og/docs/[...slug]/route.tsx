@@ -12,11 +12,10 @@ interface RouteContext {
 export async function GET(_req: Request, { params }: RouteContext) {
   const { slug } = await params;
 
-  // The client requested `/[lang]/docs/something/image.webp`
-  // Slug comes array-like: e.g. ["zh", "components", "image.webp"]
-  // So we pop the "image.webp" out to find the actual page.
+  // Segments are `[lang, ...pageSlugs, "image.webp"]` (from `getPageImage`),
+  // e.g. `["en", "image.webp"]` for Docs Home or `["zh", "database", "rls", "image.webp"]`.
   const pageSlug = slug.slice(0, -1);
-  const lang = pageSlug[0]; // e.g. "zh"
+  const lang = pageSlug[0];
   const restSlug = pageSlug.slice(1);
 
   const page = source.getPage(restSlug, lang);
@@ -38,7 +37,10 @@ export async function GET(_req: Request, { params }: RouteContext) {
 }
 
 export function generateStaticParams() {
-  return source.getPages().map((page) => ({
-    slug: getPageImage(page).segments,
-  }));
+  return source
+    .getLanguages()
+    .flatMap(({ pages }) => pages)
+    .map((page) => ({
+      slug: getPageImage(page).segments,
+    }));
 }

@@ -14,31 +14,49 @@ description: PostgreSQL RLS 如何在数据库级别强制租户数据隔离，�
 | `WHERE tenantId = ?` | 应用程序代码 | 跨租户完全数据泄露 |
 | 行级安全 | PostgreSQL 引擎 | 查询返回空集 — 默认安全 |
 
-## `withRls` 的工作原理
+## `getTenantDb` 与 `withTenantContext` 的工作原理
 
-`@nebutra/tenant` 的 `withRls` 返回一个 Prisma 客户端扩展，它：
+`@nebutra/db` **不导出**裸露的 `db` 单例。所有租户作用域查询都通过 `getTenantDb(tenantId)`（单次查询）或 `@nebutra/db/rls` 中的 `withTenantContext`（多语句交互式事务）执行。每次调用都会：
 
 1. 开启一个 PostgreSQL 事务
-2. 将会话本地变量 `app.current_tenant_id` 设置为提供的 `tenantId`
-3. 执行查询 — PostgreSQL 使用此变量评估 RLS 策略
-4. 完成时清除会话变量
+2. 若配置了 `APP_DB_ROLE`，先切换到非 `BYPASSRLS` 角色（`SET LOCAL ROLE`）
+3. 通过 `set_config(..., true)` 设置事务本地变量 `app.current_tenant_id`
+4. 执行查询——PostgreSQL 根据该租户 ID 评估生成的 RLS 策略
+5. 事务提交或回滚时自动清除会话变量，避免连接池串租户
 
 ```typescript
-import { db } from "@nebutra/db";
-import { getCurrentTenant, withRls } from "@nebutra/tenant";
+import { getTenantDb } from "@nebutra/db";
+import { getCurrentTenant } from "@nebutra/tenant";
 
 const tenant = getCurrentTenant();
-const tenantDb = withRls(db, tenant.id);
+const db = getTenantDb(tenant.tenantId);
 
 // PostgreSQL 强制执行：只返回 WHERE tenant_id = 'org_abc123' 的行
-const projects = await tenantDb.project.findMany();
+const contents = await db.content.findMany();
 ```
 
-在底层，`withRls` 执行：
+若需要在同一 RLS 租户事务内执行多条查询，请使用 `@nebutra/db/rls` 提供的 `withTenantContext`：
+
+```typescript
+import { getSystemDb } from "@nebutra/db";
+import { withTenantContext } from "@nebutra/db/rls";
+import { getCurrentTenant } from "@nebutra/tenant";
+
+const tenant = getCurrentTenant();
+const result = await withTenantContext(getSystemDb(), tenant.tenantId, async (tx) => {
+  const item = await tx.content.create({
+    data: { title: "Launch post", organizationId: tenant.tenantId },
+  });
+  return tx.content.findMany({ where: { id: item.id } });
+});
+```
+
+在底层，每次租户作用域事务都会执行：
 
 ```sql
-SET LOCAL app.current_tenant_id = 'org_abc123';
-SELECT * FROM projects;  -- RLS 策略自动过滤
+SET LOCAL ROLE "app_user"; -- 当配置了 APP_DB_ROLE 时
+SELECT set_config('app.current_tenant_id', 'org_abc123', true);
+SELECT * FROM contents;    -- RLS 策略自动过滤
 ```
 
 ## 策略是生成出来的，从不手写
@@ -103,20 +121,33 @@ model Project {
 
 ## 为管理操作绕过 RLS
 
-某些操作 — 例如跨租户分析、计费任务或管理员控制台 — 需要查询所有租户。为这些操作使用具有 `BYPASSRLS` 权限的单独数据库角色，而不是应用程序服务角色。
+某些操作（例如需要先从载荷反查租户的 Webhook 处理器、跨租户统计分析、计费后台任务或管理后台）确实需要在租户上下文之外查询数据。请显式调用 `@nebutra/db` 导出的逃生舱 `getSystemDb()`，并在调用上方添加 `AUDIT(no-tenant)` 注释说明原因：
 
-```typescript packages/platform/db/src/admin.ts
-// 管理员客户端 — 完全绕过 RLS
-// 仅用于内部后台任务和管理工具
+```typescript
+import { getSystemDb } from "@nebutra/db";
+
+// AUDIT(no-tenant): Webhook 载荷是定位组织的唯一事实源，此时尚无请求级租户上下文。
+const db = getSystemDb();
+const subscription = await db.subscription.findFirst({
+  where: { externalId: webhookEvent.subscriptionId },
+});
+```
+
+如果外部运维脚本需要用独立的管理员连接串（具备 `BYPASSRLS` 权限的角色）初始化 Prisma 7 客户端，必须通过 `pg.Pool` 与 `@prisma/adapter-pg` 构造——Prisma 7 已移除旧版 `datasources` 构造选项：
+
+```typescript
+import { PrismaPg } from "@prisma/adapter-pg";
+import pg from "pg";
+import { PrismaClient } from "./generated/prisma/client.js";
+
+const pool = new pg.Pool({ connectionString: process.env.DATABASE_ADMIN_URL });
 export const adminDb = new PrismaClient({
-  datasources: {
-    db: { url: process.env.DATABASE_ADMIN_URL },
-  },
+  adapter: new PrismaPg(pool),
 });
 ```
 
 <Warning>
-永远不要通过面向用户的 API 路由暴露 `adminDb` 客户端。它绕过所有租户隔离。将其限制在后台工作器、定时任务和内部管理工具中。
+切勿在面向终端用户的 API 路由中未经严格鉴权就使用 `getSystemDb()` 或管理员 `PrismaClient`。它会绕过所有租户 RLS 隔离，仅限 Webhook、后台工作器、定时任务与内部管理工具使用。
 </Warning>
 
 ## 性能：`tenantId` 上的索引
@@ -155,7 +186,7 @@ WHERE tablename = 'projects';
 
 <CardGroup cols={2}>
   <Card title="使用数据库客户端" icon="code" href="/zh/database/use-client">
-    如何在服务端组件和 API 路由中使用 withRls
+    如何在网关路由与后台任务中使用 `getTenantDb` 和 `getSystemDb`
   </Card>
   <Card title="多租户" icon="building" href="/zh/concepts/tenants">
     租户上下文、AsyncLocalStorage 和隔离策略
