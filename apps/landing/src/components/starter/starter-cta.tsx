@@ -7,21 +7,19 @@ import { StarterLink } from "./starter-link";
 export async function StarterCta({ locale }: { locale: string }) {
   const { cta } = SITE;
   const t = await getTranslations({ locale, namespace: "site.cta" });
-  // The last section is a section like the others: same heading size, same
-  // rhythm, no frame, glow or shadow — two buttons and nothing that moves.
   return (
-    <section aria-labelledby="cta-title" className="px-4 py-16 md:px-6 md:py-28">
-      <div className="mx-auto max-w-2xl text-center">
-        <h2
-          id="cta-title"
-          className="font-heading text-balance text-3xl tracking-tight text-foreground [font-weight:var(--font-weight-heading,500)] md:text-5xl"
-        >
-          {t("title")}
-        </h2>
-        <p className="mx-auto mt-4 max-w-lg text-pretty text-base text-muted-foreground md:text-lg">
-          {t("body")}
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+    <section aria-labelledby="cta-title" className="px-4 py-12 md:px-6 md:py-16">
+      <div className="mx-auto flex max-w-content flex-col gap-6 rounded-[var(--radius-xl)] border border-border bg-card p-7 md:flex-row md:items-center md:justify-between md:p-10">
+        <div className="max-w-xl">
+          <h2
+            id="cta-title"
+            className="font-heading text-balance text-2xl tracking-tight text-foreground [font-weight:var(--font-weight-heading,500)] md:text-3xl"
+          >
+            {t("title")}
+          </h2>
+          <p className="mt-2 text-pretty text-sm text-muted-foreground md:text-base">{t("body")}</p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-3">
           <Button asChild size="lg" variant="ink">
             <StarterLink href={cta.primary.href}>
               {t("primaryLabel")}

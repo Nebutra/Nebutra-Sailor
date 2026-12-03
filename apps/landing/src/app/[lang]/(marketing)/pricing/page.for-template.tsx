@@ -1,6 +1,5 @@
 import { brand } from "@nebutra/brand/metadata";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { StarterCta } from "@/components/starter/starter-cta";
 import { StarterFaq } from "@/components/starter/starter-faq";
 import { StarterPricing } from "@/components/starter/starter-pricing";
 import type { Locale } from "@/i18n/routing";
@@ -17,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   });
 }
 
-/** The plans, the questions people ask before buying, and the call to action. */
+/** The plans and the questions people ask before buying. */
 export default async function PricingPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   setRequestLocale(lang);
@@ -25,7 +24,6 @@ export default async function PricingPage({ params }: { params: Promise<{ lang: 
     <main id="main-content" className="flex flex-1 flex-col overflow-x-hidden pt-16">
       <StarterPricing locale={lang} level={1} />
       <StarterFaq locale={lang} />
-      <StarterCta locale={lang} />
     </main>
   );
 }

@@ -152,10 +152,8 @@ export function createMarketLocalePicker(
         trigger={
           <>
             <Globe className="h-4 w-4 shrink-0" aria-hidden />
-            <span className="truncate text-left normal-case tracking-normal">
-              <span className="text-foreground">{activeLocale.pathTag}</span>
-              <span className="text-muted-foreground"> · </span>
-              <span>{labels.languageEndonym}</span>
+            <span className="truncate text-left normal-case tracking-normal text-foreground">
+              {labels.languageEndonym}
             </span>
           </>
         }

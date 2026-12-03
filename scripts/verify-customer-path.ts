@@ -784,6 +784,9 @@ async function browserChecks(
       await sitePage.waitForTimeout(800);
       await sitePage.evaluate(() => window.scrollTo(0, 0));
       await shot(sitePage, "site-desktop");
+    }
+    if (route === "/pricing") {
+      await dismissCookieBanner(sitePage);
       const pricing = sitePage.locator("#pricing");
       await pricing.scrollIntoViewIfNeeded();
       await sitePage.waitForTimeout(600);

@@ -4646,6 +4646,102 @@
       "primaryLabel": "免费开始",
       "secondaryLabel": "查看价格"
     },
+    "preview": {
+      "environment": "生产环境",
+      "navAria": "工作空间预览视图",
+      "statusHealthy": "全部服务运行正常",
+      "tabs": {
+        "overview": "概览",
+        "members": "成员",
+        "billing": "账单"
+      },
+      "overview": {
+        "heading": "工作空间概览",
+        "subheading": "认证、计费与 Webhook 实时动态",
+        "liveBadge": "已同步",
+        "stats": {
+          "seats": {
+            "label": "活跃成员",
+            "delta": "本周 +4"
+          },
+          "uptime": {
+            "label": "接口可用率",
+            "delta": "近 30 天"
+          },
+          "events": {
+            "label": "本月事件量",
+            "delta": "环比 +18%"
+          }
+        },
+        "activity": {
+          "deploy": {
+            "title": "2.4 版本已完成生产发布",
+            "meta": "零停机部署校验通过",
+            "status": "健康",
+            "time": "2 分钟前"
+          },
+          "sso": {
+            "title": "通行密钥与单点登录策略已生效",
+            "meta": "已覆盖工作空间全部 24 个席位",
+            "status": "已校验",
+            "time": "18 分钟前"
+          },
+          "invoice": {
+            "title": "本月账单已完成自动结算",
+            "meta": "发票已发送至账单联系人邮箱",
+            "status": "已支付",
+            "time": "1 小时前"
+          },
+          "webhook": {
+            "title": "签名 Webhook 投递完成",
+            "meta": "142 条事件均在 84 毫秒内确认",
+            "status": "已送达",
+            "time": "3 小时前"
+          }
+        }
+      },
+      "members": {
+        "heading": "团队成员",
+        "subheading": "按工作空间隔离的角色与权限管理",
+        "countBadge": "24 个席位",
+        "mfaVerified": "已开启两步验证",
+        "roles": {
+          "owner": "所有者",
+          "admin": "管理员",
+          "member": "成员"
+        },
+        "rows": {
+          "aria": { "name": "陈雅宁" },
+          "marcus": { "name": "林致远" },
+          "sora": { "name": "高桥空" },
+          "elena": { "name": "周明澈" }
+        }
+      },
+      "billing": {
+        "heading": "套餐与账单",
+        "subheading": "按席位透明计费，支持全球与中国双轨支付",
+        "statusActive": "生效中",
+        "planName": "专业版工作空间",
+        "renewalNote": "按月续费 · 按年付费立省两个月",
+        "amount": "¥2,112 / 月",
+        "seatsLabel": "已用席位",
+        "primaryMethod": "尾号 4242 信用卡",
+        "localMethod": "微信支付与支付宝",
+        "localMethodSub": "已为中国大陆结账启用",
+        "readyBadge": "可用"
+      }
+    },
+    "presetPreview": {
+      "regionAria": "实时设计语言切换栏",
+      "switchLanguageAria": "切换设计语言",
+      "menuTitle": "设计语言",
+      "dualMode": "浅色 / 深色",
+      "darkOnly": "深色",
+      "switchToLight": "切换到浅色模式",
+      "switchToDark": "切换到深色模式",
+      "resetAria": "恢复默认外观",
+      "openStudio": "进入定制"
+    },
     "features": {
       "eyebrow": "功能",
       "title": "团队第一天就需要的，都已就绪",
