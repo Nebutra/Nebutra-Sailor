@@ -614,34 +614,35 @@ async function browserChecks(
   await expectCustomerCopy(signInPage, "/sign-in", { developerNotes: true });
   await signInPage.close();
 
-  // -- the one-click demo sign-in → signed in
+  // -- the one-click demo sign-in → signed in on workspace overview (/)
   const signIn = page.getByRole("button", { name: /sign in with the demo account/i });
   await signIn.waitFor({ timeout: 30_000 });
   const signInStarted = Date.now();
-  await Promise.all([
-    page.waitForURL(/\/welcome/, { waitUntil: "load", timeout: 60_000 }),
-    signIn.click(),
-  ]);
+  await signIn.click();
+  await page.waitForURL((url) => url.pathname === "/" || url.pathname === "/welcome", {
+    timeout: 60_000,
+  });
   await settle(page);
+  const navLocator = page.getByRole("navigation", { name: /primary navigation|product/i });
   try {
-    await page.getByText(/Signed in as /).waitFor({ timeout: 30_000 });
+    await navLocator.waitFor({ timeout: 30_000 });
   } catch {
     const shown = await page.locator("[role=alert]").allInnerTexts();
     throw new GateError(
       "sign-in",
-      `the demo sign-in did not sign in${shown.length ? `: ${shown.join(" ")}` : ""}`,
+      `the demo sign-in did not open the signed-in workspace shell${shown.length ? `: ${shown.join(" ")}` : ""}`,
     );
   }
   timings["browser: demo sign-in"] = Date.now() - signInStarted;
-  await expectCustomerCopy(page, "/welcome (signed in)");
-  const nav = await page.getByRole("navigation", { name: "Product" }).innerText();
+  await expectCustomerCopy(page, "/ (workspace overview)", { developerNotes: true });
+  const nav = await navLocator.innerText();
   if (/Startup\s?OS/i.test(nav)) {
     throw new GateError("app nav", `the signed-in navigation offers Nebutra's product: ${nav}`);
   }
   await shot(page, "signed-in-desktop");
 
   // -- settings, signed in: the demo account's own details, every tab customer copy
-  await page.getByRole("link", { name: /open your workspace/i }).click();
+  await navLocator.getByRole("link", { name: /^settings$/i }).click();
   await page.waitForURL(/\/settings/, { timeout: 30_000 });
   await page.getByRole("heading", { name: "Settings" }).waitFor({ timeout: 30_000 });
   await settle(page);

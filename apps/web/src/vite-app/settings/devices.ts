@@ -1,6 +1,9 @@
-/** "Chrome on macOS" from a user-agent string; good enough to recognise a device. */
-export function describeDevice(userAgent: string | null | undefined): string {
-  if (!userAgent) return "Unknown device";
+export type ParsedDevice =
+  | { kind: "unknown" }
+  | { kind: "known"; browser: string; os: string | null };
+
+export function parseDevice(userAgent: string | null | undefined): ParsedDevice {
+  if (!userAgent) return { kind: "unknown" };
   const browser = /Edg\//.test(userAgent)
     ? "Edge"
     : /Firefox\//.test(userAgent)
@@ -23,5 +26,12 @@ export function describeDevice(userAgent: string | null | undefined): string {
           : /Linux/.test(userAgent)
             ? "Linux"
             : null;
-  return os ? `${browser} on ${os}` : browser;
+  return { kind: "known", browser, os };
+}
+
+/** "Chrome on macOS" from a user-agent string; good enough to recognise a device. */
+export function describeDevice(userAgent: string | null | undefined): string {
+  const parsed = parseDevice(userAgent);
+  if (parsed.kind === "unknown") return "Unknown device";
+  return parsed.os ? `${parsed.browser} on ${parsed.os}` : parsed.browser;
 }

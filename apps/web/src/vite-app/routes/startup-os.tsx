@@ -1,8 +1,10 @@
 import { isStartupOSPrototypeEnabled } from "@nebutra/startup-os/feature-flag";
+import { Skeleton } from "@nebutra/ui/primitives";
 import { createRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { integrationsQueryOptions } from "@/lib/queries/integrations";
 import { getVitePublicEnv } from "@/vite-app/app-env";
+import { useAppCopy } from "@/vite-app/i18n/use-app-copy";
 import { rootRoute } from "./__root";
 
 const StartupCommandCenter = lazy(() =>
@@ -12,13 +14,13 @@ const StartupCommandCenter = lazy(() =>
 );
 
 function StartupOSRoute() {
+  const t = useAppCopy("startupOs");
+
   if (!isStartupOSPrototypeEnabled(getVitePublicEnv())) {
     return (
-      <section className="rounded-[var(--radius-lg)] border border-neutral-7 bg-neutral-2 p-6">
-        <h1 className="text-xl font-semibold">Startup OS is not enabled</h1>
-        <p className="mt-2 text-sm text-neutral-11">
-          Enable the prototype flag in the Product App environment to load this workspace.
-        </p>
+      <section className="rounded-xl border border-border bg-card p-6 shadow-glass-sm">
+        <h1 className="text-xl tracking-tight text-foreground">{t("disabledTitle")}</h1>
+        <p className="mt-2 text-sm text-neutral-11">{t("disabledBody")}</p>
       </section>
     );
   }
@@ -26,8 +28,13 @@ function StartupOSRoute() {
   return (
     <Suspense
       fallback={
-        <section className="rounded-[var(--radius-lg)] border border-neutral-7 bg-neutral-2 p-6">
-          <p className="text-sm text-neutral-11">Loading Startup OS...</p>
+        <section
+          aria-busy="true"
+          aria-label={t("loading")}
+          className="space-y-4 rounded-xl border border-border bg-card p-6"
+        >
+          <Skeleton width={220} height={24} />
+          <Skeleton width="100%" height={180} className="rounded-lg" />
         </section>
       }
     >
