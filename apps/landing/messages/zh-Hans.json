@@ -5708,9 +5708,7 @@
     "description": "Sailor 基于 Apache-2.0 免费开源。可登记接收发布通知，或选购团队版 / 企业版支持方案。"
   },
   "sailorStudio": {
-    "title": "Sailor 工作室",
     "aria": {
-      "studio": "Sailor 工作室",
       "controls": "工作室控制面板",
       "steps": "步骤",
       "preview": "预览",
