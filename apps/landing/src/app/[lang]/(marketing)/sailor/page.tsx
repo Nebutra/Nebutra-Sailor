@@ -1,4 +1,6 @@
+import { brand } from "@nebutra/brand/metadata";
 import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
+import { CopyButton } from "@nebutra/ui/primitives";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CapabilityMatrixSection } from "@/components/landing/CapabilityMatrixSection";
 import { CommandInstallBox } from "@/components/landing/CommandInstallBox";
@@ -26,7 +28,7 @@ export default async function SailorPage({ params }: { params: Promise<{ lang: s
   const zh = siteLang(lang) === "zh";
   const t = await getTranslations({ locale: lang, namespace: "sitePages.sailor" });
   const designOrigin = getBrandOrigin("design");
-  const repoSlug = new URL(REPO_URL).pathname.replace(/^\/+/, "");
+  const skillCommand = `npx skills add ${brand.name}/${brand.name}-Sailor`;
 
   return (
     <main id="main-content">
@@ -41,23 +43,25 @@ export default async function SailorPage({ params }: { params: Promise<{ lang: s
           lead={t("hero.lead")}
           cn={zh ? undefined : t("hero.cn")}
         />
-        <div id="start" className="mt-10 flex scroll-mt-24 flex-col items-start gap-6">
-          <div className="flex w-full max-w-4xl flex-col gap-4 md:flex-row md:items-end">
-            <div className="min-w-0 flex-1">
-              <CommandInstallBox
-                command="npx create-sailor@latest"
-                copyLabel={t("install.copyLabel")}
-                copiedLabel={t("install.copiedLabel")}
-              />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="mb-2 text-xs text-muted-foreground">{t("agentSkill.label")}</p>
-              <CommandInstallBox
-                command={`npx skills add ${repoSlug}`}
-                copyLabel={t("install.copyLabel")}
-                copiedLabel={t("install.copiedLabel")}
-              />
-            </div>
+        <div id="start" className="mt-10 flex scroll-mt-24 flex-col items-start gap-5">
+          <CommandInstallBox
+            command="npx create-sailor@latest"
+            copyLabel={t("install.copyLabel")}
+            copiedLabel={t("install.copiedLabel")}
+          />
+
+          <div className="inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-border bg-card/50 px-3.5 py-2 text-sm">
+            <span className="shrink-0 text-xs text-muted-foreground">{t("agentSkill.label")}</span>
+            <code className="min-w-0 break-all font-mono text-xs text-foreground" translate="no">
+              {skillCommand}
+            </code>
+            <CopyButton
+              value={skillCommand}
+              showToast={false}
+              tooltipText={t("install.copyLabel")}
+              successMessage={t("install.copiedLabel")}
+              className="shrink-0"
+            />
           </div>
 
           <nav
