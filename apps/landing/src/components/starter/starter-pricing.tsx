@@ -2,12 +2,11 @@
 
 import { isChineseProductLanguage } from "@nebutra/i18n/languages";
 import { Check } from "@nebutra/icons";
-import { Button, ToggleGroup, ToggleGroupItem } from "@nebutra/ui/primitives";
+import { Badge, Button, ToggleGroup, ToggleGroupItem } from "@nebutra/ui/primitives";
 import { cn } from "@nebutra/ui/utils";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { type Currency, type Plan, SITE, type SiteTranslator } from "@/content/site";
-import { RevealGroup } from "@/shared/animation/reveal-group";
 import { SectionHeading } from "./section-heading";
 import { StarterLink } from "./starter-link";
 
@@ -44,12 +43,12 @@ export function StarterPricing({
     <section
       id="pricing"
       aria-labelledby="pricing-title"
-      className="scroll-mt-20 px-4 py-16 md:px-6 md:py-28"
+      className="scroll-mt-20 px-4 py-12 md:px-6 md:py-16"
     >
       <div className="mx-auto max-w-content">
         <SectionHeading id="pricing-title" level={level} title={t("title")} lead={t("lead")} />
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <ToggleGroup
             type="single"
             className="rounded-full"
@@ -72,7 +71,7 @@ export function StarterPricing({
           </ToggleGroup>
         </div>
 
-        <RevealGroup className="mt-10 grid gap-4 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {pricing.plans.map((plan) => (
             <PlanCard
               key={plan.id}
@@ -83,7 +82,7 @@ export function StarterPricing({
               t={t}
             />
           ))}
-        </RevealGroup>
+        </div>
       </div>
     </section>
   );
@@ -121,9 +120,9 @@ function PlanCard({
           {t(`plans.${plan.id}.name`)}
         </h3>
         {plan.highlight ? (
-          <span className="rounded-full bg-foreground px-2.5 py-0.5 text-xs font-medium text-background">
+          <Badge variant="inverted" size="sm">
             {t(`plans.${plan.id}.highlightLabel`)}
-          </span>
+          </Badge>
         ) : null}
       </div>
       <p className="mt-2 text-sm text-muted-foreground">{t(`plans.${plan.id}.blurb`)}</p>

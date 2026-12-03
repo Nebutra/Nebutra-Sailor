@@ -107,6 +107,11 @@ export function createMarketLocalePicker(
       [activeLocale, displayLocale],
     );
 
+    const triggerEndonym = useMemo(
+      () => getLanguageEndonym(routeLocale as ProductLanguage) || labels.languageEndonym,
+      [routeLocale, labels.languageEndonym],
+    );
+
     const handleSelect = useCallback(
       (next: MarketLocale) => {
         const sameLanguage = next.messageKey === routeLocale;
@@ -152,10 +157,8 @@ export function createMarketLocalePicker(
         trigger={
           <>
             <Globe className="h-4 w-4 shrink-0" aria-hidden />
-            <span className="truncate text-left normal-case tracking-normal">
-              <span className="text-foreground">{activeLocale.pathTag}</span>
-              <span className="text-muted-foreground"> · </span>
-              <span>{labels.languageEndonym}</span>
+            <span className="truncate text-left normal-case tracking-normal text-foreground">
+              {triggerEndonym}
             </span>
           </>
         }
@@ -172,7 +175,7 @@ export function createMarketLocalePicker(
           return (
             <div className="grid grid-cols-1 gap-0.5 p-1 sm:grid-cols-2">
               {filtered.map((entry) => {
-                const isActive = activeLocale.language === entry.language;
+                const isActive = routeLocale === entry.language;
                 return (
                   <button
                     key={entry.language}

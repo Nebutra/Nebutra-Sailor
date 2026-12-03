@@ -70,15 +70,24 @@ export function StarterNav() {
         </Link>
 
         <nav aria-label="Main" className="hidden flex-1 items-center gap-1 md:flex">
-          {links.map((link) => (
-            <StarterLink
-              key={link.href}
-              href={link.href}
-              className="inline-flex min-h-10 items-center rounded-[var(--radius-sm)] px-3 text-sm text-muted-foreground transition-colors duration-micro hover:text-foreground"
-            >
-              {t(link.id)}
-            </StarterLink>
-          ))}
+          {links.map((link) => {
+            const active =
+              !link.href.includes("#") &&
+              (pathname === link.href || pathname.startsWith(`${link.href}/`));
+            return (
+              <StarterLink
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "inline-flex min-h-10 items-center rounded-[var(--radius-sm)] px-3 text-sm transition-colors duration-micro",
+                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {t(link.id)}
+              </StarterLink>
+            );
+          })}
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 md:flex">

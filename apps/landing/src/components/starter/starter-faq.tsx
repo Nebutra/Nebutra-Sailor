@@ -1,17 +1,23 @@
-import { Plus } from "@nebutra/icons";
 import { getTranslations } from "next-intl/server";
 import { SITE, type SiteTranslator } from "@/content/site";
 import { SectionHeading } from "./section-heading";
+import { StarterFaqList } from "./starter-faq-list";
 
-/** The questions from messages/en.json → site.faq, as native disclosures (no script needed). */
+/** The questions from messages/en.json → site.faq, rendered with the shared Accordion primitive. */
 export async function StarterFaq({ locale, level = 2 }: { locale: string; level?: 1 | 2 }) {
   const { faq } = SITE;
   const t = (await getTranslations({ locale, namespace: "site.faq" })) as unknown as SiteTranslator;
+  const items = faq.items.map((item) => ({
+    id: item.id,
+    question: t(`items.${item.id}.q`),
+    answer: t(`items.${item.id}.a`),
+  }));
+
   return (
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="scroll-mt-20 px-4 py-16 md:px-6 md:py-28"
+      className="scroll-mt-20 px-4 py-14 md:px-6 md:py-20"
     >
       <div className="mx-auto grid max-w-content gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <SectionHeading
@@ -21,23 +27,7 @@ export async function StarterFaq({ locale, level = 2 }: { locale: string; level?
           title={t("title")}
           lead={t("lead")}
         />
-        <div className="divide-y divide-border border-y border-border">
-          {faq.items.map((item) => (
-            <details key={item.id} className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-medium text-foreground [&::-webkit-details-marker]:hidden">
-                {t(`items.${item.id}.q`)}
-                <Plus
-                  size={16}
-                  aria-hidden="true"
-                  className="shrink-0 text-muted-foreground transition-transform duration-micro group-open:rotate-45"
-                />
-              </summary>
-              <p className="pb-5 text-pretty text-sm leading-relaxed text-muted-foreground">
-                {t(`items.${item.id}.a`)}
-              </p>
-            </details>
-          ))}
-        </div>
+        <StarterFaqList items={items} />
       </div>
     </section>
   );

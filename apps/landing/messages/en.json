@@ -4706,6 +4706,102 @@
       "primaryLabel": "Start for free",
       "secondaryLabel": "See pricing"
     },
+    "preview": {
+      "environment": "Production",
+      "navAria": "Workspace preview sections",
+      "statusHealthy": "All systems operational",
+      "tabs": {
+        "overview": "Overview",
+        "members": "Members",
+        "billing": "Billing"
+      },
+      "overview": {
+        "heading": "Workspace overview",
+        "subheading": "Live activity across auth, billing and webhooks",
+        "liveBadge": "Synced",
+        "stats": {
+          "seats": {
+            "label": "Active members",
+            "delta": "+4 this week"
+          },
+          "uptime": {
+            "label": "API uptime",
+            "delta": "30d avg"
+          },
+          "events": {
+            "label": "Monthly events",
+            "delta": "+18%"
+          }
+        },
+        "activity": {
+          "deploy": {
+            "title": "Release 2.4 rolled out to production",
+            "meta": "Zero-downtime deployment verified",
+            "status": "Healthy",
+            "time": "2m ago"
+          },
+          "sso": {
+            "title": "Passkey & SAML sign-in policy enforced",
+            "meta": "Applied across 24 workspace seats",
+            "status": "Verified",
+            "time": "18m ago"
+          },
+          "invoice": {
+            "title": "Monthly invoice settled automatically",
+            "meta": "Receipt sent to billing@acme.example",
+            "status": "Paid",
+            "time": "1h ago"
+          },
+          "webhook": {
+            "title": "Signed webhook delivery completed",
+            "meta": "142 events acknowledged in 84 ms",
+            "status": "Delivered",
+            "time": "3h ago"
+          }
+        }
+      },
+      "members": {
+        "heading": "Team members",
+        "subheading": "Role-based access isolated to this workspace",
+        "countBadge": "24 seats",
+        "mfaVerified": "2FA on",
+        "roles": {
+          "owner": "Owner",
+          "admin": "Admin",
+          "member": "Member"
+        },
+        "rows": {
+          "aria": { "name": "Aria Chen" },
+          "marcus": { "name": "Marcus Vance" },
+          "sora": { "name": "Sora Takahashi" },
+          "elena": { "name": "Elena Rostova" }
+        }
+      },
+      "billing": {
+        "heading": "Plan & billing",
+        "subheading": "Transparent seat-based pricing with dual payment rails",
+        "statusActive": "Active",
+        "planName": "Pro workspace",
+        "renewalNote": "Renews monthly · two months free on yearly",
+        "amount": "$288 / mo",
+        "seatsLabel": "Included seats",
+        "primaryMethod": "Card ending in 4242",
+        "localMethod": "WeChat Pay & Alipay",
+        "localMethodSub": "Enabled for mainland China checkout",
+        "readyBadge": "Ready"
+      }
+    },
+    "presetPreview": {
+      "regionAria": "Live design language switcher",
+      "switchLanguageAria": "Switch design language",
+      "menuTitle": "Design language",
+      "dualMode": "Light / Dark",
+      "darkOnly": "Dark",
+      "switchToLight": "Switch to light mode",
+      "switchToDark": "Switch to dark mode",
+      "resetAria": "Reset to default look",
+      "openStudio": "Customize"
+    },
     "features": {
       "eyebrow": "Features",
       "title": "Everything a team needs from day one",
