@@ -15,9 +15,10 @@ import { useI18n } from "vue-i18n";
 import CopyCommand from "../components/copy-command.vue";
 import KcqIcon from "../components/kcq-icon.vue";
 import { docsPath, LINKS } from "../links";
-import type { PublicLocale } from "../routes";
+import { APP_PATH, type PublicLocale } from "../routes";
 import activity from "./community/activity.json";
 import { SNIPPETS as ALL_SNIPPETS } from "./developer-snippets";
+import { HERO_MARKETS, type HeroMarketId } from "./hero/bars";
 
 const SNIPPETS = ALL_SNIPPETS.filter((snippet) => snippet.id !== "agent");
 const YEARLY_COMMITS = activity.weeks.reduce((sum, [, count]) => sum + (count ?? 0), 0);
@@ -56,6 +57,34 @@ function onKey(event: KeyboardEvent) {
 
 const trustFacts = computed(() =>
   (tm("home.trust.facts") as unknown as string[]).map((fact) => rt(fact)),
+);
+
+interface ConnectorCard {
+  key: "gotdx" | "tv" | "binance";
+  marketId: HeroMarketId;
+  featured?: boolean;
+}
+const CONNECTOR_SPECS: readonly ConnectorCard[] = [
+  { key: "gotdx", marketId: "600519", featured: true },
+  { key: "tv", marketId: "NVDA" },
+  { key: "binance", marketId: "BTCUSDT" },
+];
+const connectors = computed(() =>
+  CONNECTOR_SPECS.map((spec) => {
+    const market = HERO_MARKETS.find((m) => m.id === spec.marketId)!;
+    return {
+      key: spec.key,
+      featured: spec.featured,
+      logo: market.logo,
+      symbol: market.symbol,
+      name: t(`home.developers.connectors.items.${spec.key}.name`),
+      badge: t(`home.developers.connectors.items.${spec.key}.badge`),
+      markets: t(`home.developers.connectors.items.${spec.key}.markets`),
+      detail: t(`home.developers.connectors.items.${spec.key}.detail`),
+      cta: t(`home.developers.connectors.items.${spec.key}.cta`),
+      href: `${APP_PATH}?symbol=${encodeURIComponent(market.symbol)}`,
+    };
+  }),
 );
 </script>
 <template>
@@ -196,6 +225,51 @@ const trustFacts = computed(() =>
             </div>
           </div>
         </aside>
+      </div>
+
+      <!-- TradingView Market Data & Connectors Row (modeled on home-06-y13921.png Ecosystem Cards) -->
+      <div class="tv-connectors-block">
+        <div class="tv-connectors-head">
+          <div class="tv-connectors-title-wrap">
+            <a class="tv-connectors-heading" :href="docsPath(locale as PublicLocale)">
+              <h3>{{ t("home.developers.connectors.heading") }}</h3>
+              <KcqIcon name="arrow" :size="18" class="tv-conn-chevron" />
+            </a>
+            <p class="tv-connectors-sub">{{ t("home.developers.connectors.body") }}</p>
+          </div>
+        </div>
+
+        <div class="tv-connectors-grid">
+          <article
+            v-for="conn in connectors"
+            :key="conn.key"
+            class="tv-connector-card tv-card"
+            :data-featured="conn.featured || undefined"
+          >
+            <div class="tv-conn-top">
+              <span class="tv-conn-emblem" aria-hidden="true">
+                <img :src="conn.logo" alt="" width="40" height="40" decoding="sync" />
+              </span>
+              <div class="tv-conn-meta">
+                <div class="tv-conn-name-row">
+                  <strong translate="no">{{ conn.name }}</strong>
+                  <span class="tv-conn-badge">{{ conn.badge }}</span>
+                </div>
+                <span class="tv-conn-markets">{{ conn.markets }}</span>
+              </div>
+            </div>
+
+            <p class="tv-conn-detail">{{ conn.detail }}</p>
+
+            <div class="tv-conn-foot">
+              <span class="tv-conn-symbol t-num" translate="no">{{ conn.symbol }}</span>
+              <a class="tv-conn-cta" :href="conn.href">
+                <span>{{ conn.cta }}</span>
+                <KcqIcon name="arrow" :size="12" class="button-arrow" />
+              </a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -405,10 +479,15 @@ const trustFacts = computed(() =>
   font-weight: 500;
   cursor: pointer;
 }
-.code-copy-pill:hover,
 .code-copy-pill[data-copied] {
   border-color: var(--kcq-accent);
   color: var(--kcq-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .code-copy-pill:hover {
+    border-color: var(--kcq-accent);
+    color: var(--kcq-ink);
+  }
 }
 .code {
   overflow-x: auto;
@@ -496,9 +575,184 @@ const trustFacts = computed(() =>
   font-weight: 500;
   text-decoration: none;
 }
-.tv-comm-pill:hover {
-  border-color: var(--kcq-accent);
-  color: var(--kcq-accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .tv-comm-pill:hover {
+    border-color: var(--kcq-accent);
+    color: var(--kcq-accent-text);
+    text-decoration: none;
+  }
+}
+
+/* TradingView Market Data & Connectors Ecosystem (home-06-y13921.png) */
+.tv-connectors-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  padding-top: 12px;
+  min-width: 0;
+}
+.tv-connectors-title-wrap {
+  display: grid;
+  gap: 8px;
+}
+.tv-connectors-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  color: var(--kcq-ink);
   text-decoration: none;
+}
+.tv-connectors-heading h3 {
+  font-family: var(--kcq-font-display);
+  font-size: clamp(24px, 2.8vw, 32px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.tv-conn-chevron {
+  transition: transform var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tv-connectors-heading:hover {
+    color: var(--kcq-accent-text);
+    text-decoration: none;
+  }
+  .tv-connectors-heading:hover .tv-conn-chevron {
+    transform: translateX(3px);
+  }
+}
+.tv-connectors-sub {
+  font-size: 15px;
+  color: var(--kcq-ink-2);
+  max-width: 44rem;
+}
+.tv-connectors-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .tv-connectors-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.tv-connector-card {
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+  min-width: 0;
+  padding: 24px;
+  border-radius: 20px;
+  transition: border-color var(--klc-motion-dur-fast) var(--klc-motion-ease-out);
+}
+.tv-connector-card[data-featured] {
+  background: radial-gradient(
+      24rem 14rem at 0% 0%,
+      color-mix(in oklab, var(--kcq-accent) 14%, transparent),
+      transparent 75%
+    ),
+    var(--kcq-card-bg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tv-connector-card:hover {
+    border-color: var(--kcq-rule-strong);
+  }
+}
+.tv-conn-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.tv-conn-emblem {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--kcq-control);
+  box-shadow: inset 0 0 0 1px var(--kcq-rule);
+}
+.tv-conn-emblem img {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+}
+.tv-conn-meta {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.tv-conn-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tv-conn-name-row strong {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--kcq-ink);
+}
+.tv-conn-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--kcq-ink);
+  color: var(--kcq-page);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.tv-conn-markets {
+  font-size: 13px;
+  color: var(--kcq-ink-2);
+}
+.tv-conn-detail {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--kcq-ink-soft);
+}
+.tv-conn-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--kcq-rule);
+}
+.tv-conn-symbol {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--kcq-control);
+  color: var(--kcq-ink-2);
+  font-family: var(--kcq-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.tv-conn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--kcq-ink);
+  color: var(--kcq-page);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tv-conn-cta:hover {
+    background: var(--kcq-accent);
+    color: #ffffff;
+    text-decoration: none;
+  }
 }
 </style>

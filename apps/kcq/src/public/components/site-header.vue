@@ -21,7 +21,7 @@ const props = defineProps<{ locale: PublicLocale; onHome: boolean; scrolled: boo
 const { t } = useI18n();
 const route = useRoute();
 const home = computed(() => publicPath("home", props.locale));
-const SECTIONS = ["summary", "agent", "developers"] as const;
+const SECTIONS = ["summary", "ideas", "agent", "developers"] as const;
 type SectionId = (typeof SECTIONS)[number];
 
 const sections = computed(() =>

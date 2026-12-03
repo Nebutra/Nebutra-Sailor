@@ -183,6 +183,60 @@ export function sparklinePoints(bars: readonly Bar[], width = 56, height = 20): 
     .join(" ");
 }
 
+export interface MiniAreaGeometry {
+  readonly linePath: string;
+  readonly areaPath: string;
+  readonly low: number;
+  readonly high: number;
+  readonly positionPct: number;
+  readonly returnPct: number;
+}
+
+/**
+ * TradingView Market Summary mini-area card geometry (`home-02-y900.png`): 60-bar area path,
+ * high/low range gauge position, and trailing window return.
+ */
+export function miniAreaChart(
+  bars: readonly Bar[],
+  width = 280,
+  height = 68,
+  window = 60,
+): MiniAreaGeometry {
+  const slice = bars.slice(-window);
+  if (slice.length < 2) {
+    return { linePath: "", areaPath: "", low: 0, high: 0, positionPct: 50, returnPct: 0 };
+  }
+  let closeMin = Number.POSITIVE_INFINITY;
+  let closeMax = Number.NEGATIVE_INFINITY;
+  let low = Number.POSITIVE_INFINITY;
+  let high = Number.NEGATIVE_INFINITY;
+  for (const bar of slice) {
+    if (bar.close < closeMin) closeMin = bar.close;
+    if (bar.close > closeMax) closeMax = bar.close;
+    if (bar.low < low) low = bar.low;
+    if (bar.high > high) high = bar.high;
+  }
+  const closeSpan = closeMax - closeMin || 1;
+  const rangeSpan = high - low || 1;
+  const pts = slice.map((bar, index) => {
+    const x = (index / (slice.length - 1)) * width;
+    const y = height - 4 - ((bar.close - closeMin) / closeSpan) * (height - 10);
+    return `${index === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
+  });
+  const linePath = pts.join(" ");
+  const areaPath = `${linePath} L${width.toFixed(1)} ${height} L0 ${height} Z`;
+  const first = slice[0]?.close ?? 0;
+  const last = slice.at(-1)?.close ?? 0;
+  return {
+    linePath,
+    areaPath,
+    low,
+    high,
+    positionPct: Math.min(100, Math.max(0, ((last - low) / rangeSpan) * 100)),
+    returnPct: first ? ((last - first) / first) * 100 : 0,
+  };
+}
+
 export interface SsrCandle {
   readonly x: number;
   readonly bodyY: number;
