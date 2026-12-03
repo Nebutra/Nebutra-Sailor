@@ -21,6 +21,7 @@
     "contact": "账单咨询",
     "eyebrow": "价格",
     "heroTitle": "按<signature>用量</signature>付费。",
+    "jumpSailor": "Sailor 支持方案",
     "jumpFaq": "常见问题",
     "altRouter": "Router 的 API 市场：按厂商和类别排列的模型货架，标有每百万 token 的输入与输出价格。",
     "altKcq": "KCQ 工作台：贵州茅台日 K 线图，右侧是 AI 分析师对话面板。",
@@ -62,6 +63,7 @@
     "billWalletBody": "积分与余额属于购买它们的产品。",
     "privacy": "隐私政策",
     "billingEmail": "账单支持",
+    "sailorTitle": "{brandName} Sailor 支持方案",
     "faqTitle": "常见问题",
     "faqLead": "购买前，大家通常会问的。",
     "faq": {
@@ -85,9 +87,7 @@
         "q": "账单问题找谁？",
         "a": "退款政策说明了可退款的范围。与付款有关的任何问题，请写信到本页的账单邮箱。"
       }
-    },
-    "jumpSailor": "Sailor 支持方案",
-    "sailorTitle": "{brandName} Sailor 支持方案"
+    }
   },
   "nav": {
     "features": "特性",
@@ -335,6 +335,7 @@
     },
     "contact": {
       "title": "技术与商务联络 — {brandName}",
+      "description": "面向支持方案、企业级自托管与深度技术支持的专属沟通通道。",
       "heading": "建立支持联结",
       "subheading": "我们将指派对应的技术专员或架构师跟进您的具体需求。",
       "contacts": {
@@ -375,12 +376,12 @@
         "category": "需求归属领域",
         "categories": {
           "general": "企业综合咨询",
+          "sales": "支持方案与架构咨询",
           "support": "开发者技术支持",
           "legal": "法务边界与合规",
           "privacy": "数据与隐私处理",
           "partnership": "产品与生态联动",
-          "press": "公关与舆论",
-          "sales": "支持方案与架构咨询"
+          "press": "公关与舆论"
         },
         "subject": "关键议题提要",
         "message": "技术或商务考量详情",
@@ -394,8 +395,7 @@
       "companyNameChinese": "{companyLegal}",
       "companyNameEnglish": "{companyLegalEn}",
       "companyAddress": "无锡市，江苏省，中国",
-      "socialMedia": "主流社交链路",
-      "description": "面向支持方案、企业级自托管与深度技术支持的专属沟通通道。"
+      "socialMedia": "主流社交链路"
     },
     "cookies": {
       "title": "Cookie 政策 — {brandName}",
@@ -1093,6 +1093,13 @@
       "intro2": "访问或使用本服务即表示您同意受本条款及我们的",
       "intro2PrivacyLink": "隐私政策",
       "intro2End": "的约束。如您不同意本条款，请勿使用本服务。",
+      "scope": {
+        "title": "本条款适用范围",
+        "hosted": "本条款仅适用于你对 <strong>{brandName} 托管 SaaS 服务</strong>（营销站点、<code>{appDomain}</code> 控制台及相关 API）的使用，<strong>不适用于</strong> {brandName} 源代码本身。",
+        "license": "源代码使用受 <strong>Apache License 2.0</strong> 约束（详见仓库中的 <code>LICENSE</code> 与 <code>NOTICE</code>）。该协议覆盖主仓库、所有公开 npm 包及生成的每个项目，免费使用且无需注册。",
+        "paid": "付费方案出售的是技术支持、SLA、赔偿保障、合规文档与商标权，而非软件使用许可。详见 <support>商业支持</support> 与 <plans>{plansDomain}</plans>。",
+        "conflict": "若本条款与源码许可证就代码库权利存在冲突，以源码许可证为准；若就托管服务使用存在冲突，以本条款为准。"
+      },
       "acceptance": {
         "title": "一、条款接受",
         "eligibility": {
@@ -1222,14 +1229,7 @@
         "emailLabel": "电子邮件",
         "supportLabel": "支持"
       },
-      "acknowledgement": "使用 {brandName} 即表示您确认已阅读、理解并同意受本服务条款约束。",
-      "scope": {
-        "title": "本条款适用范围",
-        "hosted": "本条款仅适用于你对 <strong>{brandName} 托管 SaaS 服务</strong>（营销站点、<code>{appDomain}</code> 控制台及相关 API）的使用，<strong>不适用于</strong> {brandName} 源代码本身。",
-        "license": "源代码使用受 <strong>Apache License 2.0</strong> 约束（详见仓库中的 <code>LICENSE</code> 与 <code>NOTICE</code>）。该协议覆盖主仓库、所有公开 npm 包及生成的每个项目，免费使用且无需注册。",
-        "paid": "付费方案出售的是技术支持、SLA、赔偿保障、合规文档与商标权，而非软件使用许可。详见 <support>商业支持</support> 与 <plans>{plansDomain}</plans>。",
-        "conflict": "若本条款与源码许可证就代码库权利存在冲突，以源码许可证为准；若就托管服务使用存在冲突，以本条款为准。"
-      }
+      "acknowledgement": "使用 {brandName} 即表示您确认已阅读、理解并同意受本服务条款约束。"
     },
     "dpa": {
       "meta": {
@@ -1286,17 +1286,18 @@
     "pricing": {
       "title": "免费使用。只有需要我们担责时才付费。",
       "description": "用 {brandName} 构建商业产品不花一分钱——无费用、无授权密钥、无需注册、无 Copyleft。付费档卖的是支持、SLA、赔偿和商标授权，从不是使用许可。",
+      "socialProofText": "全部 Apache-2.0 开源：本仓库、全部 npm 包与每个生成项目 · 任意规模商用免费。",
       "community": {
         "badge": "社区版",
         "price": "免费",
         "period": "永久",
+        "desc": "面向所有人。不限团队人数，不限营收规模，可闭源商用，无需注册。",
         "cta": "npx create-sailor",
         "f1": "完整 Next.js 16 SaaS 内核，全部包都在内",
         "f2": "任意团队规模与营收下的闭源商业使用",
         "f3": "全栈能力：认证、支付、组织、API、邮件、i18n、后台任务、存储等",
         "f4": "营销能力：博客、落地页、SEO、分析",
-        "f5": "公开 issue、Discussions 和 Discord——尽力而为，不承诺响应",
-        "desc": "面向所有人。不限团队人数，不限营收规模，可闭源商用，无需注册。"
+        "f5": "公开 issue、Discussions 和 Discord——尽力而为，不承诺响应"
       },
       "team": {
         "badge": "团队版",
@@ -1304,11 +1305,11 @@
         "period": "年",
         "desc": "给不能把关键路径押在社区回复上的团队。",
         "cta": "获取 {brandName} 支持",
+        "f1": "专属支持通道（邮件 + 共享 Slack 或飞书群）",
         "f2": "两个工作日内首次响应，有保证",
         "f3": "缺陷优先分诊，排在社区 issue 之前",
         "f4": "升级协助，破坏性变更提前通知",
-        "f5": "包含社区版全部内容",
-        "f1": "专属支持通道（邮件 + 共享 Slack 或飞书群）"
+        "f5": "包含社区版全部内容"
       },
       "enterprise": {
         "badge": "企业版",
@@ -1319,14 +1320,14 @@
         "f1": "响应 SLA——标准 4 个工作小时，生产环境故障 1 小时",
         "f2": "赔偿条款，以及具备合同约束力的安全补丁承诺",
         "f3": "已签署 DPA、合规材料包、业务连续性承诺",
+        "f4": "{brandName} 与 Sailor 商标授权",
         "f5": "长期支持分支，私有化部署工程支持",
-        "f6": "包含团队版全部内容",
-        "f4": "{brandName} 与 Sailor 商标授权"
-      },
-      "socialProofText": "全部 Apache-2.0 开源：本仓库、全部 npm 包与每个生成项目 · 任意规模商用免费。"
+        "f6": "包含团队版全部内容"
+      }
     },
     "faq": {
       "title": "定价与授权常见问题",
+      "description": "关于支持方案、退款政策与商业使用的常见问题。",
       "q1": {
         "q": "Sailor 是按月订阅制吗？",
         "a": "不需要。Sailor 以 Apache-2.0 开源且免费使用。此处的定价仅针对支持方案：社区版免费，团队版按年订阅，企业版按项目合同报价。"
@@ -1339,8 +1340,7 @@
         "q": "可以用于客户项目交付吗？",
         "a": "可以。Apache-2.0 允许你免费交付闭源的客户项目或内部产品。使用你自己的品牌发布无需任何许可；若需以 {brandName} 或 Sailor 名义对外呈现，则需要企业版商标授权。"
       },
-      "contactNudge": "还有疑问？与 {brandName} 团队沟通 →",
-      "description": "关于支持方案、退款政策与商业使用的常见问题。"
+      "contactNudge": "还有疑问？与 {brandName} 团队沟通 →"
     },
     "cta": {
       "eyebrow": "立即开始",
@@ -1654,8 +1654,8 @@
         "features": {
           "fullSource": "完整源代码，全部包",
           "closedSourceOk": "闭源商业使用——无 Copyleft",
-          "communitySupport": "社区支持——尽力而为",
-          "noAttribution": "无需注册；仅在再分发源码时保留 LICENSE 与 NOTICE 文件"
+          "noAttribution": "无需注册；仅在再分发源码时保留 LICENSE 与 NOTICE 文件",
+          "communitySupport": "社区支持——尽力而为"
         },
         "cta": "在 GitHub 查看"
       },
@@ -1690,9 +1690,17 @@
       "title": "常见问题",
       "description": "一句话：用它是免费的。付费是为了在你需要时，让我们负合同责任。",
       "items": {
+        "whyApache": {
+          "q": "为什么选择 Apache-2.0？",
+          "a": "Sailor 的目标是广泛采用。Apache-2.0 是经 OSI 认证的宽松开源协议，能顺利通过企业法务审查并提供明确专利授权。现在同一份协议覆盖主仓库、npm 包与你生成的全部项目。"
+        },
         "reallyFree": {
           "q": "商业使用真的免费吗？",
           "a": "是的。无费用、无授权密钥、无需注册，也没有营收或团队人数门槛。你可以构建闭源产品并对外销售；再分发 Sailor 源码时只需保留 LICENSE、NOTICE 与版权声明，并标注修改文件。"
+        },
+        "hostedUse": {
+          "q": "我可以用 Sailor 提供托管服务或竞品吗？",
+          "a": "可以。Apache-2.0 不包含竞业限制条款。唯一不包含的是 {brandName} 与 Sailor 的名称及标识：使用你自己的品牌无需许可；若需使用官方商标，可通过企业版获取商标授权。"
         },
         "upgrade": {
           "q": "付费档到底买到了什么？",
@@ -1701,14 +1709,6 @@
         "contributions": {
           "q": "开源贡献怎么办？",
           "a": "所有贡献均在 Apache-2.0 下接受（传入与传出协议一致）。重要贡献可能还需签署 CLA，详见 CONTRIBUTING.md。"
-        },
-        "whyApache": {
-          "q": "为什么选择 Apache-2.0？",
-          "a": "Sailor 的目标是广泛采用。Apache-2.0 是经 OSI 认证的宽松开源协议，能顺利通过企业法务审查并提供明确专利授权。现在同一份协议覆盖主仓库、npm 包与你生成的全部项目。"
-        },
-        "hostedUse": {
-          "q": "我可以用 Sailor 提供托管服务或竞品吗？",
-          "a": "可以。Apache-2.0 不包含竞业限制条款。唯一不包含的是 {brandName} 与 Sailor 的名称及标识：使用你自己的品牌无需许可；若需使用官方商标，可通过企业版获取商标授权。"
         }
       }
     },
@@ -1718,6 +1718,11 @@
     }
   },
   "licenseWizard": {
+    "tiers": {
+      "individualFree": "社区版",
+      "startupCommercial": "团队支持",
+      "enterprise": "企业版"
+    },
     "referralSource": {
       "selectPlaceholder": "请选择...",
       "productHunt": "Product Hunt",
@@ -1725,11 +1730,6 @@
       "friend": "朋友推荐",
       "search": "搜索引擎",
       "other": "其他"
-    },
-    "tiers": {
-      "individualFree": "社区版",
-      "startupCommercial": "团队支持",
-      "enterprise": "企业版"
     },
     "progressLabel": "方案向导进度",
     "nav": {
@@ -1869,6 +1869,10 @@
     "title": "博客 — {brandName}",
     "description": "{brandName} 团队的工程洞察、产品更新与 SaaS 最佳实践。"
   },
+  "getLicenseMeta": {
+    "title": "选择支持方案 — {brandName}",
+    "description": "Sailor 基于 Apache-2.0 免费开源。可登记接收发布通知，或选购团队版 / 企业版支持方案。"
+  },
   "landing": {
     "faq": {
       "badge": "常见问题",
@@ -1979,6 +1983,7 @@
         "included": "包含",
         "notIncluded": "不包含",
         "notRequired": "无需注册",
+        "trademarkLicence": "商标授权",
         "unlimited": "不限",
         "unlimitedPlusNotice": "不限 + 破坏性变更预告",
         "unlimitedPlusLts": "不限 + 长期支持分支",
@@ -1988,8 +1993,7 @@
         "twoBusinessDays": "2 个工作日",
         "fourBusinessHours": "4 个工作小时",
         "bestEffort": "尽力而为",
-        "contractual": "合同约定",
-        "trademarkLicence": "商标授权"
+        "contractual": "合同约定"
       }
     },
     "socialProof": {
@@ -2055,6 +2059,7 @@
       "journal": "日志",
       "changelog": "更新日志",
       "whatWeAreBuilding": "我们正在造的",
+      "designSystem": "设计系统",
       "status": "服务状态",
       "company": "公司",
       "about": "关于我们",
@@ -2068,14 +2073,14 @@
       "consulting": "咨询",
       "more": "更多",
       "roadmap": "路线图",
-      "openPlatform": "开放平台",
-      "designSystem": "设计系统"
+      "openPlatform": "开放平台"
     },
     "filterAll": "全部",
     "essayLabel": "文章 · {date}"
   },
   "sitePages": {
     "home": {
+      "metaDescription": "{brandName} 帮团队打造 AI 产品并销往全球：提供面向 AI 编程的开源生产底座 Sailor，以及企业 AI 与出海咨询服务。",
       "hero": {
         "title": "{brandName} 帮团队做出 AI 产品，并<signature>卖到全球。</signature>",
         "lead": "开源（Apache-2.0）生产底座 Sailor 用一条命令交付登录认证、双轨支付、多租户隔离与设计系统；我们的咨询团队则帮助企业构建 AI 产品并拓展海外市场。"
@@ -2091,8 +2096,8 @@
       "offer": {
         "sailor": {
           "alt": "部署后的 Sailor 模板",
-          "cta": "了解 Sailor",
-          "body": "直接跨向生产环境：面向 AI 编程时代的开源（Apache-2.0）生产底座。开箱提供带组织管理的登录认证、全球银行卡与国内微信/支付宝收款、Postgres 租户隔离，以及可在 Sailor Studio 实时配置的设计系统。商用免费，另为团队提供付费支持方案。"
+          "body": "直接跨向生产环境：面向 AI 编程时代的开源（Apache-2.0）生产底座。开箱提供带组织管理的登录认证、全球银行卡与国内微信/支付宝收款、Postgres 租户隔离，以及可在 Sailor Studio 实时配置的设计系统。商用免费，另为团队提供付费支持方案。",
+          "cta": "了解 Sailor"
         },
         "consulting": {
           "title": "咨询",
@@ -2113,10 +2118,13 @@
       "later": {
         "line": "更远的事，比如创始人操作系统，以及 Sailor 里正在做的公司规划器，我们写在日志里。它们都还在早期。",
         "cta": "我们正在造的"
-      },
-      "metaDescription": "{brandName} 帮团队打造 AI 产品并销往全球：提供面向 AI 编程的开源生产底座 Sailor，以及企业 AI 与出海咨询服务。"
+      }
     },
     "sailor": {
+      "hero": {
+        "lead": "面向 AI 编程时代的生产级全栈底座：一条命令集成认证、全球与中国双轨支付、多租户隔离与 AI 网关，无需任何密钥即可本地启动。代码完全归你所有。",
+        "title": "直接跨向<signature>生产环境。</signature>"
+      },
       "install": {
         "copyLabel": "复制",
         "copiedLabel": "已复制"
@@ -2124,16 +2132,12 @@
       "links": {
         "source": "GitHub 源码",
         "seeSite": "看看生成的站点",
-        "compare": "Sailor 怎么比",
         "licensing": "开源协议与支持方案",
+        "compare": "Sailor 怎么比",
         "design": "设计系统",
         "docs": "技术文档",
         "features": "能力与包目录",
         "pricing": "定价与支持"
-      },
-      "hero": {
-        "title": "直接跨向<signature>生产环境。</signature>",
-        "lead": "面向 AI 编程时代的生产级全栈底座：一条命令集成认证、全球与中国双轨支付、多租户隔离与 AI 网关，无需任何密钥即可本地启动。代码完全归你所有。"
       },
       "agentSkill": {
         "label": "交给 Coding Agent（Claude Code、Cursor、Codex）"
@@ -2271,8 +2275,8 @@
     "about": {
       "hero": {
         "title": "{brandName} 是一家 AI 产品公司。",
-        "cta": "我们为什么造 {brandName}",
-        "lead": "我们经营两项业务：面向 AI 编程的开源（Apache-2.0）生产底座 Sailor，以及帮企业落地 AI 产品并出海的咨询服务。KCQ 是我们在 Sailor 上孵化的首个产品。公司注册于中国无锡。"
+        "lead": "我们经营两项业务：面向 AI 编程的开源（Apache-2.0）生产底座 Sailor，以及帮企业落地 AI 产品并出海的咨询服务。KCQ 是我们在 Sailor 上孵化的首个产品。公司注册于中国无锡。",
+        "cta": "我们为什么造 {brandName}"
       },
       "name": {
         "title": "名字的由来",
@@ -2368,14 +2372,15 @@
       "lead": "我们对这个时代的判断——关于 agent、agent 之后的那一层，以及创始人这门手艺。"
     },
     "investors": {
+      "metaDescription": "{brandName} 经营 Sailor（面向 AI 编程的开源生产底座）与 AI 咨询两项业务，并在 Sailor 上孵化产品。面向投资人与战略伙伴：当前已上线成果及索取 BP 的方式。",
       "hero": {
         "kicker": "致投资人与合作伙伴",
         "title": "我们在造 AI 写代码时缺的那份<signature>判断力</signature>。",
+        "lead": "{brandName} 有两项核心业务。Sailor 是面向 AI 编程软件的开源（Apache-2.0）生产底座：AI 产品与智能体起步即具备租户隔离、计费与审计体系。咨询业务为企业打造 AI 产品并推向全球市场。KCQ 是我们在 Sailor 上孵化的首个产品。",
         "stage": "我们正在进行天使轮融资，与少数投资人和战略伙伴深入交流。",
         "primary": "索取融资材料",
         "secondary": "预约交流",
-        "reelLabel": "Sailor，以及在它上面孵化的产品",
-        "lead": "{brandName} 有两项核心业务。Sailor 是面向 AI 编程软件的开源（Apache-2.0）生产底座：AI 产品与智能体起步即具备租户隔离、计费与审计体系。咨询业务为企业打造 AI 产品并推向全球市场。KCQ 是我们在 Sailor 上孵化的首个产品。"
+        "reelLabel": "Sailor，以及在它上面孵化的产品"
       },
       "chapters": {
         "label": "本页目录",
@@ -2419,6 +2424,10 @@
       "built": {
         "title": "公司是怎么搭起来的。",
         "lead": "两项业务共用同一个平台、同一套账户体系和同一套规则。我们孵化的产品也跑在这个平台上。",
+        "sailor": {
+          "role": "生产级底座",
+          "body": "基于 Apache-2.0 开源：以代码治理多租户、认证、计费、审计与设计系统，同时持续演进创业规划能力。"
+        },
         "products": {
           "name": "孵化产品",
           "role": "在 Sailor 上孵化",
@@ -2428,10 +2437,6 @@
           "name": "企业 AI 与出海",
           "role": "实践",
           "body": "为企业做 AI 应用研发，并把 AI 产品从中国带向全球市场。"
-        },
-        "sailor": {
-          "role": "生产级底座",
-          "body": "基于 Apache-2.0 开源：以代码治理多租户、认证、计费、审计与设计系统，同时持续演进创业规划能力。"
         }
       },
       "sailor": {
@@ -2523,8 +2528,7 @@
           "note": "你的信息只用于回复你。"
         },
         "direct": "更习惯邮件？直接写给创始人："
-      },
-      "metaDescription": "{brandName} 经营 Sailor（面向 AI 编程的开源生产底座）与 AI 咨询两项业务，并在 Sailor 上孵化产品。面向投资人与战略伙伴：当前已上线成果及索取 BP 的方式。"
+      }
     },
     "consulting": {
       "metaDescription": "{brandName} 咨询：为企业做 AI 产品，并把 AI 产品从中国带向全球市场。",
@@ -2550,6 +2554,9 @@
         "title": "日志",
         "is": "创始人的文章：我们对如今怎么造东西的看法。"
       },
+      "sailor": {
+        "is": "直接跨向生产环境。面向 AI 编程软件的开源（Apache-2.0）生产底座——一条命令集成认证、全球 + 中国支付、多租户隔离与 AI 网关。"
+      },
       "building": {
         "title": "正在造的",
         "is": "创始人操作系统，以及一路在平台上长出来的产品。"
@@ -2557,9 +2564,6 @@
       "company": {
         "title": "关于",
         "is": "我们是谁、怎么工作、怎么联系我们，以及法律页面。"
-      },
-      "sailor": {
-        "is": "直接跨向生产环境。面向 AI 编程软件的开源（Apache-2.0）生产底座——一条命令集成认证、全球 + 中国支付、多租户隔离与 AI 网关。"
       }
     },
     "pages": {
@@ -2606,6 +2610,9 @@
       },
       "licensing": {
         "title": "授权"
+      },
+      "getLicense": {
+        "title": "支持方案"
       },
       "ai": {
         "models": {
@@ -2727,9 +2734,6 @@
       },
       "consulting": {
         "title": "咨询"
-      },
-      "getLicense": {
-        "title": "支持方案"
       }
     }
   },
@@ -3159,9 +3163,9 @@
     "meta": {
       "indexTitle": "解决方案 | {brandName}",
       "indexDescription": "为出海创业者准备的场景手册——出海、增长、架构治理、AI 与融资的最佳实践。",
+      "detailTitleSuffix": "{brandName} 解决方案",
       "chinaVcProfileTitle": "{name} — 投资机构画像 | {brandName}",
       "chinaVcProfileDescriptionFallback": "{name} 的投资主线、赛道、阶段与代表案例。",
-      "detailTitleSuffix": "{brandName} 解决方案",
       "globalVcProfileTitle": "{name} — 投资机构档案 | {brandName}",
       "globalVcProfileDescriptionFallback": "{name}：关注赛道、投资阶段与覆盖区域。"
     },
@@ -3420,8 +3424,8 @@
       "lead": "Sailor 内置的基础设施 Demo、实用工具、集成能力与实验性功能——挑一个直接上手。"
     },
     "meta": {
-      "description": "Sailor 内置的基础设施 Demo、实用工具、集成能力与实验性功能的精选目录。",
-      "title": "实践手册 — {productName}"
+      "title": "实践手册 — {productName}",
+      "description": "Sailor 内置的基础设施 Demo、实用工具、集成能力与实验性功能的精选目录。"
     }
   },
   "packageCatalog": {
@@ -3468,6 +3472,7 @@
       "errors": "应用错误类型分类 — UserError / AuthError / RateLimitError;到 HTTP、日志、Sentry、产品内 toast 各层映射一致。",
       "gateway-core": "BFF 原语 — backends/gateway 与 edge handler 共用;中间件链、路由匹配、header 规整、request-id 透传。",
       "rate-limit": "令牌桶限速器 — Upstash Redis / 内存;按路由 + 按租户配置,返回 429 + retry-after,决策可审计。",
+      "repositories": "仓储模式原语 — 将 findAll、findById、create、update、delete 统一在 Repository'<T>' 接口之后，替换 Prisma 无需改动调用方。",
       "tenant-store": "按租户的 KV 缓存 — 缓存数据库查询太热的 lookup;租户设置变更自动失效。",
       "trace-store": "OpenTelemetry 兼容的 span 存储与查询层;让 agent 能跨 iam / billing / webhooks 追踪一个 tool 调用。",
       "status": "公开状态页原语 — incident 时间线、组件图、订阅邮件;支持完整状态页与可嵌入 widget。",
@@ -3517,6 +3522,7 @@
       "preset": "基于 feature 的 SaaS 配置系统;在单个配置文件中直接开关 apps 与 features,组装你的 stack。",
       "sanity": "Sanity Studio v4 辅助 — schema 生成器、内容驱动的 page builder、与图像流水线集成。",
       "china-compliance": "中国区运营支持 — ICP 备案辅助、工信部登记、实名认证、数据境内存储。",
+      "content-store": "无头 CMS 适配器 — 将 Sanity / Strapi / Notion 统一在 ContentEntry'<T>' 读取接口之后，驱动营销页与产品文案。",
       "play-loader": "Atelier play 的热重载 loader — 沙箱 iframe、消息桥、保存即持久化。",
       "play-marketplace": "可分享 atelier play 的市场壳 — 发现、评分、安装、署名。",
       "access-gate": "上线前访问闸门 — 邀请码核销、排队位置、分批放量;在 @nebutra/waitlist 之上叠加。",
@@ -3533,9 +3539,7 @@
       "outreach-engine": "Cold-outreach 调度器 — 名单去重、按 persona 撰写、SES/Resend 投递、自动识别回复;热回复回灌 @nebutra/agents。",
       "reel": "竖屏短视频原语 — 抓取 atelier 高光、走 TTS 流水线自动加字幕、发到社媒通道。",
       "support-deflector": "内嵌 AI 客服层 — 从文档与历史工单回答,先省一轮人工;无法解决时携完整记录转人工。",
-      "time-machine": "项目历史回看器 — 每次保存打 snapshot、可从任一历史帧拉新 play、双 snapshot 对比 diff。",
-      "repositories": "仓储模式原语 — 将 findAll、findById、create、update、delete 统一在 Repository'<T>' 接口之后，替换 Prisma 无需改动调用方。",
-      "content-store": "无头 CMS 适配器 — 将 Sanity / Strapi / Notion 统一在 ContentEntry'<T>' 读取接口之后，驱动营销页与产品文案。"
+      "time-machine": "项目历史回看器 — 每次保存打 snapshot、可从任一历史帧拉新 play、双 snapshot 对比 diff。"
     },
     "groups": {
       "ai": {
@@ -4080,6 +4084,7 @@
       },
       "china-compliance": {
         "title": "中国合规",
+        "ready": "已就绪",
         "rows": {
           "0": {
             "label": "ICP 备案已批准"
@@ -4094,7 +4099,6 @@
             "label": "实名认证待审核"
           }
         },
-        "ready": "已就绪",
         "footer": "支持 · gov.cn 备案合规接入"
       },
       "db": {
@@ -4107,8 +4111,8 @@
         "timestamp": "2 分钟前"
       },
       "event-log": {
-        "footer": "ClickHouse · 90 天留存 · 可回放",
-        "rate": "1,247 事件 / 分钟"
+        "rate": "1,247 事件 / 分钟",
+        "footer": "ClickHouse · 90 天留存 · 可回放"
       },
       "execution-policy": {
         "header": "policy.execution · 4 条规则",
@@ -4149,6 +4153,7 @@
         }
       },
       "legal": {
+        "header": "法务 · 版本化",
         "docs": {
           "0": {
             "title": "服务条款",
@@ -4163,7 +4168,6 @@
             "updated": "30 天前更新"
           }
         },
-        "header": "法务 · 版本化",
         "footer": "同意记录可追踪 · 可审计"
       },
       "license": {
@@ -4473,9 +4477,9 @@
         },
         "metrics": {
           "steps": "步骤",
+          "tokens": "令牌数",
           "latency": "耗时",
-          "toolCalls": "工具调用",
-          "tokens": "令牌数"
+          "toolCalls": "工具调用"
         }
       },
       "audit": {
@@ -4533,6 +4537,7 @@
       },
       "knowledge-rag": {
         "query": "用户提问",
+        "queryValue": "如何轮换 API 密钥？",
         "stagesLabel": "检索流水线",
         "stages": {
           "0": {
@@ -4562,16 +4567,15 @@
           }
         },
         "scoreLabel": "相关度",
-        "footer": "12,401 chunks · 1,536 维本地向量 · 118ms 端到端",
-        "queryValue": "如何轮换 API 密钥？",
-        "tokensLabel": "令牌"
+        "tokensLabel": "令牌",
+        "footer": "12,401 chunks · 1,536 维本地向量 · 118ms 端到端"
       },
       "permissions": {
         "roles": {
+          "owner": "所有者",
           "admin": "管理员",
           "member": "成员",
-          "viewer": "只读",
-          "owner": "所有者"
+          "viewer": "只读"
         },
         "actions": {
           "read": "查看",
@@ -4619,8 +4623,8 @@
         "footnote": "AES-256-GCM · 租户级 DEK · KMS 包裹",
         "secrets": {
           "0": {
-            "rotated": "3 天前轮换",
-            "name": "OpenAI API 密钥"
+            "name": "OpenAI API 密钥",
+            "rotated": "3 天前轮换"
           },
           "1": {
             "name": "Creem Webhook 密钥",
@@ -4711,10 +4715,18 @@
           "member": "成员"
         },
         "rows": {
-          "aria": { "name": "陈雅宁" },
-          "marcus": { "name": "林致远" },
-          "sora": { "name": "高桥空" },
-          "elena": { "name": "周明澈" }
+          "aria": {
+            "name": "陈雅宁"
+          },
+          "marcus": {
+            "name": "林致远"
+          },
+          "sora": {
+            "name": "高桥空"
+          },
+          "elena": {
+            "name": "周明澈"
+          }
         }
       },
       "billing": {
@@ -5294,6 +5306,7 @@
         "lead": "告诉我们您的场景，我们会匹配专属架构师与工程团队为您做技术对齐。",
         "button": "联系我们"
       },
+      "groupLabel": "第 {letter} 组",
       "groups": {
         "modality": {
           "title": "模态维度",
@@ -5389,8 +5402,7 @@
           "category": "政务数据要素化",
           "description": "数据资产目录+流通治理"
         }
-      },
-      "groupLabel": "第 {letter} 组"
+      }
     },
     "global": {
       "meta": {
@@ -5448,6 +5460,7 @@
           "framework": "合规框架",
           "status": "状态"
         },
+        "eyebrow": "合规体系",
         "rows": {
           "pipl": {
             "region": "中国大陆",
@@ -5470,23 +5483,22 @@
         "status": {
           "day1": "Day 1 支持",
           "roadmap": "路线图 · 2026 Q3"
-        },
-        "eyebrow": "合规体系"
+        }
       },
       "payments": {
         "title": "支付：全球 + 中国",
         "lead": "Creem 作为交易商户（merchant of record）覆盖全球主流卡组织，代收代缴各地销售税/增值税；微信支付与支付宝原生覆盖中国大陆——都在同一套计费契约背后，配好密钥即可上线。",
+        "eyebrow": "支付能力",
         "regions": {
           "global": "全球",
           "mainlandChina": "中国大陆"
-        },
-        "eyebrow": "支付能力"
+        }
       },
       "cta": {
+        "eyebrow": "准备启航",
         "title": "准备在全球启航？",
         "lead": "从本地验证到全球扩张，Sailor 是您最可靠的技术合伙人。",
-        "button": "联系我们",
-        "eyebrow": "准备启航"
+        "button": "联系我们"
       },
       "points": {
         "languages": {
@@ -5548,6 +5560,8 @@
         "context": "Context 层",
         "harness": "Harness 层 ← {brandName} 的战场"
       },
+      "layerLabel": "第 {number} 层",
+      "pillarLabel": "支柱 {number}",
       "pillarItems": {
         "aiNative": {
           "title": "AI 原生架构",
@@ -5572,12 +5586,12 @@
           "desc": "Agent-to-Agent 协议 — 任务分发、能力广告、跨租户隔离的消息通道。让智能体之间像微服务一样协作。"
         },
         "workflowGraphs": {
-          "desc": "声明式工作流图谱 — 有状态节点、可重放、可观测。AI 行为不再是黑盒 prompt，而是可调试的 DAG。",
-          "name": "工作流图谱"
+          "name": "工作流图谱",
+          "desc": "声明式工作流图谱 — 有状态节点、可重放、可观测。AI 行为不再是黑盒 prompt，而是可调试的 DAG。"
         },
         "aiGateway": {
-          "desc": "多模型路由 + 算力调度。OpenAI、Anthropic、本地开源模型统一接入，按任务类型、成本配额、SLA 动态切换。",
-          "name": "AI 网关"
+          "name": "AI 网关",
+          "desc": "多模型路由 + 算力调度。OpenAI、Anthropic、本地开源模型统一接入，按任务类型、成本配额、SLA 动态切换。"
         }
       },
       "ossStats": {
@@ -5598,8 +5612,8 @@
           "desc": "Next.js 16 Cache Components — 静态壳 + 流式动态，首屏即生产级。"
         },
         "edgeFirst": {
-          "desc": "默认部署到全球 Edge 节点，CDN/数据/计算紧贴用户。",
-          "name": "边缘优先"
+          "name": "边缘优先",
+          "desc": "默认部署到全球 Edge 节点，CDN/数据/计算紧贴用户。"
         },
         "typeSafety": {
           "name": "类型安全",
@@ -5639,9 +5653,7 @@
           "title": "全球化 Day-1",
           "desc": "7 语种、跨境支付、GDPR 合规全面就绪。"
         }
-      },
-      "layerLabel": "第 {number} 层",
-      "pillarLabel": "支柱 {number}"
+      }
     },
     "whitepaper": {
       "meta": {
@@ -5751,6 +5763,7 @@
       }
     },
     "principles": {
+      "label": "原则 {number}",
       "items": {
         "automation": {
           "title": "以 AI 自动化为唯一解法",
@@ -5764,8 +5777,7 @@
           "title": "捍卫创造力的纯粹性",
           "description": "让人类心智聚焦于最高价值的战略洞察、架构创新与真实交付。组织的稀缺资源保留给不可自动化的判断与创造，保障长期竞争力。"
         }
-      },
-      "label": "原则 {number}"
+      }
     }
   },
   "showcasePage": {
@@ -5967,10 +5979,6 @@
       },
       "backToStatus": "返回状态页"
     }
-  },
-  "getLicenseMeta": {
-    "title": "选择支持方案 — {brandName}",
-    "description": "Sailor 基于 Apache-2.0 免费开源。可登记接收发布通知，或选购团队版 / 企业版支持方案。"
   },
   "sailorStudio": {
     "aria": {
