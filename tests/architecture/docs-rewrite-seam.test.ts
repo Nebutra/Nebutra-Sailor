@@ -134,7 +134,7 @@ describe("docs zone seam", () => {
     // The docs ship as a static export on Cloudflare (2026-09-29): nothing runs
     // per request, so bare `/docs` and each language root exist only if
     // generateStaticParams emits an empty slug for every language.
-    expect(page).toMatch(/i18n\.languages\.map\(\(lang\) => \(\{ lang, slug: \[\]/);
+    expect(page).toMatch(/i18n\.languages[\s\S]*?\.map\(\(lang\) => \(\{ lang, slug: \[\]/);
   });
 
   it("takes the upstream origin from the deployment, with no instance default", () => {

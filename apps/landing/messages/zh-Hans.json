@@ -1613,7 +1613,7 @@
     "card4Title": "令牌治理",
     "card4Desc": "品牌色值、品牌字面量与动效 token 的只减不增白名单。新增违例直接卡 CI，存量随改随迁。",
     "card5Title": "交互式文档",
-    "card5Desc": "位于 design.nebutra.com 的实时设计系统展廊，提供组件 API 文档、W3C DTCG 令牌展廊、541 个 Geist 图标与交互预览。",
+    "card5Desc": "实时设计系统展廊，提供组件 API 文档、W3C DTCG 令牌展廊、541 个 Geist 图标与交互预览。",
     "card6Title": "Token 流水线",
     "card6Desc": "品牌基元编译成 DTCG token，token 编译成 CSS 变量，变量再进受治理的组件。单向流动，中间没有一处靠手工搬运。"
   },
@@ -2141,7 +2141,7 @@
       "cli": {
         "copyTooltip": "复制命令",
         "copiedMessage": "命令已复制",
-        "openSampleAria": "打开 acme.nebutra.com — 已部署的 Sailor 起步模板站点",
+        "openSampleAria": "打开已部署的 Sailor 起步模板演示站点",
         "captionBefore": "create-sailor v2.1.0 真实运行记录——零密钥、内置本地 PGlite 数据库、无需 Docker。点击 localhost 链接即可访问",
         "captionAfter": "，即这套模板的线上实景部署。"
       }
@@ -3766,7 +3766,7 @@
         },
         "proof": {
           "0": "React Doctor、Storybook registry 生成与 token sync 检查",
-          "1": "design.nebutra.com 实时组件页与治理测试"
+          "1": "设计系统实时组件页与治理测试"
         }
       },
       "integrations": {
