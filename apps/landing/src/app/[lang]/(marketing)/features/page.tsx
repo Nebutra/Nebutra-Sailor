@@ -31,8 +31,18 @@ import { Band, Intro } from "@/nebutra/ui/page";
  * (apps/landing/messages/*.json), read here via getTranslations().
  */
 
+/** First-party Forge/Router internal packages omitted from the public Sailor package catalog. */
+const EXCLUDED_PRODUCT_PACKAGES = new Set([
+  "forge-dns-leak",
+  "forge-runtime",
+  "prepaid-wallet",
+  "router-supply",
+]);
+
 const DOMAINS = PACKAGE_FEATURE_ENTRIES.filter((e) => e.kind !== "package");
-const PACKAGE_COUNT = PACKAGE_FEATURE_ENTRIES.filter((e) => e.kind === "package").length;
+const PACKAGE_COUNT = PACKAGE_FEATURE_ENTRIES.filter(
+  (e) => e.kind === "package" && !EXCLUDED_PRODUCT_PACKAGES.has(e.slug),
+).length;
 
 function folderFor(domain: PackageFeatureEntry): CapabilityFolder | undefined {
   return CAPABILITY_FOLDERS.find((f) => f.id === domain.slug);
@@ -116,6 +126,7 @@ export default async function FeaturesPage({ params }: { params: Promise<{ lang:
 function DomainBand({ domain, t }: { domain: PackageFeatureEntry; t: PackageCatalogTranslator }) {
   const folder = folderFor(domain);
   const packages = domain.children
+    .filter((slug) => !EXCLUDED_PRODUCT_PACKAGES.has(slug))
     .map((slug) => getPackageFeatureEntry(slug))
     .filter((e): e is PackageFeatureEntry => e?.kind === "package");
 

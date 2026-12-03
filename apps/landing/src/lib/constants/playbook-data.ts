@@ -12,6 +12,7 @@
  * so demos that live on the authenticated dashboard open on the app domain.
  */
 
+import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
 import { Box, Brain, Code, Command, Droplet, Eye, Layers, Play, Sparkles } from "@nebutra/icons";
 import type { ComponentType } from "react";
 import { env } from "@/lib/env";
@@ -78,14 +79,14 @@ export const PLAYBOOK_ITEMS: PlaybookItem[] = [
     id: "color-tokens",
     category: "design",
     icon: Droplet,
-    href: "https://design.nebutra.com/en/docs/foundations/brand-colors",
+    href: `${getBrandOrigin("design")}/tokens/color`,
     external: true,
   },
   {
     id: "icon-library",
     category: "design",
     icon: Eye,
-    href: "https://design.nebutra.com/en/docs/foundations/icons",
+    href: `${getBrandOrigin("design")}/icons`,
     external: true,
   },
   // Embedding & Composition

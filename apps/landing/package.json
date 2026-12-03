@@ -61,7 +61,7 @@
     "gsap": "^3.15.0",
     "katex": "^0.17.0",
     "mermaid": "catalog:",
-    "next": "^16.2.11",
+    "next": "catalog:",
     "next-intl": "^4.12.0",
     "p-limit": "^7.3.0",
     "p-retry": "^8.0.0",

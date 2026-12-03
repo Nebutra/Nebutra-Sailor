@@ -1,5 +1,5 @@
 import { ArrowRight } from "@nebutra/icons";
-import { AuroraBackground, Button } from "@nebutra/ui/primitives";
+import { Button } from "@nebutra/ui/primitives";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AnimateIn, AnimateInGroup } from "@/components/landing/AnimateIn";
 import { Link } from "@/i18n/navigation";
@@ -71,7 +71,6 @@ export default async function GlobalPage({ params }: { params: Promise<{ lang: s
     <main id="main-content" className="flex flex-col flex-1 bg-background">
       {/* 1. Hero — Day 1 Global */}
       <section className="relative pt-32 md:pt-48 pb-24 md:pb-32 overflow-hidden">
-        <AuroraBackground variant="subtle" />
         <div className="container mx-auto px-4 max-w-wide">
           <AnimateIn preset="emerge" className="max-w-4xl mx-auto text-center">
             <span className="text-sm text-muted-foreground mb-8 block">{t("hero.eyebrow")}</span>

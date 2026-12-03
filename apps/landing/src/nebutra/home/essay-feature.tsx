@@ -4,17 +4,21 @@ import { cacheLife } from "next/cache";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { type BlogPostWithSource, getAllPosts } from "@/lib/blog";
+import { type BlogPostWithSource, getAllPosts, toBlogLanguage } from "@/lib/blog";
 
 /**
  * The Journal is the site's lead, as a16z's media is its front page. Essays
- * are read live from the CMS and cached hourly.
+ * are read live from the CMS for the active locale (falling back to English
+ * when no localized posts exist yet) and cached hourly.
  */
 export const FEATURED = "why-we-build-nebutra";
 
-export async function essays() {
+export async function essays(lang = "en"): Promise<BlogPostWithSource[]> {
   "use cache";
   cacheLife("hours");
+  const blogLang = toBlogLanguage(lang);
+  const localized = await getAllPosts(blogLang).catch(() => [] as BlogPostWithSource[]);
+  if (localized.length > 0 || blogLang === "en") return localized;
   return getAllPosts("en").catch(() => [] as BlogPostWithSource[]);
 }
 
@@ -52,12 +56,12 @@ export function toCard(post: BlogPostWithSource): EssayCardData {
 }
 
 /** The thesis essay, large. */
-export async function EssayFeature() {
-  const posts = await essays();
+export async function EssayFeature({ lang = "en" }: { lang?: string } = {}) {
+  const posts = await essays(lang);
   const post = posts.find((p) => p.slug === FEATURED) ?? posts[0];
   if (!post) return null;
   const cover = coverOf(post, 1600, 900);
-  const t = await getTranslations("siteShell");
+  const t = await getTranslations({ locale: lang, namespace: "siteShell" });
   return (
     <Link
       href={`/blog/${post.slug}`}
@@ -68,7 +72,6 @@ export async function EssayFeature() {
           src={cover.src}
           alt={cover.alt}
           fill
-          priority
           sizes="(min-width: 1280px) 55vw, calc(100vw - 64px)"
           className="object-cover motion-safe:transition-transform motion-safe:duration-reveal motion-safe:ease-brand group-hover:scale-[1.02]"
         />

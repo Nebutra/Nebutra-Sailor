@@ -5,24 +5,21 @@
 import { AnimatedSpan, CopyButton, Terminal, TypingAnimation } from "@nebutra/ui/primitives";
 
 /**
- * A real run of the published CLI, replayed — not a mock. Recorded 2026-09-27
- * from `npx create-sailor@latest acme -y --no-install --no-git`; the lines are
- * its output verbatim, with the download progress folded to its last line.
- * Re-record when the CLI's output changes.
+ * A real run of the published CLI (`create-sailor@2.1.0`), replayed — not a mock.
+ * Re-record when the CLI's output changes (`packages/ops/create-sailor/src/ui/done.ts`).
  */
-/** The deployed template: what `npm dev` shows on localhost, live. */
 const ACME_SITE = "https://acme.nebutra.com";
-const LOCAL_URL = "http://localhost:3000";
+const LOCAL_URL = "http://localhost:3001/welcome";
 const COMMAND = "npx create-sailor@latest acme";
 
 const OUTPUT: { text: string; tone?: "muted" | "strong" }[] = [
-  { text: "Sailor v2.0.0", tone: "strong" },
-  { text: "AI-Native SaaS Unicorn Template", tone: "muted" },
+  { text: "Sailor v2.1.0", tone: "strong" },
+  { text: "Skip to production. · nebutra.com", tone: "muted" },
   { text: "  Resolving Nebutra/Sailor-Template@main…", tone: "muted" },
   { text: "  Downloading template  19.7 MB", tone: "muted" },
   { text: "  Extracting template…", tone: "muted" },
   { text: "  Writing project files…", tone: "muted" },
-  { text: "  ✓ Template ready (68.6 MB from Nebutra/Sailor-Template@main)", tone: "strong" },
+  { text: "  ✓ Template ready (from Nebutra/Sailor-Template@main)", tone: "strong" },
   {
     text: "  License: Apache-2.0 — commercial use, closed source, no fee.",
     tone: "muted",
@@ -30,12 +27,29 @@ const OUTPUT: { text: string; tone?: "muted" | "strong" }[] = [
   { text: "   - Done in 17s · ./acme/", tone: "strong" },
   { text: "   Next:", tone: "muted" },
   { text: "     -> cd ./acme", tone: "muted" },
-  { text: "     -> npm install", tone: "muted" },
-  { text: "     -> nebutra status   → what is live, what needs a key", tone: "muted" },
-  { text: "     -> npm dev          → http://localhost:3000", tone: "muted" },
+  { text: "     -> pnpm install", tone: "muted" },
+  { text: "     -> pnpm dev            → http://localhost:3001/welcome", tone: "muted" },
+  { text: "     -> pnpm nebutra status → what is live, what needs a key", tone: "muted" },
 ];
 
-export function SailorCli() {
+export interface SailorCliCopy {
+  copyTooltip: string;
+  copiedMessage: string;
+  openSampleAria: string;
+  captionBefore: string;
+  captionAfter: string;
+}
+
+const DEFAULT_COPY: SailorCliCopy = {
+  copyTooltip: "Copy command",
+  copiedMessage: "Command copied",
+  openSampleAria: "Open acme.nebutra.com — the deployed Sailor starter template",
+  captionBefore:
+    "A real run of create-sailor v2.1.0 — zero keys, local PGlite database, no Docker required. The localhost link opens",
+  captionAfter: ", this exact template deployed.",
+};
+
+export function SailorCli({ copy = DEFAULT_COPY }: { copy?: SailorCliCopy }) {
   return (
     <figure>
       {/* The wrapper carries the terminal's width so the button anchors to the
@@ -46,8 +60,8 @@ export function SailorCli() {
         <CopyButton
           value={COMMAND}
           showToast={false}
-          tooltipText="Copy command"
-          successMessage="Command copied"
+          tooltipText={copy.copyTooltip}
+          successMessage={copy.copiedMessage}
           className="absolute top-1 right-2 z-10"
         />
         <Terminal className="w-full max-w-none max-h-none">
@@ -64,7 +78,7 @@ export function SailorCli() {
                     href={ACME_SITE}
                     target="_blank"
                     rel="noreferrer"
-                    title="Open acme — this template, deployed"
+                    aria-label={copy.openSampleAria}
                     // The CLI's verbatim output, shown — the link itself goes to ACME_SITE.
                     data-localhost-sample=""
                     className="text-foreground underline decoration-dotted underline-offset-4 hover:decoration-solid"
@@ -80,8 +94,7 @@ export function SailorCli() {
         </Terminal>
       </div>
       <figcaption className="mt-4 text-sm text-muted-foreground">
-        A real run of the published CLI, recorded on 27 September 2026 — install and git skipped.
-        The localhost link opens{" "}
+        {copy.captionBefore}{" "}
         <a
           href={ACME_SITE}
           target="_blank"
@@ -90,7 +103,7 @@ export function SailorCli() {
         >
           acme.nebutra.com
         </a>
-        , this exact template deployed.
+        {copy.captionAfter}
       </figcaption>
     </figure>
   );

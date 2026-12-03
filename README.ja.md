@@ -22,7 +22,7 @@
   <p>
     <a href="https://nebutra.com/ja/sailor"><strong>Web サイト</strong></a> ·
     <a href="https://design.nebutra.com"><strong>Design System</strong></a> ·
-    <a href="https://studio.nebutra.com"><strong>Studio</strong></a> ·
+    <a href="https://nebutra.com/sailor/studio"><strong>Studio</strong></a> ·
     <a href="https://nebutra.com/docs"><strong>ドキュメント</strong></a> ·
     <a href="https://nebutra.com/ja/sailor/compare"><strong>比較</strong></a> ·
     <a href="https://github.com/Nebutra/Nebutra-Sailor/discussions"><strong>Discussions</strong></a> ·

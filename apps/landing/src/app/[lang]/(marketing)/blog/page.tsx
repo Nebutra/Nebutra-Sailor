@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return buildPageMetadata(await sitePageMeta(lang, "/blog"));
 }
 
-async function All() {
-  const posts = (await essays()).filter((p) => p.slug !== FEATURED);
+async function All({ lang }: { lang: string }) {
+  const posts = (await essays(lang)).filter((p) => p.slug !== FEATURED);
   return <EssayGrid posts={posts.map(toCard)} filter />;
 }
 
@@ -33,10 +33,10 @@ export default async function JournalPage({ params }: { params: Promise<{ lang: 
         />
       </section>
       <Band>
-        <EssayFeature />
+        <EssayFeature lang={lang} />
       </Band>
       <Band>
-        <All />
+        <All lang={lang} />
       </Band>
     </main>
   );

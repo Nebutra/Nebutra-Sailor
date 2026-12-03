@@ -1365,12 +1365,12 @@
       },
       "rbac": {
         "title": "Granular Access Control",
-        "desc": "Define admin, member, and viewer roles with built-in policy structure.",
+        "desc": "Better Auth organizations paired with CASL role policies across Owner, Admin, and Member scopes.",
         "cta": "View RBAC documentation"
       },
       "billing": {
         "title": "Multi-Provider Billing Infrastructure",
-        "desc": "Metered usage, subscription webhooks, and self-serve customer portals.",
+        "desc": "Global cards via Creem (Merchant of Record) & Stripe plus WeChat Pay / Alipay in China — subscriptions, credits, and usage metering.",
         "cta": "See billing architecture"
       }
     },
@@ -1577,10 +1577,10 @@
       },
       "design": {
         "title": "Leading Design System & Component Library",
-        "desc": "A 4-layer token-driven architecture: Brand → Tokens → Theme → UI. Built on Radix + the shared Motion layer with eight switchable design languages, Storybook docs, and visual regression testing.",
+        "desc": "A 4-layer token-driven architecture: Brand → Tokens → Theme → UI. Built on Base UI + Radix + Motion with 9 switchable design languages, Sailor Studio, Storybook docs, and visual regression testing.",
         "features": {
           "f1": "4-Layer Token Governance",
-          "f2": "Eight design languages + Storybook"
+          "f2": "9 design languages + Sailor Studio"
         }
       },
       "edam": {
@@ -1603,7 +1603,7 @@
     "flowTokens": "Tokens",
     "flowTokensDesc": "CSS variables, 12-step scales, dark mode",
     "flowTheme": "Theme",
-    "flowThemeDesc": "Brand Packages, 7 languages, html[data-brand]",
+    "flowThemeDesc": "Brand Packages, 9 design languages, html[data-brand]",
     "flowUI": "UI",
     "flowUIDesc": "Components, Storybook, Chromatic",
     "card1Title": "12-Step Color Scales",
@@ -1615,7 +1615,7 @@
     "card4Title": "Token Governance",
     "card4Desc": "Shrink-only allowlists for brand hex, brand literals and motion tokens. A new offender fails CI; the existing ones migrate on touch.",
     "card5Title": "Interactive Documentation",
-    "card5Desc": "Full Fumadocs-powered design docs site with bilingual (EN/ZH) component API docs, token galleries, layout pattern guides, and live code examples.",
+    "card5Desc": "Live design system showcase with component API docs, W3C DTCG token galleries, 541 Geist icons, and interactive previews.",
     "card6Title": "Token Pipeline",
     "card6Desc": "Brand primitives compile to DTCG tokens, tokens to CSS variables, variables to governed components. One direction, no hand-offs by hand."
   },
@@ -2045,7 +2045,15 @@
       "searchSite": "Search the site",
       "siteNavigation": "Site navigation",
       "searchPages": "Search pages",
-      "noMatch": "Nothing matches that."
+      "noMatch": "Nothing matches that.",
+      "menu": "Menu",
+      "quickLinks": {
+        "sailor": "Sailor",
+        "studio": "Studio",
+        "design": "Design",
+        "docs": "Docs",
+        "solutions": "Solutions"
+      }
     },
     "menu": {
       "writeToFounder": "Write to the founder",
@@ -2135,7 +2143,22 @@
         "source": "Source on GitHub",
         "seeSite": "See the site you get",
         "licensing": "Licence and support plans",
-        "compare": "How Sailor compares"
+        "compare": "How Sailor compares",
+        "studio": "Sailor Studio",
+        "design": "Design System",
+        "docs": "Docs",
+        "features": "Features & packages",
+        "pricing": "Pricing & support"
+      },
+      "agentSkill": {
+        "label": "For coding agents (Claude Code, Cursor, Codex)"
+      },
+      "cli": {
+        "copyTooltip": "Copy command",
+        "copiedMessage": "Command copied",
+        "openSampleAria": "Open the deployed Sailor starter template demo",
+        "captionBefore": "A real run of create-sailor v2.1.0 — zero keys, local PGlite database, no Docker required. The localhost link opens",
+        "captionAfter": ", this exact template deployed."
       }
     },
     "sailorCompare": {
@@ -3506,7 +3529,7 @@
       "tokens": "Runtime CSS variables + ThemeProvider — single source of truth for colors, spacing, radii in every app. @import in your globals.css.",
       "design-tokens": "W3C DTCG $value/$type token files + Style Dictionary 4 pipeline. Output CSS variables and JS modules, edited git-only — no design-tool sync round-trip.",
       "icons": "541 Geist icons as tree-shakable TSX components. Single-weight, optical-sized, drop-in for Vercel / v0 visual parity.",
-      "theme": "CSS-only multi-theme engine — six oklch presets toggled by data-theme attribute. No JavaScript on the critical path.",
+      "theme": "Pure CSS multi-theme engine — 9 switchable design languages driven by @nebutra/design-tokens and data-design-language / html[data-brand]. Zero JavaScript on the critical path.",
       "ui": "Primary component library — {brandName} components, custom primitives, layout, theme bridge, and the shared Motion facade. The product UI import boundary.",
       "design-sync": "Git-only design-token sync — tokens live in the repo as the source of truth, no design-tool round-trip to keep in lock-step.",
       "forge-dns-leak": "An authoritative DNS zone for real leak tests: probe names resolved by the visitor's recursive resolver are logged by source IP. Work in progress — needs a delegated zone.",
@@ -3535,7 +3558,7 @@
       "video-pipeline": "Long-form video pipeline — split, caption, b-roll, render. Distributes the long stages to backends/python via queue.",
       "document-pipeline": "Ingestion for PDF / docx / markdown — chunk, table-aware extract, embed, route to @nebutra/knowledge-base. OCR fallback for image-only pages.",
       "3d-pipeline": "3D asset generation + render — text-to-mesh + USD export + Three.js preview, with GPU-pool routing on the backend.",
-      "cli": "`nebutra` CLI — scaffold features, run migrations, inspect tenants, deploy presets. Same binary your CI uses.",
+      "cli": "`nebutra` CLI — check project status, run doctor diagnostics, validate UI contracts, and pull Sailor Studio presets. Same binary your CI uses.",
       "create-sailor": "`create-sailor` scaffold — one command, working multi-tenant SaaS with auth + billing + dashboard wired in.",
       "preset": "Feature-based SaaS config system. Toggle apps and features directly in one config file to shape your stack.",
       "sanity": "Sanity Studio v4 helpers — schema generators, content-driven page builder, image pipeline integration.",
@@ -3792,7 +3815,7 @@
         },
         "proof": {
           "0": "React Doctor, Storybook registry generation, and token sync checks",
-          "1": "design-docs component pages and governance tests"
+          "1": "Live design system component pages and governance tests"
         }
       },
       "integrations": {
@@ -5572,6 +5595,38 @@
       "devtools": "Developer Tools",
       "marketing": "Marketing",
       "other": "Other"
+    },
+    "builtWith": {
+      "heading": "Live surfaces built on {productName}",
+      "body": "We run {productName} in production across our own public sites, design workbench, and starter deployments.",
+      "visit": "Visit surface",
+      "items": {
+        "nebutra": {
+          "name": "Marketing & Platform Site",
+          "description": "Our public marketing site, bilingual Journal, pricing catalog, and status surface running on apps/landing.",
+          "category": "Marketing"
+        },
+        "studio": {
+          "name": "Sailor Studio",
+          "description": "Live visual token & preset workbench for switching 9 design languages and exporting presets straight to code.",
+          "category": "Developer Tools"
+        },
+        "design": {
+          "name": "Design System Workbench",
+          "description": "Interactive W3C DTCG design-token explorer, 541 Geist icons, and @nebutra/ui component catalog.",
+          "category": "Design System"
+        },
+        "docs": {
+          "name": "Sailor Docs",
+          "description": "Complete technical documentation for multi-tenancy, Postgres RLS, billing rails, AI gateway, and CLI workflows.",
+          "category": "Documentation"
+        },
+        "acme": {
+          "name": "Starter Template Demo",
+          "description": "The exact deployed starter generated by npx create-sailor@latest, synced live with your Sailor Studio preset.",
+          "category": "Starter Template"
+        }
+      }
     }
   },
   "securityPage": {

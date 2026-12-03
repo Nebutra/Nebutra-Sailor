@@ -43,22 +43,6 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/components/landing/capability-cards/AIGatewayCard.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/capability-cards/BillingCard.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/landing/src/components/landing/capability-cards/MultiTenantCard.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/capability-cards/RBACCard.tsx",
-        "count": 3
-      },
-      {
         "file": "apps/landing/src/components/landing/design-system/VrtCard.tsx",
         "count": 2
       },
@@ -92,14 +76,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/captcha-glyph.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/cli-glyph.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/create-sailor-glyph.tsx",
         "count": 1
       },
       {
@@ -287,7 +263,6 @@
       "apps/landing/src/app/api/og/route.ts",
       "apps/landing/src/components/landing/features/glyphs/status-glyph.tsx",
       "apps/landing/src/components/landing/features/glyphs/tts-glyph.tsx",
-      "apps/landing/src/lib/constants/playbook-data.ts",
       "apps/landing/src/lib/constants/resources-data.ts",
       "apps/landing/src/lib/constants/solutions-data.ts",
       "apps/landing/src/lib/seo/route-registry.ts",
@@ -456,7 +431,7 @@
       },
       {
         "file": "apps/landing/src/components/landing/capability-cards/MultiTenantCard.tsx",
-        "count": 10
+        "count": 9
       },
       {
         "file": "apps/landing/src/components/landing/MonorepoFileTree.tsx",
@@ -500,7 +475,7 @@
       },
       {
         "file": "apps/landing/src/components/landing/capability-cards/AIGatewayCard.tsx",
-        "count": 7
+        "count": 3
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/brand-glyph.tsx",
@@ -616,7 +591,7 @@
       },
       {
         "file": "apps/landing/src/components/landing/capability-cards/RBACCard.tsx",
-        "count": 5
+        "count": 2
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/ai-providers-glyph.tsx",
@@ -732,7 +707,7 @@
       },
       {
         "file": "apps/landing/src/components/landing/capability-cards/BillingCard.tsx",
-        "count": 4
+        "count": 3
       },
       {
         "file": "apps/landing/src/components/landing/features/FeatureHero.tsx",
@@ -1975,8 +1950,7 @@
       "apps/landing/messages/de.json",
       "apps/landing/messages/en.json",
       "apps/landing/messages/ko.json",
-      "apps/landing/src/lib/changelog-releases.ts",
-      "apps/landing/src/nebutra/home/sailor-cli.tsx"
+      "apps/landing/src/lib/changelog-releases.ts"
     ],
     "_allowlistNotes": {
       "messages": "SaaS boilerplate (cta, capability, world-class) — rewritten with the page-contract migration.",
@@ -2477,10 +2451,6 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/nebutra/home/sailor-cli.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/web/src/app/(app)/admin/platform/fleet/page.tsx",
         "count": 1
       },
@@ -2933,7 +2903,6 @@
       "apps/forge/src/components/word-count-runner.tsx": 1,
       "apps/landing/src/app/[lang]/(marketing)/open/page.tsx": 2,
       "apps/landing/src/app/[lang]/(marketing)/playbook/page.tsx": 2,
-      "apps/landing/src/app/[lang]/(marketing)/showcase/page.tsx": 2,
       "apps/landing/src/components/landing/HeroInstallPill.tsx": 1,
       "apps/web/src/app/(app)/admin/page.tsx": 2,
       "apps/web/src/app/(app)/cofounder/page.tsx": 2,

@@ -1,7 +1,6 @@
 "use client";
 
 import { KineticMorphSurface } from "@nebutra/ui/patterns";
-import { AuroraBackground } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { AnimateIn } from "../AnimateIn";
@@ -22,8 +21,6 @@ export function UseCasesSection() {
 
   return (
     <section className="py-16 md:py-24 lg:py-32 bg-muted/20 relative overflow-hidden">
-      {/* Ambient aurora background */}
-      <AuroraBackground variant="subtle" position="center" intensity={0.4} />
       <div className="container relative z-10 mx-auto px-4 max-w-wide">
         {/* Header section */}
         <div className="text-center mb-10 md:mb-16 lg:mb-24">

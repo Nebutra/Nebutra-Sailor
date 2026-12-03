@@ -1,37 +1,33 @@
 "use client";
 
 import { CheckCircle as CheckCircle2, Fingerprint, Shield } from "@nebutra/icons";
-import { Avatar, AvatarFallback, AvatarImage } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { createPublicDocsUrl } from "@/lib/docs-links";
 import { CapabilityCard } from "./CapabilityCard";
 
 const PERMISSIONS = [
-  { feature: "Posts", admin: true, member: true, guest: true },
-  { feature: "Billing", admin: true, member: false, guest: false },
-  { feature: "Settings", admin: true, member: false, guest: false },
-  { feature: "API Keys", admin: true, member: true, guest: false },
-  { feature: "Analytics", admin: true, member: true, guest: false },
-];
+  { resource: "Documents", owner: true, admin: true, member: true },
+  { resource: "Projects", owner: true, admin: true, member: true },
+  { resource: "API Keys", owner: true, admin: true, member: true },
+  { resource: "Billing", owner: true, admin: true, member: false },
+  { resource: "Workspace", owner: true, admin: false, member: false },
+] as const;
 
 const ROLES = [
   {
+    name: "Owner",
+    initials: "OW",
+    chip: "border-primary/30 bg-primary/10 text-primary",
+  },
+  {
     name: "Admin",
-    src: "https://github.com/shadcn.png",
-    fallback: "CN",
-    ring: "ring-info/40 shadow-[0_0_10px_rgba(0,194,255,0.2)]",
+    initials: "AD",
+    chip: "border-info/30 bg-info/10 text-info",
   },
   {
     name: "Member",
-    src: "https://github.com/leerob.png",
-    fallback: "LR",
-    ring: "ring-warning/40",
-  },
-  {
-    name: "Guest",
-    src: "https://github.com/tannerlinsley.png",
-    fallback: "TL",
-    ring: "ring-border",
+    initials: "MB",
+    chip: "border-border bg-muted text-muted-foreground",
   },
 ] as const;
 
@@ -43,45 +39,39 @@ export function RBACCard() {
       title={t("rbac.title")}
       description={t("rbac.desc")}
       ctaText={t("rbac.cta")}
-      ctaHref={createPublicDocsUrl("guides/authentication")}
+      ctaHref={createPublicDocsUrl("concepts/permissions")}
       icon={<Shield />}
     >
-      {/* High-Fidelity Matrix Table Bleed */}
+      {/* Better Auth Organizations + CASL @nebutra/permissions Matrix */}
       <div
         style={{ boxShadow: "var(--ring-hairline)" }}
-        className="w-full max-w-[440px] mt-auto relative overflow-hidden rounded-t-[var(--radius-card)] border-x border-t border-border bg-background dark:bg-muted origin-bottom flex flex-col"
+        className="relative mt-auto flex w-full max-w-[440px] origin-bottom flex-col overflow-hidden rounded-t-[var(--radius-card)] border-x border-t border-border bg-card"
       >
         {/* Header */}
-        <div className="flex items-center gap-2 px-6 py-4 border-b border-border/60 text-[11px] uppercase tracking-widest text-muted-foreground font-semibold bg-muted/20/[0.02]">
-          <Fingerprint className="w-4 h-4" />
-          Access Matrix
-          <span className="ml-auto text-[10px] font-semibold normal-case tracking-normal text-success-strong bg-success/10 px-2 py-0.5 rounded-full border border-success/20">
-            5 rules active
+        <div className="flex items-center gap-2 border-b border-border/60 bg-muted/30 px-5 py-3.5 text-xs font-medium text-muted-foreground">
+          <Fingerprint className="size-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">Better Auth · CASL</span>
+          <span className="ml-auto shrink-0 rounded-full border border-success/25 bg-success/10 px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-success-strong">
+            @nebutra/permissions
           </span>
         </div>
 
-        <table className="w-full text-sm text-left flex-1 border-collapse">
+        <table className="w-full flex-1 border-collapse text-left text-sm">
           <thead className="bg-transparent">
-            <tr className="border-b border-border/50">
-              <th className="py-3 px-6 text-[10px] font-semibold text-muted-foreground uppercase tracking-widest w-[38%]">
+            <tr className="border-b border-border/60">
+              <th className="w-[40%] px-5 py-3 text-xs font-medium text-muted-foreground">
                 Resource
               </th>
               {ROLES.map((role) => (
-                <th key={role.name} className="py-3 px-2 text-center">
-                  <div className="flex flex-col items-center gap-2 pointer-events-none">
-                    <div
-                      className={`relative flex items-center justify-center rounded-full ring-2 ${role.ring} p-[1.5px] bg-background overflow-hidden`}
+                <th key={role.name} className="px-2 py-3 text-center">
+                  <div className="flex flex-col items-center gap-1.5">
+                    <span
+                      aria-hidden="true"
+                      className={`inline-flex size-6 items-center justify-center rounded-full border font-mono text-[10px] font-semibold ${role.chip}`}
                     >
-                      <Avatar size="xs" className="w-[20px] h-[20px] rounded-full">
-                        <AvatarImage src={role.src} alt="" className="object-cover" />
-                        <AvatarFallback className="text-[8px] bg-muted/50 text-muted-foreground">
-                          {role.fallback}
-                        </AvatarFallback>
-                      </Avatar>
-                    </div>
-                    <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
-                      {role.name}
+                      {role.initials}
                     </span>
+                    <span className="text-xs font-medium text-muted-foreground">{role.name}</span>
                   </div>
                 </th>
               ))}
@@ -90,22 +80,22 @@ export function RBACCard() {
           <tbody className="bg-transparent">
             {PERMISSIONS.map((row, i) => (
               <tr
-                key={row.feature}
-                className={`transition-colors hover:bg-muted/40 ${
+                key={row.resource}
+                className={`transition-colors hover:bg-muted/35 ${
                   i < PERMISSIONS.length - 1 ? "border-b border-border/40" : ""
                 }`}
               >
-                <td className="py-3.5 px-6 text-sm font-semibold text-foreground">{row.feature}</td>
-                {([row.admin, row.member, row.guest] as const).map((allowed, j) => (
-                  <td key={j} className="py-3.5 text-center">
-                    <span className="inline-flex items-center justify-center w-full h-full">
+                <td className="px-5 py-3 text-sm font-medium text-foreground">{row.resource}</td>
+                {([row.owner, row.admin, row.member] as const).map((allowed, j) => (
+                  <td key={ROLES[j]?.name ?? j} className="py-3 text-center">
+                    <span className="inline-flex h-full w-full items-center justify-center">
                       {allowed ? (
-                        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-success/15 shadow-[0_0_8px_rgba(16,185,129,0.15)] dark:shadow-[0_0_10px_rgba(52,211,153,0.2)]">
-                          <CheckCircle2 className="w-4 h-4 text-success-strong" />
+                        <span className="inline-flex size-6 items-center justify-center rounded-full bg-success/12">
+                          <CheckCircle2 className="size-4 text-success-strong" aria-hidden="true" />
                         </span>
                       ) : (
-                        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-border/50">
-                          <span className="w-2.5 h-[1.5px] rounded-full bg-border" />
+                        <span className="inline-flex size-6 items-center justify-center rounded-full border border-border/60">
+                          <span className="h-[1.5px] w-2.5 rounded-full bg-border" />
                         </span>
                       )}
                     </span>

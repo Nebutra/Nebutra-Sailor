@@ -1,38 +1,30 @@
 "use client";
 
-import { CreditCard } from "@nebutra/icons";
+import { CheckCircle, CreditCard, Globe } from "@nebutra/icons";
 import { useTranslations } from "next-intl";
 import { createPublicDocsUrl } from "@/lib/docs-links";
 import { CapabilityCard } from "./CapabilityCard";
 
-const BILLING_METRICS = [
-  { label: "MRR", value: "$12.4k", delta: "+$1,204", positive: true },
-  { label: "Seats", value: "847", delta: "+12", positive: true },
-  { label: "Churn", value: "2.3%", delta: "-0.4%", positive: true },
-];
+const PAYMENT_RAILS = [
+  {
+    region: "Global cards",
+    providers: "Creem (MoR) · Stripe",
+    currencies: "USD · EUR · GBP",
+    env: "CREEM_API_KEY",
+  },
+  {
+    region: "China domestic",
+    providers: "WeChat Pay · Alipay",
+    currencies: "CNY · APIv3",
+    env: "NEBUTRA_LOCALE=cn",
+  },
+] as const;
 
-/* CSS-only sparkline: 12 data points rendered as a polygon clip-path */
-const SPARKLINE_POINTS = [35, 42, 38, 50, 45, 55, 48, 60, 58, 65, 62, 72];
-
-function buildSparklinePath(): string {
-  const width = 100;
-  const height = 100;
-  const maxVal = Math.max(...SPARKLINE_POINTS);
-  const minVal = Math.min(...SPARKLINE_POINTS) - 5;
-  const range = maxVal - minVal;
-  const step = width / (SPARKLINE_POINTS.length - 1);
-
-  const points = SPARKLINE_POINTS.map((val, i) => {
-    const x = i * step;
-    const y = height - ((val - minVal) / range) * height;
-    return `${x}% ${y}%`;
-  });
-
-  // Close the polygon at the bottom
-  return `${points.join(", ")}, 100% 100%, 0% 100%`;
-}
-
-const sparklineClip = buildSparklinePath();
+const BILLING_PRIMITIVES = [
+  { label: "Subscriptions", detail: "Webhooks + Portal" },
+  { label: "Credits", detail: "Per-org wallet" },
+  { label: "Metering", detail: "ClickHouse usage" },
+] as const;
 
 export function BillingCard() {
   const t = useTranslations("microLanding.capability");
@@ -45,115 +37,48 @@ export function BillingCard() {
       ctaHref={createPublicDocsUrl("payments/overview")}
       icon={<CreditCard />}
     >
-      {/* Mini Billing Dashboard */}
+      {/* Multi-rail Global + China billing architecture */}
       <div
         style={{ boxShadow: "var(--ring-hairline)" }}
-        className="w-full max-w-[400px] mt-auto relative overflow-hidden rounded-t-[var(--radius-card)] border-x border-t border-border bg-background dark:bg-muted origin-bottom"
+        className="relative mt-auto w-full max-w-[420px] origin-bottom overflow-hidden rounded-t-[var(--radius-card)] border-x border-t border-border bg-card"
       >
-        {/* MRR Sparkline Area */}
-        <div className="px-5 pt-5 pb-3">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-              Monthly Recurring Revenue
-            </span>
-            <span className="text-[10px] font-semibold text-success-strong bg-success/10 px-2 py-0.5 rounded-full border border-success/20">
-              +14.2%
-            </span>
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-5 py-3.5">
+          <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+            <Globe className="size-4 shrink-0" aria-hidden="true" />
+            <span>Dual-market checkout</span>
           </div>
-          <p
-            className="text-2xl font-semibold text-foreground tabular-nums mb-3"
-            style={{ letterSpacing: "var(--tracking-tight)" }}
-          >
-            $12,400
-          </p>
-          {/* CSS-only sparkline chart */}
-          <div className="relative w-full h-16 rounded-[var(--radius-lg)] overflow-hidden bg-muted/20/[0.02]">
-            {/* Gradient fill area */}
-            <div
-              className="absolute inset-0"
-              style={{
-                clipPath: `polygon(${sparklineClip})`,
-                background: "linear-gradient(to bottom, var(--brand-accent) 0%, transparent 100%)",
-                opacity: 0.15,
-              }}
-            />
-            {/* Sparkline stroke */}
-            <div
-              className="absolute inset-0"
-              style={{
-                clipPath: `polygon(${sparklineClip})`,
-                background: "transparent",
-              }}
-            />
-            {/* Top edge highlight using a pseudo-border effect */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="absolute inset-0 w-full h-full"
-            >
-              <polyline
-                fill="none"
-                stroke="var(--brand-accent)"
-                strokeWidth="2"
-                vectorEffect="non-scaling-stroke"
-                points={SPARKLINE_POINTS.map((val, i) => {
-                  const maxVal = Math.max(...SPARKLINE_POINTS);
-                  const minVal = Math.min(...SPARKLINE_POINTS) - 5;
-                  const range = maxVal - minVal;
-                  const x = (i / (SPARKLINE_POINTS.length - 1)) * 100;
-                  const y = 100 - ((val - minVal) / range) * 100;
-                  return `${x},${y}`;
-                }).join(" ")}
-              />
-              {/* End dot */}
-              <circle
-                cx="100"
-                cy={(() => {
-                  const last = SPARKLINE_POINTS[SPARKLINE_POINTS.length - 1];
-                  const maxVal = Math.max(...SPARKLINE_POINTS);
-                  const minVal = Math.min(...SPARKLINE_POINTS) - 5;
-                  return 100 - ((last - minVal) / (maxVal - minVal)) * 100;
-                })()}
-                r="3"
-                fill="var(--brand-accent)"
-                className="drop-shadow-sm"
-              />
-            </svg>
-            {/* Grid lines */}
-            <div className="absolute inset-0 flex flex-col justify-between pointer-events-none py-2">
-              <div className="border-b border-border/20" />
-              <div className="border-b border-border/20" />
-              <div className="border-b border-border/20" />
-            </div>
-          </div>
+          <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+            @nebutra/billing
+          </span>
         </div>
 
-        {/* Metric Cards Row */}
-        <div className="grid grid-cols-3 gap-px bg-border/40 border-t border-border/40">
-          {BILLING_METRICS.map((metric) => (
-            <div
-              key={metric.label}
-              className="flex flex-col items-center py-4 px-2 bg-background dark:bg-muted"
-            >
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-1">
-                {metric.label}
-              </p>
-              <p
-                className="text-lg font-semibold text-foreground tabular-nums mb-1"
-                style={{ letterSpacing: "var(--tracking-tight)" }}
-              >
-                {metric.value}
-              </p>
-              <span
-                className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
-                  metric.delta.startsWith("-") && !metric.positive
-                    ? "text-destructive-strong bg-destructive/10"
-                    : "text-success-strong bg-success/10"
-                }`}
-              >
-                {metric.delta}
-              </span>
+        {/* Active Rails */}
+        <div className="divide-y divide-border/50 px-5 py-2">
+          {PAYMENT_RAILS.map((rail) => (
+            <div key={rail.region} className="flex items-start justify-between gap-4 py-3.5">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="size-4 shrink-0 text-success-strong" aria-hidden="true" />
+                  <p className="text-sm font-medium text-foreground">{rail.providers}</p>
+                </div>
+                <p className="mt-1 pl-6 text-xs text-muted-foreground">
+                  {rail.region} · {rail.currencies}
+                </p>
+              </div>
+              <code className="shrink-0 rounded-[var(--radius-sm)] border border-border/60 bg-muted/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+                {rail.env}
+              </code>
+            </div>
+          ))}
+        </div>
+
+        {/* Capabilities Strip */}
+        <div className="grid grid-cols-3 gap-px border-t border-border/60 bg-border/50">
+          {BILLING_PRIMITIVES.map((item) => (
+            <div key={item.label} className="flex flex-col bg-card px-3.5 py-3.5">
+              <p className="text-xs font-medium text-foreground">{item.label}</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">{item.detail}</p>
             </div>
           ))}
         </div>

@@ -1,7 +1,8 @@
+import { pickMessages } from "@nebutra/i18n/messages";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { type Locale, routing } from "@/i18n/routing";
 import { createAppSignInUrl } from "@/lib/app-url";
@@ -44,13 +45,17 @@ async function RequireAuth({ children }: { children: React.ReactNode }) {
 export default async function GetLicensePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!hasLocale(routing.locales, lang)) return null;
-  setRequestLocale(lang as Locale);
+  const locale = lang as Locale;
+  setRequestLocale(locale);
+  const messages = pickMessages(await getMessages({ locale }), ["licenseWizard"]);
 
   return (
     <main className="flex-1 bg-background">
       <Suspense fallback={null}>
         <RequireAuth>
-          <LicenseWizard />
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <LicenseWizard />
+          </NextIntlClientProvider>
         </RequireAuth>
       </Suspense>
     </main>

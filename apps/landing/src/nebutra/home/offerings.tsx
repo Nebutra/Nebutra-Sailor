@@ -39,7 +39,6 @@ export async function Offerings({ lang }: { lang: string }) {
               shot={ACME_SHOT}
               alt={t("sailor.alt")}
               sizes="(min-width: 768px) 45vw, 100vw"
-              priority
             />
           </a>
           <Heading level={3} as="h2" className="mt-8">

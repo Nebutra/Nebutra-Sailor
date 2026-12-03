@@ -125,11 +125,19 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
 
 type PageProps = { entry: PackageFeatureEntry; locale: Lang; t: PackageCatalogTranslator };
 
+const EXCLUDED_PRODUCT_PACKAGES = new Set([
+  "forge-dns-leak",
+  "forge-runtime",
+  "prepaid-wallet",
+  "router-supply",
+]);
+
 /** A domain: how it fits together, what it owns, its code, and every package in it. */
 function DomainPage({ entry, locale, t }: PageProps) {
   const folder = folderFor(entry);
   const sample = getCodeSampleForEntry(entry);
   const packages = entry.children
+    .filter((slug) => !EXCLUDED_PRODUCT_PACKAGES.has(slug))
     .map((slug) => getPackageFeatureEntry(slug))
     .filter((e): e is PackageFeatureEntry => e?.kind === "package");
   const withGlyph = packages.filter((p) => getSubpackageGlyph(p.slug));

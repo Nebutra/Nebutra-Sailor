@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "@nebutra/icons";
 import { AnimateIn } from "@nebutra/ui/components";
-import { AuroraBackground, AuroraText, Badge } from "@nebutra/ui/primitives";
+import { AuroraText, Badge } from "@nebutra/ui/primitives";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { FeatureGroupTokens } from "./feature-group-tokens";
@@ -33,9 +33,8 @@ export type FeatureHeroProps = {
 };
 
 /**
- * Shared hero for feature surfaces. Renders an AuroraBackground ambient,
- * optional back link, eyebrow + path badges, AuroraText-accented title,
- * summary paragraph, and a primary CTA. Server-renderable.
+ * Shared hero for feature surfaces. Renders an optional back link, eyebrow +
+ * path badges, title, summary paragraph, and a primary CTA. Server-renderable.
  */
 export function FeatureHero({
   backHref,
@@ -58,10 +57,7 @@ export function FeatureHero({
   const paragraphAlign = isCenter ? "mx-auto" : "";
 
   return (
-    // The aurora bleeds to the edges of the content column, not the viewport:
-    // beside the Nebutra site's rail a viewport-wide layer overflowed by the rail's width.
     <div className="relative isolate">
-      <AuroraBackground variant={tokens.ambient} position="top" intensity={0.55} />
       <section
         className="relative mx-auto flex max-w-wide flex-col px-4 pt-36 pb-20 sm:px-6 lg:px-8"
         data-align={align}

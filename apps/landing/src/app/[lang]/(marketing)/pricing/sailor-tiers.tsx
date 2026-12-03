@@ -2,7 +2,8 @@ import { brand } from "@nebutra/brand/metadata";
 import { CheckCircle } from "@nebutra/icons";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { createAppSignUpUrl, getStartedHref } from "@/lib/app-url";
+import { createAppSignUpUrl } from "@/lib/app-url";
+import { createPublicDocsUrl } from "@/lib/docs-links";
 
 const TIERS = [
   { key: "community", features: ["f1", "f2", "f3", "f4", "f5"] },
@@ -15,7 +16,7 @@ export async function SailorTiers({ lang }: { lang: string }) {
   const t = await getTranslations({ locale: lang, namespace: "microLanding.pricing" });
   type Key = Parameters<typeof t>[0];
   const href = {
-    community: getStartedHref(),
+    community: createPublicDocsUrl("getting-started/installation"),
     team: createAppSignUpUrl("/choose-plan"),
     enterprise: "/contact",
   } as const;

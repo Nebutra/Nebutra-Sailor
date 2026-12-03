@@ -5,60 +5,35 @@ import { Badge } from "@nebutra/ui/primitives";
 import type { SubpackageGlyphProps } from "./types";
 
 /**
- * ThemeGlyph — CSS-only multi-theme switcher preview.
+ * ThemeGlyph — CSS-only 9 design-language switcher preview.
  *
- * Six theme preview cards in a row, each showing a primary swatch and
- * a name pill. The active theme is marked with a primary ring border
- * and a Check overlay. Footer cites the data-theme attribute contract
- * powering the oklch theme engine.
+ * Shows the 9 shipped Sailor design languages (`factory`, `cosmos`, `gsap`,
+ * `linear`, `notion`, `raycast`, `stripe`, `vanta`, `vercel`) driven by
+ * `@nebutra/design-tokens` and `data-design-language` / `html[data-brand]`.
  */
 
-// The attribute contract — same on every locale.
-const FOOTER = 'data-theme="nebutra" · oklch';
+const FOOTER = "data-design-language · @nebutra/design-tokens";
 
 type ThemeCopy = { heading: string };
 
-type ThemeCard = {
-  id: "nebutra" | "dark-dense" | "minimal" | "vibrant" | "ocean";
-  label: string;
+type DesignLanguageChip = {
+  id: string;
   swatch: string;
-  pillFg: string;
 };
 
-const THEMES: readonly ThemeCard[] = [
-  {
-    id: "nebutra",
-    label: "nebutra",
-    swatch: "linear-gradient(135deg, oklch(0.45 0.22 255), oklch(0.70 0.18 185))",
-    pillFg: "oklch(0.45 0.22 255)",
-  },
-  {
-    id: "dark-dense",
-    label: "dark",
-    swatch: "linear-gradient(135deg, oklch(0.18 0.01 270), oklch(0.10 0.01 270))",
-    pillFg: "oklch(0.30 0.02 270)",
-  },
-  {
-    id: "minimal",
-    label: "minimal",
-    swatch: "linear-gradient(135deg, oklch(0.96 0.02 80), oklch(0.92 0.03 75))",
-    pillFg: "oklch(0.45 0.04 75)",
-  },
-  {
-    id: "vibrant",
-    label: "vibrant",
-    swatch: "linear-gradient(135deg, oklch(0.70 0.22 25), oklch(0.62 0.24 15))",
-    pillFg: "oklch(0.55 0.22 20)",
-  },
-  {
-    id: "ocean",
-    label: "ocean",
-    swatch: "linear-gradient(135deg, oklch(0.68 0.15 220), oklch(0.55 0.18 240))",
-    pillFg: "oklch(0.50 0.18 230)",
-  },
+const LANGUAGES: readonly DesignLanguageChip[] = [
+  { id: "factory", swatch: "oklch(0.55 0.22 256)" },
+  { id: "linear", swatch: "oklch(0.58 0.18 275)" },
+  { id: "vercel", swatch: "oklch(0.22 0.01 260)" },
+  { id: "stripe", swatch: "oklch(0.56 0.21 270)" },
+  { id: "raycast", swatch: "oklch(0.62 0.22 25)" },
+  { id: "notion", swatch: "oklch(0.45 0.03 65)" },
+  { id: "cosmos", swatch: "oklch(0.32 0.04 280)" },
+  { id: "gsap", swatch: "oklch(0.72 0.20 142)" },
+  { id: "vanta", swatch: "oklch(0.24 0.02 250)" },
 ] as const;
 
-const ACTIVE_ID = "nebutra";
+const ACTIVE_ID = "factory";
 
 export function ThemeGlyph({ copy }: SubpackageGlyphProps) {
   const t = copy as ThemeCopy;
@@ -72,36 +47,38 @@ export function ThemeGlyph({ copy }: SubpackageGlyphProps) {
             <BlendMode className="h-3 w-3" aria-hidden="true" />
             <span>{t.heading}</span>
           </div>
-          <Badge variant="outline" size="sm" className="h-4 gap-1 px-1.5 font-mono text-[9px]">
-            <Droplet className="h-2 w-2" aria-hidden="true" />5
+          <Badge
+            variant="outline"
+            size="sm"
+            className="h-4 gap-1 px-1.5 font-mono text-[9px] tabular-nums"
+          >
+            <Droplet className="h-2 w-2" aria-hidden="true" />9
           </Badge>
         </div>
 
-        {/* Theme cards row */}
-        <div className="flex items-stretch gap-1">
-          {THEMES.map((theme) => {
-            const isActive = theme.id === ACTIVE_ID;
+        {/* 9 design languages 3x3 matrix */}
+        <div className="grid grid-cols-3 gap-1">
+          {LANGUAGES.map((lang) => {
+            const isActive = lang.id === ACTIVE_ID;
             return (
               <div
-                key={theme.id}
-                className="relative flex flex-1 flex-col items-center gap-1 rounded-[var(--radius-md)] bg-muted p-1"
+                key={lang.id}
+                className="relative flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-muted/70 px-1.5 py-1"
                 style={{
                   boxShadow: isActive
                     ? "0 0 0 1.5px hsl(var(--primary))"
                     : "inset 0 0 0 1px hsl(var(--border))",
                 }}
               >
-                <div className="h-6 w-full rounded" style={{ background: theme.swatch }} />
                 <span
-                  className="w-full truncate text-center font-mono text-[8px] leading-tight"
-                  style={{ color: theme.pillFg }}
-                >
-                  {theme.label}
+                  className="size-2 shrink-0 rounded-full"
+                  style={{ background: lang.swatch }}
+                />
+                <span className="truncate font-mono text-[8.5px] leading-tight text-foreground">
+                  {lang.id}
                 </span>
                 {isActive ? (
-                  <div className="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
-                    <Check className="h-2 w-2" aria-hidden="true" />
-                  </div>
+                  <Check className="ml-auto h-2.5 w-2.5 shrink-0 text-primary" aria-hidden="true" />
                 ) : null}
               </div>
             );
@@ -109,7 +86,7 @@ export function ThemeGlyph({ copy }: SubpackageGlyphProps) {
         </div>
 
         {/* Footer */}
-        <div className="font-mono text-[9px] text-muted-foreground">{FOOTER}</div>
+        <div className="truncate font-mono text-[9px] text-muted-foreground">{FOOTER}</div>
       </div>
     </div>
   );

@@ -22,7 +22,7 @@
   <p>
     <a href="https://nebutra.com/zh-Hans/sailor"><strong>官网</strong></a> ·
     <a href="https://design.nebutra.com"><strong>设计系统</strong></a> ·
-    <a href="https://studio.nebutra.com"><strong>Studio</strong></a> ·
+    <a href="https://nebutra.com/sailor/studio"><strong>Studio</strong></a> ·
     <a href="https://nebutra.com/docs"><strong>文档</strong></a> ·
     <a href="https://nebutra.com/zh-Hans/sailor/compare"><strong>横向对比</strong></a> ·
     <a href="https://github.com/Nebutra/Nebutra-Sailor/discussions"><strong>讨论区</strong></a> ·
@@ -52,7 +52,7 @@ npx nebutra ui search button --format json
 Coding Agent 十分钟就能写出 5000 行代码，也同样能在 2 万行后把仓库写烂。Sailor 为 Agent 提供无法绕过的可执行护栏：
 
 - **拦截跨租户数据泄露**：在 Prisma 模型上加一行 `/// @rls`，自动生成 Postgres 行级安全策略（当前 `91` 条）并由架构测试门禁兜底。
-- **消灭 AI 前端塑料感**：`@nebutra/ui`（Base UI + Radix + Motion）、W3C DTCG 令牌、[Sailor Studio](https://studio.nebutra.com) `9` 套可切换设计语言与 `npx nebutra ui validate` 保证每个页面符合生产级审美。
+- **消灭 AI 前端塑料感**：`@nebutra/ui`（Base UI + Radix + Motion）、W3C DTCG 令牌、[Sailor Studio](https://nebutra.com/sailor/studio) `9` 套可切换设计语言与 `npx nebutra ui validate` 保证每个页面符合生产级审美。
 - **防止多智能体架构腐化**：`52` 道只缩不涨的治理门禁（`pnpm lint`、`pnpm test:arch`）配合 `AGENTS.md` / `CLAUDE.md` / `DESIGN.md`，让代码库突破十万行依然边界清晰。
 
 | 开箱即有 | 代码位置 |

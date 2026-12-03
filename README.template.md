@@ -22,7 +22,7 @@
   <p>
     <a href="https://nebutra.com/sailor"><strong>Website</strong></a> ·
     <a href="https://design.nebutra.com"><strong>Design System</strong></a> ·
-    <a href="https://studio.nebutra.com"><strong>Studio</strong></a> ·
+    <a href="https://nebutra.com/sailor/studio"><strong>Studio</strong></a> ·
     <a href="https://nebutra.com/docs"><strong>Docs</strong></a> ·
     <a href="https://nebutra.com/sailor/compare"><strong>Compare</strong></a> ·
     <a href="https://github.com/{{repo.full}}/discussions"><strong>Discussions</strong></a> ·
@@ -52,7 +52,7 @@ npx nebutra ui search button --format json
 Coding agents can write 5,000 lines of boilerplate in ten minutes — and rot a codebase just as fast. Sailor gives agents executable rails they cannot silently bypass:
 
 - **No cross-tenant leaks:** add `/// @rls` on a Prisma model and Sailor generates Postgres row-level security policies (`91` today) verified by architecture tests.
-- **No AI frontend slop:** `@nebutra/ui` (Base UI + Radix + Motion), W3C DTCG tokens, `9` switchable design languages in [Sailor Studio](https://studio.nebutra.com), and `npx nebutra ui validate` enforce optical craft on every surface.
+- **No AI frontend slop:** `@nebutra/ui` (Base UI + Radix + Motion), W3C DTCG tokens, `9` switchable design languages in [Sailor Studio](https://nebutra.com/sailor/studio), and `npx nebutra ui validate` enforce optical craft on every surface.
 - **No silent architecture drift:** `52` shrink-only governance guards (`pnpm lint`, `pnpm test:arch`) paired with `AGENTS.md`, `CLAUDE.md`, and `DESIGN.md` keep multi-agent repos clean past 100k lines.
 
 | In the box | Where it lives |

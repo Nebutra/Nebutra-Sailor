@@ -559,13 +559,14 @@ describe("ci harness dependency closure", () => {
     // rest of the surface does it.
     expect(footer).not.toContain("footer-gradient-line");
     expect(footer).not.toContain("--brand-gradient");
-    // The edge is a hairline on the footer itself; the aurora belongs to the
-    // closing CTA a page places above it (FinalCTA), not to the footer.
+    // The edge is a hairline on the footer itself; the closing CTA (FinalCTA)
+    // stays free of ambient aurora neon blobs.
     expect(footer).toContain("border-t border-border");
     const finalCta = await readFile(
       join(process.cwd(), "apps/landing/src/components/landing/FinalCTA.tsx"),
       "utf8",
     );
-    expect(finalCta).toContain("AuroraBackground");
+    expect(finalCta).toContain('data-testid="footer-final-cta"');
+    expect(finalCta).not.toContain("AuroraBackground");
   });
 });

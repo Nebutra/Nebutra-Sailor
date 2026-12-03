@@ -11,7 +11,7 @@ import {
   Users,
 } from "@nebutra/icons";
 import { AnimateIn, AnimateInGroup } from "@nebutra/ui/components";
-import { AuroraBackground, Button } from "@nebutra/ui/primitives";
+import { Button } from "@nebutra/ui/primitives";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -85,7 +85,6 @@ export default async function SecurityPage({ params }: { params: Promise<{ lang:
 
   return (
     <main id="main-content" className="flex flex-col flex-1 bg-background relative overflow-hidden">
-      <AuroraBackground variant="subtle" position="top" intensity={0.4} />
       <section className="container mx-auto max-w-[1100px] px-4 py-32 relative">
         {/* Hero */}
         <AnimateIn preset="emerge" ssrSafe className="mb-20 max-w-3xl">

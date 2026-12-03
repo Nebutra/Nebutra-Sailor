@@ -1,7 +1,6 @@
 "use client";
 
 import { KineticStepRail } from "@nebutra/ui/patterns";
-import { AuroraBackground } from "@nebutra/ui/primitives";
 import { useTranslations } from "next-intl";
 import { AnimateIn, AnimateInGroup } from "./AnimateIn";
 import { ColorScaleCard } from "./design-system/ColorScaleCard";
@@ -16,9 +15,6 @@ export function DesignSystemSection() {
 
   return (
     <section className="w-full bg-muted/20 py-24 md:py-32 relative overflow-hidden">
-      {/* Ambient aurora background */}
-      <AuroraBackground variant="subtle" position="center" intensity={0.4} />
-
       <div className="mx-auto max-w-wide px-4 md:px-6 relative z-10">
         {/* Section Header */}
         <div className="w-full flex flex-col items-center justify-center mb-16 md:mb-20 text-center">
