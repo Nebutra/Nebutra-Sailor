@@ -29,6 +29,8 @@ export function useWorkbench(props: WorkbenchProps) {
   const error = shallowRef("");
   const controller = shallowRef<ChartController | null>(null);
   const hasData = shallowRef(false);
+  const everHadData = shallowRef(false);
+  const controllersWithData = new WeakSet<ChartController>();
   const dataLoading = shallowRef(false);
   const dataError = shallowRef<string | null>(null);
   const hasSelection = shallowRef(false);
@@ -191,11 +193,19 @@ export function useWorkbench(props: WorkbenchProps) {
     });
     controller.value = value;
     chartReady.value = true;
+    everHadData.value = controllersWithData.has(value) || value.data.peek().length > 0;
     const updateDataState = () => {
       hasData.value = value.data.peek().length > 0;
       hasSelection.value = value.symbols
         .peek()
         .some((spec) => Boolean(spec.instrument.symbol.trim()));
+      if (hasData.value) {
+        controllersWithData.add(value);
+        everHadData.value = true;
+      } else if (!hasSelection.value) {
+        controllersWithData.delete(value);
+        everHadData.value = false;
+      }
       if (hasSelection.value && (quickStart.loading.value || quickStart.error.value))
         quickStart.cancel();
       dataLoading.value = value.dataLoading.peek();
@@ -246,6 +256,14 @@ export function useWorkbench(props: WorkbenchProps) {
     setTabSpec: workspaceTabs.setSpec,
     chartTheme,
     hasData,
+    everHadData,
+    showEmptySurface: computed(
+      () =>
+        !hasData.value &&
+        (!everHadData.value ||
+          !hasSelection.value ||
+          Boolean(dataError.value || quickStart.error.value)),
+    ),
     dataLoading,
     dataError,
     hasSelection,

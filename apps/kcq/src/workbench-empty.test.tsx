@@ -46,4 +46,9 @@ it("offers cancellation during catalog lookup without duplicating market control
   expect(screen.getByRole("heading", { name: "正在加载行情" })).toBeDefined();
   expect(screen.queryByText("旧错误不应残留")).toBeNull();
   expect(container.querySelector('[data-slot="kcq-matrix"]')).not.toBeNull();
+
+  rerender(<WorkbenchEmpty {...actions} hasSelection dataLoading={false} dataError={null} />);
+  expect(screen.getByRole("heading", { name: "正在加载行情" })).toBeDefined();
+  expect(screen.queryByRole("heading", { name: "选择商品，开始研究" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "如何开始研究" })).toBeNull();
 });
