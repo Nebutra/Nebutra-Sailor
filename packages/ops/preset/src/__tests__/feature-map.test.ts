@@ -9,8 +9,6 @@ const mockConfig: ResolvedConfig = {
     "api-gateway": true,
     studio: false,
     blog: false,
-    admin: true,
-    storybook: false,
     "sailor-docs": false,
   },
   features: {
@@ -37,12 +35,10 @@ const mockConfig: ResolvedConfig = {
     landing: "vercel",
     auth: "vercel",
     idp: "fly",
-    admin: "vercel",
     design: "vercel",
     studio: "vercel",
     "sailor-docs": "cloudflare-workers",
     router: "vercel",
-    forge: "vercel",
     kcq: "fly",
     "kcq-docs": "cloudflare-workers",
     gateway: "cloudflare-workers",
@@ -99,7 +95,7 @@ describe("getFeatureEnvVars", () => {
 describe("getActiveApps", () => {
   it("returns only enabled app IDs", () => {
     const apps = getActiveApps(mockConfig);
-    expect(apps).toEqual(["web", "landing", "api-gateway", "admin"]);
+    expect(apps).toEqual(["web", "landing", "api-gateway"]);
   });
 });
 

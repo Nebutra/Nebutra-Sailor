@@ -37,18 +37,6 @@ export const ContentStatus = {
 export type ContentStatus = (typeof ContentStatus)[keyof typeof ContentStatus]
 
 
-export const OrderStatus = {
-  PENDING: 'PENDING',
-  PAID: 'PAID',
-  SHIPPED: 'SHIPPED',
-  DELIVERED: 'DELIVERED',
-  CANCELLED: 'CANCELLED',
-  REFUNDED: 'REFUNDED'
-} as const
-
-export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
-
-
 export const IntegrationType = {
   SHOPIFY: 'SHOPIFY',
   SHOPLINE: 'SHOPLINE',
@@ -75,26 +63,6 @@ export const AccessInviteStatus = {
 } as const
 
 export type AccessInviteStatus = (typeof AccessInviteStatus)[keyof typeof AccessInviteStatus]
-
-
-export const TaskStatus = {
-  QUEUED: 'QUEUED',
-  RUNNING: 'RUNNING',
-  SUCCEEDED: 'SUCCEEDED',
-  FAILED: 'FAILED',
-  CANCELLED: 'CANCELLED'
-} as const
-
-export type TaskStatus = (typeof TaskStatus)[keyof typeof TaskStatus]
-
-
-export const TaskPriority = {
-  LOW: 'LOW',
-  NORMAL: 'NORMAL',
-  HIGH: 'HIGH'
-} as const
-
-export type TaskPriority = (typeof TaskPriority)[keyof typeof TaskPriority]
 
 
 export const UploadStatus = {
@@ -230,80 +198,6 @@ export const TenantLifecycleState = {
 } as const
 
 export type TenantLifecycleState = (typeof TenantLifecycleState)[keyof typeof TenantLifecycleState]
-
-
-export const TenantTransferKind = {
-  company_context: 'company_context',
-  startup_project: 'startup_project',
-  license: 'license'
-} as const
-
-export type TenantTransferKind = (typeof TenantTransferKind)[keyof typeof TenantTransferKind]
-
-
-export const TenantTransferStatus = {
-  pending: 'pending',
-  applied: 'applied',
-  failed: 'failed'
-} as const
-
-export type TenantTransferStatus = (typeof TenantTransferStatus)[keyof typeof TenantTransferStatus]
-
-
-export const AutomationStatus = {
-  ACTIVE: 'ACTIVE',
-  PAUSED: 'PAUSED',
-  DISABLED: 'DISABLED'
-} as const
-
-export type AutomationStatus = (typeof AutomationStatus)[keyof typeof AutomationStatus]
-
-
-export const AutomationScheduleKind = {
-  CRON: 'CRON',
-  RRULE: 'RRULE'
-} as const
-
-export type AutomationScheduleKind = (typeof AutomationScheduleKind)[keyof typeof AutomationScheduleKind]
-
-
-export const AutomationRunStatus = {
-  RUNNING: 'RUNNING',
-  SUCCEEDED: 'SUCCEEDED',
-  FAILED: 'FAILED',
-  BLOCKED: 'BLOCKED',
-  PARTIAL: 'PARTIAL'
-} as const
-
-export type AutomationRunStatus = (typeof AutomationRunStatus)[keyof typeof AutomationRunStatus]
-
-
-export const ReasoningEffort = {
-  LOW: 'LOW',
-  MEDIUM: 'MEDIUM',
-  HIGH: 'HIGH',
-  XHIGH: 'XHIGH'
-} as const
-
-export type ReasoningEffort = (typeof ReasoningEffort)[keyof typeof ReasoningEffort]
-
-
-export const WorkflowStatus = {
-  ACTIVE: 'ACTIVE',
-  DISABLED: 'DISABLED'
-} as const
-
-export type WorkflowStatus = (typeof WorkflowStatus)[keyof typeof WorkflowStatus]
-
-
-export const WorkflowRunStatus = {
-  QUEUED: 'QUEUED',
-  RUNNING: 'RUNNING',
-  SUCCEEDED: 'SUCCEEDED',
-  FAILED: 'FAILED'
-} as const
-
-export type WorkflowRunStatus = (typeof WorkflowRunStatus)[keyof typeof WorkflowRunStatus]
 
 
 export const AIProvider = {
@@ -471,15 +365,6 @@ export const OAuthClientStatus = {
 } as const
 
 export type OAuthClientStatus = (typeof OAuthClientStatus)[keyof typeof OAuthClientStatus]
-
-
-export const CofounderInterestKind = {
-  PASS: 'PASS',
-  INTERESTED: 'INTERESTED',
-  PITCH: 'PITCH'
-} as const
-
-export type CofounderInterestKind = (typeof CofounderInterestKind)[keyof typeof CofounderInterestKind]
 
 
 export const LicenseTier = {

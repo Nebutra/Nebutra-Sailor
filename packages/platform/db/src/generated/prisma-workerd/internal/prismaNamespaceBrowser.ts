@@ -53,7 +53,6 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Organization: 'Organization',
   Tenant: 'Tenant',
-  TenantTransferJournal: 'TenantTransferJournal',
   APIKey: 'APIKey',
   User: 'User',
   OrganizationMember: 'OrganizationMember',
@@ -61,18 +60,9 @@ export const ModelName = {
   Notification: 'Notification',
   NotificationPreference: 'NotificationPreference',
   Content: 'Content',
-  ContentTranslation: 'ContentTranslation',
-  ContentEmbedding: 'ContentEmbedding',
-  Product: 'Product',
-  Order: 'Order',
-  OrderItem: 'OrderItem',
   MarketDataConnection: 'MarketDataConnection',
   Integration: 'Integration',
   TenantProviderKey: 'TenantProviderKey',
-  Automation: 'Automation',
-  AutomationRun: 'AutomationRun',
-  WorkflowDefinition: 'WorkflowDefinition',
-  WorkflowRun: 'WorkflowRun',
   ModelConfig: 'ModelConfig',
   RequestLog: 'RequestLog',
   FeatureDefinition: 'FeatureDefinition',
@@ -109,7 +99,6 @@ export const ModelName = {
   CookieConsent: 'CookieConsent',
   ContactSubmission: 'ContactSubmission',
   WaitlistEntry: 'WaitlistEntry',
-  Task: 'Task',
   UploadRecord: 'UploadRecord',
   OAuthClient: 'OAuthClient',
   OAuthAuthorization: 'OAuthAuthorization',
@@ -118,16 +107,9 @@ export const ModelName = {
   ChatSession: 'ChatSession',
   Thread: 'Thread',
   UserProfile: 'UserProfile',
-  Skill: 'Skill',
-  UserSkill: 'UserSkill',
-  Connector: 'Connector',
-  CofounderProfile: 'CofounderProfile',
-  CofounderInterest: 'CofounderInterest',
   AccessInviteCode: 'AccessInviteCode',
   AccessInviteRedemption: 'AccessInviteRedemption',
   Referral: 'Referral',
-  RedemptionCode: 'RedemptionCode',
-  CodeRedemption: 'CodeRedemption',
   FeedbackReport: 'FeedbackReport',
   AuthAccount: 'AuthAccount',
   AuthSession: 'AuthSession',
@@ -141,12 +123,13 @@ export const ModelName = {
   BAInvitation: 'BAInvitation',
   BAPasskey: 'BAPasskey',
   AuthDeviceCode: 'AuthDeviceCode',
-  AtelierCanvas: 'AtelierCanvas',
-  AgentRolloutLine: 'AgentRolloutLine',
   DocsFeedback: 'DocsFeedback',
   PlatformStaff: 'PlatformStaff',
   UserIdentityLink: 'UserIdentityLink',
-  StudioPreset: 'StudioPreset'
+  StudioPreset: 'StudioPreset',
+  OutboundWebhookEndpoint: 'OutboundWebhookEndpoint',
+  OutboundWebhookMessage: 'OutboundWebhookMessage',
+  OutboundWebhookAttempt: 'OutboundWebhookAttempt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -189,24 +172,6 @@ export const TenantScalarFieldEnum = {
 } as const
 
 export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
-
-
-export const TenantTransferJournalScalarFieldEnum = {
-  id: 'id',
-  fromTenantId: 'fromTenantId',
-  toTenantId: 'toTenantId',
-  toOrganizationId: 'toOrganizationId',
-  kind: 'kind',
-  subjectId: 'subjectId',
-  status: 'status',
-  initiatedByUserId: 'initiatedByUserId',
-  cofounderProfileId: 'cofounderProfileId',
-  error: 'error',
-  createdAt: 'createdAt',
-  appliedAt: 'appliedAt'
-} as const
-
-export type TenantTransferJournalScalarFieldEnum = (typeof TenantTransferJournalScalarFieldEnum)[keyof typeof TenantTransferJournalScalarFieldEnum]
 
 
 export const APIKeyScalarFieldEnum = {
@@ -323,76 +288,6 @@ export const ContentScalarFieldEnum = {
 export type ContentScalarFieldEnum = (typeof ContentScalarFieldEnum)[keyof typeof ContentScalarFieldEnum]
 
 
-export const ContentTranslationScalarFieldEnum = {
-  id: 'id',
-  contentId: 'contentId',
-  locale: 'locale',
-  title: 'title',
-  body: 'body',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ContentTranslationScalarFieldEnum = (typeof ContentTranslationScalarFieldEnum)[keyof typeof ContentTranslationScalarFieldEnum]
-
-
-export const ContentEmbeddingScalarFieldEnum = {
-  id: 'id',
-  contentId: 'contentId',
-  model: 'model',
-  createdAt: 'createdAt'
-} as const
-
-export type ContentEmbeddingScalarFieldEnum = (typeof ContentEmbeddingScalarFieldEnum)[keyof typeof ContentEmbeddingScalarFieldEnum]
-
-
-export const ProductScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  externalId: 'externalId',
-  name: 'name',
-  description: 'description',
-  price: 'price',
-  currency: 'currency',
-  inventory: 'inventory',
-  imageUrl: 'imageUrl',
-  metadata: 'metadata',
-  isActive: 'isActive',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
-
-
-export const OrderScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  userId: 'userId',
-  externalId: 'externalId',
-  status: 'status',
-  totalAmount: 'totalAmount',
-  currency: 'currency',
-  shippingInfo: 'shippingInfo',
-  metadata: 'metadata',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
-
-
-export const OrderItemScalarFieldEnum = {
-  id: 'id',
-  orderId: 'orderId',
-  productId: 'productId',
-  quantity: 'quantity',
-  unitPrice: 'unitPrice'
-} as const
-
-export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
-
-
 export const MarketDataConnectionScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -437,100 +332,6 @@ export const TenantProviderKeyScalarFieldEnum = {
 } as const
 
 export type TenantProviderKeyScalarFieldEnum = (typeof TenantProviderKeyScalarFieldEnum)[keyof typeof TenantProviderKeyScalarFieldEnum]
-
-
-export const AutomationScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  name: 'name',
-  prompt: 'prompt',
-  status: 'status',
-  scheduleKind: 'scheduleKind',
-  scheduleExpr: 'scheduleExpr',
-  timezone: 'timezone',
-  model: 'model',
-  reasoningEffort: 'reasoningEffort',
-  scopeRef: 'scopeRef',
-  knownIssues: 'knownIssues',
-  nextRunAt: 'nextRunAt',
-  lastRunAt: 'lastRunAt',
-  metadata: 'metadata',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type AutomationScalarFieldEnum = (typeof AutomationScalarFieldEnum)[keyof typeof AutomationScalarFieldEnum]
-
-
-export const AutomationRunScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  automationId: 'automationId',
-  status: 'status',
-  idempotencyKey: 'idempotencyKey',
-  threadId: 'threadId',
-  triggeredBy: 'triggeredBy',
-  scheduledAt: 'scheduledAt',
-  startedAt: 'startedAt',
-  finishedAt: 'finishedAt',
-  summary: 'summary',
-  changedFiles: 'changedFiles',
-  blockers: 'blockers',
-  verifications: 'verifications',
-  gitBranch: 'gitBranch',
-  gitCommitHash: 'gitCommitHash',
-  gitPushStatus: 'gitPushStatus',
-  tokenUsage: 'tokenUsage',
-  memorySnapshot: 'memorySnapshot',
-  taskId: 'taskId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type AutomationRunScalarFieldEnum = (typeof AutomationRunScalarFieldEnum)[keyof typeof AutomationRunScalarFieldEnum]
-
-
-export const WorkflowDefinitionScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  name: 'name',
-  description: 'description',
-  scriptSource: 'scriptSource',
-  status: 'status',
-  defaultModel: 'defaultModel',
-  maxConcurrency: 'maxConcurrency',
-  maxAgentsPerRun: 'maxAgentsPerRun',
-  maxRetries: 'maxRetries',
-  timeoutMs: 'timeoutMs',
-  metadata: 'metadata',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type WorkflowDefinitionScalarFieldEnum = (typeof WorkflowDefinitionScalarFieldEnum)[keyof typeof WorkflowDefinitionScalarFieldEnum]
-
-
-export const WorkflowRunScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  workflowId: 'workflowId',
-  status: 'status',
-  idempotencyKey: 'idempotencyKey',
-  threadId: 'threadId',
-  triggeredBy: 'triggeredBy',
-  args: 'args',
-  result: 'result',
-  events: 'events',
-  error: 'error',
-  stats: 'stats',
-  tokenUsage: 'tokenUsage',
-  startedAt: 'startedAt',
-  finishedAt: 'finishedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type WorkflowRunScalarFieldEnum = (typeof WorkflowRunScalarFieldEnum)[keyof typeof WorkflowRunScalarFieldEnum]
 
 
 export const ModelConfigScalarFieldEnum = {
@@ -1203,32 +1004,6 @@ export const WaitlistEntryScalarFieldEnum = {
 export type WaitlistEntryScalarFieldEnum = (typeof WaitlistEntryScalarFieldEnum)[keyof typeof WaitlistEntryScalarFieldEnum]
 
 
-export const TaskScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  userId: 'userId',
-  type: 'type',
-  status: 'status',
-  priority: 'priority',
-  progress: 'progress',
-  payload: 'payload',
-  result: 'result',
-  error: 'error',
-  metadata: 'metadata',
-  idempotencyKey: 'idempotencyKey',
-  queueName: 'queueName',
-  dispatcherProvider: 'dispatcherProvider',
-  providerJobId: 'providerJobId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  startedAt: 'startedAt',
-  completedAt: 'completedAt',
-  expiresAt: 'expiresAt'
-} as const
-
-export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
-
-
 export const UploadRecordScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -1373,81 +1148,6 @@ export const UserProfileScalarFieldEnum = {
 export type UserProfileScalarFieldEnum = (typeof UserProfileScalarFieldEnum)[keyof typeof UserProfileScalarFieldEnum]
 
 
-export const SkillScalarFieldEnum = {
-  id: 'id',
-  slug: 'slug',
-  name: 'name',
-  description: 'description',
-  category: 'category',
-  isOfficial: 'isOfficial',
-  version: 'version',
-  tags: 'tags',
-  iconUrl: 'iconUrl',
-  config: 'config',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type SkillScalarFieldEnum = (typeof SkillScalarFieldEnum)[keyof typeof SkillScalarFieldEnum]
-
-
-export const UserSkillScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  tenantId: 'tenantId',
-  skillId: 'skillId',
-  enabled: 'enabled',
-  config: 'config',
-  installedAt: 'installedAt'
-} as const
-
-export type UserSkillScalarFieldEnum = (typeof UserSkillScalarFieldEnum)[keyof typeof UserSkillScalarFieldEnum]
-
-
-export const ConnectorScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  tenantId: 'tenantId',
-  type: 'type',
-  name: 'name',
-  iconUrl: 'iconUrl',
-  config: 'config',
-  isActive: 'isActive',
-  lastUsedAt: 'lastUsedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ConnectorScalarFieldEnum = (typeof ConnectorScalarFieldEnum)[keyof typeof ConnectorScalarFieldEnum]
-
-
-export const CofounderProfileScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  userId: 'userId',
-  archetype: 'archetype',
-  arena: 'arena',
-  headline: 'headline',
-  isActive: 'isActive',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type CofounderProfileScalarFieldEnum = (typeof CofounderProfileScalarFieldEnum)[keyof typeof CofounderProfileScalarFieldEnum]
-
-
-export const CofounderInterestScalarFieldEnum = {
-  id: 'id',
-  fromProfileId: 'fromProfileId',
-  toProfileId: 'toProfileId',
-  kind: 'kind',
-  pitch: 'pitch',
-  createdAt: 'createdAt'
-} as const
-
-export type CofounderInterestScalarFieldEnum = (typeof CofounderInterestScalarFieldEnum)[keyof typeof CofounderInterestScalarFieldEnum]
-
-
 export const AccessInviteCodeScalarFieldEnum = {
   id: 'id',
   codeHash: 'codeHash',
@@ -1498,34 +1198,6 @@ export const ReferralScalarFieldEnum = {
 } as const
 
 export type ReferralScalarFieldEnum = (typeof ReferralScalarFieldEnum)[keyof typeof ReferralScalarFieldEnum]
-
-
-export const RedemptionCodeScalarFieldEnum = {
-  id: 'id',
-  code: 'code',
-  type: 'type',
-  rewardAmount: 'rewardAmount',
-  rewardPayload: 'rewardPayload',
-  maxRedemptions: 'maxRedemptions',
-  redemptionCount: 'redemptionCount',
-  expiresAt: 'expiresAt',
-  campaignName: 'campaignName',
-  createdAt: 'createdAt'
-} as const
-
-export type RedemptionCodeScalarFieldEnum = (typeof RedemptionCodeScalarFieldEnum)[keyof typeof RedemptionCodeScalarFieldEnum]
-
-
-export const CodeRedemptionScalarFieldEnum = {
-  id: 'id',
-  codeId: 'codeId',
-  userId: 'userId',
-  tenantId: 'tenantId',
-  redeemedAt: 'redeemedAt',
-  ipAddress: 'ipAddress'
-} as const
-
-export type CodeRedemptionScalarFieldEnum = (typeof CodeRedemptionScalarFieldEnum)[keyof typeof CodeRedemptionScalarFieldEnum]
 
 
 export const FeedbackReportScalarFieldEnum = {
@@ -1743,33 +1415,6 @@ export const AuthDeviceCodeScalarFieldEnum = {
 export type AuthDeviceCodeScalarFieldEnum = (typeof AuthDeviceCodeScalarFieldEnum)[keyof typeof AuthDeviceCodeScalarFieldEnum]
 
 
-export const AtelierCanvasScalarFieldEnum = {
-  pk: 'pk',
-  id: 'id',
-  tenantId: 'tenantId',
-  name: 'name',
-  scene: 'scene',
-  thumbnail: 'thumbnail',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type AtelierCanvasScalarFieldEnum = (typeof AtelierCanvasScalarFieldEnum)[keyof typeof AtelierCanvasScalarFieldEnum]
-
-
-export const AgentRolloutLineScalarFieldEnum = {
-  id: 'id',
-  tenantId: 'tenantId',
-  threadId: 'threadId',
-  seq: 'seq',
-  at: 'at',
-  payload: 'payload',
-  createdAt: 'createdAt'
-} as const
-
-export type AgentRolloutLineScalarFieldEnum = (typeof AgentRolloutLineScalarFieldEnum)[keyof typeof AgentRolloutLineScalarFieldEnum]
-
-
 export const DocsFeedbackScalarFieldEnum = {
   id: 'id',
   kind: 'kind',
@@ -1827,6 +1472,48 @@ export const StudioPresetScalarFieldEnum = {
 } as const
 
 export type StudioPresetScalarFieldEnum = (typeof StudioPresetScalarFieldEnum)[keyof typeof StudioPresetScalarFieldEnum]
+
+
+export const OutboundWebhookEndpointScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  url: 'url',
+  secret: 'secret',
+  eventTypes: 'eventTypes',
+  active: 'active',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OutboundWebhookEndpointScalarFieldEnum = (typeof OutboundWebhookEndpointScalarFieldEnum)[keyof typeof OutboundWebhookEndpointScalarFieldEnum]
+
+
+export const OutboundWebhookMessageScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  eventType: 'eventType',
+  payload: 'payload',
+  timestamp: 'timestamp'
+} as const
+
+export type OutboundWebhookMessageScalarFieldEnum = (typeof OutboundWebhookMessageScalarFieldEnum)[keyof typeof OutboundWebhookMessageScalarFieldEnum]
+
+
+export const OutboundWebhookAttemptScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  messageId: 'messageId',
+  endpointId: 'endpointId',
+  status: 'status',
+  statusCode: 'statusCode',
+  response: 'response',
+  attemptNumber: 'attemptNumber',
+  nextRetryAt: 'nextRetryAt',
+  attemptedAt: 'attemptedAt'
+} as const
+
+export type OutboundWebhookAttemptScalarFieldEnum = (typeof OutboundWebhookAttemptScalarFieldEnum)[keyof typeof OutboundWebhookAttemptScalarFieldEnum]
 
 
 export const SortOrder = {

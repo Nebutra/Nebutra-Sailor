@@ -17,8 +17,6 @@ BEGIN
       AND (schemaname, tablename, policyname) NOT IN (
     ('public', 'organizations', 'organizations_rls'),
     ('public', 'tenants', 'tenants_rls'),
-    ('public', 'tenant_transfer_journals', 'tenant_transfer_journals_read'),
-    ('public', 'tenant_transfer_journals', 'tenant_transfer_journals_write'),
     ('public', 'api_keys', 'api_keys_rls'),
     ('public', 'users', 'users_rls'),
     ('public', 'organization_members', 'organization_members_rls'),
@@ -26,18 +24,9 @@ BEGIN
     ('public', 'notifications', 'notifications_rls'),
     ('public', 'notification_preferences', 'notification_preferences_rls'),
     ('public', 'contents', 'contents_rls'),
-    ('public', 'content_translations', 'content_translations_rls'),
-    ('public', 'content_embeddings', 'content_embeddings_rls'),
-    ('public', 'products', 'products_rls'),
-    ('public', 'orders', 'orders_rls'),
-    ('public', 'order_items', 'order_items_rls'),
     ('public', 'market_data_connections', 'market_data_connections_rls'),
     ('public', 'integrations', 'integrations_rls'),
     ('public', 'tenant_provider_keys', 'tenant_provider_keys_rls'),
-    ('public', 'automations', 'automations_rls'),
-    ('public', 'automation_runs', 'automation_runs_rls'),
-    ('public', 'workflow_definitions', 'workflow_definitions_rls'),
-    ('public', 'workflow_runs', 'workflow_runs_rls'),
     ('public', 'model_configs', 'model_configs_rls'),
     ('public', 'ai_request_logs', 'ai_request_logs_rls'),
     ('public', 'feature_definitions', 'feature_definitions_rls'),
@@ -66,7 +55,6 @@ BEGIN
     ('public', 'user_consents', 'user_consents_rls'),
     ('public', 'cookie_consents', 'cookie_consents_rls'),
     ('public', 'contact_submissions', 'contact_submissions_rls'),
-    ('public', 'tasks', 'tasks_rls'),
     ('public', 'uploads', 'uploads_rls'),
     ('public', 'oauth_clients', 'oauth_clients_rls'),
     ('public', 'oauth_authorizations', 'oauth_authorizations_rls'),
@@ -75,18 +63,9 @@ BEGIN
     ('public', 'chat_sessions', 'chat_sessions_rls'),
     ('public', 'threads', 'threads_rls'),
     ('public', 'user_profiles', 'user_profiles_rls'),
-    ('public', 'skills', 'skills_rls'),
-    ('public', 'user_skills', 'user_skills_rls'),
-    ('public', 'connectors', 'connectors_rls'),
-    ('public', 'cofounder_profiles', 'cofounder_profiles_read'),
-    ('public', 'cofounder_profiles', 'cofounder_profiles_write'),
-    ('public', 'cofounder_interests', 'cofounder_interests_read'),
-    ('public', 'cofounder_interests', 'cofounder_interests_write'),
     ('public', 'access_invite_codes', 'access_invite_codes_rls'),
     ('public', 'access_invite_redemptions', 'access_invite_redemptions_rls'),
     ('public', 'referrals', 'referrals_rls'),
-    ('public', 'redemption_codes', 'redemption_codes_rls'),
-    ('public', 'code_redemptions', 'code_redemptions_rls'),
     ('public', 'feedback_reports', 'feedback_reports_rls'),
     ('public', 'auth_accounts', 'auth_accounts_rls'),
     ('public', 'auth_sessions', 'auth_sessions_rls'),
@@ -94,8 +73,9 @@ BEGIN
     ('public', 'community_profiles', 'community_profiles_rls'),
     ('public', 'licenses', 'licenses_rls'),
     ('public', 'auth_device_codes', 'auth_device_codes_rls'),
-    ('public', 'atelier_canvas', 'atelier_canvas_rls'),
-    ('public', 'agent_rollout_lines', 'agent_rollout_lines_rls')
+    ('public', 'webhook_endpoints', 'webhook_endpoints_rls'),
+    ('public', 'webhook_messages', 'webhook_messages_rls'),
+    ('public', 'webhook_delivery_attempts', 'webhook_delivery_attempts_rls')
       )
   LOOP
     EXECUTE format('DROP POLICY %I ON %I.%I', p.policyname, p.schemaname, p.tablename);
@@ -111,13 +91,6 @@ CREATE POLICY "organizations_rls" ON "public"."organizations" FOR ALL USING ("id
 ALTER TABLE "public"."tenants" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "tenants_rls" ON "public"."tenants";
 CREATE POLICY "tenants_rls" ON "public"."tenants" FOR ALL USING ("id" = public.current_tenant_id()) WITH CHECK ("id" = public.current_tenant_id());
-
--- TenantTransferJournal
-ALTER TABLE "public"."tenant_transfer_journals" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "tenant_transfer_journals_read" ON "public"."tenant_transfer_journals";
-CREATE POLICY "tenant_transfer_journals_read" ON "public"."tenant_transfer_journals" FOR SELECT USING (((from_tenant_id = public.current_tenant_id()) OR (to_tenant_id = public.current_tenant_id())));
-DROP POLICY IF EXISTS "tenant_transfer_journals_write" ON "public"."tenant_transfer_journals";
-CREATE POLICY "tenant_transfer_journals_write" ON "public"."tenant_transfer_journals" FOR ALL USING ((from_tenant_id = public.current_tenant_id())) WITH CHECK ((from_tenant_id = public.current_tenant_id()));
 
 -- APIKey
 ALTER TABLE "public"."api_keys" ENABLE ROW LEVEL SECURITY;
@@ -154,31 +127,6 @@ ALTER TABLE "public"."contents" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "contents_rls" ON "public"."contents";
 CREATE POLICY "contents_rls" ON "public"."contents" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
 
--- ContentTranslation
-ALTER TABLE "public"."content_translations" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "content_translations_rls" ON "public"."content_translations";
-CREATE POLICY "content_translations_rls" ON "public"."content_translations" FOR ALL USING ("content_id" IN (SELECT "id" FROM "public"."contents" WHERE "tenant_id" = public.current_tenant_id())) WITH CHECK ("content_id" IN (SELECT "id" FROM "public"."contents" WHERE "tenant_id" = public.current_tenant_id()));
-
--- ContentEmbedding
-ALTER TABLE "public"."content_embeddings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "content_embeddings_rls" ON "public"."content_embeddings";
-CREATE POLICY "content_embeddings_rls" ON "public"."content_embeddings" FOR ALL USING ("content_id" IN (SELECT "id" FROM "public"."contents" WHERE "tenant_id" = public.current_tenant_id())) WITH CHECK ("content_id" IN (SELECT "id" FROM "public"."contents" WHERE "tenant_id" = public.current_tenant_id()));
-
--- Product
-ALTER TABLE "public"."products" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "products_rls" ON "public"."products";
-CREATE POLICY "products_rls" ON "public"."products" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- Order
-ALTER TABLE "public"."orders" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "orders_rls" ON "public"."orders";
-CREATE POLICY "orders_rls" ON "public"."orders" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- OrderItem
-ALTER TABLE "public"."order_items" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "order_items_rls" ON "public"."order_items";
-CREATE POLICY "order_items_rls" ON "public"."order_items" FOR ALL USING ("order_id" IN (SELECT "id" FROM "public"."orders" WHERE "tenant_id" = public.current_tenant_id())) WITH CHECK ("order_id" IN (SELECT "id" FROM "public"."orders" WHERE "tenant_id" = public.current_tenant_id()));
-
 -- MarketDataConnection
 ALTER TABLE "public"."market_data_connections" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "market_data_connections_rls" ON "public"."market_data_connections";
@@ -193,26 +141,6 @@ CREATE POLICY "integrations_rls" ON "public"."integrations" FOR ALL USING ("tena
 ALTER TABLE "public"."tenant_provider_keys" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "tenant_provider_keys_rls" ON "public"."tenant_provider_keys";
 CREATE POLICY "tenant_provider_keys_rls" ON "public"."tenant_provider_keys" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- Automation
-ALTER TABLE "public"."automations" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "automations_rls" ON "public"."automations";
-CREATE POLICY "automations_rls" ON "public"."automations" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- AutomationRun
-ALTER TABLE "public"."automation_runs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "automation_runs_rls" ON "public"."automation_runs";
-CREATE POLICY "automation_runs_rls" ON "public"."automation_runs" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- WorkflowDefinition
-ALTER TABLE "public"."workflow_definitions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "workflow_definitions_rls" ON "public"."workflow_definitions";
-CREATE POLICY "workflow_definitions_rls" ON "public"."workflow_definitions" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- WorkflowRun
-ALTER TABLE "public"."workflow_runs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "workflow_runs_rls" ON "public"."workflow_runs";
-CREATE POLICY "workflow_runs_rls" ON "public"."workflow_runs" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
 
 -- ModelConfig
 ALTER TABLE "public"."model_configs" ENABLE ROW LEVEL SECURITY;
@@ -378,11 +306,6 @@ CREATE POLICY "contact_submissions_rls" ON "public"."contact_submissions" FOR AL
 -- WaitlistEntry
 ALTER TABLE "public"."waitlist_entries" DISABLE ROW LEVEL SECURITY;
 
--- Task
-ALTER TABLE "public"."tasks" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "tasks_rls" ON "public"."tasks";
-CREATE POLICY "tasks_rls" ON "public"."tasks" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
 -- UploadRecord
 ALTER TABLE "public"."uploads" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "uploads_rls" ON "public"."uploads";
@@ -423,35 +346,6 @@ ALTER TABLE "public"."user_profiles" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "user_profiles_rls" ON "public"."user_profiles";
 CREATE POLICY "user_profiles_rls" ON "public"."user_profiles" FOR ALL USING (true) WITH CHECK (true);
 
--- Skill
-ALTER TABLE "public"."skills" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "skills_rls" ON "public"."skills";
-CREATE POLICY "skills_rls" ON "public"."skills" FOR ALL USING (true) WITH CHECK (true);
-
--- UserSkill
-ALTER TABLE "public"."user_skills" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "user_skills_rls" ON "public"."user_skills";
-CREATE POLICY "user_skills_rls" ON "public"."user_skills" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- Connector
-ALTER TABLE "public"."connectors" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "connectors_rls" ON "public"."connectors";
-CREATE POLICY "connectors_rls" ON "public"."connectors" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- CofounderProfile
-ALTER TABLE "public"."cofounder_profiles" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "cofounder_profiles_read" ON "public"."cofounder_profiles";
-CREATE POLICY "cofounder_profiles_read" ON "public"."cofounder_profiles" FOR SELECT USING (((is_active = true) OR (tenant_id = public.current_tenant_id())));
-DROP POLICY IF EXISTS "cofounder_profiles_write" ON "public"."cofounder_profiles";
-CREATE POLICY "cofounder_profiles_write" ON "public"."cofounder_profiles" FOR ALL USING ((tenant_id = public.current_tenant_id())) WITH CHECK ((tenant_id = public.current_tenant_id()));
-
--- CofounderInterest
-ALTER TABLE "public"."cofounder_interests" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "cofounder_interests_read" ON "public"."cofounder_interests";
-CREATE POLICY "cofounder_interests_read" ON "public"."cofounder_interests" FOR SELECT USING ((EXISTS ( SELECT 1 FROM cofounder_profiles p WHERE (((p.id = cofounder_interests.from_profile_id) OR (p.id = cofounder_interests.to_profile_id)) AND (p.tenant_id = public.current_tenant_id())))));
-DROP POLICY IF EXISTS "cofounder_interests_write" ON "public"."cofounder_interests";
-CREATE POLICY "cofounder_interests_write" ON "public"."cofounder_interests" FOR ALL USING ((EXISTS ( SELECT 1 FROM cofounder_profiles p WHERE ((p.id = cofounder_interests.from_profile_id) AND (p.tenant_id = public.current_tenant_id()))))) WITH CHECK ((EXISTS ( SELECT 1 FROM cofounder_profiles p WHERE ((p.id = cofounder_interests.from_profile_id) AND (p.tenant_id = public.current_tenant_id())))));
-
 -- AccessInviteCode
 ALTER TABLE "public"."access_invite_codes" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "access_invite_codes_rls" ON "public"."access_invite_codes";
@@ -466,16 +360,6 @@ CREATE POLICY "access_invite_redemptions_rls" ON "public"."access_invite_redempt
 ALTER TABLE "public"."referrals" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "referrals_rls" ON "public"."referrals";
 CREATE POLICY "referrals_rls" ON "public"."referrals" FOR ALL USING (true) WITH CHECK (true);
-
--- RedemptionCode
-ALTER TABLE "public"."redemption_codes" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "redemption_codes_rls" ON "public"."redemption_codes";
-CREATE POLICY "redemption_codes_rls" ON "public"."redemption_codes" FOR ALL USING (true) WITH CHECK (true);
-
--- CodeRedemption
-ALTER TABLE "public"."code_redemptions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "code_redemptions_rls" ON "public"."code_redemptions";
-CREATE POLICY "code_redemptions_rls" ON "public"."code_redemptions" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
 
 -- FeedbackReport
 ALTER TABLE "public"."feedback_reports" ENABLE ROW LEVEL SECURITY;
@@ -530,16 +414,6 @@ ALTER TABLE "public"."auth_device_codes" ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "auth_device_codes_rls" ON "public"."auth_device_codes";
 CREATE POLICY "auth_device_codes_rls" ON "public"."auth_device_codes" FOR ALL USING (true) WITH CHECK (true);
 
--- AtelierCanvas
-ALTER TABLE "public"."atelier_canvas" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "atelier_canvas_rls" ON "public"."atelier_canvas";
-CREATE POLICY "atelier_canvas_rls" ON "public"."atelier_canvas" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
--- AgentRolloutLine
-ALTER TABLE "public"."agent_rollout_lines" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "agent_rollout_lines_rls" ON "public"."agent_rollout_lines";
-CREATE POLICY "agent_rollout_lines_rls" ON "public"."agent_rollout_lines" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
-
 -- DocsFeedback
 ALTER TABLE "public"."docs_feedback" ENABLE ROW LEVEL SECURITY;
 
@@ -551,6 +425,21 @@ ALTER TABLE "public"."user_identity_links" ENABLE ROW LEVEL SECURITY;
 
 -- StudioPreset
 ALTER TABLE "public"."studio_presets" ENABLE ROW LEVEL SECURITY;
+
+-- OutboundWebhookEndpoint
+ALTER TABLE "public"."webhook_endpoints" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "webhook_endpoints_rls" ON "public"."webhook_endpoints";
+CREATE POLICY "webhook_endpoints_rls" ON "public"."webhook_endpoints" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
+
+-- OutboundWebhookMessage
+ALTER TABLE "public"."webhook_messages" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "webhook_messages_rls" ON "public"."webhook_messages";
+CREATE POLICY "webhook_messages_rls" ON "public"."webhook_messages" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
+
+-- OutboundWebhookAttempt
+ALTER TABLE "public"."webhook_delivery_attempts" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "webhook_delivery_attempts_rls" ON "public"."webhook_delivery_attempts";
+CREATE POLICY "webhook_delivery_attempts_rls" ON "public"."webhook_delivery_attempts" FOR ALL USING ("tenant_id" = public.current_tenant_id()) WITH CHECK ("tenant_id" = public.current_tenant_id());
 
 -- The second helper from before convergence; nothing references it once
 -- the stale policies above are gone.

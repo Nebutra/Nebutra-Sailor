@@ -199,12 +199,8 @@ export type TenantWhereInput = {
   organization?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.OrganizationWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   apiKeys?: Prisma.APIKeyListRelationFilter
-  atelierCanvases?: Prisma.AtelierCanvasListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   chatSessions?: Prisma.ChatSessionListRelationFilter
-  codeRedemptions?: Prisma.CodeRedemptionListRelationFilter
-  connectors?: Prisma.ConnectorListRelationFilter
-  cofounderProfile?: Prisma.XOR<Prisma.CofounderProfileNullableScalarRelationFilter, Prisma.CofounderProfileWhereInput> | null
   contents?: Prisma.ContentListRelationFilter
   creditBalances?: Prisma.CreditBalanceListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
@@ -215,28 +211,21 @@ export type TenantWhereInput = {
   integrations?: Prisma.IntegrationListRelationFilter
   marketDataConnections?: Prisma.MarketDataConnectionListRelationFilter
   tenantProviderKeys?: Prisma.TenantProviderKeyListRelationFilter
-  automations?: Prisma.AutomationListRelationFilter
-  automationRuns?: Prisma.AutomationRunListRelationFilter
-  workflowDefinitions?: Prisma.WorkflowDefinitionListRelationFilter
-  workflowRuns?: Prisma.WorkflowRunListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   oauthClients?: Prisma.OAuthClientListRelationFilter
-  orders?: Prisma.OrderListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   paymentMethods?: Prisma.PaymentMethodListRelationFilter
-  products?: Prisma.ProductListRelationFilter
   requestLogs?: Prisma.RequestLogListRelationFilter
   routerReservations?: Prisma.RouterReservationListRelationFilter
   stripeCustomers?: Prisma.StripeCustomerListRelationFilter
   subscriptions?: Prisma.SubscriptionListRelationFilter
-  tasks?: Prisma.TaskListRelationFilter
   threads?: Prisma.ThreadListRelationFilter
   uploads?: Prisma.UploadRecordListRelationFilter
   usageLedgerEntries?: Prisma.UsageLedgerEntryListRelationFilter
   userConsents?: Prisma.UserConsentListRelationFilter
-  userSkills?: Prisma.UserSkillListRelationFilter
-  transferJournalsOut?: Prisma.TenantTransferJournalListRelationFilter
-  transferJournalsIn?: Prisma.TenantTransferJournalListRelationFilter
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointListRelationFilter
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageListRelationFilter
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptListRelationFilter
 }
 
 export type TenantOrderByWithRelationInput = {
@@ -249,12 +238,8 @@ export type TenantOrderByWithRelationInput = {
   organization?: Prisma.OrganizationOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
   apiKeys?: Prisma.APIKeyOrderByRelationAggregateInput
-  atelierCanvases?: Prisma.AtelierCanvasOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   chatSessions?: Prisma.ChatSessionOrderByRelationAggregateInput
-  codeRedemptions?: Prisma.CodeRedemptionOrderByRelationAggregateInput
-  connectors?: Prisma.ConnectorOrderByRelationAggregateInput
-  cofounderProfile?: Prisma.CofounderProfileOrderByWithRelationInput
   contents?: Prisma.ContentOrderByRelationAggregateInput
   creditBalances?: Prisma.CreditBalanceOrderByRelationAggregateInput
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
@@ -265,28 +250,21 @@ export type TenantOrderByWithRelationInput = {
   integrations?: Prisma.IntegrationOrderByRelationAggregateInput
   marketDataConnections?: Prisma.MarketDataConnectionOrderByRelationAggregateInput
   tenantProviderKeys?: Prisma.TenantProviderKeyOrderByRelationAggregateInput
-  automations?: Prisma.AutomationOrderByRelationAggregateInput
-  automationRuns?: Prisma.AutomationRunOrderByRelationAggregateInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionOrderByRelationAggregateInput
-  workflowRuns?: Prisma.WorkflowRunOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   oauthClients?: Prisma.OAuthClientOrderByRelationAggregateInput
-  orders?: Prisma.OrderOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   paymentMethods?: Prisma.PaymentMethodOrderByRelationAggregateInput
-  products?: Prisma.ProductOrderByRelationAggregateInput
   requestLogs?: Prisma.RequestLogOrderByRelationAggregateInput
   routerReservations?: Prisma.RouterReservationOrderByRelationAggregateInput
   stripeCustomers?: Prisma.StripeCustomerOrderByRelationAggregateInput
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
-  tasks?: Prisma.TaskOrderByRelationAggregateInput
   threads?: Prisma.ThreadOrderByRelationAggregateInput
   uploads?: Prisma.UploadRecordOrderByRelationAggregateInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryOrderByRelationAggregateInput
   userConsents?: Prisma.UserConsentOrderByRelationAggregateInput
-  userSkills?: Prisma.UserSkillOrderByRelationAggregateInput
-  transferJournalsOut?: Prisma.TenantTransferJournalOrderByRelationAggregateInput
-  transferJournalsIn?: Prisma.TenantTransferJournalOrderByRelationAggregateInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointOrderByRelationAggregateInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageOrderByRelationAggregateInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptOrderByRelationAggregateInput
 }
 
 export type TenantWhereUniqueInput = Prisma.AtLeast<{
@@ -302,12 +280,8 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.OrganizationWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   apiKeys?: Prisma.APIKeyListRelationFilter
-  atelierCanvases?: Prisma.AtelierCanvasListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   chatSessions?: Prisma.ChatSessionListRelationFilter
-  codeRedemptions?: Prisma.CodeRedemptionListRelationFilter
-  connectors?: Prisma.ConnectorListRelationFilter
-  cofounderProfile?: Prisma.XOR<Prisma.CofounderProfileNullableScalarRelationFilter, Prisma.CofounderProfileWhereInput> | null
   contents?: Prisma.ContentListRelationFilter
   creditBalances?: Prisma.CreditBalanceListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
@@ -318,28 +292,21 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   integrations?: Prisma.IntegrationListRelationFilter
   marketDataConnections?: Prisma.MarketDataConnectionListRelationFilter
   tenantProviderKeys?: Prisma.TenantProviderKeyListRelationFilter
-  automations?: Prisma.AutomationListRelationFilter
-  automationRuns?: Prisma.AutomationRunListRelationFilter
-  workflowDefinitions?: Prisma.WorkflowDefinitionListRelationFilter
-  workflowRuns?: Prisma.WorkflowRunListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   oauthClients?: Prisma.OAuthClientListRelationFilter
-  orders?: Prisma.OrderListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   paymentMethods?: Prisma.PaymentMethodListRelationFilter
-  products?: Prisma.ProductListRelationFilter
   requestLogs?: Prisma.RequestLogListRelationFilter
   routerReservations?: Prisma.RouterReservationListRelationFilter
   stripeCustomers?: Prisma.StripeCustomerListRelationFilter
   subscriptions?: Prisma.SubscriptionListRelationFilter
-  tasks?: Prisma.TaskListRelationFilter
   threads?: Prisma.ThreadListRelationFilter
   uploads?: Prisma.UploadRecordListRelationFilter
   usageLedgerEntries?: Prisma.UsageLedgerEntryListRelationFilter
   userConsents?: Prisma.UserConsentListRelationFilter
-  userSkills?: Prisma.UserSkillListRelationFilter
-  transferJournalsOut?: Prisma.TenantTransferJournalListRelationFilter
-  transferJournalsIn?: Prisma.TenantTransferJournalListRelationFilter
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointListRelationFilter
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageListRelationFilter
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptListRelationFilter
 }, "id" | "organizationId" | "userId">
 
 export type TenantOrderByWithAggregationInput = {
@@ -374,12 +341,8 @@ export type TenantCreateInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -390,28 +353,21 @@ export type TenantCreateInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateInput = {
@@ -422,12 +378,8 @@ export type TenantUncheckedCreateInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -438,28 +390,21 @@ export type TenantUncheckedCreateInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUpdateInput = {
@@ -470,12 +415,8 @@ export type TenantUpdateInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -486,28 +427,21 @@ export type TenantUpdateInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateInput = {
@@ -518,12 +452,8 @@ export type TenantUncheckedUpdateInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -534,28 +464,21 @@ export type TenantUncheckedUpdateInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateManyInput = {
@@ -660,36 +583,6 @@ export type EnumTenantLifecycleStateFieldUpdateOperationsInput = {
   set?: $Enums.TenantLifecycleState
 }
 
-export type TenantCreateNestedOneWithoutTransferJournalsOutInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutTransferJournalsOutInput, Prisma.TenantUncheckedCreateWithoutTransferJournalsOutInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTransferJournalsOutInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantCreateNestedOneWithoutTransferJournalsInInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutTransferJournalsInInput, Prisma.TenantUncheckedCreateWithoutTransferJournalsInInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTransferJournalsInInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutTransferJournalsOutNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutTransferJournalsOutInput, Prisma.TenantUncheckedCreateWithoutTransferJournalsOutInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTransferJournalsOutInput
-  upsert?: Prisma.TenantUpsertWithoutTransferJournalsOutInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTransferJournalsOutInput, Prisma.TenantUpdateWithoutTransferJournalsOutInput>, Prisma.TenantUncheckedUpdateWithoutTransferJournalsOutInput>
-}
-
-export type TenantUpdateOneWithoutTransferJournalsInNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutTransferJournalsInInput, Prisma.TenantUncheckedCreateWithoutTransferJournalsInInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTransferJournalsInInput
-  upsert?: Prisma.TenantUpsertWithoutTransferJournalsInInput
-  disconnect?: Prisma.TenantWhereInput | boolean
-  delete?: Prisma.TenantWhereInput | boolean
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTransferJournalsInInput, Prisma.TenantUpdateWithoutTransferJournalsInInput>, Prisma.TenantUncheckedUpdateWithoutTransferJournalsInInput>
-}
-
 export type TenantCreateNestedOneWithoutApiKeysInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutApiKeysInput, Prisma.TenantUncheckedCreateWithoutApiKeysInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutApiKeysInput
@@ -750,34 +643,6 @@ export type TenantUpdateOneRequiredWithoutContentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutContentsInput, Prisma.TenantUpdateWithoutContentsInput>, Prisma.TenantUncheckedUpdateWithoutContentsInput>
 }
 
-export type TenantCreateNestedOneWithoutProductsInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutProductsInput, Prisma.TenantUncheckedCreateWithoutProductsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutProductsInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutProductsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutProductsInput, Prisma.TenantUncheckedCreateWithoutProductsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutProductsInput
-  upsert?: Prisma.TenantUpsertWithoutProductsInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutProductsInput, Prisma.TenantUpdateWithoutProductsInput>, Prisma.TenantUncheckedUpdateWithoutProductsInput>
-}
-
-export type TenantCreateNestedOneWithoutOrdersInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutOrdersInput, Prisma.TenantUncheckedCreateWithoutOrdersInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutOrdersInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutOrdersNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutOrdersInput, Prisma.TenantUncheckedCreateWithoutOrdersInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutOrdersInput
-  upsert?: Prisma.TenantUpsertWithoutOrdersInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutOrdersInput, Prisma.TenantUpdateWithoutOrdersInput>, Prisma.TenantUncheckedUpdateWithoutOrdersInput>
-}
-
 export type TenantCreateNestedOneWithoutMarketDataConnectionsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutMarketDataConnectionsInput, Prisma.TenantUncheckedCreateWithoutMarketDataConnectionsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutMarketDataConnectionsInput
@@ -818,62 +683,6 @@ export type TenantUpdateOneRequiredWithoutTenantProviderKeysNestedInput = {
   upsert?: Prisma.TenantUpsertWithoutTenantProviderKeysInput
   connect?: Prisma.TenantWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTenantProviderKeysInput, Prisma.TenantUpdateWithoutTenantProviderKeysInput>, Prisma.TenantUncheckedUpdateWithoutTenantProviderKeysInput>
-}
-
-export type TenantCreateNestedOneWithoutAutomationsInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutAutomationsInput, Prisma.TenantUncheckedCreateWithoutAutomationsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAutomationsInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutAutomationsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutAutomationsInput, Prisma.TenantUncheckedCreateWithoutAutomationsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAutomationsInput
-  upsert?: Prisma.TenantUpsertWithoutAutomationsInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutAutomationsInput, Prisma.TenantUpdateWithoutAutomationsInput>, Prisma.TenantUncheckedUpdateWithoutAutomationsInput>
-}
-
-export type TenantCreateNestedOneWithoutAutomationRunsInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutAutomationRunsInput, Prisma.TenantUncheckedCreateWithoutAutomationRunsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAutomationRunsInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutAutomationRunsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutAutomationRunsInput, Prisma.TenantUncheckedCreateWithoutAutomationRunsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAutomationRunsInput
-  upsert?: Prisma.TenantUpsertWithoutAutomationRunsInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutAutomationRunsInput, Prisma.TenantUpdateWithoutAutomationRunsInput>, Prisma.TenantUncheckedUpdateWithoutAutomationRunsInput>
-}
-
-export type TenantCreateNestedOneWithoutWorkflowDefinitionsInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutWorkflowDefinitionsInput, Prisma.TenantUncheckedCreateWithoutWorkflowDefinitionsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutWorkflowDefinitionsInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutWorkflowDefinitionsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutWorkflowDefinitionsInput, Prisma.TenantUncheckedCreateWithoutWorkflowDefinitionsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutWorkflowDefinitionsInput
-  upsert?: Prisma.TenantUpsertWithoutWorkflowDefinitionsInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutWorkflowDefinitionsInput, Prisma.TenantUpdateWithoutWorkflowDefinitionsInput>, Prisma.TenantUncheckedUpdateWithoutWorkflowDefinitionsInput>
-}
-
-export type TenantCreateNestedOneWithoutWorkflowRunsInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutWorkflowRunsInput, Prisma.TenantUncheckedCreateWithoutWorkflowRunsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutWorkflowRunsInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutWorkflowRunsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutWorkflowRunsInput, Prisma.TenantUncheckedCreateWithoutWorkflowRunsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutWorkflowRunsInput
-  upsert?: Prisma.TenantUpsertWithoutWorkflowRunsInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutWorkflowRunsInput, Prisma.TenantUpdateWithoutWorkflowRunsInput>, Prisma.TenantUncheckedUpdateWithoutWorkflowRunsInput>
 }
 
 export type TenantCreateNestedOneWithoutRequestLogsInput = {
@@ -1090,20 +899,6 @@ export type TenantUpdateOneWithoutUserConsentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutUserConsentsInput, Prisma.TenantUpdateWithoutUserConsentsInput>, Prisma.TenantUncheckedUpdateWithoutUserConsentsInput>
 }
 
-export type TenantCreateNestedOneWithoutTasksInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutTasksInput, Prisma.TenantUncheckedCreateWithoutTasksInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTasksInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutTasksNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutTasksInput, Prisma.TenantUncheckedCreateWithoutTasksInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTasksInput
-  upsert?: Prisma.TenantUpsertWithoutTasksInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTasksInput, Prisma.TenantUpdateWithoutTasksInput>, Prisma.TenantUncheckedUpdateWithoutTasksInput>
-}
-
 export type TenantCreateNestedOneWithoutUploadsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutUploadsInput, Prisma.TenantUncheckedCreateWithoutUploadsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutUploadsInput
@@ -1162,68 +957,6 @@ export type TenantUpdateOneRequiredWithoutThreadsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutThreadsInput, Prisma.TenantUpdateWithoutThreadsInput>, Prisma.TenantUncheckedUpdateWithoutThreadsInput>
 }
 
-export type TenantCreateNestedOneWithoutUserSkillsInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutUserSkillsInput, Prisma.TenantUncheckedCreateWithoutUserSkillsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutUserSkillsInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneWithoutUserSkillsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutUserSkillsInput, Prisma.TenantUncheckedCreateWithoutUserSkillsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutUserSkillsInput
-  upsert?: Prisma.TenantUpsertWithoutUserSkillsInput
-  disconnect?: Prisma.TenantWhereInput | boolean
-  delete?: Prisma.TenantWhereInput | boolean
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutUserSkillsInput, Prisma.TenantUpdateWithoutUserSkillsInput>, Prisma.TenantUncheckedUpdateWithoutUserSkillsInput>
-}
-
-export type TenantCreateNestedOneWithoutConnectorsInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutConnectorsInput, Prisma.TenantUncheckedCreateWithoutConnectorsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutConnectorsInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneWithoutConnectorsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutConnectorsInput, Prisma.TenantUncheckedCreateWithoutConnectorsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutConnectorsInput
-  upsert?: Prisma.TenantUpsertWithoutConnectorsInput
-  disconnect?: Prisma.TenantWhereInput | boolean
-  delete?: Prisma.TenantWhereInput | boolean
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutConnectorsInput, Prisma.TenantUpdateWithoutConnectorsInput>, Prisma.TenantUncheckedUpdateWithoutConnectorsInput>
-}
-
-export type TenantCreateNestedOneWithoutCofounderProfileInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutCofounderProfileInput, Prisma.TenantUncheckedCreateWithoutCofounderProfileInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutCofounderProfileInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneRequiredWithoutCofounderProfileNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutCofounderProfileInput, Prisma.TenantUncheckedCreateWithoutCofounderProfileInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutCofounderProfileInput
-  upsert?: Prisma.TenantUpsertWithoutCofounderProfileInput
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutCofounderProfileInput, Prisma.TenantUpdateWithoutCofounderProfileInput>, Prisma.TenantUncheckedUpdateWithoutCofounderProfileInput>
-}
-
-export type TenantCreateNestedOneWithoutCodeRedemptionsInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutCodeRedemptionsInput, Prisma.TenantUncheckedCreateWithoutCodeRedemptionsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutCodeRedemptionsInput
-  connect?: Prisma.TenantWhereUniqueInput
-}
-
-export type TenantUpdateOneWithoutCodeRedemptionsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutCodeRedemptionsInput, Prisma.TenantUncheckedCreateWithoutCodeRedemptionsInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutCodeRedemptionsInput
-  upsert?: Prisma.TenantUpsertWithoutCodeRedemptionsInput
-  disconnect?: Prisma.TenantWhereInput | boolean
-  delete?: Prisma.TenantWhereInput | boolean
-  connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutCodeRedemptionsInput, Prisma.TenantUpdateWithoutCodeRedemptionsInput>, Prisma.TenantUncheckedUpdateWithoutCodeRedemptionsInput>
-}
-
 export type TenantCreateNestedOneWithoutFeedbackReportsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutFeedbackReportsInput, Prisma.TenantUncheckedCreateWithoutFeedbackReportsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutFeedbackReportsInput
@@ -1240,18 +973,46 @@ export type TenantUpdateOneWithoutFeedbackReportsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutFeedbackReportsInput, Prisma.TenantUpdateWithoutFeedbackReportsInput>, Prisma.TenantUncheckedUpdateWithoutFeedbackReportsInput>
 }
 
-export type TenantCreateNestedOneWithoutAtelierCanvasesInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutAtelierCanvasesInput, Prisma.TenantUncheckedCreateWithoutAtelierCanvasesInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAtelierCanvasesInput
+export type TenantCreateNestedOneWithoutOutboundWebhookEndpointsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookEndpointsInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookEndpointsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutOutboundWebhookEndpointsInput
   connect?: Prisma.TenantWhereUniqueInput
 }
 
-export type TenantUpdateOneRequiredWithoutAtelierCanvasesNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantCreateWithoutAtelierCanvasesInput, Prisma.TenantUncheckedCreateWithoutAtelierCanvasesInput>
-  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutAtelierCanvasesInput
-  upsert?: Prisma.TenantUpsertWithoutAtelierCanvasesInput
+export type TenantUpdateOneRequiredWithoutOutboundWebhookEndpointsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookEndpointsInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookEndpointsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutOutboundWebhookEndpointsInput
+  upsert?: Prisma.TenantUpsertWithoutOutboundWebhookEndpointsInput
   connect?: Prisma.TenantWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutAtelierCanvasesInput, Prisma.TenantUpdateWithoutAtelierCanvasesInput>, Prisma.TenantUncheckedUpdateWithoutAtelierCanvasesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutOutboundWebhookEndpointsInput, Prisma.TenantUpdateWithoutOutboundWebhookEndpointsInput>, Prisma.TenantUncheckedUpdateWithoutOutboundWebhookEndpointsInput>
+}
+
+export type TenantCreateNestedOneWithoutOutboundWebhookMessagesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookMessagesInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookMessagesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutOutboundWebhookMessagesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutOutboundWebhookMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookMessagesInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookMessagesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutOutboundWebhookMessagesInput
+  upsert?: Prisma.TenantUpsertWithoutOutboundWebhookMessagesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutOutboundWebhookMessagesInput, Prisma.TenantUpdateWithoutOutboundWebhookMessagesInput>, Prisma.TenantUncheckedUpdateWithoutOutboundWebhookMessagesInput>
+}
+
+export type TenantCreateNestedOneWithoutOutboundWebhookAttemptsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookAttemptsInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookAttemptsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutOutboundWebhookAttemptsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutOutboundWebhookAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookAttemptsInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookAttemptsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutOutboundWebhookAttemptsInput
+  upsert?: Prisma.TenantUpsertWithoutOutboundWebhookAttemptsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutOutboundWebhookAttemptsInput, Prisma.TenantUpdateWithoutOutboundWebhookAttemptsInput>, Prisma.TenantUncheckedUpdateWithoutOutboundWebhookAttemptsInput>
 }
 
 export type TenantCreateWithoutOrganizationInput = {
@@ -1261,12 +1022,8 @@ export type TenantCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -1277,28 +1034,21 @@ export type TenantCreateWithoutOrganizationInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutOrganizationInput = {
@@ -1308,12 +1058,8 @@ export type TenantUncheckedCreateWithoutOrganizationInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -1324,28 +1070,21 @@ export type TenantUncheckedCreateWithoutOrganizationInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutOrganizationInput = {
@@ -1371,12 +1110,8 @@ export type TenantUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -1387,28 +1122,21 @@ export type TenantUpdateWithoutOrganizationInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutOrganizationInput = {
@@ -1418,12 +1146,8 @@ export type TenantUncheckedUpdateWithoutOrganizationInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -1434,436 +1158,21 @@ export type TenantUncheckedUpdateWithoutOrganizationInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutTransferJournalsOutInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutTransferJournalsOutInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutTransferJournalsOutInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutTransferJournalsOutInput, Prisma.TenantUncheckedCreateWithoutTransferJournalsOutInput>
-}
-
-export type TenantCreateWithoutTransferJournalsInInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-}
-
-export type TenantUncheckedCreateWithoutTransferJournalsInInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-}
-
-export type TenantCreateOrConnectWithoutTransferJournalsInInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutTransferJournalsInInput, Prisma.TenantUncheckedCreateWithoutTransferJournalsInInput>
-}
-
-export type TenantUpsertWithoutTransferJournalsOutInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutTransferJournalsOutInput, Prisma.TenantUncheckedUpdateWithoutTransferJournalsOutInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutTransferJournalsOutInput, Prisma.TenantUncheckedCreateWithoutTransferJournalsOutInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutTransferJournalsOutInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutTransferJournalsOutInput, Prisma.TenantUncheckedUpdateWithoutTransferJournalsOutInput>
-}
-
-export type TenantUpdateWithoutTransferJournalsOutInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutTransferJournalsOutInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUpsertWithoutTransferJournalsInInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutTransferJournalsInInput, Prisma.TenantUncheckedUpdateWithoutTransferJournalsInInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutTransferJournalsInInput, Prisma.TenantUncheckedCreateWithoutTransferJournalsInInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutTransferJournalsInInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutTransferJournalsInInput, Prisma.TenantUncheckedUpdateWithoutTransferJournalsInInput>
-}
-
-export type TenantUpdateWithoutTransferJournalsInInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutTransferJournalsInInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutApiKeysInput = {
@@ -1873,12 +1182,8 @@ export type TenantCreateWithoutApiKeysInput = {
   createdAt?: Date | string
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -1889,28 +1194,21 @@ export type TenantCreateWithoutApiKeysInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutApiKeysInput = {
@@ -1920,12 +1218,8 @@ export type TenantUncheckedCreateWithoutApiKeysInput = {
   organizationId?: string | null
   userId?: string | null
   createdAt?: Date | string
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -1936,28 +1230,21 @@ export type TenantUncheckedCreateWithoutApiKeysInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutApiKeysInput = {
@@ -1983,12 +1270,8 @@ export type TenantUpdateWithoutApiKeysInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -1999,28 +1282,21 @@ export type TenantUpdateWithoutApiKeysInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutApiKeysInput = {
@@ -2030,12 +1306,8 @@ export type TenantUncheckedUpdateWithoutApiKeysInput = {
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -2046,28 +1318,21 @@ export type TenantUncheckedUpdateWithoutApiKeysInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutUserInput = {
@@ -2077,12 +1342,8 @@ export type TenantCreateWithoutUserInput = {
   createdAt?: Date | string
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -2093,28 +1354,21 @@ export type TenantCreateWithoutUserInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutUserInput = {
@@ -2124,12 +1378,8 @@ export type TenantUncheckedCreateWithoutUserInput = {
   organizationId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -2140,28 +1390,21 @@ export type TenantUncheckedCreateWithoutUserInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutUserInput = {
@@ -2187,12 +1430,8 @@ export type TenantUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -2203,28 +1442,21 @@ export type TenantUpdateWithoutUserInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutUserInput = {
@@ -2234,12 +1466,8 @@ export type TenantUncheckedUpdateWithoutUserInput = {
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -2250,28 +1478,21 @@ export type TenantUncheckedUpdateWithoutUserInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutContentsInput = {
@@ -2282,12 +1503,8 @@ export type TenantCreateWithoutContentsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
@@ -2297,28 +1514,21 @@ export type TenantCreateWithoutContentsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutContentsInput = {
@@ -2329,12 +1539,8 @@ export type TenantUncheckedCreateWithoutContentsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
@@ -2344,28 +1550,21 @@ export type TenantUncheckedCreateWithoutContentsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutContentsInput = {
@@ -2392,12 +1591,8 @@ export type TenantUpdateWithoutContentsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
@@ -2407,28 +1602,21 @@ export type TenantUpdateWithoutContentsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutContentsInput = {
@@ -2439,12 +1627,8 @@ export type TenantUncheckedUpdateWithoutContentsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
@@ -2454,436 +1638,21 @@ export type TenantUncheckedUpdateWithoutContentsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutProductsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutProductsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutProductsInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutProductsInput, Prisma.TenantUncheckedCreateWithoutProductsInput>
-}
-
-export type TenantUpsertWithoutProductsInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutProductsInput, Prisma.TenantUncheckedUpdateWithoutProductsInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutProductsInput, Prisma.TenantUncheckedCreateWithoutProductsInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutProductsInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutProductsInput, Prisma.TenantUncheckedUpdateWithoutProductsInput>
-}
-
-export type TenantUpdateWithoutProductsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutProductsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutOrdersInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutOrdersInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutOrdersInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutOrdersInput, Prisma.TenantUncheckedCreateWithoutOrdersInput>
-}
-
-export type TenantUpsertWithoutOrdersInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutOrdersInput, Prisma.TenantUncheckedUpdateWithoutOrdersInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutOrdersInput, Prisma.TenantUncheckedCreateWithoutOrdersInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutOrdersInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutOrdersInput, Prisma.TenantUncheckedUpdateWithoutOrdersInput>
-}
-
-export type TenantUpdateWithoutOrdersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutOrdersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutMarketDataConnectionsInput = {
@@ -2894,12 +1663,8 @@ export type TenantCreateWithoutMarketDataConnectionsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -2909,28 +1674,21 @@ export type TenantCreateWithoutMarketDataConnectionsInput = {
   feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutMarketDataConnectionsInput = {
@@ -2941,12 +1699,8 @@ export type TenantUncheckedCreateWithoutMarketDataConnectionsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -2956,28 +1710,21 @@ export type TenantUncheckedCreateWithoutMarketDataConnectionsInput = {
   feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutMarketDataConnectionsInput = {
@@ -3004,12 +1751,8 @@ export type TenantUpdateWithoutMarketDataConnectionsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -3019,28 +1762,21 @@ export type TenantUpdateWithoutMarketDataConnectionsInput = {
   feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutMarketDataConnectionsInput = {
@@ -3051,12 +1787,8 @@ export type TenantUncheckedUpdateWithoutMarketDataConnectionsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -3066,28 +1798,21 @@ export type TenantUncheckedUpdateWithoutMarketDataConnectionsInput = {
   feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutIntegrationsInput = {
@@ -3098,12 +1823,8 @@ export type TenantCreateWithoutIntegrationsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -3113,28 +1834,21 @@ export type TenantCreateWithoutIntegrationsInput = {
   feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutIntegrationsInput = {
@@ -3145,12 +1859,8 @@ export type TenantUncheckedCreateWithoutIntegrationsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -3160,28 +1870,21 @@ export type TenantUncheckedCreateWithoutIntegrationsInput = {
   feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutIntegrationsInput = {
@@ -3208,12 +1911,8 @@ export type TenantUpdateWithoutIntegrationsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -3223,28 +1922,21 @@ export type TenantUpdateWithoutIntegrationsInput = {
   feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutIntegrationsInput = {
@@ -3255,12 +1947,8 @@ export type TenantUncheckedUpdateWithoutIntegrationsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -3270,28 +1958,21 @@ export type TenantUncheckedUpdateWithoutIntegrationsInput = {
   feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutTenantProviderKeysInput = {
@@ -3302,12 +1983,8 @@ export type TenantCreateWithoutTenantProviderKeysInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -3317,28 +1994,21 @@ export type TenantCreateWithoutTenantProviderKeysInput = {
   feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutTenantProviderKeysInput = {
@@ -3349,12 +2019,8 @@ export type TenantUncheckedCreateWithoutTenantProviderKeysInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -3364,28 +2030,21 @@ export type TenantUncheckedCreateWithoutTenantProviderKeysInput = {
   feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutTenantProviderKeysInput = {
@@ -3412,12 +2071,8 @@ export type TenantUpdateWithoutTenantProviderKeysInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -3427,28 +2082,21 @@ export type TenantUpdateWithoutTenantProviderKeysInput = {
   feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutTenantProviderKeysInput = {
@@ -3459,12 +2107,8 @@ export type TenantUncheckedUpdateWithoutTenantProviderKeysInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -3474,844 +2118,21 @@ export type TenantUncheckedUpdateWithoutTenantProviderKeysInput = {
   feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutAutomationsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutAutomationsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutAutomationsInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutAutomationsInput, Prisma.TenantUncheckedCreateWithoutAutomationsInput>
-}
-
-export type TenantUpsertWithoutAutomationsInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutAutomationsInput, Prisma.TenantUncheckedUpdateWithoutAutomationsInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutAutomationsInput, Prisma.TenantUncheckedCreateWithoutAutomationsInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutAutomationsInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutAutomationsInput, Prisma.TenantUncheckedUpdateWithoutAutomationsInput>
-}
-
-export type TenantUpdateWithoutAutomationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutAutomationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutAutomationRunsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutAutomationRunsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutAutomationRunsInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutAutomationRunsInput, Prisma.TenantUncheckedCreateWithoutAutomationRunsInput>
-}
-
-export type TenantUpsertWithoutAutomationRunsInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutAutomationRunsInput, Prisma.TenantUncheckedUpdateWithoutAutomationRunsInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutAutomationRunsInput, Prisma.TenantUncheckedCreateWithoutAutomationRunsInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutAutomationRunsInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutAutomationRunsInput, Prisma.TenantUncheckedUpdateWithoutAutomationRunsInput>
-}
-
-export type TenantUpdateWithoutAutomationRunsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutAutomationRunsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutWorkflowDefinitionsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutWorkflowDefinitionsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutWorkflowDefinitionsInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutWorkflowDefinitionsInput, Prisma.TenantUncheckedCreateWithoutWorkflowDefinitionsInput>
-}
-
-export type TenantUpsertWithoutWorkflowDefinitionsInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutWorkflowDefinitionsInput, Prisma.TenantUncheckedUpdateWithoutWorkflowDefinitionsInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutWorkflowDefinitionsInput, Prisma.TenantUncheckedCreateWithoutWorkflowDefinitionsInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutWorkflowDefinitionsInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutWorkflowDefinitionsInput, Prisma.TenantUncheckedUpdateWithoutWorkflowDefinitionsInput>
-}
-
-export type TenantUpdateWithoutWorkflowDefinitionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutWorkflowDefinitionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutWorkflowRunsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutWorkflowRunsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutWorkflowRunsInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutWorkflowRunsInput, Prisma.TenantUncheckedCreateWithoutWorkflowRunsInput>
-}
-
-export type TenantUpsertWithoutWorkflowRunsInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutWorkflowRunsInput, Prisma.TenantUncheckedUpdateWithoutWorkflowRunsInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutWorkflowRunsInput, Prisma.TenantUncheckedCreateWithoutWorkflowRunsInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutWorkflowRunsInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutWorkflowRunsInput, Prisma.TenantUncheckedUpdateWithoutWorkflowRunsInput>
-}
-
-export type TenantUpdateWithoutWorkflowRunsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutWorkflowRunsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutRequestLogsInput = {
@@ -4322,12 +2143,8 @@ export type TenantCreateWithoutRequestLogsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -4338,27 +2155,20 @@ export type TenantCreateWithoutRequestLogsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutRequestLogsInput = {
@@ -4369,12 +2179,8 @@ export type TenantUncheckedCreateWithoutRequestLogsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -4385,27 +2191,20 @@ export type TenantUncheckedCreateWithoutRequestLogsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutRequestLogsInput = {
@@ -4432,12 +2231,8 @@ export type TenantUpdateWithoutRequestLogsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -4448,27 +2243,20 @@ export type TenantUpdateWithoutRequestLogsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutRequestLogsInput = {
@@ -4479,12 +2267,8 @@ export type TenantUncheckedUpdateWithoutRequestLogsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -4495,27 +2279,20 @@ export type TenantUncheckedUpdateWithoutRequestLogsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutCustomerPlanVersionsInput = {
@@ -4526,12 +2303,8 @@ export type TenantCreateWithoutCustomerPlanVersionsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -4541,28 +2314,21 @@ export type TenantCreateWithoutCustomerPlanVersionsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutCustomerPlanVersionsInput = {
@@ -4573,12 +2339,8 @@ export type TenantUncheckedCreateWithoutCustomerPlanVersionsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -4588,28 +2350,21 @@ export type TenantUncheckedCreateWithoutCustomerPlanVersionsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutCustomerPlanVersionsInput = {
@@ -4636,12 +2391,8 @@ export type TenantUpdateWithoutCustomerPlanVersionsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -4651,28 +2402,21 @@ export type TenantUpdateWithoutCustomerPlanVersionsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutCustomerPlanVersionsInput = {
@@ -4683,12 +2427,8 @@ export type TenantUncheckedUpdateWithoutCustomerPlanVersionsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -4698,28 +2438,21 @@ export type TenantUncheckedUpdateWithoutCustomerPlanVersionsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutCustomerFeatureOverridesInput = {
@@ -4730,12 +2463,8 @@ export type TenantCreateWithoutCustomerFeatureOverridesInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -4745,28 +2474,21 @@ export type TenantCreateWithoutCustomerFeatureOverridesInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutCustomerFeatureOverridesInput = {
@@ -4777,12 +2499,8 @@ export type TenantUncheckedCreateWithoutCustomerFeatureOverridesInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -4792,28 +2510,21 @@ export type TenantUncheckedCreateWithoutCustomerFeatureOverridesInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutCustomerFeatureOverridesInput = {
@@ -4840,12 +2551,8 @@ export type TenantUpdateWithoutCustomerFeatureOverridesInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -4855,28 +2562,21 @@ export type TenantUpdateWithoutCustomerFeatureOverridesInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutCustomerFeatureOverridesInput = {
@@ -4887,12 +2587,8 @@ export type TenantUncheckedUpdateWithoutCustomerFeatureOverridesInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -4902,28 +2598,21 @@ export type TenantUncheckedUpdateWithoutCustomerFeatureOverridesInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutCustomerUsageLimitsInput = {
@@ -4934,12 +2623,8 @@ export type TenantCreateWithoutCustomerUsageLimitsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -4949,28 +2634,21 @@ export type TenantCreateWithoutCustomerUsageLimitsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutCustomerUsageLimitsInput = {
@@ -4981,12 +2659,8 @@ export type TenantUncheckedCreateWithoutCustomerUsageLimitsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -4996,28 +2670,21 @@ export type TenantUncheckedCreateWithoutCustomerUsageLimitsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutCustomerUsageLimitsInput = {
@@ -5044,12 +2711,8 @@ export type TenantUpdateWithoutCustomerUsageLimitsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -5059,28 +2722,21 @@ export type TenantUpdateWithoutCustomerUsageLimitsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutCustomerUsageLimitsInput = {
@@ -5091,12 +2747,8 @@ export type TenantUncheckedUpdateWithoutCustomerUsageLimitsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -5106,28 +2758,21 @@ export type TenantUncheckedUpdateWithoutCustomerUsageLimitsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutSubscriptionsInput = {
@@ -5138,12 +2783,8 @@ export type TenantCreateWithoutSubscriptionsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -5154,27 +2795,20 @@ export type TenantCreateWithoutSubscriptionsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutSubscriptionsInput = {
@@ -5185,12 +2819,8 @@ export type TenantUncheckedCreateWithoutSubscriptionsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -5201,27 +2831,20 @@ export type TenantUncheckedCreateWithoutSubscriptionsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutSubscriptionsInput = {
@@ -5248,12 +2871,8 @@ export type TenantUpdateWithoutSubscriptionsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -5264,27 +2883,20 @@ export type TenantUpdateWithoutSubscriptionsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
@@ -5295,12 +2907,8 @@ export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -5311,27 +2919,20 @@ export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutInvoicesInput = {
@@ -5342,12 +2943,8 @@ export type TenantCreateWithoutInvoicesInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -5358,27 +2955,20 @@ export type TenantCreateWithoutInvoicesInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutInvoicesInput = {
@@ -5389,12 +2979,8 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -5405,27 +2991,20 @@ export type TenantUncheckedCreateWithoutInvoicesInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutInvoicesInput = {
@@ -5452,12 +3031,8 @@ export type TenantUpdateWithoutInvoicesInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -5468,27 +3043,20 @@ export type TenantUpdateWithoutInvoicesInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutInvoicesInput = {
@@ -5499,12 +3067,8 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -5515,27 +3079,20 @@ export type TenantUncheckedUpdateWithoutInvoicesInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPaymentsInput = {
@@ -5546,12 +3103,8 @@ export type TenantCreateWithoutPaymentsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -5562,27 +3115,20 @@ export type TenantCreateWithoutPaymentsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPaymentsInput = {
@@ -5593,12 +3139,8 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -5609,27 +3151,20 @@ export type TenantUncheckedCreateWithoutPaymentsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPaymentsInput = {
@@ -5656,12 +3191,8 @@ export type TenantUpdateWithoutPaymentsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -5672,27 +3203,20 @@ export type TenantUpdateWithoutPaymentsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPaymentsInput = {
@@ -5703,12 +3227,8 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -5719,27 +3239,20 @@ export type TenantUncheckedUpdateWithoutPaymentsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPaymentMethodsInput = {
@@ -5750,12 +3263,8 @@ export type TenantCreateWithoutPaymentMethodsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -5766,27 +3275,20 @@ export type TenantCreateWithoutPaymentMethodsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPaymentMethodsInput = {
@@ -5797,12 +3299,8 @@ export type TenantUncheckedCreateWithoutPaymentMethodsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -5813,27 +3311,20 @@ export type TenantUncheckedCreateWithoutPaymentMethodsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPaymentMethodsInput = {
@@ -5860,12 +3351,8 @@ export type TenantUpdateWithoutPaymentMethodsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -5876,27 +3363,20 @@ export type TenantUpdateWithoutPaymentMethodsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPaymentMethodsInput = {
@@ -5907,12 +3387,8 @@ export type TenantUncheckedUpdateWithoutPaymentMethodsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -5923,27 +3399,20 @@ export type TenantUncheckedUpdateWithoutPaymentMethodsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutUsageLedgerEntriesInput = {
@@ -5954,12 +3423,8 @@ export type TenantCreateWithoutUsageLedgerEntriesInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -5970,27 +3435,20 @@ export type TenantCreateWithoutUsageLedgerEntriesInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutUsageLedgerEntriesInput = {
@@ -6001,12 +3459,8 @@ export type TenantUncheckedCreateWithoutUsageLedgerEntriesInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -6017,27 +3471,20 @@ export type TenantUncheckedCreateWithoutUsageLedgerEntriesInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutUsageLedgerEntriesInput = {
@@ -6064,12 +3511,8 @@ export type TenantUpdateWithoutUsageLedgerEntriesInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -6080,27 +3523,20 @@ export type TenantUpdateWithoutUsageLedgerEntriesInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutUsageLedgerEntriesInput = {
@@ -6111,12 +3547,8 @@ export type TenantUncheckedUpdateWithoutUsageLedgerEntriesInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -6127,27 +3559,20 @@ export type TenantUncheckedUpdateWithoutUsageLedgerEntriesInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutCreditBalancesInput = {
@@ -6158,12 +3583,8 @@ export type TenantCreateWithoutCreditBalancesInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
@@ -6173,28 +3594,21 @@ export type TenantCreateWithoutCreditBalancesInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutCreditBalancesInput = {
@@ -6205,12 +3619,8 @@ export type TenantUncheckedCreateWithoutCreditBalancesInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
@@ -6220,28 +3630,21 @@ export type TenantUncheckedCreateWithoutCreditBalancesInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutCreditBalancesInput = {
@@ -6268,12 +3671,8 @@ export type TenantUpdateWithoutCreditBalancesInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
@@ -6283,28 +3682,21 @@ export type TenantUpdateWithoutCreditBalancesInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutCreditBalancesInput = {
@@ -6315,12 +3707,8 @@ export type TenantUncheckedUpdateWithoutCreditBalancesInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
@@ -6330,28 +3718,21 @@ export type TenantUncheckedUpdateWithoutCreditBalancesInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutMembershipsInput = {
@@ -6362,12 +3743,8 @@ export type TenantCreateWithoutMembershipsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
@@ -6377,28 +3754,21 @@ export type TenantCreateWithoutMembershipsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutMembershipsInput = {
@@ -6409,12 +3779,8 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
@@ -6424,28 +3790,21 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutMembershipsInput = {
@@ -6472,12 +3831,8 @@ export type TenantUpdateWithoutMembershipsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
@@ -6487,28 +3842,21 @@ export type TenantUpdateWithoutMembershipsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutMembershipsInput = {
@@ -6519,12 +3867,8 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
@@ -6534,28 +3878,21 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutRouterReservationsInput = {
@@ -6566,12 +3903,8 @@ export type TenantCreateWithoutRouterReservationsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -6582,27 +3915,20 @@ export type TenantCreateWithoutRouterReservationsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutRouterReservationsInput = {
@@ -6613,12 +3939,8 @@ export type TenantUncheckedCreateWithoutRouterReservationsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -6629,27 +3951,20 @@ export type TenantUncheckedCreateWithoutRouterReservationsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutRouterReservationsInput = {
@@ -6676,12 +3991,8 @@ export type TenantUpdateWithoutRouterReservationsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -6692,27 +4003,20 @@ export type TenantUpdateWithoutRouterReservationsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutRouterReservationsInput = {
@@ -6723,12 +4027,8 @@ export type TenantUncheckedUpdateWithoutRouterReservationsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -6739,27 +4039,20 @@ export type TenantUncheckedUpdateWithoutRouterReservationsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutStripeCustomersInput = {
@@ -6770,12 +4063,8 @@ export type TenantCreateWithoutStripeCustomersInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -6786,27 +4075,20 @@ export type TenantCreateWithoutStripeCustomersInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutStripeCustomersInput = {
@@ -6817,12 +4099,8 @@ export type TenantUncheckedCreateWithoutStripeCustomersInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -6833,27 +4111,20 @@ export type TenantUncheckedCreateWithoutStripeCustomersInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutStripeCustomersInput = {
@@ -6880,12 +4151,8 @@ export type TenantUpdateWithoutStripeCustomersInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -6896,27 +4163,20 @@ export type TenantUpdateWithoutStripeCustomersInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutStripeCustomersInput = {
@@ -6927,12 +4187,8 @@ export type TenantUncheckedUpdateWithoutStripeCustomersInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -6943,27 +4199,20 @@ export type TenantUncheckedUpdateWithoutStripeCustomersInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutAuditLogsInput = {
@@ -6974,11 +4223,7 @@ export type TenantCreateWithoutAuditLogsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -6989,28 +4234,21 @@ export type TenantCreateWithoutAuditLogsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutAuditLogsInput = {
@@ -7021,11 +4259,7 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -7036,28 +4270,21 @@ export type TenantUncheckedCreateWithoutAuditLogsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutAuditLogsInput = {
@@ -7084,11 +4311,7 @@ export type TenantUpdateWithoutAuditLogsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -7099,28 +4322,21 @@ export type TenantUpdateWithoutAuditLogsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutAuditLogsInput = {
@@ -7131,11 +4347,7 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -7146,28 +4358,21 @@ export type TenantUncheckedUpdateWithoutAuditLogsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutUserConsentsInput = {
@@ -7178,12 +4383,8 @@ export type TenantCreateWithoutUserConsentsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -7194,27 +4395,20 @@ export type TenantCreateWithoutUserConsentsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutUserConsentsInput = {
@@ -7225,12 +4419,8 @@ export type TenantUncheckedCreateWithoutUserConsentsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -7241,27 +4431,20 @@ export type TenantUncheckedCreateWithoutUserConsentsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutUserConsentsInput = {
@@ -7288,12 +4471,8 @@ export type TenantUpdateWithoutUserConsentsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -7304,27 +4483,20 @@ export type TenantUpdateWithoutUserConsentsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutUserConsentsInput = {
@@ -7335,12 +4507,8 @@ export type TenantUncheckedUpdateWithoutUserConsentsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -7351,220 +4519,10 @@ export type TenantUncheckedUpdateWithoutUserConsentsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutTasksInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutTasksInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutTasksInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutTasksInput, Prisma.TenantUncheckedCreateWithoutTasksInput>
-}
-
-export type TenantUpsertWithoutTasksInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutTasksInput, Prisma.TenantUncheckedUpdateWithoutTasksInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutTasksInput, Prisma.TenantUncheckedCreateWithoutTasksInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutTasksInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutTasksInput, Prisma.TenantUncheckedUpdateWithoutTasksInput>
-}
-
-export type TenantUpdateWithoutTasksInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutTasksInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
@@ -7572,10 +4530,9 @@ export type TenantUncheckedUpdateWithoutTasksInput = {
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutUploadsInput = {
@@ -7586,12 +4543,8 @@ export type TenantCreateWithoutUploadsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -7602,27 +4555,20 @@ export type TenantCreateWithoutUploadsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutUploadsInput = {
@@ -7633,12 +4579,8 @@ export type TenantUncheckedCreateWithoutUploadsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -7649,27 +4591,20 @@ export type TenantUncheckedCreateWithoutUploadsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutUploadsInput = {
@@ -7696,12 +4631,8 @@ export type TenantUpdateWithoutUploadsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -7712,27 +4643,20 @@ export type TenantUpdateWithoutUploadsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutUploadsInput = {
@@ -7743,12 +4667,8 @@ export type TenantUncheckedUpdateWithoutUploadsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -7759,27 +4679,20 @@ export type TenantUncheckedUpdateWithoutUploadsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutOauthClientsInput = {
@@ -7790,12 +4703,8 @@ export type TenantCreateWithoutOauthClientsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -7806,27 +4715,20 @@ export type TenantCreateWithoutOauthClientsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutOauthClientsInput = {
@@ -7837,12 +4739,8 @@ export type TenantUncheckedCreateWithoutOauthClientsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -7853,27 +4751,20 @@ export type TenantUncheckedCreateWithoutOauthClientsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutOauthClientsInput = {
@@ -7900,12 +4791,8 @@ export type TenantUpdateWithoutOauthClientsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -7916,27 +4803,20 @@ export type TenantUpdateWithoutOauthClientsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutOauthClientsInput = {
@@ -7947,12 +4827,8 @@ export type TenantUncheckedUpdateWithoutOauthClientsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -7963,27 +4839,20 @@ export type TenantUncheckedUpdateWithoutOauthClientsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutChatSessionsInput = {
@@ -7994,11 +4863,7 @@ export type TenantCreateWithoutChatSessionsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -8009,28 +4874,21 @@ export type TenantCreateWithoutChatSessionsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutChatSessionsInput = {
@@ -8041,11 +4899,7 @@ export type TenantUncheckedCreateWithoutChatSessionsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -8056,28 +4910,21 @@ export type TenantUncheckedCreateWithoutChatSessionsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutChatSessionsInput = {
@@ -8104,11 +4951,7 @@ export type TenantUpdateWithoutChatSessionsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -8119,28 +4962,21 @@ export type TenantUpdateWithoutChatSessionsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutChatSessionsInput = {
@@ -8151,11 +4987,7 @@ export type TenantUncheckedUpdateWithoutChatSessionsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -8166,28 +4998,21 @@ export type TenantUncheckedUpdateWithoutChatSessionsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutThreadsInput = {
@@ -8198,12 +5023,8 @@ export type TenantCreateWithoutThreadsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -8214,27 +5035,20 @@ export type TenantCreateWithoutThreadsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutThreadsInput = {
@@ -8245,12 +5059,8 @@ export type TenantUncheckedCreateWithoutThreadsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -8261,27 +5071,20 @@ export type TenantUncheckedCreateWithoutThreadsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutThreadsInput = {
@@ -8308,12 +5111,8 @@ export type TenantUpdateWithoutThreadsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -8324,27 +5123,20 @@ export type TenantUpdateWithoutThreadsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutThreadsInput = {
@@ -8355,12 +5147,8 @@ export type TenantUncheckedUpdateWithoutThreadsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -8371,843 +5159,20 @@ export type TenantUncheckedUpdateWithoutThreadsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutUserSkillsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutUserSkillsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutUserSkillsInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutUserSkillsInput, Prisma.TenantUncheckedCreateWithoutUserSkillsInput>
-}
-
-export type TenantUpsertWithoutUserSkillsInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutUserSkillsInput, Prisma.TenantUncheckedUpdateWithoutUserSkillsInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutUserSkillsInput, Prisma.TenantUncheckedCreateWithoutUserSkillsInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutUserSkillsInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutUserSkillsInput, Prisma.TenantUncheckedUpdateWithoutUserSkillsInput>
-}
-
-export type TenantUpdateWithoutUserSkillsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutUserSkillsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutConnectorsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutConnectorsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutConnectorsInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutConnectorsInput, Prisma.TenantUncheckedCreateWithoutConnectorsInput>
-}
-
-export type TenantUpsertWithoutConnectorsInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutConnectorsInput, Prisma.TenantUncheckedUpdateWithoutConnectorsInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutConnectorsInput, Prisma.TenantUncheckedCreateWithoutConnectorsInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutConnectorsInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutConnectorsInput, Prisma.TenantUncheckedUpdateWithoutConnectorsInput>
-}
-
-export type TenantUpdateWithoutConnectorsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutConnectorsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutCofounderProfileInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutCofounderProfileInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutCofounderProfileInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutCofounderProfileInput, Prisma.TenantUncheckedCreateWithoutCofounderProfileInput>
-}
-
-export type TenantUpsertWithoutCofounderProfileInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutCofounderProfileInput, Prisma.TenantUncheckedUpdateWithoutCofounderProfileInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutCofounderProfileInput, Prisma.TenantUncheckedCreateWithoutCofounderProfileInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutCofounderProfileInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutCofounderProfileInput, Prisma.TenantUncheckedUpdateWithoutCofounderProfileInput>
-}
-
-export type TenantUpdateWithoutCofounderProfileInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutCofounderProfileInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantCreateWithoutCodeRedemptionsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  createdAt?: Date | string
-  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
-  user?: Prisma.UserCreateNestedOneWithoutTenantInput
-  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantUncheckedCreateWithoutCodeRedemptionsInput = {
-  id?: string
-  kind: $Enums.TenantKind
-  lifecycleState?: $Enums.TenantLifecycleState
-  organizationId?: string | null
-  userId?: string | null
-  createdAt?: Date | string
-  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
-  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
-  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
-  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
-  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
-  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
-  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
-  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
-  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
-  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
-  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
-}
-
-export type TenantCreateOrConnectWithoutCodeRedemptionsInput = {
-  where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutCodeRedemptionsInput, Prisma.TenantUncheckedCreateWithoutCodeRedemptionsInput>
-}
-
-export type TenantUpsertWithoutCodeRedemptionsInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutCodeRedemptionsInput, Prisma.TenantUncheckedUpdateWithoutCodeRedemptionsInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutCodeRedemptionsInput, Prisma.TenantUncheckedCreateWithoutCodeRedemptionsInput>
-  where?: Prisma.TenantWhereInput
-}
-
-export type TenantUpdateToOneWithWhereWithoutCodeRedemptionsInput = {
-  where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutCodeRedemptionsInput, Prisma.TenantUncheckedUpdateWithoutCodeRedemptionsInput>
-}
-
-export type TenantUpdateWithoutCodeRedemptionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
-  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
-  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
-}
-
-export type TenantUncheckedUpdateWithoutCodeRedemptionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
-  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
-  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
-  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
-  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
-  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
-  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
-  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
-  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
-  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
-  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
-  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
-  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
-  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
-  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
-  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
-  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
-  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
-  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
-  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
-  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
-  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutFeedbackReportsInput = {
@@ -9218,12 +5183,8 @@ export type TenantCreateWithoutFeedbackReportsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
   user?: Prisma.UserCreateNestedOneWithoutTenantInput
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -9233,28 +5194,21 @@ export type TenantCreateWithoutFeedbackReportsInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutFeedbackReportsInput = {
@@ -9265,12 +5219,8 @@ export type TenantUncheckedCreateWithoutFeedbackReportsInput = {
   userId?: string | null
   createdAt?: Date | string
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -9280,28 +5230,21 @@ export type TenantUncheckedCreateWithoutFeedbackReportsInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutFeedbackReportsInput = {
@@ -9328,12 +5271,8 @@ export type TenantUpdateWithoutFeedbackReportsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
   user?: Prisma.UserUpdateOneWithoutTenantNestedInput
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -9343,28 +5282,21 @@ export type TenantUpdateWithoutFeedbackReportsInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutFeedbackReportsInput = {
@@ -9375,12 +5307,8 @@ export type TenantUncheckedUpdateWithoutFeedbackReportsInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
-  atelierCanvases?: Prisma.AtelierCanvasUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -9390,31 +5318,24 @@ export type TenantUncheckedUpdateWithoutFeedbackReportsInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
 }
 
-export type TenantCreateWithoutAtelierCanvasesInput = {
+export type TenantCreateWithoutOutboundWebhookEndpointsInput = {
   id?: string
   kind: $Enums.TenantKind
   lifecycleState?: $Enums.TenantLifecycleState
@@ -9424,9 +5345,6 @@ export type TenantCreateWithoutAtelierCanvasesInput = {
   apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
@@ -9437,31 +5355,23 @@ export type TenantCreateWithoutAtelierCanvasesInput = {
   integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalCreateNestedManyWithoutToTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
 }
 
-export type TenantUncheckedCreateWithoutAtelierCanvasesInput = {
+export type TenantUncheckedCreateWithoutOutboundWebhookEndpointsInput = {
   id?: string
   kind: $Enums.TenantKind
   lifecycleState?: $Enums.TenantLifecycleState
@@ -9471,9 +5381,6 @@ export type TenantUncheckedCreateWithoutAtelierCanvasesInput = {
   apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
   chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedCreateNestedManyWithoutTenantInput
-  connectors?: Prisma.ConnectorUncheckedCreateNestedManyWithoutTenantInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedCreateNestedOneWithoutTenantInput
   contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
   creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
@@ -9484,47 +5391,39 @@ export type TenantUncheckedCreateWithoutAtelierCanvasesInput = {
   integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
-  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutTenantInput
-  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutTenantInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedCreateNestedManyWithoutTenantInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedCreateNestedManyWithoutTenantInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
   oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutTenantInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
   paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
-  products?: Prisma.ProductUncheckedCreateNestedManyWithoutTenantInput
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
   routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
-  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutTenantInput
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
   uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
   userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
-  userSkills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutTenantInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutFromTenantInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedCreateNestedManyWithoutToTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
 }
 
-export type TenantCreateOrConnectWithoutAtelierCanvasesInput = {
+export type TenantCreateOrConnectWithoutOutboundWebhookEndpointsInput = {
   where: Prisma.TenantWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantCreateWithoutAtelierCanvasesInput, Prisma.TenantUncheckedCreateWithoutAtelierCanvasesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookEndpointsInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookEndpointsInput>
 }
 
-export type TenantUpsertWithoutAtelierCanvasesInput = {
-  update: Prisma.XOR<Prisma.TenantUpdateWithoutAtelierCanvasesInput, Prisma.TenantUncheckedUpdateWithoutAtelierCanvasesInput>
-  create: Prisma.XOR<Prisma.TenantCreateWithoutAtelierCanvasesInput, Prisma.TenantUncheckedCreateWithoutAtelierCanvasesInput>
+export type TenantUpsertWithoutOutboundWebhookEndpointsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutOutboundWebhookEndpointsInput, Prisma.TenantUncheckedUpdateWithoutOutboundWebhookEndpointsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookEndpointsInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookEndpointsInput>
   where?: Prisma.TenantWhereInput
 }
 
-export type TenantUpdateToOneWithWhereWithoutAtelierCanvasesInput = {
+export type TenantUpdateToOneWithWhereWithoutOutboundWebhookEndpointsInput = {
   where?: Prisma.TenantWhereInput
-  data: Prisma.XOR<Prisma.TenantUpdateWithoutAtelierCanvasesInput, Prisma.TenantUncheckedUpdateWithoutAtelierCanvasesInput>
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutOutboundWebhookEndpointsInput, Prisma.TenantUncheckedUpdateWithoutOutboundWebhookEndpointsInput>
 }
 
-export type TenantUpdateWithoutAtelierCanvasesInput = {
+export type TenantUpdateWithoutOutboundWebhookEndpointsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
   lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
@@ -9534,9 +5433,6 @@ export type TenantUpdateWithoutAtelierCanvasesInput = {
   apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
@@ -9547,31 +5443,23 @@ export type TenantUpdateWithoutAtelierCanvasesInput = {
   integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUpdateManyWithoutToTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
 }
 
-export type TenantUncheckedUpdateWithoutAtelierCanvasesInput = {
+export type TenantUncheckedUpdateWithoutOutboundWebhookEndpointsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
   lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
@@ -9581,9 +5469,6 @@ export type TenantUncheckedUpdateWithoutAtelierCanvasesInput = {
   apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
-  codeRedemptions?: Prisma.CodeRedemptionUncheckedUpdateManyWithoutTenantNestedInput
-  connectors?: Prisma.ConnectorUncheckedUpdateManyWithoutTenantNestedInput
-  cofounderProfile?: Prisma.CofounderProfileUncheckedUpdateOneWithoutTenantNestedInput
   contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
   creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
@@ -9594,28 +5479,340 @@ export type TenantUncheckedUpdateWithoutAtelierCanvasesInput = {
   integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
   marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
   tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
-  automations?: Prisma.AutomationUncheckedUpdateManyWithoutTenantNestedInput
-  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutTenantNestedInput
-  workflowDefinitions?: Prisma.WorkflowDefinitionUncheckedUpdateManyWithoutTenantNestedInput
-  workflowRuns?: Prisma.WorkflowRunUncheckedUpdateManyWithoutTenantNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
   oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutTenantNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
   paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
-  products?: Prisma.ProductUncheckedUpdateManyWithoutTenantNestedInput
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
   routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
   stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
-  tasks?: Prisma.TaskUncheckedUpdateManyWithoutTenantNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
   uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
   usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
   userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
-  userSkills?: Prisma.UserSkillUncheckedUpdateManyWithoutTenantNestedInput
-  transferJournalsOut?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutFromTenantNestedInput
-  transferJournalsIn?: Prisma.TenantTransferJournalUncheckedUpdateManyWithoutToTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutOutboundWebhookMessagesInput = {
+  id?: string
+  kind: $Enums.TenantKind
+  lifecycleState?: $Enums.TenantLifecycleState
+  createdAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
+  user?: Prisma.UserCreateNestedOneWithoutTenantInput
+  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
+  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
+  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
+  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
+  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
+  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
+  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
+  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
+  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
+  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
+  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
+  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
+  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
+  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
+  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutOutboundWebhookMessagesInput = {
+  id?: string
+  kind: $Enums.TenantKind
+  lifecycleState?: $Enums.TenantLifecycleState
+  organizationId?: string | null
+  userId?: string | null
+  createdAt?: Date | string
+  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
+  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
+  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
+  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
+  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
+  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
+  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
+  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
+  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
+  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
+  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
+  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
+  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
+  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
+  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutOutboundWebhookMessagesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookMessagesInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookMessagesInput>
+}
+
+export type TenantUpsertWithoutOutboundWebhookMessagesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutOutboundWebhookMessagesInput, Prisma.TenantUncheckedUpdateWithoutOutboundWebhookMessagesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookMessagesInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookMessagesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutOutboundWebhookMessagesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutOutboundWebhookMessagesInput, Prisma.TenantUncheckedUpdateWithoutOutboundWebhookMessagesInput>
+}
+
+export type TenantUpdateWithoutOutboundWebhookMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
+  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
+  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
+  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
+  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
+  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
+  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
+  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
+  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
+  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
+  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
+  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
+  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
+  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
+  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
+  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
+  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
+  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutOutboundWebhookMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
+  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
+  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
+  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
+  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
+  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
+  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
+  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
+  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
+  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
+  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
+  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
+  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
+  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
+  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
+  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookAttempts?: Prisma.OutboundWebhookAttemptUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutOutboundWebhookAttemptsInput = {
+  id?: string
+  kind: $Enums.TenantKind
+  lifecycleState?: $Enums.TenantLifecycleState
+  createdAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutTenantInput
+  user?: Prisma.UserCreateNestedOneWithoutTenantInput
+  apiKeys?: Prisma.APIKeyCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutTenantInput
+  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutTenantInput
+  contents?: Prisma.ContentCreateNestedManyWithoutTenantInput
+  creditBalances?: Prisma.CreditBalanceCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutTenantInput
+  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideCreateNestedManyWithoutTenantInput
+  customerPlanVersions?: Prisma.CustomerPlanVersionCreateNestedManyWithoutTenantInput
+  customerUsageLimits?: Prisma.CustomerUsageLimitCreateNestedManyWithoutTenantInput
+  feedbackReports?: Prisma.FeedbackReportCreateNestedManyWithoutTenantInput
+  integrations?: Prisma.IntegrationCreateNestedManyWithoutTenantInput
+  marketDataConnections?: Prisma.MarketDataConnectionCreateNestedManyWithoutTenantInput
+  tenantProviderKeys?: Prisma.TenantProviderKeyCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutTenantInput
+  oauthClients?: Prisma.OAuthClientCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutTenantInput
+  paymentMethods?: Prisma.PaymentMethodCreateNestedManyWithoutTenantInput
+  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutTenantInput
+  routerReservations?: Prisma.RouterReservationCreateNestedManyWithoutTenantInput
+  stripeCustomers?: Prisma.StripeCustomerCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutTenantInput
+  threads?: Prisma.ThreadCreateNestedManyWithoutTenantInput
+  uploads?: Prisma.UploadRecordCreateNestedManyWithoutTenantInput
+  usageLedgerEntries?: Prisma.UsageLedgerEntryCreateNestedManyWithoutTenantInput
+  userConsents?: Prisma.UserConsentCreateNestedManyWithoutTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutOutboundWebhookAttemptsInput = {
+  id?: string
+  kind: $Enums.TenantKind
+  lifecycleState?: $Enums.TenantLifecycleState
+  organizationId?: string | null
+  userId?: string | null
+  createdAt?: Date | string
+  apiKeys?: Prisma.APIKeyUncheckedCreateNestedManyWithoutTenantInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutTenantInput
+  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutTenantInput
+  contents?: Prisma.ContentUncheckedCreateNestedManyWithoutTenantInput
+  creditBalances?: Prisma.CreditBalanceUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutTenantInput
+  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedCreateNestedManyWithoutTenantInput
+  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedCreateNestedManyWithoutTenantInput
+  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedCreateNestedManyWithoutTenantInput
+  feedbackReports?: Prisma.FeedbackReportUncheckedCreateNestedManyWithoutTenantInput
+  integrations?: Prisma.IntegrationUncheckedCreateNestedManyWithoutTenantInput
+  marketDataConnections?: Prisma.MarketDataConnectionUncheckedCreateNestedManyWithoutTenantInput
+  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedCreateNestedManyWithoutTenantInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutTenantInput
+  oauthClients?: Prisma.OAuthClientUncheckedCreateNestedManyWithoutTenantInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutTenantInput
+  paymentMethods?: Prisma.PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
+  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutTenantInput
+  routerReservations?: Prisma.RouterReservationUncheckedCreateNestedManyWithoutTenantInput
+  stripeCustomers?: Prisma.StripeCustomerUncheckedCreateNestedManyWithoutTenantInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutTenantInput
+  uploads?: Prisma.UploadRecordUncheckedCreateNestedManyWithoutTenantInput
+  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedCreateNestedManyWithoutTenantInput
+  userConsents?: Prisma.UserConsentUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedCreateNestedManyWithoutTenantInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutOutboundWebhookAttemptsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookAttemptsInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookAttemptsInput>
+}
+
+export type TenantUpsertWithoutOutboundWebhookAttemptsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutOutboundWebhookAttemptsInput, Prisma.TenantUncheckedUpdateWithoutOutboundWebhookAttemptsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutOutboundWebhookAttemptsInput, Prisma.TenantUncheckedCreateWithoutOutboundWebhookAttemptsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutOutboundWebhookAttemptsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutOutboundWebhookAttemptsInput, Prisma.TenantUncheckedUpdateWithoutOutboundWebhookAttemptsInput>
+}
+
+export type TenantUpdateWithoutOutboundWebhookAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
+  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutTenantNestedInput
+  user?: Prisma.UserUpdateOneWithoutTenantNestedInput
+  apiKeys?: Prisma.APIKeyUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutTenantNestedInput
+  chatSessions?: Prisma.ChatSessionUpdateManyWithoutTenantNestedInput
+  contents?: Prisma.ContentUpdateManyWithoutTenantNestedInput
+  creditBalances?: Prisma.CreditBalanceUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutTenantNestedInput
+  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUpdateManyWithoutTenantNestedInput
+  customerPlanVersions?: Prisma.CustomerPlanVersionUpdateManyWithoutTenantNestedInput
+  customerUsageLimits?: Prisma.CustomerUsageLimitUpdateManyWithoutTenantNestedInput
+  feedbackReports?: Prisma.FeedbackReportUpdateManyWithoutTenantNestedInput
+  integrations?: Prisma.IntegrationUpdateManyWithoutTenantNestedInput
+  marketDataConnections?: Prisma.MarketDataConnectionUpdateManyWithoutTenantNestedInput
+  tenantProviderKeys?: Prisma.TenantProviderKeyUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutTenantNestedInput
+  oauthClients?: Prisma.OAuthClientUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutTenantNestedInput
+  paymentMethods?: Prisma.PaymentMethodUpdateManyWithoutTenantNestedInput
+  requestLogs?: Prisma.RequestLogUpdateManyWithoutTenantNestedInput
+  routerReservations?: Prisma.RouterReservationUpdateManyWithoutTenantNestedInput
+  stripeCustomers?: Prisma.StripeCustomerUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutTenantNestedInput
+  threads?: Prisma.ThreadUpdateManyWithoutTenantNestedInput
+  uploads?: Prisma.UploadRecordUpdateManyWithoutTenantNestedInput
+  usageLedgerEntries?: Prisma.UsageLedgerEntryUpdateManyWithoutTenantNestedInput
+  userConsents?: Prisma.UserConsentUpdateManyWithoutTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutOutboundWebhookAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumTenantKindFieldUpdateOperationsInput | $Enums.TenantKind
+  lifecycleState?: Prisma.EnumTenantLifecycleStateFieldUpdateOperationsInput | $Enums.TenantLifecycleState
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apiKeys?: Prisma.APIKeyUncheckedUpdateManyWithoutTenantNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutTenantNestedInput
+  contents?: Prisma.ContentUncheckedUpdateManyWithoutTenantNestedInput
+  creditBalances?: Prisma.CreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutTenantNestedInput
+  customerFeatureOverrides?: Prisma.CustomerFeatureOverrideUncheckedUpdateManyWithoutTenantNestedInput
+  customerPlanVersions?: Prisma.CustomerPlanVersionUncheckedUpdateManyWithoutTenantNestedInput
+  customerUsageLimits?: Prisma.CustomerUsageLimitUncheckedUpdateManyWithoutTenantNestedInput
+  feedbackReports?: Prisma.FeedbackReportUncheckedUpdateManyWithoutTenantNestedInput
+  integrations?: Prisma.IntegrationUncheckedUpdateManyWithoutTenantNestedInput
+  marketDataConnections?: Prisma.MarketDataConnectionUncheckedUpdateManyWithoutTenantNestedInput
+  tenantProviderKeys?: Prisma.TenantProviderKeyUncheckedUpdateManyWithoutTenantNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  oauthClients?: Prisma.OAuthClientUncheckedUpdateManyWithoutTenantNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutTenantNestedInput
+  paymentMethods?: Prisma.PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
+  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutTenantNestedInput
+  routerReservations?: Prisma.RouterReservationUncheckedUpdateManyWithoutTenantNestedInput
+  stripeCustomers?: Prisma.StripeCustomerUncheckedUpdateManyWithoutTenantNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  threads?: Prisma.ThreadUncheckedUpdateManyWithoutTenantNestedInput
+  uploads?: Prisma.UploadRecordUncheckedUpdateManyWithoutTenantNestedInput
+  usageLedgerEntries?: Prisma.UsageLedgerEntryUncheckedUpdateManyWithoutTenantNestedInput
+  userConsents?: Prisma.UserConsentUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookEndpoints?: Prisma.OutboundWebhookEndpointUncheckedUpdateManyWithoutTenantNestedInput
+  outboundWebhookMessages?: Prisma.OutboundWebhookMessageUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 
@@ -9625,11 +5822,8 @@ export type TenantUncheckedUpdateWithoutAtelierCanvasesInput = {
 
 export type TenantCountOutputType = {
   apiKeys: number
-  atelierCanvases: number
   auditLogs: number
   chatSessions: number
-  codeRedemptions: number
-  connectors: number
   contents: number
   creditBalances: number
   memberships: number
@@ -9640,37 +5834,27 @@ export type TenantCountOutputType = {
   integrations: number
   marketDataConnections: number
   tenantProviderKeys: number
-  automations: number
-  automationRuns: number
-  workflowDefinitions: number
-  workflowRuns: number
   invoices: number
   oauthClients: number
-  orders: number
   payments: number
   paymentMethods: number
-  products: number
   requestLogs: number
   routerReservations: number
   stripeCustomers: number
   subscriptions: number
-  tasks: number
   threads: number
   uploads: number
   usageLedgerEntries: number
   userConsents: number
-  userSkills: number
-  transferJournalsOut: number
-  transferJournalsIn: number
+  outboundWebhookEndpoints: number
+  outboundWebhookMessages: number
+  outboundWebhookAttempts: number
 }
 
 export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   apiKeys?: boolean | TenantCountOutputTypeCountApiKeysArgs
-  atelierCanvases?: boolean | TenantCountOutputTypeCountAtelierCanvasesArgs
   auditLogs?: boolean | TenantCountOutputTypeCountAuditLogsArgs
   chatSessions?: boolean | TenantCountOutputTypeCountChatSessionsArgs
-  codeRedemptions?: boolean | TenantCountOutputTypeCountCodeRedemptionsArgs
-  connectors?: boolean | TenantCountOutputTypeCountConnectorsArgs
   contents?: boolean | TenantCountOutputTypeCountContentsArgs
   creditBalances?: boolean | TenantCountOutputTypeCountCreditBalancesArgs
   memberships?: boolean | TenantCountOutputTypeCountMembershipsArgs
@@ -9681,28 +5865,21 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   integrations?: boolean | TenantCountOutputTypeCountIntegrationsArgs
   marketDataConnections?: boolean | TenantCountOutputTypeCountMarketDataConnectionsArgs
   tenantProviderKeys?: boolean | TenantCountOutputTypeCountTenantProviderKeysArgs
-  automations?: boolean | TenantCountOutputTypeCountAutomationsArgs
-  automationRuns?: boolean | TenantCountOutputTypeCountAutomationRunsArgs
-  workflowDefinitions?: boolean | TenantCountOutputTypeCountWorkflowDefinitionsArgs
-  workflowRuns?: boolean | TenantCountOutputTypeCountWorkflowRunsArgs
   invoices?: boolean | TenantCountOutputTypeCountInvoicesArgs
   oauthClients?: boolean | TenantCountOutputTypeCountOauthClientsArgs
-  orders?: boolean | TenantCountOutputTypeCountOrdersArgs
   payments?: boolean | TenantCountOutputTypeCountPaymentsArgs
   paymentMethods?: boolean | TenantCountOutputTypeCountPaymentMethodsArgs
-  products?: boolean | TenantCountOutputTypeCountProductsArgs
   requestLogs?: boolean | TenantCountOutputTypeCountRequestLogsArgs
   routerReservations?: boolean | TenantCountOutputTypeCountRouterReservationsArgs
   stripeCustomers?: boolean | TenantCountOutputTypeCountStripeCustomersArgs
   subscriptions?: boolean | TenantCountOutputTypeCountSubscriptionsArgs
-  tasks?: boolean | TenantCountOutputTypeCountTasksArgs
   threads?: boolean | TenantCountOutputTypeCountThreadsArgs
   uploads?: boolean | TenantCountOutputTypeCountUploadsArgs
   usageLedgerEntries?: boolean | TenantCountOutputTypeCountUsageLedgerEntriesArgs
   userConsents?: boolean | TenantCountOutputTypeCountUserConsentsArgs
-  userSkills?: boolean | TenantCountOutputTypeCountUserSkillsArgs
-  transferJournalsOut?: boolean | TenantCountOutputTypeCountTransferJournalsOutArgs
-  transferJournalsIn?: boolean | TenantCountOutputTypeCountTransferJournalsInArgs
+  outboundWebhookEndpoints?: boolean | TenantCountOutputTypeCountOutboundWebhookEndpointsArgs
+  outboundWebhookMessages?: boolean | TenantCountOutputTypeCountOutboundWebhookMessagesArgs
+  outboundWebhookAttempts?: boolean | TenantCountOutputTypeCountOutboundWebhookAttemptsArgs
 }
 
 /**
@@ -9725,13 +5902,6 @@ export type TenantCountOutputTypeCountApiKeysArgs<ExtArgs extends runtime.Types.
 /**
  * TenantCountOutputType without action
  */
-export type TenantCountOutputTypeCountAtelierCanvasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AtelierCanvasWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
 export type TenantCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AuditLogWhereInput
 }
@@ -9741,20 +5911,6 @@ export type TenantCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Type
  */
 export type TenantCountOutputTypeCountChatSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ChatSessionWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
-export type TenantCountOutputTypeCountCodeRedemptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CodeRedemptionWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
-export type TenantCountOutputTypeCountConnectorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ConnectorWhereInput
 }
 
 /**
@@ -9830,34 +5986,6 @@ export type TenantCountOutputTypeCountTenantProviderKeysArgs<ExtArgs extends run
 /**
  * TenantCountOutputType without action
  */
-export type TenantCountOutputTypeCountAutomationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AutomationWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
-export type TenantCountOutputTypeCountAutomationRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AutomationRunWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
-export type TenantCountOutputTypeCountWorkflowDefinitionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.WorkflowDefinitionWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
-export type TenantCountOutputTypeCountWorkflowRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.WorkflowRunWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
 export type TenantCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.InvoiceWhereInput
 }
@@ -9872,13 +6000,6 @@ export type TenantCountOutputTypeCountOauthClientsArgs<ExtArgs extends runtime.T
 /**
  * TenantCountOutputType without action
  */
-export type TenantCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OrderWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
 export type TenantCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PaymentWhereInput
 }
@@ -9888,13 +6009,6 @@ export type TenantCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types
  */
 export type TenantCountOutputTypeCountPaymentMethodsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PaymentMethodWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
-export type TenantCountOutputTypeCountProductsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ProductWhereInput
 }
 
 /**
@@ -9928,13 +6042,6 @@ export type TenantCountOutputTypeCountSubscriptionsArgs<ExtArgs extends runtime.
 /**
  * TenantCountOutputType without action
  */
-export type TenantCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TaskWhereInput
-}
-
-/**
- * TenantCountOutputType without action
- */
 export type TenantCountOutputTypeCountThreadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ThreadWhereInput
 }
@@ -9963,22 +6070,22 @@ export type TenantCountOutputTypeCountUserConsentsArgs<ExtArgs extends runtime.T
 /**
  * TenantCountOutputType without action
  */
-export type TenantCountOutputTypeCountUserSkillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.UserSkillWhereInput
+export type TenantCountOutputTypeCountOutboundWebhookEndpointsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OutboundWebhookEndpointWhereInput
 }
 
 /**
  * TenantCountOutputType without action
  */
-export type TenantCountOutputTypeCountTransferJournalsOutArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TenantTransferJournalWhereInput
+export type TenantCountOutputTypeCountOutboundWebhookMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OutboundWebhookMessageWhereInput
 }
 
 /**
  * TenantCountOutputType without action
  */
-export type TenantCountOutputTypeCountTransferJournalsInArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TenantTransferJournalWhereInput
+export type TenantCountOutputTypeCountOutboundWebhookAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OutboundWebhookAttemptWhereInput
 }
 
 
@@ -9992,12 +6099,8 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   organization?: boolean | Prisma.Tenant$organizationArgs<ExtArgs>
   user?: boolean | Prisma.Tenant$userArgs<ExtArgs>
   apiKeys?: boolean | Prisma.Tenant$apiKeysArgs<ExtArgs>
-  atelierCanvases?: boolean | Prisma.Tenant$atelierCanvasesArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Tenant$auditLogsArgs<ExtArgs>
   chatSessions?: boolean | Prisma.Tenant$chatSessionsArgs<ExtArgs>
-  codeRedemptions?: boolean | Prisma.Tenant$codeRedemptionsArgs<ExtArgs>
-  connectors?: boolean | Prisma.Tenant$connectorsArgs<ExtArgs>
-  cofounderProfile?: boolean | Prisma.Tenant$cofounderProfileArgs<ExtArgs>
   contents?: boolean | Prisma.Tenant$contentsArgs<ExtArgs>
   creditBalances?: boolean | Prisma.Tenant$creditBalancesArgs<ExtArgs>
   memberships?: boolean | Prisma.Tenant$membershipsArgs<ExtArgs>
@@ -10008,28 +6111,21 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   integrations?: boolean | Prisma.Tenant$integrationsArgs<ExtArgs>
   marketDataConnections?: boolean | Prisma.Tenant$marketDataConnectionsArgs<ExtArgs>
   tenantProviderKeys?: boolean | Prisma.Tenant$tenantProviderKeysArgs<ExtArgs>
-  automations?: boolean | Prisma.Tenant$automationsArgs<ExtArgs>
-  automationRuns?: boolean | Prisma.Tenant$automationRunsArgs<ExtArgs>
-  workflowDefinitions?: boolean | Prisma.Tenant$workflowDefinitionsArgs<ExtArgs>
-  workflowRuns?: boolean | Prisma.Tenant$workflowRunsArgs<ExtArgs>
   invoices?: boolean | Prisma.Tenant$invoicesArgs<ExtArgs>
   oauthClients?: boolean | Prisma.Tenant$oauthClientsArgs<ExtArgs>
-  orders?: boolean | Prisma.Tenant$ordersArgs<ExtArgs>
   payments?: boolean | Prisma.Tenant$paymentsArgs<ExtArgs>
   paymentMethods?: boolean | Prisma.Tenant$paymentMethodsArgs<ExtArgs>
-  products?: boolean | Prisma.Tenant$productsArgs<ExtArgs>
   requestLogs?: boolean | Prisma.Tenant$requestLogsArgs<ExtArgs>
   routerReservations?: boolean | Prisma.Tenant$routerReservationsArgs<ExtArgs>
   stripeCustomers?: boolean | Prisma.Tenant$stripeCustomersArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Tenant$subscriptionsArgs<ExtArgs>
-  tasks?: boolean | Prisma.Tenant$tasksArgs<ExtArgs>
   threads?: boolean | Prisma.Tenant$threadsArgs<ExtArgs>
   uploads?: boolean | Prisma.Tenant$uploadsArgs<ExtArgs>
   usageLedgerEntries?: boolean | Prisma.Tenant$usageLedgerEntriesArgs<ExtArgs>
   userConsents?: boolean | Prisma.Tenant$userConsentsArgs<ExtArgs>
-  userSkills?: boolean | Prisma.Tenant$userSkillsArgs<ExtArgs>
-  transferJournalsOut?: boolean | Prisma.Tenant$transferJournalsOutArgs<ExtArgs>
-  transferJournalsIn?: boolean | Prisma.Tenant$transferJournalsInArgs<ExtArgs>
+  outboundWebhookEndpoints?: boolean | Prisma.Tenant$outboundWebhookEndpointsArgs<ExtArgs>
+  outboundWebhookMessages?: boolean | Prisma.Tenant$outboundWebhookMessagesArgs<ExtArgs>
+  outboundWebhookAttempts?: boolean | Prisma.Tenant$outboundWebhookAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenant"]>
 
@@ -10069,12 +6165,8 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   organization?: boolean | Prisma.Tenant$organizationArgs<ExtArgs>
   user?: boolean | Prisma.Tenant$userArgs<ExtArgs>
   apiKeys?: boolean | Prisma.Tenant$apiKeysArgs<ExtArgs>
-  atelierCanvases?: boolean | Prisma.Tenant$atelierCanvasesArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Tenant$auditLogsArgs<ExtArgs>
   chatSessions?: boolean | Prisma.Tenant$chatSessionsArgs<ExtArgs>
-  codeRedemptions?: boolean | Prisma.Tenant$codeRedemptionsArgs<ExtArgs>
-  connectors?: boolean | Prisma.Tenant$connectorsArgs<ExtArgs>
-  cofounderProfile?: boolean | Prisma.Tenant$cofounderProfileArgs<ExtArgs>
   contents?: boolean | Prisma.Tenant$contentsArgs<ExtArgs>
   creditBalances?: boolean | Prisma.Tenant$creditBalancesArgs<ExtArgs>
   memberships?: boolean | Prisma.Tenant$membershipsArgs<ExtArgs>
@@ -10085,28 +6177,21 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   integrations?: boolean | Prisma.Tenant$integrationsArgs<ExtArgs>
   marketDataConnections?: boolean | Prisma.Tenant$marketDataConnectionsArgs<ExtArgs>
   tenantProviderKeys?: boolean | Prisma.Tenant$tenantProviderKeysArgs<ExtArgs>
-  automations?: boolean | Prisma.Tenant$automationsArgs<ExtArgs>
-  automationRuns?: boolean | Prisma.Tenant$automationRunsArgs<ExtArgs>
-  workflowDefinitions?: boolean | Prisma.Tenant$workflowDefinitionsArgs<ExtArgs>
-  workflowRuns?: boolean | Prisma.Tenant$workflowRunsArgs<ExtArgs>
   invoices?: boolean | Prisma.Tenant$invoicesArgs<ExtArgs>
   oauthClients?: boolean | Prisma.Tenant$oauthClientsArgs<ExtArgs>
-  orders?: boolean | Prisma.Tenant$ordersArgs<ExtArgs>
   payments?: boolean | Prisma.Tenant$paymentsArgs<ExtArgs>
   paymentMethods?: boolean | Prisma.Tenant$paymentMethodsArgs<ExtArgs>
-  products?: boolean | Prisma.Tenant$productsArgs<ExtArgs>
   requestLogs?: boolean | Prisma.Tenant$requestLogsArgs<ExtArgs>
   routerReservations?: boolean | Prisma.Tenant$routerReservationsArgs<ExtArgs>
   stripeCustomers?: boolean | Prisma.Tenant$stripeCustomersArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Tenant$subscriptionsArgs<ExtArgs>
-  tasks?: boolean | Prisma.Tenant$tasksArgs<ExtArgs>
   threads?: boolean | Prisma.Tenant$threadsArgs<ExtArgs>
   uploads?: boolean | Prisma.Tenant$uploadsArgs<ExtArgs>
   usageLedgerEntries?: boolean | Prisma.Tenant$usageLedgerEntriesArgs<ExtArgs>
   userConsents?: boolean | Prisma.Tenant$userConsentsArgs<ExtArgs>
-  userSkills?: boolean | Prisma.Tenant$userSkillsArgs<ExtArgs>
-  transferJournalsOut?: boolean | Prisma.Tenant$transferJournalsOutArgs<ExtArgs>
-  transferJournalsIn?: boolean | Prisma.Tenant$transferJournalsInArgs<ExtArgs>
+  outboundWebhookEndpoints?: boolean | Prisma.Tenant$outboundWebhookEndpointsArgs<ExtArgs>
+  outboundWebhookMessages?: boolean | Prisma.Tenant$outboundWebhookMessagesArgs<ExtArgs>
+  outboundWebhookAttempts?: boolean | Prisma.Tenant$outboundWebhookAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TenantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -10124,12 +6209,8 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     organization: Prisma.$OrganizationPayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs> | null
     apiKeys: Prisma.$APIKeyPayload<ExtArgs>[]
-    atelierCanvases: Prisma.$AtelierCanvasPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     chatSessions: Prisma.$ChatSessionPayload<ExtArgs>[]
-    codeRedemptions: Prisma.$CodeRedemptionPayload<ExtArgs>[]
-    connectors: Prisma.$ConnectorPayload<ExtArgs>[]
-    cofounderProfile: Prisma.$CofounderProfilePayload<ExtArgs> | null
     contents: Prisma.$ContentPayload<ExtArgs>[]
     creditBalances: Prisma.$CreditBalancePayload<ExtArgs>[]
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
@@ -10140,28 +6221,21 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     integrations: Prisma.$IntegrationPayload<ExtArgs>[]
     marketDataConnections: Prisma.$MarketDataConnectionPayload<ExtArgs>[]
     tenantProviderKeys: Prisma.$TenantProviderKeyPayload<ExtArgs>[]
-    automations: Prisma.$AutomationPayload<ExtArgs>[]
-    automationRuns: Prisma.$AutomationRunPayload<ExtArgs>[]
-    workflowDefinitions: Prisma.$WorkflowDefinitionPayload<ExtArgs>[]
-    workflowRuns: Prisma.$WorkflowRunPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     oauthClients: Prisma.$OAuthClientPayload<ExtArgs>[]
-    orders: Prisma.$OrderPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     paymentMethods: Prisma.$PaymentMethodPayload<ExtArgs>[]
-    products: Prisma.$ProductPayload<ExtArgs>[]
     requestLogs: Prisma.$RequestLogPayload<ExtArgs>[]
     routerReservations: Prisma.$RouterReservationPayload<ExtArgs>[]
     stripeCustomers: Prisma.$StripeCustomerPayload<ExtArgs>[]
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
-    tasks: Prisma.$TaskPayload<ExtArgs>[]
     threads: Prisma.$ThreadPayload<ExtArgs>[]
     uploads: Prisma.$UploadRecordPayload<ExtArgs>[]
     usageLedgerEntries: Prisma.$UsageLedgerEntryPayload<ExtArgs>[]
     userConsents: Prisma.$UserConsentPayload<ExtArgs>[]
-    userSkills: Prisma.$UserSkillPayload<ExtArgs>[]
-    transferJournalsOut: Prisma.$TenantTransferJournalPayload<ExtArgs>[]
-    transferJournalsIn: Prisma.$TenantTransferJournalPayload<ExtArgs>[]
+    outboundWebhookEndpoints: Prisma.$OutboundWebhookEndpointPayload<ExtArgs>[]
+    outboundWebhookMessages: Prisma.$OutboundWebhookMessagePayload<ExtArgs>[]
+    outboundWebhookAttempts: Prisma.$OutboundWebhookAttemptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -10567,12 +6641,8 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   organization<T extends Prisma.Tenant$organizationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$organizationArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.Tenant$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   apiKeys<T extends Prisma.Tenant$apiKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$apiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$APIKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  atelierCanvases<T extends Prisma.Tenant$atelierCanvasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$atelierCanvasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AtelierCanvasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.Tenant$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatSessions<T extends Prisma.Tenant$chatSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$chatSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  codeRedemptions<T extends Prisma.Tenant$codeRedemptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$codeRedemptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CodeRedemptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  connectors<T extends Prisma.Tenant$connectorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$connectorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConnectorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  cofounderProfile<T extends Prisma.Tenant$cofounderProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$cofounderProfileArgs<ExtArgs>>): Prisma.Prisma__CofounderProfileClient<runtime.Types.Result.GetResult<Prisma.$CofounderProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   contents<T extends Prisma.Tenant$contentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$contentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   creditBalances<T extends Prisma.Tenant$creditBalancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$creditBalancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberships<T extends Prisma.Tenant$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -10583,28 +6653,21 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   integrations<T extends Prisma.Tenant$integrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$integrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   marketDataConnections<T extends Prisma.Tenant$marketDataConnectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$marketDataConnectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MarketDataConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tenantProviderKeys<T extends Prisma.Tenant$tenantProviderKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$tenantProviderKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantProviderKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  automations<T extends Prisma.Tenant$automationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$automationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  automationRuns<T extends Prisma.Tenant$automationRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$automationRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  workflowDefinitions<T extends Prisma.Tenant$workflowDefinitionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$workflowDefinitionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkflowDefinitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  workflowRuns<T extends Prisma.Tenant$workflowRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$workflowRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkflowRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Tenant$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   oauthClients<T extends Prisma.Tenant$oauthClientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$oauthClientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OAuthClientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  orders<T extends Prisma.Tenant$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Tenant$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   paymentMethods<T extends Prisma.Tenant$paymentMethodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$paymentMethodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentMethodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  products<T extends Prisma.Tenant$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requestLogs<T extends Prisma.Tenant$requestLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$requestLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   routerReservations<T extends Prisma.Tenant$routerReservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$routerReservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RouterReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stripeCustomers<T extends Prisma.Tenant$stripeCustomersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$stripeCustomersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StripeCustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subscriptions<T extends Prisma.Tenant$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  tasks<T extends Prisma.Tenant$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   threads<T extends Prisma.Tenant$threadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$threadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   uploads<T extends Prisma.Tenant$uploadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$uploadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UploadRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   usageLedgerEntries<T extends Prisma.Tenant$usageLedgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$usageLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UsageLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userConsents<T extends Prisma.Tenant$userConsentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$userConsentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserConsentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  userSkills<T extends Prisma.Tenant$userSkillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$userSkillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserSkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  transferJournalsOut<T extends Prisma.Tenant$transferJournalsOutArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$transferJournalsOutArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantTransferJournalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  transferJournalsIn<T extends Prisma.Tenant$transferJournalsInArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$transferJournalsInArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantTransferJournalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  outboundWebhookEndpoints<T extends Prisma.Tenant$outboundWebhookEndpointsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$outboundWebhookEndpointsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutboundWebhookEndpointPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  outboundWebhookMessages<T extends Prisma.Tenant$outboundWebhookMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$outboundWebhookMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutboundWebhookMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  outboundWebhookAttempts<T extends Prisma.Tenant$outboundWebhookAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$outboundWebhookAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutboundWebhookAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11098,30 +7161,6 @@ export type Tenant$apiKeysArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Tenant.atelierCanvases
- */
-export type Tenant$atelierCanvasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AtelierCanvas
-   */
-  select?: Prisma.AtelierCanvasSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the AtelierCanvas
-   */
-  omit?: Prisma.AtelierCanvasOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AtelierCanvasInclude<ExtArgs> | null
-  where?: Prisma.AtelierCanvasWhereInput
-  orderBy?: Prisma.AtelierCanvasOrderByWithRelationInput | Prisma.AtelierCanvasOrderByWithRelationInput[]
-  cursor?: Prisma.AtelierCanvasWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AtelierCanvasScalarFieldEnum | Prisma.AtelierCanvasScalarFieldEnum[]
-}
-
-/**
  * Tenant.auditLogs
  */
 export type Tenant$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11167,73 +7206,6 @@ export type Tenant$chatSessionsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ChatSessionScalarFieldEnum | Prisma.ChatSessionScalarFieldEnum[]
-}
-
-/**
- * Tenant.codeRedemptions
- */
-export type Tenant$codeRedemptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CodeRedemption
-   */
-  select?: Prisma.CodeRedemptionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the CodeRedemption
-   */
-  omit?: Prisma.CodeRedemptionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CodeRedemptionInclude<ExtArgs> | null
-  where?: Prisma.CodeRedemptionWhereInput
-  orderBy?: Prisma.CodeRedemptionOrderByWithRelationInput | Prisma.CodeRedemptionOrderByWithRelationInput[]
-  cursor?: Prisma.CodeRedemptionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.CodeRedemptionScalarFieldEnum | Prisma.CodeRedemptionScalarFieldEnum[]
-}
-
-/**
- * Tenant.connectors
- */
-export type Tenant$connectorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Connector
-   */
-  select?: Prisma.ConnectorSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Connector
-   */
-  omit?: Prisma.ConnectorOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ConnectorInclude<ExtArgs> | null
-  where?: Prisma.ConnectorWhereInput
-  orderBy?: Prisma.ConnectorOrderByWithRelationInput | Prisma.ConnectorOrderByWithRelationInput[]
-  cursor?: Prisma.ConnectorWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ConnectorScalarFieldEnum | Prisma.ConnectorScalarFieldEnum[]
-}
-
-/**
- * Tenant.cofounderProfile
- */
-export type Tenant$cofounderProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CofounderProfile
-   */
-  select?: Prisma.CofounderProfileSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the CofounderProfile
-   */
-  omit?: Prisma.CofounderProfileOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CofounderProfileInclude<ExtArgs> | null
-  where?: Prisma.CofounderProfileWhereInput
 }
 
 /**
@@ -11477,102 +7449,6 @@ export type Tenant$tenantProviderKeysArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
- * Tenant.automations
- */
-export type Tenant$automationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Automation
-   */
-  select?: Prisma.AutomationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Automation
-   */
-  omit?: Prisma.AutomationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AutomationInclude<ExtArgs> | null
-  where?: Prisma.AutomationWhereInput
-  orderBy?: Prisma.AutomationOrderByWithRelationInput | Prisma.AutomationOrderByWithRelationInput[]
-  cursor?: Prisma.AutomationWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AutomationScalarFieldEnum | Prisma.AutomationScalarFieldEnum[]
-}
-
-/**
- * Tenant.automationRuns
- */
-export type Tenant$automationRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AutomationRun
-   */
-  select?: Prisma.AutomationRunSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the AutomationRun
-   */
-  omit?: Prisma.AutomationRunOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AutomationRunInclude<ExtArgs> | null
-  where?: Prisma.AutomationRunWhereInput
-  orderBy?: Prisma.AutomationRunOrderByWithRelationInput | Prisma.AutomationRunOrderByWithRelationInput[]
-  cursor?: Prisma.AutomationRunWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AutomationRunScalarFieldEnum | Prisma.AutomationRunScalarFieldEnum[]
-}
-
-/**
- * Tenant.workflowDefinitions
- */
-export type Tenant$workflowDefinitionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the WorkflowDefinition
-   */
-  select?: Prisma.WorkflowDefinitionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the WorkflowDefinition
-   */
-  omit?: Prisma.WorkflowDefinitionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.WorkflowDefinitionInclude<ExtArgs> | null
-  where?: Prisma.WorkflowDefinitionWhereInput
-  orderBy?: Prisma.WorkflowDefinitionOrderByWithRelationInput | Prisma.WorkflowDefinitionOrderByWithRelationInput[]
-  cursor?: Prisma.WorkflowDefinitionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.WorkflowDefinitionScalarFieldEnum | Prisma.WorkflowDefinitionScalarFieldEnum[]
-}
-
-/**
- * Tenant.workflowRuns
- */
-export type Tenant$workflowRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the WorkflowRun
-   */
-  select?: Prisma.WorkflowRunSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the WorkflowRun
-   */
-  omit?: Prisma.WorkflowRunOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.WorkflowRunInclude<ExtArgs> | null
-  where?: Prisma.WorkflowRunWhereInput
-  orderBy?: Prisma.WorkflowRunOrderByWithRelationInput | Prisma.WorkflowRunOrderByWithRelationInput[]
-  cursor?: Prisma.WorkflowRunWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.WorkflowRunScalarFieldEnum | Prisma.WorkflowRunScalarFieldEnum[]
-}
-
-/**
  * Tenant.invoices
  */
 export type Tenant$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11621,30 +7497,6 @@ export type Tenant$oauthClientsArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Tenant.orders
- */
-export type Tenant$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Order
-   */
-  select?: Prisma.OrderSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Order
-   */
-  omit?: Prisma.OrderOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OrderInclude<ExtArgs> | null
-  where?: Prisma.OrderWhereInput
-  orderBy?: Prisma.OrderOrderByWithRelationInput | Prisma.OrderOrderByWithRelationInput[]
-  cursor?: Prisma.OrderWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
-}
-
-/**
  * Tenant.payments
  */
 export type Tenant$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11690,30 +7542,6 @@ export type Tenant$paymentMethodsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.PaymentMethodScalarFieldEnum | Prisma.PaymentMethodScalarFieldEnum[]
-}
-
-/**
- * Tenant.products
- */
-export type Tenant$productsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Product
-   */
-  select?: Prisma.ProductSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Product
-   */
-  omit?: Prisma.ProductOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProductInclude<ExtArgs> | null
-  where?: Prisma.ProductWhereInput
-  orderBy?: Prisma.ProductOrderByWithRelationInput | Prisma.ProductOrderByWithRelationInput[]
-  cursor?: Prisma.ProductWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
 }
 
 /**
@@ -11813,30 +7641,6 @@ export type Tenant$subscriptionsArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * Tenant.tasks
- */
-export type Tenant$tasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Task
-   */
-  select?: Prisma.TaskSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Task
-   */
-  omit?: Prisma.TaskOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TaskInclude<ExtArgs> | null
-  where?: Prisma.TaskWhereInput
-  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
-  cursor?: Prisma.TaskWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
-}
-
-/**
  * Tenant.threads
  */
 export type Tenant$threadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11933,75 +7737,75 @@ export type Tenant$userConsentsArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Tenant.userSkills
+ * Tenant.outboundWebhookEndpoints
  */
-export type Tenant$userSkillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Tenant$outboundWebhookEndpointsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the UserSkill
+   * Select specific fields to fetch from the OutboundWebhookEndpoint
    */
-  select?: Prisma.UserSkillSelect<ExtArgs> | null
+  select?: Prisma.OutboundWebhookEndpointSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the UserSkill
+   * Omit specific fields from the OutboundWebhookEndpoint
    */
-  omit?: Prisma.UserSkillOmit<ExtArgs> | null
+  omit?: Prisma.OutboundWebhookEndpointOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.UserSkillInclude<ExtArgs> | null
-  where?: Prisma.UserSkillWhereInput
-  orderBy?: Prisma.UserSkillOrderByWithRelationInput | Prisma.UserSkillOrderByWithRelationInput[]
-  cursor?: Prisma.UserSkillWhereUniqueInput
+  include?: Prisma.OutboundWebhookEndpointInclude<ExtArgs> | null
+  where?: Prisma.OutboundWebhookEndpointWhereInput
+  orderBy?: Prisma.OutboundWebhookEndpointOrderByWithRelationInput | Prisma.OutboundWebhookEndpointOrderByWithRelationInput[]
+  cursor?: Prisma.OutboundWebhookEndpointWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.UserSkillScalarFieldEnum | Prisma.UserSkillScalarFieldEnum[]
+  distinct?: Prisma.OutboundWebhookEndpointScalarFieldEnum | Prisma.OutboundWebhookEndpointScalarFieldEnum[]
 }
 
 /**
- * Tenant.transferJournalsOut
+ * Tenant.outboundWebhookMessages
  */
-export type Tenant$transferJournalsOutArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Tenant$outboundWebhookMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the TenantTransferJournal
+   * Select specific fields to fetch from the OutboundWebhookMessage
    */
-  select?: Prisma.TenantTransferJournalSelect<ExtArgs> | null
+  select?: Prisma.OutboundWebhookMessageSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the TenantTransferJournal
+   * Omit specific fields from the OutboundWebhookMessage
    */
-  omit?: Prisma.TenantTransferJournalOmit<ExtArgs> | null
+  omit?: Prisma.OutboundWebhookMessageOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.TenantTransferJournalInclude<ExtArgs> | null
-  where?: Prisma.TenantTransferJournalWhereInput
-  orderBy?: Prisma.TenantTransferJournalOrderByWithRelationInput | Prisma.TenantTransferJournalOrderByWithRelationInput[]
-  cursor?: Prisma.TenantTransferJournalWhereUniqueInput
+  include?: Prisma.OutboundWebhookMessageInclude<ExtArgs> | null
+  where?: Prisma.OutboundWebhookMessageWhereInput
+  orderBy?: Prisma.OutboundWebhookMessageOrderByWithRelationInput | Prisma.OutboundWebhookMessageOrderByWithRelationInput[]
+  cursor?: Prisma.OutboundWebhookMessageWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.TenantTransferJournalScalarFieldEnum | Prisma.TenantTransferJournalScalarFieldEnum[]
+  distinct?: Prisma.OutboundWebhookMessageScalarFieldEnum | Prisma.OutboundWebhookMessageScalarFieldEnum[]
 }
 
 /**
- * Tenant.transferJournalsIn
+ * Tenant.outboundWebhookAttempts
  */
-export type Tenant$transferJournalsInArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Tenant$outboundWebhookAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the TenantTransferJournal
+   * Select specific fields to fetch from the OutboundWebhookAttempt
    */
-  select?: Prisma.TenantTransferJournalSelect<ExtArgs> | null
+  select?: Prisma.OutboundWebhookAttemptSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the TenantTransferJournal
+   * Omit specific fields from the OutboundWebhookAttempt
    */
-  omit?: Prisma.TenantTransferJournalOmit<ExtArgs> | null
+  omit?: Prisma.OutboundWebhookAttemptOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.TenantTransferJournalInclude<ExtArgs> | null
-  where?: Prisma.TenantTransferJournalWhereInput
-  orderBy?: Prisma.TenantTransferJournalOrderByWithRelationInput | Prisma.TenantTransferJournalOrderByWithRelationInput[]
-  cursor?: Prisma.TenantTransferJournalWhereUniqueInput
+  include?: Prisma.OutboundWebhookAttemptInclude<ExtArgs> | null
+  where?: Prisma.OutboundWebhookAttemptWhereInput
+  orderBy?: Prisma.OutboundWebhookAttemptOrderByWithRelationInput | Prisma.OutboundWebhookAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.OutboundWebhookAttemptWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.TenantTransferJournalScalarFieldEnum | Prisma.TenantTransferJournalScalarFieldEnum[]
+  distinct?: Prisma.OutboundWebhookAttemptScalarFieldEnum | Prisma.OutboundWebhookAttemptScalarFieldEnum[]
 }
 
 /**

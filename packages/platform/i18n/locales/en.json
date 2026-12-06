@@ -2049,16 +2049,6 @@
       "retry": "Try again",
       "openItem": "Open"
     },
-    "skillsSkillsGrid": {
-      "searchSkills": "Search skills…",
-      "officialOnly": "Official only",
-      "addACustomSkill": "Add a custom skill",
-      "authorYourOwnCapability": "Author your own capability with markdown + JSON schema.",
-      "getStarted": "Get started →",
-      "noSkillsMatch": "No skills match",
-      "tryADifferentSearch": "Try a different search or clear the Official-only filter.",
-      "official": "Official"
-    },
     "platformPage": {
       "inbox": "Inbox",
       "needsAttention": "Needs attention",
@@ -2514,13 +2504,6 @@
       "complementarity": "Complementarity",
       "computedAgainstEachViewer": "Computed against each viewer once you join the cofounder pool.",
       "founder": "Founder"
-    },
-    "growthRedemptionCodeInput": {
-      "haveARedemptionCode": "Have a redemption code?",
-      "eNTERCODE": "ENTER-CODE",
-      "redeem": "Redeem",
-      "redemptionIsNotEnabled": "Redemption is not enabled yet.",
-      "failedToRedeemThis": "Failed to redeem this code"
     },
     "navigationThemeToggle": {
       "toggleTheme": "Toggle theme",

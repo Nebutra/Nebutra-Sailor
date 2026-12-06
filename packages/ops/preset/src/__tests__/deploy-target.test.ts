@@ -22,18 +22,12 @@ describe("deploy-target selector", () => {
     expect(resolveDeployTarget("python-ai", {})).toBe("fly");
   });
 
-  it("treats the admin control plane as a frontend that ships as a Fly Machine", () => {
-    expect(resolveDeployTarget("admin", {})).toBe("fly");
-    expect(resolveDeployTarget("admin", { DEPLOY_TARGET_ADMIN: "standalone" })).toBe("standalone");
-    expect(() => resolveDeployTarget("admin", { DEPLOY_TARGET_ADMIN: "ecs-docker" })).toThrow(
-      /not allowed/,
-    );
-  });
-
   it("keeps packages and retired services out of the deployment surface", () => {
     expect(() => resolveDeployTarget("@nebutra/db", {})).toThrow(/Unknown deploy service/);
     expect(() => resolveDeployTarget("packages/platform/db", {})).toThrow(/Unknown deploy service/);
     expect(() => resolveDeployTarget("design-docs", {})).toThrow(/Unknown deploy service/);
+    expect(() => resolveDeployTarget("forge", {})).toThrow(/Unknown deploy service/);
+    expect(() => resolveDeployTarget("admin", {})).toThrow(/Unknown deploy service/);
   });
 
   it("honors explicit overrides only when allowed for the service surface", () => {
@@ -43,7 +37,7 @@ describe("deploy-target selector", () => {
     );
     expect(resolveDeployTarget("web", { DEPLOY_TARGET_WEB: "railway" })).toBe("railway");
     expect(resolveDeployTarget("web", { DEPLOY_TARGET_WEB: "fly" })).toBe("fly");
-    expect(resolveDeployTarget("forge", { DEPLOY_TARGET_FORGE: "fly" })).toBe("fly");
+    expect(resolveDeployTarget("router", { DEPLOY_TARGET_ROUTER: "fly" })).toBe("fly");
     expect(resolveDeployTarget("design", { DEPLOY_TARGET_DESIGN: "fly" })).toBe("fly");
     expect(resolveDeployTarget("kcq-docs", { DEPLOY_TARGET_KCQ_DOCS: "cloudflare-workers" })).toBe(
       "cloudflare-workers",
@@ -73,12 +67,10 @@ describe("deploy-target selector", () => {
       "landing",
       "auth",
       "idp",
-      "admin",
       "design",
       "studio",
       "sailor-docs",
       "router",
-      "forge",
       "kcq",
       "kcq-docs",
       "gateway",
@@ -113,7 +105,6 @@ describe("deploy-target selector", () => {
     expect(deployTargetEnvKey("landing")).toBe("DEPLOY_TARGET_LANDING");
     expect(deployTargetEnvKey("design")).toBe("DEPLOY_TARGET_DESIGN");
     expect(deployTargetEnvKey("kcq-docs")).toBe("DEPLOY_TARGET_KCQ_DOCS");
-    expect(deployTargetEnvKey("admin")).toBe("DEPLOY_TARGET_ADMIN");
     expect(deployTargetEnvKey("sailor-docs")).toBe("DEPLOY_TARGET_SAILOR_DOCS");
   });
 

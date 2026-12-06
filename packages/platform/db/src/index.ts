@@ -11,33 +11,23 @@ export type {
   AIProvider,
   // Audit
   AuditLog,
-  // Agent Automations
-  Automation,
-  AutomationRun,
-  AutomationRunStatus,
-  AutomationScheduleKind,
-  AutomationStatus,
   // Content
   Content,
-  ContentEmbedding,
   ContentStatus,
-  ContentTranslation,
   Integration,
   IntegrationType,
-  Order,
-  OrderItem,
-  OrderStatus,
   // Multi-Tenant Core
   Organization,
   OrganizationMember,
+  // Outbound Webhooks
+  OutboundWebhookAttempt,
+  OutboundWebhookEndpoint,
+  OutboundWebhookMessage,
   PaymentOrder,
   PaymentOrderStatus,
   Plan,
   PlatformStaff,
   PlatformStaffRole,
-  // E-Commerce
-  Product,
-  ReasoningEffort,
   Role,
   // Billing
   Subscription,
@@ -50,11 +40,6 @@ export type {
   WaitlistEntry,
   // Webhooks
   WebhookEvent,
-  // Agent Workflows
-  WorkflowDefinition,
-  WorkflowRun,
-  WorkflowRunStatus,
-  WorkflowStatus,
 } from "#prisma-client";
 // Runtime export, not a type — a direct path here bakes the Node client into
 // the Workers bundle even though nothing on that path is used there. Goes

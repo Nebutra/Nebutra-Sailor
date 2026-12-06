@@ -85,7 +85,7 @@ const MUTATION_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
  * in the source repo. A scaffold has no `.templateignore` (it is stripped
  * too), so its absence is how a scaffold is recognised.
  */
-const TEMPLATE_STRIPPED_ROUTE_DIRS: readonly string[] = ["agent-runtime", "startup-os"];
+const TEMPLATE_STRIPPED_ROUTE_DIRS: readonly string[] = [];
 const IS_SCAFFOLD = !existsSync(join(ROOT, ".templateignore"));
 
 /** True in a scaffold for an entry whose (template-stripped) route directory is absent. */

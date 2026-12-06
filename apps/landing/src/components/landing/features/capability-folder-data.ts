@@ -137,8 +137,8 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     layout: "standard",
     sourceStats: {
       unitCount: 16,
-      sourceFiles: 338,
-      testFiles: 76,
+      sourceFiles: 301,
+      testFiles: 77,
       readmes: 14,
     },
     signature: {
