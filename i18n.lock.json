@@ -5356,7 +5356,7 @@
       "site.appDemo.inbox.resetDemo": "b31a438b",
       "site.appDemo.inbox.status.approved": "6f806341",
       "site.appDemo.inbox.status.dismissed": "e2ccdd36",
-      "site.appDemo.inbox.status.pending": "2d13df6f",
+      "site.appDemo.inbox.status.pending": "2826259f",
       "site.appDemo.inbox.targetLabel": "c41a3189",
       "site.appDemo.inbox.triggerLabel": "f698f67f",
       "site.appDemo.matrix.addColumn": "e69cf773",
@@ -7991,7 +7991,7 @@
       "copy.publicConsole.inbox.resetDemo": "b31a438b",
       "copy.publicConsole.inbox.status.approved": "6f806341",
       "copy.publicConsole.inbox.status.dismissed": "e2ccdd36",
-      "copy.publicConsole.inbox.status.pending": "2d13df6f",
+      "copy.publicConsole.inbox.status.pending": "2826259f",
       "copy.publicConsole.inbox.targetLabel": "c41a3189",
       "copy.publicConsole.inbox.triggerLabel": "f698f67f",
       "copy.publicConsole.matrix.addColumn": "e69cf773",
@@ -9458,6 +9458,7 @@
         "productPricing.faq.f3.a",
         "productPricing.usageBalance",
         "roadmapPage.direction.lead",
+        "site.appDemo.inbox.status.pending",
         "useCases.content.design.desc",
         "useCases.content.design.features.f2"
       ],
@@ -9514,7 +9515,7 @@
       "uk": ["auth.signIn.subtitle"],
       "ur": ["auth.signIn.subtitle"],
       "vi": ["auth.signIn.subtitle"],
-      "zh-Hans": ["auth.signIn.subtitle"],
+      "zh-Hans": ["auth.signIn.subtitle", "copy.publicConsole.inbox.status.pending"],
       "zh-Hant": ["auth.signIn.subtitle"]
     }
   }

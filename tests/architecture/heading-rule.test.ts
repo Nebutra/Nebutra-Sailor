@@ -11,6 +11,24 @@ import { describe, expect, it } from "vitest";
  */
 const HOME = "packages/design/design-tokens/static/base.css";
 
+function splitTopLevelSelectors(raw: string): string[] {
+  const result: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (const ch of raw) {
+    if (ch === "(") depth += 1;
+    else if (ch === ")" && depth > 0) depth -= 1;
+    if (ch === "," && depth === 0) {
+      result.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  if (current.trim()) result.push(current.trim());
+  return result;
+}
+
 describe("one heading rule", () => {
   it("no stylesheet but base.css sets font-family on bare heading selectors", () => {
     const files = execFileSync(
@@ -24,7 +42,7 @@ describe("one heading rule", () => {
     for (const file of files) {
       const css = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
       for (const m of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
-        const selectors = (m[1] as string).split(",").map((s) => s.trim());
+        const selectors = splitTopLevelSelectors(m[1] as string);
         const bareHeadings = selectors.filter((s) => /^(:where\()?h[1-6]\)?$/.test(s));
         if (bareHeadings.length >= 2 && /font-family\s*:/.test(m[2] as string)) {
           offenders.push(`${file}: ${selectors.join(", ")}`);

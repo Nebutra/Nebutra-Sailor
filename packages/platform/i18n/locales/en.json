@@ -1604,7 +1604,7 @@
         "approveAction": "Approve & execute",
         "dismissAction": "Dismiss",
         "status": {
-          "pending": "Pending",
+          "pending": "Needs review",
           "approved": "Approved",
           "dismissed": "Dismissed"
         },
