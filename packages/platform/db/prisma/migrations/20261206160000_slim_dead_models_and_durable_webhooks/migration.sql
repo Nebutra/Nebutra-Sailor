@@ -1,175 +1,175 @@
 -- nebutra:destructive Remove 20 retired/unused vertical tables and enums (Cofounder, Atelier, Automations, Workflows, Rollouts, legacy Orders/Products, Tasks, Skills, Connectors, Redemptions, ContentTranslations/Embeddings, TenantTransferJournals) and add durable outbound webhook tables.
 
 -- DropForeignKey
-ALTER TABLE "tenant_transfer_journals" DROP CONSTRAINT "tenant_transfer_journals_from_tenant_id_fkey";
+ALTER TABLE IF EXISTS "tenant_transfer_journals" DROP CONSTRAINT IF EXISTS "tenant_transfer_journals_from_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "tenant_transfer_journals" DROP CONSTRAINT "tenant_transfer_journals_to_tenant_id_fkey";
+ALTER TABLE IF EXISTS "tenant_transfer_journals" DROP CONSTRAINT IF EXISTS "tenant_transfer_journals_to_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "content_translations" DROP CONSTRAINT "content_translations_content_id_fkey";
+ALTER TABLE IF EXISTS "content_translations" DROP CONSTRAINT IF EXISTS "content_translations_content_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "content_embeddings" DROP CONSTRAINT "content_embeddings_content_id_fkey";
+ALTER TABLE IF EXISTS "content_embeddings" DROP CONSTRAINT IF EXISTS "content_embeddings_content_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "products" DROP CONSTRAINT "products_tenant_id_fkey";
+ALTER TABLE IF EXISTS "products" DROP CONSTRAINT IF EXISTS "products_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "orders" DROP CONSTRAINT "orders_tenant_id_fkey";
+ALTER TABLE IF EXISTS "orders" DROP CONSTRAINT IF EXISTS "orders_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "orders" DROP CONSTRAINT "orders_user_id_fkey";
+ALTER TABLE IF EXISTS "orders" DROP CONSTRAINT IF EXISTS "orders_user_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "order_items" DROP CONSTRAINT "order_items_order_id_fkey";
+ALTER TABLE IF EXISTS "order_items" DROP CONSTRAINT IF EXISTS "order_items_order_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "order_items" DROP CONSTRAINT "order_items_product_id_fkey";
+ALTER TABLE IF EXISTS "order_items" DROP CONSTRAINT IF EXISTS "order_items_product_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "automations" DROP CONSTRAINT "automations_tenant_id_fkey";
+ALTER TABLE IF EXISTS "automations" DROP CONSTRAINT IF EXISTS "automations_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "automation_runs" DROP CONSTRAINT "automation_runs_tenant_id_fkey";
+ALTER TABLE IF EXISTS "automation_runs" DROP CONSTRAINT IF EXISTS "automation_runs_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "automation_runs" DROP CONSTRAINT "automation_runs_automation_id_fkey";
+ALTER TABLE IF EXISTS "automation_runs" DROP CONSTRAINT IF EXISTS "automation_runs_automation_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "workflow_definitions" DROP CONSTRAINT "workflow_definitions_tenant_id_fkey";
+ALTER TABLE IF EXISTS "workflow_definitions" DROP CONSTRAINT IF EXISTS "workflow_definitions_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "workflow_runs" DROP CONSTRAINT "workflow_runs_tenant_id_fkey";
+ALTER TABLE IF EXISTS "workflow_runs" DROP CONSTRAINT IF EXISTS "workflow_runs_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "workflow_runs" DROP CONSTRAINT "workflow_runs_workflow_id_fkey";
+ALTER TABLE IF EXISTS "workflow_runs" DROP CONSTRAINT IF EXISTS "workflow_runs_workflow_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "tasks" DROP CONSTRAINT "tasks_tenant_id_fkey";
+ALTER TABLE IF EXISTS "tasks" DROP CONSTRAINT IF EXISTS "tasks_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "user_skills" DROP CONSTRAINT "user_skills_skill_id_fkey";
+ALTER TABLE IF EXISTS "user_skills" DROP CONSTRAINT IF EXISTS "user_skills_skill_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "user_skills" DROP CONSTRAINT "user_skills_tenant_id_fkey";
+ALTER TABLE IF EXISTS "user_skills" DROP CONSTRAINT IF EXISTS "user_skills_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "connectors" DROP CONSTRAINT "connectors_tenant_id_fkey";
+ALTER TABLE IF EXISTS "connectors" DROP CONSTRAINT IF EXISTS "connectors_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "cofounder_profiles" DROP CONSTRAINT "cofounder_profiles_tenant_id_fkey";
+ALTER TABLE IF EXISTS "cofounder_profiles" DROP CONSTRAINT IF EXISTS "cofounder_profiles_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "cofounder_interests" DROP CONSTRAINT "cofounder_interests_from_profile_id_fkey";
+ALTER TABLE IF EXISTS "cofounder_interests" DROP CONSTRAINT IF EXISTS "cofounder_interests_from_profile_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "cofounder_interests" DROP CONSTRAINT "cofounder_interests_to_profile_id_fkey";
+ALTER TABLE IF EXISTS "cofounder_interests" DROP CONSTRAINT IF EXISTS "cofounder_interests_to_profile_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "code_redemptions" DROP CONSTRAINT "code_redemptions_code_id_fkey";
+ALTER TABLE IF EXISTS "code_redemptions" DROP CONSTRAINT IF EXISTS "code_redemptions_code_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "code_redemptions" DROP CONSTRAINT "code_redemptions_tenant_id_fkey";
+ALTER TABLE IF EXISTS "code_redemptions" DROP CONSTRAINT IF EXISTS "code_redemptions_tenant_id_fkey";
 
 -- DropForeignKey
-ALTER TABLE "atelier_canvas" DROP CONSTRAINT "atelier_canvas_tenant_id_fkey";
+ALTER TABLE IF EXISTS "atelier_canvas" DROP CONSTRAINT IF EXISTS "atelier_canvas_tenant_id_fkey";
 
 -- DropTable (children before parents so dependent RLS policies drop cleanly)
-DROP TABLE "tenant_transfer_journals";
+DROP TABLE IF EXISTS "tenant_transfer_journals";
 
 -- DropTable
-DROP TABLE "content_translations";
+DROP TABLE IF EXISTS "content_translations";
 
 -- DropTable
-DROP TABLE "content_embeddings";
+DROP TABLE IF EXISTS "content_embeddings";
 
 -- DropTable
-DROP TABLE "order_items";
+DROP TABLE IF EXISTS "order_items";
 
 -- DropTable
-DROP TABLE "orders";
+DROP TABLE IF EXISTS "orders";
 
 -- DropTable
-DROP TABLE "products";
+DROP TABLE IF EXISTS "products";
 
 -- DropTable
-DROP TABLE "automation_runs";
+DROP TABLE IF EXISTS "automation_runs";
 
 -- DropTable
-DROP TABLE "automations";
+DROP TABLE IF EXISTS "automations";
 
 -- DropTable
-DROP TABLE "workflow_runs";
+DROP TABLE IF EXISTS "workflow_runs";
 
 -- DropTable
-DROP TABLE "workflow_definitions";
+DROP TABLE IF EXISTS "workflow_definitions";
 
 -- DropTable
-DROP TABLE "tasks";
+DROP TABLE IF EXISTS "tasks";
 
 -- DropTable
-DROP TABLE "user_skills";
+DROP TABLE IF EXISTS "user_skills";
 
 -- DropTable
-DROP TABLE "skills";
+DROP TABLE IF EXISTS "skills";
 
 -- DropTable
-DROP TABLE "connectors";
+DROP TABLE IF EXISTS "connectors";
 
 -- DropTable
-DROP TABLE "cofounder_interests";
+DROP TABLE IF EXISTS "cofounder_interests";
 
 -- DropTable
-DROP TABLE "cofounder_profiles";
+DROP TABLE IF EXISTS "cofounder_profiles";
 
 -- DropTable
-DROP TABLE "code_redemptions";
+DROP TABLE IF EXISTS "code_redemptions";
 
 -- DropTable
-DROP TABLE "redemption_codes";
+DROP TABLE IF EXISTS "redemption_codes";
 
 -- DropTable
-DROP TABLE "atelier_canvas";
+DROP TABLE IF EXISTS "atelier_canvas";
 
 -- DropTable
-DROP TABLE "agent_rollout_lines";
+DROP TABLE IF EXISTS "agent_rollout_lines";
 
 -- DropEnum
-DROP TYPE "OrderStatus";
+DROP TYPE IF EXISTS "OrderStatus";
 
 -- DropEnum
-DROP TYPE "TaskStatus";
+DROP TYPE IF EXISTS "TaskStatus";
 
 -- DropEnum
-DROP TYPE "TaskPriority";
+DROP TYPE IF EXISTS "TaskPriority";
 
 -- DropEnum
-DROP TYPE "TenantTransferKind";
+DROP TYPE IF EXISTS "TenantTransferKind";
 
 -- DropEnum
-DROP TYPE "TenantTransferStatus";
+DROP TYPE IF EXISTS "TenantTransferStatus";
 
 -- DropEnum
-DROP TYPE "AutomationStatus";
+DROP TYPE IF EXISTS "AutomationStatus";
 
 -- DropEnum
-DROP TYPE "AutomationScheduleKind";
+DROP TYPE IF EXISTS "AutomationScheduleKind";
 
 -- DropEnum
-DROP TYPE "AutomationRunStatus";
+DROP TYPE IF EXISTS "AutomationRunStatus";
 
 -- DropEnum
-DROP TYPE "ReasoningEffort";
+DROP TYPE IF EXISTS "ReasoningEffort";
 
 -- DropEnum
-DROP TYPE "WorkflowStatus";
+DROP TYPE IF EXISTS "WorkflowStatus";
 
 -- DropEnum
-DROP TYPE "WorkflowRunStatus";
+DROP TYPE IF EXISTS "WorkflowRunStatus";
 
 -- DropEnum
-DROP TYPE "CofounderInterestKind";
+DROP TYPE IF EXISTS "CofounderInterestKind";
 
 -- CreateTable
 CREATE TABLE "webhook_endpoints" (
