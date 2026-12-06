@@ -324,19 +324,11 @@ export const SITE_MAP: readonly SitePage[] = [
     template: false,
   },
 
-  // Building — Nebutra OS, products, roadmap, Ideas (the open board of ideas and needs), and Solutions.
+  // Building — Nebutra OS, products, roadmap, and Solutions.
   {
     path: "/building",
     section: "building",
     key: "building",
-    status: "live",
-    template: false,
-  },
-  {
-    path: "/ideas",
-    rail: true,
-    section: "building",
-    key: "ideas",
     status: "live",
     template: false,
   },
@@ -352,20 +344,6 @@ export const SITE_MAP: readonly SitePage[] = [
     path: "/solutions/[slug]",
     section: "building",
     key: "solutions.slug",
-    status: "live",
-    template: false,
-  },
-  {
-    path: "/solutions/china-vc/[id]",
-    section: "building",
-    key: "solutions.chinaVc.id",
-    status: "live",
-    template: false,
-  },
-  {
-    path: "/solutions/global-vc/[id]",
-    section: "building",
-    key: "solutions.globalVc.id",
     status: "live",
     template: false,
   },

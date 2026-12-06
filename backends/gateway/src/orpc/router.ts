@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { getPublicBillingPlans } from "../lib/billing-plans.js";
 import { getUsageSnapshot } from "../middlewares/usageMetering.js";
 import { protectedProcedure, publicProcedure } from "./init.js";
 
@@ -15,11 +16,7 @@ const billingGetUsage = protectedProcedure
   .input(z.object({ orgId: z.string().min(1) }))
   .handler(async ({ input }) => getUsageSnapshot(input.orgId));
 
-const billingGetPlans = publicProcedure.handler(async () => [
-  { slug: "FREE", name: "Free", priceMonthly: 0 },
-  { slug: "PRO", name: "Pro", priceMonthly: 29 },
-  { slug: "ENTERPRISE", name: "Enterprise", priceMonthly: null },
-]);
+const billingGetPlans = publicProcedure.handler(async () => getPublicBillingPlans());
 
 // ── Router ────────────────────────────────────────────────────────────────────
 

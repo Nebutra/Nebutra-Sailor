@@ -14,4 +14,3 @@ export { InteractiveChangelog } from "./InteractiveChangelog";
 export { MonorepoFileTree } from "./MonorepoFileTree";
 export { Navbar } from "./Navbar";
 export { NewsletterForm } from "./NewsletterForm";
-export { UseCasesSection } from "./use-cases";

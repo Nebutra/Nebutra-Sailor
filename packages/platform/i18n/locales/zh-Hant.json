@@ -1307,5 +1307,47 @@
       "emptyTitle": "第一个工作空间，从这里开始。",
       "emptyDescription": "创建一个工作空间，开始你的旅程。"
     }
+  },
+  "copy": {
+    "publicConsole": {
+      "seoTitle": "{brandName} — 工作台",
+      "seoDescription": "登入 {brandName}，統一管理多租戶工作空間、連接器、API 金鑰、Webhook、模型供應商金鑰與帳單。",
+      "signIn": "登入",
+      "createAccount": "建立帳號",
+      "title": "登入 {brandName}",
+      "subtitle": "在一個工作台中管理你的組織、連接器、API 金鑰、Webhook、AI 供應商憑證與帳單計費。",
+      "modulesHeading": "工作台內建能力",
+      "modules": {
+        "connectors": {
+          "title": "連接器",
+          "description": "為組織設定 MCP 服務與第三方工具整合。"
+        },
+        "apiKeys": {
+          "title": "API 金鑰",
+          "description": "核發、限制權限範圍並隨時撤銷租戶級存取憑證。"
+        },
+        "webhooks": {
+          "description": "註冊附簽章驗證的出站事件端點並檢視投遞紀錄。"
+        },
+        "providerKeys": {
+          "title": "模型供應商金鑰",
+          "description": "安全託管自有上游 AI 模型供應商 API 金鑰。"
+        },
+        "billing": {
+          "title": "用量與帳單",
+          "description": "檢視按量消耗、點數餘額以及訂閱與訂單紀錄。"
+        },
+        "settings": {
+          "title": "工作空間設定",
+          "description": "管理組織成員、角色權限、安全原則與偏好設定。"
+        }
+      },
+      "links": {
+        "docs": "文件",
+        "status": "服務狀態",
+        "privacy": "隱私權政策",
+        "terms": "服務條款"
+      }
+    }
   }
 }

@@ -3030,66 +3030,6 @@
           }
         }
       },
-      "china-vc": {
-        "label": "China VC Directory",
-        "tagline": "China's direct-investment institutions, searchable by sector, type and deal activity.",
-        "hero": {
-          "eyebrow": "China VC",
-          "title": "Find the right",
-          "titleAccent": "China investors",
-          "summary": "A searchable directory of China's direct-investment institutions — filter by sector, type and deal volume."
-        },
-        "useCases": {
-          "uc1": {
-            "title": "Filter by sector",
-            "body": "Normalized sectors — narrow to investors active in your space."
-          },
-          "uc2": {
-            "title": "Read the activity signal",
-            "body": "Cumulative deal volume shows who deploys most."
-          },
-          "uc3": {
-            "title": "Go straight to source",
-            "body": "Each institution links straight to its official site."
-          }
-        },
-        "faq": {
-          "faq1": {
-            "q": "Which institutions are included?",
-            "a": "China's mainstream direct-investment institutions across stages and sectors."
-          }
-        }
-      },
-      "global-vc": {
-        "label": "Global VC Directory",
-        "tagline": "Well-known global investors — from Y Combinator to multi-stage funds.",
-        "hero": {
-          "eyebrow": "Global VC",
-          "title": "Reach",
-          "titleAccent": "global investors",
-          "summary": "A curated directory of leading global investors — accelerators, seed, multi-stage and growth funds — filterable by sector, type and region."
-        },
-        "useCases": {
-          "uc1": {
-            "title": "From accelerator to growth",
-            "body": "Y Combinator, a16z, Sequoia, Accel and more — across every stage."
-          },
-          "uc2": {
-            "title": "Filter by focus",
-            "body": "Narrow by sector (AI, fintech, crypto, bio…), type and region."
-          },
-          "uc3": {
-            "title": "Go straight to source",
-            "body": "Each fund links straight to its official site."
-          }
-        },
-        "faq": {
-          "faq1": {
-            "q": "How is this list chosen?",
-            "a": "A hand-curated set of widely recognized global investors, compiled from public information."
-          }
-        }
-      },
       "fundraising": {
         "label": "Fundraising",
         "tagline": "Playbooks for raising from the right investors.",
@@ -3200,11 +3140,7 @@
     "meta": {
       "indexTitle": "Solutions | {brandName}",
       "indexDescription": "Scenario playbooks for outbound founders — go global, growth, architecture, AI and fundraising best practices.",
-      "detailTitleSuffix": "{brandName} Solutions",
-      "chinaVcProfileTitle": "{name} — Investor Profile | {brandName}",
-      "chinaVcProfileDescriptionFallback": "{name}: investment focus, sectors, stages and notable portfolio.",
-      "globalVcProfileTitle": "{name} — Investor Profile | {brandName}",
-      "globalVcProfileDescriptionFallback": "{name}: focus sectors, stage and region."
+      "detailTitleSuffix": "{brandName} Solutions"
     },
     "vcDirectory": {
       "searchPlaceholder": "Search institutions or descriptions…",
@@ -3265,14 +3201,6 @@
         "label": "Frontier",
         "tagline": "Field notes from the edge of what's shipping."
       },
-      "china-vc": {
-        "label": "China VC Directory",
-        "tagline": "China's direct-investment institutions, searchable by sector, type and deal activity."
-      },
-      "global-vc": {
-        "label": "Global VC Directory",
-        "tagline": "Well-known global investors — from Y Combinator to multi-stage funds."
-      },
       "fundraising": {
         "label": "Fundraising",
         "tagline": "Playbooks for raising from the right investors."
@@ -3296,10 +3224,6 @@
       "docs": {
         "label": "Docs",
         "tagline": "API docs and guides"
-      },
-      "forge": {
-        "label": "Forge",
-        "tagline": "Online codecs, text, hashing, and document tools"
       },
       "blog": {
         "label": "Blog",
@@ -3376,10 +3300,6 @@
         "title": "Router",
         "description": "OpenAI-compatible model edge."
       },
-      "forge": {
-        "title": "Forge",
-        "description": "Tool station and agent invoke API."
-      },
       "sso": {
         "title": "Sign in with {brandName}",
         "description": "OIDC issuer on sso. Client registration is not self-serve yet.",
@@ -3405,36 +3325,12 @@
   },
   "playbookCatalog": {
     "categories": {
-      "ai": {
-        "label": "AI & Agents",
-        "description": "Agentic runtimes and multi-step pipelines you can watch run end-to-end."
-      },
       "design": {
         "label": "Design & Theming",
         "description": "Shape the brand system — palette, type, motion — and preview it live."
-      },
-      "compose": {
-        "label": "Embedding & Composition",
-        "description": "Compose workflows visually and embed Sailor surfaces anywhere."
-      },
-      "os": {
-        "label": "The OS",
-        "description": "Opinionated operating surfaces built on top of the platform."
       }
     },
     "items": {
-      "layer0": {
-        "title": "Layer 0 Capability Loop",
-        "description": "Watch a capability request travel the full perceive → plan → act → verify loop."
-      },
-      "agent-runtime": {
-        "title": "Agent Runtime Grammar",
-        "description": "The multi-step agent runtime — tool registry, streaming UI, MCP integration."
-      },
-      "cinema": {
-        "title": "Cinema — Film-Director Pipeline",
-        "description": "A multi-agent pipeline that storyboards, shoots and cuts a short film."
-      },
       "sailor-studio": {
         "title": "Sailor Studio",
         "description": "Choose a project's look, preview it on real pages, apply it with one command."
@@ -3446,19 +3342,6 @@
       "icon-library": {
         "title": "Icon Library",
         "description": "Browse all 541 Geist icons as tree-shakable, single-weight TSX components."
-      },
-      "canvas": {
-        "title": "Canvas — Node-Graph Editor",
-        "description": "An infinite node-graph canvas for composing agent workflows visually."
-      },
-      "embed": {
-        "title": "Embed Demo",
-        "description": "Drop a Sailor surface into any page with a single embed snippet."
-      },
-      "startup-os": {
-        "title": "Startup OS",
-        "description": "An opinionated operating surface for running a startup on Sailor.",
-        "badge": "Alpha"
       }
     },
     "page": {
@@ -4281,33 +4164,6 @@
         "title": "Recent deliveries",
         "when": "When"
       },
-      "agent-runtime": {
-        "agentRun": "Agent run",
-        "complete": "complete",
-        "events": {
-          "0": {
-            "label": "User prompt",
-            "detail": "Find recent signups in EU and email the team"
-          },
-          "1": {
-            "label": "Model turn",
-            "detail": "planning · 412 tokens"
-          },
-          "3": {
-            "detail": "→ 23 rows · 184 ms"
-          },
-          "6": {
-            "label": "Final answer",
-            "detail": "Sent digest to team. 23 EU signups."
-          }
-        },
-        "metrics": {
-          "steps": "Steps",
-          "tokens": "Tokens",
-          "latency": "Latency",
-          "toolCalls": "Tool calls"
-        }
-      },
       "audit": {
         "filterPlaceholder": "filter by actor or action…",
         "rangeLabel": "Last 24h",
@@ -4364,41 +4220,6 @@
         "recent": "Recent keys",
         "ttl": "TTL",
         "size": "Size"
-      },
-      "knowledge-rag": {
-        "query": "User query",
-        "queryValue": "How do I rotate API keys?",
-        "stagesLabel": "Retrieval pipeline",
-        "stages": {
-          "0": {
-            "label": "Embed query",
-            "detail": "vector · dim 1536"
-          },
-          "1": {
-            "label": "Search corpus",
-            "detail": "5 / 12,401 chunks"
-          },
-          "2": {
-            "label": "Re-rank",
-            "detail": "top 3 surfaced"
-          }
-        },
-        "retrievedLabel": "Retrieved chunks",
-        "retrievedCount": "3 of 5",
-        "chunks": {
-          "0": {
-            "excerpt": "To rotate keys, generate a new key, deploy, then revoke the previous secret."
-          },
-          "1": {
-            "excerpt": "Programmatic rotation can be scheduled via the /v1/keys/rotate endpoint."
-          },
-          "2": {
-            "excerpt": "Audit logs capture every key create/revoke event for SOC 2 compliance."
-          }
-        },
-        "scoreLabel": "Relevance",
-        "tokensLabel": "tokens",
-        "footer": "12,401 chunks · 1,536-dim local embeddings · 118ms end-to-end"
       },
       "permissions": {
         "roles": {
@@ -4493,271 +4314,68 @@
     },
     "appDemo": {
       "pageTitle": "Workspace",
-      "pageDescription": "AI-native workspace with split-pane artifacts, async agent approvals, and batch extraction matrix.",
-      "switchWorkspace": "Switch workspace",
-      "workspacesLabel": "Workspaces",
-      "wsCore": "Core",
-      "wsEnterprise": "Enterprise",
-      "planPro": "Pro",
-      "planBusiness": "Business",
-      "backToSite": "Back to website",
-      "searchPlaceholder": "Search runs, docs, or actions…",
-      "searchEmpty": "No matching results.",
-      "openMenu": "Open navigation",
-      "expandSidebar": "Expand sidebar",
-      "collapseSidebar": "Collapse sidebar",
-      "workspaceSettings": "Workspace settings",
-      "quickJump": "Quick jump",
-      "newRun": "New thread",
-      "recentRuns": "Recent",
+      "pageDescription": "Multi-tenant SaaS application shell with connectors, API keys, webhooks, provider keys, usage metering, and billing.",
       "navAria": "Primary navigation",
-      "copy": "Copy",
-      "copied": "Copied",
+      "openMenu": "Open navigation",
+      "backToSite": "Back to website",
+      "signIn": "Sign in",
+      "signInToConfigure": "Sign in to configure",
+      "groups": {
+        "build": "Build",
+        "developers": "Developer tools",
+        "workspace": "Workspace"
+      },
       "nav": {
-        "workspace": "Workspace",
-        "inbox": "Inbox",
-        "matrix": "Matrix",
+        "connectors": "Connectors",
+        "apiKeys": "API Keys",
+        "webhooks": "Webhooks",
+        "providerKeys": "Provider Keys",
+        "usage": "Usage",
+        "billing": "Billing",
         "settings": "Settings"
       },
-      "workspace": {
-        "sourcesCount": "{count} sources",
-        "artifactToggle": "Deliverable",
-        "tabArtifact": "Deliverable",
-        "tabSources": "Sources",
-        "closeInspector": "Hide panel",
-        "emptyTitle": "What should we work on?",
-        "emptySubtitle": "Select a workflow below or ground your prompt with @Vault, @Billing, or @Logs.",
-        "traceSummary": "Read {count} sources in {duration}",
-        "artifactReady": "Verified against {count} source excerpts",
-        "viewingInPanel": "Open in panel",
-        "openArtifact": "Open deliverable",
-        "reviewInInbox": "Queue approval",
-        "composerPlaceholder": "Ask an agent to review clauses, compare usage, or draft a memo…",
-        "send": "Run",
-        "generatedReply": "Executed against active workspace context for \"{prompt}\". Verified 2 source excerpts and updated the deliverable.",
-        "openFullApp": "Open full workspace",
-        "verifiedLabel": "Verified",
-        "viewSourcesLink": "Inspect {count} source excerpts",
-        "followUpLabel": "Suggested follow-ups"
-      },
-      "runs": {
-        "renewal": {
-          "title": "Q4 Renewal Risk Review",
-          "prompt": "Audit Northstar's 2026 MSA against Q4 seat growth and flag renewal risks before Friday's call.",
-          "summary": "Northstar's seat usage exceeded contracted volume by 27% in Q4, while two clauses in their 2026 MSA need redlines before auto-renewal.",
-          "f1": "Section 8.2 removes the 12-month fee liability cap for data processing incidents.",
-          "f2": "Auto-renewal triggers in 22 days with a fixed 3% uplift cap unless renegotiated.",
-          "f3": "Active seats reached 68 vs. 54 contracted — $16.8k true-up eligible at renewal.",
-          "artifactTitle": "Northstar Renewal Brief.md",
-          "artifactBody": "ACCOUNT: Northstar Labs (Enterprise)\nCONTRACT VALUE: $148,000 / yr\n\nRECOMMENDED ACTIONS\n1. Reinstate 12-month fee cap in MSA §8.2 before execution.\n2. Propose 75-seat tier with annual lock (+2 months free).\n3. Trigger written notice prior to the 30-day renewal window.",
-          "s1": "Section 8.2 — Neither party's liability under Data Security obligations shall be subject to the annual fee limitation.",
-          "s2": "Order Form §3.1 — Subscription renews automatically for successive 12-month terms unless written notice is received 30 days prior.",
-          "s3": "Q4 Usage Snapshot — Peak active seats: 68 (Contracted: 54, +25.9% overage across October–December).",
-          "metaALabel": "Account",
-          "metaBLabel": "Annual value",
-          "metaBValue": "$148,000 / yr",
-          "metaCLabel": "Renewal window",
-          "metaCValue": "22 days left",
-          "actionsTitle": "Recommended redlines",
-          "a1": "Reinstate the 12-month aggregate fee cap in MSA §8.2 before execution.",
-          "a2": "Propose a 75-seat enterprise tier with annual lock and two months included.",
-          "a3": "Send formal written notice before the 30-day auto-renewal cutoff.",
-          "q1": "Draft the §8.2 redline email for Northstar's legal team",
-          "q2": "Model 75-seat annual lock pricing with 10% multi-year discount"
+      "sections": {
+        "connectors": {
+          "title": "Connectors",
+          "description": "Connect MCP servers and external services to your workspace.",
+          "emptyTitle": "No connectors configured",
+          "emptyDescription": "Sign in to add your first connector and authorize tool access for your organization."
         },
-        "dpa": {
-          "title": "EU DPA Clause Diff",
-          "prompt": "Compare Kestrel's redlined DPA against our Standard SCC Annex and list non-standard obligations.",
-          "summary": "Two material deviations found in Kestrel's redline relative to our GDPR Article 28 baseline.",
-          "f1": "Breach notification window shortened from 72 hours to 24 hours in §5.4.",
-          "f2": "Sub-processor change notice requires explicit written pre-approval instead of 30-day objection.",
-          "artifactTitle": "Kestrel DPA Redline Response.md",
-          "artifactBody": "REDLINE COUNTER-PROPOSAL\n\n§5.4 Breach Notice: Maintain 48-hour initial notice with full root-cause report within 72 hours.\nAnnex II Sub-processors: Offer 30-day advance RSS/email notice with termination right on objection.",
-          "s1": "Kestrel DPA §5.4 — Processor shall notify Controller within twenty-four (24) hours of becoming aware of any suspected security event.",
-          "s2": "Standard SCC Annex II — Processor maintains a public sub-processor register with 30 days advance notice.",
-          "metaALabel": "Counterparty",
-          "metaBLabel": "Framework",
-          "metaBValue": "GDPR Art. 28",
-          "metaCLabel": "Deviations",
-          "metaCValue": "2 clauses flagged",
-          "actionsTitle": "Counter-proposal points",
-          "a1": "Keep 48-hour initial security notice with full root-cause analysis within 72 hours.",
-          "a2": "Offer a 30-day advance sub-processor change feed with objection rights.",
-          "a3": "Attach Standard Contractual Clauses Annex II without custom carve-outs.",
-          "q1": "Compare Kestrel's §5.4 wording against our enterprise fallback template",
-          "q2": "Generate a side-by-side summary table for privacy counsel sign-off"
+        "apiKeys": {
+          "title": "API Keys",
+          "description": "Create scoped bearer tokens for server-to-server requests.",
+          "emptyTitle": "No API keys issued",
+          "emptyDescription": "Sign in to generate tenant-scoped API keys with expiration dates and granular scopes."
         },
-        "latency": {
-          "title": "Checkout Latency RCA",
-          "prompt": "Trace why AP-East checkout P95 spiked above 400 ms yesterday and draft the fix.",
-          "summary": "A synchronous webhook signature lookup inside the checkout hot path caused 460 ms P95 latency spikes in AP-East.",
-          "f1": "Edge gateway logs show 184 sequential key fetches during peak Alipay/WeChat checkout traffic.",
-          "f2": "Moving key verification to an in-memory 5-minute cache drops P95 back to 44 ms.",
-          "artifactTitle": "Incident RCA #412.md",
-          "artifactBody": "ROOT CAUSE: Uncached KMS secret fetch per checkout request in apps/api/checkout.ts (L84-102).\n\nMITIGATION:\n- Cache active signing key in worker memory (TTL 300s).\n- Keep async rotation hook on key update.",
-          "s1": "14:22:09 UTC [ap-east-1] POST /v1/checkout 200 468ms — kms.getSecret took 412ms",
-          "s2": "apps/api/checkout.ts:L84 — const secret = await vault.readUncached(tenantId);",
-          "metaALabel": "Region",
-          "metaBLabel": "Peak P95",
-          "metaBValue": "468 ms -> 44 ms",
-          "metaCLabel": "Affected path",
-          "actionsTitle": "Mitigation plan",
-          "a1": "Cache active KMS signing secret in worker memory with a 5-minute TTL.",
-          "a2": "Keep an asynchronous invalidation hook wired to key rotation events.",
-          "a3": "Add p95 regression alert threshold at 120 ms across AP-East edge nodes.",
-          "q1": "Inspect the cache invalidation path during dual-key webhook rotation",
-          "q2": "Draft a brief post-incident status note for affected checkout merchants"
-        }
-      },
-      "inbox": {
-        "filterPending": "Pending",
-        "filterResolved": "Resolved",
-        "emptyFiltered": "All items in this view are clear.",
-        "resetDemo": "Reset queue",
-        "triggerLabel": "Trigger",
-        "targetLabel": "Target",
-        "policyLabel": "Policy gate",
-        "diffHeader": "Staged diff",
-        "approveAction": "Approve & execute",
-        "dismissAction": "Dismiss",
-        "status": {
-          "pending": "Needs review",
-          "approved": "Approved",
-          "dismissed": "Dismissed"
+        "webhooks": {
+          "title": "Webhooks",
+          "description": "Receive HMAC-signed HTTP callbacks whenever workspace events occur.",
+          "emptyTitle": "No webhook endpoints registered",
+          "emptyDescription": "Sign in to add an endpoint URL, subscribe to event types, and inspect delivery logs."
         },
-        "items": {
-          "refund": {
-            "agent": "Billing Agent",
-            "title": "Refund duplicate charge #INV-8841",
-            "meta": "Customer card was charged twice during network retry ($288.00).",
-            "time": "6m",
-            "trigger": "Stripe webhook · charge.dispute_prevent",
-            "target": "Northstar Labs · Card •••• 4242",
-            "before": "Invoice #INV-8841 · 2 settled charges ($576.00)",
-            "after": "Issue partial refund $288.00 → card ending 4242 + email receipt",
-            "policy": "Within $500 auto-limit"
-          },
-          "clause": {
-            "agent": "Legal Agent",
-            "title": "Send MSA §8.2 cap counter-redline",
-            "meta": "Restores 12-month aggregate liability cap on Northstar renewal.",
-            "time": "24m",
-            "trigger": "Vault upload · Northstar_MSA_2026.pdf",
-            "target": "Section 8.2 · Limitation of Liability",
-            "before": "§8.2 Uncapped liability for security & confidentiality breaches",
-            "after": "§8.2 Liability capped at 12 months fees paid (2x super-cap for data breach)",
-            "policy": "Requires counsel approval"
-          },
-          "webhook": {
-            "agent": "Security Agent",
-            "title": "Rotate expiring webhook signing secret",
-            "meta": "Primary signing key for billing.invoice.paid expires in 48 hours.",
-            "time": "1h",
-            "trigger": "Scheduled key TTL audit",
-            "target": "Endpoint ep_live_billing_hooks",
-            "before": "whsec_prod_4b81 (expires in 48h)",
-            "after": "whsec_prod_9c20 (dual-valid overlap for 24h, zero dropped events)",
-            "policy": "Zero-downtime verified"
-          },
-          "pr": {
-            "agent": "Code Agent",
-            "title": "Merge PR #418: cache checkout signing key",
-            "meta": "Fixes AP-East checkout P95 latency spike (+14 / -6 lines, 382 tests green).",
-            "time": "2h",
-            "trigger": "Latency alert · ap-east-1 P95 > 400ms",
-            "target": "apps/api/checkout.ts (#418)",
-            "before": "vault.readUncached(tenantId) — 468 ms P95",
-            "after": "vault.readCached(tenantId, 300_000) — 44 ms P95",
-            "policy": "CI checks passed"
-          }
+        "providerKeys": {
+          "title": "Provider Keys",
+          "description": "Bring your own encrypted credentials for upstream AI model providers.",
+          "emptyTitle": "No provider keys saved",
+          "emptyDescription": "Sign in to store encrypted provider credentials for direct model routing."
         },
-        "auditTitle": "Execution safeguards",
-        "auditIdempotent": "Idempotent execution key attached · duplicate writes blocked",
-        "auditRollback": "Signed audit entry recorded · reversible within 24 hours",
-        "shortcutHint": "Shortcuts: ↑↓ navigate · A approve · D dismiss"
-      },
-      "matrix": {
-        "meta": "{rows} docs · {cols} fields",
-        "addColumn": "Extract Risk",
-        "columnAdded": "Risk extracted",
-        "colDocument": "Document",
-        "colValue": "Annual Value",
-        "colNotice": "Notice Window",
-        "colCap": "Liability Cap",
-        "colRisk": "AI Risk",
-        "citationLabel": "Verbatim source clause",
-        "rows": {
-          "northstar": {
-            "notice": "30 days written",
-            "cap": "Uncapped (data)",
-            "risk": "Needs redline",
-            "quote": "§8.2 — Neither party's liability under Data Security obligations shall be subject to the annual fee limitation."
-          },
-          "helios": {
-            "notice": "60 days written",
-            "cap": "12 months fees",
-            "risk": "Standard",
-            "quote": "§4.1 — Total aggregate liability shall not exceed fees paid during the preceding twelve (12) months."
-          },
-          "kestrel": {
-            "notice": "45 days written",
-            "cap": "24h breach SLA",
-            "risk": "High priority",
-            "quote": "§5.4 — Processor shall notify Controller within twenty-four (24) hours of any suspected security event."
-          },
-          "vanguard": {
-            "notice": "30 days email",
-            "cap": "12 months fees",
-            "risk": "Standard",
-            "quote": "§2.3 — Agreement renews annually with 30 days electronic notice and standard 12-month liability cap."
-          },
-          "meridian": {
-            "notice": "30 days written",
-            "cap": "2x annual fees",
-            "risk": "Standard",
-            "quote": "§6.1 — Aggregate liability under this Addendum is capped at two times (2x) the annual subscription fees."
-          },
-          "solstice": {
-            "notice": "90 days written",
-            "cap": "Uncapped IP & data",
-            "risk": "Needs redline",
-            "quote": "§9.3 — Indemnification and data confidentiality claims are excluded from the general limitation of liability."
-          }
+        "usage": {
+          "title": "Usage",
+          "description": "Monitor metered API requests, token consumption, and quota limits.",
+          "emptyTitle": "No usage recorded yet",
+          "emptyDescription": "Sign in to view real-time metered usage for your active organization."
         },
-        "inspectorTitle": "Source verification",
-        "inspectorEmpty": "Select any contract row to inspect the grounded source clause.",
-        "openInWorkspace": "Open in Workspace"
-      },
-      "settings": {
-        "subtitle": "Manage members, billing, and API credentials for {workspace}.",
-        "inviteAction": "Invite member",
-        "invitedAction": "Invite sent",
-        "tabs": {
-          "members": "Members",
-          "billing": "Billing",
-          "keys": "API Keys"
+        "billing": {
+          "title": "Billing",
+          "description": "Manage credit balances, plans, payment methods, and invoices.",
+          "emptyTitle": "No billing history yet",
+          "emptyDescription": "Sign in to manage plans, top up credits, or download invoices for your workspace."
         },
-        "billingDesc": "24 of 30 seats active · renews monthly",
-        "paymentRails": "Payment rails",
-        "paymentRailsValue": "Card •••• 4242 · WeChat Pay & Alipay ready",
-        "prodKey": "Production Gateway Key",
-        "members": {
-          "aria": {
-            "name": "Aria Chen",
-            "role": "Owner"
-          },
-          "marcus": {
-            "name": "Marcus Vance",
-            "role": "Admin"
-          },
-          "sora": {
-            "name": "Sora Takahashi",
-            "role": "Developer"
-          },
-          "elena": {
-            "name": "Elena Rostova",
-            "role": "Pending"
-          }
+        "settings": {
+          "title": "Settings",
+          "description": "Manage organization profile, team members, roles, and security policies.",
+          "emptyTitle": "Workspace settings require sign-in",
+          "emptyDescription": "Sign in to invite team members, assign roles, and configure workspace preferences."
         }
       }
     },
@@ -4804,7 +4422,11 @@
           "name": "Free",
           "blurb": "For individuals and small teams trying it out.",
           "unit": "forever",
-          "features": ["Up to 3 members", "1 workspace", "Community support"],
+          "features": [
+            "Up to 3 members",
+            "1 workspace",
+            "Community support"
+          ],
           "ctaLabel": "Start for free"
         },
         "pro": {

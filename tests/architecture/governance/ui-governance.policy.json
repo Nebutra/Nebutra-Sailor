@@ -44,13 +44,6 @@
       "apps/landing/src/components/landing/design-system/PipelineCard.tsx",
       "apps/landing/src/components/landing/navbar/MobileDrawer.tsx",
       "apps/landing/src/components/landing/seo-geo/SEOGEOMockup.tsx",
-      "apps/landing/src/components/landing/use-cases/UseCasesSection.tsx",
-      "apps/landing/src/components/landing/use-cases/mockups/DesignMockup.tsx",
-      "apps/landing/src/components/landing/use-cases/mockups/EDAMMockup.tsx",
-      "apps/landing/src/components/landing/use-cases/mockups/EnterpriseMockup.tsx",
-      "apps/landing/src/components/landing/use-cases/mockups/IPMockup.tsx",
-      "apps/landing/src/components/landing/use-cases/mockups/MultimodalMockup.tsx",
-      "apps/landing/src/components/landing/use-cases/mockups/OPCMockup.tsx",
       "packages/design/ui/src/components/animate-in.tsx"
     ]
   },

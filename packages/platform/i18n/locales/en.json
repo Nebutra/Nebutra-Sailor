@@ -1510,274 +1510,44 @@
       "users": "Users"
     },
     "publicConsole": {
-      "seoTitle": "{brandName} — AI Workspace",
-      "seoDescription": "Explore {brandName}'s AI-native workspace with split-pane artifacts, async agent approvals, and batch extraction matrix.",
+      "seoTitle": "{brandName} — Workspace",
+      "seoDescription": "Sign in to {brandName} to manage multi-tenant workspaces, connectors, API keys, webhooks, provider keys, and billing.",
       "signIn": "Sign in",
-      "openWorkspace": "Open workspace",
-      "switchWorkspace": "Switch workspace",
-      "workspacesLabel": "Workspaces",
-      "workspacePrimary": "Acme Studio",
-      "workspaceSecondary": "Northstar Labs",
-      "planPro": "Pro",
-      "planBusiness": "Business",
-      "searchPlaceholder": "Search runs, docs, or actions…",
-      "searchEmpty": "No matching results.",
-      "openMenu": "Open navigation",
-      "expandSidebar": "Expand sidebar",
-      "collapseSidebar": "Collapse sidebar",
-      "workspaceSettings": "Workspace settings",
-      "quickJump": "Quick jump",
-      "newRun": "New thread",
-      "recentRuns": "Recent",
-      "navAria": "Primary navigation",
-      "copy": "Copy",
-      "copied": "Copied",
-      "nav": {
-        "workspace": "Workspace",
-        "inbox": "Inbox",
-        "matrix": "Matrix",
-        "settings": "Settings"
-      },
-      "workspace": {
-        "sourcesCount": "{count} sources",
-        "artifactToggle": "Deliverable",
-        "tabArtifact": "Deliverable",
-        "tabSources": "Sources",
-        "closeInspector": "Hide panel",
-        "emptyTitle": "What should we work on?",
-        "emptySubtitle": "Select a workflow below or ground your prompt with @Vault, @Billing, or @Logs.",
-        "traceSummary": "Read {count} sources in {duration}",
-        "artifactReady": "Verified against {count} source excerpts",
-        "viewingInPanel": "Open in panel",
-        "openArtifact": "Open deliverable",
-        "reviewInInbox": "Queue approval",
-        "composerPlaceholder": "Ask an agent to review clauses, compare usage, or draft a memo…",
-        "send": "Run",
-        "generatedReply": "Executed against active workspace context for \"{prompt}\". Verified 2 source excerpts and updated the deliverable.",
-        "openFullApp": "Open full workspace",
-        "verifiedLabel": "Verified",
-        "viewSourcesLink": "Inspect {count} source excerpts",
-        "followUpLabel": "Suggested follow-ups"
-      },
-      "runs": {
-        "renewal": {
-          "title": "Q4 Renewal Risk Review",
-          "prompt": "Audit Northstar's 2026 MSA against Q4 seat growth and flag renewal risks before Friday's call.",
-          "summary": "Northstar's seat usage exceeded contracted volume by 27% in Q4, while two clauses in their 2026 MSA need redlines before auto-renewal.",
-          "f1": "Section 8.2 removes the 12-month fee liability cap for data processing incidents.",
-          "f2": "Auto-renewal triggers in 22 days with a fixed 3% uplift cap unless renegotiated.",
-          "f3": "Active seats reached 68 vs. 54 contracted — $16.8k true-up eligible at renewal.",
-          "artifactTitle": "Northstar Renewal Brief.md",
-          "artifactBody": "ACCOUNT: Northstar Labs (Enterprise)\nCONTRACT VALUE: $148,000 / yr\n\nRECOMMENDED ACTIONS\n1. Reinstate 12-month fee cap in MSA §8.2 before execution.\n2. Propose 75-seat tier with annual lock (+2 months free).\n3. Trigger written notice prior to the 30-day renewal window.",
-          "s1": "Section 8.2 — Neither party's liability under Data Security obligations shall be subject to the annual fee limitation.",
-          "s2": "Order Form §3.1 — Subscription renews automatically for successive 12-month terms unless written notice is received 30 days prior.",
-          "s3": "Q4 Usage Snapshot — Peak active seats: 68 (Contracted: 54, +25.9% overage across October–December).",
-          "metaALabel": "Account",
-          "metaBLabel": "Annual value",
-          "metaBValue": "$148,000 / yr",
-          "metaCLabel": "Renewal window",
-          "metaCValue": "22 days left",
-          "actionsTitle": "Recommended redlines",
-          "a1": "Reinstate the 12-month aggregate fee cap in MSA §8.2 before execution.",
-          "a2": "Propose a 75-seat enterprise tier with annual lock and two months included.",
-          "a3": "Send formal written notice before the 30-day auto-renewal cutoff.",
-          "q1": "Draft the §8.2 redline email for Northstar's legal team",
-          "q2": "Model 75-seat annual lock pricing with 10% multi-year discount"
+      "createAccount": "Create account",
+      "title": "Sign in to {brandName}",
+      "subtitle": "Manage your workspace, connectors, API keys, outbound webhooks, AI provider credentials, and billing from one console.",
+      "modulesHeading": "Included in this workspace",
+      "modules": {
+        "connectors": {
+          "title": "Connectors",
+          "description": "Configure MCP servers and third-party integrations for your organization."
         },
-        "dpa": {
-          "title": "EU DPA Clause Diff",
-          "prompt": "Compare Kestrel's redlined DPA against our Standard SCC Annex and list non-standard obligations.",
-          "summary": "Two material deviations found in Kestrel's redline relative to our GDPR Article 28 baseline.",
-          "f1": "Breach notification window shortened from 72 hours to 24 hours in §5.4.",
-          "f2": "Sub-processor change notice requires explicit written pre-approval instead of 30-day objection.",
-          "artifactTitle": "Kestrel DPA Redline Response.md",
-          "artifactBody": "REDLINE COUNTER-PROPOSAL\n\n§5.4 Breach Notice: Maintain 48-hour initial notice with full root-cause report within 72 hours.\nAnnex II Sub-processors: Offer 30-day advance RSS/email notice with termination right on objection.",
-          "s1": "Kestrel DPA §5.4 — Processor shall notify Controller within twenty-four (24) hours of becoming aware of any suspected security event.",
-          "s2": "Standard SCC Annex II — Processor maintains a public sub-processor register with 30 days advance notice.",
-          "metaALabel": "Counterparty",
-          "metaBLabel": "Framework",
-          "metaBValue": "GDPR Art. 28",
-          "metaCLabel": "Deviations",
-          "metaCValue": "2 clauses flagged",
-          "actionsTitle": "Counter-proposal points",
-          "a1": "Keep 48-hour initial security notice with full root-cause analysis within 72 hours.",
-          "a2": "Offer a 30-day advance sub-processor change feed with objection rights.",
-          "a3": "Attach Standard Contractual Clauses Annex II without custom carve-outs.",
-          "q1": "Compare Kestrel's §5.4 wording against our enterprise fallback template",
-          "q2": "Generate a side-by-side summary table for privacy counsel sign-off"
+        "apiKeys": {
+          "title": "API Keys",
+          "description": "Issue, scope, and revoke tenant-bound credentials for programmatic access."
         },
-        "latency": {
-          "title": "Checkout Latency RCA",
-          "prompt": "Trace why AP-East checkout P95 spiked above 400 ms yesterday and draft the fix.",
-          "summary": "A synchronous webhook signature lookup inside the checkout hot path caused 460 ms P95 latency spikes in AP-East.",
-          "f1": "Edge gateway logs show 184 sequential key fetches during peak Alipay/WeChat checkout traffic.",
-          "f2": "Moving key verification to an in-memory 5-minute cache drops P95 back to 44 ms.",
-          "artifactTitle": "Incident RCA #412.md",
-          "artifactBody": "ROOT CAUSE: Uncached KMS secret fetch per checkout request in apps/api/checkout.ts (L84-102).\n\nMITIGATION:\n- Cache active signing key in worker memory (TTL 300s).\n- Keep async rotation hook on key update.",
-          "s1": "14:22:09 UTC [ap-east-1] POST /v1/checkout 200 468ms — kms.getSecret took 412ms",
-          "s2": "apps/api/checkout.ts:L84 — const secret = await vault.readUncached(tenantId);",
-          "metaALabel": "Region",
-          "metaBLabel": "Peak P95",
-          "metaBValue": "468 ms -> 44 ms",
-          "metaCLabel": "Affected path",
-          "actionsTitle": "Mitigation plan",
-          "a1": "Cache active KMS signing secret in worker memory with a 5-minute TTL.",
-          "a2": "Keep an asynchronous invalidation hook wired to key rotation events.",
-          "a3": "Add p95 regression alert threshold at 120 ms across AP-East edge nodes.",
-          "q1": "Inspect the cache invalidation path during dual-key webhook rotation",
-          "q2": "Draft a brief post-incident status note for affected checkout merchants"
+        "webhooks": {
+          "title": "Webhooks",
+          "description": "Register signed outbound endpoints and inspect delivery attempts."
+        },
+        "providerKeys": {
+          "title": "Provider Keys",
+          "description": "Store encrypted bring-your-own API keys for upstream AI model providers."
+        },
+        "billing": {
+          "title": "Usage & Billing",
+          "description": "Track metered consumption, manage credit balances, and review invoices."
+        },
+        "settings": {
+          "title": "Workspace Settings",
+          "description": "Manage organization members, roles, security controls, and preferences."
         }
       },
-      "inbox": {
-        "filterPending": "Pending",
-        "filterResolved": "Resolved",
-        "emptyFiltered": "All items in this view are clear.",
-        "resetDemo": "Reset queue",
-        "triggerLabel": "Trigger",
-        "targetLabel": "Target",
-        "policyLabel": "Policy gate",
-        "diffHeader": "Staged diff",
-        "approveAction": "Approve & execute",
-        "dismissAction": "Dismiss",
-        "status": {
-          "pending": "Needs review",
-          "approved": "Approved",
-          "dismissed": "Dismissed"
-        },
-        "items": {
-          "refund": {
-            "agent": "Billing Agent",
-            "title": "Refund duplicate charge #INV-8841",
-            "meta": "Customer card was charged twice during network retry ($288.00).",
-            "time": "6m",
-            "trigger": "Stripe webhook · charge.dispute_prevent",
-            "target": "Northstar Labs · Card •••• 4242",
-            "before": "Invoice #INV-8841 · 2 settled charges ($576.00)",
-            "after": "Issue partial refund $288.00 → card ending 4242 + email receipt",
-            "policy": "Within $500 auto-limit"
-          },
-          "clause": {
-            "agent": "Legal Agent",
-            "title": "Send MSA §8.2 cap counter-redline",
-            "meta": "Restores 12-month aggregate liability cap on Northstar renewal.",
-            "time": "24m",
-            "trigger": "Vault upload · Northstar_MSA_2026.pdf",
-            "target": "Section 8.2 · Limitation of Liability",
-            "before": "§8.2 Uncapped liability for security & confidentiality breaches",
-            "after": "§8.2 Liability capped at 12 months fees paid (2x super-cap for data breach)",
-            "policy": "Requires counsel approval"
-          },
-          "webhook": {
-            "agent": "Security Agent",
-            "title": "Rotate expiring webhook signing secret",
-            "meta": "Primary signing key for billing.invoice.paid expires in 48 hours.",
-            "time": "1h",
-            "trigger": "Scheduled key TTL audit",
-            "target": "Endpoint ep_live_billing_hooks",
-            "before": "whsec_prod_4b81 (expires in 48h)",
-            "after": "whsec_prod_9c20 (dual-valid overlap for 24h, zero dropped events)",
-            "policy": "Zero-downtime verified"
-          },
-          "pr": {
-            "agent": "Code Agent",
-            "title": "Merge PR #418: cache checkout signing key",
-            "meta": "Fixes AP-East checkout P95 latency spike (+14 / -6 lines, 382 tests green).",
-            "time": "2h",
-            "trigger": "Latency alert · ap-east-1 P95 > 400ms",
-            "target": "apps/api/checkout.ts (#418)",
-            "before": "vault.readUncached(tenantId) — 468 ms P95",
-            "after": "vault.readCached(tenantId, 300_000) — 44 ms P95",
-            "policy": "CI checks passed"
-          }
-        },
-        "auditTitle": "Execution safeguards",
-        "auditIdempotent": "Idempotent execution key attached · duplicate writes blocked",
-        "auditRollback": "Signed audit entry recorded · reversible within 24 hours",
-        "shortcutHint": "Shortcuts: ↑↓ navigate · A approve · D dismiss"
-      },
-      "matrix": {
-        "meta": "{rows} docs · {cols} fields",
-        "addColumn": "Extract Risk",
-        "columnAdded": "Risk extracted",
-        "colDocument": "Document",
-        "colValue": "Annual Value",
-        "colNotice": "Notice Window",
-        "colCap": "Liability Cap",
-        "colRisk": "AI Risk",
-        "citationLabel": "Verbatim source clause",
-        "rows": {
-          "northstar": {
-            "notice": "30 days written",
-            "cap": "Uncapped (data)",
-            "risk": "Needs redline",
-            "quote": "§8.2 — Neither party's liability under Data Security obligations shall be subject to the annual fee limitation."
-          },
-          "helios": {
-            "notice": "60 days written",
-            "cap": "12 months fees",
-            "risk": "Standard",
-            "quote": "§4.1 — Total aggregate liability shall not exceed fees paid during the preceding twelve (12) months."
-          },
-          "kestrel": {
-            "notice": "45 days written",
-            "cap": "24h breach SLA",
-            "risk": "High priority",
-            "quote": "§5.4 — Processor shall notify Controller within twenty-four (24) hours of any suspected security event."
-          },
-          "vanguard": {
-            "notice": "30 days email",
-            "cap": "12 months fees",
-            "risk": "Standard",
-            "quote": "§2.3 — Agreement renews annually with 30 days electronic notice and standard 12-month liability cap."
-          },
-          "meridian": {
-            "notice": "30 days written",
-            "cap": "2x annual fees",
-            "risk": "Standard",
-            "quote": "§6.1 — Aggregate liability under this Addendum is capped at two times (2x) the annual subscription fees."
-          },
-          "solstice": {
-            "notice": "90 days written",
-            "cap": "Uncapped IP & data",
-            "risk": "Needs redline",
-            "quote": "§9.3 — Indemnification and data confidentiality claims are excluded from the general limitation of liability."
-          }
-        },
-        "inspectorTitle": "Source verification",
-        "inspectorEmpty": "Select any contract row to inspect the grounded source clause.",
-        "openInWorkspace": "Open in Workspace"
-      },
-      "settings": {
-        "subtitle": "Manage members, billing, and API credentials for {workspace}.",
-        "inviteAction": "Invite member",
-        "invitedAction": "Invite sent",
-        "tabs": {
-          "members": "Members",
-          "billing": "Billing",
-          "keys": "API Keys"
-        },
-        "billingDesc": "24 of 30 seats active · renews monthly",
-        "paymentRails": "Payment rails",
-        "paymentRailsValue": "Card •••• 4242 · WeChat Pay & Alipay ready",
-        "prodKey": "Production Gateway Key",
-        "members": {
-          "aria": {
-            "name": "Aria Chen",
-            "role": "Owner"
-          },
-          "marcus": {
-            "name": "Marcus Vance",
-            "role": "Admin"
-          },
-          "sora": {
-            "name": "Sora Takahashi",
-            "role": "Developer"
-          },
-          "elena": {
-            "name": "Elena Rostova",
-            "role": "Pending"
-          }
-        }
+      "links": {
+        "docs": "Docs",
+        "status": "Status",
+        "privacy": "Privacy",
+        "terms": "Terms"
       }
     },
     "cofounderMatchDiscoverDeck": {
@@ -2927,26 +2697,44 @@
         "name": "Free",
         "description": "For evaluation workspaces and early product discovery.",
         "cadence": "forever",
-        "features": ["1 project", "1 team member", "Basic AI and content tools"]
+        "features": [
+          "1 project",
+          "1 team member",
+          "Basic AI and content tools"
+        ]
       },
       "pro_monthly": {
         "name": "Pro",
         "description": "For teams that run their work here every day.",
         "cadence": "per month",
-        "features": ["10 projects", "10 team members", "Advanced analytics", "Priority support"]
+        "features": [
+          "10 projects",
+          "10 team members",
+          "Advanced analytics",
+          "Priority support"
+        ]
       },
       "pro_yearly": {
         "name": "Pro Annual",
         "description": "The same Pro workspace with annual planning and lower effective cost.",
         "cadence": "per year",
-        "features": ["Everything in Pro", "Annual invoice cadence", "Reduced monthly equivalent"]
+        "features": [
+          "Everything in Pro",
+          "Annual invoice cadence",
+          "Reduced monthly equivalent"
+        ]
       },
       "enterprise": {
         "name": "Enterprise",
         "description": "For regulated teams that need SSO, audit posture, and contractual support.",
         "cadence": "contract",
         "price": "Custom",
-        "features": ["Unlimited usage policy", "SSO/SAML", "Audit logs", "Dedicated support"]
+        "features": [
+          "Unlimited usage policy",
+          "SSO/SAML",
+          "Audit logs",
+          "Dedicated support"
+        ]
       },
       "manageBilling": "Manage billing",
       "portalHint": "Invoices, payment method and cancellation open in the billing portal.",

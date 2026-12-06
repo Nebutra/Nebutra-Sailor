@@ -54,9 +54,10 @@ export async function createWebhooks(config?: WebhookConfig): Promise<WebhookPro
     case "custom": {
       const { CustomProvider } = await import("./providers/custom");
       const customConfig = config?.provider === "custom" ? config : undefined;
-      if (!shouldAllowMemoryCustomProvider()) {
+      const hasDurableStore = Boolean(customConfig?.stateStore);
+      if (!hasDurableStore && !shouldAllowMemoryCustomProvider()) {
         throw new Error(
-          "Refusing to use in-memory webhook delivery in production. Set ALLOW_MEMORY_WEBHOOKS_IN_PRODUCTION=true for an explicit temporary override.",
+          "Refusing to use in-memory webhook delivery in production. Provide a durable stateStore or set ALLOW_MEMORY_WEBHOOKS_IN_PRODUCTION=true for an explicit temporary override.",
         );
       }
       return new CustomProvider({
@@ -74,6 +75,7 @@ export async function createWebhooks(config?: WebhookConfig): Promise<WebhookPro
         ...(customConfig?.deadLetterStore !== undefined
           ? { deadLetterStore: customConfig.deadLetterStore }
           : {}),
+        ...(customConfig?.stateStore !== undefined ? { stateStore: customConfig.stateStore } : {}),
       });
     }
 

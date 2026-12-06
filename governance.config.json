@@ -7,10 +7,6 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/app/[lang]/(marketing)/ideas/page.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/landing/src/app/[lang]/(marketing)/pricing/page.tsx",
         "count": 1
       },
@@ -119,10 +115,6 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/components/landing/features/showcases/knowledge-rag-showcase.tsx",
-        "count": 4
-      },
-      {
         "file": "apps/landing/src/components/landing/features/showcases/permissions-showcase.tsx",
         "count": 2
       },
@@ -161,30 +153,6 @@
       {
         "file": "apps/landing/src/components/landing/solutions/SolutionsIndex.tsx",
         "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/solutions/vc/VcDirectory.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/landing/src/components/landing/solutions/vc/VcProfile.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/UseCasesSection.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/mockups/DesignMockup.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/mockups/MultimodalMockup.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/mockups/OPCMockup.tsx",
-        "count": 2
       }
     ]
   },
@@ -216,7 +184,6 @@
       "apps/landing/src/app/[lang]/(marketing)/changelog/[version]/page.tsx",
       "apps/landing/src/app/[lang]/(marketing)/features/[name]/page.tsx",
       "apps/landing/src/app/[lang]/(marketing)/get-license/LicenseWizard.tsx",
-      "apps/landing/src/app/[lang]/(marketing)/ideas/page.tsx",
       "apps/landing/src/app/api/og/route.ts",
       "apps/landing/src/components/landing/features/glyphs/status-glyph.tsx",
       "apps/landing/src/lib/constants/resources-data.ts",
@@ -234,7 +201,6 @@
       "apps/web/src/components/api-keys/create-api-key-dialog.tsx",
       "apps/web/src/components/auth/desktop-auth-complete-handoff.tsx",
       "apps/web/src/components/settings/security/security-capabilities.ts",
-      "backends/gateway/src/agents/default-agents.ts",
       "backends/gateway/src/app.ts",
       "backends/gateway/src/routes/ai/gateway.ts",
       "packages/commerce/contracts/src/identity.ts",
@@ -295,8 +261,14 @@
       "^apps/web/src/app/\\[locale\\]/\\(app\\)/organization-invitation/",
       "^apps/web/src/lib/invitations\\.ts$"
     ],
-    "seamPaths": ["^packages/platform/repositories/", "^packages/platform/db/"],
-    "dbAccessors": ["getTenantDb", "getSystemDb"],
+    "seamPaths": [
+      "^packages/platform/repositories/",
+      "^packages/platform/db/"
+    ],
+    "dbAccessors": [
+      "getTenantDb",
+      "getSystemDb"
+    ],
     "allowlist": [
       "apps/web/src/app/api/invitations/[invitationId]/accept/route.ts",
       "apps/web/src/app/api/onboarding/invite-members/route.ts",
@@ -318,7 +290,9 @@
     ]
   },
   "microcopyRules": {
-    "scanRoots": ["apps/web/src"],
+    "scanRoots": [
+      "apps/web/src"
+    ],
     "excludePaths": [
       "/api/",
       "\\.test\\.tsx?$",
@@ -398,10 +372,6 @@
         "count": 8
       },
       {
-        "file": "apps/landing/src/components/landing/use-cases/mockups/EnterpriseMockup.tsx",
-        "count": 8
-      },
-      {
         "file": "apps/landing/src/components/landing/capability-cards/AIGatewayCard.tsx",
         "count": 3
       },
@@ -415,14 +385,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/showcases/search-showcase.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/mockups/DesignMockup.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/mockups/EDAMMockup.tsx",
         "count": 7
       },
       {
@@ -446,19 +408,11 @@
         "count": 6
       },
       {
-        "file": "apps/landing/src/components/landing/features/showcases/knowledge-rag-showcase.tsx",
-        "count": 6
-      },
-      {
         "file": "apps/landing/src/components/landing/FooterMinimal.tsx",
         "count": 6
       },
       {
         "file": "apps/landing/src/components/landing/HeroMockupWindow.tsx",
-        "count": 6
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/mockups/IPMockup.tsx",
         "count": 6
       },
       {
@@ -507,14 +461,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/showcases/billing-showcase.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/mockups/MultimodalMockup.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/mockups/OPCMockup.tsx",
         "count": 5
       },
       {
@@ -670,10 +616,6 @@
         "count": 3
       },
       {
-        "file": "apps/landing/src/components/landing/solutions/vc/VcDirectory.tsx",
-        "count": 3
-      },
-      {
         "file": "apps/mail-preview/src/components/sidebar.tsx",
         "count": 3
       },
@@ -790,10 +732,6 @@
         "count": 2
       },
       {
-        "file": "apps/landing/src/components/landing/solutions/vc/VcProfile.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/web/src/components/connectors/connectors-hub.tsx",
         "count": 2
       },
@@ -870,10 +808,6 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/components/landing/features/showcases/agent-runtime-showcase.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/landing/src/components/landing/features/showcases/auth-showcase.tsx",
         "count": 1
       },
@@ -895,14 +829,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/news-archive.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/UseCasesSection.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/ui/globe-stickers.tsx",
         "count": 1
       },
       {
@@ -1039,10 +965,6 @@
         "count": 4
       },
       {
-        "file": "apps/landing/src/components/landing/solutions/vc/VcDirectory.tsx",
-        "count": 3
-      },
-      {
         "file": "apps/web/src/components/admin/access-invite-issuer.tsx",
         "count": 3
       },
@@ -1172,10 +1094,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/news-rail-carousel.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/use-cases/UseCasesSection.tsx",
         "count": 1
       },
       {
@@ -1484,7 +1402,10 @@
     "allowlist": {}
   },
   "siteClaims": {
-    "scanRoots": ["apps/landing/src", "apps/landing/messages"],
+    "scanRoots": [
+      "apps/landing/src",
+      "apps/landing/messages"
+    ],
     "excludePaths": [
       "\\.test\\.tsx?$",
       "/__tests__/",
@@ -1910,10 +1831,6 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/components/landing/solutions/vc/VcDirectory.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/web/src/app/(app)/admin/platform/fleet/page.tsx",
         "count": 1
       },
@@ -2117,10 +2034,6 @@
       {
         "file": "apps/landing/src/components/status/uptime-bar.tsx",
         "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/ui/globe-stickers.tsx",
-        "count": 3
       },
       {
         "file": "apps/sailor-docs/src/components/feedback/client.tsx",

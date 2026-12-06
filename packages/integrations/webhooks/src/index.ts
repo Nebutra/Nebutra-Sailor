@@ -47,4 +47,5 @@ export {
   WebhookMessageSchema,
   type WebhookProvider,
   type WebhookProviderType,
+  type WebhookStateStore,
 } from "./types";

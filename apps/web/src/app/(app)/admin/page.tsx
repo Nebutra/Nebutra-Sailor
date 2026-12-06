@@ -64,7 +64,7 @@ async function WorkspaceMetrics() {
   const snapshotMeta = [
     { label: t("meta.snapshot"), value: snapshotValue },
     { label: t("meta.cadence"), value: t("meta.daily") },
-    { label: t("meta.tenant"), value: summary.tenantId },
+    { label: t("meta.tenant"), value: summary.tenantId || "—" },
   ];
 
   const metrics = [

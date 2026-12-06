@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { getPublicBillingPlans } from "../lib/billing-plans.js";
 import { getUsageSnapshot } from "../middlewares/usageMetering.js";
 import { protectedProcedure, publicProcedure, router } from "./init.js";
 
@@ -14,11 +15,7 @@ const billingRouter = router({
     .input(z.object({ orgId: z.string().min(1) }))
     .query(({ input }) => getUsageSnapshot(input.orgId)),
 
-  getPlans: publicProcedure.query(() => [
-    { slug: "FREE", name: "Free", priceMonthly: 0 },
-    { slug: "PRO", name: "Pro", priceMonthly: 29 },
-    { slug: "ENTERPRISE", name: "Enterprise", priceMonthly: null },
-  ]),
+  getPlans: publicProcedure.query(() => getPublicBillingPlans()),
 });
 
 export const trpcRouter = router({

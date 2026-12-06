@@ -45,15 +45,15 @@ export const metadata: Metadata = {
   ...getSiteMetadata({ service: "app" }),
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: `${brand.name} - AI-native SaaS console`,
+    default: `${brand.name} - Workspace`,
     template: `%s - ${brand.name}`,
   },
-  description: `Public intelligence surface for ${brand.name}'s AI-native SaaS platform. Sign in to activate private workspaces, chat, analytics, billing, and administration.`,
+  description: `Multi-tenant SaaS workspace for ${brand.name}. Sign in to manage connectors, API keys, webhooks, provider credentials, and billing.`,
   openGraph: {
     type: "website",
     siteName: brand.name,
-    title: `${brand.name} - AI-native SaaS console`,
-    description: `Public intelligence surface for ${brand.name}'s AI-native SaaS platform with private services behind account access.`,
+    title: `${brand.name} - Workspace`,
+    description: `Multi-tenant SaaS workspace for ${brand.name}. Sign in to access your organization console.`,
   },
   // Cookie-based i18n: no per-locale URLs exist, so no languages map.
   alternates: {

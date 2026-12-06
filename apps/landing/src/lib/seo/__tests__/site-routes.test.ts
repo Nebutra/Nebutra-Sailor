@@ -79,9 +79,9 @@ describe("site SEO route registry", () => {
     expect(PUBLIC_SEO_ROUTES.every((route) => route.path.startsWith("/"))).toBe(true);
   });
 
-  it("includes a follow link to the public Forge origin in JSON-LD navigation", () => {
+  it("includes a follow link to the public Router origin in JSON-LD navigation", () => {
     expect(getPublicNavigationItems()).toEqual(
-      expect.arrayContaining([{ name: "Forge", url: getBrandOrigin("forge") }]),
+      expect.arrayContaining([{ name: "Router", url: getBrandOrigin("router") }]),
     );
   });
 });

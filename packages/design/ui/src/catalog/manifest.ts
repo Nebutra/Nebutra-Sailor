@@ -1789,7 +1789,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     id: "animated-gradient-text",
     title: "Animated Gradient Text",
     category: "text-motion",
-    status: "stable",
+    status: "experimental",
     import: "@nebutra/ui/primitives",
     files: ["primitives/animated-gradient-text.tsx"],
     demos: ["animated-gradient-text-demo"],

@@ -16,7 +16,7 @@ describe("open platform catalog", () => {
     expect(byId.docs?.href).toBe(getDocsUrl());
     expect(byId.api?.href).toBe(getBrandOrigin("api"));
     expect(byId.router?.href).toBe(getBrandOrigin("router"));
-    expect(byId.forge?.href).toBe(getBrandOrigin("forge"));
+    expect(byId.forge).toBeUndefined();
     expect(byId.status?.href).toBe(getBrandOrigin("status"));
     expect(OPEN_PLATFORM_ITEMS.every((item) => !item.href.includes("api.open."))).toBe(true);
   });

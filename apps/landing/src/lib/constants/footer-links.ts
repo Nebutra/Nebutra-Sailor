@@ -1,4 +1,3 @@
-import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
 import { createPublicDocsUrl } from "@/lib/docs-links";
 import { hereOnly, type SiteId } from "@/site-map";
 
@@ -22,7 +21,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     titleKey: "product",
     links: [
       { labelKey: "features", href: "/features" },
-      { labelKey: "forge", href: getBrandOrigin("forge"), external: true, site: "nebutra" },
       { labelKey: "pricing", href: "/pricing" },
       { labelKey: "changelog", href: "/changelog" },
       { labelKey: "roadmap", href: "/roadmap" },
@@ -34,7 +32,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { labelKey: "blog", href: "/blog" },
       { labelKey: "playbook", href: "/playbook" },
-      { labelKey: "ideas", href: "/ideas" },
       { labelKey: "opc", href: "/about/products" },
     ],
   },

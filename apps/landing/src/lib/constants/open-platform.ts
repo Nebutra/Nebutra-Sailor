@@ -9,16 +9,7 @@
  */
 
 import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
-import {
-  BookOpen,
-  GitBranch,
-  Key,
-  Lightning,
-  Notification,
-  Route,
-  Shield,
-  Wrench,
-} from "@nebutra/icons";
+import { BookOpen, GitBranch, Key, Lightning, Notification, Route, Shield } from "@nebutra/icons";
 import type { ComponentType } from "react";
 import { createPublicDocsUrl } from "@/lib/docs-links";
 import { env } from "@/lib/env";
@@ -60,12 +51,6 @@ export const OPEN_PLATFORM_ITEMS: OpenPlatformItem[] = [
     group: "catalog",
     icon: GitBranch,
     href: getBrandOrigin("router"),
-  },
-  {
-    id: "forge",
-    group: "catalog",
-    icon: Wrench,
-    href: getBrandOrigin("forge"),
   },
   {
     id: "sso",

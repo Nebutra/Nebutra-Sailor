@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { StarterAppWorkspace } from "@/components/starter/starter-app-workspace";
 import type { Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { unpublishedSet } from "@/lib/seo/site-routes";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -12,6 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description: t("pageDescription"),
     path: "/app",
     locale: lang as Locale,
+    publishedIn: unpublishedSet("/app"),
   });
 }
 

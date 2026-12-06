@@ -161,7 +161,6 @@ const ALL_SEO_ROUTES: ReadonlyArray<SeoRouteEntry> = [
   { pattern: "/careers", changeFrequency: "weekly", priority: 0.6, localization: "ui" },
   { pattern: "/investors", changeFrequency: "monthly", priority: 0.6, localization: "ui" },
   { pattern: "/consulting", changeFrequency: "monthly", priority: 0.7, localization: "ui" },
-  { pattern: "/ideas", changeFrequency: "weekly", priority: 0.6, localization: "ui" },
   { pattern: "/about/products", changeFrequency: "monthly", priority: 0.6, localization: "ui" },
   {
     pattern: "/contact",
@@ -216,18 +215,6 @@ const ALL_SEO_ROUTES: ReadonlyArray<SeoRouteEntry> = [
   { pattern: "/changelog/*", changeFrequency: "monthly", priority: 0.5, localization: "content" },
   { pattern: "/features/*", changeFrequency: "monthly", priority: 0.6, localization: "content" },
   { pattern: "/solutions/*", changeFrequency: "monthly", priority: 0.65, localization: "content" },
-  {
-    pattern: "/solutions/china-vc/*",
-    changeFrequency: "monthly",
-    priority: 0.4,
-    localization: "content",
-  },
-  {
-    pattern: "/solutions/global-vc/*",
-    changeFrequency: "monthly",
-    priority: 0.4,
-    localization: "content",
-  },
 
   // ── Served but never canonical ──────────────────────────────────
   // `none` is not "unclassified" — it is the explicit decision that the URL is
@@ -280,7 +267,7 @@ const EXACT_ENTRIES: ReadonlyMap<string, SeoRouteEntry> = new Map(
   SEO_ROUTE_REGISTRY.filter((entry) => !isWildcard(entry)).map((entry) => [entry.pattern, entry]),
 );
 
-// Longest prefix first so "/solutions/global-vc/*" would win over "/solutions/*".
+// Longest prefix first so more-specific wildcards win over broader ones.
 const WILDCARD_ENTRIES: ReadonlyArray<SeoRouteEntry> = SEO_ROUTE_REGISTRY.filter(isWildcard)
   .slice()
   .sort((a, b) => b.pattern.length - a.pattern.length);

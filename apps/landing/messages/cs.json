@@ -1755,13 +1755,6 @@
       "hq": "HQ"
     }
   },
-  "resourcesCatalog": {
-    "items": {
-      "forge": {
-        "label": "Forge"
-      }
-    }
-  },
   "openPlatform": {
     "items": {
       "api": {
@@ -1769,9 +1762,6 @@
       },
       "router": {
         "title": "Router"
-      },
-      "forge": {
-        "title": "Forge"
       }
     }
   },

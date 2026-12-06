@@ -26,7 +26,6 @@ export interface GrowthSummary {
   totalEvents: number;
 }
 
-const DEFAULT_DASHBOARD_TENANT = "demo_org";
 const DEFAULT_DATABASE = "nebutra";
 const TENANT_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const DATABASE_RE = /^[A-Za-z_][A-Za-z0-9_]{0,62}$/;
@@ -49,9 +48,9 @@ function emptySummary(tenantId: string): GrowthSummary {
   };
 }
 
-function sanitizeTenantId(value: string): string {
+function sanitizeTenantId(value: string): string | null {
   const trimmed = value.trim();
-  return TENANT_ID_RE.test(trimmed) ? trimmed : DEFAULT_DASHBOARD_TENANT;
+  return TENANT_ID_RE.test(trimmed) ? trimmed : null;
 }
 
 function sanitizeDatabaseName(value: string | undefined): string {
@@ -136,10 +135,11 @@ const getCachedGrowthSummary = unstable_cache(
 );
 
 export async function getGrowthSummary(tenantId?: string): Promise<GrowthSummary> {
-  const rawTenant =
-    tenantId?.trim() || process.env.DEFAULT_DASHBOARD_TENANT_ID || DEFAULT_DASHBOARD_TENANT;
-
+  const rawTenant = tenantId?.trim() || process.env.DEFAULT_DASHBOARD_TENANT_ID || "";
   const resolvedTenant = sanitizeTenantId(rawTenant);
+  if (!resolvedTenant) {
+    return emptySummary("");
+  }
   return getCachedGrowthSummary(resolvedTenant);
 }
 
@@ -192,9 +192,10 @@ const getCachedGrowthTimeSeries = unstable_cache(
 );
 
 export async function getGrowthTimeSeries(tenantId?: string, days = 30): Promise<GrowthSummary[]> {
-  const rawTenant =
-    tenantId?.trim() || process.env.DEFAULT_DASHBOARD_TENANT_ID || DEFAULT_DASHBOARD_TENANT;
-
+  const rawTenant = tenantId?.trim() || process.env.DEFAULT_DASHBOARD_TENANT_ID || "";
   const resolvedTenant = sanitizeTenantId(rawTenant);
+  if (!resolvedTenant) {
+    return [];
+  }
   return getCachedGrowthTimeSeries(resolvedTenant, days);
 }

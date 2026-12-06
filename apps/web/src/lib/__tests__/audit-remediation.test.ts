@@ -186,7 +186,7 @@ describe("UI/UX audit remediation invariants", () => {
     const brandAssets = readFromRepo("apps/web/src/components/brand/brand-assets.tsx");
     const shell = readFromRepo("apps/web/src/app/providers/design-system-shell.tsx");
     const publicChrome = readFromRepo("apps/web/src/components/navigation/public-page-chrome.tsx");
-    const demoEmbed = readFromRepo("apps/web/src/app/demo/embed/page.tsx");
+    const publicEntry = readFromRepo("apps/web/src/app/(public)/page.tsx");
     const studio = readFromRepo("apps/landing/src/nebutra/studio/studio-workbench.tsx");
 
     expect(brandAssets).toContain('from "@nebutra/brand"');
@@ -204,8 +204,9 @@ describe("UI/UX audit remediation invariants", () => {
     expect(shell).not.toContain('role="img"');
     expect(publicChrome).toContain("BrandLogo");
     expect(publicChrome).not.toContain('alt="Nebutra"');
-    expect(demoEmbed).toContain("BrandLogo");
-    expect(demoEmbed).not.toContain("Nebutra Sailor Dashboard");
+    expect(publicEntry).toContain("BrandLogo");
+    expect(publicEntry).not.toContain("Nebutra Sailor Dashboard");
+    expect(publicEntry).not.toContain("demo_org");
     expect(studio).toContain("Sailor Studio");
     expect(studio).not.toContain("BrandLogo");
     expect(studio).not.toContain("ThemeBrandMark");

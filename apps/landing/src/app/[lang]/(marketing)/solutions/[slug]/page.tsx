@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FinalCTA } from "@/components/landing";
-import { ChinaVcSolution } from "@/components/landing/solutions/china-vc/ChinaVcSolution";
-import { GlobalVcSolution } from "@/components/landing/solutions/global-vc/GlobalVcSolution";
 import { SolutionPage } from "@/components/landing/solutions/SolutionPage";
 import { prerenderDefaultLocale } from "@/i18n/prerender";
 import { type Locale, routing } from "@/i18n/routing";
@@ -58,13 +56,7 @@ export default async function SolutionDetailPage({ params }: SolutionDetailPageP
       id="main-content"
       className="relative flex-1 overflow-hidden bg-background selection:bg-primary/30"
     >
-      {solution.slug === "china-vc" ? (
-        <ChinaVcSolution locale={lang as Locale} />
-      ) : solution.slug === "global-vc" ? (
-        <GlobalVcSolution locale={lang as Locale} />
-      ) : (
-        <SolutionPage solution={solution} locale={lang as Locale} />
-      )}
+      <SolutionPage solution={solution} locale={lang as Locale} />
       <FinalCTA />
     </main>
   );

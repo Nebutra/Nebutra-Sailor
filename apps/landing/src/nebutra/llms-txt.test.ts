@@ -8,6 +8,7 @@ describe("instance /llms.txt product map", () => {
     expect(body).toContain("/features");
     expect(body).toContain("llms.txt");
     expect(body).toContain("Citation");
-    expect(body).toContain(`${getBrandOrigin("forge")}/`);
+    expect(body).toContain(`${getBrandOrigin("router")}/`);
+    expect(body).not.toContain(`${getBrandOrigin("forge")}/`);
   });
 });

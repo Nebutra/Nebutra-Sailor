@@ -14,6 +14,7 @@ import type {
   WebhookEndpoint,
   WebhookMessage,
   WebhookProvider,
+  WebhookStateStore,
 } from "../types";
 
 // =============================================================================
@@ -36,17 +37,64 @@ interface CustomProviderOptions {
   maxRetries?: number;
   initialBackoffSec?: number;
   deadLetterStore?: WebhookDeadLetterStore;
+  stateStore?: WebhookStateStore;
 }
 
-// In-memory state (dev/test only; use Redis in production)
-interface EndpointRecord {
-  endpoint: WebhookEndpoint;
-  lastDeliveryAt?: Date;
-}
+class InMemoryStateStore implements WebhookStateStore {
+  private endpoints: Map<string, WebhookEndpoint> = new Map();
+  private messages: Map<string, WebhookMessage> = new Map();
+  private attempts: Map<string, WebhookDeliveryAttempt[]> = new Map();
 
-interface MessageRecord {
-  message: WebhookMessage;
-  attempts: Map<string, WebhookDeliveryAttempt[]>; // endpointId -> attempts
+  async saveEndpoint(endpoint: WebhookEndpoint): Promise<void> {
+    this.endpoints.set(endpoint.id, endpoint);
+  }
+
+  async getEndpoint(endpointId: string): Promise<WebhookEndpoint | null> {
+    return this.endpoints.get(endpointId) ?? null;
+  }
+
+  async deleteEndpoint(endpointId: string): Promise<void> {
+    this.endpoints.delete(endpointId);
+  }
+
+  async listEndpoints(tenantId: string): Promise<WebhookEndpoint[]> {
+    const results: WebhookEndpoint[] = [];
+    for (const endpoint of this.endpoints.values()) {
+      if (endpoint.tenantId === tenantId) {
+        results.push(endpoint);
+      }
+    }
+    return results;
+  }
+
+  async saveMessage(message: WebhookMessage): Promise<void> {
+    this.messages.set(message.id, message);
+  }
+
+  async getMessage(messageId: string): Promise<WebhookMessage | null> {
+    return this.messages.get(messageId) ?? null;
+  }
+
+  async recordAttempt(attempt: WebhookDeliveryAttempt): Promise<void> {
+    const existing = this.attempts.get(attempt.messageId) ?? [];
+    const idx = existing.findIndex((item) => item.id === attempt.id);
+    if (idx >= 0) {
+      existing[idx] = { ...attempt };
+    } else {
+      existing.push({ ...attempt });
+    }
+    this.attempts.set(attempt.messageId, existing);
+  }
+
+  async listAttempts(messageId: string): Promise<WebhookDeliveryAttempt[]> {
+    return [...(this.attempts.get(messageId) ?? [])];
+  }
+
+  async clear(): Promise<void> {
+    this.endpoints.clear();
+    this.messages.clear();
+    this.attempts.clear();
+  }
 }
 
 // Exponential backoff schedule (in seconds)
@@ -82,8 +130,8 @@ class InMemoryDeadLetterStore implements WebhookDeadLetterStore {
 
 export class CustomProvider implements WebhookProvider {
   readonly name = "custom" as const;
-  private endpoints: Map<string, EndpointRecord> = new Map();
-  private messages: Map<string, MessageRecord> = new Map();
+  private stateStore: WebhookStateStore;
+  private ownsStateStore: boolean;
   private deadLetterStore: WebhookDeadLetterStore;
   private ownsDeadLetterStore: boolean;
   private maxRetries: number;
@@ -95,12 +143,15 @@ export class CustomProvider implements WebhookProvider {
   constructor(options: CustomProviderOptions = {}) {
     this.maxRetries = options.maxRetries ?? 6;
     this.initialBackoffSec = options.initialBackoffSec ?? 5;
+    this.stateStore = options.stateStore ?? new InMemoryStateStore();
+    this.ownsStateStore = options.stateStore === undefined;
     this.deadLetterStore = options.deadLetterStore ?? new InMemoryDeadLetterStore();
     this.ownsDeadLetterStore = options.deadLetterStore === undefined;
 
     logger.info("[webhooks:custom] Provider initialized", {
       maxRetries: this.maxRetries,
       initialBackoffSec: this.initialBackoffSec,
+      durableStore: !this.ownsStateStore,
     });
   }
 
@@ -123,7 +174,7 @@ export class CustomProvider implements WebhookProvider {
       metadata: endpoint.metadata,
     };
 
-    this.endpoints.set(id, { endpoint: created });
+    await this.stateStore.saveEndpoint(created);
     logger.info("[webhooks:custom] Endpoint created", { endpointId: id, url: endpoint.url });
 
     return created;
@@ -133,37 +184,29 @@ export class CustomProvider implements WebhookProvider {
     endpointId: string,
     updates: Partial<Omit<WebhookEndpoint, "id" | "secret" | "tenantId" | "createdAt">>,
   ): Promise<WebhookEndpoint> {
-    const record = this.endpoints.get(endpointId);
-    if (!record) {
+    const existing = await this.stateStore.getEndpoint(endpointId);
+    if (!existing) {
       throw new Error(`Endpoint not found: ${endpointId}`);
     }
 
     const updated: WebhookEndpoint = {
-      ...record.endpoint,
+      ...existing,
       ...updates,
     };
 
-    this.endpoints.set(endpointId, { endpoint: updated });
+    await this.stateStore.saveEndpoint(updated);
     logger.info("[webhooks:custom] Endpoint updated", { endpointId });
 
     return updated;
   }
 
   async deleteEndpoint(endpointId: string): Promise<void> {
-    this.endpoints.delete(endpointId);
+    await this.stateStore.deleteEndpoint(endpointId);
     logger.info("[webhooks:custom] Endpoint deleted", { endpointId });
   }
 
   async listEndpoints(tenantId: string): Promise<WebhookEndpoint[]> {
-    const endpoints: WebhookEndpoint[] = [];
-
-    for (const record of this.endpoints.values()) {
-      if (record.endpoint.tenantId === tenantId) {
-        endpoints.push(record.endpoint);
-      }
-    }
-
-    return endpoints;
+    return this.stateStore.listEndpoints(tenantId);
   }
 
   async sendEvent(event: Omit<WebhookMessage, "id" | "timestamp">): Promise<string> {
@@ -178,13 +221,7 @@ export class CustomProvider implements WebhookProvider {
       tenantId: event.tenantId,
     };
 
-    // Create message record with empty attempts
-    const messageRecord: MessageRecord = {
-      message,
-      attempts: new Map(),
-    };
-
-    this.messages.set(id, messageRecord);
+    await this.stateStore.saveMessage(message);
 
     logger.info("[webhooks:custom] Event created", { messageId: id, eventType: event.eventType });
 
@@ -228,8 +265,8 @@ export class CustomProvider implements WebhookProvider {
     endpoint: WebhookEndpoint,
     attemptNumber: number,
   ): Promise<void> {
-    const messageRecord = this.messages.get(message.id);
-    if (!messageRecord) return;
+    const persistedMessage = await this.stateStore.getMessage(message.id);
+    if (!persistedMessage) return;
 
     const timestamp = Math.floor(Date.now() / 1000).toString();
     const payload = JSON.stringify(message.payload);
@@ -247,11 +284,7 @@ export class CustomProvider implements WebhookProvider {
       attemptedAt: new Date().toISOString(),
     };
 
-    // Track attempt
-    if (!messageRecord.attempts.has(endpoint.id)) {
-      messageRecord.attempts.set(endpoint.id, []);
-    }
-    messageRecord.attempts.get(endpoint.id)?.push(attempt);
+    await this.stateStore.recordAttempt(attempt);
 
     try {
       const response = await fetch(endpoint.url, {
@@ -272,6 +305,7 @@ export class CustomProvider implements WebhookProvider {
         attempt.status = "success";
         attempt.statusCode = response.status;
         attempt.response = responseText;
+        await this.stateStore.recordAttempt(attempt);
         await this.deadLetterStore.delete(message.id, endpoint.id);
         logger.info("[webhooks:custom] Delivery succeeded", {
           endpointId: endpoint.id,
@@ -294,6 +328,7 @@ export class CustomProvider implements WebhookProvider {
           BACKOFF_SCHEDULE[attemptNumber] ?? BACKOFF_SCHEDULE[BACKOFF_SCHEDULE.length - 1] ?? 21600;
         const nextRetryAt = new Date(Date.now() + backoffSec * 1000);
         attempt.nextRetryAt = nextRetryAt.toISOString();
+        await this.stateStore.recordAttempt(attempt);
 
         logger.info("[webhooks:custom] Scheduling retry", {
           endpointId: endpoint.id,
@@ -312,6 +347,7 @@ export class CustomProvider implements WebhookProvider {
 
         this.pendingRetries.set(retryKey, timeoutId);
       } else {
+        await this.stateStore.recordAttempt(attempt);
         await this.recordDeadLetter(message, endpoint, attempt);
       }
     }
@@ -350,16 +386,7 @@ export class CustomProvider implements WebhookProvider {
   }
 
   async getDeliveryAttempts(messageId: string): Promise<WebhookDeliveryAttempt[]> {
-    const messageRecord = this.messages.get(messageId);
-    if (!messageRecord) {
-      return [];
-    }
-
-    const all: WebhookDeliveryAttempt[] = [];
-    for (const attempts of messageRecord.attempts.values()) {
-      all.push(...attempts);
-    }
-
+    const all = await this.stateStore.listAttempts(messageId);
     return all.sort(
       (a, b) => new Date(a.attemptedAt).getTime() - new Date(b.attemptedAt).getTime(),
     );
@@ -374,27 +401,27 @@ export class CustomProvider implements WebhookProvider {
   }
 
   async retryMessage(messageId: string, endpointId: string): Promise<void> {
-    const messageRecord = this.messages.get(messageId);
-    const endpoint = this.endpoints.get(endpointId);
+    const message = await this.stateStore.getMessage(messageId);
+    const endpoint = await this.stateStore.getEndpoint(endpointId);
 
-    if (!messageRecord || !endpoint) {
+    if (!message || !endpoint) {
       throw new Error("Message or endpoint not found");
     }
 
     logger.info("[webhooks:custom] Manual retry triggered", { messageId, endpointId });
 
     // Immediately attempt delivery
-    await this.deliverToEndpoint(messageRecord.message, endpoint.endpoint, 0);
+    await this.deliverToEndpoint(message, endpoint, 0);
   }
 
   async rotateSecret(endpointId: string): Promise<string> {
-    const record = this.endpoints.get(endpointId);
-    if (!record) {
+    const existing = await this.stateStore.getEndpoint(endpointId);
+    if (!existing) {
       throw new Error(`Endpoint not found: ${endpointId}`);
     }
 
     const newSecret = generateSecret();
-    record.endpoint.secret = newSecret;
+    await this.stateStore.saveEndpoint({ ...existing, secret: newSecret });
 
     logger.info("[webhooks:custom] Secret rotated", { endpointId });
     return newSecret;
@@ -426,8 +453,9 @@ export class CustomProvider implements WebhookProvider {
     }
 
     this.pendingRetries.clear();
-    this.endpoints.clear();
-    this.messages.clear();
+    if (this.ownsStateStore) {
+      await this.stateStore.clear?.();
+    }
     if (this.ownsDeadLetterStore) {
       await this.deadLetterStore.clear?.();
     }
