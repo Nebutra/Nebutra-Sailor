@@ -16,7 +16,17 @@ onMounted(() => {
     render();
   }
 });
-watch(() => [props.section, props.analyticsConsent, props.diagnostics], render);
+watch(
+  () => [
+    props.section,
+    props.analyticsConsent,
+    props.diagnostics,
+    props.syncKey,
+    props.cloudConnected,
+    props.activeSymbol,
+  ],
+  render,
+);
 onBeforeUnmount(() => root?.unmount());
 </script>
 <template><div ref="host" /></template>

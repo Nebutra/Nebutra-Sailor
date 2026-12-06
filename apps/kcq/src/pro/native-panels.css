@@ -1,0 +1,365 @@
+/*
+ * 原生侧边栏扩展样式（24h 云端盯盘页签 + 财经日历面板 + MCP/同步弹窗内容）。
+ * 完全对齐 KCQ SidePanelHeader / WatchlistPanel / AlertPanel 的 12px 无框通栏语言。
+ */
+
+.cloud-alerts {
+  display: flex;
+  flex-direction: column;
+  color: var(--klc-color-ui-text);
+  font-size: 12px;
+}
+
+.cloud-alerts__composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid var(--klc-color-border-light);
+}
+
+.cloud-alerts__status-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cloud-alerts__caption {
+  color: var(--klc-color-ui-muted);
+  font-size: 11px;
+}
+
+.cloud-alerts__pill {
+  padding: 1px 6px;
+  border-radius: var(--klc-radius-xs, 4px);
+  background: var(--klc-color-ui-control-background);
+  color: var(--klc-color-ui-muted);
+  font-size: 11px;
+}
+
+.cloud-alerts__pill.is-online {
+  color: var(--klc-color-performance-positive);
+}
+
+.cloud-alerts__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cloud-alerts__import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.cloud-alerts__two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cloud-alerts__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--klc-color-ui-muted);
+  font-size: 11px;
+}
+
+.cloud-alerts__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.cloud-alerts__error {
+  margin: 0;
+  color: var(--klc-color-ui-danger-text);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.cloud-alerts__ok {
+  margin: 0;
+  color: var(--klc-color-performance-positive);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.cloud-alerts__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px 4px;
+  color: var(--klc-color-ui-muted);
+  font-size: 11px;
+}
+
+.cloud-alerts__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cloud-alerts__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  transition: background-color 150ms ease;
+}
+
+@media (hover: hover) {
+  .cloud-alerts__row:hover {
+    background-color: var(--klc-color-ui-hover);
+  }
+}
+
+.cloud-alerts__row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cloud-alerts__row-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cloud-alerts__sym {
+  font-family: var(--klc-font-family-mono, monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--klc-color-ui-text);
+}
+
+.cloud-alerts__cond {
+  color: var(--klc-color-ui-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.cloud-alerts__row-sub {
+  color: var(--klc-color-ui-muted);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloud-alerts__receipt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  font-size: 11px;
+}
+
+.cloud-alerts__receipt-text {
+  color: var(--klc-color-ui-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloud-alerts__time {
+  color: var(--klc-color-ui-muted);
+  font-family: var(--klc-font-family-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 右侧栏财经日历 ── */
+
+.calendar-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--klc-color-ui-text);
+  background: var(--klc-color-ui-surround-background);
+  font-size: 12px;
+}
+
+.calendar-panel__tabs {
+  flex: 0 0 auto;
+  padding-inline: 12px;
+}
+
+.calendar-panel__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 12px;
+  overscroll-behavior-y: contain;
+}
+
+.calendar-date-group__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 12px 4px;
+  background: var(--klc-color-ui-surround-background);
+  color: var(--klc-color-ui-muted);
+  font-family: var(--klc-font-family-mono, monospace);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-date-group__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calendar-item {
+  border-bottom: 1px solid var(--klc-color-border-light);
+}
+
+.calendar-item__btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+@media (hover: hover) {
+  .calendar-item__btn:hover {
+    background-color: var(--klc-color-ui-hover);
+  }
+}
+
+.calendar-item__btn:focus-visible {
+  background-color: var(--klc-color-ui-hover);
+  outline: none;
+}
+
+.calendar-item__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.calendar-item__tag {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: var(--klc-radius-xs, 4px);
+  background: var(--klc-color-ui-control-background);
+  color: var(--klc-color-ui-muted);
+  font-size: 10px;
+}
+
+.calendar-item__tag.is-macro {
+  color: var(--klc-color-performance-negative);
+}
+
+.calendar-item__tag.is-earnings {
+  color: var(--klc-color-ui-accent);
+}
+
+.calendar-item__tag.is-dividend {
+  color: var(--klc-color-performance-positive);
+}
+
+.calendar-item__sym {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--klc-color-ui-muted);
+  font-size: 11px;
+}
+
+.calendar-item__time {
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: var(--klc-color-ui-muted);
+  font-family: var(--klc-font-family-mono, monospace);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-item__title {
+  color: var(--klc-color-ui-text);
+  line-height: 18px;
+}
+
+.calendar-item__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--klc-color-ui-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-item__stats strong {
+  color: var(--klc-color-ui-text);
+  font-weight: 500;
+}
+
+/* ── 左上角账户菜单打开的 MCP / 云同步设置弹窗辅助排版 ── */
+
+.kcq-dialog-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kcq-code-pill {
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  background: var(--klc-color-ui-control-background);
+  color: var(--klc-color-ui-text);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kcq-code-block {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--klc-color-ui-border);
+  border-radius: var(--radius-md);
+  background: var(--klc-color-ui-background);
+  color: var(--klc-color-ui-text);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.kcq-mcp-tools {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--klc-color-ui-muted);
+  font-size: 12px;
+}
+
+.kcq-mcp-tools strong {
+  color: var(--klc-color-ui-text);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+}

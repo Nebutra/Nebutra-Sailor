@@ -93,7 +93,9 @@ export function useWorkbench(props: WorkbenchProps) {
     if (
       initialSection === "roadmap" ||
       initialSection === "guide" ||
-      initialSection === "feedback"
+      initialSection === "feedback" ||
+      initialSection === "sync" ||
+      initialSection === "mcp"
     ) {
       help.value = initialSection;
     }

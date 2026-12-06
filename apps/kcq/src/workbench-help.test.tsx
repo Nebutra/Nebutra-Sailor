@@ -57,4 +57,16 @@ describe("workbench guidance and support", () => {
       "https://github.com/363045841/KLineChartQuant/issues/431",
     );
   });
+  it("renders cloud workspace sync and MCP setup dialogs cleanly from the account menu", () => {
+    const { rerender } = render(
+      <WorkbenchHelp {...props} section="sync" syncKey="kcq_test_99" cloudConnected />,
+    );
+    expect(screen.getByRole("dialog", { name: "云端跨端同步" })).toBeTruthy();
+    expect(screen.getByText("kcq_test_99")).toBeTruthy();
+
+    rerender(<WorkbenchHelp {...props} section="mcp" activeSymbol="NVDA" />);
+    expect(screen.getByRole("dialog", { name: "接入外部 AI (MCP)" })).toBeTruthy();
+    expect(screen.getByText(/kcq_get_market_snapshot/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: /实测 NVDA 快照/ })).toBeTruthy();
+  });
 });
