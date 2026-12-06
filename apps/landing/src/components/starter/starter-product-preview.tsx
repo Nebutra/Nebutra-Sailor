@@ -80,7 +80,7 @@ export function StarterProductPreview({ brandName }: { brandName: string }) {
                   <SidebarLogoPlate logo={<BrandMark size={13} />} name={brandName} size="sm" />
                   <span className="truncate text-sm font-medium text-foreground">{brandName}</span>
                 </div>
-                <span className="rounded-full border border-border bg-card px-1.5 py-px text-[11px] font-medium text-muted-foreground">
+                <span className="rounded-full border border-border bg-card px-1.5 py-px text-xs font-medium text-muted-foreground">
                   {t("planPro")}
                 </span>
               </div>
@@ -107,7 +107,7 @@ export function StarterProductPreview({ brandName }: { brandName: string }) {
             </div>
 
             <div className="hidden space-y-1 border-t border-border/70 pt-2.5 text-xs text-muted-foreground md:block">
-              <p className="px-1.5 text-[11px] font-medium">{t("recentRuns")}</p>
+              <p className="px-1.5 text-xs font-medium">{t("recentRuns")}</p>
               <p className="truncate rounded-[var(--radius-sm)] bg-muted/70 px-1.5 py-1 text-foreground">
                 {t("runs.renewal.title")}
               </p>
@@ -148,7 +148,7 @@ export function StarterProductPreview({ brandName }: { brandName: string }) {
                         <span className="mt-1.5 size-1 shrink-0 rounded-full bg-muted-foreground" />
                         <span>
                           {t(key)}
-                          <span className="ms-1 inline-flex h-4 min-w-4 items-center justify-center rounded-[var(--radius-xs)] bg-muted px-1 font-mono text-[10px] text-muted-foreground tabular-nums">
+                          <span className="ms-1 inline-flex h-4 min-w-4 items-center justify-center rounded-[var(--radius-xs)] bg-muted px-1 font-mono text-xs text-muted-foreground tabular-nums">
                             {idx + 1}
                           </span>
                         </span>

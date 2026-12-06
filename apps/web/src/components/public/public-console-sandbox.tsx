@@ -823,7 +823,7 @@ export function PublicConsoleSandbox({
           onClick={() => openSettings("members")}
           className="h-8 min-w-0 flex-1 justify-start gap-2 rounded-[var(--radius-md)] px-2 text-xs text-muted-foreground hover:text-foreground"
         >
-          <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-border bg-card text-[10px] font-medium text-foreground">
+          <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-border bg-card text-xs font-medium text-foreground">
             {OWNER_INITIALS}
           </span>
           <span className="truncate font-medium text-foreground">
@@ -1135,7 +1135,7 @@ export function PublicConsoleSandbox({
                                       variant="ghost"
                                       size="tiny"
                                       onClick={() => focusCitation(citeNum)}
-                                      className="ms-1.5 inline-flex h-4 min-w-4 rounded-[var(--radius-xs)] bg-muted px-1 font-mono text-[11px] text-muted-foreground tabular-nums hover:bg-primary/15 hover:text-foreground"
+                                      className="ms-1.5 inline-flex h-4 min-w-4 rounded-[var(--radius-xs)] bg-muted px-1 font-mono text-xs text-muted-foreground tabular-nums hover:bg-primary/15 hover:text-foreground"
                                     >
                                       {citeNum}
                                     </Button>
