@@ -299,7 +299,8 @@ fieldset.chart-empty-actions {
   border: 0;
 }
 .kcq-help {
-  width: min(520px, calc(100vw - 32px));
+  width: min(568px, calc(100vw - 32px));
+  max-width: min(568px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   box-sizing: border-box;
@@ -615,62 +616,6 @@ fieldset.chart-empty-actions {
   color: var(--klc-color-ui-danger);
   margin-top: 8px;
   overflow-wrap: anywhere;
-}
-.kcq-roadmap-list {
-  display: grid;
-  gap: 10px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.kcq-roadmap-card {
-  display: grid;
-  gap: 6px;
-  padding: 12px 14px;
-  border: 1px solid var(--klc-color-ui-border);
-  border-radius: 10px;
-  background: color-mix(in oklab, var(--klc-color-ui-surface) 75%, var(--klc-color-ui-card));
-}
-.kcq-roadmap-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.kcq-roadmap-tag {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: color-mix(
-    in oklab,
-    var(--klc-brand-accent, var(--klc-color-ui-accent)) 16%,
-    transparent
-  );
-  color: var(--klc-brand-accent, var(--klc-color-ui-accent));
-  font-size: 11px;
-  font-weight: 600;
-}
-.kcq-roadmap-issue {
-  font-family: var(--font-mono, monospace);
-  font-size: 11px;
-  color: var(--klc-color-ui-muted);
-  text-decoration: none;
-}
-@media (hover: hover) {
-  .kcq-roadmap-issue:hover {
-    color: var(--klc-color-ui-text);
-    text-decoration: underline;
-  }
-}
-.kcq-roadmap-card strong {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--klc-color-ui-text);
-}
-.kcq-roadmap-card p {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--klc-color-ui-muted);
 }
 @media (max-width: 480px) {
   .profile-content {

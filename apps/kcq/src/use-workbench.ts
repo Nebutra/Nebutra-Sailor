@@ -91,7 +91,6 @@ export function useWorkbench(props: WorkbenchProps) {
     }
     const initialSection = params.get("section");
     if (
-      initialSection === "roadmap" ||
       initialSection === "guide" ||
       initialSection === "feedback" ||
       initialSection === "sync" ||

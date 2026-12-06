@@ -108,9 +108,9 @@
 }
 
 .cloud-alerts__row {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   padding: 6px 12px;
   transition: background-color 150ms ease;
@@ -224,9 +224,10 @@
 }
 
 .calendar-item__btn {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
   width: 100%;
   padding: 8px 12px;
   border: 0;
@@ -236,6 +237,17 @@
   text-align: left;
   cursor: pointer;
   transition: background-color 150ms ease;
+}
+
+.calendar-item__avatar {
+  margin-top: 2px;
+}
+
+.calendar-item__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 @media (hover: hover) {
@@ -256,34 +268,24 @@
   min-width: 0;
 }
 
-.calendar-item__tag {
+.calendar-item__dot {
   flex: 0 0 auto;
-  padding: 1px 5px;
-  border-radius: var(--klc-radius-xs, 4px);
-  background: var(--klc-color-ui-control-background);
-  color: var(--klc-color-ui-muted);
-  font-size: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--klc-color-ui-muted);
 }
 
-.calendar-item__tag.is-macro {
-  color: var(--klc-color-performance-negative);
+.calendar-item__dot.is-macro {
+  background: var(--klc-color-performance-negative);
 }
 
-.calendar-item__tag.is-earnings {
-  color: var(--klc-color-ui-accent);
+.calendar-item__dot.is-earnings {
+  background: var(--klc-color-ui-accent);
 }
 
-.calendar-item__tag.is-dividend {
-  color: var(--klc-color-performance-positive);
-}
-
-.calendar-item__sym {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--klc-color-ui-muted);
-  font-size: 11px;
+.calendar-item__dot.is-dividend {
+  background: var(--klc-color-performance-positive);
 }
 
 .calendar-item__time {
@@ -296,6 +298,10 @@
 }
 
 .calendar-item__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--klc-color-ui-text);
   line-height: 18px;
 }
@@ -317,6 +323,9 @@
 /* ── 左上角账户菜单打开的 MCP / 云同步设置弹窗辅助排版 ── */
 
 .kcq-dialog-row {
+  margin: 0;
+  padding: 0;
+  border: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -349,17 +358,37 @@
   overflow-y: auto;
 }
 
+.kcq-client-logo {
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  object-fit: contain;
+}
+
 .kcq-mcp-tools {
   margin: 0;
-  padding-left: 18px;
+  padding: 0;
+  list-style: none;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   color: var(--klc-color-ui-muted);
   font-size: 12px;
 }
 
+.kcq-mcp-tools li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--klc-color-border-light);
+  border-radius: var(--radius-md);
+  background: var(--klc-color-ui-background);
+}
+
 .kcq-mcp-tools strong {
   color: var(--klc-color-ui-text);
   font-family: var(--font-mono, monospace);
-  font-size: 12px;
+  font-size: 11px;
 }
