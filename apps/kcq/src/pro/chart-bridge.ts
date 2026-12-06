@@ -2,10 +2,10 @@ import type { ChartController, DrawingObject, KLineData } from "@363045841yyt/kl
 import type { BacktestTrade } from "./backtest-engine";
 
 const MAIN_PANE = "main";
-const COLOR_UP = "#089981";
-const COLOR_DOWN = "#f23645";
-const COLOR_ACCENT = "#2962ff";
-const COLOR_AMBER = "#f59e0b";
+const COLOR_UP = "rgb(8, 153, 129)";
+const COLOR_DOWN = "rgb(242, 54, 69)";
+const COLOR_ACCENT = "rgb(41, 98, 255)";
+const COLOR_AMBER = "rgb(245, 158, 11)";
 
 export interface HoveredBarSnapshot {
   readonly timestamp: number;
