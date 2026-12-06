@@ -23,7 +23,7 @@ export async function StarterHero({ locale }: { locale: string }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden px-4 pt-24 pb-12 md:px-6 md:pt-32 md:pb-16"
+      className="relative isolate overflow-hidden px-4 pt-24 pb-16 md:px-6 md:pt-28 md:pb-24"
     >
       <div className="mx-auto flex max-w-text flex-col items-center text-center">
         <h1

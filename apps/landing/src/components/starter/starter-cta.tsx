@@ -9,7 +9,7 @@ export async function StarterCta({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "site.cta" });
   return (
     <section aria-labelledby="cta-title" className="px-4 py-12 md:px-6 md:py-16">
-      <div className="mx-auto flex max-w-content flex-col gap-6 rounded-[var(--radius-xl)] border border-border bg-card p-7 md:flex-row md:items-center md:justify-between md:p-10">
+      <div className="mx-auto flex max-w-wide flex-col gap-6 rounded-[var(--radius-xl)] border border-border bg-card p-7 md:flex-row md:items-center md:justify-between md:p-10">
         <div className="max-w-xl">
           <h2
             id="cta-title"

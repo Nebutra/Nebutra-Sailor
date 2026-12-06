@@ -20,7 +20,7 @@ export function SectionHeading({
 }) {
   const Heading = level === 1 ? "h1" : "h2";
   return (
-    <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-xl"}>
+    <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-3xl"}>
       <Heading
         id={id}
         className="font-heading text-balance text-3xl tracking-tight text-foreground [font-weight:var(--font-weight-heading,500)] md:text-5xl"
