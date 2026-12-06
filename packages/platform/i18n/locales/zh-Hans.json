@@ -1406,6 +1406,17 @@
       "emptyDescription": "创建一个工作空间，开始你的旅程。"
     }
   },
+  "navigation": {
+    "orgSwitcher": {
+      "ariaLabel": "切换组织",
+      "current": "当前",
+      "empty": "没有组织",
+      "selectOrg": "选择组织",
+      "create": "创建组织",
+      "switching": "正在切换…",
+      "error": "组织切换失败，请重试。"
+    }
+  },
   "copy": {
     "usagePage": {
       "remainingThisPeriod": "本周期剩余 {value0} {unit}",
@@ -1505,10 +1516,15 @@
       "workspaceSecondary": "Northstar 实验室",
       "planPro": "专业版",
       "planBusiness": "企业版",
+      "searchPlaceholder": "搜索任务、文档或动作…",
+      "searchEmpty": "未找到匹配项。",
+      "openMenu": "展开导航",
+      "expandSidebar": "展开侧栏",
+      "collapseSidebar": "收起侧栏",
+      "workspaceSettings": "工作空间设置",
       "quickJump": "快捷跳转",
-      "toggleSidebar": "收起或展开侧栏",
-      "newRun": "新建任务",
-      "recentRuns": "近期任务",
+      "newRun": "新建会话",
+      "recentRuns": "最近会话",
       "navAria": "主导航",
       "copy": "复制",
       "copied": "已复制",
@@ -1520,19 +1536,20 @@
       },
       "workspace": {
         "sourcesCount": "{count} 份来源",
-        "artifactToggle": "产物面板",
-        "tabArtifact": "产物",
+        "artifactToggle": "交付产物",
+        "tabArtifact": "交付产物",
         "tabSources": "来源证据",
-        "closeInspector": "收起右侧面板",
+        "closeInspector": "收起面板",
         "emptyTitle": "想让 Agent 先处理哪件事？",
-        "emptySubtitle": "直接选择下方任务模板，或通过 @Vault、@Billing、@Logs 锚定上下文发起指令。",
-        "traceSummary": "已执行 {count} 次工具调用 · 耗时 {duration}",
-        "artifactReady": "已完成来源核验，可直接复制或推送审批",
+        "emptySubtitle": "选择下方任务模板，或通过 @Vault、@Billing、@Logs 锚定上下文发起指令。",
+        "traceSummary": "已检索 {count} 处来源 · 耗时 {duration}",
+        "artifactReady": "已完成 {count} 处原文条款核验",
+        "viewingInPanel": "已在右侧展开",
         "openArtifact": "查看产物",
-        "reviewInInbox": "送入待审队列",
+        "reviewInInbox": "推送审批",
         "composerPlaceholder": "向 Agent 下达指令：审查条款、比对用量或起草备忘录…",
         "send": "运行",
-        "generatedReply": "已基于当前工作空间上下文执行「{prompt}」，核验 2 条原始文档证据，并在右侧产物面板更新了结构化摘要。"
+        "generatedReply": "已基于当前工作空间上下文执行「{prompt}」，核验 2 条原始文档证据并更新了交付产物。"
       },
       "runs": {
         "renewal": {
@@ -1572,12 +1589,18 @@
         }
       },
       "inbox": {
-        "pendingSummary": "{count} 项待审批",
+        "filterPending": "待处理",
+        "filterResolved": "已处理",
+        "emptyFiltered": "当前视图下没有待处理事项。",
+        "resetDemo": "重置示例队列",
+        "triggerLabel": "触发来源",
+        "targetLabel": "变更对象",
+        "policyLabel": "策略校验",
         "diffHeader": "待执行变更对比",
         "approveAction": "批准并执行",
         "dismissAction": "忽略",
         "status": {
-          "pending": "待审阅",
+          "pending": "待处理",
           "approved": "已批准",
           "dismissed": "已忽略"
         },
@@ -1587,6 +1610,8 @@
             "title": "退还重复扣款账单 #INV-8841",
             "meta": "网络重试期间客户银行卡被扣款两次（$288.00）。",
             "time": "6 分钟前",
+            "trigger": "支付网关回调 · 重复扣款拦截",
+            "target": "Northstar Labs · 尾号 4242 信用卡",
             "before": "账单 #INV-8841 · 已结算 2 笔重复扣款（$576.00）",
             "after": "向尾号 4242 银行卡原路退还 $288.00 并发送退款回执",
             "policy": "符合 $500 额度策略"
@@ -1596,6 +1621,8 @@
             "title": "发送主协议 §8.2 责任上限反修订稿",
             "meta": "在 Northstar 续约协议中恢复 12 个月累计赔偿上限。",
             "time": "24 分钟前",
+            "trigger": "知识库归档 · Northstar_MSA_2026.pdf",
+            "target": "第 8.2 条 · 赔偿责任限制",
             "before": "§8.2 数据安全与保密违约不设责任上限",
             "after": "§8.2 恢复 12 个月服务费上限（数据泄露设 2 倍封顶）",
             "policy": "需法务负责人确认"
@@ -1605,6 +1632,8 @@
             "title": "轮换即将过期的 Webhook 签名密钥",
             "meta": "账单回调通道主签名密钥将在 48 小时后失效。",
             "time": "1 小时前",
+            "trigger": "定时密钥生命周期巡检",
+            "target": "回调端点 ep_live_billing_hooks",
             "before": "旧密钥 whsec_prod_4b81（48 小时后过期）",
             "after": "启用新密钥 whsec_prod_9c20（保留 24 小时双密钥过渡）",
             "policy": "零中断校验通过"
@@ -1614,6 +1643,7 @@
             "title": "合并 PR #418：为结账签名密钥启用缓存",
             "meta": "修复亚太节点 P95 延迟飙升（+14 / -6 行，382 项测试通过）。",
             "time": "2 小时前",
+            "trigger": "延迟告警 · 亚太东部 P95 > 400ms",
             "before": "每次直连查询密钥 — P95 468 ms",
             "after": "启用 5 分钟本地缓存 — P95 降至 44 ms",
             "policy": "CI 校验全部通过"
@@ -1621,15 +1651,15 @@
         }
       },
       "matrix": {
-        "meta": "{rows} 份文档 · {cols} 列提取",
-        "addColumn": "运行「风险评级」列",
-        "columnAdded": "已运行风险评级列",
+        "meta": "{rows} 份文档 · {cols} 项字段",
+        "addColumn": "提取风险列",
+        "columnAdded": "已提取风险列",
         "colDocument": "源文档",
-        "colValue": "合同金额",
+        "colValue": "年合同额",
         "colNotice": "续约通知期",
         "colCap": "赔偿上限",
         "colRisk": "AI 风险标识",
-        "citationLabel": "点击任意行即可核验原文条款",
+        "citationLabel": "原文条款核验",
         "rows": {
           "northstar": {
             "notice": "提前 30 天书面",
@@ -1654,23 +1684,51 @@
             "cap": "12 个月服务费",
             "risk": "标准条款",
             "quote": "§2.3 — 协议按年续签，提前 30 天电子通知即可变更，适用 12 个月责任上限。"
+          },
+          "meridian": {
+            "notice": "提前 30 天书面",
+            "cap": "年度费用 2 倍",
+            "risk": "标准条款",
+            "quote": "§6.1 — 本协议补充条款项下的累计赔偿上限为年度订阅服务费总额的两倍（2x）。"
+          },
+          "solstice": {
+            "notice": "提前 90 天书面",
+            "cap": "知识产权与数据无上限",
+            "risk": "需修订",
+            "quote": "§9.3 — 知识产权侵权抗辩与数据保密义务索赔不适用一般赔偿责任限额。"
           }
         }
       },
       "settings": {
+        "subtitle": "管理「{workspace}」的成员权限、计费方案与网关凭证。",
+        "inviteAction": "邀请成员",
+        "invitedAction": "已发邀请",
         "tabs": {
           "members": "成员",
           "billing": "账单",
           "keys": "API 密钥"
         },
-        "billingDesc": "已用 24 / 30 席位 · 按月续费",
+        "billingDesc": "已启用 24 / 30 席位 · 按月结算",
         "paymentRails": "支付通道",
         "paymentRailsValue": "尾号 4242 信用卡 · 微信支付与支付宝已就绪",
         "prodKey": "生产网关密钥",
         "members": {
-          "aria": { "name": "陈雅宁", "role": "所有者" },
-          "marcus": { "name": "林致远", "role": "管理员" },
-          "sora": { "name": "高桥空", "role": "开发者" }
+          "aria": {
+            "name": "陈雅宁",
+            "role": "所有者"
+          },
+          "marcus": {
+            "name": "林致远",
+            "role": "管理员"
+          },
+          "sora": {
+            "name": "高桥空",
+            "role": "开发者"
+          },
+          "elena": {
+            "name": "周明澈",
+            "role": "待接受"
+          }
         }
       }
     },
@@ -1760,6 +1818,8 @@
       "level": "等级 {id} · {title}",
       "active": "已生效",
       "moreToUnlock": "再邀请 {remaining} 人即可解锁",
+      "claimedInvites": "已领取的邀请",
+      "level2": "等级",
       "levels": {
         "l0": {
           "title": "创作者",
@@ -1777,8 +1837,6 @@
           "description": "有五十位好友通过你的邀请码加入后达成。"
         }
       },
-      "claimedInvites": "已领取的邀请",
-      "level2": "等级",
       "failedToLoadReferrals": "邀请信息加载失败。",
       "redeeming": "兑换中",
       "redeem": "兑换"
@@ -2181,7 +2239,12 @@
       "leaveOrganization2": "离开组织",
       "leave": "离开",
       "remove": "移除",
-      "roles": { "owner": "所有者", "admin": "管理员", "member": "成员", "viewer": "只读成员" },
+      "roles": {
+        "owner": "所有者",
+        "admin": "管理员",
+        "member": "成员",
+        "viewer": "只读成员"
+      },
       "unknownDate": "未知",
       "roleChanged": "{name} 现在是{role}。",
       "memberCount": "{count} 名成员",
@@ -2584,7 +2647,6 @@
       "console": "控制台",
       "shipsInBatch": "第 2 批上线"
     },
-    "brandBrandAssets": {},
     "cofounderMatchCofounderCard": {
       "compiledCompany": "已编译的公司",
       "complementarity": "互补度",
@@ -2837,26 +2899,6 @@
       "notAvailable": "不可用",
       "needsPassword": "需要密码"
     },
-    "selectOrgJourney": {
-      "invitation": {
-        "title": "邀请已接受",
-        "description": "选择你受邀加入的工作区；如果还没列出，可以新建一个。",
-        "emptyActionLabel": "改为创建工作区",
-        "createActionLabel": "再创建一个工作区"
-      },
-      "billing": {
-        "title": "选择要管理账单的工作区",
-        "description": "账单变更以工作区为单位。选择一个工作区继续管理订阅。",
-        "emptyActionLabel": "创建工作区",
-        "createActionLabel": "新建工作区"
-      },
-      "default": {
-        "title": "选择工作区",
-        "description": "选择一个工作区继续，或新建一个。",
-        "emptyActionLabel": "创建工作区",
-        "createActionLabel": "新建工作区"
-      }
-    },
     "adminImpersonateButton": {
       "youWillSeeThe": "在你停止之前，你会以该用户的身份查看应用。",
       "startImpersonating": "开始模拟登录",
@@ -2907,19 +2949,28 @@
       "weCouldnTLoad": "无法加载你的 API 密钥",
       "tryAgain": "重试"
     },
+    "selectOrgJourney": {
+      "invitation": {
+        "title": "邀请已接受",
+        "description": "选择你受邀加入的工作区；如果还没列出，可以新建一个。",
+        "emptyActionLabel": "改为创建工作区",
+        "createActionLabel": "再创建一个工作区"
+      },
+      "billing": {
+        "title": "选择要管理账单的工作区",
+        "description": "账单变更以工作区为单位。选择一个工作区继续管理订阅。",
+        "emptyActionLabel": "创建工作区",
+        "createActionLabel": "新建工作区"
+      },
+      "default": {
+        "title": "选择工作区",
+        "description": "选择一个工作区继续，或新建一个。",
+        "emptyActionLabel": "创建工作区",
+        "createActionLabel": "新建工作区"
+      }
+    },
     "securityActiveSessionsBlock": {
       "unknownTime": "未知时间"
-    }
-  },
-  "navigation": {
-    "orgSwitcher": {
-      "ariaLabel": "切换组织",
-      "current": "当前",
-      "empty": "没有组织",
-      "selectOrg": "选择组织",
-      "create": "创建组织",
-      "switching": "正在切换…",
-      "error": "组织切换失败，请重试。"
     }
   }
 }

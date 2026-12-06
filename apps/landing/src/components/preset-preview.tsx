@@ -180,8 +180,8 @@ export function PresetPreview() {
       aria-label={t("regionAria")}
       data-cookie={PRESET_COOKIE}
       className={cn(
-        "fixed z-[var(--layer-floating)] flex max-w-[calc(100vw-1.5rem)] items-center gap-1 rounded-full border border-border bg-card/95 p-1 shadow-ambient-md backdrop-blur-xl",
-        isAppRoute ? "end-4 bottom-3" : "bottom-4 left-1/2 -translate-x-1/2",
+        "fixed z-[var(--layer-floating)] max-w-[calc(100vw-1.5rem)] items-center gap-1 rounded-full border border-border bg-card/95 p-1 shadow-ambient-md backdrop-blur-xl",
+        isAppRoute ? "end-4 bottom-3 hidden lg:flex" : "bottom-4 left-1/2 flex -translate-x-1/2",
       )}
     >
       <DropdownMenu>

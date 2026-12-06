@@ -8,6 +8,7 @@ import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { SITE, type SiteTranslator } from "@/content/site";
 import { useMount } from "@/hooks/useMount";
 import { Link } from "@/i18n/navigation";
+import { PRESET_PREVIEW } from "@/lib/preset-preview-flag";
 import { hereOnly } from "@/site-map";
 import { StarterLink } from "./starter-link";
 
@@ -70,7 +71,7 @@ export function StarterFooter({ variant = "default" }: { variant?: "default" | "
           {/* Mainland filing (NEXT_PUBLIC_ICP_NUMBER); renders nothing until it is set. */}
           <IcpRecord className="ml-3 text-sm text-muted-foreground" />
         </p>
-        <ThemeSwitcher />
+        {PRESET_PREVIEW ? null : <ThemeSwitcher />}
       </div>
     </footer>
   );

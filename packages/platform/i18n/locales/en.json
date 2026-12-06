@@ -1520,10 +1520,15 @@
       "workspaceSecondary": "Northstar Labs",
       "planPro": "Pro",
       "planBusiness": "Business",
+      "searchPlaceholder": "Search runs, docs, or actions…",
+      "searchEmpty": "No matching results.",
+      "openMenu": "Open navigation",
+      "expandSidebar": "Expand sidebar",
+      "collapseSidebar": "Collapse sidebar",
+      "workspaceSettings": "Workspace settings",
       "quickJump": "Quick jump",
-      "toggleSidebar": "Toggle sidebar",
-      "newRun": "New run",
-      "recentRuns": "Recent runs",
+      "newRun": "New thread",
+      "recentRuns": "Recent",
       "navAria": "Primary navigation",
       "copy": "Copy",
       "copied": "Copied",
@@ -1535,19 +1540,20 @@
       },
       "workspace": {
         "sourcesCount": "{count} sources",
-        "artifactToggle": "Artifact",
-        "tabArtifact": "Artifact",
+        "artifactToggle": "Deliverable",
+        "tabArtifact": "Deliverable",
         "tabSources": "Sources",
-        "closeInspector": "Close inspector",
-        "emptyTitle": "What should the workspace run?",
-        "emptySubtitle": "Pick a workflow below or anchor context with @Vault, @Billing, or @Logs.",
-        "traceSummary": "{count} tool calls · {duration}",
-        "artifactReady": "Grounded deliverable ready to copy or queue",
-        "openArtifact": "Inspect",
-        "reviewInInbox": "Send to Inbox",
+        "closeInspector": "Hide panel",
+        "emptyTitle": "What should we work on?",
+        "emptySubtitle": "Select a workflow below or ground your prompt with @Vault, @Billing, or @Logs.",
+        "traceSummary": "Read {count} sources in {duration}",
+        "artifactReady": "Verified against {count} source excerpts",
+        "viewingInPanel": "Open in panel",
+        "openArtifact": "Open deliverable",
+        "reviewInInbox": "Queue approval",
         "composerPlaceholder": "Ask an agent to review clauses, compare usage, or draft a memo…",
         "send": "Run",
-        "generatedReply": "Executed against active workspace context for \"{prompt}\". Verified 2 source excerpts and staged the updated summary in the Artifact panel."
+        "generatedReply": "Executed against active workspace context for \"{prompt}\". Verified 2 source excerpts and updated the deliverable."
       },
       "runs": {
         "renewal": {
@@ -1587,8 +1593,14 @@
         }
       },
       "inbox": {
-        "pendingSummary": "{count} awaiting review",
-        "diffHeader": "Staged change preview",
+        "filterPending": "Pending",
+        "filterResolved": "Resolved",
+        "emptyFiltered": "All items in this view are clear.",
+        "resetDemo": "Reset queue",
+        "triggerLabel": "Trigger",
+        "targetLabel": "Target",
+        "policyLabel": "Policy gate",
+        "diffHeader": "Staged diff",
         "approveAction": "Approve & execute",
         "dismissAction": "Dismiss",
         "status": {
@@ -1601,7 +1613,9 @@
             "agent": "Billing Agent",
             "title": "Refund duplicate charge #INV-8841",
             "meta": "Customer card was charged twice during network retry ($288.00).",
-            "time": "6m ago",
+            "time": "6m",
+            "trigger": "Stripe webhook · charge.dispute_prevent",
+            "target": "Northstar Labs · Card •••• 4242",
             "before": "Invoice #INV-8841 · 2 settled charges ($576.00)",
             "after": "Issue partial refund $288.00 → card ending 4242 + email receipt",
             "policy": "Within $500 auto-limit"
@@ -1610,7 +1624,9 @@
             "agent": "Legal Agent",
             "title": "Send MSA §8.2 cap counter-redline",
             "meta": "Restores 12-month aggregate liability cap on Northstar renewal.",
-            "time": "24m ago",
+            "time": "24m",
+            "trigger": "Vault upload · Northstar_MSA_2026.pdf",
+            "target": "Section 8.2 · Limitation of Liability",
             "before": "§8.2 Uncapped liability for security & confidentiality breaches",
             "after": "§8.2 Liability capped at 12 months fees paid (2x super-cap for data breach)",
             "policy": "Requires counsel approval"
@@ -1619,7 +1635,9 @@
             "agent": "Security Agent",
             "title": "Rotate expiring webhook signing secret",
             "meta": "Primary signing key for billing.invoice.paid expires in 48 hours.",
-            "time": "1h ago",
+            "time": "1h",
+            "trigger": "Scheduled key TTL audit",
+            "target": "Endpoint ep_live_billing_hooks",
             "before": "whsec_prod_4b81 (expires in 48h)",
             "after": "whsec_prod_9c20 (dual-valid overlap for 24h, zero dropped events)",
             "policy": "Zero-downtime verified"
@@ -1628,7 +1646,9 @@
             "agent": "Code Agent",
             "title": "Merge PR #418: cache checkout signing key",
             "meta": "Fixes AP-East checkout P95 latency spike (+14 / -6 lines, 382 tests green).",
-            "time": "2h ago",
+            "time": "2h",
+            "trigger": "Latency alert · ap-east-1 P95 > 400ms",
+            "target": "apps/api/checkout.ts (#418)",
             "before": "vault.readUncached(tenantId) — 468 ms P95",
             "after": "vault.readCached(tenantId, 300_000) — 44 ms P95",
             "policy": "CI checks passed"
@@ -1636,15 +1656,15 @@
         }
       },
       "matrix": {
-        "meta": "{rows} docs · {cols} columns",
-        "addColumn": "Run Risk column",
-        "columnAdded": "Risk column active",
+        "meta": "{rows} docs · {cols} fields",
+        "addColumn": "Extract Risk",
+        "columnAdded": "Risk extracted",
         "colDocument": "Document",
-        "colValue": "Contract Value",
-        "colNotice": "Renewal Notice",
+        "colValue": "Annual Value",
+        "colNotice": "Notice Window",
         "colCap": "Liability Cap",
-        "colRisk": "AI Risk Flag",
-        "citationLabel": "Click any row to inspect verbatim source",
+        "colRisk": "AI Risk",
+        "citationLabel": "Verbatim source clause",
         "rows": {
           "northstar": {
             "notice": "30 days written",
@@ -1669,23 +1689,39 @@
             "cap": "12 months fees",
             "risk": "Standard",
             "quote": "§2.3 — Agreement renews annually with 30 days electronic notice and standard 12-month liability cap."
+          },
+          "meridian": {
+            "notice": "30 days written",
+            "cap": "2x annual fees",
+            "risk": "Standard",
+            "quote": "§6.1 — Aggregate liability under this Addendum is capped at two times (2x) the annual subscription fees."
+          },
+          "solstice": {
+            "notice": "90 days written",
+            "cap": "Uncapped IP & data",
+            "risk": "Needs redline",
+            "quote": "§9.3 — Indemnification and data confidentiality claims are excluded from the general limitation of liability."
           }
         }
       },
       "settings": {
+        "subtitle": "Manage members, billing, and API credentials for {workspace}.",
+        "inviteAction": "Invite member",
+        "invitedAction": "Invite sent",
         "tabs": {
           "members": "Members",
           "billing": "Billing",
           "keys": "API Keys"
         },
-        "billingDesc": "24 of 30 seats used · renews monthly",
+        "billingDesc": "24 of 30 seats active · renews monthly",
         "paymentRails": "Payment rails",
         "paymentRailsValue": "Card •••• 4242 · WeChat Pay & Alipay ready",
         "prodKey": "Production Gateway Key",
         "members": {
           "aria": { "name": "Aria Chen", "role": "Owner" },
           "marcus": { "name": "Marcus Vance", "role": "Admin" },
-          "sora": { "name": "Sora Takahashi", "role": "Developer" }
+          "sora": { "name": "Sora Takahashi", "role": "Developer" },
+          "elena": { "name": "Elena Rostova", "role": "Pending" }
         }
       }
     },
