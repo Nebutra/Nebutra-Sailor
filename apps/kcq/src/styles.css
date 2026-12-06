@@ -1,6 +1,6 @@
 /* KCQ owns the product palette; Nebutra supplies accessible interaction primitives. */
 @import "@nebutra/ui/styles/preset.css";
-@import "./pro/pro-dock.css";
+@import "./pro/native-panels.css";
 
 /* The canonical chart publishes its resolved theme on body, including custom
    colour presets. Map shared component semantics onto those existing tokens. */
@@ -640,8 +640,12 @@ fieldset.chart-empty-actions {
 .kcq-roadmap-tag {
   padding: 2px 8px;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--klc-brand-accent, #2962ff) 16%, transparent);
-  color: var(--klc-brand-accent, #2962ff);
+  background: color-mix(
+    in oklab,
+    var(--klc-brand-accent, var(--klc-color-ui-accent)) 16%,
+    transparent
+  );
+  color: var(--klc-brand-accent, var(--klc-color-ui-accent));
   font-size: 11px;
   font-weight: 600;
 }

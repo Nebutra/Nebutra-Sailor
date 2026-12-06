@@ -43,8 +43,8 @@ describe("WorkbenchHeader", () => {
     await waitFor(() => expect(screen.getByRole("menu")).toBeTruthy());
     expect(screen.getByRole("menuitem", { name: /登录 Nebutra/ })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("menuitem", { name: "反馈与建议" }));
-    expect(onHelp).toHaveBeenCalledWith("feedback", trigger);
+    fireEvent.click(screen.getByRole("menuitem", { name: "接入外部 AI (MCP)" }));
+    expect(onHelp).toHaveBeenCalledWith("mcp", trigger);
   });
 
   it("renders deterministic DiceBear Glass avatar and workspace switcher for signed-in members", async () => {

@@ -1,7 +1,7 @@
 import type { KcqActivationPayload } from "@nebutra/analytics/events";
 import { brand } from "@nebutra/brand/metadata";
 
-export type HelpSection = "guide" | "roadmap" | "feedback";
+export type HelpSection = "guide" | "sync" | "mcp" | "roadmap" | "feedback";
 export interface FeedbackDiagnostics {
   chartRevision: string;
   theme: "light" | "dark";

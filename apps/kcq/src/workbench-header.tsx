@@ -2,6 +2,8 @@
 import type { BrowserAuthContext } from "@nebutra/auth/browser";
 import { brand } from "@nebutra/brand/metadata";
 import {
+  Agents,
+  ArrowGlobe,
   ArrowUpRightSmall,
   BookOpen,
   Check,
@@ -163,6 +165,15 @@ export function WorkbenchHeader({
           )}
           {onHelp && (
             <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => onHelp("sync", menuTrigger.current ?? undefined)}>
+                <ArrowGlobe aria-hidden="true" />
+                <span>云端跨端同步</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => onHelp("mcp", menuTrigger.current ?? undefined)}>
+                <Agents aria-hidden="true" />
+                <span>接入外部 AI (MCP)</span>
+              </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => onHelp("guide", menuTrigger.current ?? undefined)}>
                 <BookOpen aria-hidden="true" />
