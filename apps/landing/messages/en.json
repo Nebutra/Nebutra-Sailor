@@ -4422,11 +4422,7 @@
           "name": "Free",
           "blurb": "For individuals and small teams trying it out.",
           "unit": "forever",
-          "features": [
-            "Up to 3 members",
-            "1 workspace",
-            "Community support"
-          ],
+          "features": ["Up to 3 members", "1 workspace", "Community support"],
           "ctaLabel": "Start for free"
         },
         "pro": {

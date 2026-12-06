@@ -2697,44 +2697,26 @@
         "name": "Free",
         "description": "For evaluation workspaces and early product discovery.",
         "cadence": "forever",
-        "features": [
-          "1 project",
-          "1 team member",
-          "Basic AI and content tools"
-        ]
+        "features": ["1 project", "1 team member", "Basic AI and content tools"]
       },
       "pro_monthly": {
         "name": "Pro",
         "description": "For teams that run their work here every day.",
         "cadence": "per month",
-        "features": [
-          "10 projects",
-          "10 team members",
-          "Advanced analytics",
-          "Priority support"
-        ]
+        "features": ["10 projects", "10 team members", "Advanced analytics", "Priority support"]
       },
       "pro_yearly": {
         "name": "Pro Annual",
         "description": "The same Pro workspace with annual planning and lower effective cost.",
         "cadence": "per year",
-        "features": [
-          "Everything in Pro",
-          "Annual invoice cadence",
-          "Reduced monthly equivalent"
-        ]
+        "features": ["Everything in Pro", "Annual invoice cadence", "Reduced monthly equivalent"]
       },
       "enterprise": {
         "name": "Enterprise",
         "description": "For regulated teams that need SSO, audit posture, and contractual support.",
         "cadence": "contract",
         "price": "Custom",
-        "features": [
-          "Unlimited usage policy",
-          "SSO/SAML",
-          "Audit logs",
-          "Dedicated support"
-        ]
+        "features": ["Unlimited usage policy", "SSO/SAML", "Audit logs", "Dedicated support"]
       },
       "manageBilling": "Manage billing",
       "portalHint": "Invoices, payment method and cancellation open in the billing portal.",
