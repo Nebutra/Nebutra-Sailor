@@ -75,7 +75,7 @@ ALTER TABLE "code_redemptions" DROP CONSTRAINT "code_redemptions_tenant_id_fkey"
 -- DropForeignKey
 ALTER TABLE "atelier_canvas" DROP CONSTRAINT "atelier_canvas_tenant_id_fkey";
 
--- DropTable
+-- DropTable (children before parents so dependent RLS policies drop cleanly)
 DROP TABLE "tenant_transfer_journals";
 
 -- DropTable
@@ -85,49 +85,49 @@ DROP TABLE "content_translations";
 DROP TABLE "content_embeddings";
 
 -- DropTable
-DROP TABLE "products";
+DROP TABLE "order_items";
 
 -- DropTable
 DROP TABLE "orders";
 
 -- DropTable
-DROP TABLE "order_items";
-
--- DropTable
-DROP TABLE "automations";
+DROP TABLE "products";
 
 -- DropTable
 DROP TABLE "automation_runs";
 
 -- DropTable
-DROP TABLE "workflow_definitions";
+DROP TABLE "automations";
 
 -- DropTable
 DROP TABLE "workflow_runs";
 
 -- DropTable
-DROP TABLE "tasks";
+DROP TABLE "workflow_definitions";
 
 -- DropTable
-DROP TABLE "skills";
+DROP TABLE "tasks";
 
 -- DropTable
 DROP TABLE "user_skills";
 
 -- DropTable
-DROP TABLE "connectors";
+DROP TABLE "skills";
 
 -- DropTable
-DROP TABLE "cofounder_profiles";
+DROP TABLE "connectors";
 
 -- DropTable
 DROP TABLE "cofounder_interests";
 
 -- DropTable
-DROP TABLE "redemption_codes";
+DROP TABLE "cofounder_profiles";
 
 -- DropTable
 DROP TABLE "code_redemptions";
+
+-- DropTable
+DROP TABLE "redemption_codes";
 
 -- DropTable
 DROP TABLE "atelier_canvas";
