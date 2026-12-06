@@ -10,11 +10,10 @@ export const metadata: Metadata = {
 };
 
 function resolveView(view: string | undefined): ConsoleView {
-  if (view === "billing") return "billing";
-  if (view === "tenants" || view === "team") return "team";
-  if (view === "security") return "security";
-  if (view === "overview") return "overview";
-  return "analytics";
+  if (view === "inbox") return "inbox";
+  if (view === "matrix" || view === "analytics") return "matrix";
+  if (view === "settings" || view === "billing" || view === "tenants") return "settings";
+  return "workspace";
 }
 
 export default async function DemoEmbedPage({

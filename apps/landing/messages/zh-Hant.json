@@ -1,7 +1,7 @@
 {
   "productPricing": {
     "title": "{brandName} 方案與積分",
-    "description": "查看 Router 與 KCQ 的價格，支援美元與人民幣。餘額按量使用，儲值一次性付款，不自動續費。",
+    "description": "查看各產品的按量儲值、會員方案與積分包價格，支援美元與人民幣。按所用產品獨立儲值，一次性付款，不自動續費。",
     "loading": "正在載入目前價格…",
     "unavailable": "價格暫時無法載入，請稍後重試，或在購買前聯絡我們。",
     "empty": "目前沒有可購買的付費商品。",
@@ -14,7 +14,9 @@
     "monthlyCredits": "會員有效期內每月獲得 {credits} 積分。",
     "creditPack": "此產品的 {credits} 積分。",
     "expiryDays": "購買的積分在 {days} 天後到期。",
-    "usageBalance": "可在上述範圍內自選儲值金額，餘額用於按量計費的 API 呼叫，模型費率請查看 Router。",
+    "usageBalance": "可在上述範圍內自選儲值金額。餘額歸屬於目前產品的獨立錢包，按實際用量計費。",
+    "usageBalanceRouter": "可在上述範圍內自選儲值金額。餘額存入 Router 獨立錢包，用於按模型貨架費率計量的 API 呼叫。",
+    "usageBalanceKcq": "可在上述範圍內自選儲值金額。餘額存入 KCQ 工作區獨立錢包，用於 AI 分析師的按量消耗。",
     "paymentNote": "美元銀行卡付款由 Creem 處理；人民幣付款在可用時使用支付寶或微信支付。適用稅費及最終總額在結帳時顯示。積分與餘額歸屬於所購產品。",
     "refund": "退款政策",
     "terms": "服務條款",

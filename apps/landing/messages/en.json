@@ -1,7 +1,7 @@
 {
   "productPricing": {
     "title": "{brandName} plans & credits",
-    "description": "Prices for Router and KCQ, in USD and CNY. Top up a balance for metered usage. One-time payments, no automatic renewal.",
+    "description": "Product balances, memberships, and credit packs in USD and CNY. Top up per product for metered usage — one-time payments, no automatic renewal.",
     "loading": "Loading current prices…",
     "unavailable": "Prices are temporarily unavailable. Please try again shortly or contact us before purchasing.",
     "empty": "No paid offers are available at the moment.",
@@ -15,7 +15,9 @@
     "monthlyCredits": "{credits} credits per month during the membership term.",
     "creditPack": "{credits} credits for this product.",
     "expiryDays": "Purchased credits expire after {days} days.",
-    "usageBalance": "Choose a top-up amount in the range above. A balance pays for metered usage: API calls in Router, and managed AI in KCQ, both at the model shelf prices shown in Router.",
+    "usageBalance": "Choose a top-up amount in the range above. Your balance stays in this product's wallet and pays for metered usage as you go.",
+    "usageBalanceRouter": "Choose a top-up amount in the range above. Your Router balance pays for metered API calls across models on the shelf.",
+    "usageBalanceKcq": "Choose a top-up amount in the range above. Your KCQ balance stays in your KCQ workspace wallet and pays for metered AI analyst usage.",
     "paymentNote": "USD card payments are processed by Creem. CNY payments use Alipay or WeChat Pay when available. Applicable taxes and the final total are shown at checkout. Credits and balances belong to the product purchased.",
     "refund": "Refund policy",
     "terms": "Terms of service",
@@ -78,7 +80,7 @@
       },
       "f3": {
         "q": "What does a balance top-up pay for?",
-        "a": "Metered API usage in Router, and managed AI usage in KCQ at Router's model shelf prices. Model rates are listed in Router, and a top-up can be any amount within the range shown."
+        "a": "Metered usage inside the product you topped up. Each product keeps an isolated wallet balance, and you can top up any amount within the shown range."
       },
       "f4": {
         "q": "Do credits expire?",
@@ -4803,171 +4805,182 @@
       "openStudio": "Customize"
     },
     "appDemo": {
-      "pageTitle": "Workspace App",
-      "pageDescription": "Explore the interactive multi-tenant workspace, analytics, team permissions, billing, and audit console.",
-      "demoBadge": "Interactive demo",
-      "sampleDataBadge": "Sample data",
-      "backToSite": "Back to site",
+      "pageTitle": "Workspace",
+      "pageDescription": "AI-native workspace with split-pane artifacts, async agent approvals, and batch extraction matrix.",
       "switchWorkspace": "Switch workspace",
-      "workspacesLabel": "Demo workspaces",
+      "workspacesLabel": "Workspaces",
       "wsCore": "Core",
       "wsEnterprise": "Enterprise",
       "planPro": "Pro",
       "planBusiness": "Business",
-      "navAria": "Workspace navigation",
-      "themeHintTitle": "Live theme preview",
-      "themeHintBody": "Use the switcher below to inspect this workspace in any of the 9 design languages.",
-      "tabs": {
-        "overview": "Overview",
-        "analytics": "Analytics",
-        "team": "Team & Access",
-        "billing": "Billing",
-        "security": "API & Audit"
+      "backToSite": "Back to marketing site",
+      "siteShort": "Site",
+      "quickJump": "Quick jump",
+      "toggleSidebar": "Toggle sidebar",
+      "newRun": "New run",
+      "recentRuns": "Recent runs",
+      "navAria": "Primary navigation",
+      "copy": "Copy",
+      "copied": "Copied",
+      "nav": {
+        "workspace": "Workspace",
+        "inbox": "Inbox",
+        "matrix": "Matrix",
+        "settings": "Settings"
       },
-      "overview": {
-        "title": "Workspace overview",
-        "subtitle": "Multi-tenant activity across authentication, billing, and APIs",
-        "stats": {
-          "members": "Active seats",
-          "requests": "API calls (30d)",
-          "latency": "P95 latency",
-          "mrr": "Monthly recurring",
-          "deltaSeats": "+4 this week",
-          "deltaRequests": "+18.4%",
-          "deltaLatency": "99.98% uptime",
-          "deltaMrr": "Net retention 114%"
+      "workspace": {
+        "sourcesCount": "{count} sources",
+        "artifactToggle": "Artifact",
+        "tabArtifact": "Artifact",
+        "tabSources": "Sources",
+        "closeInspector": "Close inspector",
+        "emptyTitle": "What should the workspace run?",
+        "emptySubtitle": "Pick a workflow below or anchor context with @Vault, @Billing, or @Logs.",
+        "traceSummary": "{count} tool calls · {duration}",
+        "artifactReady": "Grounded deliverable ready to copy or queue",
+        "openArtifact": "Inspect",
+        "reviewInInbox": "Send to Inbox",
+        "composerPlaceholder": "Ask an agent to review clauses, compare usage, or draft a memo…",
+        "send": "Run",
+        "generatedReply": "Executed against active workspace context for \"{prompt}\". Verified 2 source excerpts and staged the updated summary in the Artifact panel."
+      },
+      "runs": {
+        "renewal": {
+          "title": "Q4 Renewal Risk Review",
+          "prompt": "Audit Northstar's 2026 MSA against Q4 seat growth and flag renewal risks before Friday's call.",
+          "summary": "Northstar's seat usage exceeded contracted volume by 27% in Q4, while two clauses in their 2026 MSA need redlines before auto-renewal.",
+          "f1": "Section 8.2 removes the 12-month fee liability cap for data processing incidents.",
+          "f2": "Auto-renewal triggers in 22 days with a fixed 3% uplift cap unless renegotiated.",
+          "f3": "Active seats reached 68 vs. 54 contracted — $16.8k true-up eligible at renewal.",
+          "artifactTitle": "Northstar Renewal Brief.md",
+          "artifactBody": "ACCOUNT: Northstar Labs (Enterprise)\nCONTRACT VALUE: $148,000 / yr\n\nRECOMMENDED ACTIONS\n1. Reinstate 12-month fee cap in MSA §8.2 before execution.\n2. Propose 75-seat tier with annual lock (+2 months free).\n3. Trigger written notice prior to the 30-day renewal window.",
+          "s1": "Section 8.2 — Neither party's liability under Data Security obligations shall be subject to the annual fee limitation.",
+          "s2": "Order Form §3.1 — Subscription renews automatically for successive 12-month terms unless written notice is received 30 days prior.",
+          "s3": "Q4 Usage Snapshot — Peak active seats: 68 (Contracted: 54, +25.9% overage across October–December)."
         },
-        "chartTitle": "14-day request volume",
-        "chartSubtitle": "Tenant-isolated gateway throughput across all regions",
-        "chartStart": "14 days ago",
-        "chartEnd": "Today",
-        "feedTitle": "Recent activity",
-        "filters": {
-          "all": "All",
-          "auth": "Auth",
+        "dpa": {
+          "title": "EU DPA Clause Diff",
+          "prompt": "Compare Kestrel's redlined DPA against our Standard SCC Annex and list non-standard obligations.",
+          "summary": "Two material deviations found in Kestrel's redline relative to our GDPR Article 28 baseline.",
+          "f1": "Breach notification window shortened from 72 hours to 24 hours in §5.4.",
+          "f2": "Sub-processor change notice requires explicit written pre-approval instead of 30-day objection.",
+          "artifactTitle": "Kestrel DPA Redline Response.md",
+          "artifactBody": "REDLINE COUNTER-PROPOSAL\n\n§5.4 Breach Notice: Maintain 48-hour initial notice with full root-cause report within 72 hours.\nAnnex II Sub-processors: Offer 30-day advance RSS/email notice with termination right on objection.",
+          "s1": "Kestrel DPA §5.4 — Processor shall notify Controller within twenty-four (24) hours of becoming aware of any suspected security event.",
+          "s2": "Standard SCC Annex II — Processor maintains a public sub-processor register with 30 days advance notice."
+        },
+        "latency": {
+          "title": "Checkout Latency RCA",
+          "prompt": "Trace why AP-East checkout P95 spiked above 400 ms yesterday and draft the fix.",
+          "summary": "A synchronous webhook signature lookup inside the checkout hot path caused 460 ms P95 latency spikes in AP-East.",
+          "f1": "Edge gateway logs show 184 sequential key fetches during peak Alipay/WeChat checkout traffic.",
+          "f2": "Moving key verification to an in-memory 5-minute cache drops P95 back to 44 ms.",
+          "artifactTitle": "Incident RCA #412.md",
+          "artifactBody": "ROOT CAUSE: Uncached KMS secret fetch per checkout request in apps/api/checkout.ts (L84-102).\n\nMITIGATION:\n- Cache active signing key in worker memory (TTL 300s).\n- Keep async rotation hook on key update.",
+          "s1": "14:22:09 UTC [ap-east-1] POST /v1/checkout 200 468ms — kms.getSecret took 412ms",
+          "s2": "apps/api/checkout.ts:L84 — const secret = await vault.readUncached(tenantId);"
+        }
+      },
+      "inbox": {
+        "pendingSummary": "{count} awaiting review",
+        "diffHeader": "Staged change preview",
+        "approveAction": "Approve & execute",
+        "dismissAction": "Dismiss",
+        "status": {
+          "pending": "Needs review",
+          "approved": "Approved",
+          "dismissed": "Dismissed"
+        },
+        "items": {
+          "refund": {
+            "agent": "Billing Agent",
+            "title": "Refund duplicate charge #INV-8841",
+            "meta": "Customer card was charged twice during network retry ($288.00).",
+            "time": "6m ago",
+            "before": "Invoice #INV-8841 · 2 settled charges ($576.00)",
+            "after": "Issue partial refund $288.00 → card ending 4242 + email receipt",
+            "policy": "Within $500 auto-limit"
+          },
+          "clause": {
+            "agent": "Legal Agent",
+            "title": "Send MSA §8.2 cap counter-redline",
+            "meta": "Restores 12-month aggregate liability cap on Northstar renewal.",
+            "time": "24m ago",
+            "before": "§8.2 Uncapped liability for security & confidentiality breaches",
+            "after": "§8.2 Liability capped at 12 months fees paid (2x super-cap for data breach)",
+            "policy": "Requires counsel approval"
+          },
+          "webhook": {
+            "agent": "Security Agent",
+            "title": "Rotate expiring webhook signing secret",
+            "meta": "Primary signing key for billing.invoice.paid expires in 48 hours.",
+            "time": "1h ago",
+            "before": "whsec_prod_4b81 (expires in 48h)",
+            "after": "whsec_prod_9c20 (dual-valid overlap for 24h, zero dropped events)",
+            "policy": "Zero-downtime verified"
+          },
+          "pr": {
+            "agent": "Code Agent",
+            "title": "Merge PR #418: cache checkout signing key",
+            "meta": "Fixes AP-East checkout P95 latency spike (+14 / -6 lines, 382 tests green).",
+            "time": "2h ago",
+            "before": "vault.readUncached(tenantId) — 468 ms P95",
+            "after": "vault.readCached(tenantId, 300_000) — 44 ms P95",
+            "policy": "CI checks passed"
+          }
+        }
+      },
+      "matrix": {
+        "meta": "{rows} docs · {cols} columns",
+        "addColumn": "Run Risk column",
+        "columnAdded": "Risk column active",
+        "colDocument": "Document",
+        "colValue": "Contract Value",
+        "colNotice": "Renewal Notice",
+        "colCap": "Liability Cap",
+        "colRisk": "AI Risk Flag",
+        "citationLabel": "Click any row to inspect verbatim source",
+        "rows": {
+          "northstar": {
+            "notice": "30 days written",
+            "cap": "Uncapped (data)",
+            "risk": "Needs redline",
+            "quote": "§8.2 — Neither party's liability under Data Security obligations shall be subject to the annual fee limitation."
+          },
+          "helios": {
+            "notice": "60 days written",
+            "cap": "12 months fees",
+            "risk": "Standard",
+            "quote": "§4.1 — Total aggregate liability shall not exceed fees paid during the preceding twelve (12) months."
+          },
+          "kestrel": {
+            "notice": "45 days written",
+            "cap": "24h breach SLA",
+            "risk": "High priority",
+            "quote": "§5.4 — Processor shall notify Controller within twenty-four (24) hours of any suspected security event."
+          },
+          "vanguard": {
+            "notice": "30 days email",
+            "cap": "12 months fees",
+            "risk": "Standard",
+            "quote": "§2.3 — Agreement renews annually with 30 days electronic notice and standard 12-month liability cap."
+          }
+        }
+      },
+      "settings": {
+        "tabs": {
+          "members": "Members",
           "billing": "Billing",
-          "api": "API"
+          "keys": "API Keys"
         },
-        "events": {
-          "deploy": {
-            "title": "Production release 2.4 verified",
-            "meta": "Zero-downtime rollout across US-East and AP-East",
-            "status": "Healthy",
-            "time": "2m ago"
-          },
-          "sso": {
-            "title": "Passkey and 2FA policy enforced",
-            "meta": "Applied to all workspace members automatically",
-            "status": "Verified",
-            "time": "16m ago"
-          },
-          "invoice": {
-            "title": "Monthly subscription invoice settled",
-            "meta": "Receipt dispatched via automated billing rail",
-            "status": "Paid",
-            "time": "1h ago"
-          },
-          "webhook": {
-            "title": "Signed webhook batch acknowledged",
-            "meta": "184 events delivered in 78 ms median latency",
-            "status": "Delivered",
-            "time": "2h ago"
-          },
-          "key": {
-            "title": "Scoped server API key rotated",
-            "meta": "Previous secret revoked with zero failed calls",
-            "status": "Rotated",
-            "time": "5h ago"
-          }
-        }
-      },
-      "analytics": {
-        "title": "Usage & analytics",
-        "subtitle": "Tenant-scoped event metering, retention, and gateway health",
-        "totalEvents": "Total events",
-        "activeUsers": "Active users",
-        "conversions": "Conversions",
-        "projectedRevenue": "30-day revenue",
-        "regionsTitle": "Traffic by region",
-        "regionsSubtitle": "Edge-routed requests over the last 30 days",
-        "regionUs": "US-East",
-        "regionEu": "EU-Central",
-        "regionAp": "AP-East",
-        "endpointsTitle": "Top API endpoints",
-        "colEndpoint": "Endpoint",
-        "colCalls": "Calls",
-        "colLatency": "P95",
-        "colSuccess": "Success"
-      },
-      "team": {
-        "title": "Team & access",
-        "subtitle": "Workspace-isolated roles, passkeys, and two-factor enforcement",
-        "inviteButton": "Simulate invite",
-        "invitedButton": "Invite queued",
-        "filterAll": "All",
-        "filterAdmins": "Admins",
-        "filterMfa": "2FA active",
-        "mfaOn": "2FA active",
-        "pendingInvite": "Pending invite",
-        "roles": {
-          "owner": "Owner",
-          "admin": "Admin",
-          "developer": "Developer",
-          "viewer": "Viewer"
-        },
+        "billingDesc": "24 of 30 seats used · renews monthly",
+        "paymentRails": "Payment rails",
+        "paymentRailsValue": "Card •••• 4242 · WeChat Pay & Alipay ready",
+        "prodKey": "Production Gateway Key",
         "members": {
-          "aria": "Aria Chen",
-          "marcus": "Marcus Vance",
-          "sora": "Sora Takahashi",
-          "elena": "Elena Rostova",
-          "david": "David Park"
-        }
-      },
-      "billing": {
-        "title": "Plan & billing",
-        "subtitle": "Seat-based subscriptions with global card and China local payment rails",
-        "monthly": "Monthly",
-        "yearly": "Yearly (-17%)",
-        "activeBadge": "Active",
-        "renewalMonthly": "Renews monthly · cancel anytime in two clicks",
-        "renewalYearly": "Billed annually · includes two months free",
-        "seatsLabel": "Included workspace seats",
-        "primaryRail": "Primary card",
-        "localRail": "WeChat Pay & Alipay",
-        "localRailDesc": "Enabled automatically for mainland China checkout",
-        "defaultBadge": "Default",
-        "readyBadge": "Ready",
-        "invoicesTitle": "Recent invoices",
-        "paidBadge": "Paid"
-      },
-      "security": {
-        "title": "API keys & audit trail",
-        "subtitle": "Scoped credentials and tamper-evident logs for every sensitive workspace action",
-        "keysTitle": "Active API keys",
-        "copyLabel": "Copy",
-        "copiedLabel": "Copied",
-        "auditTitle": "Security audit log",
-        "auditRows": {
-          "passkey": {
-            "action": "Passkey registered",
-            "target": "MacBook Pro · Touch ID",
-            "time": "14m ago"
-          },
-          "role": {
-            "action": "Role updated to Admin",
-            "target": "Marcus Vance",
-            "time": "2h ago"
-          },
-          "webhook": {
-            "action": "Webhook signing secret verified",
-            "target": "billing.invoice.paid",
-            "time": "6h ago"
-          },
-          "export": {
-            "action": "Workspace audit bundle exported",
-            "target": "JSONL · 412 events",
-            "time": "1d ago"
-          }
+          "aria": { "name": "Aria Chen", "role": "Owner" },
+          "marcus": { "name": "Marcus Vance", "role": "Admin" },
+          "sora": { "name": "Sora Takahashi", "role": "Developer" }
         }
       }
     },

@@ -27,8 +27,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@nebutra/ui/primitives";
+import { cn } from "@nebutra/ui/utils";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { usePathname } from "@/i18n/navigation";
 import { env } from "@/lib/env";
 import { PRESET_COOKIE, readPresetCookie, writePresetCookie } from "@/lib/preset-cookie";
 
@@ -89,6 +91,7 @@ function resolveBaseFromCode(code: string | null): {
 
 export function PresetPreview() {
   const t = useTranslations("site.presetPreview");
+  const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const [code, setCode] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -170,12 +173,16 @@ export function PresetPreview() {
   if (!mounted || !activeOption) return null;
 
   const isDark = resolvedTheme === "dark";
+  const isAppRoute = pathname === "/app" || pathname.startsWith("/app/");
 
   return (
     <section
       aria-label={t("regionAria")}
       data-cookie={PRESET_COOKIE}
-      className="fixed bottom-4 left-1/2 z-[var(--layer-floating)] flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-border bg-card/95 p-1 shadow-ambient-md backdrop-blur-xl"
+      className={cn(
+        "fixed z-[var(--layer-floating)] flex max-w-[calc(100vw-1.5rem)] items-center gap-1 rounded-full border border-border bg-card/95 p-1 shadow-ambient-md backdrop-blur-xl",
+        isAppRoute ? "end-4 bottom-3" : "bottom-4 left-1/2 -translate-x-1/2",
+      )}
     >
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

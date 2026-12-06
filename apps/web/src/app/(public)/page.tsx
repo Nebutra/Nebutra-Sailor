@@ -35,5 +35,5 @@ export default async function PublicDashboardPage() {
     process.env.DEFAULT_DASHBOARD_TENANT_ID || "demo_org",
   ).catch(() => undefined);
 
-  return <PublicConsoleSandbox initialView="overview" warehouseSummary={summary} />;
+  return <PublicConsoleSandbox initialView="workspace" warehouseSummary={summary} />;
 }
