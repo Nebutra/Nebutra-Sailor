@@ -1,3 +1,4 @@
+import { brand } from "@nebutra/brand/metadata";
 import {
   Button,
   ButtonLink,
@@ -48,7 +49,7 @@ export function WorkbenchHelp({
   const dialogDescription = feedback
     ? "描述发生了什么，以及你期待的结果。"
     : roadmap
-      ? "对标 TradingView Supercharts 的下一批核心能力已在 KCQ Core 公开排期，并在 Nebutra 工作台预留接线。"
+      ? `对标 TradingView Supercharts 的实战看盘能力已在 ${brand.name} 底部操盘坞上线，引擎级排期同步在 KCQ Core 推进。`
       : "从一张图开始，再让 Agent 帮你验证问题。";
 
   return (

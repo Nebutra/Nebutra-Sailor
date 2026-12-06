@@ -15,7 +15,7 @@ import threading
 import time
 
 CONNECTOR_USER = "connector"
-PORTS = {"tdx": "8081", "binance": "8082", "python": "8083"}
+PORTS = {"tdx": "8081", "binance": "8082", "python": "8083", "hub": "8084"}
 STABLE_AFTER = 60  # seconds of uptime that reset the backoff
 MAX_BACKOFF = 30
 NGINX_RAPID_EXITS = 5
@@ -60,6 +60,18 @@ SERVICES = {
         },
         "user": CONNECTOR_USER,
         "cwd": "/opt/kcq-python",
+    },
+    "hub": {
+        "argv": ["python", "/usr/local/bin/kcq-hub"],
+        "env": {
+            "PORT": PORTS["hub"],
+            "HUB_DB_PATH": "/var/lib/kcq/hub/kcq-hub.db",
+            "TDX_PORT": PORTS["tdx"],
+            "BINANCE_PORT": PORTS["binance"],
+            "PYTHON_PORT": PORTS["python"],
+        },
+        "user": CONNECTOR_USER,
+        "cwd": "/var/lib/kcq",
     },
 }
 

@@ -1,5 +1,6 @@
 /* KCQ owns the product palette; Nebutra supplies accessible interaction primitives. */
 @import "@nebutra/ui/styles/preset.css";
+@import "./pro/pro-dock.css";
 
 /* The canonical chart publishes its resolved theme on body, including custom
    colour presets. Map shared component semantics onto those existing tokens. */

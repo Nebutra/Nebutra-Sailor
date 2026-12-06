@@ -107,7 +107,7 @@ jobs:
           cp infra/kcq/Dockerfile "$stage/Dockerfile"
           cp infra/kcq/kcq.nginx.conf "$stage/nginx.conf"
           cp infra/kcq/kcq.security-headers.conf "$stage/security-headers.conf"
-          cp infra/kcq/kcq-supervisor.py infra/kcq/kcq-python-entrypoint.py infra/kcq/smoke-kcq-connector.sh "$stage/"
+          cp infra/kcq/kcq-supervisor.py infra/kcq/kcq-python-entrypoint.py infra/kcq/kcq_hub.py infra/kcq/smoke-kcq-connector.sh "$stage/"
           printf '.git\n.venv\n__pycache__\n' > "$stage/.dockerignore"
           echo "STAGE=$stage" >> "$GITHUB_ENV"
 
@@ -116,7 +116,7 @@ jobs:
           set -euo pipefail
           python3 -m unittest discover -s infra/kcq -p 'test_kcq_*.py'
           docker run --rm -v "$STAGE/nginx.conf:/etc/nginx/conf.d/default.conf:ro" -v "$STAGE/security-headers.conf:/etc/nginx/snippets/kcq-security-headers.conf:ro" nginx:1.27-alpine nginx -t
-          python3 -m py_compile infra/kcq/kcq-supervisor.py infra/kcq/kcq-python-entrypoint.py
+          python3 -m py_compile infra/kcq/kcq-supervisor.py infra/kcq/kcq-python-entrypoint.py infra/kcq/kcq_hub.py
 
       - name: Build image from the pinned sources
         run: |

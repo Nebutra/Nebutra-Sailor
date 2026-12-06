@@ -73,10 +73,11 @@ class SupervisorTest(unittest.TestCase):
         for name in ("tdx", "python"):
             self.assertRegex(conf, rf"{name} {sup.PORTS[name]};")
         self.assertIn(f"127.0.0.1:{sup.PORTS['binance']}", conf)
+        self.assertIn(f"127.0.0.1:{sup.PORTS['hub']}", conf)
 
     def test_ports_are_distinct_and_bound_to_services(self):
         sup = load_supervisor()
-        self.assertEqual(len(set(sup.PORTS.values())), 3)
+        self.assertEqual(len(set(sup.PORTS.values())), 4)
         for name, spec in sup.SERVICES.items():
             if name != "nginx":
                 if name == "binance":

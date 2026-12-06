@@ -13,7 +13,7 @@ import { createActivationAnalytics } from "./activation";
 import { APP_PATH } from "./main-route";
 import type { MarketConnections } from "./market-connections";
 import { initialChartThemeSetting } from "./profile-theme";
-import { createQuickStart, MARKET_SHORTCUTS } from "./quick-start";
+import { createQuickStart, MARKET_SHORTCUTS, type SuperchartOpenOptions } from "./quick-start";
 import { configureWorkbenchAgent } from "./workbench-agent";
 import type { HelpSection } from "./workbench-support";
 
@@ -66,10 +66,29 @@ export function useWorkbench(props: WorkbenchProps) {
     track: analytics.track,
   });
   let chartLoaded = false;
-  let initialSymbolParam: string | null = null;
+  let initialDeepLink: SuperchartOpenOptions | null = null;
   try {
     const params = new URLSearchParams(window.location.search);
-    initialSymbolParam = params.get("symbol");
+    const symbolParam = params.get("symbol");
+    if (symbolParam) {
+      const indRaw = params.get("indicators");
+      const hlineRaw = params.get("hline");
+      initialDeepLink = {
+        symbol: symbolParam,
+        source: params.get("source") ?? undefined,
+        exchange: params.get("exchange") ?? undefined,
+        period: params.get("period") ?? undefined,
+        indicators: indRaw ? indRaw.split(",").filter(Boolean) : undefined,
+        hlines: hlineRaw
+          ? hlineRaw
+              .split(",")
+              .map((v) => Number(v))
+              .filter((v) => Number.isFinite(v) && v > 0)
+          : undefined,
+        gotoDate: params.get("goto") ?? undefined,
+        forceReplace: Boolean(indRaw || hlineRaw || params.get("goto")),
+      };
+    }
     const initialSection = params.get("section");
     if (
       initialSection === "roadmap" ||
@@ -78,9 +97,19 @@ export function useWorkbench(props: WorkbenchProps) {
     ) {
       help.value = initialSection;
     }
-    if (initialSymbolParam || initialSection) {
-      params.delete("symbol");
-      params.delete("section");
+    if (symbolParam || initialSection) {
+      for (const key of [
+        "symbol",
+        "source",
+        "exchange",
+        "period",
+        "indicators",
+        "hline",
+        "goto",
+        "section",
+      ]) {
+        params.delete(key);
+      }
       const query = params.toString();
       window.history.replaceState(
         null,
@@ -89,7 +118,7 @@ export function useWorkbench(props: WorkbenchProps) {
       );
     }
   } catch {
-    initialSymbolParam = null;
+    initialDeepLink = null;
   }
   const diagnostics = computed(() => ({
     chartRevision: __KCQ_CHART_REVISION__,
@@ -176,10 +205,10 @@ export function useWorkbench(props: WorkbenchProps) {
       }
     };
     updateDataState();
-    if (initialSymbolParam && !hasSelection.value) {
-      const targetSymbol = initialSymbolParam;
-      initialSymbolParam = null;
-      void quickStart.selectByTicker(targetSymbol);
+    if (initialDeepLink && (initialDeepLink.forceReplace || !hasSelection.value)) {
+      const targetLink = initialDeepLink;
+      initialDeepLink = null;
+      void quickStart.openSuperchart(targetLink);
     }
     unsubscribeData = [value.data, value.dataLoading, value.dataError, value.symbols].map(
       (signal) => signal.subscribe(updateDataState),
@@ -235,6 +264,7 @@ export function useWorkbench(props: WorkbenchProps) {
     signInUrl,
     switchWorkspace,
     signOut,
+    activeController: controller,
     onControllerReady,
     onThemeChange,
   };
