@@ -123,11 +123,8 @@ Sailor ships **one provider per domain** ([ADR 2026-09-24](docs/architecture/202
 <tr><td>Billing</td><td><code>@nebutra/billing</code></td><td>Creem (cards worldwide, merchant of record) + WeChat Pay/Alipay — subscriptions, usage, entitlements</td></tr>
 <tr><td>Metering</td><td><code>@nebutra/metering</code></td><td>ClickHouse real-time aggregation</td></tr>
 <tr><td>Event bus</td><td><code>@nebutra/event-bus</code></td><td>Multi-tenant Pub/Sub · Fan-out · Request-Reply</td></tr>
-<tr><td>Saga orchestrator</td><td><code>@nebutra/saga</code></td><td>Native TS workflows with auto-rollback compensations</td></tr>
 <tr><td>Feature flags</td><td><code>@nebutra/feature-flags</code></td><td>Database-backed with env-driven overrides</td></tr>
-<tr><td>Design tokens</td><td><code>@nebutra/design-sync</code></td><td>W3C DTCG, git-only</td></tr>
 <tr><td>Status aggregation</td><td><code>@nebutra/status</code></td><td>OpenStatus · Atlassian StatusPage</td></tr>
-<tr><td>Admin tooling</td><td><code>@nebutra/admin-tooling</code></td><td>Thin admin (dashboard + impersonate only) + integration recipes for Retool, Metabase, Hex — Sailor expects you to use best-of-breed internal tools instead of self-building. See <a href="./docs/admin/">docs/admin/</a>.</td></tr>
 </table>
 
 <br />
@@ -139,24 +136,21 @@ Sailor ships **one provider per domain** ([ADR 2026-09-24](docs/architecture/202
 ├── apps/                      # User-facing apps (Next.js)
 │   ├── landing/      # Marketing site (nebutra.com)
 │   ├── web/               # Main SaaS dashboard (app.nebutra.com)
+│   ├── design/            # Live design system surface (design.nebutra.com)
 │   ├── studio/            # Sanity CMS (studio.nebutra.com)
 │   ├── sailor-docs/       # Public product docs (nebutra.com/docs)
 │   ├── idp/               # Identity provider service (OAuth 2.0 / OIDC)
-│   ├── storybook/         # Component playground
 │   └── mail-preview/      # Email template preview
 ├── packages/                  # Shared TS libraries (categorized in W3b)
-│   ├── ai/                # 42 pkgs — e.g. agents, agent-runtime, ai-providers, startup-os, knowledge-rag, mcp
-│   ├── commerce/          # 9 pkgs — e.g. billing, metering, contracts, license, access-gate, waitlist
-│   ├── design/            # 8 pkgs  — e.g. ui, tokens, design-tokens, brand, theme, icons, fonts
-│   ├── iam/               # 8 pkgs — auth, audit, vault, oauth, permissions, tenant, identity, captcha
-│   ├── integrations/      # 17 pkgs — e.g. queue, search, email, notifications, storage, webhooks, cache
+│   ├── ai/                # 13 pkgs — e.g. agents, ai-providers, mcp
+│   ├── commerce/          # 7 pkgs — billing, metering, contracts, license, access-gate, blog, waitlist
+│   ├── design/            # 7 pkgs — ui, tokens, design-tokens, brand, theme, icons, fonts
+│   ├── iam/               # 7 pkgs — auth, audit, vault, oauth, permissions, tenant, captcha
+│   ├── integrations/      # 10 pkgs — queue, search, email, notifications, uploads, webhooks, cache, sms, event-bus, onboarding
 │   ├── ops/               # 5 pkgs — cli, create-sailor, preset, sanity, china-compliance
-│   └── platform/          # 21 pkgs — e.g. db, logger, repositories, rate-limit, feature-flags, i18n, status
-├── backends/                  # No-UI backends (split by language à la vercel/vercel)
-│   ├── gateway/               # TypeScript / Hono — BFF, auth, tenancy, routing
-│   └── python/                # FastAPI — only when ML/batch/specialized libs justify
-│       ├── _shared/           # Cross-service primitives (auth, db, queue client)
-│       └── ai/                # LLM, embeddings, agent orchestration
+│   └── platform/          # 20 pkgs — e.g. db, logger, repositories, rate-limit, feature-flags, i18n, status
+├── backends/                  # No-UI backends
+│   └── gateway/               # TypeScript / Hono — BFF, auth, tenancy, routing
 ├── infra/                     # Infrastructure (split by concern in W2.2)
 │   ├── iac/                   # terraform + k8s + ecs + cloudflare + railway
 │   ├── runtime/               # nginx + docker + analytics + compose files
@@ -179,19 +173,17 @@ Each component has its own README with setup instructions and API documentation:
 
 <table>
 <tr>
-<td><strong>Services</strong></td>
+<td><strong>Backend</strong></td>
 <td>
-  <a href="backends/python/ai/">AI</a>
+  <a href="backends/gateway/">Gateway</a>
 </td>
 </tr>
 <tr>
 <td><strong>Packages</strong></td>
 <td>
   <a href="packages/commerce/billing/">Billing</a> · 
-  <a href="packages/commerce/legal/">Legal</a> · 
   <a href="packages/design/ui/">UI</a> ·
   <a href="packages/design/tokens/">Tokens</a> ·
-  <a href="packages/commerce/marketing/">Marketing UI</a> · 
   <a href="packages/design/brand/">Brand</a> · 
   <a href="packages/platform/db/">DB</a> · 
   <a href="packages/integrations/cache/">Cache</a> · 

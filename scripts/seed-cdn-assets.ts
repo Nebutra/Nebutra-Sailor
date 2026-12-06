@@ -2,7 +2,6 @@ import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { upload } from "@nebutra/storage";
 import {
   CDN_ASSET_BUCKET,
   CDN_CACHE_CONTROL,
@@ -38,14 +37,6 @@ function loadEnvFile(path: string) {
   }
 }
 
-function isR2Configured(): boolean {
-  return Boolean(
-    process.env.CLOUDFLARE_ACCOUNT_ID &&
-      process.env.R2_ACCESS_KEY_ID &&
-      process.env.R2_SECRET_ACCESS_KEY,
-  );
-}
-
 async function mapPool<T>(items: readonly T[], worker: (item: T) => Promise<void>): Promise<void> {
   const queue = [...items];
   await Promise.all(
@@ -55,18 +46,6 @@ async function mapPool<T>(items: readonly T[], worker: (item: T) => Promise<void
       }
     }),
   );
-}
-
-async function seedWithStorage(objects: readonly CdnSeedObject[]) {
-  await mapPool(objects, async (object) => {
-    const stored = await upload(object.key, readFileSync(object.file), {
-      bucket: "assets",
-      contentType: object.contentType,
-      cacheControl: CDN_CACHE_CONTROL,
-      metadata: { kind: "public-cdn" },
-    });
-    process.stdout.write(`${stored.key} ${stored.url}\n`);
-  });
 }
 
 function wranglerPut(object: CdnSeedObject, bucket: string): Promise<void> {
@@ -115,10 +94,6 @@ async function main() {
   const objects = listPublicCdnSeedObjects(repoRoot);
   process.stdout.write(`seeding ${objects.length} objects\n`);
 
-  if (isR2Configured()) {
-    await seedWithStorage(objects);
-    return;
-  }
   if (process.env.CLOUDFLARE_ACCOUNT_ID) {
     await seedWithWrangler(objects);
     return;

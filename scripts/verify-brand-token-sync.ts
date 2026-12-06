@@ -129,7 +129,6 @@ const docsDriftSources = [
   "apps/sailor-docs/content/docs/zh/customization/theming.mdx",
   "DESIGN.md",
   "packages/design/brand/README.md",
-  "apps/storybook/src/stories/Typography.stories.tsx",
 ].map((relativePath) => ({ relativePath, content: read(relativePath) }));
 const runtimeFontSources = [
   {

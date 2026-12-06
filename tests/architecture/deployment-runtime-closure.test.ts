@@ -25,13 +25,6 @@ const GATEWAY_AI_ORIGIN_HEADERS_PATH = resolve(
 );
 const GATEWAY_TASK_ROUTES_PATH = resolve(ROOT, "backends/gateway/src/routes/tasks/index.ts");
 const GATEWAY_UPLOAD_ROUTES_PATH = resolve(ROOT, "backends/gateway/src/routes/uploads/index.ts");
-const PYTHON_AI_MAIN_PATH = resolve(ROOT, "backends/python/ai/app/main.py");
-const PYTHON_AI_TASK_ROUTES_PATH = resolve(ROOT, "backends/python/ai/app/api/v1/routes_tasks.py");
-const PYTHON_AI_UPLOAD_ROUTES_PATH = resolve(
-  ROOT,
-  "backends/python/ai/app/api/v1/routes_uploads.py",
-);
-const PYTHON_AI_TASK_DISPATCHER_PATH = resolve(ROOT, "backends/python/ai/app/tasks/dispatcher.py");
 const DB_SCHEMA_PATH = resolve(ROOT, "packages/platform/db/prisma/schema.prisma");
 const TASK_MIGRATION_PATH = resolve(
   ROOT,
@@ -282,82 +275,33 @@ describe("production runtime closure", () => {
     expect(compose).not.toContain("landing");
   });
 
-  it("documents the Celery origin runtime in the Python AI env example", () => {
-    const envExample = readFileSync(resolve(ROOT, "backends/python/ai/.env.example"), "utf8");
-
-    expect(envExample).toContain("CELERY_BROKER_URL=");
-    expect(envExample).toContain("CELERY_RESULT_BACKEND=");
-    expect(envExample).toContain("CELERY_TASK_DEFAULT_QUEUE=default");
-    expect(envExample).toContain("CELERY_WORKER_CONCURRENCY=1");
-    expect(envExample).toContain("CELERY_PREFETCH_MULTIPLIER=1");
-  });
-
   it("persists long-running origin work behind a standard task envelope", () => {
     expect(existsSync(TASK_MIGRATION_PATH), `${TASK_MIGRATION_PATH} must exist`).toBe(true);
-    expect(existsSync(PYTHON_AI_TASK_ROUTES_PATH), `${PYTHON_AI_TASK_ROUTES_PATH} must exist`).toBe(
-      true,
-    );
 
     const schema = readFileSync(DB_SCHEMA_PATH, "utf8");
     const migration = readFileSync(TASK_MIGRATION_PATH, "utf8");
-    const main = readFileSync(PYTHON_AI_MAIN_PATH, "utf8");
-    const routes = readFileSync(PYTHON_AI_TASK_ROUTES_PATH, "utf8");
 
     expect(schema).toContain("enum TaskStatus");
     expect(schema).toContain("model Task");
     expect(schema).toContain('@@map("tasks")');
     expect(migration).toContain('CREATE TABLE "tasks" (');
     expect(migration).toContain("tasks_tenant_id_idempotency_key_key");
-    expect(main).toContain("routes_tasks");
-    expect(main).toContain('prefix="/api/v1/tasks"');
-    expect(routes).toContain("TaskEnvelope");
-    expect(routes).toContain("StreamingResponse");
-  });
-
-  it("keeps task dispatch provider-switchable instead of exposing Celery as the product API", () => {
-    expect(
-      existsSync(PYTHON_AI_TASK_DISPATCHER_PATH),
-      `${PYTHON_AI_TASK_DISPATCHER_PATH} must exist`,
-    ).toBe(true);
-    const dispatcher = readFileSync(PYTHON_AI_TASK_DISPATCHER_PATH, "utf8");
-    const routes = readFileSync(PYTHON_AI_TASK_ROUTES_PATH, "utf8");
-
-    expect(dispatcher).toContain("TASK_DISPATCHER_PROVIDER");
-    expect(dispatcher).toContain('provider == "celery"');
-    expect(dispatcher).toContain('provider == "queue"');
-    expect(dispatcher).toContain('provider == "memory"');
-    expect(routes).not.toContain("CELERY_BROKER_URL");
-    expect(routes).not.toContain("QSTASH_TOKEN");
-    expect(routes).not.toContain("REDIS_URL");
   });
 
   it("keeps uploads as direct object-storage metadata instead of ECS file ingress", () => {
     expect(existsSync(UPLOAD_MIGRATION_PATH), `${UPLOAD_MIGRATION_PATH} must exist`).toBe(true);
-    expect(
-      existsSync(PYTHON_AI_UPLOAD_ROUTES_PATH),
-      `${PYTHON_AI_UPLOAD_ROUTES_PATH} must exist`,
-    ).toBe(true);
     expect(existsSync(GATEWAY_UPLOAD_ROUTES_PATH), `${GATEWAY_UPLOAD_ROUTES_PATH} must exist`).toBe(
       true,
     );
 
     const schema = readFileSync(DB_SCHEMA_PATH, "utf8");
     const migration = readFileSync(UPLOAD_MIGRATION_PATH, "utf8");
-    const main = readFileSync(PYTHON_AI_MAIN_PATH, "utf8");
-    const originRoutes = readFileSync(PYTHON_AI_UPLOAD_ROUTES_PATH, "utf8");
     const gatewayIndex = readFileSync(GATEWAY_INDEX_PATH, "utf8");
     const gatewayRoutes = readFileSync(GATEWAY_UPLOAD_ROUTES_PATH, "utf8");
 
     expect(schema).toContain("enum UploadStatus");
     expect(schema).toContain("model UploadRecord");
     expect(migration).toContain('CREATE TABLE "uploads" (');
-    expect(main).toContain("routes_uploads");
-    expect(main).toContain('prefix="/api/v1/uploads"');
-    expect(originRoutes).toContain("/presign");
-    expect(originRoutes).toContain("/complete");
-    expect(originRoutes).toContain("resolve_upload_storage_provider");
-    expect(originRoutes).not.toContain("UploadFile");
-    expect(originRoutes).not.toContain("File(");
     expect(gatewayIndex).toContain('app.route("/api/v1/uploads", uploadRoutes)');
     expect(gatewayRoutes).toContain("/api/v1/uploads/presign");
     expect(gatewayRoutes).toContain("/api/v1/uploads/complete");

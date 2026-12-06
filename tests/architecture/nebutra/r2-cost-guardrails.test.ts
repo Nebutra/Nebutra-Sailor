@@ -103,10 +103,4 @@ describe("R2 cost guardrails", () => {
   it("does not let the Next image optimizer reach the bucket through r2.dev", () => {
     expect(read("apps/landing/next.config.ts")).not.toContain("r2.dev");
   });
-
-  it("signs the declared size into every presigned upload the python origin hands out", () => {
-    const routes = read("backends/python/ai/app/api/v1/routes_uploads.py");
-    expect(routes.match(/content_length=/g)?.length).toBe(2);
-    expect(read("backends/python/ai/app/uploads/storage.py")).toContain('"ContentLength"');
-  });
 });

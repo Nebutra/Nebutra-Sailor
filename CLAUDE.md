@@ -46,15 +46,13 @@ runs `pnpm db:deploy` before the apps and fails on drift. Full contract:
 apps/                  # User-facing apps (Next.js / Hono)
   landing/        # Public marketing site (Next.js 16 + Tailwind v4)
   web/                 # Authenticated dashboard (Next.js 16 + Tailwind v4)
-  storybook/           # Component library documentation (Storybook 8.x)
+  design/              # Live design system surface (tokens + components)
   studio/              # Sanity Studio v4 — content management
   sailor-docs/         # Public product docs (Fumadocs)
   idp/  mail-preview/
 
-backends/              # No-UI backends (split by language à la vercel/vercel)
+backends/              # No-UI backends
   gateway/             # TypeScript / Hono — BFF, auth, tenancy, rate-limit, routing — DEFAULT for new backend work
-  python/              # Python / FastAPI — only when batch / ML / specialized libs justify it (see ADR 2026-05-10)
-    _shared/  ai/        # active — real callers (LLM, embeddings, agent orchestration)
 
 packages/              # Shared TypeScript libraries — categorized layout: <category>/<name>
   design/
@@ -66,19 +64,16 @@ packages/              # Shared TypeScript libraries — categorized layout: <ca
     theme/             Design-language catalog — Brand Packages on html[data-brand],
                        7 built-in (gsap linear notion raycast stripe vanta vercel)
     icons/             541 Geist icons as tree-shakable TSX components
-    design-sync/       DTCG token sync — git-only (+ DESIGN.md serializer)
   iam/
     auth/              Better Auth (dev provider as local fallback)
     audit/             SOC 2-grade audit logging
     vault/             Application-layer secrets — envelope encryption (AWS KMS + local HKDF)
     tenant/            Multi-tenancy context — AsyncLocalStorage + RLS + schema isolation
     permissions/       RBAC/ABAC engine — CASL (in-process)
-    identity/          Shared identity primitives
   commerce/
     billing/           Creem (cards, merchant of record) + ChinaPay (WeChat Pay / Alipay)
     contracts/         Cross-package event/identity/billing/notification contracts
     license/           License key generation + validation
-    marketing/         Marketing-site shared components/hooks/utils
     metering/          Usage metering pipeline — ClickHouse real-time aggregation
     waitlist/          Pre-launch waitlist (foundation tier)
   integrations/
@@ -87,13 +82,10 @@ packages/              # Shared TypeScript libraries — categorized layout: <ca
     notifications/     Multi-channel notification center — direct dispatchers
     webhooks/          Outbound webhook delivery — built-in
     uploads/           Large file uploads — S3-compatible (R2 / OSS) multipart + presigned URLs
-    storage/           Lower-tier object storage (L3 simpler tier vs L4 uploads)
     email/             Email rendering + send (React Email + Resend/SES/SMTP)
-    saga/              Distributed transactions (WIP — not yet integrated)
   platform/
     db/                Prisma client wrapper
     logger/            Structured logging (pino + Sentry transport)
-    config/            Shared config utilities
   ops/
     cli/               `nebutra` CLI (npm-published)
     create-sailor/     `create-sailor` scaffold CLI (npm-published)
@@ -102,7 +94,7 @@ packages/              # Shared TypeScript libraries — categorized layout: <ca
   ai/
     mcp/               MCP server primitives
     ai-providers/      AI provider metadata (consumed by @nebutra/agents)
-  (+ ~59 more under platform/, ai/, ops/)
+  (+ ~30 more under platform/, ai/, ops/)
 
 ops/                   # nebutra/ — Nebutra-instance-only config; stripped from the template (TEMPLATE.md)
 infra/                 # iac/ + runtime/ + data/ + ops/  (W2.2)
@@ -472,19 +464,6 @@ QSTASH_TOKEN=""
 QSTASH_CURRENT_SIGNING_KEY=""
 QSTASH_NEXT_SIGNING_KEY=""
 QSTASH_CALLBACK_BASE_URL=""          # e.g. https://api.nebutra.com
-```
-
----
-
-## Design Sync (`@nebutra/design-sync`)
-
-Keeps the W3C DTCG token files in `packages/design/design-tokens/tokens/` as the
-single source of truth, **git-only** — the repo is the design tool of record.
-Figma and Penpot providers were deleted (ADR 2026-09-24). `design-md` serializes
-tokens to and from an AI-readable `DESIGN.md`.
-
-```bash
-pnpm --filter @nebutra/design-sync exec design-sync healthcheck
 ```
 
 ---
@@ -935,13 +914,12 @@ import { colors } from "@nebutra/ui/theme"; // deprecated — internal only
 
 ## Design Token Reference
 
-View ALL tokens visually in Storybook:
+View ALL tokens visually in the Design System app (`design.nebutra.com`):
 ```bash
-pnpm --filter @nebutra/storybook dev
-# → http://localhost:6006 → Design Tokens section
+pnpm --filter @nebutra/design dev
 ```
 
-The **Design Tokens** section in Storybook shows:
+The Design System surface shows:
 - All brand colors (blue + cyan scales)
 - Semantic 12-step scales
 - Brand gradients
@@ -955,10 +933,9 @@ The **Design Tokens** section in Storybook shows:
 
 ```bash
 pnpm --filter @nebutra/ui typecheck     # typecheck component library
-pnpm --filter @nebutra/storybook dev          # start Storybook
-pnpm --filter @nebutra/storybook typecheck    # typecheck stories
-pnpm --filter @nebutra/landing dev       # start landing page
-pnpm --filter @nebutra/web dev                # start dashboard
+pnpm --filter @nebutra/design dev       # start design system surface
+pnpm --filter @nebutra/landing dev      # start landing page
+pnpm --filter @nebutra/web dev          # start dashboard
 node scripts/generate-palette.mjs --primary=#HEX --secondary=#HEX  # brand.config.ts colors → pnpm brand:apply
 ```
 
@@ -994,7 +971,7 @@ If you find yourself writing Python code that does what one of the above already
 
 ### Three-tier module lifecycle
 
-Every module under `backends/python/` and `packages/` has exactly one tier:
+Every module under `packages/` has exactly one tier:
 
 ```
 active     — has real callers; participates in build, typecheck, tests, CI
@@ -1011,12 +988,12 @@ Promotion rules:
 ### Caller-graph audit command
 
 ```bash
-# Find external callers of a Python backend (by env-var URL)
+# Find external callers of a backend service (by env-var URL)
 rg "<SERVICE_NAME>_SERVICE_URL" --type ts -g '!**/node_modules/**' -g '!**/dist/**'
 # Status-check probes and MCP registry entries do NOT count as real callers.
 ```
 
-Status: as of 2026-05-12, after a follow-up audit, `backends/python/` contains only `_shared` + `ai`. recsys/ecommerce (mock data / broken callers), event-ingest (migrated in-process to gateway), content/web3/third-party (empty stubs) — all removed. The Three-Tier Lifecycle is now structurally enforced, not just documented.
+Status: legacy FastAPI/Go/Rust prototype services have been retired from `backends/`; `backends/gateway/` is the canonical TypeScript backend.
 
 ---
 

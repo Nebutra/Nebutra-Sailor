@@ -13,7 +13,6 @@ const APP_PACKAGE_MAP: Record<string, string> = {
   idp: "@nebutra/idp",
   design: "@nebutra/design",
   studio: "@nebutra/studio",
-  storybook: "@nebutra/storybook",
   "sailor-docs": "@nebutra/sailor-docs",
   router: "@nebutra/router",
   forge: "@nebutra/forge",

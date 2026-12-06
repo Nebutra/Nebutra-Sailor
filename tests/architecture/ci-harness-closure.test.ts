@@ -14,12 +14,10 @@ describe("ci harness dependency closure", () => {
       "utf8",
     );
     const migratedWorkflows = [
-      ".github/workflows/chromatic.yml",
       ".github/workflows/ci.yml",
       ".github/workflows/codeql.yml",
       ".github/workflows/dead-code.yml",
       ".github/workflows/deploy-gateway.yml",
-      ".github/workflows/design-sync.yml",
       ".github/workflows/release.yml",
       ".github/workflows/security-scan.yml",
       ".github/workflows/sync-template.yml",
@@ -193,7 +191,7 @@ describe("ci harness dependency closure", () => {
 
     expect(workflow).toContain(`filters=(--filter="...[${turboBaseRef}]...")`);
     // Path-glob filters (tolerate stripped apps in the template build).
-    expect(workflow).toContain("apps/sailor-docs apps/storybook apps/studio");
+    expect(workflow).toContain("apps/sailor-docs apps/studio");
     expect(workflow).toContain('filters+=(--filter="!./$app")');
     expect(workflow).toContain(`pnpm turbo build "\${filters[@]}"`);
     expect(workflow).toContain(`pnpm turbo test "\${filters[@]}"`);

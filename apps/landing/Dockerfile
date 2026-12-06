@@ -15,11 +15,10 @@ COPY apps/landing/package.json ./apps/landing/
 
 # Internal workspace packages that @nebutra/landing depends on.
 # Derived from the "dependencies" field in apps/landing/package.json:
-#   @nebutra/brand, @nebutra/ui, @nebutra/marketing, @nebutra/sanity, @nebutra/tokens
+#   @nebutra/brand, @nebutra/ui, @nebutra/sanity, @nebutra/tokens
 COPY packages/design/brand/package.json      ./packages/design/brand/
 COPY packages/design/ui/package.json         ./packages/design/ui/
 COPY packages/design/tokens/package.json     ./packages/design/tokens/
-COPY packages/commerce/marketing/package.json  ./packages/commerce/marketing/
 COPY packages/ops/sanity/package.json     ./packages/ops/sanity/
 COPY packages/design/theme/package.json      ./packages/design/theme/
 
@@ -43,9 +42,6 @@ COPY . .
 # The landing build script runs `pnpm --filter @nebutra/brand sync` (asset copy)
 # but the brand package also needs its TypeScript compiled first.
 RUN pnpm --filter @nebutra/brand build
-
-# Build @nebutra/marketing (tsup) — exports from dist/, must be compiled before the app.
-RUN pnpm --filter @nebutra/marketing build
 
 # Build @nebutra/landing; next.config.ts must have output: 'standalone'
 RUN pnpm --filter @nebutra/landing build

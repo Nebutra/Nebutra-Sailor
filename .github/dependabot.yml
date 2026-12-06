@@ -40,23 +40,6 @@ updates:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
 
-  # Python microservices — one entry per service
-  - package-ecosystem: "pip"
-    directory: "/backends/python/ai"
-    schedule:
-      interval: "weekly"
-      day: "tuesday"
-    open-pull-requests-limit: 3
-    groups:
-      python-security:
-        applies-to: security-updates
-        update-types: ["patch"]
-      python-deps:
-        update-types: ["minor", "patch"]
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-
   # Docker base images — monthly cadence (digest SHA updates)
   - package-ecosystem: "docker"
     directory: "/backends/gateway"
@@ -87,16 +70,6 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/infra/runtime/docker"
-    schedule:
-      interval: "monthly"
-    open-pull-requests-limit: 2
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-
-  # Python AI backend
-  - package-ecosystem: "docker"
-    directory: "/backends/python/ai"
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 2

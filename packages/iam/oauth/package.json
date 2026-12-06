@@ -23,7 +23,6 @@
   "dependencies": {
     "@nebutra/contracts": "workspace:*",
     "@nebutra/db": "workspace:*",
-    "@nebutra/identity": "workspace:*",
     "@nebutra/vault": "workspace:*",
     "ioredis": "^5.4.2",
     "oidc-provider": "^9.1.0"

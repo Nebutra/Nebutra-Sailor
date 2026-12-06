@@ -1,7 +1,6 @@
 packages:
   - "apps/*"
   - "packages/*/*"
-  - "backends/python/*"
   - "backends/gateway"
 
 # Supply-chain guardrails.

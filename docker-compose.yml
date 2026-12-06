@@ -52,52 +52,9 @@ services:
       timeout: 5s
       retries: 5
 
-  # ClickHouse (warehouse for analytics + growth metrics)
-  clickhouse:
-    image: clickhouse/clickhouse-server:24.8
-    container_name: nebutra-clickhouse
-    ports:
-      - "127.0.0.1:8123:8123" # HTTP
-      - "127.0.0.1:9000:9000" # Native
-    environment:
-      - CLICKHOUSE_DB=nebutra
-      - CLICKHOUSE_USER=default
-      - CLICKHOUSE_PASSWORD=${CLICKHOUSE_PASSWORD:-}
-      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
-    volumes:
-      - clickhouse_data:/var/lib/clickhouse
-      - ./infra/data/clickhouse/init:/docker-entrypoint-initdb.d
-    healthcheck:
-      test: ["CMD-SHELL", "clickhouse-client --query 'SELECT 1'"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-
   # ============================================
-  # Python Microservices
+  # Identity Provider
   # ============================================
-
-  ai-service:
-    build:
-      context: .
-      dockerfile: infra/runtime/docker/Dockerfile.python
-      args:
-        SERVICE: ai
-    container_name: nebutra-ai
-    ports:
-      - "127.0.0.1:8001:8000"
-    environment:
-      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/nebutra
-      - REDIS_URL=redis://redis:6379
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      db-migrate:
-        condition: service_completed_successfully
-    profiles: ["ai", "core"]
 
   idp:
     build:
@@ -141,7 +98,6 @@ services:
 volumes:
   postgres_data:
   redis_data:
-  clickhouse_data:
 
 networks:
   default:

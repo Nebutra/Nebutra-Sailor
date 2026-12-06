@@ -31,8 +31,7 @@ paths-ignore:
   - "**/src/generated/**"
   - "**/__generated__/**"
 
-  # Dev-only tooling: Storybook, docs preview, mail preview, test fixtures
-  - "apps/storybook/**"
+  # Dev-only tooling: docs preview, mail preview, test fixtures
   - "apps/design-docs/**"
   - "apps/sailor-docs/**"
   - "apps/mail-preview/**"

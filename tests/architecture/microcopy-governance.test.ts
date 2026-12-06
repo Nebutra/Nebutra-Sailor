@@ -12,31 +12,16 @@ function read(relativePath: string) {
 
 describe("microcopy governance", () => {
   it("keeps launch and waitlist copy out of startup-bro hype", () => {
-    const sources = [
-      "packages/commerce/marketing/src/components/LaunchBanner.tsx",
-      "packages/commerce/marketing/src/components/Waitlist.tsx",
-      "apps/landing/src/lib/landing-content.ts",
-    ].map(read);
+    const landingContent = read("apps/landing/src/lib/landing-content.ts");
 
-    for (const source of sources) {
-      expect(source).not.toContain("🚀");
-      expect(source).not.toContain("Live Now!");
-      expect(source).not.toContain("We're live on Product Hunt!");
-      expect(source).not.toContain("Vote Now 🚀");
-      expect(source).not.toContain("Joined!");
-      expect(source).not.toContain("Thanks for joining!");
-      expect(source).not.toContain('ctaPrimary: "Get Started"');
-    }
-
-    expect(read("packages/commerce/marketing/src/components/LaunchBanner.tsx")).toContain(
-      "Live now",
-    );
-    expect(read("packages/commerce/marketing/src/components/Waitlist.tsx")).toContain(
-      "You're on the list.",
-    );
-    expect(read("apps/landing/src/lib/landing-content.ts")).toContain(
-      'ctaPrimary: "Create your first workspace"',
-    );
+    expect(landingContent).not.toContain("🚀");
+    expect(landingContent).not.toContain("Live Now!");
+    expect(landingContent).not.toContain("We're live on Product Hunt!");
+    expect(landingContent).not.toContain("Vote Now 🚀");
+    expect(landingContent).not.toContain("Joined!");
+    expect(landingContent).not.toContain("Thanks for joining!");
+    expect(landingContent).not.toContain('ctaPrimary: "Get Started"');
+    expect(landingContent).toContain('ctaPrimary: "Create your first workspace"');
   });
 
   // ── 七禁令 ratchet self-check ────────────────────────────────────────────

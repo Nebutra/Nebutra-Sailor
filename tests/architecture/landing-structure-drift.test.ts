@@ -137,10 +137,10 @@ describe("landing structure tree", () => {
     ) as { monorepoTree?: { title?: string } };
     const title = en.monorepoTree?.title ?? "";
     const [, apps, packages, lanes] =
-      /(\d+) apps\. (\d+) packages\. (\d+) backend lanes\./.exec(title) ?? [];
+      /(\d+) apps\. (\d+) packages\. (\d+) backend lanes?\./.exec(title) ?? [];
 
     expect(title, "monorepoTree.title must state apps/packages/backend lanes").toMatch(
-      /\d+ apps\. \d+ packages\. \d+ backend lanes\./,
+      /\d+ apps\. \d+ packages\. \d+ backend lanes?\./,
     );
 
     const dirs = (root: string) =>
