@@ -78,11 +78,9 @@ export const REPOSITORY_SEAM_DEFAULTS = {
   // repositorySeam baseline, filtered to the files that actually ship and still
   // bypass the seam.
   allowlist: [
-    "apps/web/src/app/api/cofounder/room/[profileId]/form-team/route.ts",
     "apps/web/src/app/api/invitations/[invitationId]/accept/route.ts",
     "apps/web/src/app/api/onboarding/invite-members/route.ts",
     "apps/web/src/app/api/provider-keys/route.ts",
-    "apps/web/src/app/api/startup-os/projects/[projectId]/runs/[runId]/execute/route.ts",
     "backends/gateway/src/routes/admin/index.ts",
     "backends/gateway/src/routes/ai/api-keys.ts",
     "backends/gateway/src/routes/ai/usage.ts",
@@ -162,17 +160,6 @@ export const BRAND_LITERALS_DEFAULTS = {
 // scripts/governance/lint-brand-literals.mjs) so stripped, migrated,
 // comment-only, or @brand-exempt files are never written as stale debt.
 export const BRAND_LITERALS_BASELINE_ALLOWLIST = [
-  "apps/admin/src/lib/auth.ts",
-  "apps/forge/src/app/api/docs/route.ts",
-  "apps/forge/src/components/base64-runner.tsx",
-  "apps/forge/src/components/catalog-runners.tsx",
-  "apps/forge/src/components/codec-mode-runner.tsx",
-  "apps/forge/src/components/json-format-runner.tsx",
-  "apps/forge/src/components/md-to-pdf-runner.tsx",
-  "apps/forge/src/components/p0-runners.tsx",
-  "apps/forge/src/components/site-footer.tsx",
-  "apps/forge/src/components/tool-workspace.tsx",
-  "apps/forge/src/components/word-count-runner.tsx",
   "apps/idp/src/lib/oidc.ts",
   "apps/landing/src/app/[lang]/(marketing)/about/innovation/page.tsx",
   "apps/landing/src/app/[lang]/(marketing)/careers/page.tsx",
@@ -182,7 +169,6 @@ export const BRAND_LITERALS_BASELINE_ALLOWLIST = [
   "apps/landing/src/app/[lang]/(marketing)/ideas/page.tsx",
   "apps/landing/src/app/api/og/route.ts",
   "apps/landing/src/components/landing/features/glyphs/status-glyph.tsx",
-  "apps/landing/src/components/landing/features/glyphs/tts-glyph.tsx",
   "apps/landing/src/lib/constants/resources-data.ts",
   "apps/landing/src/lib/constants/solutions-data.ts",
   "apps/landing/src/lib/seo/route-registry.ts",

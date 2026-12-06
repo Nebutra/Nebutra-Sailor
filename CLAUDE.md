@@ -94,7 +94,7 @@ packages/              # Shared TypeScript libraries — categorized layout: <ca
   ai/
     mcp/               MCP server primitives
     ai-providers/      AI provider metadata (consumed by @nebutra/agents)
-  (+ ~30 more under platform/, ai/, ops/)
+  (+ ~16 more under platform/, ai/, ops/)
 
 ops/                   # nebutra/ — Nebutra-instance-only config; stripped from the template (TEMPLATE.md)
 infra/                 # iac/ + runtime/ + data/ + ops/  (W2.2)

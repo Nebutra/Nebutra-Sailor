@@ -8,23 +8,24 @@ vi.mock("@nebutra/i18n/routing", () => ({
 }));
 
 describe("dashboard navigation capabilities", () => {
-  it("keeps Startup OS in the base dashboard nav", () => {
-    expect(getDashboardNavItems().map((item) => item.href)).toContain("/startup-os");
-    expect(buildBreadcrumbs("/startup-os").at(-1)).toEqual({
-      href: "/startup-os",
-      label: "Startup OS",
+  it("keeps Connectors and Admin in the base dashboard nav", () => {
+    const hrefs = getDashboardNavItems().map((item) => item.href);
+    expect(hrefs).toContain("/integrations");
+    expect(hrefs).toContain("/admin");
+    expect(buildBreadcrumbs("/integrations").at(-1)).toEqual({
+      href: "/integrations",
+      label: "Connectors",
     });
   });
 
-  it("hides Startup OS only when the server capability explicitly disables it", () => {
-    const capabilities = { startupAgentOS: false };
-
-    expect(getDashboardNavItems(capabilities).map((item) => item.href)).not.toContain(
-      "/startup-os",
-    );
-    expect(buildBreadcrumbs("/startup-os", capabilities).at(-1)).toEqual({
-      href: "/startup-os",
-      label: "Startup Os",
+  it("formats nested route breadcrumbs after stripping locale prefixes", () => {
+    expect(buildBreadcrumbs("/zh/integrations").at(-1)).toEqual({
+      href: "/integrations",
+      label: "Connectors",
+    });
+    expect(buildBreadcrumbs("/en/settings/team").at(-1)).toEqual({
+      href: "/settings/team",
+      label: "Team",
     });
   });
 });

@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "โครงสร้าง TURBOREPO",
-    "title": "10 แอป 110 แพ็กเกจ 4 เลนแบ็กเอนด์",
+    "title": "8 แอป 55 แพ็กเกจ 1 เลนแบ็กเอนด์",
     "description": "โค้ดร่วมกัน บิลด์ขนาน ไม่ซ้ำซ้อน การเขียนแบบ end-to-end ครบถ้วนตั้งแต่ฐานข้อมูลถึงหน้าเว็บ",
     "metricApps": "แอป",
     "metricBackends": "เลนแบ็กเอนด์",
@@ -1933,18 +1933,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

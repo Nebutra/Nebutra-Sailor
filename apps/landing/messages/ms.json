@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "STRUKTUR TURBOREPO",
-    "title": "10 aplikasi. 110 pakej. 4 lorong backend.",
+    "title": "8 aplikasi. 55 pakej. 1 lorong backend.",
     "description": "Kod kongsi, binaan selari, sifar penduaan. Pengetikan hujung-ke-hujung lengkap dari pangkalan data ke hadapan.",
     "metricApps": "aplikasi",
     "metricBackends": "lorong backend",
@@ -1934,18 +1934,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

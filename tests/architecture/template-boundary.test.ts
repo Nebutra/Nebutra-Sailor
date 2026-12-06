@@ -394,7 +394,7 @@ describe("template boundary — the built template", () => {
     const shipped = JSON.parse(readFileSync(join(out, ".changeset/config.json"), "utf8"));
     // The source carries the lockstep; the proof is that the build removed it.
     expect(source.fixed).toHaveLength(1);
-    expect(source.fixed[0].length).toBeGreaterThan(30);
+    expect(source.fixed[0].length).toBeGreaterThan(20);
     expect(shipped.fixed).toEqual([]);
     // Nothing else about the config changes.
     const { fixed: _sourceFixed, ...sourceRest } = source;

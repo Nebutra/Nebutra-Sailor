@@ -56,21 +56,13 @@ export const NEBUTRA_PACKAGE_VERSIONS: Record<string, string> = {
 
   // AI
   "@nebutra/agents": "^5.0.0",
-  "@nebutra/agent-runtime": "^5.0.0",
   "@nebutra/ai-providers": "^5.0.0",
-  "@nebutra/atelier-canvas": "^5.0.0",
-  "@nebutra/execution-policy": "^5.0.0",
   "@nebutra/mcp": "^5.0.0",
-  "@nebutra/reel": "^5.0.0",
 
   // Platform
-  "@nebutra/capability-kit": "^5.0.0",
   "@nebutra/errors": "^5.0.0",
-  "@nebutra/graph-model": "^5.0.0",
   "@nebutra/logger": "^5.0.0",
   "@nebutra/provider-factory": "^5.0.0",
-  "@nebutra/tenant-store": "^5.0.0",
-  "@nebutra/trace-store": "^5.0.0",
 };
 
 /**

@@ -115,7 +115,7 @@ describe("landing monorepo count copy", () => {
     for (const [locale, messages] of locales) {
       expect(messages.monorepoTree.title, locale).toContain(appCount);
       expect(messages.monorepoTree.title, locale).toContain(packageLeafCount);
-      expect(messages.monorepoTree.title, locale).not.toContain("55");
+      expect(messages.monorepoTree.title, locale).not.toContain("110");
       expect(messages.landing.socialProof.metrics.projects.value, locale).toBe(packageLeafCount);
     }
   });

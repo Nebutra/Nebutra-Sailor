@@ -10,8 +10,6 @@
 //   $DEPLOY_ROOT/design-docs/current/apps/design-docs/server.js  (Next standalone)
 //   $DEPLOY_ROOT/sailor-docs/current/apps/sailor-docs/server.js  (Next standalone)
 //   $DEPLOY_ROOT/router/current/apps/router/server.js            (Next standalone)
-//   $DEPLOY_ROOT/forge/current/apps/forge/server.js              (Next standalone)
-//   $DEPLOY_ROOT/admin/current/apps/admin/server.js              (Next standalone control plane)
 //
 // The workflow renders this file on the VM with DEPLOY_ROOT substituted in
 // via envsubst at apply time (see ecs-deploy-remote.sh).
@@ -172,90 +170,6 @@ module.exports = {
       max_restarts: 10,
       kill_timeout: 8000,
       listen_timeout: 10000,
-    },
-    {
-      // Internal ecosystem control plane. Staff-only, low traffic — sized well
-      // below the product apps. Fronted by Cloudflare Access; nginx must not
-      // expose it without that policy in place.
-      name: "admin",
-      cwd: "/var/www/nebutra/admin/current",
-      script: "/var/www/nebutra/node-with-env.sh",
-      interpreter: "bash",
-      args: "apps/admin/server.js",
-      env: {
-        NODE_ENV: "production",
-        PORT: 3108,
-        HOSTNAME: "127.0.0.1",
-        ENV_FILE: "/var/www/nebutra/admin/.env",
-      },
-      max_memory_restart: "350M",
-      instances: 1,
-      exec_mode: "fork",
-      autorestart: true,
-      max_restarts: 10,
-      kill_timeout: 8000,
-      listen_timeout: 10000,
-    },
-    {
-      name: "forge",
-      cwd: "/var/www/nebutra/forge/current",
-      script: "/var/www/nebutra/node-with-env.sh",
-      interpreter: "bash",
-      args: "apps/forge/server.js",
-      env: {
-        NODE_ENV: "production",
-        PORT: 3105,
-        HOSTNAME: "127.0.0.1",
-        ENV_FILE: "/var/www/nebutra/forge/.env",
-        // Free tools default: memory prepaid. Set FORGE_WALLET_MODE=ledger in
-        // forge/.env only after CreditBalance / app_user is provisioned.
-        FORGE_WALLET_MODE: "memory",
-        FORGE_ALLOW_MEMORY_WALLET: "1",
-        // Full Chromium for md-to-pdf (not headless_shell-only).
-        PLAYWRIGHT_CHROMIUM_USE_HEADLESS_SHELL: "0",
-        PLAYWRIGHT_BROWSERS_PATH: "/var/www/nebutra/.cache/ms-playwright",
-        // Authoritative DNS leak control plane (localhost only).
-        FORGE_DNS_LEAK_URL: "http://127.0.0.1:3953",
-      },
-      max_memory_restart: "450M",
-      instances: 1,
-      exec_mode: "fork",
-      autorestart: true,
-      max_restarts: 10,
-      kill_timeout: 8000,
-      listen_timeout: 10000,
-    },
-    {
-      // Authoritative leak zone (UDP/TCP 53) + localhost control API :3953.
-      // Requires NS for leak.nebutra.com → ns1.leak.nebutra.com (DNS-only A).
-      // Port 53: setcap cap_net_bind_service=+ep on node, or CAP in systemd.
-      name: "forge-dns-leak",
-      cwd: "/var/www/nebutra/forge/current",
-      // Node 22+ strip-types — no tsx required in the forge standalone tree.
-      script: "/var/www/nebutra/node-with-env.sh",
-      interpreter: "bash",
-      args: "--experimental-strip-types --no-warnings=ExperimentalWarning packages/ai/forge-dns-leak/src/cli.ts",
-      env: {
-        NODE_ENV: "production",
-        ENV_FILE: "/var/www/nebutra/forge/.env",
-        FORGE_DNS_LEAK_ZONE: "leak.nebutra.com",
-        FORGE_DNS_LEAK_NS: "ns1.leak.nebutra.com",
-        // Probe A rdata (harmless). NS host A uses FORGE_DNS_LEAK_NS_IP.
-        FORGE_DNS_LEAK_ANSWER_IP: "127.0.0.1",
-        FORGE_DNS_LEAK_NS_IP: "106.15.4.31",
-        FORGE_DNS_LEAK_DNS_HOST: "0.0.0.0",
-        // Prefer 5353 if setcap/root cannot bind 53; bootstrap may override to 53.
-        FORGE_DNS_LEAK_DNS_PORT: "53",
-        FORGE_DNS_LEAK_API_HOST: "127.0.0.1",
-        FORGE_DNS_LEAK_API_PORT: "3953",
-      },
-      max_memory_restart: "120M",
-      instances: 1,
-      exec_mode: "fork",
-      autorestart: true,
-      max_restarts: 20,
-      kill_timeout: 4000,
-      listen_timeout: 8000,
     },
   ],
 };

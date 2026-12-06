@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "TURBOREPO STRUKTÚRA",
-    "title": "10 alkalmazás. 110 csomag. 4 backend sáv.",
+    "title": "8 alkalmazás. 55 csomag. 1 backend sáv.",
     "description": "Megosztott kód, párhuzamos build, nulla duplikáció. Teljes végponttól végpontig terjedő típusozás az adatbázistól a frontendig.",
     "metricApps": "alkalmazás",
     "metricBackends": "backend sávok",
@@ -1781,18 +1781,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

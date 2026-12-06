@@ -52,7 +52,7 @@ describe("apps/web Vite migration contract", () => {
       "src/main.tsx",
       "src/vite-app/router.tsx",
       "src/vite-app/routes/__root.tsx",
-      "src/vite-app/routes/startup-os.tsx",
+      "src/vite-app/routes/workspace.tsx",
       "src/vite-app/routes/sign-in.tsx",
       "src/vite-app/routes/settings.tsx",
       "src/vite-app/legacy-next-boundary-inventory.ts",
@@ -66,7 +66,7 @@ describe("apps/web Vite migration contract", () => {
       readAppFile("src/main.tsx"),
       readAppFile("src/vite-app/router.tsx"),
       readAppFile("src/vite-app/routes/__root.tsx"),
-      readAppFile("src/vite-app/routes/startup-os.tsx"),
+      readAppFile("src/vite-app/routes/workspace.tsx"),
       readAppFile("src/vite-app/routes/sign-in.tsx"),
       readAppFile("src/vite-app/routes/settings.tsx"),
     ].join("\n");
@@ -94,7 +94,7 @@ describe("apps/web Vite migration contract", () => {
 
     expect(inventorySource).toContain("apiRouteHandlers");
     expect(inventorySource).toContain(
-      "Startup OS projects/detail/files/canvas/context/review/revert/chat/run execute under backends/gateway/src/routes/startup-os",
+      "AI provider keys under backends/gateway/src/routes/ai/provider-keys",
     );
     expect(inventorySource).toContain("/api/uploads/[...key]");
     expect(inventorySource).toContain("serverActions");

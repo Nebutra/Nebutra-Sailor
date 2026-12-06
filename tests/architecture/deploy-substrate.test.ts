@@ -196,7 +196,7 @@ describe("Deploy substrate governance", () => {
       /\n\s+push:\n\s+branches:\s*\[main\]\n\s+paths:\n((?:\s+(?:-|#)[^\n]+\n)+)/,
     )?.[1];
     expect(pushPaths, "deploy-ecs.yml must define on.push.paths for main").toBeTruthy();
-    expect(pushPaths).toContain("apps/forge/**");
+    expect(pushPaths).toContain("apps/design/**");
     expect(pushPaths).toContain("apps/router/**");
     expect(pushPaths).not.toContain("apps/web/**");
     expect(pushPaths).not.toContain("apps/landing/**");

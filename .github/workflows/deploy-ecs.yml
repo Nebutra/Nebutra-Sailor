@@ -44,7 +44,7 @@ on:
   workflow_dispatch:
     inputs:
       apps:
-        description: "Apps to deploy (space-separated subset of: landing web api idp auth design sailor-docs router forge admin). Empty = auto-detect."
+        description: "Apps to deploy (space-separated subset of: landing web api idp auth design sailor-docs router). Empty = auto-detect."
         required: false
         default: ""
       reason:
@@ -64,14 +64,11 @@ on:
       # design.nebutra.com kept serving the old skins with nothing reporting a
       # failure.
       - "packages/design/**"
-      - "apps/forge/**"
       - "apps/router/**"
-      # idp / admin / sailor-docs ship outside this PM2 fleet.
+      # idp / sailor-docs ship outside this PM2 fleet.
       # Keep the VM bundle as rollback via workflow_dispatch; do not auto-push
       # them here or a later main push will steal DNS back to Shanghai.
       - "backends/gateway/**"
-      - "packages/ai/forge-runtime/**"
-      - "packages/ai/forge-dns-leak/**"
       - "packages/platform/router-supply/**"
       - "infra/runtime/nginx/conf.d/*.nebutra.com.conf"
       - "infra/runtime/nginx/nginx.conf"
@@ -111,8 +108,6 @@ jobs:
       design:      ${{ steps.resolve.outputs.design }}
       sailor-docs: ${{ steps.resolve.outputs['sailor-docs'] }}
       router:      ${{ steps.resolve.outputs.router }}
-      forge:       ${{ steps.resolve.outputs.forge }}
-      admin:       ${{ steps.resolve.outputs.admin }}
       any:         ${{ steps.resolve.outputs.any }}
       # Dynamic Next build matrix — only selected apps (no false-green skips).
       next_matrix: ${{ steps.resolve.outputs.next_matrix }}
@@ -222,27 +217,6 @@ jobs:
               - 'infra/ops/scripts/ecs-deploy-remote.sh'
               - 'infra/runtime/nginx/**'
               - '.github/workflows/deploy-ecs.yml'
-            admin:
-              - 'apps/admin/**'
-              - 'packages/iam/permissions/**'
-              - 'packages/platform/db/**'
-              - 'packages/design/**'
-              - 'pnpm-lock.yaml'
-              - 'infra/iac/ecs/**'
-              - 'infra/ops/scripts/ecs-deploy-remote.sh'
-              - 'infra/runtime/nginx/**'
-              - '.github/workflows/deploy-ecs.yml'
-            forge:
-              - 'apps/forge/**'
-              - 'packages/ai/forge-runtime/**'
-              - 'packages/platform/prepaid-wallet/**'
-              - 'packages/iam/auth/**'
-              - 'packages/design/**'
-              - 'pnpm-lock.yaml'
-              - 'infra/iac/ecs/**'
-              - 'infra/ops/scripts/ecs-deploy-remote.sh'
-              - 'infra/runtime/nginx/**'
-              - '.github/workflows/deploy-ecs.yml'
 
       - name: Resolve target apps
         id: resolve
@@ -258,8 +232,6 @@ jobs:
           F_DESIGN:       ${{ steps.filter.outputs.design }}
           F_SAILOR_DOCS:  ${{ steps.filter.outputs['sailor-docs'] }}
           F_ROUTER:       ${{ steps.filter.outputs.router }}
-          F_FORGE:        ${{ steps.filter.outputs.forge }}
-          F_ADMIN:        ${{ steps.filter.outputs.admin }}
         run: |
           normalize_apps() {
             printf '%s' "$1" | tr ',\n\t' '    ' | xargs
@@ -276,8 +248,7 @@ jobs:
           # Build dynamic Next matrix — only selected apps (no false-green skips).
           emit_next_matrix() {
             local landing="$1" web="$2" idp="$3" auth="$4"
-            local sailor_docs="$5" router="$6" forge="$7" admin="$8"
-            local design="$9"
+            local sailor_docs="$5" router="$6" design="$7"
             local items=()
             if [ "$landing" = "true" ]; then items+=('{"app":"landing","package":"@nebutra/landing","workspace":"apps/landing","kind":"next-standalone","build_command":"build","site_url":"https://nebutra.com"}'); fi
             if [ "$web" = "true" ]; then items+=('{"app":"web","package":"@nebutra/web","workspace":"apps/web","kind":"next-standalone","build_command":"build:next","site_url":"https://app.nebutra.com"}'); fi
@@ -286,8 +257,6 @@ jobs:
             if [ "$design" = "true" ]; then items+=('{"app":"design","package":"@nebutra/design","workspace":"apps/design","kind":"next-standalone","build_command":"build","site_url":"https://design.nebutra.com"}'); fi
             if [ "$sailor_docs" = "true" ]; then items+=('{"app":"sailor-docs","package":"@nebutra/sailor-docs","workspace":"apps/sailor-docs","kind":"next-standalone","build_command":"build:vm","site_url":"https://nebutra.com/docs"}'); fi
             if [ "$router" = "true" ]; then items+=('{"app":"router","package":"@nebutra/router","workspace":"apps/router","kind":"next-standalone","build_command":"build","site_url":"https://router.nebutra.com"}'); fi
-            if [ "$forge" = "true" ]; then items+=('{"app":"forge","package":"@nebutra/forge","workspace":"apps/forge","kind":"next-standalone","build_command":"build","site_url":"https://forge.nebutra.com"}'); fi
-            if [ "$admin" = "true" ]; then items+=('{"app":"admin","package":"@nebutra/admin","workspace":"apps/admin","kind":"next-standalone","build_command":"build","site_url":"https://admin.nebutra.com"}'); fi
             local joined=""
             if [ "${#items[@]}" -gt 0 ]; then
               local IFS=,
@@ -303,24 +272,23 @@ jobs:
 
           # main push auto-CI allowlist: product edges + api-gateway on this VM.
           # Use api-core (backends/gateway only) so packages/** does not fan out.
-          # Nginx-only edits still match forge/router/api filters via
-          # their shared infra/runtime/nginx/** paths — prefer forge as carrier
+          # Nginx-only edits still match router/api filters via
+          # their shared infra/runtime/nginx/** paths — prefer router as carrier
           # when no app source changed.
           if [ "${EVENT_NAME:-}" = "push" ]; then
             api="${F_API_CORE:-false}"
-            forge="${F_FORGE:-false}"
             router="${F_ROUTER:-false}"
             # design is on the push list because it is the acceptance surface for
             # the token pipeline: when a token or a component changes, the page
             # that renders them is the thing that should show it. Its filter
             # includes packages/design/**, so that is exactly when it fires.
             design="${F_DESIGN:-false}"
-            if [ "$api" != "true" ] && [ "$forge" != "true" ] && [ "$router" != "true" ] && [ "$design" != "true" ]; then
-              # Shared deploy/nginx/workflow-only change: ship via forge so vhosts update.
-              forge=true
+            if [ "$api" != "true" ] && [ "$router" != "true" ] && [ "$design" != "true" ]; then
+              # Shared deploy/nginx/workflow-only change: ship via router so vhosts update.
+              router=true
             fi
             any=false
-            if [ "$api" = "true" ] || [ "$forge" = "true" ] || [ "$router" = "true" ] || [ "$design" = "true" ]; then
+            if [ "$api" = "true" ] || [ "$router" = "true" ] || [ "$design" = "true" ]; then
               any=true
             fi
             {
@@ -332,12 +300,10 @@ jobs:
               echo "design=$design"
               echo "sailor-docs=false"
               echo "router=$router"
-              echo "forge=$forge"
-              echo "admin=false"
               echo "any=$any"
-              emit_next_matrix false false false false false "$router" "$forge" false "$design"
+              emit_next_matrix false false false false false "$router" "$design"
             } >> "$GITHUB_OUTPUT"
-            echo "Auto-CI push: api=$api forge=$forge router=$router design=$design any=$any"
+            echo "Auto-CI push: api=$api router=$router design=$design any=$any"
             exit 0
           fi
 
@@ -347,13 +313,13 @@ jobs:
             unknown_apps=""
             for app in $normalized_apps; do
               case "$app" in
-                landing|web|api|idp|auth|design|sailor-docs|router|forge|admin) ;;
+                landing|web|api|idp|auth|design|sailor-docs|router) ;;
                 *) unknown_apps="$unknown_apps $app" ;;
               esac
             done
 
             if [ -n "$unknown_apps" ]; then
-              echo "::error::Unsupported apps: $(echo "$unknown_apps" | xargs). Allowed: landing web api idp auth design sailor-docs router forge admin"
+              echo "::error::Unsupported apps: $(echo "$unknown_apps" | xargs). Allowed: landing web api idp auth design sailor-docs router"
               exit 1
             fi
           fi
@@ -368,8 +334,6 @@ jobs:
               design=$(contains_app "$normalized_apps" design)
               sailor_docs=$(contains_app "$normalized_apps" sailor-docs)
               router=$(contains_app "$normalized_apps" router)
-              forge=$(contains_app "$normalized_apps" forge)
-              admin=$(contains_app "$normalized_apps" admin)
               echo "landing=$landing"
               echo "web=$web"
               echo "api=$api"
@@ -378,10 +342,8 @@ jobs:
               echo "design=$design"
               echo "sailor-docs=$sailor_docs"
               echo "router=$router"
-              echo "forge=$forge"
-              echo "admin=$admin"
               echo "any=true"
-              emit_next_matrix "$landing" "$web" "$idp" "$auth" "$sailor_docs" "$router" "$forge" "$admin" "$design"
+              emit_next_matrix "$landing" "$web" "$idp" "$auth" "$sailor_docs" "$router" "$design"
             else
               echo "landing=$F_LANDING"
               echo "web=$F_WEB"
@@ -391,10 +353,8 @@ jobs:
               echo "design=$F_DESIGN"
               echo "sailor-docs=$F_SAILOR_DOCS"
               echo "router=$F_ROUTER"
-              echo "forge=$F_FORGE"
-              echo "admin=$F_ADMIN"
-              echo "any=$([[ "$F_LANDING" == "true" || "$F_WEB" == "true" || "$F_API" == "true" || "$F_IDP" == "true" || "$F_AUTH" == "true" || "$F_DESIGN" == "true" || "$F_SAILOR_DOCS" == "true" || "$F_ROUTER" == "true" || "$F_FORGE" == "true" || "$F_ADMIN" == "true" ]] && echo true || echo false)"
-              emit_next_matrix "$F_LANDING" "$F_WEB" "$F_IDP" "$F_AUTH" "$F_SAILOR_DOCS" "$F_ROUTER" "$F_FORGE" "$F_ADMIN" "$F_DESIGN"
+              echo "any=$([[ "$F_LANDING" == "true" || "$F_WEB" == "true" || "$F_API" == "true" || "$F_IDP" == "true" || "$F_AUTH" == "true" || "$F_DESIGN" == "true" || "$F_SAILOR_DOCS" == "true" || "$F_ROUTER" == "true" ]] && echo true || echo false)"
+              emit_next_matrix "$F_LANDING" "$F_WEB" "$F_IDP" "$F_AUTH" "$F_SAILOR_DOCS" "$F_ROUTER" "$F_DESIGN"
             fi
           } >> "$GITHUB_OUTPUT"
 
@@ -538,15 +498,8 @@ jobs:
             cp -r "$WS/public" "$STAGE/$WS/public"
           fi
 
-          # Forge md-to-pdf: Playwright is serverExternalPackages — copy into
-          # standalone so the VM can import it and install Chromium browsers.
-          if [ "${{ matrix.app }}" = "forge" ]; then
-            echo "Copying playwright into forge standalone bundle..."
-            STAGE="$STAGE" node scripts/copy-forge-playwright-to-standalone.mjs
-          fi
-
           # public/brand is gitignored and produced by `pnpm brand:sync` during
-          # app build (landing/web/auth/forge/router). Fail closed if the app
+          # app build (landing/web/auth/router). Fail closed if the app
           # chrome expects logos but the bundle is missing them — otherwise
           # forge/router ship with broken header images in production.
           if [ -f "$WS/src/components/brand-logo.tsx" ] || [ -f "$WS/src/components/brand-logo.ts" ]; then
@@ -737,20 +690,6 @@ jobs:
           name: bundle-router
           path: ${{ runner.temp }}/bundles
 
-      - name: Download forge bundle
-        if: needs.detect-changes.outputs.forge == 'true'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: bundle-forge
-          path: ${{ runner.temp }}/bundles
-
-      - name: Download admin bundle
-        if: needs.detect-changes.outputs.admin == 'true'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: bundle-admin
-          path: ${{ runner.temp }}/bundles
-
       - name: Configure SSH
         env:
           SSH_KEY:     ${{ secrets.VM_SSH_PRIVATE_KEY || secrets.CLOUD_VM_SSH_PRIVATE_KEY || secrets.ECS_SSH_PRIVATE_KEY }}
@@ -793,8 +732,6 @@ jobs:
           if [ "${{ needs.detect-changes.outputs.design }}" = "true" ]; then prune_apps="$prune_apps design"; fi
           if [ "${{ needs.detect-changes.outputs['sailor-docs'] }}" = "true" ]; then prune_apps="$prune_apps sailor-docs"; fi
           if [ "${{ needs.detect-changes.outputs.router }}" = "true" ]; then prune_apps="$prune_apps router"; fi
-          if [ "${{ needs.detect-changes.outputs.forge }}" = "true" ]; then prune_apps="$prune_apps forge"; fi
-          if [ "${{ needs.detect-changes.outputs.admin }}" = "true" ]; then prune_apps="$prune_apps admin"; fi
           prune_apps="$(echo "$prune_apps" | xargs)"
           prune_apps_q=$(printf '%q' "$prune_apps")
           echo "Preflight will only prune releases for: ${prune_apps:-<none>}"
@@ -1176,8 +1113,6 @@ jobs:
           if [ "${{ needs.detect-changes.outputs.design }}" = "true" ]; then APPS="$APPS design"; fi
           if [ "${{ needs.detect-changes.outputs['sailor-docs'] }}" = "true" ]; then APPS="$APPS sailor-docs"; fi
           if [ "${{ needs.detect-changes.outputs.router }}" = "true" ]; then APPS="$APPS router"; fi
-          if [ "${{ needs.detect-changes.outputs.forge }}" = "true" ]; then APPS="$APPS forge"; fi
-          if [ "${{ needs.detect-changes.outputs.admin }}" = "true" ]; then APPS="$APPS admin"; fi
           APPS="$(echo "$APPS" | xargs)"
 
           # An empty APPS must not reach the remote script. Its own
@@ -1308,12 +1243,10 @@ jobs:
           [ "${{ needs.detect-changes.outputs.design }}" = "true" ] && targets[design]="https://design.nebutra.com"
           [ "${{ needs.detect-changes.outputs['sailor-docs'] }}" = "true" ] && targets[sailor-docs]="https://nebutra.com/docs"
           [ "${{ needs.detect-changes.outputs.router }}"         = "true" ] && targets[router]="https://router.nebutra.com"
-          [ "${{ needs.detect-changes.outputs.forge }}"          = "true" ] && targets[forge]="https://forge.nebutra.com"
           # Origin fallback when public DNS is missing/broken (Host header on ECS IP).
           # Prevents rolling back a healthy PM2+nginx deploy solely because CF DNS is NXDOMAIN.
           declare -A origin_hosts=()
           [ "${{ needs.detect-changes.outputs.router }}" = "true" ] && origin_hosts[router]="router.nebutra.com"
-          [ "${{ needs.detect-changes.outputs.forge }}"  = "true" ] && origin_hosts[forge]="forge.nebutra.com"
           ECS_ORIGIN_IP="${ECS_HOST:-${{ vars.ECS_HOST || vars.VM_HOST || '106.15.4.31' }}}"
           # Follow redirects and require the request to still be on the host it
           # was aimed at. Accepting a bare 301 as success is what made this smoke
@@ -1518,8 +1451,6 @@ jobs:
           if [ "${{ needs.detect-changes.outputs.design }}" = "true" ]; then APPS="$APPS design"; fi
           if [ "${{ needs.detect-changes.outputs['sailor-docs'] }}" = "true" ]; then APPS="$APPS sailor-docs"; fi
           if [ "${{ needs.detect-changes.outputs.router }}" = "true" ]; then APPS="$APPS router"; fi
-          if [ "${{ needs.detect-changes.outputs.forge }}" = "true" ]; then APPS="$APPS forge"; fi
-          if [ "${{ needs.detect-changes.outputs.admin }}" = "true" ]; then APPS="$APPS admin"; fi
           APPS="$(echo "$APPS" | xargs)"
           # Empty means the deploy never named anything, so there is nothing to
           # undo — and it must exit rather than fall through, because the remote
@@ -1564,7 +1495,7 @@ jobs:
             echo "- Commit: \`${{ github.sha }}\`"
             echo "- Provider: ${VM_PROVIDER:-unknown}"
             echo "- **AUTH_DEPLOYED=${{ needs.detect-changes.outputs.auth }}** (true = this run built+uploaded auth; false = auth bundle untouched)"
-            echo "- Apps: landing=${{ needs.detect-changes.outputs.landing }} / web=${{ needs.detect-changes.outputs.web }} / api=${{ needs.detect-changes.outputs.api }} / auth=${{ needs.detect-changes.outputs.auth }} / idp=${{ needs.detect-changes.outputs.idp }} / design=${{ needs.detect-changes.outputs.design }} / forge=${{ needs.detect-changes.outputs.forge }} / router=${{ needs.detect-changes.outputs.router }} / sailor-docs=${{ needs.detect-changes.outputs['sailor-docs'] }} / admin=${{ needs.detect-changes.outputs.admin }}"
+            echo "- Apps: landing=${{ needs.detect-changes.outputs.landing }} / web=${{ needs.detect-changes.outputs.web }} / api=${{ needs.detect-changes.outputs.api }} / auth=${{ needs.detect-changes.outputs.auth }} / idp=${{ needs.detect-changes.outputs.idp }} / design=${{ needs.detect-changes.outputs.design }} / router=${{ needs.detect-changes.outputs.router }} / sailor-docs=${{ needs.detect-changes.outputs['sailor-docs'] }}"
             echo "- Triggered by: ${{ github.actor }} via ${{ github.event_name }}"
             if [ -n "$DEPLOY_REASON" ]; then
               printf '%s\n' "- Reason: $DEPLOY_REASON"

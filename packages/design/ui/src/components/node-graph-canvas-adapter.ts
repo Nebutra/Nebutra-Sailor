@@ -1,18 +1,49 @@
 /**
- * Pure mapping layer between a neutral `@nebutra/graph-model` graph and the
- * `@xyflow/react` view model. Framework-free on purpose: no React, no DOM,
- * no domain types — every function is a referentially-transparent transform,
- * generic over the caller's node/edge specialization.
- *
- * Domain knowledge (how to build an edge from a connection, an edge's stable
- * identity) is INJECTED, so this library never depends on `@nebutra/reel` or
- * any feature package. The graph is the source of truth; xyflow shapes are
- * derived; gestures are translated back into a *new* immutable graph with all
- * non-structural fields preserved.
+ * Pure mapping layer between a generic acyclic graph and the `@xyflow/react`
+ * view model. Framework-free on purpose: no React, no DOM, no domain types —
+ * every function is a referentially-transparent transform, generic over the
+ * caller's node/edge specialization.
  */
 
-import type { Graph, GraphEdge, GraphNode } from "@nebutra/graph-model";
-import { wouldCreateCycle } from "@nebutra/graph-model";
+export interface GraphNode {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+}
+
+export interface GraphEdge {
+  readonly from: string;
+  readonly to: string;
+}
+
+export interface Graph<N extends GraphNode = GraphNode, E extends GraphEdge = GraphEdge> {
+  readonly nodes: readonly N[];
+  readonly edges: readonly E[];
+}
+
+/** Return true if adding an edge `from -> to` would introduce a cycle. */
+export function wouldCreateCycle<E extends GraphEdge>(
+  edges: readonly E[],
+  from: string,
+  to: string,
+): boolean {
+  if (from === to) return true;
+  const visited = new Set<string>();
+  const stack = [to];
+  while (stack.length > 0) {
+    const current = stack.pop();
+    if (!current) continue;
+    if (current === from) return true;
+    if (visited.has(current)) continue;
+    visited.add(current);
+    for (const edge of edges) {
+      if (edge.from === current && !visited.has(edge.to)) {
+        stack.push(edge.to);
+      }
+    }
+  }
+  return false;
+}
 
 /** Stable, collision-free identity for an edge (injected per domain). */
 export type EdgeIdentity<E extends GraphEdge> = (edge: E) => string;

@@ -142,13 +142,13 @@ Nebutra-Sailor/
 │   ├── idp/               # Identity provider service (OAuth 2.0 / OIDC)
 │   └── mail-preview/      # Email template preview
 ├── packages/                  # Shared TS libraries (categorized in W3b)
-│   ├── ai/                # 13 pkgs — e.g. agents, ai-providers, mcp
+│   ├── ai/                # 3 pkgs — agents, ai-providers, mcp
 │   ├── commerce/          # 7 pkgs — billing, metering, contracts, license, access-gate, blog, waitlist
 │   ├── design/            # 7 pkgs — ui, tokens, design-tokens, brand, theme, icons, fonts
 │   ├── iam/               # 7 pkgs — auth, audit, vault, oauth, permissions, tenant, captcha
 │   ├── integrations/      # 10 pkgs — queue, search, email, notifications, uploads, webhooks, cache, sms, event-bus, onboarding
 │   ├── ops/               # 5 pkgs — cli, create-sailor, preset, sanity, china-compliance
-│   └── platform/          # 20 pkgs — e.g. db, logger, repositories, rate-limit, feature-flags, i18n, status
+│   └── platform/          # 16 pkgs — e.g. db, logger, repositories, rate-limit, feature-flags, i18n, status
 ├── backends/                  # No-UI backends
 │   └── gateway/               # TypeScript / Hono — BFF, auth, tenancy, routing
 ├── infra/                     # Infrastructure (split by concern in W2.2)

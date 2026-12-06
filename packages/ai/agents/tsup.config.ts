@@ -5,8 +5,6 @@ export default defineConfig({
     "src/index.ts",
     "src/tools.ts",
     "src/providers/vercel-ai.ts",
-    "src/providers/langchain.ts",
-    "src/generation/index.ts",
     "src/sdk/index.ts",
     "src/sdk/config.ts",
     "src/sdk/models.ts",

@@ -97,15 +97,14 @@ describe("Fly deploy surface is retired", () => {
     expect(withFly).toEqual([]);
   });
 
-  it("ships sailor-docs statically to Cloudflare Workers and preserves embedded forge-dns-leak", () => {
+  it("ships sailor-docs statically to Cloudflare Workers without retired forge-dns-leak hooks", () => {
     const sailorDocsWf = readText(".github/workflows/deploy-sailor-docs.yml");
     expect(sailorDocsWf).toContain("build:static");
     expect(sailorDocsWf).not.toContain("opennextjs-cloudflare build");
     expect(sailorDocsWf).not.toContain("DEPLOY_TARGET_SAILOR_DOCS");
 
     const standaloneDockerfile = readText("infra/runtime/docker/Dockerfile.standalone");
-    expect(standaloneDockerfile).toContain("ENABLE_NET_BIND_CAP");
-    expect(standaloneDockerfile).toContain("ENABLE_FORGE_DNS_LEAK");
-    expect(standaloneDockerfile).toContain("forge-dns-leak/src/cli.ts");
+    expect(standaloneDockerfile).not.toContain("ENABLE_FORGE_DNS_LEAK");
+    expect(standaloneDockerfile).not.toContain("forge-dns-leak");
   });
 });

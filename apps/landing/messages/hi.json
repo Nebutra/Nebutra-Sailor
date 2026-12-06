@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "TURBOREPO संरचना",
-    "title": "10 ऐप्स। 110 पैकेज। 4 बैकएंड लेन।",
+    "title": "8 ऐप्स। 55 पैकेज। 1 बैकएंड लेन।",
     "description": "शेअर कोड, पारALLEL बिल्ड, शून्य डुप्लिकेशन। डेटाबेस से फ्रंटएंड तक पूर्ण एंड-टू-एंड टाइपिंग।",
     "metricApps": "ऐप्स",
     "metricBackends": "बैकएंड लेन",
@@ -1934,18 +1934,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

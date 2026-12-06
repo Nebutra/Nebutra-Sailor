@@ -299,9 +299,8 @@ describe("UI/UX audit remediation invariants", () => {
 
     // Real Product IA routes (the Operations group — Billing/Tenants/Audit —
     // was intentionally removed from the sidebar; those pages remain reachable
-    // by route but are no longer top-level nav items). The Home item was merged
-    // into Startup OS; /workspace is a post-login alias, not a nav item.
-    expect(navModel).toContain('href: "/startup-os"');
+    // by route but are no longer top-level nav items). /workspace is a
+    // post-login alias, not a nav item.
     expect(navModel).not.toContain('href: "/workspace"');
     expect(navModel).toContain('href: "/integrations"');
     expect(navModel).toContain('href: "/admin"');

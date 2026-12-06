@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "STRUKTUR TURBOREPO",
-    "title": "10 aplikasi. 110 paket. 4 jalur backend.",
+    "title": "8 aplikasi. 55 paket. 1 jalur backend.",
     "description": "Kode bersama, build paralel, tanpa duplikasi. Tiping end-to-end lengkap dari database hingga frontend.",
     "metricApps": "aplikasi",
     "metricBackends": "jalur backend",
@@ -1933,18 +1933,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

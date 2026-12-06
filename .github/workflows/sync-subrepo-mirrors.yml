@@ -59,13 +59,9 @@ jobs:
           pnpm turbo run build \
             --filter=@nebutra/errors \
             --filter=@nebutra/logger \
-            --filter=@nebutra/capability-kit \
-            --filter=@nebutra/trace-store \
-            --filter=@nebutra/execution-policy \
             --filter=@nebutra/ui \
             --filter=@nebutra/icons \
             --filter=@nebutra/brand \
-            --filter=@nebutra/graph-model \
             --filter=@nebutra/agents \
             --filter=@nebutra/mcp \
             --filter=@nebutra/cache \

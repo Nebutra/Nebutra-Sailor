@@ -43,15 +43,6 @@ export const CATALOGS = [
     description: "Dashboard / authenticated product (shared @nebutra/i18n)",
   },
   {
-    id: "forge",
-    messagesDir: "apps/forge/messages",
-    source: "en",
-    targets: GLOBAL_TARGETS,
-    // Tool titles are NOT here: those live bilingually on the registry
-    // definitions (design doc §6.10), not in this catalog.
-    description: "Forge online tool station",
-  },
-  {
     id: "boot-log",
     messagesDir: "packages/platform/i18n/boot-log",
     source: "en",

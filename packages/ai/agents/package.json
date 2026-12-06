@@ -31,16 +31,6 @@
       "import": "./dist/providers/vercel-ai.js",
       "default": "./dist/providers/vercel-ai.js"
     },
-    "./providers/langchain": {
-      "types": "./dist/providers/langchain.d.ts",
-      "import": "./dist/providers/langchain.js",
-      "default": "./dist/providers/langchain.js"
-    },
-    "./generation": {
-      "types": "./dist/generation/index.d.ts",
-      "import": "./dist/generation/index.js",
-      "default": "./dist/generation/index.js"
-    },
     "./sdk": {
       "types": "./dist/sdk/index.d.ts",
       "import": "./dist/sdk/index.js",

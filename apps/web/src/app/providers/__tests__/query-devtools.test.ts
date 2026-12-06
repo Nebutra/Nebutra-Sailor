@@ -4,11 +4,7 @@ import { shouldRenderReactQueryDevtools } from "../../providers";
 describe("React Query devtools visibility", () => {
   it("keeps devtools available on normal dashboard routes in development", () => {
     expect(shouldRenderReactQueryDevtools("/zh/workspace", "development")).toBe(true);
-  });
-
-  it("hides the floating devtools badge on the Startup OS workbench", () => {
-    expect(shouldRenderReactQueryDevtools("/zh/startup-os", "development")).toBe(false);
-    expect(shouldRenderReactQueryDevtools("/en/startup-os/project_1", "development")).toBe(false);
+    expect(shouldRenderReactQueryDevtools("/en/integrations", "development")).toBe(true);
   });
 
   it("does not render devtools in production", () => {

@@ -1,7 +1,11 @@
 "use client";
 
-import type { Graph, GraphEdge, GraphNode } from "@nebutra/graph-model";
-import { NodeGraphCanvas } from "@nebutra/ui/components";
+import {
+  type Graph,
+  type GraphEdge,
+  type GraphNode,
+  NodeGraphCanvas,
+} from "@nebutra/ui/components";
 import { useState } from "react";
 
 interface StepNode extends GraphNode {

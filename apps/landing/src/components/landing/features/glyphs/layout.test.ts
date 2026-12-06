@@ -14,10 +14,8 @@ describe("content-sized feature drawings", () => {
     "permissions",
     "tokens",
     "notifications",
-    "agent-runtime",
     "auth",
     "db",
-    "knowledge-rag",
     "gateway-core",
   ]) {
     it(`${slug} allows translated and wrapped content to grow`, () => {

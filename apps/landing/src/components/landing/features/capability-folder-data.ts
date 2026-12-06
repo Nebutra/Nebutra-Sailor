@@ -74,10 +74,10 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     icon: Bot,
     layout: "wide",
     sourceStats: {
-      unitCount: 42,
-      sourceFiles: 318,
-      testFiles: 161,
-      readmes: 37,
+      unitCount: 13,
+      sourceFiles: 244,
+      testFiles: 116,
+      readmes: 10,
     },
     signature: {
       value: "40",
@@ -136,10 +136,10 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     icon: Database,
     layout: "standard",
     sourceStats: {
-      unitCount: 21,
-      sourceFiles: 347,
+      unitCount: 20,
+      sourceFiles: 346,
       testFiles: 80,
-      readmes: 15,
+      readmes: 14,
     },
     signature: {
       value: "18",
@@ -193,10 +193,10 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     icon: Shield,
     layout: "wide",
     sourceStats: {
-      unitCount: 8,
-      sourceFiles: 101,
-      testFiles: 41,
-      readmes: 8,
+      unitCount: 7,
+      sourceFiles: 97,
+      testFiles: 40,
+      readmes: 7,
     },
     signature: {
       value: "26",
@@ -246,9 +246,9 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     icon: Palette,
     layout: "standard",
     sourceStats: {
-      unitCount: 8,
-      sourceFiles: 1509,
-      testFiles: 114,
+      unitCount: 7,
+      sourceFiles: 1494,
+      testFiles: 104,
       readmes: 12,
     },
     signature: {
@@ -297,10 +297,10 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     icon: Workflow,
     layout: "wide",
     sourceStats: {
-      unitCount: 17,
-      sourceFiles: 95,
-      testFiles: 38,
-      readmes: 14,
+      unitCount: 10,
+      sourceFiles: 72,
+      testFiles: 32,
+      readmes: 10,
     },
     signature: {
       value: "17",
@@ -353,10 +353,10 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     icon: CreditCard,
     layout: "standard",
     sourceStats: {
-      unitCount: 9,
-      sourceFiles: 93,
-      testFiles: 32,
-      readmes: 9,
+      unitCount: 7,
+      sourceFiles: 70,
+      testFiles: 29,
+      readmes: 7,
     },
     signature: {
       value: "9",

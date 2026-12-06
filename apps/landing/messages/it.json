@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "STRUTTURA TURBOREPO",
-    "title": "10 app. 110 pacchetti. 4 lane backend.",
+    "title": "8 app. 55 pacchetti. 1 lane backend.",
     "description": "Codice condiviso, build parallele, zero duplicazioni. Tipizzazione end-to-end completa dal database al frontend.",
     "metricApps": "app",
     "metricBackends": "corsie backend",
@@ -1933,18 +1933,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

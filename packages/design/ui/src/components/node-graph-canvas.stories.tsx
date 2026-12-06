@@ -1,7 +1,7 @@
-import type { Graph, GraphEdge, GraphNode } from "@nebutra/graph-model";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { NodeGraphCanvas } from "./node-graph-canvas";
+import type { Graph, GraphEdge, GraphNode } from "./node-graph-canvas-adapter";
 
 /**
  * Generic, domain-free node-graph editor. These stories use a tiny inline

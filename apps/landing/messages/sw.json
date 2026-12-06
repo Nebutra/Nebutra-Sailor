@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "MUUNGO WA TURBOREPO",
-    "title": "Programu 10. Pakiti 110. Njia 4 za backend.",
+    "title": "Programu 8. Pakiti 55. Njia 1 za backend.",
     "description": "Msimbo wa pamoja, ujenzi sambamba, hakuna upitishaji. Aina kamili kutoka hifadha ya data hadi frontend.",
     "metricApps": "programu",
     "metricBackends": "njia za backend",
@@ -1934,18 +1934,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

@@ -2,7 +2,6 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { CapabilityError } from "@nebutra/errors";
-import type { TraceStore } from "@nebutra/trace-store";
 import { MCPClient } from "./client/mcpClient";
 import { InMemoryToolConsentStore, type ToolConsentStore } from "./consent";
 import { appendToolDebug, readToolDebug } from "./debug";
@@ -26,10 +25,19 @@ export interface McpEventLogSink {
   }): Promise<unknown>;
 }
 
+export interface McpTraceSpan {
+  end(metadata?: Record<string, unknown>): void;
+  fail(error?: unknown): void;
+}
+
+export interface McpTraceStore {
+  start(kind: string, name: string, metadata?: Record<string, unknown>): McpTraceSpan;
+}
+
 export interface McpHostOptions {
   readonly registry?: MCPServerRegistry;
   readonly consent?: ToolConsentStore;
-  readonly traceStore?: TraceStore;
+  readonly traceStore?: McpTraceStore;
   readonly eventLog?: McpEventLogSink;
 }
 
@@ -80,7 +88,7 @@ export class McpHost {
   readonly #registry: MCPServerRegistry;
   readonly #client: MCPClient;
   readonly #consent: ToolConsentStore;
-  readonly #traceStore: TraceStore | undefined;
+  readonly #traceStore: McpTraceStore | undefined;
   readonly #eventLog: McpEventLogSink | undefined;
   readonly #sdkClients = new Map<string, Client>();
 

@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "ESTRUCTURA TURBOREPO",
-    "title": "10 apps. 110 paquetes. 4 líneas backend.",
+    "title": "8 apps. 55 paquetes. 1 líneas backend.",
     "description": "Código compartido, builds paralelos y cero duplicación. Tipado end-to-end completo desde la base de datos hasta el frontend.",
     "metricApps": "aplicaciones",
     "metricBackends": "líneas backend",
@@ -1689,7 +1689,7 @@
           "label": "Proveedores de IA compatibles"
         },
         "projects": {
-          "value": "110",
+          "value": "55",
           "label": "paquetes del monorepo"
         },
         "uptime": {
@@ -1935,18 +1935,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

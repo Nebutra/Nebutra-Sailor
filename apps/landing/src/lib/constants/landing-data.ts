@@ -54,23 +54,9 @@ const packageGroups = [
   {
     id: "ai",
     featureAnchor: "capability-ai",
-    description: "- Agent runtime, MCP, and provider tooling",
+    description: "- Model runtime, MCP, and provider metadata",
     icon: React.createElement(Bot, { className: "h-4 w-4" }),
-    children: [
-      "agent-runtime",
-      "agents",
-      "ai-primitives",
-      "ai-providers",
-      "atelier-canvas",
-      "cinema",
-      "execution-policy",
-      "forge-dns-leak",
-      "forge-runtime",
-      "mcp",
-      "reel",
-      "startup-os",
-      "workflow-runtime",
-    ],
+    children: ["agents", "ai-providers", "mcp"],
   },
   {
     id: "commerce",
@@ -126,12 +112,10 @@ const packageGroups = [
       "alerting",
       "analytics",
       "browser-utils",
-      "capability-kit",
       "db",
       "errors",
       "feature-flags",
       "gateway-core",
-      "graph-model",
       "health",
       "i18n",
       "logger",
@@ -141,37 +125,28 @@ const packageGroups = [
       "repositories",
       "router-supply",
       "status",
-      "tenant-store",
-      "trace-store",
     ],
   },
 ] as const;
 
 /**
- * First-party product surfaces (forge, kcq, router) ship from
+ * First-party product surfaces (kcq, router) ship from
  * this monorepo but are not Sailor kit apps. Keep them off the landing
  * explorer — they have their own origins.
  */
-export const SAILOR_EXCLUDED_PRODUCT_APPS = ["forge", "kcq", "kcq-docs", "router"] as const;
+export const SAILOR_EXCLUDED_PRODUCT_APPS = ["kcq", "kcq-docs", "router"] as const;
 
 export const TREE_DATA: FileNode[] = [
   {
     id: "apps",
     label: "apps",
     path: "apps",
-    tag: "9",
+    tag: "8",
     icon: React.createElement(FolderOpen, {
       className: "h-[15px] w-[15px] fill-current/20",
     }),
     description: "- Sailor workspace applications",
     children: [
-      {
-        id: "apps-admin",
-        label: "admin",
-        path: "apps/admin",
-        description: `- Internal control plane (${brand.domains.admin})`,
-        icon: React.createElement(Shield, { className: "h-4 w-4" }),
-      },
       {
         id: "apps-auth",
         label: "auth",
@@ -254,7 +229,7 @@ export const TREE_DATA: FileNode[] = [
     id: "packages",
     label: "packages",
     path: "packages",
-    tag: "69",
+    tag: "55",
     icon: React.createElement(Box, {
       className: "h-[15px] w-[15px] text-success-strong fill-success/20",
     }),

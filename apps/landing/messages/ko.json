@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "TURBOREPO 구조",
-    "title": "10개 앱 · 110개 패키지 · 4개 백엔드 라인.",
+    "title": "8개 앱 · 55개 패키지 · 1개 백엔드 라인.",
     "description": "공유 코드, 병렬 빌드, 중복 제거. 데이터베이스부터 프론트엔드까지 완전한 엔드투엔드 타입 안정성을 제공합니다.",
     "metricApps": "앱",
     "metricBackends": "백엔드 라인",
@@ -1689,7 +1689,7 @@
           "label": "지원 AI 공급자"
         },
         "projects": {
-          "value": "110",
+          "value": "55",
           "label": "모노레포 패키지"
         },
         "uptime": {
@@ -1935,18 +1935,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

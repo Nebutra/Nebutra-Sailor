@@ -26,7 +26,7 @@ DEPLOY_ROOT="${DEPLOY_ROOT:-/var/www/nebutra}"
 # invocation deploys, and the control plane should move only when someone names
 # it — it reads across every tenant, so an accidental redeploy is not the same
 # kind of event as one for a product app.
-APPS="${APPS:-landing web api idp auth design sailor-docs router forge}"
+APPS="${APPS:-landing web api idp auth design sailor-docs router}"
 # Keep 2 releases per app for one-step rollback. Pre/post prune only touch
 # THAT app's releases/ dir (never other apps). Override with VM_KEEP_RELEASES
 # / ECS_KEEP_RELEASES on small disks if needed.
@@ -91,8 +91,8 @@ log()  { echo "[$(date -u +%H:%M:%S)] $*"; }
 fail() { echo "::error:: $*" >&2; exit 1; }
 
 case "$APPS" in
-  *landing*|*web*|*api*|*idp*|*auth*|*design*|*sailor-docs*|*router*|*forge*|*admin*) : ;;
-  *) fail "APPS must contain at least one of: landing web api idp auth design sailor-docs router forge admin (got: $APPS)" ;;
+  *landing*|*web*|*api*|*idp*|*auth*|*design*|*sailor-docs*|*router*) : ;;
+  *) fail "APPS must contain at least one of: landing web api idp auth design sailor-docs router (got: $APPS)" ;;
 esac
 
 mkdir -p "$DEPLOY_ROOT"
@@ -1433,20 +1433,6 @@ for p in procs:
     router)
       wait_for_local_http "router" "$pm2_name" "http://127.0.0.1:3106/" "^(200|301|302|307)$" "router.nebutra.com"
       ;;
-    forge)
-      wait_for_local_http "forge" "$pm2_name" "http://127.0.0.1:3105/" "^(200|301|302|307)$" "forge.nebutra.com"
-      # Hard-correct: md-to-pdf needs Chromium on the product host.
-      install_forge_chromium "$release" "$app_root"
-      ;;
-    admin)
-      # Probed on the loopback, which bypasses both the nginx deny and the
-      # Cloudflare Access gate in front of it. That is intentional and it is why
-      # the Phase 1 Fleet page must stay renderable without a session: this
-      # checks that the process serves, not that the gate works. Do not "fix"
-      # the 200 expectation by making the page require staff — probe a dedicated
-      # health route instead.
-      wait_for_local_http "admin" "$pm2_name" "http://127.0.0.1:3108/"
-      ;;
   esac
 
   # Retention — keep latest N, drop the rest. find sorts by mtime via -printf
@@ -1482,8 +1468,6 @@ pm2_name_for_app() {
     design)       printf '%s\n' "design" ;;
     sailor-docs)  printf '%s\n' "sailor-docs" ;;
     router)       printf '%s\n' "router" ;;
-    forge)        printf '%s\n' "forge" ;;
-    admin)        printf '%s\n' "admin" ;;
     *)            fail "unknown app: $1" ;;
   esac
 }
@@ -1742,7 +1726,7 @@ verify_nginx_web_origin() {
 
 run_selected_apps() {
   local action="$1" app pm2_name
-  for app in api landing web idp auth design sailor-docs router forge admin; do
+  for app in api landing web idp auth design sailor-docs router; do
     case " $APPS " in
       *" $app "*) : ;;
       *) continue ;;
@@ -1760,7 +1744,7 @@ if [ "$MODE" = "rollback" ]; then
   exit 0
 fi
 
-for app in api landing web idp auth design sailor-docs router forge admin; do
+for app in api landing web idp auth design sailor-docs router; do
   case " $APPS " in
     *" $app "*) : ;;
     *) continue ;;
@@ -1775,8 +1759,6 @@ for app in api landing web idp auth design sailor-docs router forge admin; do
     design)       deploy_one design      design       ;;
     sailor-docs)  deploy_one sailor-docs sailor-docs  ;;
     router)       deploy_one router      router       ;;
-    forge)        deploy_one forge       forge        ;;
-    admin)        deploy_one admin       admin        ;;
     *)            fail "unknown app: $app"            ;;
   esac
 done

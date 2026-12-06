@@ -133,7 +133,6 @@
     "@lobehub/icons": "^5.0.1",
     "@lobehub/ui": "^5.4.0",
     "@nebutra/brand": "workspace:*",
-    "@nebutra/graph-model": "workspace:*",
     "@nebutra/icons": "workspace:*",
     "@nebutra/tokens": "workspace:*",
     "@number-flow/react": "^0.5.5",

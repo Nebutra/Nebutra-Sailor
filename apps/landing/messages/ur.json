@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "TURBOREPO STRUCTURE",
-    "title": "10 ایپس۔ 110 پیکیجز۔ 4 بیک اینڈ لینز۔",
+    "title": "8 ایپس۔ 55 پیکیجز۔ 1 بیک اینڈ لینز۔",
     "description": "مشترکہ کوڈ، متوازی بلڈز، صفر دہرائی۔ ڈیٹا بیس سے فرنٹ اینڈ تک مکمل اینڈ ٹو اینڈ ٹائپنگ۔",
     "metricApps": "ایپس",
     "metricBackends": "بیک اینڈ لینز",
@@ -1933,18 +1933,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

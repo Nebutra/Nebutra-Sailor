@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 const APP_ROOT = process.cwd();
 const REPO_ROOT = join(APP_ROOT, "../..");
 const WORKSPACE_PAGE = join(APP_ROOT, "src/app/(app)/workspace/page.tsx");
-const STARTUP_OS_PAGE = join(APP_ROOT, "src/app/(app)/startup-os/page.tsx");
 const SHELL = join(APP_ROOT, "src/app/providers/design-system-shell.tsx");
 const SKELETONS = join(APP_ROOT, "src/app/(app)/_dashboard-skeletons.tsx");
 const APP_LOADING = join(APP_ROOT, "src/app/(app)/loading.tsx");
@@ -32,14 +31,6 @@ describe("@nebutra/web dashboard UI governance", () => {
     expect(source).not.toContain("DashboardCommandSurface");
     expect(source).not.toContain('data-dashboard-section="workspace-overview"');
     expect(source).not.toContain(EXTERNAL_TASTE_PREFIX);
-  });
-
-  it("does not 404 Startup OS when the production prototype flag is off", () => {
-    const source = readFileSync(STARTUP_OS_PAGE, "utf8");
-
-    expect(source).toContain("resolveAuthenticatedHomePath");
-    expect(source).toContain("redirect(");
-    expect(source).not.toContain("notFound(");
   });
 
   it("keeps the app shell visually governed instead of page-local chrome hacks", () => {
@@ -117,10 +108,6 @@ describe("@nebutra/web dashboard UI governance", () => {
   it("does not animate dashboard page shells or product lists", () => {
     const roots = [
       join(APP_ROOT, "src/app/(app)"),
-      join(APP_ROOT, "src/components/startup-os"),
-      join(APP_ROOT, "src/components/atelier"),
-      join(APP_ROOT, "src/components/reel"),
-      join(APP_ROOT, "src/components/cofounder-match"),
       join(APP_ROOT, "src/components/settings/organization"),
       join(APP_ROOT, "src/vite-app/routes"),
     ];

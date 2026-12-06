@@ -14,17 +14,9 @@ const ADR_PATH = resolve(ROOT, "docs/architecture/2026-06-04-production-runtime-
 // Route/middleware registration lives in app.ts (createGatewayApp factory);
 // src/index.ts is now a thin standalone-entry wrapper around it (Sailor
 // Convergence ADR §6 — gateway mount in Next).
-const GATEWAY_INDEX_PATH = resolve(ROOT, "backends/gateway/src/app.ts");
 const GATEWAY_NODE_PATH = resolve(ROOT, "backends/gateway/src/node.ts");
 const GATEWAY_WORKER_PATH = resolve(ROOT, "backends/gateway/src/worker.ts");
 const GATEWAY_WRANGLER_PATH = resolve(ROOT, "backends/gateway/wrangler.toml");
-const GATEWAY_AI_ROUTES_PATH = resolve(ROOT, "backends/gateway/src/routes/ai/index.ts");
-const GATEWAY_AI_ORIGIN_HEADERS_PATH = resolve(
-  ROOT,
-  "backends/gateway/src/routes/ai/origin-headers.ts",
-);
-const GATEWAY_TASK_ROUTES_PATH = resolve(ROOT, "backends/gateway/src/routes/tasks/index.ts");
-const GATEWAY_UPLOAD_ROUTES_PATH = resolve(ROOT, "backends/gateway/src/routes/uploads/index.ts");
 const DB_SCHEMA_PATH = resolve(ROOT, "packages/platform/db/prisma/schema.prisma");
 const TASK_MIGRATION_PATH = resolve(
   ROOT,
@@ -194,37 +186,6 @@ describe("production runtime closure", () => {
     expect(workflow).not.toMatch(/^\s+run:\s+pnpm --filter @nebutra\/gateway typecheck\s*$/m);
   });
 
-  it("forwards request correlation headers from the Worker gateway to ECS origin", () => {
-    const routes = readFileSync(GATEWAY_AI_ROUTES_PATH, "utf8");
-    const headers = readFileSync(GATEWAY_AI_ORIGIN_HEADERS_PATH, "utf8");
-
-    expect(headers).toContain("x-nebutra-request-id");
-    expect(headers).toContain("x-request-id");
-    expect(headers).toContain("x-nebutra-client-ip");
-    expect(headers).toContain("signServiceToken");
-    expect(headers).toContain("x-service-token");
-    expect(headers).toContain("x-organization-id");
-    expect(routes).toContain('requestId: c.get("requestId")');
-    expect(routes).toContain("resolveAiOriginClientIp(c.req.raw.headers)");
-  });
-
-  it("exposes the standard task envelope through the Worker gateway only as an origin proxy", () => {
-    expect(existsSync(GATEWAY_TASK_ROUTES_PATH), `${GATEWAY_TASK_ROUTES_PATH} must exist`).toBe(
-      true,
-    );
-    const index = readFileSync(GATEWAY_INDEX_PATH, "utf8");
-    const routes = readFileSync(GATEWAY_TASK_ROUTES_PATH, "utf8");
-
-    expect(index).toContain('app.route("/api/v1/tasks", taskRoutes)');
-    expect(routes).toContain("/api/v1/tasks/");
-    expect(routes).toContain("/{taskId}/events");
-    expect(routes).toContain("/{taskId}/cancel");
-    expect(routes).toContain("buildAuthenticatedAiOriginHeaders");
-    expect(routes).not.toContain("CELERY_BROKER_URL");
-    expect(routes).not.toContain("QSTASH_TOKEN");
-    expect(routes).not.toContain("REDIS_URL");
-  });
-
   it("gates the ECS origin deploy behind the python-ai per-service selector", () => {
     expect(
       existsSync(DEPLOY_ORIGIN_ECS_WORKFLOW_PATH),
@@ -288,25 +249,14 @@ describe("production runtime closure", () => {
     expect(migration).toContain("tasks_tenant_id_idempotency_key_key");
   });
 
-  it("keeps uploads as direct object-storage metadata instead of ECS file ingress", () => {
+  it("keeps uploads as direct object-storage metadata in the database schema", () => {
     expect(existsSync(UPLOAD_MIGRATION_PATH), `${UPLOAD_MIGRATION_PATH} must exist`).toBe(true);
-    expect(existsSync(GATEWAY_UPLOAD_ROUTES_PATH), `${GATEWAY_UPLOAD_ROUTES_PATH} must exist`).toBe(
-      true,
-    );
 
     const schema = readFileSync(DB_SCHEMA_PATH, "utf8");
     const migration = readFileSync(UPLOAD_MIGRATION_PATH, "utf8");
-    const gatewayIndex = readFileSync(GATEWAY_INDEX_PATH, "utf8");
-    const gatewayRoutes = readFileSync(GATEWAY_UPLOAD_ROUTES_PATH, "utf8");
 
     expect(schema).toContain("enum UploadStatus");
     expect(schema).toContain("model UploadRecord");
     expect(migration).toContain('CREATE TABLE "uploads" (');
-    expect(gatewayIndex).toContain('app.route("/api/v1/uploads", uploadRoutes)');
-    expect(gatewayRoutes).toContain("/api/v1/uploads/presign");
-    expect(gatewayRoutes).toContain("/api/v1/uploads/complete");
-    expect(gatewayRoutes).toContain("buildAuthenticatedAiOriginHeaders");
-    expect(gatewayRoutes).not.toContain("R2_ACCESS_KEY_ID");
-    expect(gatewayRoutes).not.toContain("OSS_ACCESS_KEY_ID");
   });
 });

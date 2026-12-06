@@ -262,7 +262,7 @@ describe("DesignSystemShell (react-query integration)", () => {
 
     // No mock/seed workspaces ever render — not before the org query resolves,
     // and not after. The sidebar is backed exclusively by real organizations.
-    expect(screen.getAllByText("Startup OS").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Connectors").length).toBeGreaterThan(0);
     expect(screen.queryByText("Starter Workspace")).not.toBeInTheDocument();
 
     // Once the org list resolves, the real org labels render and the active
@@ -311,8 +311,8 @@ describe("DesignSystemShell (react-query integration)", () => {
     expect(screen.queryByText("Enterprise Workspace")).not.toBeInTheDocument();
   });
 
-  it("does not render seed workspace copy on Startup OS when no organizations are returned", async () => {
-    mockPathname = "/en/startup-os";
+  it("does not render seed workspace copy when no organizations are returned", async () => {
+    mockPathname = "/en/integrations";
     const fetchMock = vi.fn().mockImplementation((url: string, init?: RequestInit) => {
       const method = init?.method ?? "GET";
       if (url === "/api/organizations" && method === "GET") {
@@ -335,7 +335,7 @@ describe("DesignSystemShell (react-query integration)", () => {
     // negative cases — `waitFor` above only confirms the fetch fired, not that
     // the render settled, which races under heavy parallel-suite load.
     await waitFor(() => {
-      expect(screen.getAllByText("Startup OS").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("Connectors").length).toBeGreaterThan(0);
       expect(screen.queryByText("Starter Workspace")).not.toBeInTheDocument();
     });
     expect(screen.queryByText("Growth Workspace")).not.toBeInTheDocument();

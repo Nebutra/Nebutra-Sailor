@@ -115,7 +115,7 @@ const CASES: Case[] = [
     // No route locale is bare "zh"; this branch can never be taken.
     guard: "lint-inline-i18n",
     violation: 'export const isZh = (locale: string) => locale === "zh";\n',
-    path: "apps/forge/src/__lint_guard_probe.tsx",
+    path: "apps/router/src/__lint_guard_probe.tsx",
   },
   {
     guard: "lint-i18n-keys",
@@ -434,7 +434,6 @@ const UNCOVERED: Record<string, string> = {
     "needs a paired light/dark class to be a real violation; single-line probe is ambiguous",
   "lint-phosphor-marketing-only":
     "violation depends on path, not content; needs a probe outside the marketing roots",
-  "lint-forge-hard-correct": "forge-specific correctness rules; each needs its own fixture",
 };
 
 function runGuard(guard: string): number {

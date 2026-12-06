@@ -485,7 +485,7 @@ jobs:
           # Labs / sidecar apps are pulled in by token diffs and fail this job
           # on their own seams (Google fonts, brand:sync). They keep their
           # dedicated deploy workflows.
-          for app in apps/sailor-docs apps/studio apps/router apps/forge apps/design; do
+          for app in apps/sailor-docs apps/studio apps/router apps/design; do
             if [ -d "$app" ]; then
               filters+=(--filter="!./$app")
             fi
@@ -765,7 +765,7 @@ jobs:
           filters=(--filter="...[${TURBO_BASE_REF}]...")
           # Same labs sidecars as Build: token diffs pull them in, and several
           # have no test files (vitest exits 1) or Google-font / brand:sync seams.
-          for app in apps/sailor-docs apps/studio apps/router apps/forge apps/design; do
+          for app in apps/sailor-docs apps/studio apps/router apps/design; do
             if [ -d "$app" ]; then
               filters+=(--filter="!./$app")
             fi

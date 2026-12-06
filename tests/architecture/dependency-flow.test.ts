@@ -172,11 +172,7 @@ describe("Dependency Flow Conformance (directional, auto-discovered)", () => {
    * is a pinned exception with a reason — adding here requires intent, not
    * convenience.
    */
-  const TOLERATED_CROSS_LAYER_ARCS = new Set<string>([
-    // node-graph-canvas component in ui imports ReelGraph types from reel.
-    // Long-term fix: move reel types to peer dep or extract canvas package.
-    "@nebutra/ui→@nebutra/reel",
-  ]);
+  const TOLERATED_CROSS_LAYER_ARCS = new Set<string>([]);
 
   it("design-layer packages don't have business-domain runtime deps", () => {
     const business = new Set<Layer>(["iam", "commerce", "integrations", "ai", "app"]);

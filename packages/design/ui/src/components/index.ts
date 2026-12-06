@@ -38,9 +38,13 @@ export {
   type FlowEdge,
   type FlowNode,
   GRAPH_NODE_FLOW_TYPE,
+  type Graph,
+  type GraphEdge,
+  type GraphNode,
   graphToFlow,
   type MakeEdge,
   removeFlowEdge,
   removeNode,
   tryAddEdge,
+  wouldCreateCycle,
 } from "./node-graph-canvas-adapter";

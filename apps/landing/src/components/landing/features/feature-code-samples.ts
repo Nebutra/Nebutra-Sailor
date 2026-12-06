@@ -244,19 +244,6 @@ export function RootLayout({ children }: { children: React.ReactNode }) {
     [1, 7],
   ),
 
-  "design-sync": ts(
-    "design-sync.ts",
-    `import { getDesignSync } from "@nebutra/design-sync";
-
-// Auto-detects git-only / design-md from env.
-const sync = await getDesignSync();
-
-await sync.healthcheck();
-await sync.pull();                  // re-read DTCG token files (git is the source)
-await sync.push({ dryRun: true });  // validate + reformat in place (dry-run safe)`,
-    [3, 4],
-  ),
-
   // ─── commerce ─────────────────────────────────────────────────────
   billing: ts(
     "billing.ts",
