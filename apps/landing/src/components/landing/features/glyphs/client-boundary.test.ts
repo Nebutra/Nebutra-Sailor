@@ -4,22 +4,15 @@ import { describe, expect, it } from "vitest";
 
 const glyphDir = path.join(process.cwd(), "src/components/landing/features/glyphs");
 const integrationsGlyphModules = [
-  "admin-tooling-glyph",
   "cache-glyph",
-  "collab-glyph",
   "email-glyph",
   "event-bus-glyph",
-  "integration-vault-glyph",
   "notifications-glyph",
   "onboarding-glyph",
   "queue-glyph",
-  "saga-glyph",
   "search-glyph",
   "sms-glyph",
-  "storage-glyph",
-  "tts-glyph",
   "uploads-glyph",
-  "video-compose-glyph",
   "webhooks-glyph",
 ] as const;
 

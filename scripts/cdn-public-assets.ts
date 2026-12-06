@@ -42,11 +42,6 @@ export const PUBLIC_CDN_TREES: readonly SeedTree[] = [
     ],
   },
   {
-    keyPrefix: "forge",
-    root: "apps/forge/public",
-    include: ["product/forge-anvil.png", "product/forge-empty.png", "product/router-repeater.png"],
-  },
-  {
     keyPrefix: "brand",
     root: "packages/design/brand/assets",
     include: ["logo"],

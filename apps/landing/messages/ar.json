@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "هيكلية TURBOREPO",
-    "title": "10 تطبيقات. 110 حزمة. 4 مسارات خلفية.",
+    "title": "8 تطبيقات. 55 حزمة. 1 مسارات خلفية.",
     "description": "كود مشترك، بناء متوازي، وعدم تكرار. كتابة كاملة من قاعدة البيانات إلى الواجهة الأمامية.",
     "metricApps": "تطبيقات",
     "metricBackends": "مسارات الخلفية",
@@ -1934,18 +1934,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

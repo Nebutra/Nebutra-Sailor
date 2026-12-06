@@ -1,7 +1,7 @@
-import type { Graph, GraphEdge, GraphNode } from "@nebutra/graph-model";
 import { render } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
+import type { Graph, GraphEdge, GraphNode } from "../node-graph-canvas-adapter";
 
 vi.mock("../../primitives/button", () => ({
   Button: ({

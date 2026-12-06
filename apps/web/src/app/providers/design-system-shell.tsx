@@ -62,7 +62,6 @@ import {
 import { UserMenu } from "@/components/navigation/user-menu";
 import { ViewTransitionLink } from "@/components/navigation/view-transition-link";
 import { NotificationsDialog } from "@/components/notifications/notifications-dialog";
-import { useStartupChromeMode } from "@/components/startup-os/startup-chrome-store";
 import { usePermission } from "@/hooks/usePermission";
 import { useRevalidate } from "@/lib/navigation/use-revalidate";
 import type { WebProductCapabilities } from "@/lib/product-capabilities";
@@ -157,9 +156,7 @@ const NAV_LABEL_KEYS: Record<string, string> = {
   "Developer tools": "developers",
   Workspace: "workspace",
   Admin: "admin",
-  "Startup OS": "startupOs",
   Connectors: "connectors",
-  "Match your cofounder": "cofounder",
   Alpha: "alpha",
   Owner: "owner",
   Settings: "settings",
@@ -179,7 +176,6 @@ const NAV_LABEL_KEYS: Record<string, string> = {
   Billing: "billing",
   Usage: "usage",
   Integrations: "connectors",
-  Cofounder: "cofounder",
   Company: "company",
   Discover: "discover",
   Matches: "matches",
@@ -233,14 +229,6 @@ function DesignSystemShellInner({ children, productCapabilities }: Props) {
   const { can } = usePermission();
   const isAdmin = can("admin:access");
   const workspaceMode = productCapabilities?.workspace.mode ?? "organization";
-  const startupAgentOSEnabled = productCapabilities?.prototypes?.startupAgentOS ?? true;
-  const navCapabilities = { startupAgentOS: startupAgentOSEnabled };
-  const isStartupOSRoute = pathname.includes("/startup-os");
-  // Single signal governing startup-os sidebar chrome: the command center
-  // publishes home|workspace; hook is called unconditionally and route-guarded
-  // so the home keeps its full nav and only the workspace hides/overlays it.
-  const liveStartupChromeMode = useStartupChromeMode();
-  const startupChromeMode = isStartupOSRoute ? liveStartupChromeMode : "home";
   // /workspace home is a full-bleed gradient canvas — drop main padding and
   // skip the `contain: paint` content-area wrapper so the gradient reaches
   // the viewport edges.
@@ -347,7 +335,7 @@ function DesignSystemShellInner({ children, productCapabilities }: Props) {
     const key = NAV_LABEL_KEYS[label];
     return key ? tNav(key) : label;
   };
-  const breadcrumbs = buildBreadcrumbs(pathname, navCapabilities).map((crumb) => ({
+  const breadcrumbs = buildBreadcrumbs(pathname).map((crumb) => ({
     ...crumb,
     label: navLabel(crumb.label),
   }));
@@ -547,7 +535,7 @@ function DesignSystemShellInner({ children, productCapabilities }: Props) {
         }
       : null;
 
-  const navGroups = getDashboardNavGroups(navCapabilities);
+  const navGroups = getDashboardNavGroups();
   const activeNavHref = resolveActiveHref(
     pathname,
     navGroups.flatMap((group) =>
@@ -589,18 +577,6 @@ function DesignSystemShellInner({ children, productCapabilities }: Props) {
 
     return [groupSection];
   });
-
-  // Lean builder nav for the Startup OS workspace overlay — keep only the
-  // builder-relevant destinations (drop Theme Playground / Match cofounder /
-  // Projects / Admin) so the floating nav stays focused and distinct from home.
-  const workspaceSidebarSections: SidebarNavSection[] = sidebarSections
-    .map((section) => ({
-      ...section,
-      items: section.items.filter((item) =>
-        ["/startup-os", "/connectors"].includes(item.href ?? ""),
-      ),
-    }))
-    .filter((section) => section.items.length > 0);
 
   // ─── Sidebar header — workspace plate (a menu) and the command bar ─────────
   // The plate names the workspace on a lit logo plate with its plan, like the
@@ -782,7 +758,7 @@ function DesignSystemShellInner({ children, productCapabilities }: Props) {
   const sidebar = (
     <SidebarNav
       className="group/sidebar"
-      sections={startupChromeMode === "workspace" ? workspaceSidebarSections : sidebarSections}
+      sections={sidebarSections}
       collapsed={collapsed}
       header={sidebarHeader}
       footer={sidebarFooter}
@@ -839,15 +815,9 @@ function DesignSystemShellInner({ children, productCapabilities }: Props) {
           <span className="truncate text-sm font-medium text-foreground">{plateName}</span>
         </span>
       }
-      ambientLight={!isWorkspaceHomeRoute && !isStartupOSRoute}
+      ambientLight={!isWorkspaceHomeRoute}
       sidebar={sidebar}
       collapsed={collapsed}
-      // NOTE: startup-os sidebar chrome (hide/overlay on the WORKSPACE only, full
-      // nav on the home) is governed by workspace state, not this flat route flag —
-      // see chromeMode below. A bare `isStartupOSRoute` here hid the home sidebar too.
-      sidebarCollapsedWidth={startupChromeMode === "workspace" ? 0 : undefined}
-      overlay={startupChromeMode === "workspace"}
-      // Backdrop click in overlay mode collapses the floating nav (controlled via useSidebar).
       onCollapsedChange={(next) => {
         if (next !== collapsed) toggle();
       }}
@@ -859,11 +829,9 @@ function DesignSystemShellInner({ children, productCapabilities }: Props) {
             // the page's absolute gradient fills it edge-to-edge. Banner +
             // content header sit on top of the gradient.
             "relative p-0 sm:p-0 md:p-0 2xl:p-0"
-          : isStartupOSRoute
-            ? "mx-0 max-w-none p-0 sm:p-0 md:p-0 2xl:p-0"
-            : // One surface: pages sit on the card surface beside the canvas
-              // sidebar, divided by hairlines — not boxed cards on a tint.
-              "dashboard-app-content px-4 py-8 sm:px-6 md:px-10 md:py-10 2xl:px-12"
+          : // One surface: pages sit on the card surface beside the canvas
+            // sidebar, divided by hairlines — not boxed cards on a tint.
+            "dashboard-app-content px-4 py-8 sm:px-6 md:px-10 md:py-10 2xl:px-12"
       }
     >
       {isWorkspaceHomeRoute ? (
@@ -876,7 +844,7 @@ function DesignSystemShellInner({ children, productCapabilities }: Props) {
           className="workspace-home-gradient pointer-events-none absolute inset-0"
         />
       ) : null}
-      {isDevAuth && !isStartupOSRoute ? (
+      {isDevAuth ? (
         <div
           role="alert"
           aria-live="polite"
@@ -900,7 +868,7 @@ function DesignSystemShellInner({ children, productCapabilities }: Props) {
         </div>
       ) : null}
       {contentHeader}
-      {isWorkspaceHomeRoute || isStartupOSRoute ? (
+      {isWorkspaceHomeRoute ? (
         // No `.content-area` wrapper on full-bleed workspaces: `contain: paint`
         // would clip edge-to-edge canvases and add an unnecessary route shell.
         children

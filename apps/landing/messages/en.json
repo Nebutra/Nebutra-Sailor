@@ -273,7 +273,7 @@
   },
   "monorepoTree": {
     "badge": "TURBOREPO STRUCTURE",
-    "title": "9 apps. 69 packages. 1 backend lane.",
+    "title": "8 apps. 55 packages. 1 backend lane.",
     "description": "Shared code, parallel builds, zero duplication. Complete end-to-end typing from database to frontend.",
     "metricApps": "apps",
     "metricBackends": "backend lanes",
@@ -2011,7 +2011,7 @@
           "label": "AI providers supported"
         },
         "projects": {
-          "value": "110",
+          "value": "55",
           "label": "monorepo packages"
         },
         "uptime": {
@@ -3476,7 +3476,6 @@
       "audit": "Hash-chained, SHA-256 append-only audit log for actor/tenant actions. SOC 2-grade tamper detection, streaming export, and replay-safe queries.",
       "auth": "Better Auth on Postgres — organization membership, device-flow login, MFA-enforced, session HMAC-signed. One identity layer, no vendor in the loop.",
       "captcha": "Bot challenge with Cloudflare Turnstile / hCaptcha / reCAPTCHA behind one verify() call. Server-side scoring, per-route enable, no third-party tracker on the client.",
-      "identity": "Shared actor primitive — usr_/svc_/api_ ID space, role/membership lookup, tenant attachment. The single identity object every iam package reads.",
       "oauth": "Your own OIDC identity provider — \"Sign in with {brandName}\" for third-party apps. Authorization code + PKCE, refresh-token rotation, consent, clients stored in Postgres.",
       "permissions": "RBAC + ABAC engine — CASL for in-process checks. defineAbility() server, <Can /> in React.",
       "tenant": "Request-scoped tenant context via AsyncLocalStorage, with Prisma RLS bridge. One tenantId resolves through middleware and propagates the whole stack.",
@@ -3485,7 +3484,6 @@
       "blog": "Framework-agnostic blog rules shared by every content surface: PortableText types, reading time, related-post ranking, table-of-contents extraction.",
       "contracts": "Cross-package event, identity, billing, and notification type contracts. The shared TypeScript boundary that lets commerce talk to iam, queue, webhooks.",
       "license": "License key generation, validation, and revocation. Ed25519-signed, offline-verifiable, with seat-count and expiry enforcement.",
-      "marketing": "Shared marketing-site primitives — hero blocks, pricing tables, FAQ accordions — reused by landing and product marketing surfaces with the brand tokens already wired.",
       "metering": "Usage metering on ClickHouse — sub-second ingestion, per-tenant quota lookup, ready to feed metered billing or in-product limits.",
       "waitlist": "Pre-launch waitlist for the foundation tier — invite codes, position queues, referral counts, and operator dashboards.",
       "cache": "Tag-based cache with Redis, Upstash, or in-memory backend. Same get/set/invalidate(tags) for serverless and self-hosted.",
@@ -3494,38 +3492,26 @@
       "notifications": "Multi-channel notifications — in-app, email, push, SMS, chat — with self-hosted direct dispatchers and recipient-preference resolution.",
       "webhooks": "Outbound webhook delivery — self-hosted custom dispatcher, signed payloads, retry with exponential backoff, subscriber portal for self-serve.",
       "uploads": "Large-file uploads — S3 / R2 multipart, Tus resumable, presigned URLs. Picks the right strategy by file size automatically.",
-      "storage": "Lower-tier object storage helpers — list, copy, ACL, signed reads. Sits below @nebutra/uploads when you don't need multipart logic.",
       "email": "Render React Email templates, dispatch through Resend / SES / SMTP. One sendEmail(template, props, recipient) for every transactional flow.",
-      "saga": "Distributed-transaction primitives — compensating actions, retry/rollback hooks, idempotency keys. WIP; ships behind a flag.",
       "event-bus": "In-process pub/sub with cross-app fanout. Used by audit, billing, and notifications to react to commerce events without circular imports.",
       "sms": "Transactional SMS + OTP verify — Twilio Verify globally, Aliyun for mainland China — same send(to, template) surface, automatic local-prefix routing.",
-      "tts": "Text-to-speech with OpenAI / ElevenLabs / Azure backends. Streamed audio, voice presets, per-tenant rate-limit budgets.",
-      "video-compose": "Programmatic video composition via Remotion. Render reels, social cards, and on-brand product GIFs from a JSON spec.",
-      "collab": "Realtime co-editing primitives — Yjs CRDT, WebSocket transport, presence cursors. The piece every multi-user app eventually needs.",
       "onboarding": "Multi-step product onboarding with persistence — checklist state per user, branching flows, A/B-friendly step gating.",
-      "admin-tooling": "Self-serve operator dashboards — tenants, billing overrides, feature-flag flips — all gated by @nebutra/permissions.",
-      "integration-vault": "Per-tenant credential store for OAuth integrations and API keys — Creem, Gmail OAuth, Notion API. KMS-wrapped, refresh-rotated.",
       "db": "Typed Prisma client wrapper — extension-aware, RLS-friendly, with per-tenant connection pinning when the deployment splits writes from reads.",
       "prepaid-wallet": "Prepaid balances and API keys for {brandName} Router and Forge: a wallet port, sk-sailor- keys stored as SHA-256 fingerprints, and a usage envelope that records the charge and the supply cost.",
       "router-supply": "Supply routing for {brandName} Router: model aliases, engine discovery from the environment, and an upstream chain that falls back when a provider fails.",
       "browser-utils": "Small browser helpers every app needs: storage that survives private mode and blocked site data, and fetch with a timeout.",
-      "config": "Typed environment + runtime config — Zod schemas at boot, no scattered process.env reads, fail-fast on missing keys.",
       "logger": "Structured logging with pino + Sentry transport. One log object per request, breadcrumbs forwarded, PII-stripper plugged into the standard sink.",
       "health": "Liveness + readiness probes for every backend service. Aggregates downstream deps (db, queue, search) into one /healthz response.",
       "errors": "Typed application error taxonomy — UserError, AuthError, RateLimitError. Maps cleanly to HTTP, to logs, to Sentry, to the in-product toast.",
       "gateway-core": "BFF primitives shared by backends/gateway and edge handlers — middleware chains, route matchers, header normalization, request-id propagation.",
       "rate-limit": "Token-bucket rate limiter — Upstash Redis or in-memory. Per-route + per-tenant policy, 429 with retry-after, decision logged for audit.",
       "repositories": "Repository-pattern primitives — findAll, findById, create, update, delete behind one Repository'<T>'. Swap Prisma for any backend without changing callers.",
-      "tenant-store": "Tenant-bound key/value cache for lookups too hot for the database. Auto-invalidates on tenant settings change.",
-      "trace-store": "OpenTelemetry-compatible span store and query layer. Lets agents trace a tool call across iam, billing, and webhooks.",
       "status": "Public status page primitives — incident timeline, component graph, subscriber emails. Renders both /status pages and embeddable widgets.",
       "alerting": "Alert rules + delivery on top of @nebutra/metering. Threshold/anomaly detection, route to PagerDuty, Discord, or in-product banners.",
       "analytics": "First-party product analytics on ClickHouse — event ingest, funnel queries, no third-party loader on the marketing site.",
       "feature-flags": "Server + client flag evaluator with GrowthBook / Statsig / custom. Per-tenant overrides, sticky bucketing, exported as React hooks.",
       "i18n": "next-intl bridge — runtime locale, ICU plural, currency/date formatters, sided JSON bundles per route. Build-time guarantees on key drift.",
-      "graph-model": "Property-graph model layer for knowledge / org / asset graphs. Edges/nodes typed by Zod, persisted via Prisma or Neo4j adapter.",
       "provider-factory": "Auto-detecting provider factory pattern — env vars choose between queue / search / notifications backends with a single getX() call.",
-      "capability-kit": "Composable capability primitives — pricing tier ↔ feature flag ↔ quota ↔ UI gating wired into one declarative manifest.",
       "fonts": "Self-hosted open-source fonts: the Chinese body face every app loads, plus a registry of 19 faces that themes and DESIGN.md files can name — no request leaves for a font CDN.",
       "brand": "Brand primitives — color definitions, gradient tokens, motion language. Source data; not imported at runtime by apps.",
       "tokens": "Runtime CSS variables + ThemeProvider — single source of truth for colors, spacing, radii in every app. @import in your globals.css.",
@@ -3533,56 +3519,15 @@
       "icons": "541 Geist icons as tree-shakable TSX components. Single-weight, optical-sized, drop-in for Vercel / v0 visual parity.",
       "theme": "Pure CSS multi-theme engine — 9 switchable design languages driven by @nebutra/design-tokens and data-design-language / html[data-brand]. Zero JavaScript on the critical path.",
       "ui": "Primary component library — {brandName} components, custom primitives, layout, theme bridge, and the shared Motion facade. The product UI import boundary.",
-      "design-sync": "Git-only design-token sync — tokens live in the repo as the source of truth, no design-tool round-trip to keep in lock-step.",
-      "forge-dns-leak": "An authoritative DNS zone for real leak tests: probe names resolved by the visitor's recursive resolver are logged by source IP. Work in progress — needs a delegated zone.",
-      "forge-runtime": "The capability registry and invoke pipeline behind {brandName} Forge: pure tools, one invoke path for the page and the API, charged against the credit ledger.",
-      "startup-os": "Typed contracts for Startup OS: company context, founder conversation streaming, run state, generated files and rollout gates. Work in progress — no production app uses it yet.",
-      "workflow-runtime": "Tenant-written workflows — agent(), parallel(), phase() — run only inside a fail-closed sandbox. Untrusted script source never reaches eval, new Function or node:vm.",
       "agents": "Multi-step agent runtime — Vercel AI SDK foundation, tool registry, streaming UI, MCP integration. The skeleton for every Sailor agentic feature.",
-      "agent-runtime": "Lower-level agent execution — message reducer, tool invocation, streaming state machine. The kernel @nebutra/agents wraps.",
-      "ai-primitives": "Shared helpers used across all AI packages — token counting, prompt templating, stream-parser, retry-with-backoff. No provider dependency.",
       "ai-providers": "Provider metadata — pricing per million tokens, context windows, modalities. Drives model selection and cost estimates.",
       "mcp": "Model Context Protocol server primitives — register tools, expose resources, stream subscriptions. Run inside Sailor or stand-alone.",
-      "knowledge-rag": "Retrieval-augmented generation pipeline — chunk, embed, store, retrieve, rerank — pluggable per vector store.",
-      "knowledge-base": "Document store + indexer for RAG. Watches sources (S3, Notion, GitHub), schedules re-embed, surfaces freshness in the agent answer.",
-      "knowledge-graph": "Entity + relationship store on top of @nebutra/graph-model. Lets agents traverse \"customer → invoice → product\" without a SQL detour.",
-      "tool-registry": "Runtime tool catalog — schemas, descriptions, safety levels. Hot-swap tools between agents without re-deploying.",
-      "code-execution": "Sandboxed code execution for agents — JS / Python / shell — short-lived containers, network-isolated, capability-gated by @nebutra/permissions.",
-      "sandbox-runtime": "Vercel Sandbox + Lambda + local runner adapter under one execute() call. Picks the runner from a policy rule list.",
-      "browser-control": "Headless browser drive for agents — Vercel Agent Browser primary, Playwright fallback. Screenshot, click, type, evaluate.",
-      "generation-context": "Token-budgeted context window manager — system prompt, RAG, user history, scratchpad. Picks what to drop when the window fills.",
-      "local-embedding": "On-device embedding via ONNX / WebGPU. Avoids the round-trip when the embed is short, private, or rate-limited at the provider.",
-      "execution-policy": "Policy rules that route agent tasks to compute backends — render → Vercel Sandbox, long → Lambda, internal → local-runner.",
-      "code-index": "Repository code index for agents — symbol graph, embedding, file watcher. Lets the agent answer \"where is X defined\" without grep'ing.",
-      "voice-realtime": "Realtime voice loop — input ASR, model stream, output TTS — sub-300ms end-to-end. Bridges OpenAI Realtime + Deepgram + ElevenLabs.",
-      "image-pipeline": "Image generation + transform pipeline — provider-routed, watermark + safety filter, cached output, per-tenant quota.",
-      "audio-pipeline": "Audio processing chain — voice clone, denoise, transcribe, summarize. Streams through one async iterator per stage.",
-      "video-pipeline": "Long-form video pipeline — split, caption, b-roll, render. Distributes the long stages to backends/python via queue.",
-      "document-pipeline": "Ingestion for PDF / docx / markdown — chunk, table-aware extract, embed, route to @nebutra/knowledge-base. OCR fallback for image-only pages.",
-      "3d-pipeline": "3D asset generation + render — text-to-mesh + USD export + Three.js preview, with GPU-pool routing on the backend.",
       "cli": "`nebutra` CLI — check project status, run doctor diagnostics, validate UI contracts, and pull Sailor Studio presets. Same binary your CI uses.",
       "create-sailor": "`create-sailor` scaffold — one command, working multi-tenant SaaS with auth + billing + dashboard wired in.",
       "preset": "Feature-based SaaS config system. Toggle apps and features directly in one config file to shape your stack.",
       "sanity": "Sanity Studio v4 helpers — schema generators, content-driven page builder, image pipeline integration.",
       "china-compliance": "China-region operations — ICP filing helpers, MIIT registration, real-name verification, in-country DB residency.",
-      "content-store": "Headless CMS adapter — Sanity / Strapi / Notion behind one ContentEntry'<T>' read API. Drives marketing pages and product copy.",
-      "play-loader": "Hot-reload loader for atelier plays — sandboxed iframe, message bridge, persistence on save.",
-      "play-marketplace": "Marketplace shell for shareable atelier plays — discovery, ratings, install, attribution.",
-      "access-gate": "Pre-launch access gate — invite-code redemption, position queue, drip-release windows. Layers on top of @nebutra/waitlist.",
-      "atelier-canvas": "Infinite design canvas — multiplayer cursors, layer panel, frame export. The drawing surface every atelier play renders into.",
-      "brand-genesis": "Brand creation flow — pick palette, type pair, motion preset; ships a synced @nebutra/brand override and a Figma preview link.",
-      "cinema": "Atelier cinema mode — distraction-free fullscreen with timed scene playback, perfect for demoing a play or rehearsing a pitch.",
-      "cofounder-match": "Skill-and-stage cofounder matching — answers a small intake, surfaces ranked candidates with shared interest and warm intros.",
-      "ecosystem-safety": "Pre-flight safety check — license sweep, dep-vuln audit, prohibited-content scan. Surfaces blockers before a play ships to marketplace.",
-      "event-log": "General-purpose event log primitive — append, query, time-window aggregate. Sits below audit, analytics, and trace-store as their record.",
-      "founder-cemetery": "Failed-startup memorial — anonymized post-mortems with cause tags. Read-only catalog, source of the recurring failure pattern dashboard.",
-      "idea-plaza": "Public idea board — submit, upvote, comment; the seed pool atelier plays draw from when a founder asks \"what should I build\".",
-      "landing-builder": "Block-based landing page builder — drag pre-styled sections, edit copy in place, publish to a subdomain with one click.",
-      "legal": "Legal entity primitives — corp filings, registered agents, jurisdiction-aware ToS/Privacy generation. Feeds the legal section of @nebutra/preset.",
-      "outreach-engine": "Cold-outreach orchestrator — list dedupe, persona-aware drafting, send via SES/Resend, reply detection. Routes hot replies back into @nebutra/agents.",
-      "reel": "Short-form vertical video primitive — captures atelier moments, auto-captions via TTS pipeline, publishes to social channels.",
-      "support-deflector": "Inline AI support layer — answers from your docs + past tickets before a human is needed. Hands off cleanly with full transcript.",
-      "time-machine": "Project history scrubber — snapshot every save, branch a play from any past frame, diff two snapshots side by side."
+      "access-gate": "Pre-launch access gate — invite-code redemption, position queue, drip-release windows. Layers on top of @nebutra/waitlist."
     },
     "groups": {
       "ai": {
@@ -4001,73 +3946,6 @@
         "message": "Your {brandName} OTP is 8472. Expires in 5 minutes.",
         "delivered": "delivered"
       },
-      "audio-pipeline": {
-        "steps": {
-          "0": "transcribe",
-          "1": "denoise",
-          "2": "master"
-        }
-      },
-      "code-execution": {
-        "footer": "Vercel Sandbox · safe untrusted",
-        "executed": "executed in 47ms"
-      },
-      "document-pipeline": {
-        "steps": {
-          "0": {
-            "label": "PDF",
-            "meta": "upload"
-          },
-          "1": {
-            "label": "OCR",
-            "meta": "47p"
-          },
-          "2": {
-            "label": "chunk",
-            "meta": "248"
-          },
-          "3": {
-            "label": "embed",
-            "meta": ""
-          }
-        },
-        "docs": {
-          "0": {
-            "age": "2m ago",
-            "pages": "47 pages",
-            "chunks": "248 chunks"
-          },
-          "1": {
-            "age": "12m ago",
-            "pages": "12 pages",
-            "chunks": "84 chunks"
-          }
-        },
-        "processed": "processed"
-      },
-      "ecosystem-safety": {
-        "title": "Guardrails active",
-        "layersCount": "4 layers",
-        "layers": {
-          "0": {
-            "label": "Content moderation",
-            "stat": "0 blocked today"
-          },
-          "1": {
-            "label": "PII redaction",
-            "stat": "12 redacted today"
-          },
-          "2": {
-            "label": "Prompt injection detect",
-            "stat": "2 caught today"
-          },
-          "3": {
-            "label": "Rate limit per actor",
-            "stat": "normal"
-          }
-        },
-        "footer": "OpenAI Moderation · regex + LLM gate"
-      },
       "notifications": {
         "rows": {
           "0": {
@@ -4091,27 +3969,6 @@
         "footnote": "Almost there",
         "count": "3 of 4"
       },
-      "outreach-engine": {
-        "campaign": "Q4 enterprise outbound",
-        "status": "Active · 47 prospects",
-        "sent": "Sent",
-        "open": "Opens",
-        "reply": "Replies",
-        "steps": {
-          "0": "Day 1: intro",
-          "1": "Day 3: case study",
-          "2": "Day 7: demo offer",
-          "3": "Day 14: bump"
-        }
-      },
-      "sandbox-runtime": {
-        "footer": "Vercel Sandbox · safe untrusted",
-        "run": "Run",
-        "lastExec": "Last exec"
-      },
-      "agent-runtime": {
-        "footer": "durable · resumable on crash"
-      },
       "analytics": {
         "activeUsers": "Active users",
         "sessions": "Sessions",
@@ -4126,9 +3983,6 @@
       "billing": {
         "label": "Monthly Recurring Revenue",
         "status": "live"
-      },
-      "browser-control": {
-        "footer": "Playwright · Chromium · headless"
       },
       "cache": {
         "headerLabel": "hit rate",
@@ -4162,14 +4016,6 @@
         "preview": "Thanks for joining — your workspace is ready.",
         "timestamp": "2m ago"
       },
-      "event-log": {
-        "rate": "1,247 events / min",
-        "footer": "ClickHouse · 90-day retention · replayable"
-      },
-      "execution-policy": {
-        "header": "policy.execution · 4 rules",
-        "footer": "evaluated per-task · 3ms p50"
-      },
       "feature-flags": {
         "audiences": {
           "pro": "Pro users",
@@ -4177,50 +4023,6 @@
           "internal": "Internal"
         },
         "footer": "evaluated at edge · 5ms p50"
-      },
-      "graph-model": {
-        "caption": {
-          "title": "ReBAC",
-          "subtitle": "typed relations"
-        },
-        "relations": {
-          "owns": "owns",
-          "member": "member"
-        }
-      },
-      "identity": {
-        "role": "admin",
-        "session": "active"
-      },
-      "integration-vault": {
-        "countSuffix": "3 integrations",
-        "encrypted": "encrypted",
-        "footer": "AES-256-GCM · KMS-wrapped"
-      },
-      "landing-builder": {
-        "prompts": {
-          "0": "\"B2B SaaS for ops teams\"",
-          "1": "\"Hero · 3-col features · CTA\"",
-          "2": "\"Match nebutra brand\""
-        }
-      },
-      "legal": {
-        "header": "legal · versioned",
-        "docs": {
-          "0": {
-            "title": "Terms of Service",
-            "updated": "Updated 12d ago"
-          },
-          "1": {
-            "title": "Privacy Policy",
-            "updated": "Updated 4d ago"
-          },
-          "2": {
-            "title": "Refund Policy",
-            "updated": "Updated 30d ago"
-          }
-        },
-        "footer": "consents tracked · auditable"
       },
       "license": {
         "active": "Active",
@@ -4231,13 +4033,6 @@
           "2": "Unlimited seats"
         },
         "footer": "cust_org_abc123 · Pro tier"
-      },
-      "marketing": {
-        "campaign": "Q4 product launch",
-        "status": "Live · 12 days",
-        "sent": "Sent",
-        "opens": "Opens",
-        "clicks": "Clicks"
       },
       "metering": {
         "tenant": "tenant_abc123 · Pro plan",
@@ -4271,31 +4066,8 @@
       "repositories": {
         "footer": "swap impl via DI"
       },
-      "saga": {
-        "timeout": "saga · 5s timeout",
-        "compensate": "compensate · rollback steps 1-2",
-        "steps": {
-          "0": "reserve",
-          "1": "charge",
-          "2": "fulfill",
-          "3": "notify"
-        }
-      },
-      "storage": {
-        "encryptedSr": "Encrypted at rest"
-      },
-      "support-deflector": {
-        "deflected": "Deflected",
-        "avgSolve": "Avg solve",
-        "savedHrs": "Saved hrs",
-        "footer": "AI-first · human escalation 16%"
-      },
       "theme": {
         "heading": "Theme"
-      },
-      "trace-store": {
-        "header": "trace · 4 spans · 248ms total",
-        "footer": "OTLP · sampled 10%"
       },
       "vault": {
         "badge": "KMS-wrapped",

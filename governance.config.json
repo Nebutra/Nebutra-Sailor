@@ -55,15 +55,7 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/audio-pipeline-glyph.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/billing-glyph.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/brand-genesis-glyph.tsx",
         "count": 1
       },
       {
@@ -83,15 +75,7 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/document-pipeline-glyph.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/gateway-core-glyph.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/graph-model-glyph.tsx",
         "count": 1
       },
       {
@@ -99,16 +83,8 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/landing-builder-glyph.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/logger-glyph.tsx",
         "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/marketing-glyph.tsx",
-        "count": 3
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/metering-glyph.tsx",
@@ -123,20 +99,12 @@
         "count": 2
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/reel-glyph.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/sms-glyph.tsx",
         "count": 1
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/tenant-glyph.tsx",
         "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/voice-realtime-glyph.tsx",
-        "count": 2
       },
       {
         "file": "apps/landing/src/components/landing/features/showcases/auth-showcase.tsx",
@@ -242,17 +210,6 @@
   },
   "brandLiterals": {
     "allowlist": [
-      "apps/admin/src/lib/auth.ts",
-      "apps/forge/src/app/api/docs/route.ts",
-      "apps/forge/src/components/base64-runner.tsx",
-      "apps/forge/src/components/catalog-runners.tsx",
-      "apps/forge/src/components/codec-mode-runner.tsx",
-      "apps/forge/src/components/json-format-runner.tsx",
-      "apps/forge/src/components/md-to-pdf-runner.tsx",
-      "apps/forge/src/components/p0-runners.tsx",
-      "apps/forge/src/components/site-footer.tsx",
-      "apps/forge/src/components/tool-workspace.tsx",
-      "apps/forge/src/components/word-count-runner.tsx",
       "apps/idp/src/lib/oidc.ts",
       "apps/landing/src/app/[lang]/(marketing)/about/innovation/page.tsx",
       "apps/landing/src/app/[lang]/(marketing)/careers/page.tsx",
@@ -262,7 +219,6 @@
       "apps/landing/src/app/[lang]/(marketing)/ideas/page.tsx",
       "apps/landing/src/app/api/og/route.ts",
       "apps/landing/src/components/landing/features/glyphs/status-glyph.tsx",
-      "apps/landing/src/components/landing/features/glyphs/tts-glyph.tsx",
       "apps/landing/src/lib/constants/resources-data.ts",
       "apps/landing/src/lib/constants/solutions-data.ts",
       "apps/landing/src/lib/seo/route-registry.ts",
@@ -324,7 +280,7 @@
     ]
   },
   "brandHex": {
-    "allowlist": ["apps/forge/src/components/sota-runners.tsx"]
+    "allowlist": []
   },
   "repositorySeam": {
     "coreDomains": [
@@ -344,21 +300,15 @@
     "allowlist": [
       "apps/web/src/app/api/invitations/[invitationId]/accept/route.ts",
       "apps/web/src/app/api/onboarding/invite-members/route.ts",
-      "apps/web/src/app/api/startup-os/projects/[projectId]/runs/[runId]/execute/route.ts",
       "apps/web/src/lib/invitations.ts",
-      "backends/gateway/src/inngest/functions/automationScheduler.ts",
       "backends/gateway/src/inngest/functions/gdprDeletion.ts",
-      "backends/gateway/src/inngest/functions/tenantProvisioning.ts",
-      "backends/gateway/src/inngest/functions/userSync.ts",
       "backends/gateway/src/routes/admin/index.ts",
       "backends/gateway/src/routes/ai/api-keys.ts",
       "backends/gateway/src/routes/ai/usage.ts",
       "backends/gateway/src/routes/billing/index.ts",
       "backends/gateway/src/routes/integrations/index.ts",
       "backends/gateway/src/routes/legal/consent.ts",
-      "backends/gateway/src/routes/webhooks/clerk.ts",
       "backends/gateway/src/routes/webhooks/stripe.ts",
-      "packages/ai/agent-runtime/src/adapters/prisma-rollout.ts",
       "packages/commerce/license/src/issue-license.ts",
       "packages/commerce/license/src/validate-license.ts",
       "packages/iam/audit/src/index.ts",
@@ -432,10 +382,6 @@
         "count": 10
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/sandbox-runtime-glyph.tsx",
-        "count": 9
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/ui-glyph.tsx",
         "count": 9
       },
@@ -444,23 +390,11 @@
         "count": 9
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/brand-genesis-glyph.tsx",
-        "count": 8
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/errors-glyph.tsx",
         "count": 8
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/i18n-glyph.tsx",
-        "count": 8
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/image-pipeline-glyph.tsx",
-        "count": 8
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/marketing-glyph.tsx",
         "count": 8
       },
       {
@@ -473,34 +407,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/brand-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/code-execution-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/cofounder-match-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/collab-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/config-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/founder-cemetery-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/generation-context-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/storage-glyph.tsx",
         "count": 7
       },
       {
@@ -520,14 +426,6 @@
         "count": 7
       },
       {
-        "file": "apps/forge/src/components/site-footer.tsx",
-        "count": 6
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/3d-pipeline-glyph.tsx",
-        "count": 6
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/china-compliance-glyph.tsx",
         "count": 6
       },
@@ -544,23 +442,7 @@
         "count": 6
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/document-pipeline-glyph.tsx",
-        "count": 6
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/event-log-glyph.tsx",
-        "count": 6
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/legal-glyph.tsx",
-        "count": 6
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/sanity-glyph.tsx",
-        "count": 6
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/tenant-store-glyph.tsx",
         "count": 6
       },
       {
@@ -578,10 +460,6 @@
       {
         "file": "apps/landing/src/components/landing/use-cases/mockups/IPMockup.tsx",
         "count": 6
-      },
-      {
-        "file": "apps/forge/src/components/specimens/bank-card-specimen.tsx",
-        "count": 5
       },
       {
         "file": "apps/landing/src/components/landing/capability-cards/RBACCard.tsx",
@@ -604,35 +482,7 @@
         "count": 5
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/code-index-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/content-store-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/ecosystem-safety-glyph.tsx",
-        "count": 5
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/health-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/idea-plaza-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/knowledge-graph-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/landing-builder-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/outreach-engine-glyph.tsx",
         "count": 5
       },
       {
@@ -648,27 +498,11 @@
         "count": 5
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/time-machine-glyph.tsx",
-        "count": 5
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/tokens-glyph.tsx",
         "count": 5
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/tool-registry-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/trace-store-glyph.tsx",
-        "count": 5
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/uploads-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/voice-realtime-glyph.tsx",
         "count": 5
       },
       {
@@ -688,16 +522,8 @@
         "count": 5
       },
       {
-        "file": "apps/web/src/components/startup-os/company-tower/field-card.tsx",
-        "count": 5
-      },
-      {
         "file": "packages/design/ui/src/patterns/artifact-shift-card.tsx",
         "count": 5
-      },
-      {
-        "file": "apps/forge/src/components/dns-leak-runner.tsx",
-        "count": 4
       },
       {
         "file": "apps/landing/src/components/landing/capability-cards/BillingCard.tsx",
@@ -709,10 +535,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/access-gate-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/agent-runtime-glyph.tsx",
         "count": 4
       },
       {
@@ -728,27 +550,11 @@
         "count": 4
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/capability-kit-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/cinema-glyph.tsx",
-        "count": 4
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/cli-glyph.tsx",
         "count": 4
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/design-sync-glyph.tsx",
-        "count": 4
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/email-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/execution-policy-glyph.tsx",
         "count": 4
       },
       {
@@ -757,26 +563,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/gateway-core-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/graph-model-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/identity-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/integration-vault-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/knowledge-base-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/knowledge-rag-glyph.tsx",
         "count": 4
       },
       {
@@ -800,15 +586,7 @@
         "count": 4
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/play-marketplace-glyph.tsx",
-        "count": 4
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/preset-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/reel-glyph.tsx",
         "count": 4
       },
       {
@@ -825,10 +603,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/vault-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/video-pipeline-glyph.tsx",
         "count": 4
       },
       {
@@ -860,31 +634,11 @@
         "count": 4
       },
       {
-        "file": "apps/forge/src/app/t/[slug]/page.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/forge/src/components/specimens/file-paper-specimen.tsx",
-        "count": 3
-      },
-      {
         "file": "apps/landing/src/app/[lang]/(marketing)/about/innovation/page.tsx",
         "count": 3
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/atelier-canvas-glyph.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/audio-pipeline-glyph.tsx",
-        "count": 3
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/auth-glyph.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/browser-control-glyph.tsx",
         "count": 3
       },
       {
@@ -900,10 +654,6 @@
         "count": 3
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/play-loader-glyph.tsx",
-        "count": 3
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/queue-glyph.tsx",
         "count": 3
       },
@@ -913,14 +663,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/search-glyph.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/support-deflector-glyph.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/tts-glyph.tsx",
         "count": 3
       },
       {
@@ -964,22 +706,6 @@
         "count": 3
       },
       {
-        "file": "apps/forge/src/app/docs/page.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/forge/src/app/page.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/forge/src/components/specimens/jwt-token-specimen.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/forge/src/components/tool-card.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/landing/src/app/[lang]/(marketing)/open/page.tsx",
         "count": 2
       },
@@ -1016,14 +742,6 @@
         "count": 2
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/admin-tooling-glyph.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/ai-primitives-glyph.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/billing-glyph.tsx",
         "count": 2
       },
@@ -1036,19 +754,7 @@
         "count": 2
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/local-embedding-glyph.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/saga-glyph.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/status-glyph.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/video-compose-glyph.tsx",
         "count": 2
       },
       {
@@ -1088,15 +794,7 @@
         "count": 2
       },
       {
-        "file": "apps/web/src/components/cofounder-match/room-view.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/web/src/components/connectors/connectors-hub.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/web/src/components/documents/document-task-uploader.tsx",
         "count": 2
       },
       {
@@ -1142,50 +840,6 @@
       {
         "file": "packages/design/ui/src/primitives/mcp-tool.tsx",
         "count": 2
-      },
-      {
-        "file": "apps/forge/src/app/r/[root]/page.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/home-search.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/json-diff-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/mermaid-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/p0-runners.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/root-nav.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/site-header.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/sota-runners.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/specimens/segmented-code-specimen.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/wallet-panel.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/word-count-runner.tsx",
-        "count": 1
       },
       {
         "file": "apps/landing/src/app/[lang]/(marketing)/about/global/page.tsx",
@@ -1289,14 +943,6 @@
       },
       {
         "file": "apps/web/src/components/notifications/notifications-page-client.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/components/startup-os/startup-chat-panel.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/components/startup-os/startup-os-file-tree.tsx",
         "count": 1
       },
       {
@@ -1409,19 +1055,7 @@
         "count": 3
       },
       {
-        "file": "apps/admin/src/components/console-shell.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/admin/src/components/resource-table-client.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/auth/src/components/credentials-form.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/forge/src/components/w3-business-day-shift-runner.tsx",
         "count": 2
       },
       {
@@ -1438,10 +1072,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/design-system/VrtCard.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/tts-glyph.tsx",
         "count": 2
       },
       {
@@ -1489,14 +1119,6 @@
         "count": 2
       },
       {
-        "file": "apps/admin/src/components/add-account-dialog.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/admin/src/components/command-palette.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/auth/src/components/reset-password-form.tsx",
         "count": 1
       },
@@ -1506,22 +1128,6 @@
       },
       {
         "file": "apps/design/src/components/command-palette.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/app/global-error.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/dns-leak-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/json-diff-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/w3-license-chooser-runner.tsx",
         "count": 1
       },
       {
@@ -1657,10 +1263,6 @@
         "count": 1
       },
       {
-        "file": "apps/web/src/components/cofounder-match/discover-deck.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/web/src/components/command-palette/command-surface-button.tsx",
         "count": 1
       },
@@ -1715,18 +1317,6 @@
       {
         "file": "apps/web/src/components/settings/organization/members-client.tsx",
         "count": 1
-      },
-      {
-        "file": "apps/web/src/components/startup-os/startup-canvas-panel.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/components/startup-os/startup-chat-panel.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/components/startup-os/startup-thread-panel.tsx",
-        "count": 1
       }
     ]
   },
@@ -1753,7 +1343,6 @@
       "apps/web/src/app/api/admin/users/[userId]/route.ts",
       "apps/web/src/app/api/api-keys/[id]/route.ts",
       "apps/web/src/app/api/api-keys/route.ts",
-      "apps/web/src/app/api/atelier/generate/route.ts",
       "apps/web/src/app/api/audit-logs/route.ts",
       "apps/web/src/app/api/billing/active-plan/route.ts",
       "apps/web/src/app/api/billing/checkout/route.ts",
@@ -1762,12 +1351,6 @@
       "apps/web/src/app/api/billing/usage/route.ts",
       "apps/web/src/app/api/blog/comments/route.ts",
       "apps/web/src/app/api/blog/reactions/route.ts",
-      "apps/web/src/app/api/cofounder/discover/route.ts",
-      "apps/web/src/app/api/cofounder/interest/route.ts",
-      "apps/web/src/app/api/cofounder/matches/route.ts",
-      "apps/web/src/app/api/cofounder/opt-in/route.ts",
-      "apps/web/src/app/api/cofounder/room/[profileId]/form-team/route.ts",
-      "apps/web/src/app/api/cofounder/room/[profileId]/route.ts",
       "apps/web/src/app/api/cookie-consent/route.ts",
       "apps/web/src/app/api/cron/invitation-cleanup/route.ts",
       "apps/web/src/app/api/cron/session-cleanup/route.ts",
@@ -1796,17 +1379,7 @@
       "apps/web/src/app/api/provider-keys/[provider]/route.ts",
       "apps/web/src/app/api/provider-keys/route.ts",
       "apps/web/src/app/api/queue/[queue]/[type]/route.ts",
-      "apps/web/src/app/api/reel/run/route.ts",
       "apps/web/src/app/api/referrals/route.ts",
-      "apps/web/src/app/api/startup-os/projects/[projectId]/canvas/route.ts",
-      "apps/web/src/app/api/startup-os/projects/[projectId]/chat/route.ts",
-      "apps/web/src/app/api/startup-os/projects/[projectId]/context/route.ts",
-      "apps/web/src/app/api/startup-os/projects/[projectId]/files/route.ts",
-      "apps/web/src/app/api/startup-os/projects/[projectId]/revert/route.ts",
-      "apps/web/src/app/api/startup-os/projects/[projectId]/review/route.ts",
-      "apps/web/src/app/api/startup-os/projects/[projectId]/route.ts",
-      "apps/web/src/app/api/startup-os/projects/[projectId]/runs/[runId]/execute/route.ts",
-      "apps/web/src/app/api/startup-os/projects/route.ts",
       "apps/web/src/app/api/tenant/enter/route.ts",
       "apps/web/src/app/api/uploads/[...key]/route.ts",
       "apps/web/src/app/api/webhooks/[id]/deliveries/route.ts",
@@ -1948,30 +1521,6 @@
     "description": "Shrink-only. Inline two-language copy in every surface that renders translated UI (pick(), isZhUiLocale(), { en: ... } pairs, en/zh-keyed copy tables, branches on bare \"zh\", Forge pickBilingual). Copy belongs in the surface's catalog en.json; see scripts/lint-inline-i18n.mjs.",
     "allowlist": [
       {
-        "file": "apps/forge/src/app/r/[root]/page.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/forge/src/app/t/[slug]/page.tsx",
-        "count": 6
-      },
-      {
-        "file": "apps/forge/src/components/home-search.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/forge/src/components/tool-card.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/forge/src/components/w3-license-chooser-runner.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/forge/src/components/w3-unified-social-credit-code-runner.tsx",
-        "count": 83
-      },
-      {
         "file": "apps/landing/src/app/[lang]/(legal)/credits/page.tsx",
         "count": 1
       },
@@ -2003,10 +1552,6 @@
       {
         "file": "apps/sailor-docs/src/lib/i18n.ts",
         "reason": "Docs content is authored in en and zh only (Fumadocs i18n); the docs are a static export outside next-intl."
-      },
-      {
-        "file": "packages/ai/forge-runtime/src/tools/w3-encoding-detect.ts",
-        "reason": "Tool data: languages an encoding detector reports, not UI locales."
       },
       {
         "file": "scripts/i18n-translate-helpers.mjs",
@@ -2253,10 +1798,6 @@
     "$description": "scripts/lint-no-effect-fetch.mjs — server reads go through TanStack Query (useQuery + route-loader prefetch) or RSC, not useEffect. This allowlist is the tracked P1-1 migration list; shrink-only.",
     "allowlist": [
       {
-        "file": "apps/forge/src/components/wallet-panel.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/landing/src/components/landing/footer-status.tsx",
         "count": 1
       },
@@ -2281,27 +1822,11 @@
         "count": 1
       },
       {
-        "file": "apps/web/src/app/(app)/cofounder/page.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/app/(app)/startup-os/company/page.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/web/src/components/admin/access-invite-issuer.tsx",
         "count": 1
       },
       {
-        "file": "apps/web/src/components/cofounder-match/discover-deck.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/web/src/components/settings/security/security-settings-client.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/components/startup-os/startup-command-center.tsx",
         "count": 1
       }
     ]
@@ -2313,31 +1838,7 @@
         "count": 2
       },
       {
-        "file": "apps/forge/src/components/journey-shells.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/p1-runners.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/result-panels.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/w3-csv-columns-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/w3-image-rotate-flip-runner.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/web/src/components/account/avatar-upload-form.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/components/documents/document-task-uploader.tsx",
         "count": 1
       },
       {
@@ -2346,10 +1847,6 @@
       },
       {
         "file": "apps/web/src/components/organizations/organization-logo-form.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/components/startup-os/startup-builder-home.tsx",
         "count": 1
       },
       {
@@ -2377,10 +1874,6 @@
         "count": 3
       },
       {
-        "file": "apps/forge/src/components/catalog-converge-runners.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/landing/src/components/landing/blog-share-actions.tsx",
         "count": 2
       },
@@ -2395,14 +1888,6 @@
       {
         "file": "packages/design/ui/src/primitives/radio-group.tsx",
         "count": 2
-      },
-      {
-        "file": "apps/forge/src/components/p0-runners.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/specimens/jwt-token-specimen.tsx",
-        "count": 1
       },
       {
         "file": "apps/landing/src/app/[lang]/(status)/status/history/page.tsx",
@@ -2422,10 +1907,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/event-bus-glyph.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/generation-context-glyph.tsx",
         "count": 1
       },
       {
@@ -2462,10 +1943,6 @@
       },
       {
         "file": "apps/web/src/components/command-palette/mode-pills.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/components/startup-os/startup-chat-panel.tsx",
         "count": 1
       },
       {
@@ -2513,40 +1990,12 @@
   "rawClipboardWrites": {
     "allowlist": [
       {
-        "file": "apps/web/src/components/startup-os/startup-chat-panel.tsx",
-        "count": 2
-      },
-      {
         "file": "packages/design/ui/src/patterns/data-table/hooks/use-data-table.ts",
         "count": 2
       },
       {
         "file": "packages/design/ui/src/primitives/code-block.tsx",
         "count": 2
-      },
-      {
-        "file": "apps/admin/src/components/add-account-dialog.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/base64-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/codec-mode-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/dns-leak-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/mermaid-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/text-transform-runner.tsx",
-        "count": 1
       },
       {
         "file": "apps/landing/src/app/[lang]/(marketing)/get-license/LicenseWizard.tsx",
@@ -2609,14 +2058,6 @@
   "hoverMotion": {
     "description": "Shrink-only. scripts/lint-hover-motion.mjs, contract in docs/design-system/hover-motion.md. Measured baseline on origin/main 2026-10-10: 191 violations in 107 files; this list is what remained after the root fixes.",
     "allowlist": [
-      {
-        "file": "apps/forge/src/components/dns-leak-runner.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/components/tool-card.tsx",
-        "count": 1
-      },
       {
         "file": "apps/landing/src/app/[lang]/(marketing)/about/global/page.tsx",
         "count": 1
@@ -2718,10 +2159,6 @@
         "count": 1
       },
       {
-        "file": "apps/web/src/components/startup-os/company-tower/tower-floor.tsx",
-        "count": 1
-      },
-      {
         "file": "packages/design/ui/src/primitives/bento-grid.tsx",
         "count": 1
       }
@@ -2731,23 +2168,11 @@
     "description": "Shrink-only: dev-server URL literals in apps/** source. A missing env var must fall back to the brand domain. scripts/lint-no-localhost-links.mjs",
     "allowlist": [
       {
-        "file": "apps/admin/src/lib/auth.ts",
-        "count": 1
-      },
-      {
         "file": "apps/auth/src/lib/auth.ts",
         "count": 1
       },
       {
         "file": "apps/auth/src/worker-edge.ts",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/app/api/v1/dns-leak/sessions/[id]/route.ts",
-        "count": 1
-      },
-      {
-        "file": "apps/forge/src/app/api/v1/dns-leak/sessions/route.ts",
         "count": 1
       },
       {
@@ -2806,12 +2231,7 @@
   },
   "hardcodedCopy": {
     "$description": "Shrink-only ratchet for user-facing English written straight into JSX in apps/web, apps/auth, apps/idp (scripts/lint-hardcoded-copy.mjs). Move strings to packages/platform/i18n/locales/en.json and lower the count.",
-    "allowlist": [
-      {
-        "file": "apps/web/src/components/startup-os/company-tower/field-card.tsx",
-        "count": 1
-      }
-    ]
+    "allowlist": []
   },
   "routerRawColors": {
     "allowlist": [
@@ -2824,62 +2244,10 @@
   "neutralInk": {
     "$description": "scripts/lint-neutral-ink.mjs — text-neutral-7…10 used as ink, per file. Shrink-only.",
     "allowlist": {
-      "apps/forge/src/app/docs/page.tsx": 1,
-      "apps/forge/src/app/page.tsx": 2,
-      "apps/forge/src/app/r/[root]/page.tsx": 4,
-      "apps/forge/src/app/t/[slug]/page.tsx": 3,
-      "apps/forge/src/components/base64-runner.tsx": 1,
-      "apps/forge/src/components/batch-queue.tsx": 1,
-      "apps/forge/src/components/catalog-converge-runners.tsx": 16,
-      "apps/forge/src/components/catalog-polish-runners.tsx": 5,
-      "apps/forge/src/components/codec-mode-runner.tsx": 1,
-      "apps/forge/src/components/dns-leak-runner.tsx": 12,
-      "apps/forge/src/components/form-runners.tsx": 2,
-      "apps/forge/src/components/image-tool-runner.tsx": 2,
-      "apps/forge/src/components/journey-shells.tsx": 1,
-      "apps/forge/src/components/json-format-runner.tsx": 1,
-      "apps/forge/src/components/mermaid-runner.tsx": 2,
-      "apps/forge/src/components/number-base-runner.tsx": 1,
-      "apps/forge/src/components/p0-runners.tsx": 5,
-      "apps/forge/src/components/p1-runners.tsx": 4,
-      "apps/forge/src/components/p2-runners.tsx": 5,
-      "apps/forge/src/components/password-runner.tsx": 1,
-      "apps/forge/src/components/pdf-compress-runner.tsx": 1,
-      "apps/forge/src/components/result-panels.tsx": 5,
-      "apps/forge/src/components/root-nav.tsx": 2,
-      "apps/forge/src/components/runner-ui.tsx": 2,
-      "apps/forge/src/components/site-footer.tsx": 4,
-      "apps/forge/src/components/sota-runners.tsx": 4,
-      "apps/forge/src/components/specimens/bank-card-specimen.tsx": 2,
-      "apps/forge/src/components/specimens/file-paper-specimen.tsx": 4,
-      "apps/forge/src/components/specimens/jwt-token-specimen.tsx": 2,
-      "apps/forge/src/components/specimens/segmented-code-specimen.tsx": 3,
-      "apps/forge/src/components/text-transform-runner.tsx": 1,
-      "apps/forge/src/components/timestamp-runner.tsx": 2,
-      "apps/forge/src/components/w3-csv-diff-runner.tsx": 2,
-      "apps/forge/src/components/w3-ean-upc-gtin-runner.tsx": 4,
-      "apps/forge/src/components/w3-encoding-detect-runner.tsx": 2,
-      "apps/forge/src/components/w3-exif-strip-runner.tsx": 1,
-      "apps/forge/src/components/w3-file-type-detect-runner.tsx": 3,
-      "apps/forge/src/components/w3-iban-runner.tsx": 6,
-      "apps/forge/src/components/w3-image-rotate-flip-runner.tsx": 4,
-      "apps/forge/src/components/w3-isbn-runner.tsx": 1,
-      "apps/forge/src/components/w3-license-chooser-runner.tsx": 2,
-      "apps/forge/src/components/w3-line-ending-detect-runner.tsx": 1,
-      "apps/forge/src/components/w3-list-set-compare-runner.tsx": 3,
-      "apps/forge/src/components/w3-readme-skeleton-generator-runner.tsx": 1,
-      "apps/forge/src/components/w3-retry-backoff-schedule-runner.tsx": 3,
-      "apps/forge/src/components/w3-secret-scan-runner.tsx": 1,
-      "apps/forge/src/components/w3-unified-social-credit-code-runner.tsx": 4,
-      "apps/forge/src/components/w3-vin-runner.tsx": 2,
-      "apps/forge/src/components/wallet-panel.tsx": 1,
-      "apps/forge/src/components/wave6-runners.tsx": 1,
-      "apps/forge/src/components/word-count-runner.tsx": 1,
       "apps/landing/src/app/[lang]/(marketing)/open/page.tsx": 2,
       "apps/landing/src/app/[lang]/(marketing)/playbook/page.tsx": 2,
       "apps/landing/src/components/landing/HeroInstallPill.tsx": 1,
       "apps/web/src/app/(app)/admin/page.tsx": 2,
-      "apps/web/src/app/(app)/cofounder/page.tsx": 2,
       "apps/web/src/app/(app)/integrations/page.tsx": 3,
       "apps/web/src/app/(app)/settings/shortcuts/page.tsx": 5,
       "apps/web/src/app/(app)/tenants/page.tsx": 5,
@@ -2888,9 +2256,6 @@
       "apps/web/src/components/billing/billing-self-service.tsx": 3,
       "apps/web/src/components/billing/order-history.tsx": 1,
       "apps/web/src/components/billing/plan-badge.tsx": 3,
-      "apps/web/src/components/cofounder-match/cofounder-card.tsx": 1,
-      "apps/web/src/components/cofounder-match/discover-deck.tsx": 2,
-      "apps/web/src/components/cofounder-match/room-view.tsx": 2,
       "apps/web/src/components/command-palette/command-surface-button.tsx": 2,
       "apps/web/src/components/connectors/connectors-hub.tsx": 5,
       "apps/web/src/components/feedback/feedback-dialog.tsx": 2,
@@ -2903,18 +2268,6 @@
       "apps/web/src/components/personalization/personalization-tab.tsx": 1,
       "apps/web/src/components/settings/security/active-sessions-block.tsx": 4,
       "apps/web/src/components/skills/skills-grid.tsx": 7,
-      "apps/web/src/components/startup-os/company-tower/brand-kit-floor.tsx": 1,
-      "apps/web/src/components/startup-os/company-tower/company-tower.tsx": 2,
-      "apps/web/src/components/startup-os/company-tower/control-deck.tsx": 5,
-      "apps/web/src/components/startup-os/company-tower/field-card.tsx": 7,
-      "apps/web/src/components/startup-os/company-tower/tower-floor.tsx": 3,
-      "apps/web/src/components/startup-os/startup-builder-home.tsx": 2,
-      "apps/web/src/components/startup-os/startup-canvas-panel.tsx": 1,
-      "apps/web/src/components/startup-os/startup-chat-panel.tsx": 13,
-      "apps/web/src/components/startup-os/startup-connectors-menu.tsx": 2,
-      "apps/web/src/components/startup-os/startup-os-file-tree.tsx": 7,
-      "apps/web/src/components/startup-os/startup-thread-panel.tsx": 3,
-      "apps/web/src/components/startup-os/startup-workspace-files-panel.tsx": 1,
       "apps/web/src/components/values/values-statement.tsx": 2,
       "packages/design/ui/src/layout/FullPageStatus.tsx": 3,
       "packages/design/ui/src/primitives/entity.tsx": 1,
@@ -2987,22 +2340,6 @@
         "count": 4
       },
       {
-        "file": "apps/web/src/app/demo/agent-runtime/page.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/web/src/app/demo/canvas/page.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/web/src/app/demo/cinema/page.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/web/src/app/demo/layer0/page.tsx",
-        "count": 3
-      },
-      {
         "file": "apps/web/src/app/select-org/select-org-client.tsx",
         "count": 2
       },
@@ -3028,10 +2365,6 @@
       },
       {
         "file": "apps/web/src/components/appearance/section.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/components/atelier/atelier-canvas.tsx",
         "count": 1
       },
       {
@@ -3135,10 +2468,6 @@
         "count": 1
       },
       {
-        "file": "apps/web/src/components/reel/reel-studio.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/web/src/components/settings/notifications/notification-preferences-matrix.tsx",
         "count": 1
       },
@@ -3153,18 +2482,6 @@
       {
         "file": "apps/web/src/components/skills/skills-grid.tsx",
         "count": 1
-      },
-      {
-        "file": "apps/web/src/components/startup-os/company-tower/company-tower.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/web/src/components/startup-os/startup-canvas-panel.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/web/src/components/startup-os/startup-chat-panel.tsx",
-        "count": 4
       },
       {
         "file": "apps/web/src/components/values/values-statement.tsx",

@@ -10,11 +10,9 @@ import {
   Cross as X,
 } from "@nebutra/icons";
 import { EmptyState, PageHeader } from "@nebutra/ui/layout";
-import { DashboardPanel } from "@nebutra/ui/patterns";
 import { Button, Card } from "@nebutra/ui/primitives";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { DocumentTaskUploader } from "@/components/documents/document-task-uploader";
 import { resolveApiUrl } from "@/lib/api/browser-client";
 import { INTEGRATION_CATALOG } from "@/lib/integrations/catalog";
 import {
@@ -26,56 +24,14 @@ import { queryKeys } from "@/lib/query-keys";
 
 // ── Integration Catalog ──────────────────────────────────────────────────────
 
-// Single source of truth — see @/lib/integrations/catalog (shared with the
-// Startup OS connectors menu so the two surfaces can never drift apart).
+// Single source of truth — see @/lib/integrations/catalog.
 const CATALOG = INTEGRATION_CATALOG;
-
-// ── Document Pipeline ─────────────────────────────────────────────────────────
-
-// Rehomed from the converged dashboard Home (now a redirect to /startup-os).
-// The document task pipeline is a connector-adjacent surface: it feeds source
-// files into the origin task queue, so it lives alongside the integration
-// catalog. Labels reuse the existing dashboard.documentPipeline.* i18n keys.
-function DocumentPipelineSection() {
-  const t = useTranslations("dashboard.documentPipeline");
-
-  return (
-    <DashboardPanel title={t("title")} description={t("description")}>
-      <DocumentTaskUploader
-        labels={{
-          intakeTitle: t("intakeTitle"),
-          intakeDescription: t("intakeDescription"),
-          chooseDocument: t("chooseDocument"),
-          startParseTask: t("startParseTask"),
-          queued: t("queued"),
-          fileInputLabel: t("fileInputLabel"),
-          fallbackError: t("fallbackError"),
-          taskStatus: t("taskStatus"),
-          progressLabel: t("progressLabel"),
-          refreshStatus: t("refreshStatus"),
-          cancelTask: t("cancelTask"),
-          statusError: t("statusError"),
-          cancelError: t("cancelError"),
-          statusQueued: t("statusQueued"),
-          statusRunning: t("statusRunning"),
-          statusSucceeded: t("statusSucceeded"),
-          statusFailed: t("statusFailed"),
-          statusCancelled: t("statusCancelled"),
-          resultReady: t("resultReady"),
-          taskError: t("taskError"),
-          updatedAt: t("updatedAt"),
-        }}
-      />
-    </DashboardPanel>
-  );
-}
 
 // ── Component ────────────────────────────────────────────────────────────────
 
 export default function IntegrationsPage() {
   const tCopy = useTranslations("copy.integrationsPage");
   const tc = useTranslations("copy.integrationsPage");
-  const tSos = useTranslations("startupOs");
   const tNav = useTranslations("Sidebar.nav");
   const queryClient = useQueryClient();
   const integrationsQuery = useQuery(integrationsQueryOptions());
@@ -126,12 +82,6 @@ export default function IntegrationsPage() {
     <section className="mx-auto w-full max-w-wide" aria-label={tc("integrations")}>
       {/* Named as the sidebar names it, so the destination and its title agree. */}
       <PageHeader title={tNav("connectors")} description={tc("connectYourFavoriteTools")} />
-
-      {/* Document pipeline — rehomed from the converged dashboard Home */}
-
-      <div className="mt-8">
-        <DocumentPipelineSection />
-      </div>
 
       {/* Connected Integrations */}
       {integrations.length > 0 && (
@@ -300,10 +250,7 @@ export default function IntegrationsPage() {
       {/* Empty state fallback */}
       {!loading && integrations.length === 0 && CATALOG.length === 0 && (
         <Card className="mt-8 p-8">
-          <EmptyState
-            title={tSos("emptyState.integrations")}
-            description={tc("integrationConnectorsWillBe")}
-          />
+          <EmptyState title={tc("integrations")} description={tc("integrationConnectorsWillBe")} />
         </Card>
       )}
     </section>

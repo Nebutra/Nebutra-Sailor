@@ -3,13 +3,11 @@ import {
   ChartActivity,
   CreditCard,
   Key,
-  Lightning,
   type Icon as LucideIcon,
   Connection as Plug,
   Servers,
   SettingsGear,
   Shield,
-  Users,
   Webhook,
 } from "@nebutra/icons";
 
@@ -38,18 +36,8 @@ export interface DashboardNavCapabilities {
   readonly startupAgentOS?: boolean;
 }
 
-const STARTUP_OS_NAV_ITEM: DashboardNavItem = {
-  href: "/startup-os",
-  label: "Startup OS",
-  icon: Lightning,
-  group: "Build",
-  badge: { label: "Alpha", tone: "beta" },
-};
-
 export const DASHBOARD_NAV_ITEMS: readonly DashboardNavItem[] = [
-  STARTUP_OS_NAV_ITEM,
   { href: "/integrations", label: "Connectors", icon: Plug, group: "Build" },
-  { href: "/cofounder", label: "Match your cofounder", icon: Users, group: "Build" },
   { href: "/settings/api-keys", label: "Api Keys", icon: Key, group: "Developer tools" },
   { href: "/settings/webhooks", label: "Webhooks", icon: Webhook, group: "Developer tools" },
   {
@@ -70,10 +58,8 @@ export const DASHBOARD_NAV_ITEMS: readonly DashboardNavItem[] = [
   },
 ];
 
-export function getDashboardNavItems(capabilities?: DashboardNavCapabilities) {
-  return capabilities?.startupAgentOS === false
-    ? DASHBOARD_NAV_ITEMS.filter((item) => item.href !== STARTUP_OS_NAV_ITEM.href)
-    : DASHBOARD_NAV_ITEMS;
+export function getDashboardNavItems(_capabilities?: DashboardNavCapabilities) {
+  return DASHBOARD_NAV_ITEMS;
 }
 
 export function getDashboardNavGroups(capabilities?: DashboardNavCapabilities) {

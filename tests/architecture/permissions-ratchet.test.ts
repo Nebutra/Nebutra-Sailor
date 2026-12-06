@@ -114,7 +114,6 @@ interface KnownUnguarded {
  * gains a guard (or is removed); never add one.
  */
 const KNOWN_UNGUARDED: readonly KnownUnguarded[] = [
-  { file: "agent-runtime/index.ts", method: "POST", path: "/turns", identity: "requireAuth" },
   { file: "agents/index.ts", method: "POST", path: "/chat", identity: "requireAuth" },
   {
     file: "agents/index.ts",
@@ -141,15 +140,12 @@ const KNOWN_UNGUARDED: readonly KnownUnguarded[] = [
     identity: "requireAuth+requireOrganization",
   },
   { file: "ai/gateway.ts", method: "POST", path: "/chat/completions", identity: "api-key" },
-  { file: "ai/index.ts", method: "POST", path: "/chat", identity: "requireAuth" },
-  { file: "ai/index.ts", method: "POST", path: "/embeddings", identity: "requireAuth" },
   {
     file: "billing/usage.ts",
     method: "POST",
     path: "/usage",
     identity: "requireAuth+requireOrganization",
   },
-  { file: "events/ingest.ts", method: "POST", path: "/ingest", identity: "requireAuth" },
   {
     file: "integrations/index.ts",
     method: "POST",
@@ -202,84 +198,6 @@ const KNOWN_UNGUARDED: readonly KnownUnguarded[] = [
   },
   { file: "search/index.ts", method: "POST", path: "/", identity: "requireAuth" },
   { file: "search/index.ts", method: "POST", path: "/sync", identity: "requireAuth" },
-  {
-    file: "startup-os/index.ts",
-    method: "POST",
-    path: "/projects",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "startup-os/index.ts",
-    method: "PATCH",
-    path: "/projects/:projectId/files",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "startup-os/index.ts",
-    method: "PATCH",
-    path: "/projects/:projectId/canvas",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "startup-os/index.ts",
-    method: "PATCH",
-    path: "/projects/:projectId/context",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "startup-os/index.ts",
-    method: "POST",
-    path: "/projects/:projectId/context",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "startup-os/index.ts",
-    method: "POST",
-    path: "/projects/:projectId/review",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "startup-os/index.ts",
-    method: "POST",
-    path: "/projects/:projectId/revert",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "startup-os/index.ts",
-    method: "POST",
-    path: "/projects/:projectId/runs/:runId/execute",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "startup-os/index.ts",
-    method: "POST",
-    path: "/projects/:projectId/chat",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "tasks/index.ts",
-    method: "POST",
-    path: "/",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "tasks/index.ts",
-    method: "POST",
-    path: "/:taskId/cancel",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "uploads/index.ts",
-    method: "POST",
-    path: "/presign",
-    identity: "requireAuth+requireOrganization",
-  },
-  {
-    file: "uploads/index.ts",
-    method: "POST",
-    path: "/complete",
-    identity: "requireAuth+requireOrganization",
-  },
 ];
 
 // ── Guard vocabulary ───────────────────────────────────────────────────────
@@ -1111,7 +1029,7 @@ describe("permissions ratchet (gateway mutation routes)", () => {
     };
 
     it("sees requirePermission applied through an inline arrow in .use('*')", () => {
-      expect(anchor("workflows/index.ts", "POST", "/")).toMatchObject({
+      expect(anchor("ai/provider-keys/index.ts", "POST", "/")).toMatchObject({
         status: "guarded",
         authz: ["requirePermission"],
       });
@@ -1168,7 +1086,7 @@ describe("permissions ratchet (gateway mutation routes)", () => {
     });
 
     it("reports identity-only chains as unguarded", () => {
-      expect(anchor("tasks/index.ts", "POST", "/")).toMatchObject({
+      expect(anchor("integrations/index.ts", "POST", "/")).toMatchObject({
         status: "unguarded",
         identity: "requireAuth+requireOrganization",
       });

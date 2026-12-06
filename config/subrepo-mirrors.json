@@ -207,42 +207,6 @@
       "topics": ["nebutra", "queue", "qstash", "typescript"]
     },
     {
-      "packageName": "@nebutra/capability-kit",
-      "repoName": "capability-kit",
-      "sourceDir": "packages/platform/capability-kit",
-      "cohort": "third-wave",
-      "category": "platform",
-      "description": "Neutral capability primitives shared by every Nebutra capability package.",
-      "topics": ["nebutra", "capability-kit", "platform", "typescript"]
-    },
-    {
-      "packageName": "@nebutra/tenant-store",
-      "repoName": "tenant-store",
-      "sourceDir": "packages/platform/tenant-store",
-      "cohort": "third-wave",
-      "category": "platform",
-      "description": "Lowest-layer multi-tenant storage primitives for per-tenant resource isolation.",
-      "topics": ["nebutra", "tenant-store", "multi-tenancy", "platform", "typescript"]
-    },
-    {
-      "packageName": "@nebutra/trace-store",
-      "repoName": "trace-store",
-      "sourceDir": "packages/platform/trace-store",
-      "cohort": "third-wave",
-      "category": "platform",
-      "description": "Async trace emit layer for agent, tool, and LLM spans.",
-      "topics": ["nebutra", "trace-store", "observability", "agents", "typescript"]
-    },
-    {
-      "packageName": "@nebutra/graph-model",
-      "repoName": "graph-model",
-      "sourceDir": "packages/platform/graph-model",
-      "cohort": "third-wave",
-      "category": "platform",
-      "description": "Neutral structural DAG contract with generic GraphNode and GraphEdge types.",
-      "topics": ["nebutra", "graph-model", "dag", "platform", "typescript"]
-    },
-    {
       "packageName": "@nebutra/contracts",
       "repoName": "contracts",
       "sourceDir": "packages/commerce/contracts",
@@ -250,33 +214,6 @@
       "category": "commerce",
       "description": "Canonical API, event, and domain contracts for Nebutra superstarter packages.",
       "topics": ["nebutra", "contracts", "events", "api", "typescript"]
-    },
-    {
-      "packageName": "@nebutra/ai-primitives",
-      "repoName": "ai-primitives",
-      "sourceDir": "packages/ai/ai-primitives",
-      "cohort": "third-wave",
-      "category": "ai-runtime",
-      "description": "Zero-dependency AI primitives for deterministic hashing and numeric helpers.",
-      "topics": ["nebutra", "ai-primitives", "ai", "typescript"]
-    },
-    {
-      "packageName": "@nebutra/execution-policy",
-      "repoName": "execution-policy",
-      "sourceDir": "packages/ai/execution-policy",
-      "cohort": "third-wave",
-      "category": "ai-runtime",
-      "description": "Policy contracts for governed AI tool and code execution.",
-      "topics": ["nebutra", "execution-policy", "security", "agents", "typescript"]
-    },
-    {
-      "packageName": "@nebutra/agent-runtime",
-      "repoName": "agent-runtime",
-      "sourceDir": "packages/ai/agent-runtime",
-      "cohort": "third-wave",
-      "category": "ai-runtime",
-      "description": "Multi-tenant agent-runtime grammar with thread, turn, and approval model.",
-      "topics": ["nebutra", "agent-runtime", "agents", "multi-tenant", "typescript"]
     },
     {
       "packageName": "@nebutra/audit",
@@ -306,15 +243,6 @@
       "topics": ["nebutra", "router-supply", "ai-router", "platform", "typescript"]
     },
     {
-      "packageName": "@nebutra/forge-dns-leak",
-      "repoName": "forge-dns-leak",
-      "sourceDir": "packages/ai/forge-dns-leak",
-      "cohort": "fourth-wave",
-      "category": "ai-runtime",
-      "description": "Authoritative DNS leak zone and session API for Nebutra Forge.",
-      "topics": ["nebutra", "dns", "forge", "security", "typescript"]
-    },
-    {
       "packageName": "@nebutra/license",
       "repoName": "license",
       "sourceDir": "packages/commerce/license",
@@ -322,15 +250,6 @@
       "category": "commerce",
       "description": "License key issuance, validation, and lifecycle events with host-injected DB.",
       "topics": ["nebutra", "license", "commerce", "typescript"]
-    },
-    {
-      "packageName": "@nebutra/workflow-runtime",
-      "repoName": "workflow-runtime",
-      "sourceDir": "packages/ai/workflow-runtime",
-      "cohort": "fifth-wave",
-      "category": "ai-runtime",
-      "description": "Workflow runtime contracts for durable multi-step agent execution.",
-      "topics": ["nebutra", "workflow-runtime", "workflows", "ai", "typescript"]
     },
     {
       "packageName": "@nebutra/billing",
@@ -342,33 +261,6 @@
       "topics": ["nebutra", "billing", "stripe", "subscriptions", "typescript"]
     },
     {
-      "packageName": "@nebutra/atelier-canvas",
-      "repoName": "atelier-canvas",
-      "sourceDir": "packages/ai/atelier-canvas",
-      "cohort": "sixth-wave",
-      "category": "ai-runtime",
-      "description": "Server-authoritative creative canvas engine with non-overlap layout.",
-      "topics": ["nebutra", "atelier-canvas", "canvas", "ai", "typescript"]
-    },
-    {
-      "packageName": "@nebutra/cinema",
-      "repoName": "cinema",
-      "sourceDir": "packages/ai/cinema",
-      "cohort": "sixth-wave",
-      "category": "ai-runtime",
-      "description": "Agentic film-production IP with camera-continuity tree contracts.",
-      "topics": ["nebutra", "cinema", "film", "ai", "typescript"]
-    },
-    {
-      "packageName": "@nebutra/reel",
-      "repoName": "reel",
-      "sourceDir": "packages/ai/reel",
-      "cohort": "sixth-wave",
-      "category": "ai-runtime",
-      "description": "Short-form reel composition and generation contracts.",
-      "topics": ["nebutra", "reel", "video", "ai", "typescript"]
-    },
-    {
       "packageName": "@nebutra/ai-providers",
       "repoName": "ai-providers",
       "sourceDir": "packages/ai/ai-providers",
@@ -376,15 +268,6 @@
       "category": "ai-runtime",
       "description": "Provider registry metadata and frontier model SSOT for Nebutra products.",
       "topics": ["nebutra", "ai-providers", "models", "metadata", "typescript"]
-    },
-    {
-      "packageName": "@nebutra/forge-runtime",
-      "repoName": "forge-runtime",
-      "sourceDir": "packages/ai/forge-runtime",
-      "cohort": "seventh-wave",
-      "category": "ai-runtime",
-      "description": "Forge capability registry, invoke pipeline, and pure tool station runtime.",
-      "topics": ["nebutra", "forge-runtime", "tools", "agents", "typescript"]
     },
     {
       "packageName": "@nebutra/design-tokens",

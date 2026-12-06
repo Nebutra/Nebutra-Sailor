@@ -1,9 +1,3 @@
-import {
-  appendCapabilityDebug,
-  capabilityDebugPath,
-  readCapabilityDebug,
-} from "@nebutra/capability-kit/debug";
-
 export interface ToolDebugEntry {
   readonly at: string;
   readonly type: "tool_call" | "connect" | "inspect";
@@ -17,16 +11,27 @@ export interface ToolDebugEntry {
   readonly suggestion?: string;
 }
 
+const MAX_DEBUG_ENTRIES = 200;
+const debugRingBuffer: ToolDebugEntry[] = [];
+
 export function toolDebugPath(): string {
-  return capabilityDebugPath("tool-protocol");
+  return "memory://tool-protocol";
 }
 
 export async function appendToolDebug(
   entry: Omit<ToolDebugEntry, "at"> & { at?: string },
 ): Promise<void> {
-  await appendCapabilityDebug("tool-protocol", entry);
+  const full: ToolDebugEntry = {
+    ...entry,
+    at: entry.at ?? new Date().toISOString(),
+  };
+  debugRingBuffer.push(full);
+  if (debugRingBuffer.length > MAX_DEBUG_ENTRIES) {
+    debugRingBuffer.splice(0, debugRingBuffer.length - MAX_DEBUG_ENTRIES);
+  }
 }
 
 export async function readToolDebug(limit = 10): Promise<ToolDebugEntry[]> {
-  return readCapabilityDebug("tool-protocol", { limit }) as Promise<ToolDebugEntry[]>;
+  if (limit <= 0) return [];
+  return debugRingBuffer.slice(-limit);
 }

@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "TURBOREPO STRUKTUR",
-    "title": "10 apps. 110 pakker. 4 backend-linjer.",
+    "title": "8 apps. 55 pakker. 1 backend-linjer.",
     "description": "Delt kode, parallelle builds, ingen duplikering. Komplet end-to-end typing fra database til frontend.",
     "metricApps": "apps",
     "metricBackends": "backend-lanes",
@@ -1933,18 +1933,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

@@ -172,7 +172,7 @@ describe("per-app robots posture", () => {
    * was deleted rather than the route.
    */
   // tsekaluk-dev extracted 2026-07-27 → github.com/TsekaLuk/tsekaluk-dev
-  const INDEXABLE = ["landing", "forge", "router"];
+  const INDEXABLE = ["landing", "router"];
 
   /**
    * Indexable content that is NOT its own origin: a Next.js zone mounted on a
@@ -197,7 +197,7 @@ describe("per-app robots posture", () => {
   const MIXED = ["kcq"];
 
   /** Everything else: internal tooling or authenticated product surfaces. */
-  const DISALLOWED = ["admin", "auth", "design", "idp", "mail-preview", "studio", "web"];
+  const DISALLOWED = ["auth", "design", "idp", "mail-preview", "studio", "web"];
 
   /** Apps with no static asset root to serve /robots.txt from. */
   const NO_ROBOTS_SURFACE: string[] = [];

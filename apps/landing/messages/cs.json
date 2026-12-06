@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "STRUKTURA TURBOREPO",
-    "title": "10 aplikací. 110 balíčků. 4 backendové dráhy.",
+    "title": "8 aplikací. 55 balíčků. 1 backendové dráhy.",
     "description": "Sdílený kód, paralelní sestavování, žádná duplicita. Kompletní typování od databáze až po frontend.",
     "metricApps": "aplikace",
     "metricBackends": "backendové dráhy",
@@ -1781,18 +1781,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

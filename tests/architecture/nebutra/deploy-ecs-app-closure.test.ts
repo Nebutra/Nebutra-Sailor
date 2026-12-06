@@ -122,7 +122,7 @@ function accumulatorChains(variable: string): string[][] {
  * anything else, so it is the authoritative accept-list.
  */
 function allowListApps(): string[] {
-  const arm = yml.match(/^\s+([a-z0-9|-]*admin[a-z0-9|-]*)\)\s*;;\s*$/m);
+  const arm = yml.match(/^\s+([a-z0-9|-]*router[a-z0-9|-]*)\)\s*;;\s*$/m);
   expect(arm, "deploy-ecs.yml must keep a case arm allow-listing dispatchable apps").toBeTruthy();
   return (arm?.[1] ?? "").split("|").filter(Boolean);
 }
@@ -220,17 +220,14 @@ describe("deploy-ecs app enumeration closure", () => {
     expect(yml).toMatch(/if \[ -z "\$APPS" \]; then\n\s+echo "::error::/);
   });
 
-  it("admin is wired end to end", () => {
-    // Named explicitly because it is the case that was broken, and because a
-    // control plane silently absent from the fleet is exactly the thing it
-    // exists to make visible.
-    expect(matrixApps()).toContain("admin");
-    for (const chain of accumulatorChains("APPS")) expect(chain).toContain("admin");
-    for (const chain of accumulatorChains("prune_apps")) expect(chain).toContain("admin");
-    expect(allowListApps()).toContain("admin");
-    expect(resolvedOutputs()).toContain("admin");
-    expect(downloadedApps()).toContain("admin");
-    expect(yml).toContain("'apps/admin/**'");
+  it("router is wired end to end", () => {
+    expect(matrixApps()).toContain("router");
+    for (const chain of accumulatorChains("APPS")) expect(chain).toContain("router");
+    for (const chain of accumulatorChains("prune_apps")) expect(chain).toContain("router");
+    expect(allowListApps()).toContain("router");
+    expect(resolvedOutputs()).toContain("router");
+    expect(downloadedApps()).toContain("router");
+    expect(yml).toContain("'apps/router/**'");
   });
 });
 
@@ -252,7 +249,7 @@ describe("ecs-deploy-remote.sh app closure", () => {
 
   /** Apps the script will accept in APPS at all. */
   function acceptedApps(): string[] {
-    const arm = sh.match(/^\s*(\*[a-z0-9*|-]*admin[a-z0-9*|-]*)\)\s*:\s*;;/m);
+    const arm = sh.match(/^\s*(\*[a-z0-9*|-]*router[a-z0-9*|-]*)\)\s*:\s*;;/m);
     expect(arm, "ecs-deploy-remote.sh must keep the APPS validation case").toBeTruthy();
     return (arm?.[1] ?? "")
       .split("|")

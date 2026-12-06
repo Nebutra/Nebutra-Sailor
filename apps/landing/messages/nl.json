@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "TURBOREPO-STRUCTUUR",
-    "title": "10 apps. 110 pakketten. 4 backendlanes.",
+    "title": "8 apps. 55 pakketten. 1 backendlanes.",
     "description": "Gedeelde code, parallelle builds, geen duplicatie. Volledige end-to-end typing van database tot frontend.",
     "metricApps": "apps",
     "metricBackends": "backendlanes",
@@ -1933,18 +1933,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

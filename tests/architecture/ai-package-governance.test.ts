@@ -8,17 +8,7 @@ const AI_ROOT = join(ROOT, "packages", "ai");
 
 type PackageStatus = "stable" | "foundation" | "wip" | "deprecated";
 
-const ALLOWED_SURFACES = [
-  "agent-runtime",
-  "creative-surface",
-  "execution-capability",
-  "media-graph",
-  "model-runtime",
-  "product-orchestration",
-  "provider-metadata",
-  "support-contract",
-  "tool-protocol",
-] as const;
+const ALLOWED_SURFACES = ["model-runtime", "provider-metadata", "tool-protocol"] as const;
 
 interface PackageJson {
   name?: string;
@@ -89,13 +79,14 @@ describe("AI package architecture governance", () => {
     expect(contract).toContain("canonical model-execution runtime");
     expect(contract).toContain("@nebutra/ai-providers");
     expect(contract).toContain("metadata only");
-    expect(contract).toContain("@nebutra/execution-policy");
-    expect(contract).toContain("@nebutra/capability-kit");
-    expect(contract).toContain("requireCapabilityTenant");
-    expect(contract).toContain("@nebutra/tenant");
-    expect(contract).toContain("runtime-local tenant admission");
+    expect(contract).toContain("@nebutra/mcp");
     expect(contract).toContain("packages/ai/PACKAGE_MAP.md");
     expect(contract).toContain("Consolidation Rules");
+  });
+
+  it("keeps packages/ai scoped strictly to the minimal generic AI base", () => {
+    const names = [...byName.keys()].sort();
+    expect(names).toEqual(["@nebutra/agents", "@nebutra/ai-providers", "@nebutra/mcp"]);
   });
 
   it("requires every AI package to declare a unique featureId and governed surface", () => {
@@ -151,47 +142,6 @@ describe("AI package architecture governance", () => {
     expect(aiProviderRuntimeDeps["@ai-sdk/openai"]).toBeUndefined();
   });
 
-  it("retires legacy local provider and mock capability packages from packages/ai", () => {
-    const retired = [
-      "@nebutra/llm-gateway",
-      "@nebutra/provider-registry",
-      "@nebutra/3d-pipeline",
-      "@nebutra/audio-pipeline",
-      "@nebutra/image-pipeline",
-      "@nebutra/video-pipeline",
-      "@nebutra/voice-realtime",
-      "@nebutra/browser-control",
-      "@nebutra/code-execution",
-      "@nebutra/document-pipeline",
-      "@nebutra/brand-genesis",
-      "@nebutra/landing-builder",
-      "@nebutra/outreach-engine",
-      "@nebutra/support-deflector",
-      "@nebutra/time-machine",
-      "@nebutra/idea-plaza",
-      "@nebutra/founder-cemetery",
-      "@nebutra/cofounder-match",
-      "@nebutra/play-marketplace",
-    ];
-
-    for (const pkgName of retired) {
-      expect(byName.has(pkgName), pkgName).toBe(false);
-    }
-
-    const violations: string[] = [];
-    for (const { manifest } of packages) {
-      if (!manifest.name) continue;
-      const deps = { ...manifest.dependencies, ...manifest.devDependencies };
-      for (const retiredPkg of retired) {
-        if (deps[retiredPkg]) {
-          violations.push(`${manifest.name} -> ${retiredPkg}`);
-        }
-      }
-    }
-
-    expect(violations).toEqual([]);
-  });
-
   it("keeps debug JSONL file IO out of AI package source", () => {
     const violations: string[] = [];
 
@@ -209,36 +159,5 @@ describe("AI package architecture governance", () => {
     }
 
     expect(violations).toEqual([]);
-  });
-
-  it("keeps command approval policy ownership in @nebutra/execution-policy", () => {
-    const policy = byName.get("@nebutra/execution-policy");
-    const runtime = byName.get("@nebutra/agent-runtime");
-    expect(policy, "@nebutra/execution-policy").toBeDefined();
-    expect(runtime, "@nebutra/agent-runtime").toBeDefined();
-    if (!policy || !runtime) return;
-
-    expect(policy.manifest.nebutra?.surface).toBe("support-contract");
-    expect(runtime.manifest.dependencies?.["@nebutra/execution-policy"]).toBe("workspace:*");
-
-    const policySource = readFileSync(join(policy.dir, "src", "index.ts"), "utf8");
-    expect(policySource).toContain("DEFAULT_SHELL_APPROVAL_RULES");
-    expect(policySource).toContain("shellApprovalRequired");
-
-    const runtimeCompatSource = readFileSync(
-      join(runtime.dir, "src", "permission-ruleset.ts"),
-      "utf8",
-    );
-    expect(runtimeCompatSource.trim()).toBe('export * from "@nebutra/execution-policy";');
-  });
-
-  it("names the agent-runtime tool dispatcher RuntimeToolRegistry", () => {
-    const agentRuntime = byName.get("@nebutra/agent-runtime");
-    expect(agentRuntime, "@nebutra/agent-runtime").toBeDefined();
-    if (!agentRuntime) return;
-
-    const runtimeToolsSource = readFileSync(join(agentRuntime.dir, "src", "tools.ts"), "utf8");
-    expect(runtimeToolsSource).toMatch(/export\s+class\s+RuntimeToolRegistry\b/);
-    expect(runtimeToolsSource).toContain("RuntimeToolRegistry as ToolRegistry");
   });
 });

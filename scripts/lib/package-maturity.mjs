@@ -3,16 +3,9 @@ import { getReleaseSurfaceDiagnostics } from "./release-surface.mjs";
 export const PACKAGE_GRAPHS = ["core", "runtime", "labs"];
 export const PACKAGE_STATUSES = ["stable", "foundation", "wip", "deprecated"];
 
-const RUNTIME_NAMES = new Set([
-  "@nebutra/agent-runtime",
-  "@nebutra/agents",
-  "@nebutra/ai-providers",
-  "@nebutra/execution-policy",
-  "@nebutra/mcp",
-]);
+const RUNTIME_NAMES = new Set(["@nebutra/agents", "@nebutra/ai-providers", "@nebutra/mcp"]);
 
 const CORE_APP_DIRS = new Set([
-  "apps/admin",
   "apps/auth",
   "apps/idp",
   "apps/landing",
@@ -23,19 +16,9 @@ const CORE_APP_DIRS = new Set([
   "backends/gateway",
 ]);
 
-const LABS_APP_DIRS = new Set(["apps/design", "apps/forge", "apps/router"]);
+const LABS_APP_DIRS = new Set(["apps/design", "apps/router"]);
 
-const LABS_PACKAGE_NAMES = new Set([
-  "@nebutra/atelier-canvas",
-  "@nebutra/cinema",
-  "@nebutra/forge-dns-leak",
-  "@nebutra/forge-runtime",
-  "@nebutra/prepaid-wallet",
-  "@nebutra/reel",
-  "@nebutra/router-supply",
-  "@nebutra/startup-os",
-  "@nebutra/workflow-runtime",
-]);
+const LABS_PACKAGE_NAMES = new Set(["@nebutra/prepaid-wallet", "@nebutra/router-supply"]);
 
 export function inferGraph(entry) {
   const name = entry.manifest.name;

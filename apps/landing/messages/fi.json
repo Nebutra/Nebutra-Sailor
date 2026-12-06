@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "TURBOREPO-RAKENNE",
-    "title": "10 sovellusta. 110 pakettia. 4 backend-raitaa.",
+    "title": "8 sovellusta. 55 pakettia. 1 backend-raitaa.",
     "description": "Jaettu koodi, rinnakkaiset buildit, nolla päällekkäisyyksiä. Täydellinen päästä-päähän-tyypitys tietokannasta frontendiin.",
     "metricApps": "sovellusta",
     "metricBackends": "backend-laneja",
@@ -1933,18 +1933,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

@@ -1937,18 +1937,6 @@
         }
       }
     },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
-          }
-        }
-      }
-    },
     "showcases": {
       "gateway-core": {
         "okLabel": "OK"

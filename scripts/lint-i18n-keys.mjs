@@ -24,7 +24,6 @@ import { stripComments } from "./lib/strip-comments.mjs";
 /** Which catalog each app's code reads. */
 export const SURFACES = [
   { root: "apps/landing/src", catalog: "apps/landing/messages/en.json" },
-  { root: "apps/forge/src", catalog: "apps/forge/messages/en.json" },
   { root: "apps/router/src", catalog: "apps/router/messages/en.json" },
   { root: "apps/web/src", catalog: "packages/platform/i18n/locales/en.json" },
   { root: "apps/auth/src", catalog: "packages/platform/i18n/locales/en.json" },

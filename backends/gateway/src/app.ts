@@ -67,7 +67,6 @@ import { agentRoutes } from "./routes/agents/index.js";
 import { apiKeysRoutes } from "./routes/ai/api-keys.js";
 import { createByokResolveUpstreams } from "./routes/ai/byok-upstreams.js";
 import { createAiGatewayRoutes } from "./routes/ai/gateway.js";
-import { aiRoutes } from "./routes/ai/index.js";
 import { providerKeyRoutes } from "./routes/ai/provider-keys/index.js";
 import { usageRoutes } from "./routes/ai/usage.js";
 import { authRoutes } from "./routes/auth/index.js";
@@ -76,7 +75,6 @@ import { billingRoutes } from "./routes/billing/index.js";
 import { orderRoutes } from "./routes/billing/orders.js";
 import { usageLedgerRoutes } from "./routes/billing/usage.js";
 import { docsRoutes } from "./routes/docs/index.js";
-import { eventRoutes } from "./routes/events/index.js";
 import { integrationRoutes } from "./routes/integrations/index.js";
 import { supplyEventsRoutes } from "./routes/internal/supply-events.js";
 import { consentRoutes } from "./routes/legal/consent.js";
@@ -88,15 +86,12 @@ import { queueDeliveryRoutes } from "./routes/queue/delivery.js";
 import { searchRoutes } from "./routes/search/index.js";
 import { studioPresetRoutes } from "./routes/studio/presets.js";
 import { statusRoutes } from "./routes/system/status.js";
-import { taskRoutes } from "./routes/tasks/index.js";
-import { uploadRoutes } from "./routes/uploads/index.js";
 import {
   chinaPayWebhookRoutes,
   creemWebhookRoutes,
   getAuthWebhookRoutes,
   stripeWebhookRoutes,
 } from "./routes/webhooks/index.js";
-import { workflowRoutes } from "./routes/workflows/index.js";
 
 initOtel({ serviceName: "api-gateway" });
 initSentry();
@@ -300,14 +295,9 @@ export async function createGatewayApp(options: CreateGatewayAppOptions = {}): P
   app.route("/api/v1/legal", consentRoutes);
   app.route("/api/v1/studio", studioPresetRoutes);
   app.route("/api/v1/platform/staff", platformStaffRoutes);
-  app.route("/api/v1/events", eventRoutes);
   app.route("/api/v1/agents", agentRoutes);
-  app.route("/api/v1/workflows", workflowRoutes);
-  app.route("/api/v1/ai", aiRoutes);
-  app.route("/api/v1/tasks", taskRoutes);
-  app.route("/api/v1/uploads", uploadRoutes);
 
-  // Product-line routes (agent runtime, Startup OS, KCQ) live behind one
+  // Product-line routes (KCQ + platform supply) live behind one
   // seam: the template ships routes/product-routes.for-template.ts in its place,
   // so stripping a product's route directory never leaves a dangling import.
   mountProductRoutes(app);

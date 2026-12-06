@@ -38,7 +38,6 @@ import { stripComments } from "./lib/strip-comments.mjs";
 const SCAN_ROOTS = [
   "apps/landing/src",
   "apps/web/src",
-  "apps/forge/src",
   "apps/router/src",
   "apps/auth/src",
   "packages/design/ui/src",
@@ -83,9 +82,7 @@ const files = sh(
   .filter(Boolean)
   .filter((f) => !/\.(test|spec|stories)\.tsx?$/.test(f) && !/\/__tests__\//.test(f))
   // A picker's own definition is not a use of it.
-  .filter(
-    (f) => !f.endsWith("src/nebutra/i18n.ts") && !f.endsWith("apps/forge/src/lib/bilingual.ts"),
-  );
+  .filter((f) => !f.endsWith("src/nebutra/i18n.ts"));
 
 const actual = new Map();
 for (const file of files) {

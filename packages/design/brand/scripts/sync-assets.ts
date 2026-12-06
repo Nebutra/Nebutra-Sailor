@@ -7,7 +7,14 @@
  */
 
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -16,7 +23,7 @@ const brandRoot = resolve(__dirname, "..");
 const monorepoRoot = resolve(brandRoot, "../../..");
 
 // Apps to sync brand assets to
-const apps = ["apps/landing", "apps/web", "apps/auth", "apps/studio", "apps/forge", "apps/router"];
+const apps = ["apps/landing", "apps/web", "apps/auth", "apps/studio", "apps/router"];
 
 // Assets to sync
 const assetMappings = [
@@ -63,6 +70,22 @@ function verifyDirectorySync(srcDir: string, destDir: string): { ok: number; mis
   return { ok, mismatch };
 }
 
+function copyFileAtomic(srcFile: string, destFile: string): void {
+  if (existsSync(destFile) && md5File(srcFile) === md5File(destFile)) {
+    return;
+  }
+  const tmpFile = `${destFile}.${process.pid}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+  copyFileSync(srcFile, tmpFile);
+  renameSync(tmpFile, destFile);
+}
+
+function copyDirAtomic(srcDir: string, destDir: string): void {
+  mkdirSync(destDir, { recursive: true });
+  for (const file of readdirSync(srcDir).filter((f) => !f.startsWith("."))) {
+    copyFileAtomic(join(srcDir, file), join(destDir, file));
+  }
+}
+
 /* eslint-disable no-console -- CLI script with intentional stdout logging */
 function syncAssets() {
   let totalErrors = 0;
@@ -90,9 +113,9 @@ function syncAssets() {
 
       try {
         if (mapping.isDir) {
-          cpSync(srcPath, destPath, { recursive: true });
+          copyDirAtomic(srcPath, destPath);
         } else {
-          cpSync(srcPath, destPath);
+          copyFileAtomic(srcPath, destPath);
         }
 
         // MD5 verification for directory syncs

@@ -48,10 +48,8 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.0",
     "@nebutra/brand": "workspace:*",
-    "@nebutra/capability-kit": "workspace:*",
     "@nebutra/errors": "workspace:*",
     "@nebutra/tokens": "workspace:*",
-    "@nebutra/trace-store": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {

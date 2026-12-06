@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "מבנה TURBOREPO",
-    "title": "10 אפליקציות. 110 חבילות. 4 מסלולי backend.",
+    "title": "8 אפליקציות. 55 חבילות. 1 מסלולי backend.",
     "description": "קוד משותף, בנייה מקבילית, אפס כפילויות. טיפוס מלא מקצה לקצה מהמסד נתונים ועד ה־frontend.",
     "metricApps": "אפליקציות",
     "metricBackends": "מסלולי backend",
@@ -1934,18 +1934,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

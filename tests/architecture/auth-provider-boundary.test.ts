@@ -123,10 +123,7 @@ describe("auth provider boundary", () => {
      * The list may only shrink: an entry that no longer violates fails the test,
      * so a fixed file cannot keep its exemption.
      */
-    const PENDING_DECISION = [
-      "/apps/admin/src/app/api/auth/[...all]/route.ts",
-      "/apps/admin/src/lib/auth.ts",
-    ];
+    const PENDING_DECISION: string[] = [];
 
     async function* walk(dir: string): AsyncGenerator<string> {
       const entries = await readdir(dir, { withFileTypes: true });

@@ -248,7 +248,6 @@ describe("one registry, one loader", () => {
       "apps/landing/src/app/[lang]/layout.tsx",
       "apps/web/src/app/layout.tsx",
       "apps/auth/src/app/layout.tsx",
-      "apps/forge/src/app/layout.tsx",
       "apps/router/src/app/layout.tsx",
     ]) {
       const source = readFileSync(join(ROOT, layout), "utf8");
@@ -259,7 +258,6 @@ describe("one registry, one loader", () => {
   it("every next-intl request config goes through @nebutra/i18n", () => {
     const configs = [
       "apps/landing/src/i18n/request.ts",
-      "apps/forge/src/i18n/request.ts",
       "apps/router/src/i18n/request.ts",
       "packages/platform/i18n/src/request.ts",
     ];

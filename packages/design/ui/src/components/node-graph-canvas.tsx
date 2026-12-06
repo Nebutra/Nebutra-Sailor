@@ -18,7 +18,6 @@
  * two connection `Handle`s) — see docs/capabilities/canvas/ANTI_PATTERNS.md.
  */
 
-import type { Graph, GraphEdge, GraphNode } from "@nebutra/graph-model";
 import { CrossSmall } from "@nebutra/icons";
 import {
   Background,
@@ -46,6 +45,9 @@ import {
   type EdgeIdentity,
   type FlowNode,
   GRAPH_NODE_FLOW_TYPE,
+  type Graph,
+  type GraphEdge,
+  type GraphNode,
   graphToFlow,
   type MakeEdge,
   removeFlowEdge,

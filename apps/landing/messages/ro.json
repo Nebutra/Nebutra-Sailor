@@ -176,7 +176,7 @@
   },
   "monorepoTree": {
     "badge": "STRUCTURĂ TURBOREPO",
-    "title": "10 aplicații. 110 pachete. 4 căi backend.",
+    "title": "8 aplicații. 55 pachete. 1 căi backend.",
     "description": "Cod partajat, build-uri paralele, zero duplicare. Tipizare completă end-to-end de la bază de date la frontend.",
     "metricApps": "aplicații",
     "metricBackends": "piste backend",
@@ -1781,18 +1781,6 @@
         "evidence": {
           "1": {
             "detail": "git-only, design-md, IO, detection"
-          }
-        }
-      }
-    },
-    "glyphs": {
-      "document-pipeline": {
-        "steps": {
-          "2": {
-            "meta": "248"
-          },
-          "3": {
-            "meta": ""
           }
         }
       }

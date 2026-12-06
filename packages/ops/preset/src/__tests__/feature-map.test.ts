@@ -109,7 +109,6 @@ describe("getActivePackages", () => {
     expect(packages).toContain("@nebutra/web");
     expect(packages).toContain("@nebutra/landing");
     expect(packages).toContain("@nebutra/gateway");
-    expect(packages).toContain("@nebutra/admin");
     expect(packages).not.toContain("@nebutra/blog");
   });
 });

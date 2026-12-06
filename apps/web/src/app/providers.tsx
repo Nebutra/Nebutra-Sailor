@@ -4,16 +4,11 @@ import { isServer, QueryClient, QueryClientProvider } from "@tanstack/react-quer
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { usePathname } from "next/navigation";
 
-const DEVTOOLS_BLOCKLIST_PATHS = ["/startup-os"] as const;
-
 export function shouldRenderReactQueryDevtools(
-  pathname: string | null,
+  _pathname: string | null,
   env = process.env.NODE_ENV,
 ) {
-  return (
-    env === "development" &&
-    !DEVTOOLS_BLOCKLIST_PATHS.some((blockedPath) => pathname?.includes(blockedPath))
-  );
+  return env === "development";
 }
 
 function makeQueryClient() {

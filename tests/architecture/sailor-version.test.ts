@@ -99,7 +99,7 @@ describe("sailor version — the repo's fixed group", () => {
       })
       .sort();
     expect([...names].sort()).toEqual(expected);
-    expect(names.size).toBeGreaterThan(30);
+    expect(names.size).toBeGreaterThan(20);
   });
 
   it("reports the highest version in the group as the sailor version — what changesets converges on", () => {

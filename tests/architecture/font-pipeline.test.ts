@@ -20,10 +20,8 @@ const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
 
 /** The root layout of every app that renders Nebutra UI. */
 const ROOT_LAYOUTS: Record<string, string> = {
-  admin: "apps/admin/src/app/layout.tsx",
   auth: "apps/auth/src/app/layout.tsx",
   design: "apps/design/src/app/layout.tsx",
-  forge: "apps/forge/src/app/layout.tsx",
   idp: "apps/idp/src/app/layout.tsx",
   landing: "apps/landing/src/app/[lang]/layout.tsx",
   "mail-preview": "apps/mail-preview/src/app/layout.tsx",

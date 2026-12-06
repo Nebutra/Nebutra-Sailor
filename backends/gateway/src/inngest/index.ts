@@ -1,8 +1,6 @@
 import type { InngestFunction } from "inngest";
 import { serve } from "inngest/hono";
 import { inngest } from "./client.js";
-import { automationRunner } from "./functions/automationRunner.js";
-import { automationScheduler } from "./functions/automationScheduler.js";
 import { processBillingEvent } from "./functions/billingSync.js";
 import { processGdprDeletion } from "./functions/gdprDeletion.js";
 import { paymentOrderReconcile } from "./functions/paymentOrderReconcile.js";
@@ -17,14 +15,10 @@ import { supplySourceChanged } from "./functions/supplySourceChanged.js";
 import { supplySuspendedRetry } from "./functions/supplySuspendedRetry.js";
 import { supplyIdleVerification } from "./functions/supplyVerification.js";
 import { walletUpkeep } from "./functions/walletUpkeep.js";
-import { workflowRunner } from "./functions/workflowRunner.js";
 
 export const inngestFunctions: InngestFunction.Any[] = [
   processBillingEvent,
   processGdprDeletion,
-  automationScheduler,
-  automationRunner,
-  workflowRunner,
   routerReservationSweep,
   requestLogRetention,
   paymentOrderReconcile,

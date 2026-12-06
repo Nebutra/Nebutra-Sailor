@@ -1,7 +1,9 @@
-import type { Graph, GraphEdge, GraphNode } from "@nebutra/graph-model";
 import { describe, expect, it } from "vitest";
 import {
   applyNodePositions,
+  type Graph,
+  type GraphEdge,
+  type GraphNode,
   graphToFlow,
   removeFlowEdge,
   removeNode,
