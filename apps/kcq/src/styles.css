@@ -1,6 +1,8 @@
 /* KCQ owns the product palette; Nebutra supplies accessible interaction primitives. */
 @import "@nebutra/ui/styles/preset.css";
 @import "./pro/native-panels.css";
+@source "../../../packages/design/ui/src/**/*.{ts,tsx}";
+@source "../../../packages/design/icons/src/**/*.{ts,tsx}";
 
 /* The canonical chart publishes its resolved theme on body, including custom
    colour presets. Map shared component semantics onto those existing tokens. */
@@ -299,8 +301,8 @@ fieldset.chart-empty-actions {
   border: 0;
 }
 .kcq-help {
-  width: min(568px, calc(100vw - 32px));
-  max-width: min(568px, calc(100vw - 32px));
+  width: min(520px, calc(100vw - 32px));
+  max-width: min(520px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   box-sizing: border-box;
