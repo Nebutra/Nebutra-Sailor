@@ -70,7 +70,7 @@ const {
   chartTheme,
   error,
   onWorkbenchError,
-  hasData,
+  showEmptySurface,
   dataLoading,
   dataError,
   hasSelection,
@@ -177,7 +177,7 @@ onMounted(() => scheduleScreenshotFont());
         </template>
         <template #chart-overlay="{ active }">
           <EmptySurface
-            v-if="active && !hasData"
+            v-if="active && showEmptySurface"
             :data-loading="dataLoading"
             :shortcut-loading="shortcutLoading"
             :data-error="dataError"

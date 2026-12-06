@@ -50,7 +50,9 @@ function KcqMatrixField() {
 }
 
 export function WorkbenchEmpty(props: WorkbenchEmptyProps) {
-  const busy = props.dataLoading || props.shortcutLoading;
+  const transitioning =
+    props.hasSelection && !props.dataError && !props.shortcutError && !props.shortcutLoading;
+  const busy = props.dataLoading || props.shortcutLoading || transitioning;
   const error = busy ? "" : props.dataError || props.shortcutError;
   const hasActions =
     props.shortcutLoading || Boolean(!busy && props.dataError && props.hasSelection) || !busy;
@@ -59,7 +61,7 @@ export function WorkbenchEmpty(props: WorkbenchEmptyProps) {
       <div className="chart-empty-status" role="status" aria-live="polite">
         {busy && <KcqMatrixField />}
         <h1 className={busy ? "kcq-label-shimmer" : undefined}>
-          {props.dataLoading
+          {props.dataLoading || transitioning
             ? "正在加载行情"
             : props.shortcutLoading
               ? "正在查找商品"
