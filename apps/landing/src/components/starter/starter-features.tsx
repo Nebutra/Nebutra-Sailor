@@ -15,7 +15,7 @@ export async function StarterFeatures({ locale }: { locale: string }) {
       aria-labelledby="features-title"
       className="scroll-mt-20 px-4 py-14 md:px-6 md:py-20"
     >
-      <div className="mx-auto max-w-content">
+      <div className="mx-auto max-w-wide">
         <SectionHeading id="features-title" align="start" title={t("title")} lead={t("lead")} />
         <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-xl)] border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {features.items.map((item) => (

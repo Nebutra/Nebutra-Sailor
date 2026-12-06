@@ -45,7 +45,7 @@ export function StarterPricing({
       aria-labelledby="pricing-title"
       className="scroll-mt-20 px-4 py-12 md:px-6 md:py-16"
     >
-      <div className="mx-auto max-w-content">
+      <div className="mx-auto max-w-wide">
         <SectionHeading id="pricing-title" level={level} title={t("title")} lead={t("lead")} />
 
         <div className="mt-8 flex justify-center">
@@ -112,7 +112,7 @@ function PlanCard({
         // A hairline, never a hairline and a shadow; the plan to pick is the
         // one with the heavier rule.
         "flex h-full flex-col rounded-[var(--radius-xl)] bg-card p-6 md:p-8",
-        highlighted ? "ring-2 ring-foreground" : "ring-1 ring-border",
+        highlighted ? "ring-1 ring-foreground/25 shadow-ambient-sm" : "ring-1 ring-border",
       )}
     >
       <div className="flex items-center justify-between gap-3">

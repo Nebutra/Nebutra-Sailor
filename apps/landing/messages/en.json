@@ -4762,7 +4762,11 @@
         "reviewInInbox": "Queue approval",
         "composerPlaceholder": "Ask an agent to review clauses, compare usage, or draft a memo…",
         "send": "Run",
-        "generatedReply": "Executed against active workspace context for \"{prompt}\". Verified 2 source excerpts and updated the deliverable."
+        "generatedReply": "Executed against active workspace context for \"{prompt}\". Verified 2 source excerpts and updated the deliverable.",
+        "openFullApp": "Open full workspace",
+        "verifiedLabel": "Verified",
+        "viewSourcesLink": "Inspect {count} source excerpts",
+        "followUpLabel": "Suggested follow-ups"
       },
       "runs": {
         "renewal": {
@@ -4776,7 +4780,18 @@
           "artifactBody": "ACCOUNT: Northstar Labs (Enterprise)\nCONTRACT VALUE: $148,000 / yr\n\nRECOMMENDED ACTIONS\n1. Reinstate 12-month fee cap in MSA §8.2 before execution.\n2. Propose 75-seat tier with annual lock (+2 months free).\n3. Trigger written notice prior to the 30-day renewal window.",
           "s1": "Section 8.2 — Neither party's liability under Data Security obligations shall be subject to the annual fee limitation.",
           "s2": "Order Form §3.1 — Subscription renews automatically for successive 12-month terms unless written notice is received 30 days prior.",
-          "s3": "Q4 Usage Snapshot — Peak active seats: 68 (Contracted: 54, +25.9% overage across October–December)."
+          "s3": "Q4 Usage Snapshot — Peak active seats: 68 (Contracted: 54, +25.9% overage across October–December).",
+          "metaALabel": "Account",
+          "metaBLabel": "Annual value",
+          "metaBValue": "$148,000 / yr",
+          "metaCLabel": "Renewal window",
+          "metaCValue": "22 days left",
+          "actionsTitle": "Recommended redlines",
+          "a1": "Reinstate the 12-month aggregate fee cap in MSA §8.2 before execution.",
+          "a2": "Propose a 75-seat enterprise tier with annual lock and two months included.",
+          "a3": "Send formal written notice before the 30-day auto-renewal cutoff.",
+          "q1": "Draft the §8.2 redline email for Northstar's legal team",
+          "q2": "Model 75-seat annual lock pricing with 10% multi-year discount"
         },
         "dpa": {
           "title": "EU DPA Clause Diff",
@@ -4787,7 +4802,18 @@
           "artifactTitle": "Kestrel DPA Redline Response.md",
           "artifactBody": "REDLINE COUNTER-PROPOSAL\n\n§5.4 Breach Notice: Maintain 48-hour initial notice with full root-cause report within 72 hours.\nAnnex II Sub-processors: Offer 30-day advance RSS/email notice with termination right on objection.",
           "s1": "Kestrel DPA §5.4 — Processor shall notify Controller within twenty-four (24) hours of becoming aware of any suspected security event.",
-          "s2": "Standard SCC Annex II — Processor maintains a public sub-processor register with 30 days advance notice."
+          "s2": "Standard SCC Annex II — Processor maintains a public sub-processor register with 30 days advance notice.",
+          "metaALabel": "Counterparty",
+          "metaBLabel": "Framework",
+          "metaBValue": "GDPR Art. 28",
+          "metaCLabel": "Deviations",
+          "metaCValue": "2 clauses flagged",
+          "actionsTitle": "Counter-proposal points",
+          "a1": "Keep 48-hour initial security notice with full root-cause analysis within 72 hours.",
+          "a2": "Offer a 30-day advance sub-processor change feed with objection rights.",
+          "a3": "Attach Standard Contractual Clauses Annex II without custom carve-outs.",
+          "q1": "Compare Kestrel's §5.4 wording against our enterprise fallback template",
+          "q2": "Generate a side-by-side summary table for privacy counsel sign-off"
         },
         "latency": {
           "title": "Checkout Latency RCA",
@@ -4798,7 +4824,17 @@
           "artifactTitle": "Incident RCA #412.md",
           "artifactBody": "ROOT CAUSE: Uncached KMS secret fetch per checkout request in apps/api/checkout.ts (L84-102).\n\nMITIGATION:\n- Cache active signing key in worker memory (TTL 300s).\n- Keep async rotation hook on key update.",
           "s1": "14:22:09 UTC [ap-east-1] POST /v1/checkout 200 468ms — kms.getSecret took 412ms",
-          "s2": "apps/api/checkout.ts:L84 — const secret = await vault.readUncached(tenantId);"
+          "s2": "apps/api/checkout.ts:L84 — const secret = await vault.readUncached(tenantId);",
+          "metaALabel": "Region",
+          "metaBLabel": "Peak P95",
+          "metaBValue": "468 ms -> 44 ms",
+          "metaCLabel": "Affected path",
+          "actionsTitle": "Mitigation plan",
+          "a1": "Cache active KMS signing secret in worker memory with a 5-minute TTL.",
+          "a2": "Keep an asynchronous invalidation hook wired to key rotation events.",
+          "a3": "Add p95 regression alert threshold at 120 ms across AP-East edge nodes.",
+          "q1": "Inspect the cache invalidation path during dual-key webhook rotation",
+          "q2": "Draft a brief post-incident status note for affected checkout merchants"
         }
       },
       "inbox": {
@@ -4862,7 +4898,11 @@
             "after": "vault.readCached(tenantId, 300_000) — 44 ms P95",
             "policy": "CI checks passed"
           }
-        }
+        },
+        "auditTitle": "Execution safeguards",
+        "auditIdempotent": "Idempotent execution key attached · duplicate writes blocked",
+        "auditRollback": "Signed audit entry recorded · reversible within 24 hours",
+        "shortcutHint": "Shortcuts: ↑↓ navigate · A approve · D dismiss"
       },
       "matrix": {
         "meta": "{rows} docs · {cols} fields",
@@ -4911,7 +4951,10 @@
             "risk": "Needs redline",
             "quote": "§9.3 — Indemnification and data confidentiality claims are excluded from the general limitation of liability."
           }
-        }
+        },
+        "inspectorTitle": "Source verification",
+        "inspectorEmpty": "Select any contract row to inspect the grounded source clause.",
+        "openInWorkspace": "Open in Workspace"
       },
       "settings": {
         "subtitle": "Manage members, billing, and API credentials for {workspace}.",
@@ -4927,10 +4970,22 @@
         "paymentRailsValue": "Card •••• 4242 · WeChat Pay & Alipay ready",
         "prodKey": "Production Gateway Key",
         "members": {
-          "aria": { "name": "Aria Chen", "role": "Owner" },
-          "marcus": { "name": "Marcus Vance", "role": "Admin" },
-          "sora": { "name": "Sora Takahashi", "role": "Developer" },
-          "elena": { "name": "Elena Rostova", "role": "Pending" }
+          "aria": {
+            "name": "Aria Chen",
+            "role": "Owner"
+          },
+          "marcus": {
+            "name": "Marcus Vance",
+            "role": "Admin"
+          },
+          "sora": {
+            "name": "Sora Takahashi",
+            "role": "Developer"
+          },
+          "elena": {
+            "name": "Elena Rostova",
+            "role": "Pending"
+          }
         }
       }
     },

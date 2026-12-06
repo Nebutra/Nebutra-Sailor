@@ -19,7 +19,7 @@ export async function StarterFaq({ locale, level = 2 }: { locale: string; level?
       aria-labelledby="faq-title"
       className="scroll-mt-20 px-4 py-14 md:px-6 md:py-20"
     >
-      <div className="mx-auto grid max-w-content gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div className="mx-auto grid max-w-wide gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <SectionHeading
           id="faq-title"
           level={level}

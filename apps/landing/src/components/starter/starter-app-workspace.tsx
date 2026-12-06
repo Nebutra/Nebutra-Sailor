@@ -3,6 +3,7 @@
 import { BrandMark } from "@nebutra/brand";
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUp,
   Check,
   ChevronRight,
@@ -99,6 +100,16 @@ interface RunSpec {
   findingKeys: string[];
   artifactTitleKey: string;
   artifactBodyKey: string;
+  metaALabelKey: string;
+  metaAValue: string;
+  metaBLabelKey: string;
+  metaBValueKey: string;
+  metaCLabelKey: string;
+  metaCValueKey?: string;
+  metaCStaticValue?: string;
+  actionsTitleKey: string;
+  actionKeys: string[];
+  followUpKeys: string[];
   sources: Array<{ index: number; file: string; location: string; quoteKey: string }>;
 }
 
@@ -118,6 +129,15 @@ const RUNS: Record<RunId, RunSpec> = {
     findingKeys: ["runs.renewal.f1", "runs.renewal.f2", "runs.renewal.f3"],
     artifactTitleKey: "runs.renewal.artifactTitle",
     artifactBodyKey: "runs.renewal.artifactBody",
+    metaALabelKey: "runs.renewal.metaALabel",
+    metaAValue: "Northstar Labs",
+    metaBLabelKey: "runs.renewal.metaBLabel",
+    metaBValueKey: "runs.renewal.metaBValue",
+    metaCLabelKey: "runs.renewal.metaCLabel",
+    metaCValueKey: "runs.renewal.metaCValue",
+    actionsTitleKey: "runs.renewal.actionsTitle",
+    actionKeys: ["runs.renewal.a1", "runs.renewal.a2", "runs.renewal.a3"],
+    followUpKeys: ["runs.renewal.q1", "runs.renewal.q2"],
     sources: [
       {
         index: 1,
@@ -154,6 +174,15 @@ const RUNS: Record<RunId, RunSpec> = {
     findingKeys: ["runs.dpa.f1", "runs.dpa.f2"],
     artifactTitleKey: "runs.dpa.artifactTitle",
     artifactBodyKey: "runs.dpa.artifactBody",
+    metaALabelKey: "runs.dpa.metaALabel",
+    metaAValue: "Kestrel Systems",
+    metaBLabelKey: "runs.dpa.metaBLabel",
+    metaBValueKey: "runs.dpa.metaBValue",
+    metaCLabelKey: "runs.dpa.metaCLabel",
+    metaCValueKey: "runs.dpa.metaCValue",
+    actionsTitleKey: "runs.dpa.actionsTitle",
+    actionKeys: ["runs.dpa.a1", "runs.dpa.a2", "runs.dpa.a3"],
+    followUpKeys: ["runs.dpa.q1", "runs.dpa.q2"],
     sources: [
       {
         index: 1,
@@ -184,6 +213,15 @@ const RUNS: Record<RunId, RunSpec> = {
     findingKeys: ["runs.latency.f1", "runs.latency.f2"],
     artifactTitleKey: "runs.latency.artifactTitle",
     artifactBodyKey: "runs.latency.artifactBody",
+    metaALabelKey: "runs.latency.metaALabel",
+    metaAValue: "ap-east-1",
+    metaBLabelKey: "runs.latency.metaBLabel",
+    metaBValueKey: "runs.latency.metaBValue",
+    metaCLabelKey: "runs.latency.metaCLabel",
+    metaCStaticValue: "POST /v1/checkout",
+    actionsTitleKey: "runs.latency.actionsTitle",
+    actionKeys: ["runs.latency.a1", "runs.latency.a2", "runs.latency.a3"],
+    followUpKeys: ["runs.latency.q1", "runs.latency.q2"],
     sources: [
       {
         index: 1,
@@ -267,6 +305,7 @@ const INBOX_ITEMS: InboxItem[] = [
 
 interface MatrixRow {
   id: string;
+  runId: RunId;
   doc: string;
   value: string;
   noticeKey: string;
@@ -280,6 +319,7 @@ interface MatrixRow {
 const MATRIX_ROWS: MatrixRow[] = [
   {
     id: "northstar",
+    runId: "renewal",
     doc: "Northstar_MSA_2026.pdf",
     value: "$148,000",
     noticeKey: "matrix.rows.northstar.notice",
@@ -291,6 +331,7 @@ const MATRIX_ROWS: MatrixRow[] = [
   },
   {
     id: "helios",
+    runId: "renewal",
     doc: "Helios_Order_Form.pdf",
     value: "$64,800",
     noticeKey: "matrix.rows.helios.notice",
@@ -302,6 +343,7 @@ const MATRIX_ROWS: MatrixRow[] = [
   },
   {
     id: "kestrel",
+    runId: "dpa",
     doc: "Kestrel_DPA_v3.docx",
     value: "$92,400",
     noticeKey: "matrix.rows.kestrel.notice",
@@ -313,6 +355,7 @@ const MATRIX_ROWS: MatrixRow[] = [
   },
   {
     id: "vanguard",
+    runId: "renewal",
     doc: "Vanguard_Renewal.pdf",
     value: "$210,000",
     noticeKey: "matrix.rows.vanguard.notice",
@@ -324,6 +367,7 @@ const MATRIX_ROWS: MatrixRow[] = [
   },
   {
     id: "meridian",
+    runId: "dpa",
     doc: "Meridian_Cloud_DPA.pdf",
     value: "$184,000",
     noticeKey: "matrix.rows.meridian.notice",
@@ -335,6 +379,7 @@ const MATRIX_ROWS: MatrixRow[] = [
   },
   {
     id: "solstice",
+    runId: "renewal",
     doc: "Solstice_Order_2026.pdf",
     value: "$312,000",
     noticeKey: "matrix.rows.solstice.notice",
@@ -538,21 +583,31 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
           inSheet ? "pe-11" : "pe-3",
         )}
       >
-        <div className="flex items-center gap-1">
+        <div className="inline-flex items-center rounded-[var(--radius-md)] bg-muted/80 p-0.5">
           <Button
             type="button"
-            variant={inspectorTab === "artifact" ? "secondary" : "ghost"}
-            size="sm"
-            className="h-7 px-2.5 text-xs"
+            variant="ghost"
+            size="tiny"
+            className={cn(
+              "h-6 rounded-[var(--radius-sm)] px-2.5 text-xs font-medium",
+              inspectorTab === "artifact"
+                ? "bg-background text-foreground shadow-2xs hover:bg-background"
+                : "text-muted-foreground hover:text-foreground",
+            )}
             onClick={() => setInspectorTab("artifact")}
           >
             {t("workspace.tabArtifact")}
           </Button>
           <Button
             type="button"
-            variant={inspectorTab === "sources" ? "secondary" : "ghost"}
-            size="sm"
-            className="h-7 px-2.5 text-xs tabular-nums"
+            variant="ghost"
+            size="tiny"
+            className={cn(
+              "h-6 rounded-[var(--radius-sm)] px-2.5 text-xs font-medium tabular-nums",
+              inspectorTab === "sources"
+                ? "bg-background text-foreground shadow-2xs hover:bg-background"
+                : "text-muted-foreground hover:text-foreground",
+            )}
             onClick={() => setInspectorTab("sources")}
           >
             {t("workspace.tabSources")} ({sources.length})
@@ -582,15 +637,71 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto p-4 lg:pb-16">
+      <div className="min-h-0 flex-1 overflow-y-auto p-5 lg:pb-16">
         {inspectorTab === "artifact" ? (
-          <div className="space-y-3">
-            <div>
-              <p className="text-sm font-medium text-foreground">{t(activeRun.artifactTitleKey)}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">{workspaceLabel} · v1</p>
+          <div className="space-y-5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="truncate font-heading text-base font-medium text-foreground">
+                  {t(activeRun.artifactTitleKey)}
+                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{workspaceLabel} · v1</p>
+              </div>
+              <Badge variant="green-subtle" size="sm" className="shrink-0">
+                {t("workspace.verifiedLabel")}
+              </Badge>
             </div>
-            <div className="rounded-[var(--radius-md)] border border-border/80 bg-card p-3.5 text-xs leading-relaxed whitespace-pre-line text-foreground/90">
-              {t(activeRun.artifactBodyKey)}
+
+            <dl className="grid grid-cols-1 divide-y divide-border overflow-hidden rounded-[var(--radius-lg)] border border-border/80 bg-card text-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <div className="px-3 py-2.5">
+                <dt className="truncate text-muted-foreground">{t(activeRun.metaALabelKey)}</dt>
+                <dd className="mt-1 truncate font-medium text-foreground">
+                  {activeRun.metaAValue}
+                </dd>
+              </div>
+              <div className="px-3 py-2.5">
+                <dt className="truncate text-muted-foreground">{t(activeRun.metaBLabelKey)}</dt>
+                <dd className="mt-1 truncate font-mono font-medium text-foreground tabular-nums">
+                  {t(activeRun.metaBValueKey)}
+                </dd>
+              </div>
+              <div className="px-3 py-2.5">
+                <dt className="truncate text-muted-foreground">{t(activeRun.metaCLabelKey)}</dt>
+                <dd className="mt-1 truncate font-medium text-foreground">
+                  {activeRun.metaCValueKey
+                    ? t(activeRun.metaCValueKey)
+                    : activeRun.metaCStaticValue}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="space-y-3 border-t border-border/70 pt-4">
+              <p className="text-xs font-medium text-muted-foreground">
+                {t(activeRun.actionsTitleKey)}
+              </p>
+              <ol className="space-y-3">
+                {activeRun.actionKeys.map((aKey, idx) => (
+                  <li key={aKey} className="flex items-start gap-3 text-sm">
+                    <span className="mt-0.5 font-mono text-xs text-muted-foreground tabular-nums">
+                      {`0${idx + 1}`}
+                    </span>
+                    <span className="leading-relaxed text-foreground/90">{t(aKey)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="border-t border-border/70 pt-3">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setInspectorTab("sources")}
+                className="h-7 gap-1.5 px-0 text-xs text-muted-foreground hover:bg-transparent hover:text-foreground"
+              >
+                <span>{t("workspace.viewSourcesLink", { count: sources.length })}</span>
+                <ArrowRight size={12} aria-hidden="true" />
+              </Button>
             </div>
           </div>
         ) : (
@@ -602,7 +713,9 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
                   key={src.index}
                   className={cn(
                     "rounded-[var(--radius-md)] border p-3 transition-colors duration-micro",
-                    active ? "border-primary bg-card" : "border-border/80 bg-card/70",
+                    active
+                      ? "border-foreground/40 bg-card shadow-2xs"
+                      : "border-border/80 bg-card/70",
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -639,7 +752,6 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
             <DropdownMenuTrigger asChild>
               <SidebarWorkspacePlate
                 name={workspaceLabel}
-                plan={planBadge}
                 logo={<BrandMark size={13} />}
                 aria-label={t("switchWorkspace")}
                 className="min-w-0 flex-1"
@@ -826,7 +938,7 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="flex h-dvh w-full overflow-hidden bg-muted/45 text-foreground lg:p-1.5">
+      <div className="flex h-dvh w-full overflow-hidden bg-muted/65 text-foreground lg:p-1.5">
         {/* Desktop Collapsible Rail — collapses cleanly to 0px (zero icon totem pole!) */}
         <aside
           aria-label={t("navAria")}
@@ -926,22 +1038,32 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
               </h1>
 
               {surface === "inbox" ? (
-                <div className="ms-2 flex items-center gap-0.5 rounded-[var(--radius-md)] bg-muted/60 p-0.5">
+                <div className="ms-2 inline-flex items-center rounded-[var(--radius-md)] bg-muted/80 p-0.5">
                   <Button
                     type="button"
-                    variant={inboxFilter === "pending" ? "secondary" : "ghost"}
+                    variant="ghost"
                     size="tiny"
                     onClick={() => setInboxFilter("pending")}
-                    className="h-6 px-2 text-xs tabular-nums"
+                    className={cn(
+                      "h-6 rounded-[var(--radius-sm)] px-2 text-xs font-medium tabular-nums",
+                      inboxFilter === "pending"
+                        ? "bg-background text-foreground shadow-2xs hover:bg-background"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
                   >
                     {t("inbox.filterPending")} ({pendingCount})
                   </Button>
                   <Button
                     type="button"
-                    variant={inboxFilter === "resolved" ? "secondary" : "ghost"}
+                    variant="ghost"
                     size="tiny"
                     onClick={() => setInboxFilter("resolved")}
-                    className="h-6 px-2 text-xs tabular-nums"
+                    className={cn(
+                      "h-6 rounded-[var(--radius-sm)] px-2 text-xs font-medium tabular-nums",
+                      inboxFilter === "resolved"
+                        ? "bg-background text-foreground shadow-2xs hover:bg-background"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
                   >
                     {t("inbox.filterResolved")} ({resolvedItems.length})
                   </Button>
@@ -1167,8 +1289,24 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
                   )}
                 </div>
 
-                {/* Floating Bottom Prompt Composer — zero full-width border-t line */}
+                {/* Floating Bottom Prompt Composer — contextual follow-ups + unified context chips */}
                 <div className="shrink-0 px-4 pt-1 pb-3 sm:px-6">
+                  {!freshThread && customTurns.length === 0 ? (
+                    <div className="mx-auto mb-2 flex max-w-2xl flex-wrap items-center gap-1.5">
+                      {activeRun.followUpKeys.map((qKey) => (
+                        <Button
+                          key={qKey}
+                          type="button"
+                          variant="outline"
+                          size="tiny"
+                          onClick={() => submitPrompt(t(qKey))}
+                          className="h-7 max-w-full rounded-full border-border/80 bg-muted/25 px-3 text-xs font-normal text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                        >
+                          <span className="truncate">{t(qKey)}</span>
+                        </Button>
+                      ))}
+                    </div>
+                  ) : null}
                   <form
                     className="mx-auto max-w-2xl rounded-[var(--radius-xl)] border border-border bg-background px-3 py-2 shadow-xs transition-[border-color] duration-micro focus-within:border-foreground/30"
                     onSubmit={(event) => {
@@ -1191,19 +1329,30 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
                             <Button
                               key={tag}
                               type="button"
-                              variant={activeTag ? "secondary" : "ghost"}
+                              variant="ghost"
                               size="tiny"
                               onClick={() => toggleContext(tag)}
-                              className="h-6 rounded-full px-2 font-mono text-xs"
+                              className={cn(
+                                "h-6 gap-1.5 rounded-[var(--radius-sm)] border px-2 font-mono text-xs transition-colors duration-micro",
+                                activeTag
+                                  ? "border-border bg-muted/85 text-foreground"
+                                  : "border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground",
+                              )}
                             >
-                              {tag}
+                              {activeTag ? (
+                                <span
+                                  className="size-1.5 rounded-full bg-primary"
+                                  aria-hidden="true"
+                                />
+                              ) : null}
+                              <span>{tag}</span>
                             </Button>
                           );
                         })}
                       </div>
                       <Button
                         type="submit"
-                        variant="ink"
+                        variant={composerValue.trim() ? "ink" : "secondary"}
                         size="sm"
                         disabled={!composerValue.trim()}
                         aria-label={t("workspace.send")}
@@ -1219,7 +1368,7 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
 
               {/* Desktop Right Split Pane */}
               {inspectorOpen && !freshThread ? (
-                <aside className="hidden w-80 shrink-0 flex-col border-s border-border bg-muted/15 md:flex xl:w-96">
+                <aside className="hidden w-80 shrink-0 flex-col border-s border-border bg-muted/20 md:flex xl:w-[26rem]">
                   {renderInspectorBody(false)}
                 </aside>
               ) : null}
@@ -1375,6 +1524,15 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
                         {t("inbox.dismissAction")}
                       </Button>
                     </div>
+
+                    {/* Execution Safeguards & Audit Guarantee */}
+                    <div className="rounded-[var(--radius-lg)] border border-border/80 bg-muted/20 px-4 py-3 text-xs text-muted-foreground">
+                      <p className="font-medium text-foreground">{t("inbox.auditTitle")}</p>
+                      <ul className="mt-1.5 space-y-1">
+                        <li>{t("inbox.auditIdempotent")}</li>
+                        <li>{t("inbox.auditRollback")}</li>
+                      </ul>
+                    </div>
                   </div>
                 ) : (
                   <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
@@ -1385,10 +1543,10 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
             </div>
           ) : null}
 
-          {/* SURFACE 3: MATRIX — 6-Contract Hairline Extraction Grid + Verbatim Clause Verifier */}
+          {/* SURFACE 3: MATRIX — 6-Contract Hairline Extraction Grid + Docked Source Inspector */}
           {surface === "matrix" && selectedMatrixRow ? (
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-              <div className="min-h-0 flex-1 overflow-auto">
+            <div className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden xl:grid-cols-[minmax(0,1fr)_22rem]">
+              <div className="min-h-0 overflow-auto">
                 <table className="w-full border-collapse text-start text-sm">
                   <thead className="sticky top-0 z-10 border-b border-border bg-muted/50 text-xs text-muted-foreground">
                     <tr className="divide-x divide-border/60">
@@ -1420,10 +1578,10 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
                             selected ? "bg-muted/55" : "hover:bg-muted/25",
                           )}
                         >
-                          <td className="px-3 py-2.5 text-center font-mono text-xs text-muted-foreground tabular-nums">
+                          <td className="px-3 py-3 text-center font-mono text-xs text-muted-foreground tabular-nums">
                             {idx + 1}
                           </td>
-                          <td className="px-4 py-2.5">
+                          <td className="px-4 py-3">
                             <Button
                               type="button"
                               variant="ghost"
@@ -1438,15 +1596,15 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
                               <span>{row.doc}</span>
                             </Button>
                           </td>
-                          <td className="px-4 py-2.5 text-end font-mono text-xs text-foreground tabular-nums">
+                          <td className="px-4 py-3 text-end font-mono text-xs text-foreground tabular-nums">
                             {row.value}
                           </td>
-                          <td className="px-4 py-2.5 text-xs text-muted-foreground">
+                          <td className="px-4 py-3 text-xs text-muted-foreground">
                             {t(row.noticeKey)}
                           </td>
-                          <td className="px-4 py-2.5 text-xs text-foreground">{t(row.capKey)}</td>
+                          <td className="px-4 py-3 text-xs text-foreground">{t(row.capKey)}</td>
                           {showRiskColumn ? (
-                            <td className="px-4 py-2.5">
+                            <td className="px-4 py-3">
                               <Badge variant={row.riskTone} size="sm">
                                 {t(row.riskKey)}
                               </Badge>
@@ -1459,21 +1617,56 @@ export function StarterAppWorkspace({ brandName }: { brandName: string }) {
                 </table>
               </div>
 
-              {/* Grounded Verbatim Source Clause Bar — right-padded on lg for PresetPreview clearance */}
-              <div className="shrink-0 border-t border-border bg-muted/20 px-4 py-3 lg:pe-64">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="text-muted-foreground">{t("matrix.citationLabel")}</span>
-                  <Badge variant="outline" size="sm" className="font-mono">
-                    {selectedMatrixRow.citePage}
-                  </Badge>
-                  <span className="font-mono font-medium text-foreground">
-                    {selectedMatrixRow.doc}
-                  </span>
+              {/* Docked Source Verification Inspector — eliminates empty vertical chasm */}
+              <aside className="flex min-h-0 flex-col justify-between gap-4 overflow-y-auto border-t border-border bg-muted/20 p-5 xl:border-s xl:border-t-0 lg:pb-16">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-muted-foreground">
+                      {t("matrix.inspectorTitle")}
+                    </span>
+                    <Badge variant="outline" size="sm" className="font-mono">
+                      {selectedMatrixRow.citePage}
+                    </Badge>
+                  </div>
+
+                  <div>
+                    <p className="font-mono text-xs font-medium text-foreground">
+                      {selectedMatrixRow.doc}
+                    </p>
+                    <blockquote className="mt-2 border-s-2 border-foreground/25 ps-3 text-xs leading-relaxed text-muted-foreground">
+                      {t(selectedMatrixRow.citeQuoteKey)}
+                    </blockquote>
+                  </div>
+
+                  <dl className="divide-y divide-border/70 rounded-[var(--radius-lg)] border border-border/80 bg-card text-xs">
+                    <div className="flex items-center justify-between gap-3 px-3 py-2">
+                      <dt className="text-muted-foreground">{t("matrix.colValue")}</dt>
+                      <dd className="font-mono font-medium text-foreground tabular-nums">
+                        {selectedMatrixRow.value}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 px-3 py-2">
+                      <dt className="text-muted-foreground">{t("matrix.colNotice")}</dt>
+                      <dd className="text-foreground">{t(selectedMatrixRow.noticeKey)}</dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 px-3 py-2">
+                      <dt className="text-muted-foreground">{t("matrix.colCap")}</dt>
+                      <dd className="text-foreground">{t(selectedMatrixRow.capKey)}</dd>
+                    </div>
+                  </dl>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  {t(selectedMatrixRow.citeQuoteKey)}
-                </p>
-              </div>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-8 w-full justify-between text-xs"
+                  onClick={() => handleSelectRun(selectedMatrixRow.runId)}
+                >
+                  <span>{t("matrix.openInWorkspace")}</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Button>
+              </aside>
             </div>
           ) : null}
         </main>
