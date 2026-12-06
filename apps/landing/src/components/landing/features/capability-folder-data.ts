@@ -74,10 +74,10 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     icon: Bot,
     layout: "wide",
     sourceStats: {
-      unitCount: 13,
-      sourceFiles: 244,
-      testFiles: 116,
-      readmes: 10,
+      unitCount: 3,
+      sourceFiles: 43,
+      testFiles: 12,
+      readmes: 3,
     },
     signature: {
       value: "40",
@@ -136,9 +136,9 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     icon: Database,
     layout: "standard",
     sourceStats: {
-      unitCount: 20,
-      sourceFiles: 346,
-      testFiles: 80,
+      unitCount: 16,
+      sourceFiles: 338,
+      testFiles: 76,
       readmes: 14,
     },
     signature: {
@@ -411,8 +411,8 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     layout: "full",
     sourceStats: {
       unitCount: 1,
-      sourceFiles: 123,
-      testFiles: 66,
+      sourceFiles: 106,
+      testFiles: 58,
       readmes: 0,
     },
     signature: {

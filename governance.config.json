@@ -55,15 +55,7 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/audio-pipeline-glyph.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/billing-glyph.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/brand-genesis-glyph.tsx",
         "count": 1
       },
       {
@@ -83,15 +75,7 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/document-pipeline-glyph.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/gateway-core-glyph.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/graph-model-glyph.tsx",
         "count": 1
       },
       {
@@ -99,16 +83,8 @@
         "count": 1
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/landing-builder-glyph.tsx",
-        "count": 1
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/logger-glyph.tsx",
         "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/marketing-glyph.tsx",
-        "count": 3
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/metering-glyph.tsx",
@@ -123,20 +99,12 @@
         "count": 2
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/reel-glyph.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/sms-glyph.tsx",
         "count": 1
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/tenant-glyph.tsx",
         "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/voice-realtime-glyph.tsx",
-        "count": 2
       },
       {
         "file": "apps/landing/src/components/landing/features/showcases/auth-showcase.tsx",
@@ -414,10 +382,6 @@
         "count": 10
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/sandbox-runtime-glyph.tsx",
-        "count": 9
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/ui-glyph.tsx",
         "count": 9
       },
@@ -426,23 +390,11 @@
         "count": 9
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/brand-genesis-glyph.tsx",
-        "count": 8
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/errors-glyph.tsx",
         "count": 8
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/i18n-glyph.tsx",
-        "count": 8
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/image-pipeline-glyph.tsx",
-        "count": 8
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/marketing-glyph.tsx",
         "count": 8
       },
       {
@@ -455,34 +407,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/brand-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/code-execution-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/cofounder-match-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/collab-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/config-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/founder-cemetery-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/generation-context-glyph.tsx",
-        "count": 7
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/storage-glyph.tsx",
         "count": 7
       },
       {
@@ -502,10 +426,6 @@
         "count": 7
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/3d-pipeline-glyph.tsx",
-        "count": 6
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/china-compliance-glyph.tsx",
         "count": 6
       },
@@ -522,23 +442,7 @@
         "count": 6
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/document-pipeline-glyph.tsx",
-        "count": 6
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/event-log-glyph.tsx",
-        "count": 6
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/legal-glyph.tsx",
-        "count": 6
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/sanity-glyph.tsx",
-        "count": 6
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/tenant-store-glyph.tsx",
         "count": 6
       },
       {
@@ -578,35 +482,7 @@
         "count": 5
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/code-index-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/content-store-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/ecosystem-safety-glyph.tsx",
-        "count": 5
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/health-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/idea-plaza-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/knowledge-graph-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/landing-builder-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/outreach-engine-glyph.tsx",
         "count": 5
       },
       {
@@ -622,27 +498,11 @@
         "count": 5
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/time-machine-glyph.tsx",
-        "count": 5
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/tokens-glyph.tsx",
         "count": 5
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/tool-registry-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/trace-store-glyph.tsx",
-        "count": 5
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/uploads-glyph.tsx",
-        "count": 5
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/voice-realtime-glyph.tsx",
         "count": 5
       },
       {
@@ -678,10 +538,6 @@
         "count": 4
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/agent-runtime-glyph.tsx",
-        "count": 4
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/agents-glyph.tsx",
         "count": 4
       },
@@ -694,27 +550,11 @@
         "count": 4
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/capability-kit-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/cinema-glyph.tsx",
-        "count": 4
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/cli-glyph.tsx",
         "count": 4
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/design-sync-glyph.tsx",
-        "count": 4
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/email-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/execution-policy-glyph.tsx",
         "count": 4
       },
       {
@@ -723,26 +563,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/gateway-core-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/graph-model-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/identity-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/integration-vault-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/knowledge-base-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/knowledge-rag-glyph.tsx",
         "count": 4
       },
       {
@@ -766,15 +586,7 @@
         "count": 4
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/play-marketplace-glyph.tsx",
-        "count": 4
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/preset-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/reel-glyph.tsx",
         "count": 4
       },
       {
@@ -791,10 +603,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/vault-glyph.tsx",
-        "count": 4
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/video-pipeline-glyph.tsx",
         "count": 4
       },
       {
@@ -830,19 +638,7 @@
         "count": 3
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/atelier-canvas-glyph.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/audio-pipeline-glyph.tsx",
-        "count": 3
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/auth-glyph.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/browser-control-glyph.tsx",
         "count": 3
       },
       {
@@ -858,10 +654,6 @@
         "count": 3
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/play-loader-glyph.tsx",
-        "count": 3
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/queue-glyph.tsx",
         "count": 3
       },
@@ -871,14 +663,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/search-glyph.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/support-deflector-glyph.tsx",
-        "count": 3
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/tts-glyph.tsx",
         "count": 3
       },
       {
@@ -958,14 +742,6 @@
         "count": 2
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/admin-tooling-glyph.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/ai-primitives-glyph.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/billing-glyph.tsx",
         "count": 2
       },
@@ -978,19 +754,7 @@
         "count": 2
       },
       {
-        "file": "apps/landing/src/components/landing/features/glyphs/local-embedding-glyph.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/saga-glyph.tsx",
-        "count": 2
-      },
-      {
         "file": "apps/landing/src/components/landing/features/glyphs/status-glyph.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/video-compose-glyph.tsx",
         "count": 2
       },
       {
@@ -1308,10 +1072,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/design-system/VrtCard.tsx",
-        "count": 2
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/tts-glyph.tsx",
         "count": 2
       },
       {
@@ -2147,10 +1907,6 @@
       },
       {
         "file": "apps/landing/src/components/landing/features/glyphs/event-bus-glyph.tsx",
-        "count": 1
-      },
-      {
-        "file": "apps/landing/src/components/landing/features/glyphs/generation-context-glyph.tsx",
         "count": 1
       },
       {
