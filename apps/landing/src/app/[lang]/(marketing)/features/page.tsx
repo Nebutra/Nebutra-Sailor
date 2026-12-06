@@ -31,13 +31,8 @@ import { Band, Intro } from "@/nebutra/ui/page";
  * (apps/landing/messages/*.json), read here via getTranslations().
  */
 
-/** First-party Forge/Router internal packages omitted from the public Sailor package catalog. */
-const EXCLUDED_PRODUCT_PACKAGES = new Set([
-  "forge-dns-leak",
-  "forge-runtime",
-  "prepaid-wallet",
-  "router-supply",
-]);
+/** First-party Router internal packages omitted from the public Sailor package catalog. */
+const EXCLUDED_PRODUCT_PACKAGES = new Set(["prepaid-wallet", "router-supply"]);
 
 const DOMAINS = PACKAGE_FEATURE_ENTRIES.filter((e) => e.kind !== "package");
 const PACKAGE_COUNT = PACKAGE_FEATURE_ENTRIES.filter(

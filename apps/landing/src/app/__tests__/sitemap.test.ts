@@ -179,7 +179,6 @@ describe("sitemap URL inventory", () => {
         `${BASE_URL}/solutions/go-global`,
         `${BASE_URL}/solutions/architecture`,
         `${BASE_URL}/solutions/ai-data-ops`,
-        `${BASE_URL}/solutions/global-vc`,
       ]),
     );
 

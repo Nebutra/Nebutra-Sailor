@@ -180,7 +180,7 @@ export function getSitelinkCandidateRoutes(): ReadonlyArray<PublicSitelinkCandid
   }));
 }
 
-/** Same-origin sitelinks plus the public Forge station (follow discovery). */
+/** Same-origin sitelinks plus the public Router origin (follow discovery). */
 export function getPublicNavigationItems(): ReadonlyArray<{
   readonly name: string;
   readonly url: string;
@@ -190,7 +190,7 @@ export function getPublicNavigationItems(): ReadonlyArray<{
       name: route.sitelinkCandidate.label,
       url: canonicalUrlForLocale(getSiteUrl(), routing.defaultLocale, route.path),
     })),
-    // Forge is Nebutra's own tool station; a template site has no such origin.
-    ...(SITE_ID === "nebutra" ? [{ name: "Forge", url: getBrandOrigin("forge") }] : []),
+    // Router is Nebutra's own model gateway; a template site has no such origin.
+    ...(SITE_ID === "nebutra" ? [{ name: "Router", url: getBrandOrigin("router") }] : []),
   ];
 }

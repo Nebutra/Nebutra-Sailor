@@ -1,23 +1,18 @@
 /**
- * Playbook — a curated directory of the live infrastructure demos, utilities,
- * integration surfaces and experimental features that ship inside the product.
+ * Playbook — curated directory of live surfaces that ship inside the product.
  *
  * Linked from the footer "Resources" column. Entries are grouped by category
  * and rendered by `app/[lang]/(marketing)/playbook/page.tsx`. Structure only —
  * copy (category/item label + description) lives in
  * `apps/landing/messages/*.json` under the `playbookCatalog` namespace.
- *
- * `href` is either an absolute external URL or an app-relative path. App-relative
- * paths are resolved against NEXT_PUBLIC_APP_URL at render time (see `resolvePlaybookHref`),
- * so demos that live on the authenticated dashboard open on the app domain.
  */
 
 import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
-import { Box, Brain, Code, Command, Droplet, Eye, Layers, Play, Sparkles } from "@nebutra/icons";
+import { Droplet, Eye, Sparkles } from "@nebutra/icons";
 import type { ComponentType } from "react";
 import { env } from "@/lib/env";
 
-export type PlaybookCategoryId = "ai" | "design" | "compose" | "os";
+export type PlaybookCategoryId = "design";
 
 export interface PlaybookCategory {
   id: PlaybookCategoryId;
@@ -37,36 +32,9 @@ export interface PlaybookItem {
   badge?: boolean;
 }
 
-export const PLAYBOOK_CATEGORIES: PlaybookCategory[] = [
-  { id: "ai" },
-  { id: "design" },
-  { id: "compose" },
-  { id: "os" },
-];
+export const PLAYBOOK_CATEGORIES: PlaybookCategory[] = [{ id: "design" }];
 
 export const PLAYBOOK_ITEMS: PlaybookItem[] = [
-  // AI & Agents
-  {
-    id: "layer0",
-    category: "ai",
-    icon: Layers,
-    href: "/demo/layer0",
-    app: true,
-  },
-  {
-    id: "agent-runtime",
-    category: "ai",
-    icon: Brain,
-    href: "/demo/agent-runtime",
-    app: true,
-  },
-  {
-    id: "cinema",
-    category: "ai",
-    icon: Play,
-    href: "/demo/cinema",
-    app: true,
-  },
   // Design & Theming
   {
     id: "sailor-studio",
@@ -88,30 +56,6 @@ export const PLAYBOOK_ITEMS: PlaybookItem[] = [
     icon: Eye,
     href: `${getBrandOrigin("design")}/icons`,
     external: true,
-  },
-  // Embedding & Composition
-  {
-    id: "canvas",
-    category: "compose",
-    icon: Box,
-    href: "/demo/canvas",
-    app: true,
-  },
-  {
-    id: "embed",
-    category: "compose",
-    icon: Code,
-    href: "/demo/embed",
-    app: true,
-  },
-  // The OS
-  {
-    id: "startup-os",
-    category: "os",
-    icon: Command,
-    href: "/startup-os",
-    app: true,
-    badge: true,
   },
 ];
 

@@ -7,14 +7,12 @@
  */
 
 import type { PackageCatalogTranslator } from "../package-feature-data";
-import { AgentRuntimeShowcase } from "./agent-runtime-showcase";
 import { AuditShowcase } from "./audit-showcase";
 import { AuthShowcase } from "./auth-showcase";
 import { BillingShowcase } from "./billing-showcase";
 import { CacheShowcase } from "./cache-showcase";
 import { DbShowcase } from "./db-showcase";
 import { GatewayCoreShowcase } from "./gateway-core-showcase";
-import { KnowledgeRagShowcase } from "./knowledge-rag-showcase";
 import { MeteringShowcase } from "./metering-showcase";
 import { PermissionsShowcase } from "./permissions-showcase";
 import { QueueShowcase } from "./queue-showcase";
@@ -28,14 +26,12 @@ export type { PackageShowcase, PackageShowcaseProps } from "./types";
 
 /** Hand-crafted, slug-specific showcases. */
 export const PACKAGE_SHOWCASES: Record<string, PackageShowcase> = {
-  "agent-runtime": AgentRuntimeShowcase,
   audit: AuditShowcase,
   auth: AuthShowcase,
   billing: BillingShowcase,
   cache: CacheShowcase,
   db: DbShowcase,
   "gateway-core": GatewayCoreShowcase,
-  "knowledge-rag": KnowledgeRagShowcase,
   metering: MeteringShowcase,
   permissions: PermissionsShowcase,
   queue: QueueShowcase,
@@ -50,14 +46,12 @@ export function getPackageShowcase(slug: string): PackageShowcase | null {
 }
 
 const SHOWCASE_SLUGS_WITH_COPY = new Set([
-  "agent-runtime",
   "audit",
   "auth",
   "billing",
   "cache",
   "db",
   "gateway-core",
-  "knowledge-rag",
   "metering",
   "permissions",
   "queue",

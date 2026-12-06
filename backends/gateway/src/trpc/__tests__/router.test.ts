@@ -16,8 +16,9 @@
  * getUsageSnapshot is mocked so the test never pulls up real Redis / metering.
  */
 
+import { configureOffers, DEFAULT_OFFERS } from "@nebutra/billing";
 import { TRPCError } from "@trpc/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/middlewares/usageMetering.js", () => ({
   getUsageSnapshot: vi.fn().mockResolvedValue({ used: 1, limit: 10 }),
@@ -69,13 +70,39 @@ describe("health.check", () => {
 // ===========================================================================
 
 describe("billing.getPlans", () => {
-  it("returns exactly 3 plans (FREE / PRO / ENTERPRISE)", async () => {
+  afterEach(() => {
+    configureOffers(DEFAULT_OFFERS);
+  });
+
+  it("returns default plans (FREE / PRO / ENTERPRISE) derived from @nebutra/billing offers", async () => {
     const caller = trpcRouter.createCaller({ tenant: anonymousTenant });
 
     const plans = await caller.billing.getPlans();
 
     expect(plans).toHaveLength(3);
     expect(plans.map((p) => p.slug)).toEqual(["FREE", "PRO", "ENTERPRISE"]);
+    expect(plans.find((p) => p.slug === "PRO")?.priceMonthly).toBe(29);
+  });
+
+  it("reflects runtime offer updates configured via @nebutra/billing", async () => {
+    configureOffers([
+      {
+        id: "plan_team_monthly",
+        product: "app",
+        name: "Team",
+        prices: { USD: 79, CNY: 548 },
+        fulfillment: { type: "membership", params: { tier: "TEAM", days: 30, monthlyCredits: 0 } },
+      },
+    ]);
+
+    const caller = trpcRouter.createCaller({ tenant: anonymousTenant });
+    const plans = await caller.billing.getPlans();
+
+    expect(plans).toEqual([
+      { slug: "FREE", name: "Free", priceMonthly: 0 },
+      { slug: "TEAM", name: "Team", priceMonthly: 79 },
+      { slug: "ENTERPRISE", name: "Enterprise", priceMonthly: null },
+    ]);
   });
 });
 

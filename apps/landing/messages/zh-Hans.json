@@ -2995,66 +2995,6 @@
           }
         }
       },
-      "china-vc": {
-        "label": "中国 VC 解决方案",
-        "tagline": "中国主流直投机构，按赛道、类型、投资体量可搜可筛。",
-        "hero": {
-          "eyebrow": "中国 VC",
-          "title": "找到对的",
-          "titleAccent": "中国投资人",
-          "summary": "覆盖中国主流直投机构的可搜索数据库——按赛道、类型、投资体量筛选。"
-        },
-        "useCases": {
-          "uc1": {
-            "title": "按赛道筛选",
-            "body": "标准化赛道——快速锁定你所在领域的投资人。"
-          },
-          "uc2": {
-            "title": "看活跃度信号",
-            "body": "累计投资体量反映谁出手最多。"
-          },
-          "uc3": {
-            "title": "直达官方入口",
-            "body": "每家机构一键直达官网。"
-          }
-        },
-        "faq": {
-          "faq1": {
-            "q": "收录了哪些机构？",
-            "a": "覆盖中国主流直投机构，跨阶段与赛道。"
-          }
-        }
-      },
-      "global-vc": {
-        "label": "全球 VC 解决方案",
-        "tagline": "全球知名投资机构——从 Y Combinator 到多阶段基金。",
-        "hero": {
-          "eyebrow": "全球 VC",
-          "title": "对接",
-          "titleAccent": "全球投资人",
-          "summary": "精选的全球头部投资机构目录——加速器、种子、多阶段与成长基金——按领域、类型、地区筛选。"
-        },
-        "useCases": {
-          "uc1": {
-            "title": "从加速器到成长期",
-            "body": "Y Combinator、a16z、红杉、Accel 等——覆盖各个阶段。"
-          },
-          "uc2": {
-            "title": "按方向筛选",
-            "body": "按领域(AI、金融科技、加密、生物…)、类型与地区收窄。"
-          },
-          "uc3": {
-            "title": "直达官方入口",
-            "body": "每家基金一键直达官网。"
-          }
-        },
-        "faq": {
-          "faq1": {
-            "q": "名单怎么选的？",
-            "a": "人工精选的全球公认投资机构，资料整理自公开信息。"
-          }
-        }
-      },
       "fundraising": {
         "label": "创业融资",
         "tagline": "向对的投资人融资的实操手册。",
@@ -3165,11 +3105,7 @@
     "meta": {
       "indexTitle": "解决方案 | {brandName}",
       "indexDescription": "为出海创业者准备的场景手册——出海、增长、架构治理、AI 与融资的最佳实践。",
-      "detailTitleSuffix": "{brandName} 解决方案",
-      "chinaVcProfileTitle": "{name} — 投资机构画像 | {brandName}",
-      "chinaVcProfileDescriptionFallback": "{name} 的投资主线、赛道、阶段与代表案例。",
-      "globalVcProfileTitle": "{name} — 投资机构档案 | {brandName}",
-      "globalVcProfileDescriptionFallback": "{name}：关注赛道、投资阶段与覆盖区域。"
+      "detailTitleSuffix": "{brandName} 解决方案"
     },
     "vcDirectory": {
       "searchPlaceholder": "搜索机构名称或简介…",
@@ -3230,14 +3166,6 @@
         "label": "未来前沿",
         "tagline": "来自落地最前沿的一线观察。"
       },
-      "china-vc": {
-        "label": "中国 VC 解决方案",
-        "tagline": "中国主流直投机构，按赛道、类型、投资体量可搜可筛。"
-      },
-      "global-vc": {
-        "label": "全球 VC 解决方案",
-        "tagline": "全球知名投资机构——从 Y Combinator 到多阶段基金。"
-      },
       "fundraising": {
         "label": "创业融资",
         "tagline": "向对的投资人融资的实操手册。"
@@ -3261,9 +3189,6 @@
       "docs": {
         "label": "文档",
         "tagline": "API 文档与指南"
-      },
-      "forge": {
-        "tagline": "在线编解码、文本、哈希与文档工具"
       },
       "blog": {
         "label": "博客",
@@ -3340,10 +3265,6 @@
         "title": "Router",
         "description": "兼容 OpenAI 的模型边。"
       },
-      "forge": {
-        "title": "Forge",
-        "description": "工具站与 Agent 调用 API。"
-      },
       "sso": {
         "title": "使用{brandNameCn}登录",
         "description": "OIDC 签发在 sso。第三方应用注册尚未自助开通。"
@@ -3367,36 +3288,12 @@
   },
   "playbookCatalog": {
     "categories": {
-      "ai": {
-        "label": "AI 与 Agent",
-        "description": "可观察其端到端运行的 agent 运行时与多步流水线。"
-      },
       "design": {
         "label": "设计与主题",
         "description": "塑造品牌系统——调色板、字体、动效——并实时预览。"
-      },
-      "compose": {
-        "label": "嵌入与编排",
-        "description": "可视化编排工作流，并把 Sailor 界面嵌入任意位置。"
-      },
-      "os": {
-        "label": "操作系统",
-        "description": "构建在平台之上的一体化操作面板。"
       }
     },
     "items": {
-      "layer0": {
-        "title": "Layer 0 能力回环",
-        "description": "观察一次能力请求走完 感知 → 规划 → 执行 → 校验 的完整回环。"
-      },
-      "agent-runtime": {
-        "title": "Agent Runtime 语法",
-        "description": "多步骤 agent 运行时——tool registry、流式 UI、MCP 接入。"
-      },
-      "cinema": {
-        "title": "Cinema 电影导演流水线",
-        "description": "把分镜、拍摄、剪辑串成一条多 agent 流水线的短片生成。"
-      },
       "sailor-studio": {
         "description": "选定项目的外观，在真实页面上预览，一条命令落地。"
       },
@@ -3407,17 +3304,6 @@
       "icon-library": {
         "title": "图标库",
         "description": "浏览全部 541 个 Geist 图标——tree-shakable、单字重 TSX 组件。"
-      },
-      "canvas": {
-        "title": "Canvas 节点图编辑器",
-        "description": "用于可视化编排 agent 工作流的无限节点图画布。"
-      },
-      "embed": {
-        "title": "嵌入 Demo",
-        "description": "用一段嵌入代码把 Sailor 界面塞进任意页面。"
-      },
-      "startup-os": {
-        "description": "在 Sailor 上经营一家创业公司的一体化操作面板。"
       }
     },
     "page": {
@@ -4231,33 +4117,6 @@
         "title": "最近投递",
         "when": "时间"
       },
-      "agent-runtime": {
-        "agentRun": "Agent 执行",
-        "complete": "已完成",
-        "events": {
-          "0": {
-            "label": "用户提问",
-            "detail": "查找最近欧区注册并通知团队"
-          },
-          "1": {
-            "label": "模型推理",
-            "detail": "规划中 · 412 tokens"
-          },
-          "3": {
-            "detail": "→ 23 条 · 184 ms"
-          },
-          "6": {
-            "label": "最终回复",
-            "detail": "已发送欧区注册摘要给团队（23 条）。"
-          }
-        },
-        "metrics": {
-          "steps": "步骤",
-          "tokens": "令牌数",
-          "latency": "耗时",
-          "toolCalls": "工具调用"
-        }
-      },
       "audit": {
         "filterPlaceholder": "按操作者或动作筛选…",
         "rangeLabel": "近 24 小时",
@@ -4310,41 +4169,6 @@
         "memUsed": "已用内存",
         "recent": "最近键",
         "size": "大小"
-      },
-      "knowledge-rag": {
-        "query": "用户提问",
-        "queryValue": "如何轮换 API 密钥？",
-        "stagesLabel": "检索流水线",
-        "stages": {
-          "0": {
-            "label": "Query 向量化",
-            "detail": "向量 · 1536 维"
-          },
-          "1": {
-            "label": "语料检索",
-            "detail": "5 / 12,401 分块"
-          },
-          "2": {
-            "label": "重排序",
-            "detail": "Top 3 命中"
-          }
-        },
-        "retrievedLabel": "检索结果",
-        "retrievedCount": "3 / 5",
-        "chunks": {
-          "0": {
-            "excerpt": "轮换密钥：先生成新 key 并部署，再吊销旧 secret，避免服务中断。"
-          },
-          "1": {
-            "excerpt": "可通过 /v1/keys/rotate 端点排程自动轮换密钥。"
-          },
-          "2": {
-            "excerpt": "审计日志记录所有 key 的创建与吊销事件，满足 SOC 2 合规。"
-          }
-        },
-        "scoreLabel": "相关度",
-        "tokensLabel": "令牌",
-        "footer": "12,401 chunks · 1,536 维本地向量 · 118ms 端到端"
       },
       "permissions": {
         "roles": {
@@ -4438,271 +4262,67 @@
       "openStudio": "进入定制"
     },
     "appDemo": {
-      "pageTitle": "AI 工作台",
-      "pageDescription": "融合意图分屏产物、异步 Agent 审批收件箱与批量提取矩阵的 AI 原生工作台。",
-      "switchWorkspace": "切换工作空间",
-      "workspacesLabel": "工作空间",
-      "wsCore": "工作区",
-      "wsEnterprise": "企业域",
-      "planPro": "专业版",
-      "planBusiness": "企业版",
-      "backToSite": "返回官网首页",
-      "searchPlaceholder": "搜索任务、文档或动作…",
-      "searchEmpty": "未找到匹配项。",
-      "openMenu": "展开导航",
-      "expandSidebar": "展开侧栏",
-      "collapseSidebar": "收起侧栏",
-      "workspaceSettings": "工作空间设置",
-      "quickJump": "快捷跳转",
-      "newRun": "新建会话",
-      "recentRuns": "最近会话",
+      "pageTitle": "工作台",
+      "pageDescription": "多租户 SaaS 应用壳层，内置连接器、API 密钥、Webhook、模型厂商密钥、用量计量与账单管理。",
       "navAria": "主导航",
-      "copy": "复制",
-      "copied": "已复制",
+      "openMenu": "打开导航菜单",
+      "backToSite": "返回官网",
+      "signIn": "登录",
+      "signInToConfigure": "登录后开始配置",
+      "groups": {
+        "build": "构建",
+        "developers": "开发者工具",
+        "workspace": "工作空间"
+      },
       "nav": {
-        "workspace": "协作画布",
-        "inbox": "待审队列",
-        "matrix": "批量矩阵",
+        "connectors": "连接器",
+        "apiKeys": "API 密钥",
+        "providerKeys": "模型厂商密钥",
+        "usage": "用量",
+        "billing": "账单",
         "settings": "设置"
       },
-      "workspace": {
-        "sourcesCount": "{count} 份来源",
-        "artifactToggle": "交付产物",
-        "tabArtifact": "交付产物",
-        "tabSources": "来源证据",
-        "closeInspector": "收起面板",
-        "emptyTitle": "想让 Agent 先处理哪件事？",
-        "emptySubtitle": "选择下方任务模板，或通过 @Vault、@Billing、@Logs 锚定上下文发起指令。",
-        "traceSummary": "已检索 {count} 处来源 · 耗时 {duration}",
-        "artifactReady": "已完成 {count} 处原文条款核验",
-        "viewingInPanel": "已在右侧展开",
-        "openArtifact": "查看产物",
-        "reviewInInbox": "推送审批",
-        "composerPlaceholder": "向 Agent 下达指令：审查条款、比对用量或起草备忘录…",
-        "send": "运行",
-        "generatedReply": "已基于当前工作空间上下文执行「{prompt}」，核验 2 条原始文档证据并更新了交付产物。",
-        "openFullApp": "进入完整工作台",
-        "verifiedLabel": "已核验",
-        "viewSourcesLink": "查看全部 {count} 处原文证据",
-        "followUpLabel": "推荐追问"
-      },
-      "runs": {
-        "renewal": {
-          "title": "Q4 企业续约风险审查",
-          "prompt": "结合 Q4 席位增长核查 Northstar 的 2026 主服务协议，在周五沟通前标出续约风险点。",
-          "summary": "Northstar 第四季度活跃席位已超出合同约定量 27%，同时其 2026 主协议中有两项条款需在自动续约前修订。",
-          "f1": "第 8.2 条取消了数据安全事件下「12 个月服务费上限」的责任封顶。",
-          "f2": "自动续约窗口将在 22 天后触发，且涨价幅度被锁定在 3% 以内。",
-          "f3": "当前活跃席位达 68 人（合同约定 54 人），续约时可补齐 $16.8k 增购差额。",
-          "artifactTitle": "Northstar 续约备忘录.md",
-          "artifactBody": "客户：Northstar Labs（企业版）\n年合同额：$148,000 / 年\n\n建议推进动作\n1. 签约前在协议 §8.2 恢复 12 个月服务费责任上限。\n2. 提出 75 席位年付方案（按年付费立赠两个月）。\n3. 在 30 天续约通知期截止前发出书面修订函。",
-          "s1": "主协议 §8.2 — 双方在数据安全义务项下的赔偿责任不受年度服务费总额限制。",
-          "s2": "订单表 §3.1 — 除非提前 30 日书面通知，否则本订阅将自动续期 12 个月。",
-          "s3": "Q4 用量快照 — 峰值活跃席位 68（合同约定 54，10–12 月超额 +25.9%）。",
-          "metaALabel": "客户主体",
-          "metaBLabel": "年合同额",
-          "metaBValue": "$148,000 / 年",
-          "metaCLabel": "续约窗口",
-          "metaCValue": "剩余 22 天",
-          "actionsTitle": "建议修订动作",
-          "a1": "签约前在主协议 §8.2 恢复「12 个月服务费总额」责任上限。",
-          "a2": "提出 75 席位年付方案，按年付锁定费率并附赠两个月服务期。",
-          "a3": "在 30 天自动续约截止期前发出正式书面修订通知函。",
-          "q1": "起草发给 Northstar 法务团队的 §8.2 责任上限修订邮件",
-          "q2": "测算 75 席位两年期年付方案与 10% 折扣后的净增收"
+      "sections": {
+        "connectors": {
+          "title": "连接器",
+          "description": "为工作空间接入 MCP 服务与外部工具。",
+          "emptyTitle": "尚未配置连接器",
+          "emptyDescription": "登录后即可为组织添加首个连接器并管理访问授权。"
         },
-        "dpa": {
-          "title": "欧盟 DPA 条款比对",
-          "prompt": "将 Kestrel 修订版数据处理协议与我方标准 SCC 附件逐条比对，列出非标承诺。",
-          "summary": "在 Kestrel 修订稿中定位到 2 处偏离我方 GDPR 第 28 条基线的实质性修改。",
-          "f1": "第 5.4 条将安全事件通知时限从 72 小时压缩至 24 小时。",
-          "f2": "次级处理商变更从「提前 30 天异议权」改为了「事前书面批准」。",
-          "artifactTitle": "Kestrel DPA 修订回复.md",
-          "artifactBody": "条款反提案\n\n§5.4 事件通知：保持 48 小时初步通报，并在 72 小时内提交完整根因报告。\n附件二 次级处理商：提供提前 30 天邮件/订阅公告，客户保留异议解约权。",
-          "s1": "Kestrel DPA §5.4 — 处理方须在知悉任何疑似安全事件后二十四（24）小时内通知控制方。",
-          "s2": "标准 SCC 附件二 — 处理方维护公开次级处理商名录，变更前提前 30 日通知。",
-          "metaALabel": "合作方",
-          "metaBLabel": "合规基线",
-          "metaBValue": "GDPR 第 28 条",
-          "metaCLabel": "差异项",
-          "metaCValue": "2 处关键偏离",
-          "actionsTitle": "反修订建议",
-          "a1": "§5.4 保持 48 小时初步通报，并在 72 小时内提交完整根因报告。",
-          "a2": "次级处理方变更提供 30 天提前订阅通知与书面异议退出权。",
-          "a3": "直接沿用标准合同条款（SCC）附件二，避免定制化豁免。",
-          "q1": "将 Kestrel §5.4 原文与我方企业版标准兜底条款逐句比对",
-          "q2": "生成供隐私合规顾问签批的左右对照差异表"
+        "apiKeys": {
+          "title": "API 密钥",
+          "description": "创建带权限范围的服务端调用凭证。",
+          "emptyTitle": "尚未签发 API 密钥",
+          "emptyDescription": "登录后即可创建绑定当前租户、可设置有效期的 API 密钥。"
         },
-        "latency": {
-          "title": "结账延迟异常根因分析",
-          "prompt": "排查昨天亚太东部节点结账接口 P95 突破 400 毫秒的原因并给出修复方案。",
-          "summary": "结账主链路中存在未缓存的同步 Webhook 密钥读取，导致亚太东部高峰期 P95 升至 460 毫秒。",
-          "f1": "边缘网关日志显示，微信支付与支付宝高峰时段触发了 184 次串行密钥查询。",
-          "f2": "将验签密钥切入 5 分钟内存缓存后，P95 可回落至 44 毫秒。",
-          "artifactTitle": "故障根因报告 #412.md",
-          "artifactBody": "根本原因：apps/api/checkout.ts（L84–102）每次结账请求均同步直连 KMS 拉取密钥。\n\n修复方案：\n- 在 Worker 内存缓存当前有效签名密钥（TTL 300 秒）。\n- 密钥轮换时触发异步失效钩子。",
-          "s1": "14:22:09 UTC [ap-east-1] POST /v1/checkout 200 468ms — 密钥查询耗时 412ms",
-          "s2": "apps/api/checkout.ts:L84 — 每次请求未命中缓存直接读取租户密钥",
-          "metaALabel": "影响区域",
-          "metaBLabel": "峰值 P95",
-          "metaBValue": "468 ms → 44 ms",
-          "metaCLabel": "接口路径",
-          "actionsTitle": "修复方案",
-          "a1": "在计算节点内存中为当前 KMS 签名密钥增加 5 分钟 TTL 缓存。",
-          "a2": "保留密钥轮换事件的异步回调，确保换钥期间零中断刷新。",
-          "a3": "在亚太东区边缘节点补充 120 ms P95 回归告警阈值。",
-          "q1": "核查双密钥平滑轮换期间内存缓存的失效边界条件",
-          "q2": "起草发给受影响收银台商户的简明故障恢复说明"
-        }
-      },
-      "inbox": {
-        "filterPending": "待处理",
-        "filterResolved": "已处理",
-        "emptyFiltered": "当前视图下没有待处理事项。",
-        "resetDemo": "重置示例队列",
-        "triggerLabel": "触发来源",
-        "targetLabel": "变更对象",
-        "policyLabel": "策略校验",
-        "diffHeader": "待执行变更对比",
-        "approveAction": "批准并执行",
-        "dismissAction": "忽略",
-        "status": {
-          "pending": "待处理",
-          "approved": "已批准",
-          "dismissed": "已忽略"
+        "webhooks": {
+          "description": "当工作空间事件发生时接收 HMAC 签名的 HTTP 回调通知。",
+          "emptyTitle": "尚未注册 Webhook 端点",
+          "emptyDescription": "登录后即可添加回调地址、订阅事件类型并排查投递日志。"
         },
-        "items": {
-          "refund": {
-            "agent": "计费 Agent",
-            "title": "退还重复扣款账单 #INV-8841",
-            "meta": "网络重试期间客户银行卡被扣款两次（$288.00）。",
-            "time": "6 分钟前",
-            "trigger": "支付网关回调 · 重复扣款拦截",
-            "target": "Northstar Labs · 尾号 4242 信用卡",
-            "before": "账单 #INV-8841 · 已结算 2 笔重复扣款（$576.00）",
-            "after": "向尾号 4242 银行卡原路退还 $288.00 并发送退款回执",
-            "policy": "符合 $500 额度策略"
-          },
-          "clause": {
-            "agent": "法务 Agent",
-            "title": "发送主协议 §8.2 责任上限反修订稿",
-            "meta": "在 Northstar 续约协议中恢复 12 个月累计赔偿上限。",
-            "time": "24 分钟前",
-            "trigger": "知识库归档 · Northstar_MSA_2026.pdf",
-            "target": "第 8.2 条 · 赔偿责任限制",
-            "before": "§8.2 数据安全与保密违约不设责任上限",
-            "after": "§8.2 恢复 12 个月服务费上限（数据泄露设 2 倍封顶）",
-            "policy": "需法务负责人确认"
-          },
-          "webhook": {
-            "agent": "安全 Agent",
-            "title": "轮换即将过期的 Webhook 签名密钥",
-            "meta": "账单回调通道主签名密钥将在 48 小时后失效。",
-            "time": "1 小时前",
-            "trigger": "定时密钥生命周期巡检",
-            "target": "回调端点 ep_live_billing_hooks",
-            "before": "旧密钥 whsec_prod_4b81（48 小时后过期）",
-            "after": "启用新密钥 whsec_prod_9c20（保留 24 小时双密钥过渡）",
-            "policy": "零中断校验通过"
-          },
-          "pr": {
-            "agent": "研发 Agent",
-            "title": "合并 PR #418：为结账签名密钥启用缓存",
-            "meta": "修复亚太节点 P95 延迟飙升（+14 / -6 行，382 项测试通过）。",
-            "time": "2 小时前",
-            "trigger": "延迟告警 · 亚太东部 P95 > 400ms",
-            "before": "每次直连查询密钥 — P95 468 ms",
-            "after": "启用 5 分钟本地缓存 — P95 降至 44 ms",
-            "policy": "CI 校验全部通过"
-          }
+        "providerKeys": {
+          "title": "模型厂商密钥",
+          "description": "加密托管上游 AI 模型厂商的自有 API 密钥。",
+          "emptyTitle": "尚未保存厂商密钥",
+          "emptyDescription": "登录后即可安全保存上游模型厂商密钥以启用直连调用。"
         },
-        "auditTitle": "执行安全保障",
-        "auditIdempotent": "已绑定幂等执行键 · 自动拦截重复写入",
-        "auditRollback": "操作写入签名审计日志 · 支持 24 小时内回滚",
-        "shortcutHint": "快捷键：↑↓ 切换队列 · A 批准执行 · D 忽略"
-      },
-      "matrix": {
-        "meta": "{rows} 份文档 · {cols} 项字段",
-        "addColumn": "提取风险列",
-        "columnAdded": "已提取风险列",
-        "colDocument": "源文档",
-        "colValue": "年合同额",
-        "colNotice": "续约通知期",
-        "colCap": "赔偿上限",
-        "colRisk": "AI 风险标识",
-        "citationLabel": "原文条款核验",
-        "rows": {
-          "northstar": {
-            "notice": "提前 30 天书面",
-            "cap": "数据条款无上限",
-            "risk": "需修订",
-            "quote": "§8.2 — 双方在数据安全义务项下的赔偿责任不受年度服务费总额限制。"
-          },
-          "helios": {
-            "notice": "提前 60 天书面",
-            "cap": "12 个月服务费",
-            "risk": "标准条款",
-            "quote": "§4.1 — 双方累计赔偿责任总额不超过过去十二（12）个月实际支付的服务费。"
-          },
-          "kestrel": {
-            "notice": "提前 45 天书面",
-            "cap": "24 小时通报 SLA",
-            "risk": "高风险",
-            "quote": "§5.4 — 处理方须在知悉疑似安全事件后二十四（24）小时内通知控制方。"
-          },
-          "vanguard": {
-            "notice": "提前 30 天邮件",
-            "cap": "12 个月服务费",
-            "risk": "标准条款",
-            "quote": "§2.3 — 协议按年续签，提前 30 天电子通知即可变更，适用 12 个月责任上限。"
-          },
-          "meridian": {
-            "notice": "提前 30 天书面",
-            "cap": "年度费用 2 倍",
-            "risk": "标准条款",
-            "quote": "§6.1 — 本协议补充条款项下的累计赔偿上限为年度订阅服务费总额的两倍（2x）。"
-          },
-          "solstice": {
-            "notice": "提前 90 天书面",
-            "cap": "知识产权与数据无上限",
-            "risk": "需修订",
-            "quote": "§9.3 — 知识产权侵权抗辩与数据保密义务索赔不适用一般赔偿责任限额。"
-          }
+        "usage": {
+          "title": "用量",
+          "description": "实时查看 API 请求量、Token 消耗与配额上限。",
+          "emptyTitle": "暂无用量记录",
+          "emptyDescription": "登录后即可查看当前组织的实时用量明细。"
         },
-        "inspectorTitle": "原文条款核验",
-        "inspectorEmpty": "点击任意合同行以查看对应的原文依据与抽取字段。",
-        "openInWorkspace": "在协作画布中打开"
-      },
-      "settings": {
-        "subtitle": "管理「{workspace}」的成员权限、计费方案与网关凭证。",
-        "inviteAction": "邀请成员",
-        "invitedAction": "已发邀请",
-        "tabs": {
-          "members": "成员",
-          "billing": "账单",
-          "keys": "API 密钥"
+        "billing": {
+          "title": "账单",
+          "description": "管理积分余额、套餐方案、支付方式与账单发票。",
+          "emptyTitle": "暂无账单记录",
+          "emptyDescription": "登录后即可管理订阅方案、充值余额或下载账单凭证。"
         },
-        "billingDesc": "已启用 24 / 30 席位 · 按月结算",
-        "paymentRails": "支付通道",
-        "paymentRailsValue": "尾号 4242 信用卡 · 微信支付与支付宝已就绪",
-        "prodKey": "生产网关密钥",
-        "members": {
-          "aria": {
-            "name": "陈雅宁",
-            "role": "所有者"
-          },
-          "marcus": {
-            "name": "林致远",
-            "role": "管理员"
-          },
-          "sora": {
-            "name": "高桥空",
-            "role": "开发者"
-          },
-          "elena": {
-            "name": "周明澈",
-            "role": "待接受"
-          }
+        "settings": {
+          "title": "设置",
+          "description": "管理组织信息、团队成员、角色权限与安全配置。",
+          "emptyTitle": "登录后可管理工作空间设置",
+          "emptyDescription": "登录后即可邀请成员、配置角色权限并调整组织偏好。"
         }
       }
     },

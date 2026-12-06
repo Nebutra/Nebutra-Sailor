@@ -2,12 +2,15 @@ import { LoadingState, PageHeader } from "@nebutra/ui/layout";
 import { Card } from "@nebutra/ui/primitives";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { getAuth } from "@/lib/auth";
 import { getGrowthSummary } from "@/lib/warehouse/gold";
 
 async function TenantsContent() {
   const tc = await getTranslations("copy.tenantsPage");
-  const tenantId = process.env.DEFAULT_DASHBOARD_TENANT_ID || "demo_org";
+  const auth = await getAuth().catch(() => null);
+  const tenantId = auth?.orgId || process.env.DEFAULT_DASHBOARD_TENANT_ID || undefined;
   const summary = await getGrowthSummary(tenantId);
+  const displayTenant = summary.tenantId || "—";
 
   return (
     <>
@@ -18,7 +21,7 @@ async function TenantsContent() {
           <div className="rounded-[var(--radius-lg)] border border-neutral-7 bg-neutral-2 p-3">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-neutral-12">{summary.tenantId}</p>
+                <p className="truncate text-sm font-semibold text-neutral-12">{displayTenant}</p>
                 <p className="mt-1 text-xs text-neutral-10">
                   {tc("snapshot", { value0: summary.day ?? "N/A" })}
                 </p>
@@ -63,7 +66,7 @@ async function TenantsContent() {
           </div>
           <div className="grid grid-cols-12 items-center px-4 py-4 text-sm">
             <div className="col-span-4">
-              <p className="font-medium text-neutral-12">{summary.tenantId}</p>
+              <p className="font-medium text-neutral-12">{displayTenant}</p>
               <p className="text-xs text-neutral-10">
                 {tc("snapshot", { value0: summary.day ?? "N/A" })}
               </p>

@@ -19,7 +19,6 @@
  */
 
 import {
-  Analytics,
   Brain,
   Compass,
   CreditCard,
@@ -73,7 +72,7 @@ export const SOLUTION_GROUPS: SolutionGroup[] = [
   {
     id: "founder",
     auroraColors: ["var(--status-success)", "var(--status-warning)", "#34d399", "#fbbf24"],
-    solutionSlugs: ["china-vc", "global-vc", "fundraising", "product-insights"],
+    solutionSlugs: ["fundraising", "product-insights"],
   },
 ];
 
@@ -139,20 +138,6 @@ export const SOLUTIONS: Solution[] = [
     groupId: "ai-data",
     icon: Sparkles,
     contentCategory: "frontier",
-  },
-  {
-    slug: "china-vc",
-    type: "content",
-    groupId: "founder",
-    icon: Analytics,
-    contentCategory: "china-vc",
-  },
-  {
-    slug: "global-vc",
-    type: "content",
-    groupId: "founder",
-    icon: Globe,
-    contentCategory: "global-vc",
   },
   {
     slug: "fundraising",

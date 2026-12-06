@@ -411,7 +411,7 @@ export const CAPABILITY_FOLDERS: CapabilityFolder[] = [
     layout: "full",
     sourceStats: {
       unitCount: 1,
-      sourceFiles: 106,
+      sourceFiles: 107,
       testFiles: 58,
       readmes: 0,
     },

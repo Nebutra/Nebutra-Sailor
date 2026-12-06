@@ -8,7 +8,6 @@
  * ship to the browser directly (see layout.tsx CLIENT_NAMESPACES).
  */
 
-import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
 import {
   BlendMode,
   BookOpen,
@@ -23,7 +22,6 @@ import {
   Route,
   ShieldCheck,
   Sparkles,
-  Wrench,
 } from "@nebutra/icons";
 import type { ComponentType } from "react";
 import { createPublicDocsUrl } from "@/lib/docs-links";
@@ -64,14 +62,6 @@ export const RESOURCES: ResourceLink[] = [
     icon: FileText,
     href: createPublicDocsUrl(),
     external: true,
-  },
-  {
-    id: "forge",
-    groupId: "developers",
-    icon: Wrench,
-    href: getBrandOrigin("forge"),
-    external: true,
-    site: "nebutra",
   },
   {
     id: "blog",

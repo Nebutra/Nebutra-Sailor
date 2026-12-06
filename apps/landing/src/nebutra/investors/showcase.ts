@@ -1,7 +1,6 @@
 import { brand } from "@nebutra/brand/metadata";
 import type { StaticImageData } from "next/image";
 import acme from "./shots/acme.webp";
-import forge from "./shots/forge.webp";
 import kcq from "./shots/kcq.webp";
 import router from "./shots/router.webp";
 
@@ -14,7 +13,7 @@ import router from "./shots/router.webp";
  * The `copy` key is the product's line under `sitePages.investors.products`.
  */
 export interface ShowcaseItem {
-  id: "router" | "forge" | "kcq";
+  id: "router" | "kcq";
   name: string;
   domain: string;
   href: string;
@@ -32,7 +31,6 @@ const live = (sub: string, name: string, shot: StaticImageData, id: ShowcaseItem
 
 export const SHOWCASE: readonly ShowcaseItem[] = [
   live("router", "Router", router, "router"),
-  live("forge", "Forge", forge, "forge"),
   live("kcq", "KCQ", kcq, "kcq"),
 ];
 

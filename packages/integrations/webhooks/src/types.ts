@@ -173,6 +173,22 @@ export interface WebhookDeadLetterStore {
   clear?(): Promise<void>;
 }
 
+/**
+ * Pluggable persistent state store for custom self-hosted webhook endpoints,
+ * messages, and delivery attempts (e.g. PostgreSQL via Prisma or Redis).
+ */
+export interface WebhookStateStore {
+  saveEndpoint(endpoint: WebhookEndpoint): Promise<void>;
+  getEndpoint(endpointId: string): Promise<WebhookEndpoint | null>;
+  deleteEndpoint(endpointId: string): Promise<void>;
+  listEndpoints(tenantId: string): Promise<WebhookEndpoint[]>;
+  saveMessage(message: WebhookMessage): Promise<void>;
+  getMessage(messageId: string): Promise<WebhookMessage | null>;
+  recordAttempt(attempt: WebhookDeliveryAttempt): Promise<void>;
+  listAttempts(messageId: string): Promise<WebhookDeliveryAttempt[]>;
+  clear?(): Promise<void>;
+}
+
 // ── Provider Interface ──────────────────────────────────────────────────────
 
 /**
@@ -273,6 +289,9 @@ export interface CustomProviderConfig {
 
   /** Optional durable dead-letter store adapter for exhausted deliveries. */
   deadLetterStore?: WebhookDeadLetterStore;
+
+  /** Optional durable state store for endpoints, messages, and delivery attempts. */
+  stateStore?: WebhookStateStore;
 }
 
 export type WebhookConfig = CustomProviderConfig;

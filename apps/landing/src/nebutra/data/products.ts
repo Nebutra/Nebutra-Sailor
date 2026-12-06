@@ -34,16 +34,6 @@ export const PRODUCTS: readonly Product[] = [
     domain: at("router"),
   },
   {
-    id: "forge",
-    name: "Forge",
-    line: "Swiss-army knife for online tools.",
-    what: "184 tools, in the browser or as API / MCP.",
-    whatZh: "184 个工具，浏览器里直接用，也能走 API / MCP。",
-    category: "Developer",
-    href: `https://${at("forge")}`,
-    domain: at("forge"),
-  },
-  {
     id: "kcq",
     name: "KCQ",
     line: "Charts that read back.",

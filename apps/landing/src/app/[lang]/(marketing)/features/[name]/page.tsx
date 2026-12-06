@@ -125,12 +125,7 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
 
 type PageProps = { entry: PackageFeatureEntry; locale: Lang; t: PackageCatalogTranslator };
 
-const EXCLUDED_PRODUCT_PACKAGES = new Set([
-  "forge-dns-leak",
-  "forge-runtime",
-  "prepaid-wallet",
-  "router-supply",
-]);
+const EXCLUDED_PRODUCT_PACKAGES = new Set(["prepaid-wallet", "router-supply"]);
 
 /** A domain: how it fits together, what it owns, its code, and every package in it. */
 function DomainPage({ entry, locale, t }: PageProps) {

@@ -31,7 +31,7 @@ AI gateway in one command.
 - [Sailor](${base}/sailor): The open-source (Apache-2.0) production layer, \`npx create-sailor@latest\`
 - [Sailor Compare](${base}/sailor/compare): Side-by-side comparison with other SaaS starters
 - [Design System](${getBrandOrigin("design")}/): Live component catalog, W3C DTCG tokens, 541 Geist icons, and 9 design languages
-- [Forge](${getBrandOrigin("forge")}/): Online tool station (codecs, text, hashing, documents)
+- [Router](${getBrandOrigin("router")}/): Multi-provider AI model gateway and API market
 - [Features](${base}/features): Capability catalog (auth, billing, tenancy, AI, …)
 - [Pricing](${base}/pricing): Plans, credits, and Sailor support plans
 - [Blog](${base}/blog): Engineering and product writing
@@ -71,7 +71,6 @@ set it; people review it in the browser; then it is pulled onto a project.
 ## Machine-readable indexes
 
 - [Product capabilities](${base}/capabilities.json)
-- [Forge tool catalog](${getBrandOrigin("forge")}/api/tools.json)
 - [Blog RSS](${base}/api/blog/rss)
 - [Blog Atom](${base}/api/blog/atom)
 - [Blog JSON Feed](${base}/api/blog/feed.json)

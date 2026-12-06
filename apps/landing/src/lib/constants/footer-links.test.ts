@@ -1,18 +1,19 @@
-import { getBrandOrigin } from "@nebutra/brand/metadata-helpers";
 import { describe, expect, it } from "vitest";
+import { createPublicDocsUrl } from "@/lib/docs-links";
 import { FOOTER_COLUMNS } from "./footer-links";
 
 describe("landing footer columns", () => {
-  it("exposes a follow link to the public Forge origin", () => {
+  it("exposes the public documentation link and omits retired Forge/Ideas links", () => {
     const product = FOOTER_COLUMNS.find((column) => column.titleKey === "product");
-    const forge = product?.links.find((link) => link.labelKey === "forge");
+    const resources = FOOTER_COLUMNS.find((column) => column.titleKey === "resources");
+    const docs = product?.links.find((link) => link.labelKey === "docs");
 
-    expect(forge).toEqual({
-      labelKey: "forge",
-      href: getBrandOrigin("forge"),
+    expect(docs).toEqual({
+      labelKey: "docs",
+      href: createPublicDocsUrl(),
       external: true,
-      site: "nebutra",
     });
-    expect(forge?.href).toMatch(/^https:\/\//);
+    expect(product?.links.find((link) => link.labelKey === "forge")).toBeUndefined();
+    expect(resources?.links.find((link) => link.labelKey === "ideas")).toBeUndefined();
   });
 });

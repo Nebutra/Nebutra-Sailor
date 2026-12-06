@@ -8,4 +8,4 @@ export {
   registerMarketingGsap,
   ScrollTrigger,
 } from "./helpers/runtime";
-export { gsapFrom, gsapMoveTo, gsapPresence, useGsapEntrance } from "./hooks/use-entrance";
+export { gsapFrom, gsapPresence, useGsapEntrance } from "./hooks/use-entrance";

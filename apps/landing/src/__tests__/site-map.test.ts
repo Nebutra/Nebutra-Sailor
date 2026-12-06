@@ -76,8 +76,7 @@ describe("site map", () => {
     }
   });
 
-  it("Ideas belongs to Building — it is the open board of ideas and needs, not the essays", () => {
-    expect(listed.get("/ideas")?.section).toBe("building");
+  it("keeps the Journal section anchored at /blog", () => {
     expect(SECTIONS.find((s) => s.id === "journal")?.path).toBe("/blog");
   });
 });
@@ -88,7 +87,7 @@ describe("pageAt", () => {
     expect(pageAt("/")?.path).toBe("/");
     expect(pageAt("/changelog")?.chrome).toBe("over-dark");
     expect(pageAt("/changelog/1.8.0")?.path).toBe("/changelog/[version]");
-    expect(pageAt("/solutions/china-vc/abc")?.path).toBe("/solutions/china-vc/[id]");
+    expect(pageAt("/solutions/architecture")?.path).toBe("/solutions/[slug]");
     expect(pageAt("/blog/tag/ai")?.path).toBe("/blog/tag/[tag]");
     expect(pageAt("/sailor/studio/frame")?.chrome).toBe("bare");
     // Studio is a tool: top bar, no footer, the rest of the viewport.

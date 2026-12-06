@@ -10,10 +10,6 @@ const capabilityCardSource = readFileSync(
   path.join(process.cwd(), "src/components/landing/capability-cards/CapabilityCard.tsx"),
   "utf8",
 );
-const useCasesSectionSource = readFileSync(
-  path.join(process.cwd(), "src/components/landing/use-cases/UseCasesSection.tsx"),
-  "utf8",
-);
 const aiConstellationMarqueeSource = readFileSync(
   path.join(process.cwd(), "src/components/landing/AIConstellationMarquee.tsx"),
   "utf8",
@@ -109,11 +105,7 @@ describe("landing UI governance", () => {
     expect(designSystemSectionSource).not.toContain(EXTERNAL_TASTE_PREFIX);
   });
 
-  it("consumes design-system kinetic patterns for use-case, AI provider, and command CTA surfaces", () => {
-    expect(useCasesSectionSource).toContain('from "@nebutra/ui/patterns"');
-    expect(useCasesSectionSource).toContain("<KineticMorphSurface");
-    expect(useCasesSectionSource).not.toContain(EXTERNAL_TASTE_PREFIX);
-
+  it("consumes design-system kinetic patterns for AI provider and command CTA surfaces", () => {
     expect(aiConstellationMarqueeSource).toContain('from "@nebutra/ui/patterns"');
     expect(aiConstellationMarqueeSource).toContain("<KineticSignalMarquee");
     expect(aiConstellationMarqueeSource).not.toContain(EXTERNAL_TASTE_PREFIX);
@@ -124,14 +116,6 @@ describe("landing UI governance", () => {
     expect(commandInstallBoxSource).not.toContain(EXTERNAL_TASTE_PREFIX);
     expect(finalCtaSource).toContain("<CommandInstallBox");
     expect(finalCtaSource).toContain("heroContent.command");
-  });
-
-  it("keeps use-case demo mockups out of the mobile landing flow", () => {
-    expect(useCasesSectionSource).toContain("hidden w-full");
-    expect(useCasesSectionSource).toContain("lg:block");
-    expect(useCasesSectionSource).toContain("order-1");
-    expect(useCasesSectionSource).toContain("lg:order-1");
-    expect(useCasesSectionSource).not.toContain("scale-[0.55]");
   });
 
   it("does not render dense desktop demos in the mobile landing flow", () => {

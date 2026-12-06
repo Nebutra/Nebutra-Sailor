@@ -2710,66 +2710,6 @@
           }
         }
       },
-      "china-vc": {
-        "label": "中國 VC 解決方案",
-        "tagline": "中國主流直投機構，按賽道、型別、投資體量可搜可篩。",
-        "hero": {
-          "eyebrow": "中國 VC",
-          "title": "找到對的",
-          "titleAccent": "中國投資人",
-          "summary": "覆蓋中國主流直投機構的可搜尋資料庫——按賽道、型別、投資體量篩選。"
-        },
-        "useCases": {
-          "uc1": {
-            "title": "按賽道篩選",
-            "body": "標準化賽道——快速鎖定你所在領域的投資人。"
-          },
-          "uc2": {
-            "title": "看活躍度訊號",
-            "body": "累計投資體量反映誰出手最多。"
-          },
-          "uc3": {
-            "title": "直達官方入口",
-            "body": "每家機構一鍵直達官網。"
-          }
-        },
-        "faq": {
-          "faq1": {
-            "q": "收錄了哪些機構？",
-            "a": "覆蓋中國主流直投機構，跨階段與賽道。"
-          }
-        }
-      },
-      "global-vc": {
-        "label": "全球 VC 解決方案",
-        "tagline": "全球知名投資機構——從 Y Combinator 到多階段基金。",
-        "hero": {
-          "eyebrow": "全球 VC",
-          "title": "對接",
-          "titleAccent": "全球投資人",
-          "summary": "精選的全球頭部投資機構目錄——加速器、種子、多階段與成長基金——按領域、型別、地區篩選。"
-        },
-        "useCases": {
-          "uc1": {
-            "title": "從加速器到成長期",
-            "body": "Y Combinator、a16z、紅杉、Accel 等——覆蓋各個階段。"
-          },
-          "uc2": {
-            "title": "按方向篩選",
-            "body": "按領域(AI、金融科技、加密、生物…)、型別與地區收窄。"
-          },
-          "uc3": {
-            "title": "直達官方入口",
-            "body": "每家基金一鍵直達官網。"
-          }
-        },
-        "faq": {
-          "faq1": {
-            "q": "名單怎麼選的？",
-            "a": "人工精選的全球公認投資機構，資料整理自公開資訊。"
-          }
-        }
-      },
       "fundraising": {
         "label": "創業融資",
         "tagline": "向對的投資人融資的實操手冊。",
@@ -2879,9 +2819,7 @@
     },
     "meta": {
       "indexTitle": "解決方案 | {brandName}",
-      "indexDescription": "為出海創業者準備的場景手冊——出海、增長、架構治理、AI 與融資的最佳實踐。",
-      "chinaVcProfileTitle": "{name} — 投資機構畫像 | {brandName}",
-      "chinaVcProfileDescriptionFallback": "{name} 的投資主線、賽道、階段與代表案例。"
+      "indexDescription": "為出海創業者準備的場景手冊——出海、增長、架構治理、AI 與融資的最佳實踐。"
     }
   },
   "solutionsNav": {
@@ -2924,14 +2862,6 @@
         "label": "未來前沿",
         "tagline": "來自落地最前沿的一線觀察。"
       },
-      "china-vc": {
-        "label": "中國 VC 解決方案",
-        "tagline": "中國主流直投機構，按賽道、型別、投資體量可搜可篩。"
-      },
-      "global-vc": {
-        "label": "全球 VC 解決方案",
-        "tagline": "全球知名投資機構——從 Y Combinator 到多階段基金。"
-      },
       "fundraising": {
         "label": "創業融資",
         "tagline": "向對的投資人融資的實操手冊。"
@@ -2955,9 +2885,6 @@
       "docs": {
         "label": "文件",
         "tagline": "API 文件與指南"
-      },
-      "forge": {
-        "tagline": "線上編解碼、文本、雜湊與文件工具"
       },
       "blog": {
         "label": "部落格",
@@ -3033,10 +2960,6 @@
         "title": "Router",
         "description": "相容 OpenAI 的模型邊。"
       },
-      "forge": {
-        "title": "Forge",
-        "description": "工具站與 Agent 呼叫 API。"
-      },
       "sso": {
         "title": "使用{brandNameCn}登入",
         "description": "OIDC 簽發在 sso。第三方應用註冊尚未自助開通。"
@@ -3060,36 +2983,12 @@
   },
   "playbookCatalog": {
     "categories": {
-      "ai": {
-        "label": "AI 與 Agent",
-        "description": "可觀察其端到端執行的 agent 執行時與多步流水線。"
-      },
       "design": {
         "label": "設計與主題",
         "description": "塑造品牌系統——調色盤、字型、動效——並即時預覽。"
-      },
-      "compose": {
-        "label": "嵌入與編排",
-        "description": "視覺化編排工作流，並把 Sailor 介面嵌入任意位置。"
-      },
-      "os": {
-        "label": "作業系統",
-        "description": "構建在平臺之上的一體化操作面板。"
       }
     },
     "items": {
-      "layer0": {
-        "title": "Layer 0 能力迴環",
-        "description": "觀察一次能力請求走完 感知 → 規劃 → 執行 → 校驗 的完整迴環。"
-      },
-      "agent-runtime": {
-        "title": "Agent Runtime 語法",
-        "description": "多步驟 agent 執行時——tool registry、流式 UI、MCP 接入。"
-      },
-      "cinema": {
-        "title": "Cinema 電影導演流水線",
-        "description": "把分鏡、拍攝、剪輯串成一條多 agent 流水線的短片生成。"
-      },
       "sailor-studio": {
         "description": "選定專案的外觀，在真實頁面上預覽，一條命令落地。"
       },
@@ -3100,17 +2999,6 @@
       "icon-library": {
         "title": "圖示庫",
         "description": "瀏覽全部 541 個 Geist 圖示——tree-shakable、單字重 TSX 元件。"
-      },
-      "canvas": {
-        "title": "Canvas 節點圖編輯器",
-        "description": "用於視覺化編排 agent 工作流的無限節點圖畫布。"
-      },
-      "embed": {
-        "title": "嵌入 Demo",
-        "description": "用一段嵌入程式碼把 Sailor 介面塞進任意頁面。"
-      },
-      "startup-os": {
-        "description": "在 Sailor 上經營一家創業公司的一體化操作面板。"
       }
     },
     "page": {
@@ -3821,6 +3709,71 @@
       "body": "與團隊一起登入，邀請同事加入，在任何裝置上接著上次的進度繼續。免費開始，無需綁卡。",
       "primaryLabel": "免費開始",
       "secondaryLabel": "檢視價格"
+    },
+    "appDemo": {
+      "pageTitle": "工作台",
+      "pageDescription": "多租戶 SaaS 應用殼層，內建連接器、API 金鑰、Webhook、模型供應商金鑰、用量計量與帳單管理。",
+      "navAria": "主導覽",
+      "openMenu": "開啟導覽選單",
+      "backToSite": "返回官網",
+      "signIn": "登入",
+      "signInToConfigure": "登入後開始設定",
+      "groups": {
+        "build": "建置",
+        "developers": "開發者工具",
+        "workspace": "工作空間"
+      },
+      "nav": {
+        "connectors": "連接器",
+        "apiKeys": "API 金鑰",
+        "providerKeys": "模型供應商金鑰",
+        "usage": "用量",
+        "billing": "帳單",
+        "settings": "設定"
+      },
+      "sections": {
+        "connectors": {
+          "title": "連接器",
+          "description": "為工作空間接入 MCP 服務與外部工具。",
+          "emptyTitle": "尚未設定連接器",
+          "emptyDescription": "登入後即可為組織新增首個連接器並管理存取授權。"
+        },
+        "apiKeys": {
+          "title": "API 金鑰",
+          "description": "建立附權限範圍的伺服器端呼叫憑證。",
+          "emptyTitle": "尚未核發 API 金鑰",
+          "emptyDescription": "登入後即可建立綁定目前租戶且可設定有效期的 API 金鑰。"
+        },
+        "webhooks": {
+          "description": "當工作空間事件發生時接收 HMAC 簽章的 HTTP 回呼通知。",
+          "emptyTitle": "尚未註冊 Webhook 端點",
+          "emptyDescription": "登入後即可新增回呼網址、訂閱事件類型並檢視投遞紀錄。"
+        },
+        "providerKeys": {
+          "title": "模型供應商金鑰",
+          "description": "加密託管上游 AI 模型供應商的自有 API 金鑰。",
+          "emptyTitle": "尚未儲存供應商金鑰",
+          "emptyDescription": "登入後即可安全儲存上游模型供應商金鑰以啟用直連呼叫。"
+        },
+        "usage": {
+          "title": "用量",
+          "description": "即時檢視 API 請求量、Token 消耗與配額上限。",
+          "emptyTitle": "尚無用量紀錄",
+          "emptyDescription": "登入後即可檢視目前組織的即時用量明細。"
+        },
+        "billing": {
+          "title": "帳單",
+          "description": "管理點數餘額、方案、付款方式與帳單發票。",
+          "emptyTitle": "尚無帳單紀錄",
+          "emptyDescription": "登入後即可管理訂閱方案、加值餘額或下載帳單憑證。"
+        },
+        "settings": {
+          "title": "設定",
+          "description": "管理組織資訊、團隊成員、角色權限與安全原則。",
+          "emptyTitle": "登入後可管理工作空間設定",
+          "emptyDescription": "登入後即可邀請成員、設定角色權限並調整組織偏好。"
+        }
+      }
     },
     "features": {
       "eyebrow": "功能",
