@@ -1,7 +1,4 @@
 {
-  "productPricing": {
-    "usageBalance": "Choose a top-up amount in the range above. Balance pays for metered API usage; model rates are shown in Router."
-  },
   "nav": {
     "features": "Funkcje",
     "solutions": "Rozwiązania",

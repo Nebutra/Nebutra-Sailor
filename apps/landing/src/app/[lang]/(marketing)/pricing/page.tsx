@@ -31,7 +31,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale: lang as Locale, namespace: "metadata" });
   const tp = await getTranslations({ locale: lang as Locale, namespace: "productPricing" });
   return buildPageMetadata({
-    title: `${tp("title")} — ${t("title")}`,
+    title: `${tp("title", { brandName: brand.name })} — ${t("title")}`,
     description: tp("description"),
     path: "/pricing",
     locale: lang as Locale,
@@ -75,16 +75,23 @@ const VISUALS: Record<
   },
 };
 
+const USAGE_NOTE_KEYS: Record<string, "usageBalanceRouter" | "usageBalanceKcq"> = {
+  router: "usageBalanceRouter",
+  kcq: "usageBalanceKcq",
+};
+
 async function PaidProductPricing({ lang }: { lang: string }) {
   const t = await getTranslations({ locale: lang, namespace: "productPricing" });
   const zh = lang.startsWith("zh");
   const PRICING_PRODUCTS = PRODUCTS.map((p) => {
     const v = VISUALS[p.id];
+    const usageKey = USAGE_NOTE_KEYS[p.id];
     return {
       id: p.id,
       name: p.name,
       href: p.href,
       what: zh ? p.whatZh : p.what,
+      usageNote: usageKey ? t(usageKey) : undefined,
       domain: p.domain,
       glyph: GLYPHS[p.id],
       visual: v

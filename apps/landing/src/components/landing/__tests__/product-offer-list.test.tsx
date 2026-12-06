@@ -122,4 +122,50 @@ describe("public product pricing", () => {
     expect(html).toContain("/images/product/router-shelf-m.avif");
     expect(html).toContain("/images/product/router-shelf-m.webp");
   });
+  it("renders per-product usage notes without coupling Router and KCQ balances", () => {
+    const html = renderToStaticMarkup(
+      <ProductOfferList
+        offers={[
+          {
+            id: "router_topup",
+            product: "router",
+            name: "Router balance",
+            account: "workspace",
+            kind: "balance",
+            customAmount: { USD: { min: 5, max: 10000 } },
+            grants: {},
+          },
+          {
+            id: "kcq_topup",
+            product: "kcq",
+            name: "KCQ AI balance",
+            account: "workspace",
+            kind: "balance",
+            customAmount: { USD: { min: 5, max: 1000 } },
+            grants: {},
+          },
+        ]}
+        products={[
+          {
+            id: "router",
+            name: "Router",
+            href: "https://router.example.com",
+            usageNote: en.productPricing.usageBalanceRouter,
+          },
+          {
+            id: "kcq",
+            name: "KCQ",
+            href: "https://kcq.example.com",
+            usageNote: en.productPricing.usageBalanceKcq,
+          },
+        ]}
+        locale="en"
+        t={t}
+      />,
+    );
+    expect(html).toContain(en.productPricing.usageBalanceRouter);
+    expect(html).toContain(en.productPricing.usageBalanceKcq);
+    expect(en.productPricing.usageBalanceRouter).not.toContain("KCQ");
+    expect(en.productPricing.usageBalanceKcq).not.toContain("Router");
+  });
 });

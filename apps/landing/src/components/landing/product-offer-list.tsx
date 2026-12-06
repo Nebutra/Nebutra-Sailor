@@ -14,6 +14,8 @@ export interface PricingProduct {
   href: string;
   /** What the product is, one line. */
   what?: string;
+  /** Product-specific explanation of what a metered balance top-up covers. */
+  usageNote?: string;
   /** Bare domain, shown in the window's title bar. */
   domain?: string;
   /** A real capture of the product, shown in a window. */
@@ -154,6 +156,7 @@ export function ProductOfferList({
                     <BalanceBlock
                       key={offer.id}
                       offer={offer}
+                      usageNote={product?.usageNote}
                       money={money}
                       moneyShort={moneyShort}
                       t={t}
@@ -338,11 +341,13 @@ function PriceRow({
 
 function BalanceBlock({
   offer,
+  usageNote,
   money,
   moneyShort,
   t,
 }: {
   offer: PublicOffer;
+  usageNote?: string;
   money: (amount: number, currency: string) => string;
   moneyShort: (amount: number, currency: string) => string;
   t: PricingTranslator;
@@ -359,7 +364,7 @@ function BalanceBlock({
         ) : null}
         <p className="mt-2 text-sm text-foreground">{t("topUpRange")}</p>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-          {t("usageBalance")}
+          {usageNote ?? t("usageBalance")}
         </p>
       </div>
       <div className="mt-6 overflow-hidden rounded-lg border border-border">

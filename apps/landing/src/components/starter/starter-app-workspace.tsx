@@ -1,20 +1,28 @@
 "use client";
 
-import { BrandMark, BrandWordmark } from "@nebutra/brand";
+import { BrandMark } from "@nebutra/brand";
 import {
   ArrowLeft,
-  BarChart,
+  ArrowUp,
   Check,
-  CheckCircle,
   ChevronUpDown,
-  CreditCard,
-  Gauge,
-  Key,
+  Command,
+  Cross,
+  FileText,
+  GridSquare,
+  Inbox,
   Plus,
+  SettingsGear,
   ShieldCheck,
-  Users,
+  SidebarLeft,
+  SidebarRight,
+  Sparkles,
 } from "@nebutra/icons";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Badge,
   Button,
   CopyButton,
@@ -24,966 +32,1349 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  Input,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-  ToggleGroup,
-  ToggleGroupItem,
 } from "@nebutra/ui/primitives";
+import { cn } from "@nebutra/ui/utils";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { MarketLocalePicker } from "@/components/ui/market-locale-picker";
-import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { Link } from "@/i18n/navigation";
 
-type AppView = "overview" | "analytics" | "team" | "billing" | "security";
-type WorkspaceKey = "core" | "enterprise";
-type EventCategory = "all" | "auth" | "billing" | "api";
-type MemberFilter = "all" | "admins" | "mfa";
-type BillingCycle = "monthly" | "yearly";
+type Surface = "workspace" | "inbox" | "matrix" | "settings";
+type RunId = "renewal" | "dpa" | "latency";
+type InspectorTab = "artifact" | "sources";
+type InboxDecision = "pending" | "approved" | "dismissed";
 
-interface WorkspaceProfile {
-  key: WorkspaceKey;
-  suffixKey: "wsCore" | "wsEnterprise";
-  planKey: "planPro" | "planBusiness";
-  initials: string;
-  slug: string;
-  seatsUsed: number;
-  seatsTotal: number;
-  requests30d: string;
-  p95Latency: string;
-  mrrMonthly: number;
-  mrrYearly: number;
-  totalEvents: string;
-  activeUsers: string;
-  conversions: string;
-  revenue30d: string;
-  bars: number[];
-  regions: Array<{ key: "regionUs" | "regionEu" | "regionAp"; pct: number; widthClass: string }>;
-  endpoints: Array<{ method: string; path: string; calls: string; p95: string; ok: string }>;
-  keys: Array<{ id: string; name: string; masked: string; scope: string }>;
-  invoices: Array<{ id: string; period: string; amount: string }>;
+interface CustomTurn {
+  id: string;
+  prompt: string;
+  contextTags: string[];
+  answer: string;
 }
 
-const WORKSPACES: Record<WorkspaceKey, WorkspaceProfile> = {
-  core: {
-    key: "core",
-    suffixKey: "wsCore",
-    planKey: "planPro",
-    initials: "CO",
-    slug: "core",
-    seatsUsed: 24,
-    seatsTotal: 30,
-    requests30d: "1.42M",
-    p95Latency: "48 ms",
-    mrrMonthly: 288,
-    mrrYearly: 240,
-    totalEvents: "428,640",
-    activeUsers: "1,842",
-    conversions: "314",
-    revenue30d: "$14,820",
-    bars: [42, 48, 45, 56, 62, 58, 70, 68, 76, 74, 82, 88, 84, 94],
-    regions: [
-      { key: "regionUs", pct: 48, widthClass: "w-1/2" },
-      { key: "regionAp", pct: 34, widthClass: "w-1/3" },
-      { key: "regionEu", pct: 18, widthClass: "w-1/5" },
+interface SourceExcerpt {
+  index: number;
+  file: string;
+  location: string;
+  quote: string;
+}
+
+interface RunSpec {
+  id: RunId;
+  titleKey: string;
+  promptKey: string;
+  contextTags: string[];
+  duration: string;
+  steps: Array<{ tool: string; latency: string }>;
+  summaryKey: string;
+  findingKeys: string[];
+  artifactTitleKey: string;
+  artifactBodyKey: string;
+  sources: Array<{ index: number; file: string; location: string; quoteKey: string }>;
+}
+
+const RUNS: Record<RunId, RunSpec> = {
+  renewal: {
+    id: "renewal",
+    titleKey: "runs.renewal.title",
+    promptKey: "runs.renewal.prompt",
+    contextTags: ["@Vault", "@Billing"],
+    duration: "1.4s",
+    steps: [
+      { tool: "vault.search('enterprise_msa_2026')", latency: "320 ms" },
+      { tool: "billing.seat_delta('northstar')", latency: "180 ms" },
+      { tool: "citations.verify(3)", latency: "90 ms" },
     ],
-    endpoints: [
-      { method: "POST", path: "/v1/ai/completions", calls: "612.4k", p95: "64 ms", ok: "99.98%" },
+    summaryKey: "runs.renewal.summary",
+    findingKeys: ["runs.renewal.f1", "runs.renewal.f2", "runs.renewal.f3"],
+    artifactTitleKey: "runs.renewal.artifactTitle",
+    artifactBodyKey: "runs.renewal.artifactBody",
+    sources: [
       {
-        method: "GET",
-        path: "/v1/workspaces/members",
-        calls: "428.1k",
-        p95: "29 ms",
-        ok: "99.99%",
-      },
-      { method: "POST", path: "/v1/billing/meter", calls: "241.8k", p95: "41 ms", ok: "100%" },
-      {
-        method: "POST",
-        path: "/v1/webhooks/dispatch",
-        calls: "139.2k",
-        p95: "52 ms",
-        ok: "99.96%",
-      },
-    ],
-    keys: [
-      {
-        id: "prod-gw",
-        name: "Production Gateway",
-        masked: "sk_live_core_9f2a••••7c14",
-        scope: "read:events · write:webhooks",
+        index: 1,
+        file: "Northstar_MSA_2026.pdf",
+        location: "§8.2 · p.14",
+        quoteKey: "runs.renewal.s1",
       },
       {
-        id: "billing-sync",
-        name: "Billing Worker",
-        masked: "sk_live_core_4b81••••2e09",
-        scope: "admin:billing · read:seats",
+        index: 2,
+        file: "Northstar_OrderForm.pdf",
+        location: "§3.1 · p.2",
+        quoteKey: "runs.renewal.s2",
       },
-    ],
-    invoices: [
-      { id: "INV-2026-11", period: "2026-11-01", amount: "$288.00" },
-      { id: "INV-2026-10", period: "2026-10-01", amount: "$288.00" },
-      { id: "INV-2026-09", period: "2026-09-01", amount: "$240.00" },
+      {
+        index: 3,
+        file: "Usage_Telemetry_Q4.csv",
+        location: "row 118",
+        quoteKey: "runs.renewal.s3",
+      },
     ],
   },
-  enterprise: {
-    key: "enterprise",
-    suffixKey: "wsEnterprise",
-    planKey: "planBusiness",
-    initials: "EN",
-    slug: "enterprise",
-    seatsUsed: 68,
-    seatsTotal: 80,
-    requests30d: "4.86M",
-    p95Latency: "39 ms",
-    mrrMonthly: 1_240,
-    mrrYearly: 1_030,
-    totalEvents: "1,940,220",
-    activeUsers: "6,410",
-    conversions: "892",
-    revenue30d: "$48,650",
-    bars: [58, 64, 60, 72, 75, 79, 82, 80, 86, 91, 89, 95, 92, 98],
-    regions: [
-      { key: "regionUs", pct: 54, widthClass: "w-3/5" },
-      { key: "regionEu", pct: 28, widthClass: "w-1/3" },
-      { key: "regionAp", pct: 18, widthClass: "w-1/5" },
+  dpa: {
+    id: "dpa",
+    titleKey: "runs.dpa.title",
+    promptKey: "runs.dpa.prompt",
+    contextTags: ["@Vault"],
+    duration: "1.9s",
+    steps: [
+      { tool: "vault.diff('eu_dpa_v3', 'kestrel_redline')", latency: "610 ms" },
+      { tool: "policy.check('gdpr_art28')", latency: "240 ms" },
+      { tool: "citations.verify(2)", latency: "110 ms" },
     ],
-    endpoints: [
-      { method: "POST", path: "/v1/ai/completions", calls: "2.18M", p95: "51 ms", ok: "99.99%" },
-      { method: "POST", path: "/v1/auth/sso/verify", calls: "1.12M", p95: "24 ms", ok: "100%" },
-      { method: "POST", path: "/v1/audit/stream", calls: "942.0k", p95: "31 ms", ok: "99.99%" },
-      { method: "POST", path: "/v1/billing/meter", calls: "618.4k", p95: "37 ms", ok: "100%" },
-    ],
-    keys: [
+    summaryKey: "runs.dpa.summary",
+    findingKeys: ["runs.dpa.f1", "runs.dpa.f2"],
+    artifactTitleKey: "runs.dpa.artifactTitle",
+    artifactBodyKey: "runs.dpa.artifactBody",
+    sources: [
       {
-        id: "enterprise-edge",
-        name: "Enterprise Edge",
-        masked: "sk_live_ent_7d3c••••9a81",
-        scope: "admin:org · read:audit",
+        index: 1,
+        file: "Kestrel_DPA_Redline.docx",
+        location: "§5.4 · p.7",
+        quoteKey: "runs.dpa.s1",
       },
       {
-        id: "release-ci",
-        name: "Release Pipeline",
-        masked: "sk_live_ent_1a04••••5f62",
-        scope: "write:deployments",
+        index: 2,
+        file: "Standard_SCC_Annex.pdf",
+        location: "Annex II · p.3",
+        quoteKey: "runs.dpa.s2",
       },
     ],
-    invoices: [
-      { id: "INV-2026-11", period: "2026-11-01", amount: "$1,240.00" },
-      { id: "INV-2026-10", period: "2026-10-01", amount: "$1,240.00" },
-      { id: "INV-2026-09", period: "2026-09-01", amount: "$1,120.00" },
+  },
+  latency: {
+    id: "latency",
+    titleKey: "runs.latency.title",
+    promptKey: "runs.latency.prompt",
+    contextTags: ["@Logs", "@Billing"],
+    duration: "1.1s",
+    steps: [
+      { tool: "traces.query('p95 > 400ms', '24h')", latency: "410 ms" },
+      { tool: "git.blame('checkout/route.ts')", latency: "190 ms" },
+      { tool: "citations.verify(2)", latency: "85 ms" },
+    ],
+    summaryKey: "runs.latency.summary",
+    findingKeys: ["runs.latency.f1", "runs.latency.f2"],
+    artifactTitleKey: "runs.latency.artifactTitle",
+    artifactBodyKey: "runs.latency.artifactBody",
+    sources: [
+      {
+        index: 1,
+        file: "edge-gateway-ap-east.log",
+        location: "14:22:09 UTC",
+        quoteKey: "runs.latency.s1",
+      },
+      {
+        index: 2,
+        file: "apps/api/checkout.ts",
+        location: "L84–L102",
+        quoteKey: "runs.latency.s2",
+      },
     ],
   },
 };
 
-function formatUsd(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(amount);
+interface InboxItem {
+  id: string;
+  agentKey: string;
+  titleKey: string;
+  metaKey: string;
+  timeKey: string;
+  beforeKey: string;
+  afterKey: string;
+  policyKey: string;
+  severity: "amber-subtle" | "blue-subtle" | "green-subtle";
 }
 
+const INBOX_ITEMS: InboxItem[] = [
+  {
+    id: "refund",
+    agentKey: "inbox.items.refund.agent",
+    titleKey: "inbox.items.refund.title",
+    metaKey: "inbox.items.refund.meta",
+    timeKey: "inbox.items.refund.time",
+    beforeKey: "inbox.items.refund.before",
+    afterKey: "inbox.items.refund.after",
+    policyKey: "inbox.items.refund.policy",
+    severity: "amber-subtle",
+  },
+  {
+    id: "clause",
+    agentKey: "inbox.items.clause.agent",
+    titleKey: "inbox.items.clause.title",
+    metaKey: "inbox.items.clause.meta",
+    timeKey: "inbox.items.clause.time",
+    beforeKey: "inbox.items.clause.before",
+    afterKey: "inbox.items.clause.after",
+    policyKey: "inbox.items.clause.policy",
+    severity: "amber-subtle",
+  },
+  {
+    id: "webhook",
+    agentKey: "inbox.items.webhook.agent",
+    titleKey: "inbox.items.webhook.title",
+    metaKey: "inbox.items.webhook.meta",
+    timeKey: "inbox.items.webhook.time",
+    beforeKey: "inbox.items.webhook.before",
+    afterKey: "inbox.items.webhook.after",
+    policyKey: "inbox.items.webhook.policy",
+    severity: "blue-subtle",
+  },
+  {
+    id: "pr",
+    agentKey: "inbox.items.pr.agent",
+    titleKey: "inbox.items.pr.title",
+    metaKey: "inbox.items.pr.meta",
+    timeKey: "inbox.items.pr.time",
+    beforeKey: "inbox.items.pr.before",
+    afterKey: "inbox.items.pr.after",
+    policyKey: "inbox.items.pr.policy",
+    severity: "green-subtle",
+  },
+];
+
+interface MatrixRow {
+  id: string;
+  doc: string;
+  value: string;
+  noticeKey: string;
+  capKey: string;
+  riskKey: string;
+  riskTone: "green-subtle" | "amber-subtle" | "red-subtle";
+  citePage: string;
+  citeQuoteKey: string;
+}
+
+const MATRIX_ROWS: MatrixRow[] = [
+  {
+    id: "northstar",
+    doc: "Northstar_MSA_2026.pdf",
+    value: "$148,000",
+    noticeKey: "matrix.rows.northstar.notice",
+    capKey: "matrix.rows.northstar.cap",
+    riskKey: "matrix.rows.northstar.risk",
+    riskTone: "amber-subtle",
+    citePage: "§8.2 · p.14",
+    citeQuoteKey: "matrix.rows.northstar.quote",
+  },
+  {
+    id: "helios",
+    doc: "Helios_Order_Form.pdf",
+    value: "$64,800",
+    noticeKey: "matrix.rows.helios.notice",
+    capKey: "matrix.rows.helios.cap",
+    riskKey: "matrix.rows.helios.risk",
+    riskTone: "green-subtle",
+    citePage: "§4.1 · p.3",
+    citeQuoteKey: "matrix.rows.helios.quote",
+  },
+  {
+    id: "kestrel",
+    doc: "Kestrel_DPA_v3.docx",
+    value: "$92,400",
+    noticeKey: "matrix.rows.kestrel.notice",
+    capKey: "matrix.rows.kestrel.cap",
+    riskKey: "matrix.rows.kestrel.risk",
+    riskTone: "red-subtle",
+    citePage: "§5.4 · p.7",
+    citeQuoteKey: "matrix.rows.kestrel.quote",
+  },
+  {
+    id: "vanguard",
+    doc: "Vanguard_Renewal.pdf",
+    value: "$210,000",
+    noticeKey: "matrix.rows.vanguard.notice",
+    capKey: "matrix.rows.vanguard.cap",
+    riskKey: "matrix.rows.vanguard.risk",
+    riskTone: "green-subtle",
+    citePage: "§2.3 · p.5",
+    citeQuoteKey: "matrix.rows.vanguard.quote",
+  },
+];
+
+const CONTEXT_CHIPS = ["@Vault", "@Billing", "@Logs"] as const;
+
 /**
- * Full-viewport interactive SaaS App workspace rendered at `/app` on the
- * starter demonstration build. Styled strictly with `@nebutra/tokens` so all 9
- * Sailor Studio design languages transform the entire console live.
+ * 2026 AI-Native SaaS App Shell for the starter / Acme demonstration site.
+ *
+ * Follows the single-layer recessed viewport pattern: a collapsible left rail
+ * owns identity, command search, 3 core AI-native surfaces (Workspace split
+ * pane, async HITL Inbox, Matrix extraction grid) and tucked-away Settings —
+ * with zero redundant top marketing chrome.
  */
 export function StarterAppWorkspace({ brandName }: { brandName: string }) {
-  const t = useTranslations("site.appDemo");
-  const [wsKey, setWsKey] = useState<WorkspaceKey>("core");
-  const [view, setView] = useState<AppView>("overview");
-  const [eventFilter, setEventFilter] = useState<EventCategory>("all");
-  const [memberFilter, setMemberFilter] = useState<MemberFilter>("all");
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly");
-  const [simulatedInvite, setSimulatedInvite] = useState(false);
+  const t = useTranslations("site.appDemo") as unknown as (
+    key: string,
+    values?: Record<string, string | number>,
+  ) => string;
 
-  const ws = WORKSPACES[wsKey];
-  const workspaceTitle = `${brandName} ${t(ws.suffixKey)}`;
+  const [surface, setSurface] = useState<Surface>("workspace");
+  const [wsTier, setWsTier] = useState<"core" | "enterprise">("core");
+  const [railCollapsed, setRailCollapsed] = useState(false);
+  const [activeRunId, setActiveRunId] = useState<RunId>("renewal");
+  const [freshThread, setFreshThread] = useState(false);
+  const [inspectorOpen, setInspectorOpen] = useState(true);
+  const [inspectorTab, setInspectorTab] = useState<InspectorTab>("artifact");
+  const [highlightedSource, setHighlightedSource] = useState<number | null>(null);
+  const [composerValue, setComposerValue] = useState("");
+  const [selectedContexts, setSelectedContexts] = useState<string[]>(["@Vault", "@Billing"]);
+  const [customTurns, setCustomTurns] = useState<CustomTurn[]>([]);
 
-  const events = useMemo(
-    () => [
-      {
-        id: "deploy",
-        category: "api" as const,
-        title: t("overview.events.deploy.title"),
-        meta: t("overview.events.deploy.meta"),
-        status: t("overview.events.deploy.status"),
-        tone: "green-subtle" as const,
-        time: t("overview.events.deploy.time"),
-      },
-      {
-        id: "sso",
-        category: "auth" as const,
-        title: t("overview.events.sso.title"),
-        meta: t("overview.events.sso.meta"),
-        status: t("overview.events.sso.status"),
-        tone: "blue-subtle" as const,
-        time: t("overview.events.sso.time"),
-      },
-      {
-        id: "invoice",
-        category: "billing" as const,
-        title: t("overview.events.invoice.title"),
-        meta: t("overview.events.invoice.meta"),
-        status: t("overview.events.invoice.status"),
-        tone: "gray-subtle" as const,
-        time: t("overview.events.invoice.time"),
-      },
-      {
-        id: "webhook",
-        category: "api" as const,
-        title: t("overview.events.webhook.title"),
-        meta: t("overview.events.webhook.meta"),
-        status: t("overview.events.webhook.status"),
-        tone: "green-subtle" as const,
-        time: t("overview.events.webhook.time"),
-      },
-      {
-        id: "key",
-        category: "auth" as const,
-        title: t("overview.events.key.title"),
-        meta: t("overview.events.key.meta"),
-        status: t("overview.events.key.status"),
-        tone: "blue-subtle" as const,
-        time: t("overview.events.key.time"),
-      },
-    ],
-    [t],
+  const [selectedInboxId, setSelectedInboxId] = useState<string>(INBOX_ITEMS[0]?.id ?? "refund");
+  const [decisions, setDecisions] = useState<Record<string, InboxDecision>>({});
+
+  const [showRiskColumn, setShowRiskColumn] = useState(false);
+  const [selectedMatrixRowId, setSelectedMatrixRowId] = useState<string>(
+    MATRIX_ROWS[0]?.id ?? "northstar",
   );
 
-  const visibleEvents = useMemo(
-    () => (eventFilter === "all" ? events : events.filter((e) => e.category === eventFilter)),
-    [events, eventFilter],
+  const activeRun = RUNS[activeRunId];
+  const pendingCount = useMemo(
+    () => INBOX_ITEMS.filter((item) => (decisions[item.id] ?? "pending") === "pending").length,
+    [decisions],
   );
 
-  const members = useMemo(() => {
-    const base = [
-      {
-        id: "aria",
-        initials: "AC",
-        name: t("team.members.aria"),
-        handle: `aria@${ws.slug}.example`,
-        role: t("team.roles.owner"),
-        isAdmin: true,
-        mfa: true,
-        pending: false,
-      },
-      {
-        id: "marcus",
-        initials: "MV",
-        name: t("team.members.marcus"),
-        handle: `marcus@${ws.slug}.example`,
-        role: t("team.roles.admin"),
-        isAdmin: true,
-        mfa: true,
-        pending: false,
-      },
-      {
-        id: "sora",
-        initials: "ST",
-        name: t("team.members.sora"),
-        handle: `sora@${ws.slug}.example`,
-        role: t("team.roles.developer"),
-        isAdmin: false,
-        mfa: true,
-        pending: false,
-      },
-      {
-        id: "elena",
-        initials: "ER",
-        name: t("team.members.elena"),
-        handle: `elena@${ws.slug}.example`,
-        role: t("team.roles.viewer"),
-        isAdmin: false,
-        mfa: false,
-        pending: false,
-      },
-    ];
-    if (simulatedInvite) {
-      base.unshift({
-        id: "david",
-        initials: "DP",
-        name: t("team.members.david"),
-        handle: `david@${ws.slug}.example`,
-        role: t("team.roles.developer"),
-        isAdmin: false,
-        mfa: false,
-        pending: true,
-      });
-    }
-    if (memberFilter === "admins") return base.filter((m) => m.isAdmin);
-    if (memberFilter === "mfa") return base.filter((m) => m.mfa);
-    return base;
-  }, [memberFilter, simulatedInvite, t, ws.slug]);
-
-  const auditRows = useMemo(
-    () => [
-      {
-        id: "passkey",
-        action: t("security.auditRows.passkey.action"),
-        target: t("security.auditRows.passkey.target"),
-        time: t("security.auditRows.passkey.time"),
-      },
-      {
-        id: "role",
-        action: t("security.auditRows.role.action"),
-        target: t("security.auditRows.role.target"),
-        time: t("security.auditRows.role.time"),
-      },
-      {
-        id: "webhook",
-        action: t("security.auditRows.webhook.action"),
-        target: t("security.auditRows.webhook.target"),
-        time: t("security.auditRows.webhook.time"),
-      },
-      {
-        id: "export",
-        action: t("security.auditRows.export.action"),
-        target: t("security.auditRows.export.target"),
-        time: t("security.auditRows.export.time"),
-      },
-    ],
-    [t],
+  const sources: SourceExcerpt[] = useMemo(
+    () =>
+      activeRun.sources.map((s) => ({
+        index: s.index,
+        file: s.file,
+        location: s.location,
+        quote: t(s.quoteKey),
+      })),
+    [activeRun, t],
   );
 
-  const navItems: Array<{ id: AppView; label: string; icon: typeof Gauge }> = [
-    { id: "overview", label: t("tabs.overview"), icon: Gauge },
-    { id: "analytics", label: t("tabs.analytics"), icon: BarChart },
-    { id: "team", label: t("tabs.team"), icon: Users },
-    { id: "billing", label: t("tabs.billing"), icon: CreditCard },
-    { id: "security", label: t("tabs.security"), icon: Key },
+  const selectedInboxItem =
+    INBOX_ITEMS.find((item) => item.id === selectedInboxId) ?? INBOX_ITEMS[0];
+  const selectedMatrixRow =
+    MATRIX_ROWS.find((row) => row.id === selectedMatrixRowId) ?? MATRIX_ROWS[0];
+
+  const handleSelectRun = (id: RunId) => {
+    setActiveRunId(id);
+    setFreshThread(false);
+    setCustomTurns([]);
+    setHighlightedSource(null);
+    setSurface("workspace");
+  };
+
+  const handleNewRun = () => {
+    setFreshThread(true);
+    setCustomTurns([]);
+    setHighlightedSource(null);
+    setSurface("workspace");
+  };
+
+  const toggleContext = (tag: string) => {
+    setSelectedContexts((prev) =>
+      prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag],
+    );
+  };
+
+  const submitPrompt = (rawText?: string) => {
+    const text = (rawText ?? composerValue).trim();
+    if (!text) return;
+    setFreshThread(false);
+    setCustomTurns((prev) => [
+      ...prev,
+      {
+        id: `turn-${Date.now()}`,
+        prompt: text,
+        contextTags: selectedContexts.length > 0 ? [...selectedContexts] : ["@Vault"],
+        answer: t("workspace.generatedReply", { prompt: text }),
+      },
+    ]);
+    setComposerValue("");
+  };
+
+  const focusCitation = (index: number) => {
+    setInspectorOpen(true);
+    setInspectorTab("sources");
+    setHighlightedSource(index);
+  };
+
+  const decideInbox = (id: string, decision: InboxDecision) => {
+    setDecisions((prev) => ({ ...prev, [id]: decision }));
+    const nextPending = INBOX_ITEMS.find(
+      (item) => item.id !== id && (decisions[item.id] ?? "pending") === "pending",
+    );
+    if (nextPending) setSelectedInboxId(nextPending.id);
+  };
+
+  const railNav: Array<{ id: Surface; label: string; icon: typeof Sparkles; badge?: number }> = [
+    { id: "workspace", label: t("nav.workspace"), icon: Sparkles },
+    { id: "inbox", label: t("nav.inbox"), icon: Inbox, badge: pendingCount },
+    { id: "matrix", label: t("nav.matrix"), icon: GridSquare },
   ];
 
-  const seatPct = Math.min(100, Math.round((ws.seatsUsed / ws.seatsTotal) * 100));
-  const displayedMrr = billingCycle === "yearly" ? ws.mrrYearly : ws.mrrMonthly;
+  const workspaceLabel =
+    wsTier === "core" ? `${brandName} ${t("wsCore")}` : `${brandName} ${t("wsEnterprise")}`;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-muted/40 pb-20 text-foreground">
-      <header className="sticky top-0 z-[var(--layer-nav)] border-b border-border bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex h-14 w-full max-w-wide items-center justify-between gap-4 px-4 md:px-6">
-          <div className="flex min-w-0 items-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex shrink-0 items-center gap-2 text-foreground"
-              aria-label={brandName}
-            >
-              <BrandMark size={22} />
-              <BrandWordmark height={16} />
-            </Link>
-            <Badge variant="green-subtle" size="sm" className="hidden sm:inline-flex">
-              <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-              {t("demoBadge")}
-            </Badge>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <MarketLocalePicker />
-            <div className="hidden sm:block">
-              <ThemeSwitcher />
-            </div>
-            <Button asChild variant="outline" size="sm">
-              <Link href="/">
-                <ArrowLeft size={14} aria-hidden="true" />
-                {t("backToSite")}
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main id="main-content" className="mx-auto flex w-full max-w-wide flex-1 flex-col p-3 md:p-5">
-        <Tabs
-          value={view}
-          onValueChange={(next) => setView(next as AppView)}
-          className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]"
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-muted/35 text-foreground lg:flex-row lg:gap-2 lg:p-2">
+      {/* Compact mobile top bar (<lg only) */}
+      <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-border bg-background px-3 lg:hidden">
+        <Link
+          href="/"
+          className="inline-flex min-w-0 items-center gap-2 text-foreground"
+          aria-label={brandName}
         >
-          <aside className="flex flex-col justify-between gap-4">
-            <div className="space-y-3">
+          <BrandMark size={18} />
+          <span className="truncate text-sm font-medium">{brandName}</span>
+        </Link>
+        <div className="flex items-center gap-1">
+          {railNav.map((item) => {
+            const Icon = item.icon;
+            const active = surface === item.id;
+            return (
+              <Button
+                key={item.id}
+                type="button"
+                variant={active ? "secondary" : "ghost"}
+                size="sm"
+                className="h-8 gap-1.5 px-2.5 text-xs"
+                onClick={() => setSurface(item.id)}
+              >
+                <Icon size={14} aria-hidden="true" />
+                <span className="hidden sm:inline">{item.label}</span>
+              </Button>
+            );
+          })}
+          <Button
+            type="button"
+            variant={surface === "settings" ? "secondary" : "ghost"}
+            size="icon"
+            className="size-8"
+            aria-label={t("nav.settings")}
+            onClick={() => setSurface("settings")}
+          >
+            <SettingsGear size={15} aria-hidden="true" />
+          </Button>
+        </div>
+      </div>
+
+      {/* Left Recessed Navigation Rail (desktop) */}
+      <aside
+        className={cn(
+          "hidden shrink-0 flex-col justify-between py-1 transition-[width] duration-flow lg:flex",
+          railCollapsed ? "w-14 items-center px-1" : "w-60 px-1",
+        )}
+      >
+        <div className="flex min-h-0 flex-1 flex-col gap-2">
+          {/* Rail Top: Workspace Switcher + Command Jump + Collapse */}
+          <div
+            className={cn(
+              "flex items-center gap-1",
+              railCollapsed ? "flex-col" : "justify-between",
+            )}
+          >
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  aria-label={t("switchWorkspace")}
+                  className={cn(
+                    "h-9 gap-2 rounded-[var(--radius-md)] px-2 text-start",
+                    railCollapsed ? "size-9 justify-center px-0" : "min-w-0 flex-1 justify-between",
+                  )}
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-card text-foreground">
+                      <BrandMark size={13} />
+                    </span>
+                    {!railCollapsed ? (
+                      <span className="truncate text-sm font-medium text-foreground">
+                        {workspaceLabel}
+                      </span>
+                    ) : null}
+                  </span>
+                  {!railCollapsed ? (
+                    <ChevronUpDown
+                      size={13}
+                      aria-hidden="true"
+                      className="shrink-0 text-muted-foreground"
+                    />
+                  ) : null}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
+                  {t("workspacesLabel")}
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={() => setWsTier("core")}
+                  className="flex items-center justify-between"
+                >
+                  <span>
+                    {brandName} {t("wsCore")}
+                  </span>
+                  <Check
+                    size={14}
+                    aria-hidden="true"
+                    className={wsTier === "core" ? "opacity-100" : "opacity-0"}
+                  />
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => setWsTier("enterprise")}
+                  className="flex items-center justify-between"
+                >
+                  <span>
+                    {brandName} {t("wsEnterprise")}
+                  </span>
+                  <Check
+                    size={14}
+                    aria-hidden="true"
+                    className={wsTier === "enterprise" ? "opacity-100" : "opacity-0"}
+                  />
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem render={<Link href="/" />} className="flex items-center gap-2">
+                  <ArrowLeft size={14} aria-hidden="true" />
+                  <span>{t("backToSite")}</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <div className={cn("flex items-center gap-0.5", railCollapsed ? "flex-col" : "")}>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
                     type="button"
-                    variant="outline"
-                    aria-label={t("switchWorkspace")}
-                    className="h-11 w-full justify-between rounded-[var(--radius-lg)] bg-card px-3 text-start shadow-xs"
+                    variant="ghost"
+                    size="icon"
+                    className="size-8 text-muted-foreground hover:text-foreground"
+                    aria-label={t("quickJump")}
                   >
-                    <span className="flex min-w-0 items-center gap-2.5">
-                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-primary text-xs font-medium text-primary-foreground">
-                        {ws.initials}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-sm font-medium text-foreground">
-                          {workspaceTitle}
-                        </span>
-                        <span className="block truncate text-xs text-muted-foreground">
-                          {t(ws.planKey)}
-                        </span>
-                      </span>
-                    </span>
-                    <ChevronUpDown
-                      size={15}
-                      aria-hidden="true"
-                      className="shrink-0 text-muted-foreground"
-                    />
+                    <Command size={14} aria-hidden="true" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-56">
+                <DropdownMenuContent align="start" className="w-60">
                   <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
-                    {t("workspacesLabel")}
+                    {t("quickJump")}
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  {Object.values(WORKSPACES).map((item) => (
-                    <DropdownMenuItem
-                      key={item.key}
-                      onClick={() => {
-                        setWsKey(item.key);
-                        setSimulatedInvite(false);
-                      }}
-                      className="flex items-center justify-between gap-2"
-                    >
-                      <span className="flex min-w-0 items-center gap-2">
-                        <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-muted text-xs font-medium text-foreground">
-                          {item.initials}
-                        </span>
-                        <span className="truncate">
-                          {brandName} {t(item.suffixKey)}
-                        </span>
-                      </span>
-                      <Check
-                        size={14}
-                        aria-hidden="true"
-                        className={item.key === wsKey ? "opacity-100" : "opacity-0"}
-                      />
+                  <DropdownMenuItem onClick={handleNewRun}>{t("newRun")}</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setSurface("inbox")}>
+                    {t("nav.inbox")} ({pendingCount})
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setSurface("matrix")}>
+                    {t("nav.matrix")}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  {(Object.keys(RUNS) as RunId[]).map((id) => (
+                    <DropdownMenuItem key={id} onClick={() => handleSelectRun(id)}>
+                      <span className="truncate">{t(RUNS[id].titleKey)}</span>
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              <TabsList
-                variant="secondary"
-                aria-label={t("navAria")}
-                className="flex w-full gap-1 bg-transparent p-0 lg:flex-col lg:items-stretch"
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-8 text-muted-foreground hover:text-foreground"
+                aria-label={t("toggleSidebar")}
+                onClick={() => setRailCollapsed((prev) => !prev)}
               >
-                {navItems.map((item) => {
-                  const Icon = item.icon;
+                <SidebarLeft size={14} aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Primary Action: New Run */}
+          <Button
+            type="button"
+            variant="outline"
+            size={railCollapsed ? "icon" : "sm"}
+            onClick={handleNewRun}
+            aria-label={t("newRun")}
+            className={cn(
+              "bg-card shadow-xs",
+              railCollapsed ? "size-9" : "h-9 w-full justify-start gap-2 px-3 text-sm",
+            )}
+          >
+            <Plus size={14} aria-hidden="true" />
+            {!railCollapsed ? <span>{t("newRun")}</span> : null}
+          </Button>
+
+          {/* 3 Core AI-Native Work Surfaces */}
+          <nav aria-label={t("navAria")} className="space-y-0.5">
+            {railNav.map((item) => {
+              const Icon = item.icon;
+              const active = surface === item.id;
+              return (
+                <Button
+                  key={item.id}
+                  type="button"
+                  variant="ghost"
+                  aria-current={active ? "page" : undefined}
+                  aria-label={item.label}
+                  onClick={() => setSurface(item.id)}
+                  className={cn(
+                    "h-9 font-medium transition-colors duration-micro",
+                    railCollapsed ? "size-9 justify-center px-0" : "w-full justify-between px-2.5",
+                    active
+                      ? "bg-card text-foreground shadow-xs"
+                      : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+                  )}
+                >
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <Icon size={15} aria-hidden="true" className="shrink-0" />
+                    {!railCollapsed ? <span className="truncate text-sm">{item.label}</span> : null}
+                  </span>
+                  {!railCollapsed && item.badge !== undefined && item.badge > 0 ? (
+                    <Badge variant="outline" size="sm" className="tabular-nums">
+                      {item.badge}
+                    </Badge>
+                  ) : null}
+                </Button>
+              );
+            })}
+          </nav>
+
+          {/* Recent Agent Runs */}
+          {!railCollapsed ? (
+            <div className="mt-3 min-h-0 flex-1 overflow-y-auto border-t border-border/70 pt-3">
+              <p className="px-2.5 pb-1.5 text-xs text-muted-foreground">{t("recentRuns")}</p>
+              <div className="space-y-0.5">
+                {(Object.keys(RUNS) as RunId[]).map((id) => {
+                  const selected = surface === "workspace" && !freshThread && activeRunId === id;
                   return (
-                    <TabsTrigger
-                      key={item.id}
-                      value={item.id}
-                      icon={<Icon size={15} aria-hidden="true" />}
-                      className="h-9 justify-start rounded-[var(--radius-md)] px-3 text-sm lg:w-full"
+                    <Button
+                      key={id}
+                      type="button"
+                      variant="ghost"
+                      onClick={() => handleSelectRun(id)}
+                      className={cn(
+                        "h-8 w-full justify-start px-2.5 text-xs font-normal transition-colors duration-micro",
+                        selected
+                          ? "bg-muted text-foreground"
+                          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                      )}
                     >
-                      {item.label}
-                    </TabsTrigger>
+                      <span className="truncate">{t(RUNS[id].titleKey)}</span>
+                    </Button>
                   );
                 })}
-              </TabsList>
+              </div>
             </div>
+          ) : (
+            <div className="flex-1" />
+          )}
+        </div>
 
-            <div className="hidden rounded-[var(--radius-lg)] border border-border bg-card p-4 lg:block">
-              <p className="text-sm font-medium text-foreground">{t("themeHintTitle")}</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                {t("themeHintBody")}
-              </p>
+        {/* Bottom Rail Utility Footer — compact, zero clipped filler cards */}
+        <div
+          className={cn(
+            "space-y-1 border-t border-border/70 pt-2",
+            railCollapsed ? "flex flex-col items-center" : "",
+          )}
+        >
+          <Button
+            type="button"
+            variant="ghost"
+            aria-current={surface === "settings" ? "page" : undefined}
+            aria-label={t("nav.settings")}
+            onClick={() => setSurface("settings")}
+            className={cn(
+              "h-9 font-medium transition-colors duration-micro",
+              railCollapsed ? "size-9 justify-center px-0" : "w-full justify-start gap-2.5 px-2.5",
+              surface === "settings"
+                ? "bg-card text-foreground shadow-xs"
+                : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+            )}
+          >
+            <SettingsGear size={15} aria-hidden="true" className="shrink-0" />
+            {!railCollapsed ? <span className="truncate text-sm">{t("nav.settings")}</span> : null}
+          </Button>
+          {!railCollapsed ? (
+            <div className="flex items-center justify-between gap-1 px-1 pt-0.5">
+              <MarketLocalePicker />
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="h-8 px-2 text-xs text-muted-foreground"
+              >
+                <Link href="/">{t("siteShort")}</Link>
+              </Button>
             </div>
-          </aside>
+          ) : null}
+        </div>
+      </aside>
 
-          <div className="min-w-0 overflow-hidden rounded-[var(--radius-xl)] border border-border bg-card shadow-ambient-sm">
-            {/* OVERVIEW */}
-            <TabsContent value="overview" className="m-0">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
-                <div>
-                  <h1 className="font-heading text-lg tracking-tight text-foreground">
-                    {t("overview.title")}
-                  </h1>
-                  <p className="text-xs text-muted-foreground">{t("overview.subtitle")}</p>
-                </div>
-                <Badge variant="outline" size="sm">
-                  {workspaceTitle} · {t(ws.planKey)}
-                </Badge>
-              </div>
+      {/* Main Elevated Canvas */}
+      <main
+        id="main-content"
+        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-card lg:rounded-[var(--radius-xl)] lg:border lg:border-border lg:shadow-ambient-sm"
+      >
+        {/* Slim 44px Contextual Bar */}
+        <header className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-border px-4">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <h1 className="truncate font-heading text-sm tracking-tight text-foreground">
+              {surface === "workspace"
+                ? freshThread
+                  ? t("newRun")
+                  : t(activeRun.titleKey)
+                : surface === "inbox"
+                  ? t("nav.inbox")
+                  : surface === "matrix"
+                    ? t("nav.matrix")
+                    : t("nav.settings")}
+            </h1>
+            {surface === "workspace" && !freshThread ? (
+              <Badge variant="outline" size="sm" className="hidden sm:inline-flex tabular-nums">
+                {t("workspace.sourcesCount", { count: sources.length })}
+              </Badge>
+            ) : null}
+            {surface === "inbox" ? (
+              <Badge variant="outline" size="sm" className="tabular-nums">
+                {t("inbox.pendingSummary", { count: pendingCount })}
+              </Badge>
+            ) : null}
+            {surface === "matrix" ? (
+              <Badge variant="outline" size="sm" className="tabular-nums">
+                {t("matrix.meta", { rows: MATRIX_ROWS.length, cols: showRiskColumn ? 4 : 3 })}
+              </Badge>
+            ) : null}
+          </div>
 
-              <div className="grid grid-cols-2 divide-x divide-y divide-border border-b border-border xl:grid-cols-4 xl:divide-y-0">
-                <div className="px-6 py-4">
-                  <p className="text-xs text-muted-foreground">{t("overview.stats.members")}</p>
-                  <p className="mt-1.5 font-heading text-2xl tracking-tight text-foreground tabular-nums">
-                    {ws.seatsUsed}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {t("overview.stats.deltaSeats")}
-                  </p>
-                </div>
-                <div className="px-6 py-4">
-                  <p className="text-xs text-muted-foreground">{t("overview.stats.requests")}</p>
-                  <p className="mt-1.5 font-heading text-2xl tracking-tight text-foreground tabular-nums">
-                    {ws.requests30d}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {t("overview.stats.deltaRequests")}
-                  </p>
-                </div>
-                <div className="px-6 py-4">
-                  <p className="text-xs text-muted-foreground">{t("overview.stats.latency")}</p>
-                  <p className="mt-1.5 font-heading text-2xl tracking-tight text-foreground tabular-nums">
-                    {ws.p95Latency}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {t("overview.stats.deltaLatency")}
-                  </p>
-                </div>
-                <div className="px-6 py-4">
-                  <p className="text-xs text-muted-foreground">{t("overview.stats.mrr")}</p>
-                  <p className="mt-1.5 font-heading text-2xl tracking-tight text-foreground tabular-nums">
-                    {formatUsd(ws.mrrMonthly)}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {t("overview.stats.deltaMrr")}
-                  </p>
-                </div>
-              </div>
+          <div className="flex shrink-0 items-center gap-2">
+            {surface === "workspace" && !freshThread ? (
+              <Button
+                type="button"
+                variant={inspectorOpen ? "secondary" : "ghost"}
+                size="sm"
+                className="h-7 gap-1.5 px-2.5 text-xs"
+                onClick={() => setInspectorOpen((prev) => !prev)}
+              >
+                <SidebarRight size={13} aria-hidden="true" />
+                <span>{t("workspace.artifactToggle")}</span>
+              </Button>
+            ) : null}
+            {surface === "matrix" ? (
+              <Button
+                type="button"
+                variant={showRiskColumn ? "outline" : "ink"}
+                size="sm"
+                className="h-7 gap-1.5 px-2.5 text-xs"
+                onClick={() => setShowRiskColumn((prev) => !prev)}
+              >
+                {showRiskColumn ? (
+                  <Check size={13} aria-hidden="true" />
+                ) : (
+                  <Plus size={13} aria-hidden="true" />
+                )}
+                <span>{showRiskColumn ? t("matrix.columnAdded") : t("matrix.addColumn")}</span>
+              </Button>
+            ) : null}
+          </div>
+        </header>
 
-              <div className="border-b border-border px-6 py-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <h2 className="text-sm text-foreground">{t("overview.chartTitle")}</h2>
-                    <p className="text-xs text-muted-foreground">{t("overview.chartSubtitle")}</p>
-                  </div>
-                  <Badge variant="gray-subtle" size="sm">
-                    {t("sampleDataBadge")}
-                  </Badge>
-                </div>
-                <div
-                  aria-hidden="true"
-                  className="mt-5 flex h-28 items-end gap-1.5 rounded-[var(--radius-md)] border border-border bg-muted/30 p-3"
-                >
-                  {ws.bars.map((pct, index) => (
-                    <div key={index} className="flex h-full flex-1 items-end">
-                      <div
-                        className="w-full rounded-t-[var(--radius-sm)] bg-primary/80 transition-colors duration-micro hover:bg-primary"
-                        style={{ height: `${pct}%` }}
-                      />
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{t("overview.chartStart")}</span>
-                  <span>{t("overview.chartEnd")}</span>
-                </div>
-              </div>
-
-              <div className="px-6 py-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-sm text-foreground">{t("overview.feedTitle")}</h2>
-                  <ToggleGroup
-                    type="single"
-                    value={eventFilter}
-                    onValueChange={(next) => {
-                      if (
-                        next === "all" ||
-                        next === "auth" ||
-                        next === "billing" ||
-                        next === "api"
-                      ) {
-                        setEventFilter(next);
-                      }
-                    }}
-                    className="rounded-full"
-                    aria-label={t("overview.feedTitle")}
-                  >
-                    {(["all", "auth", "billing", "api"] as const).map((cat) => (
-                      <ToggleGroupItem key={cat} value={cat} className="rounded-full px-3 text-xs">
-                        {t(`overview.filters.${cat}`)}
-                      </ToggleGroupItem>
-                    ))}
-                  </ToggleGroup>
-                </div>
-
-                <ul className="mt-4 divide-y divide-border rounded-[var(--radius-lg)] border border-border">
-                  {visibleEvents.map((event) => (
-                    <li
-                      key={event.id}
-                      className="flex items-center justify-between gap-4 px-4 py-3 text-sm"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate font-medium text-foreground">{event.title}</p>
-                        <p className="truncate text-xs text-muted-foreground">{event.meta}</p>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-3">
-                        <Badge variant={event.tone} size="sm">
-                          {event.status}
-                        </Badge>
-                        <span className="hidden w-16 text-end text-xs text-muted-foreground tabular-nums sm:inline">
-                          {event.time}
-                        </span>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </TabsContent>
-
-            {/* ANALYTICS */}
-            <TabsContent value="analytics" className="m-0">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
-                <div>
-                  <h1 className="font-heading text-lg tracking-tight text-foreground">
-                    {t("analytics.title")}
-                  </h1>
-                  <p className="text-xs text-muted-foreground">{t("analytics.subtitle")}</p>
-                </div>
-                <Badge variant="outline" size="sm">
-                  {t("sampleDataBadge")}
-                </Badge>
-              </div>
-
-              <div className="grid grid-cols-2 divide-x divide-y divide-border border-b border-border xl:grid-cols-4 xl:divide-y-0">
-                <div className="px-6 py-4">
-                  <p className="text-xs text-muted-foreground">{t("analytics.totalEvents")}</p>
-                  <p className="mt-1.5 font-heading text-2xl tracking-tight text-foreground tabular-nums">
-                    {ws.totalEvents}
-                  </p>
-                </div>
-                <div className="px-6 py-4">
-                  <p className="text-xs text-muted-foreground">{t("analytics.activeUsers")}</p>
-                  <p className="mt-1.5 font-heading text-2xl tracking-tight text-foreground tabular-nums">
-                    {ws.activeUsers}
-                  </p>
-                </div>
-                <div className="px-6 py-4">
-                  <p className="text-xs text-muted-foreground">{t("analytics.conversions")}</p>
-                  <p className="mt-1.5 font-heading text-2xl tracking-tight text-foreground tabular-nums">
-                    {ws.conversions}
-                  </p>
-                </div>
-                <div className="px-6 py-4">
-                  <p className="text-xs text-muted-foreground">{t("analytics.projectedRevenue")}</p>
-                  <p className="mt-1.5 font-heading text-2xl tracking-tight text-foreground tabular-nums">
-                    {ws.revenue30d}
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 divide-y divide-border lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-                <div className="p-6">
-                  <h2 className="text-sm text-foreground">{t("analytics.regionsTitle")}</h2>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
-                    {t("analytics.regionsSubtitle")}
-                  </p>
-                  <div className="mt-5 space-y-4">
-                    {ws.regions.map((region) => (
-                      <div key={region.key}>
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-medium text-foreground">
-                            {t(`analytics.${region.key}`)}
-                          </span>
-                          <span className="text-muted-foreground tabular-nums">{region.pct}%</span>
-                        </div>
-                        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
-                          <div className={`h-full rounded-full bg-primary ${region.widthClass}`} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="p-6">
-                  <h2 className="text-sm text-foreground">{t("analytics.endpointsTitle")}</h2>
-                  <div className="mt-4 overflow-hidden rounded-[var(--radius-lg)] border border-border">
-                    <div className="grid grid-cols-[minmax(0,1fr)_4.5rem_4rem_4rem] border-b border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
-                      <span>{t("analytics.colEndpoint")}</span>
-                      <span className="text-end">{t("analytics.colCalls")}</span>
-                      <span className="text-end">{t("analytics.colLatency")}</span>
-                      <span className="text-end">{t("analytics.colSuccess")}</span>
-                    </div>
-                    <ul className="divide-y divide-border text-xs">
-                      {ws.endpoints.map((ep) => (
-                        <li
-                          key={ep.path}
-                          className="grid grid-cols-[minmax(0,1fr)_4.5rem_4rem_4rem] items-center gap-2 px-3 py-2.5"
-                        >
-                          <span className="flex min-w-0 items-center gap-2">
-                            <Badge variant="outline" size="sm" className="font-mono">
-                              {ep.method}
-                            </Badge>
-                            <span className="truncate font-mono text-foreground">{ep.path}</span>
-                          </span>
-                          <span className="text-end text-foreground tabular-nums">{ep.calls}</span>
-                          <span className="text-end text-muted-foreground tabular-nums">
-                            {ep.p95}
-                          </span>
-                          <span className="text-end text-foreground tabular-nums">{ep.ok}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* TEAM */}
-            <TabsContent value="team" className="m-0">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
-                <div>
-                  <h1 className="font-heading text-lg tracking-tight text-foreground">
-                    {t("team.title")}
-                  </h1>
-                  <p className="text-xs text-muted-foreground">{t("team.subtitle")}</p>
-                </div>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={simulatedInvite ? "outline" : "ink"}
-                  onClick={() => setSimulatedInvite((prev) => !prev)}
-                >
-                  {simulatedInvite ? (
-                    <Check size={14} aria-hidden="true" />
-                  ) : (
-                    <Plus size={14} aria-hidden="true" />
-                  )}
-                  {simulatedInvite ? t("team.invitedButton") : t("team.inviteButton")}
-                </Button>
-              </div>
-
-              <div className="p-6">
-                <ToggleGroup
-                  type="single"
-                  value={memberFilter}
-                  onValueChange={(next) => {
-                    if (next === "all" || next === "admins" || next === "mfa") {
-                      setMemberFilter(next);
-                    }
-                  }}
-                  className="rounded-full"
-                  aria-label={t("team.title")}
-                >
-                  <ToggleGroupItem value="all" className="rounded-full px-3 text-xs">
-                    {t("team.filterAll")}
-                  </ToggleGroupItem>
-                  <ToggleGroupItem value="admins" className="rounded-full px-3 text-xs">
-                    {t("team.filterAdmins")}
-                  </ToggleGroupItem>
-                  <ToggleGroupItem value="mfa" className="rounded-full px-3 text-xs">
-                    {t("team.filterMfa")}
-                  </ToggleGroupItem>
-                </ToggleGroup>
-
-                <ul className="mt-4 divide-y divide-border rounded-[var(--radius-lg)] border border-border">
-                  {members.map((member) => (
-                    <li
-                      key={member.id}
-                      className="flex items-center justify-between gap-4 px-4 py-3.5 text-sm"
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-muted text-xs font-medium text-foreground">
-                          {member.initials}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="truncate font-medium text-foreground">{member.name}</p>
-                          <p className="truncate text-xs text-muted-foreground">{member.handle}</p>
-                        </div>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-2.5">
-                        {member.pending ? (
-                          <Badge variant="amber-subtle" size="sm">
-                            {t("team.pendingInvite")}
-                          </Badge>
-                        ) : member.mfa ? (
-                          <span className="hidden items-center gap-1 text-xs text-muted-foreground sm:inline-flex">
-                            <ShieldCheck size={14} aria-hidden="true" className="text-foreground" />
-                            {t("team.mfaOn")}
-                          </span>
-                        ) : null}
-                        <Badge variant="outline" size="sm">
-                          {member.role}
-                        </Badge>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </TabsContent>
-
-            {/* BILLING */}
-            <TabsContent value="billing" className="m-0">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
-                <div>
-                  <h1 className="font-heading text-lg tracking-tight text-foreground">
-                    {t("billing.title")}
-                  </h1>
-                  <p className="text-xs text-muted-foreground">{t("billing.subtitle")}</p>
-                </div>
-                <ToggleGroup
-                  type="single"
-                  value={billingCycle}
-                  onValueChange={(next) => {
-                    if (next === "monthly" || next === "yearly") setBillingCycle(next);
-                  }}
-                  className="rounded-full"
-                  aria-label={t("billing.title")}
-                >
-                  <ToggleGroupItem value="monthly" className="rounded-full px-3 text-xs">
-                    {t("billing.monthly")}
-                  </ToggleGroupItem>
-                  <ToggleGroupItem value="yearly" className="rounded-full px-3 text-xs">
-                    {t("billing.yearly")}
-                  </ToggleGroupItem>
-                </ToggleGroup>
-              </div>
-
-              <div className="space-y-6 p-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-lg)] border border-border bg-muted/30 p-5">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <p className="text-base font-medium text-foreground">
-                        {workspaceTitle} · {t(ws.planKey)}
-                      </p>
-                      <Badge variant="green-subtle" size="sm">
-                        {t("billing.activeBadge")}
-                      </Badge>
-                    </div>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {billingCycle === "yearly"
-                        ? t("billing.renewalYearly")
-                        : t("billing.renewalMonthly")}
+        {/* SURFACE 1: WORKSPACE — Split-Pane Intent Thread + Artifact & Citation Inspector */}
+        {surface === "workspace" ? (
+          <div className="flex min-h-0 flex-1 overflow-hidden">
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+              <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+                {freshThread ? (
+                  <div className="mx-auto flex h-full max-w-xl flex-col justify-center py-8">
+                    <p className="font-heading text-2xl tracking-tight text-foreground">
+                      {t("workspace.emptyTitle")}
                     </p>
-                  </div>
-                  <p className="font-heading text-3xl tracking-tight text-foreground tabular-nums">
-                    {formatUsd(displayedMrr)}
-                  </p>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-foreground">{t("billing.seatsLabel")}</span>
-                    <span className="text-muted-foreground tabular-nums">
-                      {ws.seatsUsed} / {ws.seatsTotal}
-                    </span>
-                  </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
-                    <div
-                      className="h-full rounded-full bg-primary transition-[width] duration-flow"
-                      style={{ width: `${seatPct}%` }}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="flex items-center justify-between rounded-[var(--radius-lg)] border border-border px-4 py-3.5">
-                    <div>
-                      <p className="text-sm font-medium text-foreground">
-                        {t("billing.primaryRail")}
-                      </p>
-                      <p className="text-xs text-muted-foreground tabular-nums">•••• 4242</p>
-                    </div>
-                    <Badge variant="outline" size="sm">
-                      <CheckCircle size={12} aria-hidden="true" />
-                      {t("billing.defaultBadge")}
-                    </Badge>
-                  </div>
-                  <div className="flex items-center justify-between rounded-[var(--radius-lg)] border border-border px-4 py-3.5">
-                    <div>
-                      <p className="text-sm font-medium text-foreground">
-                        {t("billing.localRail")}
-                      </p>
-                      <p className="text-xs text-muted-foreground">{t("billing.localRailDesc")}</p>
-                    </div>
-                    <Badge variant="green-subtle" size="sm">
-                      {t("billing.readyBadge")}
-                    </Badge>
-                  </div>
-                </div>
-
-                <div>
-                  <h2 className="text-sm text-foreground">{t("billing.invoicesTitle")}</h2>
-                  <ul className="mt-3 divide-y divide-border rounded-[var(--radius-lg)] border border-border text-sm">
-                    {ws.invoices.map((inv) => (
-                      <li
-                        key={inv.id}
-                        className="flex items-center justify-between gap-4 px-4 py-3"
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className="font-mono text-xs text-foreground">{inv.id}</span>
-                          <span className="text-xs text-muted-foreground tabular-nums">
-                            {inv.period}
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {t("workspace.emptySubtitle")}
+                    </p>
+                    <div className="mt-6 grid gap-2">
+                      {(Object.keys(RUNS) as RunId[]).map((id) => (
+                        <Button
+                          key={id}
+                          type="button"
+                          variant="outline"
+                          onClick={() => handleSelectRun(id)}
+                          className="h-auto justify-between rounded-[var(--radius-lg)] px-4 py-3 text-start"
+                        >
+                          <span className="min-w-0">
+                            <span className="block truncate text-sm font-medium text-foreground">
+                              {t(RUNS[id].titleKey)}
+                            </span>
+                            <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                              {t(RUNS[id].promptKey)}
+                            </span>
                           </span>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <span className="text-sm font-medium text-foreground tabular-nums">
-                            {inv.amount}
-                          </span>
-                          <Badge variant="green-subtle" size="sm">
-                            {t("billing.paidBadge")}
+                          <ArrowUp
+                            size={14}
+                            aria-hidden="true"
+                            className="shrink-0 rotate-45 text-muted-foreground"
+                          />
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="mx-auto max-w-2xl space-y-6 pb-8">
+                    {/* User Prompt Turn */}
+                    <div className="rounded-[var(--radius-lg)] border border-border bg-muted/30 px-4 py-3.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {activeRun.contextTags.map((tag) => (
+                          <Badge key={tag} variant="outline" size="sm" className="font-mono">
+                            {tag}
                           </Badge>
+                        ))}
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-foreground">
+                        {t(activeRun.promptKey)}
+                      </p>
+                    </div>
+
+                    {/* Collapsible Agent Execution Trace */}
+                    <Accordion className="rounded-[var(--radius-lg)] border border-border px-3.5">
+                      <AccordionItem value="trace" className="border-b-0">
+                        <AccordionTrigger size="small" className="text-xs text-muted-foreground">
+                          <span className="inline-flex items-center gap-2">
+                            <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                            <span>
+                              {t("workspace.traceSummary", {
+                                count: activeRun.steps.length,
+                                duration: activeRun.duration,
+                              })}
+                            </span>
+                          </span>
+                        </AccordionTrigger>
+                        <AccordionContent size="small">
+                          <ul className="space-y-1.5 border-t border-border/70 pt-2.5 font-mono text-xs">
+                            {activeRun.steps.map((step) => (
+                              <li
+                                key={step.tool}
+                                className="flex items-center justify-between gap-3 text-muted-foreground"
+                              >
+                                <span className="flex min-w-0 items-center gap-2">
+                                  <Check
+                                    size={12}
+                                    aria-hidden="true"
+                                    className="shrink-0 text-foreground"
+                                  />
+                                  <span className="truncate text-foreground">{step.tool}</span>
+                                </span>
+                                <span className="shrink-0 tabular-nums">{step.latency}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+
+                    {/* Grounded Agent Answer + Clickable Citations */}
+                    <div className="space-y-4">
+                      <p className="text-sm leading-relaxed text-foreground">
+                        {t(activeRun.summaryKey)}
+                      </p>
+                      <ul className="space-y-2.5 text-sm leading-relaxed text-foreground/90">
+                        {activeRun.findingKeys.map((key, idx) => {
+                          const citeNum = idx + 1;
+                          return (
+                            <li key={key} className="flex items-start gap-2.5">
+                              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-foreground/60" />
+                              <span className="min-w-0 flex-1">
+                                {t(key)}{" "}
+                                {citeNum <= sources.length ? (
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="tiny"
+                                    onClick={() => focusCitation(citeNum)}
+                                    className="ms-1 inline-flex h-5 min-w-5 px-1.5 font-mono text-xs tabular-nums"
+                                  >
+                                    {citeNum}
+                                  </Button>
+                                ) : null}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+
+                      {/* Inline Actionable Artifact Card */}
+                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-border bg-muted/25 px-4 py-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-border bg-card text-foreground">
+                            <FileText size={15} aria-hidden="true" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-medium text-foreground">
+                              {t(activeRun.artifactTitleKey)}
+                            </p>
+                            <p className="truncate text-xs text-muted-foreground">
+                              {t("workspace.artifactReady")}
+                            </p>
+                          </div>
                         </div>
-                      </li>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            className="h-8 text-xs"
+                            onClick={() => {
+                              setInspectorOpen(true);
+                              setInspectorTab("artifact");
+                            }}
+                          >
+                            {t("workspace.openArtifact")}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ink"
+                            size="sm"
+                            className="h-8 text-xs"
+                            onClick={() => setSurface("inbox")}
+                          >
+                            {t("workspace.reviewInInbox")}
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Additional Interactive User Turns */}
+                    {customTurns.map((turn) => (
+                      <div key={turn.id} className="space-y-3 border-t border-border/70 pt-5">
+                        <div className="rounded-[var(--radius-lg)] border border-border bg-muted/30 px-4 py-3">
+                          <div className="flex flex-wrap gap-1.5">
+                            {turn.contextTags.map((tag) => (
+                              <Badge key={tag} variant="outline" size="sm" className="font-mono">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                          <p className="mt-1.5 text-sm text-foreground">{turn.prompt}</p>
+                        </div>
+                        <p className="text-sm leading-relaxed text-foreground">{turn.answer}</p>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
+                )}
+              </div>
+
+              {/* Pinned Bottom Prompt Composer */}
+              <div className="shrink-0 border-t border-border/70 bg-card px-4 py-3 sm:px-6">
+                <form
+                  className="mx-auto max-w-2xl rounded-[var(--radius-lg)] border border-border bg-muted/20 p-2"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    submitPrompt();
+                  }}
+                >
+                  <Input
+                    tone="bare"
+                    value={composerValue}
+                    onChange={(event) => setComposerValue(event.target.value)}
+                    placeholder={t("workspace.composerPlaceholder")}
+                    aria-label={t("workspace.composerPlaceholder")}
+                  />
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1">
+                    <div className="flex flex-wrap items-center gap-1">
+                      {CONTEXT_CHIPS.map((tag) => {
+                        const on = selectedContexts.includes(tag);
+                        return (
+                          <Button
+                            key={tag}
+                            type="button"
+                            variant={on ? "secondary" : "ghost"}
+                            size="tiny"
+                            onClick={() => toggleContext(tag)}
+                            className="h-6 rounded-full px-2 font-mono text-xs"
+                          >
+                            {tag}
+                          </Button>
+                        );
+                      })}
+                    </div>
+                    <Button
+                      type="submit"
+                      variant="ink"
+                      size="sm"
+                      disabled={!composerValue.trim()}
+                      aria-label={t("workspace.send")}
+                      className="h-7 gap-1 rounded-full px-3 text-xs"
+                    >
+                      <span>{t("workspace.send")}</span>
+                      <ArrowUp size={13} aria-hidden="true" />
+                    </Button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            {/* Right Split Pane: Live Artifact & Source Verification */}
+            {inspectorOpen && !freshThread ? (
+              <aside className="hidden w-80 shrink-0 flex-col border-s border-border bg-muted/15 md:flex xl:w-96">
+                <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
+                  <div className="flex items-center gap-1">
+                    <Button
+                      type="button"
+                      variant={inspectorTab === "artifact" ? "secondary" : "ghost"}
+                      size="sm"
+                      className="h-7 px-2.5 text-xs"
+                      onClick={() => setInspectorTab("artifact")}
+                    >
+                      {t("workspace.tabArtifact")}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant={inspectorTab === "sources" ? "secondary" : "ghost"}
+                      size="sm"
+                      className="h-7 px-2.5 text-xs tabular-nums"
+                      onClick={() => setInspectorTab("sources")}
+                    >
+                      {t("workspace.tabSources")} ({sources.length})
+                    </Button>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="size-7 text-muted-foreground"
+                    aria-label={t("workspace.closeInspector")}
+                    onClick={() => setInspectorOpen(false)}
+                  >
+                    <Cross size={13} aria-hidden="true" />
+                  </Button>
                 </div>
-              </div>
-            </TabsContent>
 
-            {/* SECURITY */}
-            <TabsContent value="security" className="m-0">
-              <div className="border-b border-border px-6 py-4">
-                <h1 className="font-heading text-lg tracking-tight text-foreground">
-                  {t("security.title")}
-                </h1>
-                <p className="text-xs text-muted-foreground">{t("security.subtitle")}</p>
-              </div>
-
-              <div className="space-y-6 p-6">
-                <div>
-                  <h2 className="text-sm text-foreground">{t("security.keysTitle")}</h2>
-                  <ul className="mt-3 divide-y divide-border rounded-[var(--radius-lg)] border border-border">
-                    {ws.keys.map((keyItem) => (
-                      <li
-                        key={keyItem.id}
-                        className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-sm font-medium text-foreground">{keyItem.name}</p>
-                          <p className="mt-0.5 font-mono text-xs text-muted-foreground">
-                            {keyItem.masked} · {keyItem.scope}
+                <div className="min-h-0 flex-1 overflow-y-auto p-4 pb-16">
+                  {inspectorTab === "artifact" ? (
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="text-sm font-medium text-foreground">
+                            {t(activeRun.artifactTitleKey)}
+                          </p>
+                          <p className="mt-0.5 text-xs text-muted-foreground">
+                            {workspaceLabel} · v1
                           </p>
                         </div>
                         <CopyButton
-                          value={keyItem.masked}
-                          label={t("security.copyLabel")}
-                          copiedLabel={t("security.copiedLabel")}
+                          value={t(activeRun.artifactBodyKey)}
+                          label={t("copy")}
+                          copiedLabel={t("copied")}
                           variant="outline"
                           size="sm"
                           showToast={false}
                         />
-                      </li>
-                    ))}
-                  </ul>
+                      </div>
+                      <div className="rounded-[var(--radius-lg)] border border-border bg-card p-4 text-xs leading-relaxed whitespace-pre-line text-foreground/90">
+                        {t(activeRun.artifactBodyKey)}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {sources.map((src) => {
+                        const active = highlightedSource === src.index;
+                        return (
+                          <div
+                            key={src.index}
+                            className={cn(
+                              "rounded-[var(--radius-lg)] border p-3.5 transition-colors duration-micro",
+                              active ? "border-primary bg-card" : "border-border bg-card/70",
+                            )}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="flex min-w-0 items-center gap-2">
+                                <Badge
+                                  variant="outline"
+                                  size="sm"
+                                  className="font-mono tabular-nums"
+                                >
+                                  {src.index}
+                                </Badge>
+                                <span className="truncate font-mono text-xs font-medium text-foreground">
+                                  {src.file}
+                                </span>
+                              </span>
+                              <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                                {src.location}
+                              </span>
+                            </div>
+                            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                              {src.quote}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </aside>
+            ) : null}
+          </div>
+        ) : null}
+
+        {/* SURFACE 2: INBOX — Asynchronous Agent Queue & HITL Diff Approval */}
+        {surface === "inbox" && selectedInboxItem ? (
+          <div className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden md:grid-cols-[19rem_minmax(0,1fr)]">
+            <div className="min-h-0 overflow-y-auto border-b border-border md:border-e md:border-b-0">
+              <ul className="divide-y divide-border">
+                {INBOX_ITEMS.map((item) => {
+                  const status = decisions[item.id] ?? "pending";
+                  const selected = item.id === selectedInboxItem.id;
+                  return (
+                    <li key={item.id}>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        onClick={() => setSelectedInboxId(item.id)}
+                        className={cn(
+                          "h-auto w-full flex-col items-start gap-1 rounded-none px-4 py-3.5 text-start transition-colors duration-micro",
+                          selected ? "bg-muted/70" : "hover:bg-muted/40",
+                        )}
+                      >
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <span className="text-xs text-muted-foreground">{t(item.agentKey)}</span>
+                          <span className="text-xs text-muted-foreground tabular-nums">
+                            {t(item.timeKey)}
+                          </span>
+                        </div>
+                        <span className="line-clamp-1 w-full text-sm font-medium text-foreground">
+                          {t(item.titleKey)}
+                        </span>
+                        <div className="mt-0.5 flex items-center gap-2">
+                          <Badge
+                            variant={
+                              status === "approved"
+                                ? "green-subtle"
+                                : status === "dismissed"
+                                  ? "gray-subtle"
+                                  : item.severity
+                            }
+                            size="sm"
+                          >
+                            {t(`inbox.status.${status}`)}
+                          </Badge>
+                        </div>
+                      </Button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div className="min-h-0 overflow-y-auto p-6 pb-20">
+              <div className="mx-auto max-w-2xl space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs text-muted-foreground">{t(selectedInboxItem.agentKey)}</p>
+                    <h2 className="mt-1 font-heading text-xl tracking-tight text-foreground">
+                      {t(selectedInboxItem.titleKey)}
+                    </h2>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {t(selectedInboxItem.metaKey)}
+                    </p>
+                  </div>
+                  <Badge variant="outline" size="sm">
+                    <ShieldCheck size={12} aria-hidden="true" />
+                    {t(selectedInboxItem.policyKey)}
+                  </Badge>
                 </div>
 
-                <div>
-                  <h2 className="text-sm text-foreground">{t("security.auditTitle")}</h2>
-                  <ul className="mt-3 divide-y divide-border rounded-[var(--radius-lg)] border border-border">
-                    {auditRows.map((row) => (
-                      <li
+                {/* Staged Intent Before -> After Diff */}
+                <div className="overflow-hidden rounded-[var(--radius-lg)] border border-border">
+                  <div className="border-b border-border bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
+                    {t("inbox.diffHeader")}
+                  </div>
+                  <div className="divide-y divide-border font-mono text-xs">
+                    <div className="bg-destructive/10 px-4 py-3 text-foreground">
+                      <span className="me-2 text-destructive-strong">-</span>
+                      {t(selectedInboxItem.beforeKey)}
+                    </div>
+                    <div className="bg-success/10 px-4 py-3 text-foreground">
+                      <span className="me-2 text-success-strong">+</span>
+                      {t(selectedInboxItem.afterKey)}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Button
+                    type="button"
+                    variant="ink"
+                    size="sm"
+                    disabled={(decisions[selectedInboxItem.id] ?? "pending") === "approved"}
+                    onClick={() => decideInbox(selectedInboxItem.id, "approved")}
+                  >
+                    <Check size={14} aria-hidden="true" />
+                    {(decisions[selectedInboxItem.id] ?? "pending") === "approved"
+                      ? t("inbox.status.approved")
+                      : t("inbox.approveAction")}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={(decisions[selectedInboxItem.id] ?? "pending") === "dismissed"}
+                    onClick={() => decideInbox(selectedInboxItem.id, "dismissed")}
+                  >
+                    {t("inbox.dismissAction")}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : null}
+
+        {/* SURFACE 3: MATRIX — Workflow-Native Extraction Grid */}
+        {surface === "matrix" && selectedMatrixRow ? (
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+            <div className="min-h-0 flex-1 overflow-auto">
+              <table className="w-full border-collapse text-start text-sm">
+                <thead className="sticky top-0 border-b border-border bg-muted/50 text-xs text-muted-foreground">
+                  <tr>
+                    <th className="px-4 py-2.5 text-start font-medium">
+                      {t("matrix.colDocument")}
+                    </th>
+                    <th className="px-4 py-2.5 text-start font-medium">{t("matrix.colValue")}</th>
+                    <th className="px-4 py-2.5 text-start font-medium">{t("matrix.colNotice")}</th>
+                    <th className="px-4 py-2.5 text-start font-medium">{t("matrix.colCap")}</th>
+                    {showRiskColumn ? (
+                      <th className="px-4 py-2.5 text-start font-medium">{t("matrix.colRisk")}</th>
+                    ) : null}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {MATRIX_ROWS.map((row) => {
+                    const selected = row.id === selectedMatrixRow.id;
+                    return (
+                      <tr
                         key={row.id}
-                        className="flex items-center justify-between gap-4 px-4 py-3 text-sm"
+                        onClick={() => setSelectedMatrixRowId(row.id)}
+                        className={cn(
+                          "cursor-pointer transition-colors duration-micro",
+                          selected ? "bg-muted/60" : "hover:bg-muted/30",
+                        )}
                       >
-                        <div className="min-w-0">
-                          <p className="truncate font-medium text-foreground">{row.action}</p>
-                          <p className="truncate text-xs text-muted-foreground">{row.target}</p>
+                        <td className="px-4 py-3 font-mono text-xs font-medium text-foreground">
+                          {row.doc}
+                        </td>
+                        <td className="px-4 py-3 text-foreground tabular-nums">{row.value}</td>
+                        <td className="px-4 py-3 text-muted-foreground">{t(row.noticeKey)}</td>
+                        <td className="px-4 py-3 text-foreground">{t(row.capKey)}</td>
+                        {showRiskColumn ? (
+                          <td className="px-4 py-3">
+                            <Badge variant={row.riskTone} size="sm">
+                              {t(row.riskKey)}
+                            </Badge>
+                          </td>
+                        ) : null}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Bottom Grounded Source Verification Bar */}
+            <div className="shrink-0 border-t border-border bg-muted/25 px-5 py-3.5 pb-16 lg:pb-14">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="flex items-center gap-2 text-xs">
+                  <Badge variant="outline" size="sm" className="font-mono">
+                    {selectedMatrixRow.citePage}
+                  </Badge>
+                  <span className="font-mono font-medium text-foreground">
+                    {selectedMatrixRow.doc}
+                  </span>
+                </span>
+                <span className="text-xs text-muted-foreground">{t("matrix.citationLabel")}</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                {t(selectedMatrixRow.citeQuoteKey)}
+              </p>
+            </div>
+          </div>
+        ) : null}
+
+        {/* SURFACE 4: SETTINGS (Tucked away — Members, Billing, API Keys) */}
+        {surface === "settings" ? (
+          <div className="min-h-0 flex-1 overflow-y-auto p-6 pb-20">
+            <div className="mx-auto max-w-3xl">
+              <Tabs defaultValue="members" variant="line">
+                <TabsList aria-label={t("nav.settings")}>
+                  <TabsTrigger value="members">{t("settings.tabs.members")}</TabsTrigger>
+                  <TabsTrigger value="billing">{t("settings.tabs.billing")}</TabsTrigger>
+                  <TabsTrigger value="keys">{t("settings.tabs.keys")}</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="members" className="pt-5">
+                  <ul className="divide-y divide-border rounded-[var(--radius-lg)] border border-border text-sm">
+                    {(["aria", "marcus", "sora"] as const).map((memberKey) => (
+                      <li
+                        key={memberKey}
+                        className="flex items-center justify-between gap-4 px-4 py-3"
+                      >
+                        <div>
+                          <p className="font-medium text-foreground">
+                            {t(`settings.members.${memberKey}.name`)}
+                          </p>
+                          <p className="text-xs text-muted-foreground">{memberKey}@acme.example</p>
                         </div>
-                        <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                          {row.time}
-                        </span>
+                        <Badge variant="outline" size="sm">
+                          {t(`settings.members.${memberKey}.role`)}
+                        </Badge>
                       </li>
                     ))}
                   </ul>
-                </div>
-              </div>
-            </TabsContent>
+                </TabsContent>
+
+                <TabsContent value="billing" className="space-y-4 pt-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-border bg-muted/25 p-4">
+                    <div>
+                      <p className="text-sm font-medium text-foreground">
+                        {workspaceLabel} · {wsTier === "core" ? t("planPro") : t("planBusiness")}
+                      </p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">
+                        {t("settings.billingDesc")}
+                      </p>
+                    </div>
+                    <p className="font-heading text-2xl tracking-tight text-foreground tabular-nums">
+                      {wsTier === "core" ? "$288" : "$1,240"}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-border px-4 py-3 text-xs">
+                    <span className="font-medium text-foreground">
+                      {t("settings.paymentRails")}
+                    </span>
+                    <span className="text-muted-foreground">{t("settings.paymentRailsValue")}</span>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="keys" className="pt-5">
+                  <ul className="divide-y divide-border rounded-[var(--radius-lg)] border border-border">
+                    <li className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                      <div>
+                        <p className="text-sm font-medium text-foreground">
+                          {t("settings.prodKey")}
+                        </p>
+                        <p className="font-mono text-xs text-muted-foreground">
+                          {"sk_live_acme_9f2a••••7c14"}
+                        </p>
+                      </div>
+                      <CopyButton
+                        value="sk_live_acme_9f2a••••7c14"
+                        label={t("copy")}
+                        copiedLabel={t("copied")}
+                        variant="outline"
+                        size="sm"
+                        showToast={false}
+                      />
+                    </li>
+                  </ul>
+                </TabsContent>
+              </Tabs>
+            </div>
           </div>
-        </Tabs>
+        ) : null}
       </main>
     </div>
   );
