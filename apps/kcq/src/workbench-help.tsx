@@ -10,16 +10,16 @@ import {
   DialogHeader,
   DialogTitle,
   Input,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Textarea,
+  TooltipProvider,
   UiLabelsProvider,
 } from "@nebutra/ui/primitives/canonical";
 import { useState } from "react";
-import {
-  buildFeedbackUrl,
-  type FeedbackDiagnostics,
-  type HelpSection,
-  SUPERCHARTS_ROADMAP,
-} from "./workbench-support";
+import { buildFeedbackUrl, type FeedbackDiagnostics, type HelpSection } from "./workbench-support";
 
 export interface WorkbenchHelpProps {
   section: HelpSection | null;
@@ -37,7 +37,7 @@ export interface WorkbenchHelpProps {
   onPullCloud?: (key: string) => Promise<{ ok: boolean; error?: string }>;
 }
 
-type McpClientKind = "cursor" | "claude" | "chatgpt";
+type McpFormatTab = "json" | "cli";
 
 export function WorkbenchHelp({
   section,
@@ -64,8 +64,8 @@ export function WorkbenchHelp({
   const [syncNotice, setSyncNotice] = useState("");
   const [syncError, setSyncError] = useState("");
 
-  // MCP dialog state
-  const [mcpClient, setMcpClient] = useState<McpClientKind>("cursor");
+  // MCP universal protocol format state
+  const [mcpTab, setMcpTab] = useState<McpFormatTab>("json");
   const [mcpBusy, setMcpBusy] = useState(false);
   const [mcpProbeOutput, setMcpProbeOutput] = useState("");
 
@@ -73,35 +73,23 @@ export function WorkbenchHelp({
     typeof window !== "undefined" ? window.location.origin : `https://${brand.domains.landing}`;
   const mcpEndpoint = `${origin}/mcp`;
   const effectiveSymbol = activeSymbol.trim() || "600519";
-  const shareSuperchartUrl = `${origin}/app?symbol=${encodeURIComponent(effectiveSymbol)}&period=D&indicators=BOLL,MACD,RSI`;
 
-  const mcpSnippet =
-    mcpClient === "cursor"
-      ? JSON.stringify(
-          {
-            mcpServers: {
-              "kcq-superchart": {
-                url: mcpEndpoint,
-              },
-            },
-          },
-          null,
-          2,
-        )
-      : mcpClient === "claude"
-        ? JSON.stringify(
-            {
-              mcpServers: {
-                "kcq-superchart": {
-                  command: "npx",
-                  args: ["-y", "mcp-remote", mcpEndpoint],
-                },
-              },
-            },
-            null,
-            2,
-          )
-        : `Streamable HTTP MCP URL:\n${mcpEndpoint}\n\n对话指令示例：\n“请调用 KCQ 查询 ${effectiveSymbol} 的日线 RSI、MACD 与布林带关键位，返回带指标的超级图表链接，并设置突破提醒（同步码 ${syncKey}）。”`;
+  const mcpJsonSnippet = JSON.stringify(
+    {
+      mcpServers: {
+        kcq: {
+          type: "http",
+          url: mcpEndpoint,
+        },
+      },
+    },
+    null,
+    2,
+  );
+
+  const mcpCliSnippet = `# 原生 HTTP 注册（支持远程 MCP 的 CLI Harness）\nmcp add --transport http kcq ${mcpEndpoint}\n\n# 或通过标准 stdio 桥接器接入任意桌面端\nnpx -y mcp-remote ${mcpEndpoint}`;
+
+  const activeSnippet = mcpTab === "json" ? mcpJsonSnippet : mcpCliSnippet;
 
   const dialogMeta: Record<HelpSection, { title: string; desc: string }> = {
     guide: {
@@ -114,11 +102,7 @@ export function WorkbenchHelp({
     },
     mcp: {
       title: "接入外部 AI (MCP)",
-      desc: "通过标准 Streamable HTTP MCP 协议，让 Cursor、Claude 或 ChatGPT 直接读取行情并操控图表。",
-    },
-    roadmap: {
-      title: "超级图表实验室与演进路线",
-      desc: `对标专业看盘终端的核心能力已在 ${brand.name} 原生侧栏、画图栏与策略测试器上线，深水区引擎排期同步推进。`,
+      desc: "标准 Streamable HTTP MCP 服务端，粘贴地址或通用配置即可接入任意 AI Harness 与开发工具。",
     },
     feedback: {
       title: "反馈与建议",
@@ -215,264 +199,235 @@ export function WorkbenchHelp({
 
   return (
     <UiLabelsProvider labels={{ common: { close: "关闭" } }}>
-      <Dialog
-        open={section !== null}
-        onOpenChange={(open) => {
-          if (!open) onClose();
-        }}
-      >
-        <DialogContent
-          className="kcq-help"
-          finalFocus={returnFocus ? { current: returnFocus } : true}
+      <TooltipProvider>
+        <Dialog
+          open={section !== null}
+          onOpenChange={(open) => {
+            if (!open) onClose();
+          }}
         >
-          <DialogHeader>
-            <DialogTitle>{currentMeta.title}</DialogTitle>
-            <DialogDescription>{currentMeta.desc}</DialogDescription>
-          </DialogHeader>
+          <DialogContent
+            className="kcq-help"
+            finalFocus={returnFocus ? { current: returnFocus } : true}
+          >
+            <DialogHeader>
+              <DialogTitle>{currentMeta.title}</DialogTitle>
+              <DialogDescription>{currentMeta.desc}</DialogDescription>
+            </DialogHeader>
 
-          {section === "feedback" ? (
-            <div className="kcq-help-body">
-              <Textarea
-                id="kcq-feedback"
-                label="遇到了什么问题，或希望改进什么？"
-                size="sm"
-                rows={5}
-                maxLength={2000}
-                value={message}
-                onChange={(event) => setMessage(event.target.value)}
-                placeholder="操作步骤、实际结果、期待的结果"
-              />
-              <Checkbox
-                className="kcq-help-option"
-                checked={includeDiagnostics}
-                onCheckedChange={setIncludeDiagnostics}
-              >
-                附上基础诊断（图表版本、主题、屏幕尺寸类别）
-              </Checkbox>
-              {includeDiagnostics && (
-                <pre className="kcq-diagnostics">
-                  Chart: {diagnostics.chartRevision}
-                  {"\n"}Theme: {diagnostics.theme}
-                  {"\n"}Viewport: {diagnostics.viewport}
-                </pre>
-              )}
-              <p>
-                将打开 GitHub 公开 Issue 草稿，由你检查并提交。请勿填写 API Key、账户或交易隐私。
-              </p>
-              {message.trim() ? (
-                <ButtonLink
-                  href={buildFeedbackUrl(message, includeDiagnostics ? diagnostics : undefined)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+            {section === "feedback" ? (
+              <div className="kcq-help-body">
+                <Textarea
+                  id="kcq-feedback"
+                  label="遇到了什么问题，或希望改进什么？"
                   size="sm"
-                  className="kcq-help-primary"
-                >
-                  前往 GitHub 检查并提交
-                </ButtonLink>
-              ) : (
-                <Button disabled size="sm">
-                  前往 GitHub 检查并提交
-                </Button>
-              )}
-            </div>
-          ) : section === "sync" ? (
-            <div className="kcq-help-body">
-              <div className="kcq-dialog-row">
-                <span className="kcq-code-pill">{syncKey}</span>
-                <CopyButton
-                  value={syncKey}
-                  label="复制同步码"
-                  copiedLabel="已复制"
-                  showToast={false}
-                  size="sm"
-                  variant="outline"
+                  rows={5}
+                  maxLength={2000}
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
+                  placeholder="操作步骤、实际结果、期待的结果"
                 />
-                {onPushCloud && (
-                  <Button size="sm" disabled={syncBusy} onClick={() => void handlePushSync()}>
-                    {syncBusy ? "同步中…" : "立即备份到云端"}
+                <Checkbox
+                  className="kcq-help-option"
+                  checked={includeDiagnostics}
+                  onCheckedChange={setIncludeDiagnostics}
+                >
+                  附上基础诊断（图表版本、主题、屏幕尺寸类别）
+                </Checkbox>
+                {includeDiagnostics && (
+                  <pre className="kcq-diagnostics">
+                    Chart: {diagnostics.chartRevision}
+                    {"\n"}Theme: {diagnostics.theme}
+                    {"\n"}Viewport: {diagnostics.viewport}
+                  </pre>
+                )}
+                <p>
+                  将打开 GitHub 公开 Issue 草稿，由你检查并提交。请勿填写 API Key、账户或交易隐私。
+                </p>
+                {message.trim() ? (
+                  <ButtonLink
+                    href={buildFeedbackUrl(message, includeDiagnostics ? diagnostics : undefined)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="sm"
+                    className="kcq-help-primary"
+                  >
+                    前往 GitHub 检查并提交
+                  </ButtonLink>
+                ) : (
+                  <Button disabled size="sm">
+                    前往 GitHub 检查并提交
                   </Button>
                 )}
               </div>
-              <p className="kcq-help-note">
-                状态：{cloudConnected ? "已连接云端实时存储" : "本地自动保存模式"}。
-                {signedIn
-                  ? "当前已绑定登录账户专属云空间。"
-                  : "未登录时可凭上方同步码在手机或另一台电脑恢复画线。"}
-              </p>
-              {!signedIn && onPullCloud && (
-                <div className="kcq-help-body">
-                  <Input
-                    id="kcq-sync-code-input"
-                    label="输入其他设备的同步码接力看盘"
+            ) : section === "sync" ? (
+              <div className="kcq-help-body">
+                <div className="kcq-copy-field">
+                  <code className="kcq-copy-field__value">{syncKey}</code>
+                  <CopyButton
+                    value={syncKey}
+                    label="复制同步码"
+                    copiedLabel="已复制"
+                    showToast={false}
                     size="sm"
-                    value={syncInput}
-                    onChange={(event) => setSyncInput(event.target.value)}
-                    placeholder="例如 kcq_8a9f12c4e0"
                   />
+                </div>
+                {onPushCloud && (
                   <div className="kcq-dialog-row">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      disabled={syncBusy}
-                      onClick={() => void handlePullSync()}
-                    >
-                      拉取并恢复存档
+                    <Button size="sm" disabled={syncBusy} onClick={() => void handlePushSync()}>
+                      {syncBusy ? "同步中…" : "立即备份到云端"}
                     </Button>
                   </div>
-                </div>
-              )}
-              {syncError && <p role="alert">{syncError}</p>}
-              {syncNotice && <p role="status">{syncNotice}</p>}
-            </div>
-          ) : section === "mcp" ? (
-            <div className="kcq-help-body">
-              <fieldset className="kcq-dialog-row m-0 border-0 p-0" aria-label="客户端配置类型">
-                <Button
-                  size="sm"
-                  variant={mcpClient === "cursor" ? "default" : "outline"}
-                  onClick={() => setMcpClient("cursor")}
-                >
-                  Cursor
-                </Button>
-                <Button
-                  size="sm"
-                  variant={mcpClient === "claude" ? "default" : "outline"}
-                  onClick={() => setMcpClient("claude")}
-                >
-                  Claude Desktop
-                </Button>
-                <Button
-                  size="sm"
-                  variant={mcpClient === "chatgpt" ? "default" : "outline"}
-                  onClick={() => setMcpClient("chatgpt")}
-                >
-                  ChatGPT / 提示词
-                </Button>
-              </fieldset>
-
-              <pre className="kcq-code-block">{mcpSnippet}</pre>
-
-              <div className="kcq-dialog-row">
-                <CopyButton
-                  value={mcpSnippet}
-                  label="复制接入配置"
-                  copiedLabel="已复制配置"
-                  showToast={false}
-                  size="sm"
-                />
-                <CopyButton
-                  value={shareSuperchartUrl}
-                  label={`复制 ${effectiveSymbol} 带指标链接`}
-                  copiedLabel="已复制链接"
-                  showToast={false}
-                  size="sm"
-                  variant="outline"
-                />
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={mcpBusy}
-                  onClick={() => void runMcpProbe()}
-                >
-                  {mcpBusy ? "请求中…" : `实测 ${effectiveSymbol} 快照`}
-                </Button>
-              </div>
-
-              <ul className="kcq-mcp-tools">
-                <li>
-                  <strong>kcq_search_symbols</strong> — 跨市场检索 A 股、加密货币与美股代码
-                </li>
-                <li>
-                  <strong>kcq_get_market_snapshot</strong> — 读取实时 K 线与 MA / BOLL / RSI / MACD
-                </li>
-                <li>
-                  <strong>kcq_open_superchart</strong> — 生成带指标与关键支撑阻力线的图表链接
-                </li>
-                <li>
-                  <strong>kcq_create_cloud_alert</strong> — 对话式创建 24h 云端价格与画线提醒
-                </li>
-              </ul>
-
-              {mcpProbeOutput && <pre className="kcq-code-block">{mcpProbeOutput}</pre>}
-            </div>
-          ) : section === "roadmap" ? (
-            <div className="kcq-help-body">
-              <ul className="kcq-roadmap-list">
-                {SUPERCHARTS_ROADMAP.map((item) => (
-                  <li key={item.issue} className="kcq-roadmap-card">
-                    <div className="kcq-roadmap-head">
-                      <span className="kcq-roadmap-tag">{item.tag}</span>
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="kcq-roadmap-issue"
+                )}
+                <p className="kcq-help-note">
+                  状态：{cloudConnected ? "已连接云端实时存储" : "本地自动保存模式"}。
+                  {signedIn
+                    ? "当前已绑定登录账户专属云空间。"
+                    : "未登录时可凭上方同步码在手机或另一台电脑恢复画线。"}
+                </p>
+                {!signedIn && onPullCloud && (
+                  <div className="kcq-help-body">
+                    <Input
+                      id="kcq-sync-code-input"
+                      label="输入其他设备的同步码接力看盘"
+                      size="sm"
+                      value={syncInput}
+                      onChange={(event) => setSyncInput(event.target.value)}
+                      placeholder="例如 kcq_8a9f12c4e0"
+                    />
+                    <div className="kcq-dialog-row">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={syncBusy}
+                        onClick={() => void handlePullSync()}
                       >
-                        Core #{item.issue} ↗
-                      </a>
+                        拉取并恢复存档
+                      </Button>
                     </div>
-                    <strong>{item.title}</strong>
-                    <p>{item.summary}</p>
+                  </div>
+                )}
+                {syncError && <p role="alert">{syncError}</p>}
+                {syncNotice && <p role="status">{syncNotice}</p>}
+              </div>
+            ) : section === "mcp" ? (
+              <div className="kcq-help-body">
+                <div className="kcq-copy-field">
+                  <code className="kcq-copy-field__value">{mcpEndpoint}</code>
+                  <CopyButton
+                    value={mcpEndpoint}
+                    iconType="link"
+                    label="复制地址"
+                    copiedLabel="已复制"
+                    showToast={false}
+                    size="sm"
+                  />
+                </div>
+
+                <section className="kcq-snippet-card" aria-label="MCP 接入配置">
+                  <Tabs
+                    value={mcpTab}
+                    onValueChange={(val) => setMcpTab(val as McpFormatTab)}
+                    size="sm"
+                  >
+                    <div className="kcq-snippet-card__head">
+                      <TabsList>
+                        <TabsTrigger value="json">mcp.json</TabsTrigger>
+                        <TabsTrigger value="cli">CLI / stdio</TabsTrigger>
+                      </TabsList>
+                      <CopyButton
+                        value={activeSnippet}
+                        label="复制"
+                        copiedLabel="已复制"
+                        showToast={false}
+                        size="sm"
+                      />
+                    </div>
+                    <TabsContent value="json">
+                      <pre className="kcq-snippet-card__pre">
+                        <code>{mcpJsonSnippet}</code>
+                      </pre>
+                    </TabsContent>
+                    <TabsContent value="cli">
+                      <pre className="kcq-snippet-card__pre">
+                        <code>{mcpCliSnippet}</code>
+                      </pre>
+                    </TabsContent>
+                  </Tabs>
+                </section>
+
+                <div className="kcq-mcp-footer">
+                  <div className="kcq-mcp-tools-inline">
+                    工具：<code>kcq_search_symbols</code> · <code>kcq_get_market_snapshot</code> ·{" "}
+                    <code>kcq_open_superchart</code> · <code>kcq_create_cloud_alert</code>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={mcpBusy}
+                    onClick={() => void runMcpProbe()}
+                  >
+                    {mcpBusy ? "请求中…" : `实测 ${effectiveSymbol} 快照`}
+                  </Button>
+                </div>
+
+                {mcpProbeOutput && <pre className="kcq-snippet-card__pre">{mcpProbeOutput}</pre>}
+              </div>
+            ) : (
+              <div className="kcq-help-body">
+                <ol className="kcq-guide-steps">
+                  <li>
+                    <strong>选择商品</strong>
+                    <p>空图可直接选 A 股、BTC 或美股；也可以在顶部工具栏搜索自己的商品。</p>
                   </li>
-                ))}
-              </ul>
-              <p className="kcq-help-note">
-                以上模块在 KCQ Core 合入后将自动在当前工作台顶栏与布局菜单中点亮。也欢迎点击对应
-                Issue 投票或补充场景需求。
-              </p>
-            </div>
-          ) : (
-            <div className="kcq-help-body">
-              <ol className="kcq-guide-steps">
-                <li>
-                  <strong>选择商品</strong>
-                  <p>空图可直接选 A 股、BTC 或美股；也可以在顶部工具栏搜索自己的商品。</p>
-                </li>
-                <li>
-                  <strong>打开右侧 Agent</strong>
-                  <p>点击右侧展开按钮，选择趋势或指标提问模板，再编辑问题。已有对话可新建会话。</p>
-                </li>
-                <li>
-                  <strong>检查后发送</strong>
-                  <p>
-                    先开启 Agent 的只读模式，确认问题后再发送。托管 AI 需要登录，按实际用量扣减 AI
-                    余额；选择模板不会发起付费请求。
-                  </p>
-                </li>
-              </ol>
-              {!signedIn && (
-                <ButtonLink href={signInUrl} size="sm" className="kcq-help-primary">
-                  登录后使用托管 Agent
-                </ButtonLink>
-              )}
-              <p>布局、自选和研究记录默认保存在当前浏览器，也可在左上角菜单开启跨设备同步。</p>
-              <a
-                href="/zh/docs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kcq-help-link"
-              >
-                阅读使用文档
-              </a>
-              <Checkbox
-                className="kcq-help-option"
-                checked={analyticsConsent}
-                onCheckedChange={(enabled) =>
-                  setConsentError(
-                    onConsentChange(enabled) ? "" : "无法保存偏好，匿名统计保持关闭。",
-                  )
-                }
-              >
-                允许匿名使用统计，帮助改进 KCQ
-              </Checkbox>
-              <p className="kcq-help-note">
-                默认关闭。仅记录打开图表、研究成功或失败等步骤，不发送问题正文、商品、自选或账户信息。遵循浏览器的“请勿追踪”设置，可随时关闭。
-              </p>
-              {consentError && <p role="alert">{consentError}</p>}
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+                  <li>
+                    <strong>打开右侧 Agent</strong>
+                    <p>
+                      点击右侧展开按钮，选择趋势或指标提问模板，再编辑问题。已有对话可新建会话。
+                    </p>
+                  </li>
+                  <li>
+                    <strong>检查后发送</strong>
+                    <p>
+                      先开启 Agent 的只读模式，确认问题后再发送。托管 AI 需要登录，按实际用量扣减 AI
+                      余额；选择模板不会发起付费请求。
+                    </p>
+                  </li>
+                </ol>
+                {!signedIn && (
+                  <ButtonLink href={signInUrl} size="sm" className="kcq-help-primary">
+                    登录后使用托管 Agent
+                  </ButtonLink>
+                )}
+                <p>布局、自选和研究记录默认保存在当前浏览器，也可在左上角菜单开启跨设备同步。</p>
+                <a
+                  href="/zh/docs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="kcq-help-link"
+                >
+                  阅读使用文档
+                </a>
+                <Checkbox
+                  className="kcq-help-option"
+                  checked={analyticsConsent}
+                  onCheckedChange={(enabled) =>
+                    setConsentError(
+                      onConsentChange(enabled) ? "" : "无法保存偏好，匿名统计保持关闭。",
+                    )
+                  }
+                >
+                  允许匿名使用统计，帮助改进 KCQ
+                </Checkbox>
+                <p className="kcq-help-note">
+                  默认关闭。仅记录打开图表、研究成功或失败等步骤，不发送问题正文、商品、自选或账户信息。遵循浏览器的“请勿追踪”设置，可随时关闭。
+                </p>
+                {consentError && <p role="alert">{consentError}</p>}
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      </TooltipProvider>
     </UiLabelsProvider>
   );
 }

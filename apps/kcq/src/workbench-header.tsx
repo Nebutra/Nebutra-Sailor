@@ -179,10 +179,6 @@ export function WorkbenchHeader({
                 <BookOpen aria-hidden="true" />
                 <span>开始研究与使用帮助</span>
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => onHelp("roadmap", menuTrigger.current ?? undefined)}>
-                <ArrowUpRightSmall aria-hidden="true" />
-                <span>超级图表实验室 (Labs)</span>
-              </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => onHelp("feedback", menuTrigger.current ?? undefined)}
               >

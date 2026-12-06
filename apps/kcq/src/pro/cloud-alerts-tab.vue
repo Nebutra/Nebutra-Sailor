@@ -1,6 +1,12 @@
 <!-- 嵌入 KCQ 原生警报侧边面板的第二页签：单栏通栏排版，零嵌套卡片，复用 KCQ 基础控件。 -->
 <script setup lang="ts">
-import { BaseButton, BaseEmptyState, BaseInput } from "@363045841yyt/klinechart";
+import {
+  BaseButton,
+  BaseEmptyState,
+  BaseInput,
+  resolveKnownBrandLogoUrl,
+  SymbolAvatar,
+} from "@363045841yyt/klinechart";
 import type { ChartController, DrawingObject, SymbolSpec } from "@363045841yyt/klinechart-core";
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import { extractTrendlineCandidates, formatBarDate, type TrendlineCandidate } from "./chart-bridge";
@@ -337,6 +343,15 @@ function conditionLabel(item: CloudAlertItem): string {
 
     <ul v-else class="cloud-alerts__list">
       <li v-for="item in alerts" :key="item.id" class="cloud-alerts__row">
+        <SymbolAvatar
+          :symbol="{
+            symbol: item.symbol,
+            exchange: item.exchange,
+            source: item.source,
+            logoUrl: resolveKnownBrandLogoUrl(item.symbol),
+          }"
+          size="xs"
+        />
         <div class="cloud-alerts__row-main">
           <div class="cloud-alerts__row-top">
             <strong class="cloud-alerts__sym">{{ item.symbol }}</strong>
@@ -344,7 +359,7 @@ function conditionLabel(item: CloudAlertItem): string {
           </div>
           <div class="cloud-alerts__row-sub">
             <span>{{ item.name }}</span>
-            <span v-if="item.lastPrice"> · 巡检 {{ item.lastPrice }}</span>
+            <span v-if="item.lastPrice"> · {{ item.lastPrice }}</span>
           </div>
         </div>
         <BaseButton size="sm" @click="handleDelete(item.id)">删除</BaseButton>

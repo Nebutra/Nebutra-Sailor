@@ -1,6 +1,14 @@
-<!-- 右侧栏财经日历面板：通栏无卡片，点击任意财报/分红/宏观事件即刻切换图表并标出事件垂直线。 -->
+<!-- 右侧栏财经日历面板：品牌/地区矢量圆标领航，精简三值对比层级，点击任意事件即刻切换图表并标出垂直线。 -->
 <script setup lang="ts">
-import { BaseEmptyState, BaseTabs, SidePanelHeader } from "@363045841yyt/klinechart";
+import {
+  BaseEmptyState,
+  BaseTabs,
+  MARKET_BADGE_SVG_URLS,
+  resolveKnownBrandLogoUrl,
+  SidePanelHeader,
+  SymbolAvatar,
+  type SymbolLogoInput,
+} from "@363045841yyt/klinechart";
 import { computed, onMounted, ref, shallowRef } from "vue";
 import type { SuperchartOpenOptions } from "../quick-start";
 import {
@@ -44,10 +52,29 @@ const groupedByDate = computed(() => {
   return [...map.entries()].map(([date, events]) => ({ date, events }));
 });
 
-function kindLabel(kind: CalendarEventItem["kind"]): string {
-  if (kind === "earnings") return "财报";
-  if (kind === "dividend") return "分红";
-  return "宏观";
+function eventAvatar(ev: CalendarEventItem): SymbolLogoInput {
+  if (ev.kind === "macro") {
+    const badgeUrl =
+      ev.country === "CN"
+        ? MARKET_BADGE_SVG_URLS.cn
+        : ev.country === "US"
+          ? MARKET_BADGE_SVG_URLS.us
+          : MARKET_BADGE_SVG_URLS.crypto;
+    return {
+      symbol: ev.country,
+      name: ev.name,
+      exchange: ev.exchange,
+      source: ev.source,
+      logoUrl: badgeUrl,
+    };
+  }
+  return {
+    symbol: ev.symbol,
+    name: ev.name,
+    exchange: ev.exchange,
+    source: ev.source,
+    logoUrl: resolveKnownBrandLogoUrl(ev.symbol),
+  };
 }
 
 function selectEvent(ev: CalendarEventItem): void {
@@ -81,18 +108,18 @@ function selectEvent(ev: CalendarEventItem): void {
         <ul class="calendar-date-group__list">
           <li v-for="ev in group.events" :key="ev.id" class="calendar-item">
             <button type="button" class="calendar-item__btn" @click="selectEvent(ev)">
-              <div class="calendar-item__top">
-                <span class="calendar-item__tag" :class="`is-${ev.kind}`">
-                  {{ kindLabel(ev.kind) }}
-                </span>
-                <span class="calendar-item__sym">{{ ev.symbol }} · {{ ev.name }}</span>
-                <span class="calendar-item__time">{{ ev.timeLabel }}</span>
-              </div>
-              <div class="calendar-item__title">{{ ev.title }}</div>
-              <div class="calendar-item__stats">
-                <span>公布/状态：<strong>{{ ev.actual }}</strong></span>
-                <span>预期：{{ ev.estimate }}</span>
-                <span>前值：{{ ev.previous }}</span>
+              <SymbolAvatar class="calendar-item__avatar" :symbol="eventAvatar(ev)" size="sm" />
+              <div class="calendar-item__body">
+                <div class="calendar-item__top">
+                  <span class="calendar-item__dot" :class="`is-${ev.kind}`" aria-hidden="true" />
+                  <span class="calendar-item__title">{{ ev.title }}</span>
+                  <span class="calendar-item__time">{{ ev.timeLabel }}</span>
+                </div>
+                <div class="calendar-item__stats">
+                  <span>实 <strong>{{ ev.actual }}</strong></span>
+                  <span>预 {{ ev.estimate }}</span>
+                  <span>前 {{ ev.previous }}</span>
+                </div>
               </div>
             </button>
           </li>

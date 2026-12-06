@@ -46,17 +46,6 @@ describe("workbench guidance and support", () => {
     expect(screen.getByRole("alert").textContent).toContain("无法保存");
     expect(screen.getByRole("checkbox", { name: /匿名使用统计/ })).toHaveProperty("checked", false);
   });
-  it("renders the proactive Supercharts Labs roadmap linked to upstream KCQ Core issues", () => {
-    render(<WorkbenchHelp {...props} section="roadmap" />);
-    expect(screen.getByRole("dialog", { name: "超级图表实验室与演进路线" })).toBeTruthy();
-    expect(screen.getByText(/Bar Replay/)).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Core #428/ }).getAttribute("href")).toBe(
-      "https://github.com/363045841/KLineChartQuant/issues/428",
-    );
-    expect(screen.getByRole("link", { name: /Core #431/ }).getAttribute("href")).toBe(
-      "https://github.com/363045841/KLineChartQuant/issues/431",
-    );
-  });
   it("renders cloud workspace sync and MCP setup dialogs cleanly from the account menu", () => {
     const { rerender } = render(
       <WorkbenchHelp {...props} section="sync" syncKey="kcq_test_99" cloudConnected />,
