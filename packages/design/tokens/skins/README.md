@@ -142,17 +142,3 @@ const { iframeRef, apply: preview, writePreviewDocument } = useBrandIframePrevie
 ### Fonts
 
 - `typography.faces[]` → emitted as `@font-face` (swap URL for Create Center CDN/upload).
-
-### design-sync
-
-```ts
-import { getDesignSync, compileBrandFromTokenSets } from "@nebutra/design-sync";
-
-const sync = await getDesignSync();
-const { sets } = await sync.pull();
-const { brand, css, warnings } = compileBrandFromTokenSets(sets, { id: "tenant-a" });
-```
-
-```bash
-design-sync brand --json --id tenant-a
-```

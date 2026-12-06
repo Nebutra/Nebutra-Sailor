@@ -272,7 +272,6 @@ const nextConfig: NextConfig = {
     "@nebutra/billing",
     "@nebutra/blog",
     "@nebutra/db",
-    "@nebutra/identity",
     "@nebutra/license",
     "@nebutra/logger",
     "@nebutra/metering",

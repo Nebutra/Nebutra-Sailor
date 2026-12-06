@@ -214,7 +214,7 @@ function cssViolations(src) {
 const files = sh(
   `find ${SCAN_ROOTS.join(" ")} -type f \\( -name '*.ts' -o -name '*.tsx' -o -name '*.css' \\) ` +
     `-not -path '*/node_modules/*' -not -path '*/dist/*' -not -path '*/.next/*' -not -path '*/.turbo/*' ` +
-    `-not -path '*/out/*' -not -path '*/.open-next/*' -not -path '*/public/*' -not -path 'apps/storybook/*' ` +
+    `-not -path '*/out/*' -not -path '*/.open-next/*' -not -path '*/public/*' ` +
     `-not -name '*.stories.tsx' -not -name '*.test.ts' -not -name '*.test.tsx' -not -path '*/__tests__/*' ` +
     `-not -name '*.d.ts'`,
 )

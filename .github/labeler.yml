@@ -19,10 +19,6 @@
   - changed-files:
       - any-glob-to-any-file: "apps/studio/**"
 
-"app: storybook":
-  - changed-files:
-      - any-glob-to-any-file: "apps/storybook/**"
-
 # ── Packages ──────────────────────────────────────────────────────────────────
 
 "pkg: ui":
@@ -52,12 +48,6 @@
 "pkg: billing":
   - changed-files:
       - any-glob-to-any-file: "packages/commerce/billing/**"
-
-# ── Services ──────────────────────────────────────────────────────────────────
-
-"service: ai":
-  - changed-files:
-      - any-glob-to-any-file: "backends/python/ai/**"
 
 # ── Infrastructure ────────────────────────────────────────────────────────────
 

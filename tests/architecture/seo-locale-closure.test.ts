@@ -199,12 +199,8 @@ describe("per-app robots posture", () => {
   /** Everything else: internal tooling or authenticated product surfaces. */
   const DISALLOWED = ["admin", "auth", "design", "idp", "mail-preview", "studio", "web"];
 
-  /**
-   * Apps with no static asset root to serve /robots.txt from. apps/storybook
-   * builds to storybook-static/ and declares no `staticDirs`, so there is no
-   * place to put the file.
-   */
-  const NO_ROBOTS_SURFACE = ["storybook"];
+  /** Apps with no static asset root to serve /robots.txt from. */
+  const NO_ROBOTS_SURFACE: string[] = [];
 
   it("classifies every app exactly once", () => {
     const classified = [

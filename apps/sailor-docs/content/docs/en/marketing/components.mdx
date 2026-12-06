@@ -5,19 +5,15 @@ description: "Start printing money"
 
 The core rule of Vibe Business is: **Build the landing page before the backend**.
 
-Nebutra Sailor packs a conversion-focused UI kit inside `packages/commerce/marketing` (published as `@nebutra/marketing`). These aren't generic components; they're built specifically for SaaS landing and pricing pages.
+Nebutra Sailor ships landing and conversion primitives through `@nebutra/ui` and `@nebutra/waitlist` alongside your site components in `apps/landing`.
 
 ## Available Components
 
-### 1. Waitlist & Social Proof
-Use `<Waitlist />` to capture emails before you even launch. It ships with a `socialProofCount` prop for a "Join N others" line — set it to your real number.
+### 1. Waitlist Capture
+Use `@nebutra/waitlist` to capture emails before you launch and wire it to your gateway endpoint.
 
 ```tsx
-import { Waitlist } from "@nebutra/marketing";
-
-export default function Page() {
-  return <Waitlist socialProofCount={2431} />;
-}
+import { createWaitlistService } from "@nebutra/waitlist";
 ```
 
 ### 2. Pricing Table

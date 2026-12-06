@@ -11,10 +11,5 @@ export default defineConfig({
   target: "node18",
   outDir: "dist",
   minify: false,
-  external: [
-    "@modelcontextprotocol/sdk",
-    "@nebutra/errors",
-    "@nebutra/event-log",
-    "@nebutra/trace-store",
-  ],
+  external: ["@modelcontextprotocol/sdk", "@nebutra/errors", "@nebutra/trace-store"],
 });

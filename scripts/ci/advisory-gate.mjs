@@ -9,7 +9,6 @@ const coveragePackages = [
   { name: "@nebutra/rate-limit", path: "packages/platform/rate-limit" },
   { name: "@nebutra/billing", path: "packages/commerce/billing" },
   { name: "@nebutra/audit", path: "packages/iam/audit" },
-  { name: "@nebutra/identity", path: "packages/iam/identity" },
 ];
 
 const [command, ...argv] = process.argv.slice(2);

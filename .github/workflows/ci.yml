@@ -37,7 +37,6 @@ jobs:
       docs-hub: ${{ steps.filter.outputs.docs-hub }}
       packages: ${{ steps.filter.outputs.packages }}
       db: ${{ steps.filter.outputs.db }}
-      services: ${{ steps.filter.outputs.services }}
       openapi: ${{ steps.filter.outputs.openapi }}
       e2e: ${{ steps.filter.outputs.e2e }}
     steps:
@@ -80,8 +79,6 @@ jobs:
               - 'packages/**'
             db:
               - 'packages/platform/db/**'
-            services:
-              - 'backends/python/**'
             openapi:
               - 'backends/gateway/**'
               - 'backends/gateway/scripts/export-spec.ts'
@@ -155,7 +152,6 @@ jobs:
             "infra/iac/railway",
             "infra/kcq",
             ".github/workflows/ops-vm-triage.yml",
-            ".github/workflows/chromatic.yml",
             ".github/workflows/visual-acceptance.yml",
             "apps/forge",
             "apps/router",
@@ -163,8 +159,6 @@ jobs:
             "apps/admin",
             "apps/auth",
             "apps/studio",
-            "backends/go",
-            "backends/rust",
             "infra/nebutra-router",
             "backends/gateway/src/routes/startup-os",
           ];
@@ -446,67 +440,6 @@ jobs:
       - name: Governance lint guards
         run: pnpm lint
 
-  # ── Python services — lint + test (matrix, parallel) ──────────────────────
-  python-ci:
-    name: Python CI (${{ matrix.service }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    needs: detect-changes
-    if: needs.detect-changes.outputs.template != 'true' && needs.detect-changes.outputs.services == 'true'
-    strategy:
-      fail-fast: false
-      matrix:
-        service: [ai]
-    defaults:
-      run:
-        working-directory: backends/python/${{ matrix.service }}
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
-        with:
-          enable-cache: true
-
-      - name: Set up Python
-        run: uv python install 3.11
-
-      - name: Create virtual environment and install dependencies
-        # Use .venv/bin/pip directly (not uv pip) to avoid uv's project detection
-        # which would trigger an editable install of the service (requiring hatchling).
-        # --seed ensures pip is installed in the venv (uv venv without --seed omits pip).
-        run: |
-          uv venv --seed
-          .venv/bin/pip install -r requirements.txt ruff pytest pytest-asyncio pytest-cov mypy bandit
-
-      - name: Lint (ruff)
-        run: .venv/bin/ruff check . --output-format=github
-
-      - name: Format check (ruff)
-        run: .venv/bin/ruff format --check .
-
-      - name: Type check (mypy)
-        run: .venv/bin/mypy . --ignore-missing-imports --no-error-summary
-
-      - name: Security check (bandit)
-        run: |
-          # Collect Python source directories (avoid scanning .venv installed packages)
-          SCAN_DIRS=()
-          for d in app providers services utils adapters sync features rank recall indexer listener producers subscribers; do
-            [ -d "$d" ] && SCAN_DIRS+=("$d")
-          done
-          .venv/bin/bandit -r "${SCAN_DIRS[@]}" -f json -o bandit-report.json --severity-level medium || true
-          # Fail only on high-severity findings
-          .venv/bin/bandit -r "${SCAN_DIRS[@]}" --severity-level high -q
-
-      - name: Run tests
-        run: |
-          if [ -d "tests" ]; then
-            .venv/bin/pytest --tb=short -q
-          else
-            echo "No tests directory — skipping"
-          fi
-
   # ── Build (affected packages only) ──────────────────────────────────────
   build:
     name: Build
@@ -552,7 +485,7 @@ jobs:
           # Labs / sidecar apps are pulled in by token diffs and fail this job
           # on their own seams (Google fonts, brand:sync). They keep their
           # dedicated deploy workflows.
-          for app in apps/sailor-docs apps/storybook apps/studio apps/router apps/forge apps/design; do
+          for app in apps/sailor-docs apps/studio apps/router apps/forge apps/design; do
             if [ -d "$app" ]; then
               filters+=(--filter="!./$app")
             fi
@@ -832,7 +765,7 @@ jobs:
           filters=(--filter="...[${TURBO_BASE_REF}]...")
           # Same labs sidecars as Build: token diffs pull them in, and several
           # have no test files (vitest exits 1) or Google-font / brand:sync seams.
-          for app in apps/sailor-docs apps/storybook apps/studio apps/router apps/forge apps/design; do
+          for app in apps/sailor-docs apps/studio apps/router apps/forge apps/design; do
             if [ -d "$app" ]; then
               filters+=(--filter="!./$app")
             fi
@@ -1007,7 +940,7 @@ jobs:
           verify-supply-chain: "true"
 
       - name: Test dependency audit gate
-        run: node --test scripts/ci/dependency-audit.test.mjs scripts/ci/python-dependency-audit.test.mjs
+        run: node --test scripts/ci/dependency-audit.test.mjs
 
       - name: Audit production dependencies
         run: node scripts/ci/dependency-audit.mjs

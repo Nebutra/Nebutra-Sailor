@@ -32,10 +32,8 @@ export const NEBUTRA_PACKAGE_VERSIONS: Record<string, string> = {
   "@nebutra/icons": "^5.0.0",
   "@nebutra/brand": "^5.0.0",
   "@nebutra/design-tokens": "^5.0.0",
-  "@nebutra/design-sync": "^5.0.0",
 
   // IAM
-  "@nebutra/identity": "^5.0.0",
   "@nebutra/tenant": "^5.0.0",
   "@nebutra/permissions": "^5.0.0",
   "@nebutra/vault": "^5.0.0",
@@ -55,20 +53,15 @@ export const NEBUTRA_PACKAGE_VERSIONS: Record<string, string> = {
   "@nebutra/webhooks": "^5.0.0",
   "@nebutra/uploads": "^5.0.0",
   "@nebutra/email": "^5.0.0",
-  "@nebutra/integration-vault": "^5.0.0",
 
   // AI
   "@nebutra/agents": "^5.0.0",
   "@nebutra/agent-runtime": "^5.0.0",
   "@nebutra/ai-providers": "^5.0.0",
   "@nebutra/atelier-canvas": "^5.0.0",
-  "@nebutra/event-log": "^5.0.0",
   "@nebutra/execution-policy": "^5.0.0",
-  "@nebutra/knowledge-rag": "^5.0.0",
   "@nebutra/mcp": "^5.0.0",
   "@nebutra/reel": "^5.0.0",
-  "@nebutra/sandbox-runtime": "^5.0.0",
-  "@nebutra/tool-registry": "^5.0.0",
 
   // Platform
   "@nebutra/capability-kit": "^5.0.0",

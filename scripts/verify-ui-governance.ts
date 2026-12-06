@@ -132,15 +132,6 @@ const CI_WORKFLOW_CONTRACTS = [
     ],
     forbiddenContains: ["run: pnpm visual:ci", "if-no-files-found: ignore"],
   },
-  {
-    file: ".github/workflows/chromatic.yml",
-    requiredContains: [
-      "packages/design/ui/src/**",
-      "apps/storybook/**",
-      ".github/workflows/chromatic.yml",
-    ],
-    forbiddenContains: [],
-  },
 ] as const;
 
 function assert(condition: boolean, message: string) {

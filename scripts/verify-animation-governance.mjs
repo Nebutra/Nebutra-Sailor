@@ -63,10 +63,10 @@ function walk(directory, files = []) {
 }
 
 function zoneFor(file) {
-  if (file.startsWith("apps/landing/") || file.startsWith("packages/commerce/marketing/")) {
+  if (file.startsWith("apps/landing/")) {
     return "Marketing";
   }
-  if (file.startsWith("apps/sailor-docs/") || file.startsWith("apps/storybook/")) {
+  if (file.startsWith("apps/sailor-docs/")) {
     return "Documentation";
   }
   if (

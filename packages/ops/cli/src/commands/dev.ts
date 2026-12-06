@@ -40,7 +40,6 @@ export const APP_PACKAGE_MAP: Record<string, string> = {
   // Scaffold core
   web: "@nebutra/web",
   landing: "@nebutra/landing",
-  storybook: "@nebutra/storybook",
   idp: "@nebutra/idp",
   "mail-preview": "@nebutra/mail-preview",
   gateway: "@nebutra/gateway",
@@ -66,7 +65,6 @@ export const VALID_APPS = [
   // Scaffold core
   "web",
   "landing",
-  "storybook",
   "idp",
   "mail-preview",
   "gateway",

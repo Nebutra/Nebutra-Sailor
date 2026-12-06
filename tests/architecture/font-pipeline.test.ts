@@ -67,12 +67,7 @@ describe("one font pipeline", () => {
     expect(missing, "a new app root must load fonts the shared way").toEqual([]);
   });
 
-  it("Storybook takes the same faces through the CSS path", () => {
-    const css = read("apps/storybook/.storybook/preview.css");
-    expect(css).toContain('@import "@nebutra/tokens/fonts.css";');
-    expect(read("apps/storybook/.storybook/preview.tsx")).toContain(
-      'from "@nebutra/tokens/fonts/faces"',
-    );
+  it("ships the shared variable font faces in @nebutra/tokens", () => {
     for (const face of [
       "geist-sans-variable.woff2",
       "geist-mono-variable.woff2",
