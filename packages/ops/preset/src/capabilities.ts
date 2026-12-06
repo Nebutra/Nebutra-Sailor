@@ -119,7 +119,7 @@ export function resolveProductCapabilities(config: ResolvedConfig): ProductCapab
       mode: workspaceMode,
       requireOrganization: workspaceMode === "organization",
       onboardingFlow: resolveOnboardingFlow(config, workspaceMode),
-      adminConsole: config.apps.admin && config.features.admin,
+      adminConsole: config.apps.web && config.features.admin,
       publicSite: config.apps["landing"] || config.apps.blog,
     },
     auth: {

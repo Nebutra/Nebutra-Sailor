@@ -58,17 +58,6 @@ export type Organization = Prisma.OrganizationModel
  */
 export type Tenant = Prisma.TenantModel
 /**
- * Model TenantTransferJournal
- * Audit + execution journal for personal-to-workspace asset transfers. A
- * form-team request records `pending` rows BEFORE the destination org Tenant
- * exists (it is provisioned asynchronously via the Clerk webhook), keyed by the
- * known `toOrganizationId`. The provisioning worker fills `toTenantId`,
- * re-points the named asset, and marks the row `applied` (or `failed` with
- * `error`). No implicit copy — each row is an explicit ownership change.
- * @rls read(((from_tenant_id = public.current_tenant_id()) OR (to_tenant_id = public.current_tenant_id()))) write((from_tenant_id = public.current_tenant_id()))
- */
-export type TenantTransferJournal = Prisma.TenantTransferJournalModel
-/**
  * Model APIKey
  * 
  */
@@ -104,32 +93,6 @@ export type NotificationPreference = Prisma.NotificationPreferenceModel
  */
 export type Content = Prisma.ContentModel
 /**
- * Model ContentTranslation
- * @conditional(template=blog|portfolio)
- */
-export type ContentTranslation = Prisma.ContentTranslationModel
-/**
- * Model ContentEmbedding
- * @conditional(template=blog|portfolio)
- */
-export type ContentEmbedding = Prisma.ContentEmbeddingModel
-/**
- * Model Product
- * @conditional(template=ecommerce)
- */
-export type Product = Prisma.ProductModel
-/**
- * Model Order
- * @conditional(template=ecommerce)
- */
-export type Order = Prisma.OrderModel
-/**
- * Model OrderItem
- * @conditional(template=ecommerce)
- * @rls via(order)
- */
-export type OrderItem = Prisma.OrderItemModel
-/**
  * Model MarketDataConnection
  * Encrypted market credentials are tenant-scoped; public APIs expose metadata only.
  */
@@ -144,26 +107,6 @@ export type Integration = Prisma.IntegrationModel
  * 
  */
 export type TenantProviderKey = Prisma.TenantProviderKeyModel
-/**
- * Model Automation
- * 
- */
-export type Automation = Prisma.AutomationModel
-/**
- * Model AutomationRun
- * 
- */
-export type AutomationRun = Prisma.AutomationRunModel
-/**
- * Model WorkflowDefinition
- * 
- */
-export type WorkflowDefinition = Prisma.WorkflowDefinitionModel
-/**
- * Model WorkflowRun
- * 
- */
-export type WorkflowRun = Prisma.WorkflowRunModel
 /**
  * Model ModelConfig
  * @rls global
@@ -410,11 +353,6 @@ export type ContactSubmission = Prisma.ContactSubmissionModel
  */
 export type WaitlistEntry = Prisma.WaitlistEntryModel
 /**
- * Model Task
- * 
- */
-export type Task = Prisma.TaskModel
-/**
  * Model UploadRecord
  * 
  */
@@ -457,31 +395,6 @@ export type Thread = Prisma.ThreadModel
  */
 export type UserProfile = Prisma.UserProfileModel
 /**
- * Model Skill
- * @rls global
- */
-export type Skill = Prisma.SkillModel
-/**
- * Model UserSkill
- * 
- */
-export type UserSkill = Prisma.UserSkillModel
-/**
- * Model Connector
- * 
- */
-export type Connector = Prisma.ConnectorModel
-/**
- * Model CofounderProfile
- * @rls read(((is_active = true) OR (tenant_id = public.current_tenant_id()))) write((tenant_id = public.current_tenant_id()))
- */
-export type CofounderProfile = Prisma.CofounderProfileModel
-/**
- * Model CofounderInterest
- * @rls read((EXISTS ( SELECT 1 FROM cofounder_profiles p WHERE (((p.id = cofounder_interests.from_profile_id) OR (p.id = cofounder_interests.to_profile_id)) AND (p.tenant_id = public.current_tenant_id()))))) write((EXISTS ( SELECT 1 FROM cofounder_profiles p WHERE ((p.id = cofounder_interests.from_profile_id) AND (p.tenant_id = public.current_tenant_id())))))
- */
-export type CofounderInterest = Prisma.CofounderInterestModel
-/**
  * Model AccessInviteCode
  * @conditional(access-gate=invite)
  */
@@ -496,16 +409,6 @@ export type AccessInviteRedemption = Prisma.AccessInviteRedemptionModel
  * @rls global
  */
 export type Referral = Prisma.ReferralModel
-/**
- * Model RedemptionCode
- * @rls global
- */
-export type RedemptionCode = Prisma.RedemptionCodeModel
-/**
- * Model CodeRedemption
- * 
- */
-export type CodeRedemption = Prisma.CodeRedemptionModel
 /**
  * Model FeedbackReport
  * 
@@ -584,16 +487,6 @@ export type BAPasskey = Prisma.BAPasskeyModel
  */
 export type AuthDeviceCode = Prisma.AuthDeviceCodeModel
 /**
- * Model AtelierCanvas
- * 
- */
-export type AtelierCanvas = Prisma.AtelierCanvasModel
-/**
- * Model AgentRolloutLine
- * 
- */
-export type AgentRolloutLine = Prisma.AgentRolloutLineModel
-/**
  * Model DocsFeedback
  * @rls deny
  */
@@ -627,3 +520,18 @@ export type UserIdentityLink = Prisma.UserIdentityLinkModel
  * @rls deny
  */
 export type StudioPreset = Prisma.StudioPresetModel
+/**
+ * Model OutboundWebhookEndpoint
+ * 
+ */
+export type OutboundWebhookEndpoint = Prisma.OutboundWebhookEndpointModel
+/**
+ * Model OutboundWebhookMessage
+ * 
+ */
+export type OutboundWebhookMessage = Prisma.OutboundWebhookMessageModel
+/**
+ * Model OutboundWebhookAttempt
+ * 
+ */
+export type OutboundWebhookAttempt = Prisma.OutboundWebhookAttemptModel

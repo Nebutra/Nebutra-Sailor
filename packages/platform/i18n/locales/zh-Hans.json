@@ -2011,16 +2011,6 @@
       "retry": "重试",
       "openItem": "打开"
     },
-    "skillsSkillsGrid": {
-      "searchSkills": "搜索技能…",
-      "officialOnly": "仅看官方",
-      "addACustomSkill": "添加自定义技能",
-      "authorYourOwnCapability": "用 markdown + JSON schema 编写你自己的能力。",
-      "getStarted": "开始 →",
-      "noSkillsMatch": "没有匹配的技能",
-      "tryADifferentSearch": "换个关键词，或关闭“仅看官方”。",
-      "official": "官方"
-    },
     "platformPage": {
       "inbox": "收件箱",
       "needsAttention": "需要处理",
@@ -2465,13 +2455,6 @@
       "complementarity": "互补度",
       "computedAgainstEachViewer": "加入合伙人池后，会针对每位查看者计算。",
       "founder": "创始人"
-    },
-    "growthRedemptionCodeInput": {
-      "haveARedemptionCode": "有兑换码？",
-      "eNTERCODE": "输入兑换码",
-      "redeem": "兑换",
-      "redemptionIsNotEnabled": "兑换功能尚未开启。",
-      "failedToRedeemThis": "兑换失败"
     },
     "navigationThemeToggle": {
       "toggleTheme": "切换主题",

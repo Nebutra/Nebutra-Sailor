@@ -8,16 +8,7 @@ import {
 
 // ─── Enum Schemas ───
 
-export const AppId = z.enum([
-  "web",
-  "landing",
-  "blog",
-  "admin",
-  "api-gateway",
-  "studio",
-  "storybook",
-  "sailor-docs",
-]);
+export const AppId = z.enum(["web", "landing", "blog", "api-gateway", "studio", "sailor-docs"]);
 
 export const FeatureId = z.enum([
   "billing",
@@ -74,10 +65,8 @@ const DEFAULT_APPS: Record<z.infer<typeof AppId>, boolean> = {
   web: true,
   landing: true,
   blog: true,
-  admin: true,
   "api-gateway": true,
   studio: true,
-  storybook: true,
   "sailor-docs": true,
 };
 

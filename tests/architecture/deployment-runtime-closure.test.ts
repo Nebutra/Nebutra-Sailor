@@ -18,10 +18,6 @@ const GATEWAY_NODE_PATH = resolve(ROOT, "backends/gateway/src/node.ts");
 const GATEWAY_WORKER_PATH = resolve(ROOT, "backends/gateway/src/worker.ts");
 const GATEWAY_WRANGLER_PATH = resolve(ROOT, "backends/gateway/wrangler.toml");
 const DB_SCHEMA_PATH = resolve(ROOT, "packages/platform/db/prisma/schema.prisma");
-const TASK_MIGRATION_PATH = resolve(
-  ROOT,
-  "packages/platform/db/prisma/migrations/00000000000000_baseline/migration.sql",
-);
 const UPLOAD_MIGRATION_PATH = resolve(
   ROOT,
   "packages/platform/db/prisma/migrations/00000000000000_baseline/migration.sql",
@@ -236,17 +232,15 @@ describe("production runtime closure", () => {
     expect(compose).not.toContain("landing");
   });
 
-  it("persists long-running origin work behind a standard task envelope", () => {
-    expect(existsSync(TASK_MIGRATION_PATH), `${TASK_MIGRATION_PATH} must exist`).toBe(true);
-
+  it("persists outbound webhooks behind tenant-scoped database tables", () => {
     const schema = readFileSync(DB_SCHEMA_PATH, "utf8");
-    const migration = readFileSync(TASK_MIGRATION_PATH, "utf8");
 
-    expect(schema).toContain("enum TaskStatus");
-    expect(schema).toContain("model Task");
-    expect(schema).toContain('@@map("tasks")');
-    expect(migration).toContain('CREATE TABLE "tasks" (');
-    expect(migration).toContain("tasks_tenant_id_idempotency_key_key");
+    expect(schema).toContain("model OutboundWebhookEndpoint");
+    expect(schema).toContain('@@map("webhook_endpoints")');
+    expect(schema).toContain("model OutboundWebhookMessage");
+    expect(schema).toContain('@@map("webhook_messages")');
+    expect(schema).toContain("model OutboundWebhookAttempt");
+    expect(schema).toContain('@@map("webhook_delivery_attempts")');
   });
 
   it("keeps uploads as direct object-storage metadata in the database schema", () => {

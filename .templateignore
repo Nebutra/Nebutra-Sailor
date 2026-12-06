@@ -28,7 +28,6 @@ apps/landing/src/app/r/
 apps/landing/src/components/landing/solutions/
 apps/landing/src/components/landing/navbar/SolutionsMegaMenu.tsx
 apps/landing/src/lib/constants/solutions-data*
-apps/landing/src/lib/constants/*vc*
 apps/landing/public/logos/
 apps/landing/public/og/
 apps/landing/public/brand/
@@ -61,7 +60,6 @@ apps/web/src/app/(app)/integrations/
 apps/web/src/app/(app)/tenants/
 apps/web/src/app/(app)/usage/
 apps/web/src/app/(app)/feature-flags/
-apps/web/src/app/demo/
 # Platform control plane, folded in from apps/admin (see below) — same
 # Nebutra-instance-only status as the standalone app it replaces: a
 # hand-maintained Fleet of Nebutra's own products, a Supply domain wired to
@@ -75,9 +73,6 @@ backends/gateway/src/routes/admin/platform-guard.ts
 backends/gateway/src/routes/admin/platform-supply.ts
 backends/gateway/src/routes/admin/platform-supply.test.ts
 docs/architecture/2026-09-29-admin-into-web.md
-# The product app's Startup OS route (Nebutra's product); product-routes.for-template.ts
-# mounts none, so the route file would only be dead code in a scaffold.
-apps/web/src/vite-app/routes/startup-os.tsx
 # Test that imports stripped billing journey-state.
 apps/web/src/lib/__tests__/saas-journey-state.test.ts
 # audit-remediation introspects landing source files that are partially
@@ -88,17 +83,15 @@ apps/web/src/lib/__tests__/audit-remediation.test.ts
 # Nebutra-owned apps (not reusable skeleton)
 # tsekaluk-dev = personal site.
 # design-docs + docs-hub + studio are Nebutra-authored content systems.
-# Product lines (forge/router/design/admin/auth-center) ship
+# Product lines (router/design/auth-center) ship
 # only in the monorepo — customers get web + landing + idp + mail-preview.
 # ---------------------------------------------------------------------------
 apps/tsekaluk-dev/
 apps/docs-hub/
 apps/studio/
 apps/docs/
-apps/forge/
 apps/router/
 apps/design/
-apps/admin/
 apps/auth/
 
 # ---------------------------------------------------------------------------
@@ -219,8 +212,6 @@ tests/load/
 .github/workflows/sync-template.yml
 # Source-repo only — pushes package subrepos; meaningless for skeleton consumers
 .github/workflows/sync-subrepo-mirrors.yml
-.github/workflows/design-sync.yml
-.github/workflows/chromatic.yml
 .github/workflows/cla.yml
 .github/workflows/blog-revalidate.yml
 .github/workflows/lighthouse-dashboard.yml
@@ -256,16 +247,10 @@ infra/ops/scripts/check-service-secret-parity.sh
 
 # ---------------------------------------------------------------------------
 # Nebutra product backends / infra (not a generic SaaS skeleton)
-# Keep backends/gateway (pruned of product routes below) + backends/python/*.
+# Keep backends/gateway (generic billing/auth/ai/webhooks).
 # ---------------------------------------------------------------------------
-backends/go/
-backends/rust/
 infra/nebutra-router/
 infra/platforms/
-
-# Product-only gateway routes (generic billing/auth/ai/webhooks stay)
-backends/gateway/src/routes/startup-os/
-backends/gateway/src/routes/agent-runtime/
 
 # ---------------------------------------------------------------------------
 # Declared provider state, per brand (ops/<brand>/platform-expected.json).
@@ -461,9 +446,6 @@ packages/design/brand/assets/fonts/poppins/*
 packages/design/brand/assets/sub-brand/
 # A Nebutra dashboard screenshot no story, test or component imports.
 packages/design/ui/src/primitives/fixtures/
-# Nebutra's product-pricing story imports a landing module template-build
-# strips (product-offer-list), so it fails the scaffold's Storybook build.
-apps/storybook/src/stories/ProductPricing.stories.tsx
 # Nebutra's Product Hunt launch kit (press / PR, like /marketing/).
 content/producthunt/
 # Nightly cold-start smoke of the published create-sailor against this

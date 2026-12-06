@@ -62,46 +62,38 @@ function extractTablePolicySql(table: string): string {
   return [alter, ...policies.map((m) => m[0])].join("\n");
 }
 
-type Shape =
-  | "standard"
-  | "standardNullableTenant"
-  | "id"
-  | "org"
-  | "cofounder"
-  | "transfer"
-  | "allowAll";
+type Shape = "standard" | "standardNullableTenant" | "id" | "org" | "allowAll";
 
 interface TableCase {
   table: string;
   shape: Shape;
 }
 
-// user_skills, connectors, and code_redemptions have a nullable tenant_id in
-// schema.prisma (personal/tenant-less rows are a real, populated case, not a
-// hypothetical) — throwawayTableDdl gives these three a nullable column
-// instead of the NOT NULL every other standard table gets, and the dedicated
-// "NULL tenant_id" describe block below exercises that exact case: RLS
-// predicates compare with `=`, so NULL never matches current_tenant_id() for
-// ANY caller, including one presenting what would otherwise be that row's
+// These tables have a nullable tenant_id in schema.prisma (system/personal rows
+// without a tenant are a real case) — throwawayTableDdl gives them a nullable
+// column instead of the NOT NULL every other standard table gets, and the
+// dedicated "NULL tenant_id" describe block below exercises that exact case:
+// RLS predicates compare with `=`, so NULL never matches current_tenant_id()
+// for ANY caller, including one presenting what would otherwise be that row's
 // own tenant — a NULL-tenant row is bypass-only once RLS is enforced.
-const NULLABLE_TENANT_TABLES = new Set(["user_skills", "connectors", "code_redemptions"]);
+const NULLABLE_TENANT_TABLES = new Set([
+  "access_invite_codes",
+  "access_invite_redemptions",
+  "audit_logs",
+  "feedback_reports",
+  "oauth_clients",
+  "user_consents",
+]);
 
-// The 34 uniform tables from the migration (32 tenant_id + tenants [id] +
-// organization_invitations [organization_id]) plus the 2 non-standard ones
-// that split SELECT from write, plus auth_sessions (RLS enabled, allow-all —
-// see its own describe block). Mirrors the migration's table list exactly —
-// see the PR description for how this list was derived from schema.prisma.
+// The uniform tenant-scoped tables in prisma/generated/rls.sql (tenant_id +
+// tenants [id] + organization_invitations [organization_id]), plus
+// auth_sessions (RLS enabled, allow-all — see its own describe block).
 const STANDARD_TABLES = [
   "access_invite_codes",
   "access_invite_redemptions",
-  "agent_rollout_lines",
   "ai_request_logs",
   "audit_logs",
-  "automation_runs",
-  "automations",
   "chat_sessions",
-  "code_redemptions",
-  "connectors",
   "credit_balances",
   "customer_feature_overrides",
   "customer_plan_versions",
@@ -115,15 +107,14 @@ const STANDARD_TABLES = [
   "payments",
   "stripe_customers",
   "subscriptions",
-  "tasks",
   "tenant_provider_keys",
   "threads",
   "uploads",
   "usage_ledger_entries",
   "user_consents",
-  "user_skills",
-  "workflow_definitions",
-  "workflow_runs",
+  "webhook_delivery_attempts",
+  "webhook_endpoints",
+  "webhook_messages",
 ];
 
 const TABLE_CASES: TableCase[] = [
@@ -135,8 +126,6 @@ const TABLE_CASES: TableCase[] = [
   ),
   { table: "tenants", shape: "id" },
   { table: "organization_invitations", shape: "org" },
-  { table: "cofounder_profiles", shape: "cofounder" },
-  { table: "tenant_transfer_journals", shape: "transfer" },
   { table: "auth_sessions", shape: "allowAll" },
 ];
 
@@ -150,10 +139,6 @@ function throwawayTableDdl(t: TableCase): string {
       return `CREATE TABLE "${t.table}" (id text PRIMARY KEY, body text NOT NULL);`;
     case "org":
       return `CREATE TABLE "${t.table}" (id text PRIMARY KEY, organization_id text NOT NULL, body text NOT NULL);`;
-    case "cofounder":
-      return `CREATE TABLE "${t.table}" (id text PRIMARY KEY, tenant_id text NOT NULL, is_active boolean NOT NULL DEFAULT false, body text NOT NULL);`;
-    case "transfer":
-      return `CREATE TABLE "${t.table}" (id text PRIMARY KEY, from_tenant_id text NOT NULL, to_tenant_id text, body text NOT NULL);`;
     case "allowAll":
       return `CREATE TABLE "${t.table}" (id text PRIMARY KEY, active_organization_id text, body text NOT NULL);`;
   }
@@ -298,132 +283,6 @@ describe.each(coverageBackends)("RLS migration coverage ($name)", ({ open }) => 
         `SELECT id FROM "${table}" WHERE id IN ('${idA}', '${idB}')`,
       );
       expect(rows).toEqual([]);
-    });
-  });
-
-  describe("cofounder_profiles (split select/write)", () => {
-    const table = "cofounder_profiles";
-    const tenantA = "tenant_a_cofounder";
-    const tenantB = "tenant_b_cofounder";
-    const tenantC = "tenant_c_cofounder";
-
-    beforeAll(async () => {
-      await db.exec("RESET ROLE");
-      await db.exec(`
-        INSERT INTO "${table}" (id, tenant_id, is_active, body) VALUES
-          ('cp_a', '${tenantA}', true, 'profile-a'),
-          ('cp_b', '${tenantB}', false, 'profile-b'),
-          ('cp_c', '${tenantC}', true, 'profile-c')
-      `);
-    });
-
-    it("shows the caller's own row plus every ACTIVE row, not inactive rows from other tenants", async () => {
-      await becomeTenant(db, role, tenantA);
-      const visible = await db.query<{ id: string }>(
-        `SELECT id FROM "${table}" WHERE id IN ('cp_a','cp_b','cp_c') ORDER BY id`,
-      );
-      // cp_a: own. cp_b: other tenant, inactive -> hidden. cp_c: other tenant, active -> visible.
-      expect(visible).toEqual([{ id: "cp_a" }, { id: "cp_c" }]);
-    });
-
-    it("an active row from another tenant is readable but not writable", async () => {
-      await becomeTenant(db, role, tenantA);
-      await db.exec(`UPDATE "${table}" SET body = 'mutated' WHERE id = 'cp_c'`);
-      await db.exec(`DELETE FROM "${table}" WHERE id = 'cp_c'`);
-      await db.exec("RESET ROLE");
-      const row = await db.query<{ body: string }>(`SELECT body FROM "${table}" WHERE id = 'cp_c'`);
-      expect(row[0]?.body).toBe("profile-c");
-    });
-
-    it("cannot insert a profile claiming another tenant", async () => {
-      await becomeTenant(db, role, tenantA);
-      await expect(
-        db.exec(
-          `INSERT INTO "${table}" (id, tenant_id, is_active, body) VALUES ('cp_stolen', '${tenantB}', true, 'stolen')`,
-        ),
-      ).rejects.toThrow(/row-level security/i);
-    });
-
-    it("can update its own row", async () => {
-      await becomeTenant(db, role, tenantB);
-      await db.exec(`UPDATE "${table}" SET body = 'updated-by-owner' WHERE id = 'cp_b'`);
-      await db.exec("RESET ROLE");
-      const row = await db.query<{ body: string }>(`SELECT body FROM "${table}" WHERE id = 'cp_b'`);
-      expect(row[0]?.body).toBe("updated-by-owner");
-    });
-  });
-
-  describe("tenant_transfer_journals (sender/receiver split)", () => {
-    const table = "tenant_transfer_journals";
-    const tenantA = "tenant_a_transfer";
-    const tenantB = "tenant_b_transfer";
-    const tenantC = "tenant_c_transfer";
-
-    beforeAll(async () => {
-      await db.exec("RESET ROLE");
-      await db.exec(`
-        INSERT INTO "${table}" (id, from_tenant_id, to_tenant_id, body) VALUES
-          ('ttj_ab', '${tenantA}', '${tenantB}', 'a-sends-to-b'),
-          ('ttj_bc', '${tenantB}', '${tenantC}', 'b-sends-to-c')
-      `);
-    });
-
-    it("the sender sees rows it sent", async () => {
-      await becomeTenant(db, role, tenantA);
-      const visible = await db.query<{ id: string }>(
-        `SELECT id FROM "${table}" WHERE id IN ('ttj_ab','ttj_bc') ORDER BY id`,
-      );
-      expect(visible).toEqual([{ id: "ttj_ab" }]);
-    });
-
-    it("the receiver sees rows sent to it, and a tenant with neither role sees nothing", async () => {
-      await becomeTenant(db, role, tenantB);
-      const asReceiverAndSender = await db.query<{ id: string }>(
-        `SELECT id FROM "${table}" WHERE id IN ('ttj_ab','ttj_bc') ORDER BY id`,
-      );
-      // tenant B is the receiver of ttj_ab and the sender of ttj_bc — both visible.
-      expect(asReceiverAndSender).toEqual([{ id: "ttj_ab" }, { id: "ttj_bc" }]);
-
-      await becomeTenant(db, role, tenantC);
-      const asReceiverOnly = await db.query<{ id: string }>(
-        `SELECT id FROM "${table}" WHERE id IN ('ttj_ab','ttj_bc') ORDER BY id`,
-      );
-      expect(asReceiverOnly).toEqual([{ id: "ttj_bc" }]);
-    });
-
-    it("a row the caller only received (not sent) is readable but not writable", async () => {
-      await becomeTenant(db, role, tenantB);
-      await db.exec(`UPDATE "${table}" SET body = 'mutated' WHERE id = 'ttj_ab'`);
-      await db.exec("RESET ROLE");
-      const row = await db.query<{ body: string }>(
-        `SELECT body FROM "${table}" WHERE id = 'ttj_ab'`,
-      );
-      expect(row[0]?.body).toBe("a-sends-to-b");
-    });
-
-    it("cannot insert a transfer claiming to be sent by another tenant", async () => {
-      await becomeTenant(db, role, tenantA);
-      await expect(
-        db.exec(
-          `INSERT INTO "${table}" (id, from_tenant_id, to_tenant_id, body) VALUES ('ttj_stolen', '${tenantB}', '${tenantA}', 'stolen')`,
-        ),
-      ).rejects.toThrow(/row-level security/i);
-    });
-
-    it("the sender can update its own outgoing row, and a rollback discards it", async () => {
-      await becomeTenant(db, role, tenantB);
-      await db.exec("BEGIN");
-      await db.exec(`UPDATE "${table}" SET body = 'in-flight' WHERE id = 'ttj_bc'`);
-      const midTransaction = await db.query<{ body: string }>(
-        `SELECT body FROM "${table}" WHERE id = 'ttj_bc'`,
-      );
-      expect(midTransaction[0]?.body).toBe("in-flight");
-      await db.exec("ROLLBACK");
-
-      const afterRollback = await db.query<{ body: string }>(
-        `SELECT body FROM "${table}" WHERE id = 'ttj_bc'`,
-      );
-      expect(afterRollback[0]?.body).toBe("b-sends-to-c");
     });
   });
 

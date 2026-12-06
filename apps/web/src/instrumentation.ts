@@ -39,16 +39,24 @@ export async function register() {
       );
     }
 
-    // ── Durable audit + billing storage (host injects private @nebutra/db) ──
+    // ── Durable audit + billing + outbound webhook storage (host injects @nebutra/db) ──
     try {
       const { configureAuditSystemDb } = await import("@nebutra/audit");
       const { configureBillingTenantDb } = await import("@nebutra/billing");
       const { getSystemDb, getTenantDb } = await import("@nebutra/db");
+      const { PrismaWebhookStateStore } = await import("@nebutra/repositories");
+      const { createWebhooks, setWebhooks } = await import("@nebutra/webhooks");
       configureAuditSystemDb(getSystemDb);
       configureBillingTenantDb(getTenantDb);
+      setWebhooks(
+        await createWebhooks({
+          provider: "custom",
+          stateStore: new PrismaWebhookStateStore(getSystemDb()),
+        }),
+      );
     } catch (err) {
       process.stderr.write(
-        `[web] Audit/billing storage init failed (falling back to package defaults): ${err instanceof Error ? err.message : String(err)}\n`,
+        `[web] Audit/billing/webhook storage init failed (falling back to package defaults): ${err instanceof Error ? err.message : String(err)}\n`,
       );
     }
   }

@@ -61,17 +61,6 @@ enum ContentStatus {
   @@schema("public")
 }
 
-enum OrderStatus {
-  PENDING
-  PAID
-  SHIPPED
-  DELIVERED
-  CANCELLED
-  REFUNDED
-
-  @@schema("public")
-}
-
 enum IntegrationType {
   SHOPIFY
   SHOPLINE
@@ -95,24 +84,6 @@ enum AccessInviteStatus {
   REDEEMED
   REVOKED
   EXPIRED
-
-  @@schema("public")
-}
-
-enum TaskStatus {
-  QUEUED
-  RUNNING
-  SUCCEEDED
-  FAILED
-  CANCELLED
-
-  @@schema("public")
-}
-
-enum TaskPriority {
-  LOW
-  NORMAL
-  HIGH
 
   @@schema("public")
 }
@@ -283,24 +254,6 @@ enum TenantLifecycleState {
   @@schema("public")
 }
 
-/// What a transfer-journal row moves. First version supports whole-CompanyContext
-/// and whole-project transfer plus license carry-over — never partial copies.
-enum TenantTransferKind {
-  company_context
-  startup_project
-  license
-
-  @@schema("public")
-}
-
-enum TenantTransferStatus {
-  pending
-  applied
-  failed
-
-  @@schema("public")
-}
-
 /// Tenant supertype — the isolation boundary. An Organization or an individual
 /// User is each represented by exactly one Tenant. For organization tenants,
 /// `id` is set equal to the Organization id (id-reuse) at provisioning time, so
@@ -321,12 +274,8 @@ model Tenant {
 
   // Data back-relations (retargeted from Organization in Phase 2)
   apiKeys                  APIKey[]
-  atelierCanvases          AtelierCanvas[]
   auditLogs                AuditLog[]
   chatSessions             ChatSession[]
-  codeRedemptions          CodeRedemption[]
-  connectors               Connector[]
-  cofounderProfile         CofounderProfile?
   contents                 Content[]
   creditBalances           CreditBalance[]
   memberships              Membership[]
@@ -337,61 +286,23 @@ model Tenant {
   integrations             Integration[]
   marketDataConnections    MarketDataConnection[]
   tenantProviderKeys       TenantProviderKey[]
-  automations              Automation[]
-  automationRuns           AutomationRun[]
-  workflowDefinitions      WorkflowDefinition[]
-  workflowRuns             WorkflowRun[]
   invoices                 Invoice[]
   oauthClients             OAuthClient[]
-  orders                   Order[]
   payments                 Payment[]
   paymentMethods           PaymentMethod[]
-  products                 Product[]
   requestLogs              RequestLog[]
   routerReservations       RouterReservation[]
   stripeCustomers          StripeCustomer[]
   subscriptions            Subscription[]
-  tasks                    Task[]
   threads                  Thread[]
   uploads                  UploadRecord[]
   usageLedgerEntries       UsageLedgerEntry[]
   userConsents             UserConsent[]
-  userSkills               UserSkill[]
-  transferJournalsOut      TenantTransferJournal[]   @relation("TenantTransferFrom")
-  transferJournalsIn       TenantTransferJournal[]   @relation("TenantTransferTo")
+  outboundWebhookEndpoints OutboundWebhookEndpoint[]
+  outboundWebhookMessages  OutboundWebhookMessage[]
+  outboundWebhookAttempts  OutboundWebhookAttempt[]
 
   @@map("tenants")
-  @@schema("public")
-}
-
-/// Audit + execution journal for personal-to-workspace asset transfers. A
-/// form-team request records `pending` rows BEFORE the destination org Tenant
-/// exists (it is provisioned asynchronously via the Clerk webhook), keyed by the
-/// known `toOrganizationId`. The provisioning worker fills `toTenantId`,
-/// re-points the named asset, and marks the row `applied` (or `failed` with
-/// `error`). No implicit copy — each row is an explicit ownership change.
-/// @rls read(((from_tenant_id = public.current_tenant_id()) OR (to_tenant_id = public.current_tenant_id()))) write((from_tenant_id = public.current_tenant_id()))
-model TenantTransferJournal {
-  id                 String               @id @default(cuid())
-  fromTenantId       String               @map("from_tenant_id")
-  toTenantId         String?              @map("to_tenant_id")
-  toOrganizationId   String               @map("to_organization_id")
-  kind               TenantTransferKind
-  subjectId          String?              @map("subject_id")
-  status             TenantTransferStatus @default(pending)
-  initiatedByUserId  String               @map("initiated_by_user_id")
-  cofounderProfileId String?              @map("cofounder_profile_id")
-  error              String?
-  createdAt          DateTime             @default(now()) @map("created_at")
-  appliedAt          DateTime?            @map("applied_at")
-
-  fromTenant Tenant  @relation("TenantTransferFrom", fields: [fromTenantId], references: [id], onDelete: Cascade)
-  toTenant   Tenant? @relation("TenantTransferTo", fields: [toTenantId], references: [id], onDelete: SetNull)
-
-  @@index([toOrganizationId, status])
-  @@index([fromTenantId])
-  @@index([toTenantId])
-  @@map("tenant_transfer_journals")
   @@schema("public")
 }
 
@@ -447,7 +358,6 @@ model User {
 
   organizations       OrganizationMember[]
   contents            Content[]
-  orders              Order[]
   oauthAuthorizations OAuthAuthorization[]
   threads             Thread[]
   tenant              Tenant?
@@ -553,10 +463,8 @@ model Content {
   createdAt   DateTime      @default(now()) @map("created_at")
   updatedAt   DateTime      @updatedAt @map("updated_at")
 
-  tenant       Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  author       User                 @relation(fields: [authorId], references: [id])
-  embeddings   ContentEmbedding[]
-  translations ContentTranslation[]
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  author User   @relation(fields: [authorId], references: [id])
 
   @@unique([tenantId, slug])
   @@index([tenantId])
@@ -568,113 +476,13 @@ model Content {
   @@schema("public")
 }
 
-/// @conditional(template=blog|portfolio)
-model ContentTranslation {
-  id        String   @id @default(cuid())
-  contentId String   @map("content_id")
-  locale    String   @db.VarChar(10)
-  title     String
-  body      String?  @db.Text
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
-
-  @@unique([contentId, locale])
-  @@map("content_translations")
-  @@schema("public")
-}
-
 // ============================================
 // Embeddings (pgvector)
 // ============================================
 
-/// @conditional(template=blog|portfolio)
-model ContentEmbedding {
-  id        String                      @id @default(cuid())
-  contentId String                      @map("content_id")
-  embedding Unsupported("vector(1536)")
-  model     String                      @default("text-embedding-3-small")
-  createdAt DateTime                    @default(now()) @map("created_at")
-
-  content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
-
-  @@index([contentId])
-  @@map("content_embeddings")
-  @@schema("public")
-}
-
 // ============================================
 // E-Commerce
 // ============================================
-
-/// @conditional(template=ecommerce)
-model Product {
-  id          String   @id @default(cuid())
-  tenantId    String   @map("tenant_id")
-  externalId  String?  @map("external_id")
-  name        String
-  description String?  @db.Text
-  price       Decimal  @db.Decimal(10, 2)
-  currency    String   @default("USD") @db.VarChar(3)
-  inventory   Int      @default(0)
-  imageUrl    String?  @map("image_url")
-  metadata    Json?    @default("{}")
-  isActive    Boolean  @default(true) @map("is_active")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
-
-  tenant     Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  orderItems OrderItem[]
-
-  @@unique([tenantId, externalId])
-  @@index([tenantId])
-  @@map("products")
-  @@schema("public")
-}
-
-/// @conditional(template=ecommerce)
-model Order {
-  id           String      @id @default(cuid())
-  tenantId     String      @map("tenant_id")
-  userId       String      @map("user_id")
-  externalId   String?     @map("external_id")
-  status       OrderStatus @default(PENDING)
-  totalAmount  Decimal     @db.Decimal(10, 2)
-  currency     String      @default("USD") @db.VarChar(3)
-  shippingInfo Json?       @map("shipping_info")
-  metadata     Json?       @default("{}")
-  createdAt    DateTime    @default(now()) @map("created_at")
-  updatedAt    DateTime    @updatedAt @map("updated_at")
-
-  tenant Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  user   User        @relation(fields: [userId], references: [id])
-  items  OrderItem[]
-
-  @@index([tenantId])
-  @@index([userId])
-  @@index([status])
-  @@index([tenantId, status])
-  @@index([tenantId, userId])
-  @@map("orders")
-  @@schema("public")
-}
-
-/// @conditional(template=ecommerce)
-/// @rls via(order)
-model OrderItem {
-  id        String  @id @default(cuid())
-  orderId   String  @map("order_id")
-  productId String  @map("product_id")
-  quantity  Int
-  unitPrice Decimal @db.Decimal(10, 2)
-
-  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
-
-  @@map("order_items")
-  @@schema("public")
-}
 
 /// Encrypted market credentials are tenant-scoped; public APIs expose metadata only.
 model MarketDataConnection {
@@ -747,193 +555,11 @@ model TenantProviderKey {
 // Cloud reconciliation vs the local reference: `execution_environment`/`cwds[]`
 // are dropped (no user-local FS); `scopeRef` is the single logical cloud context.
 
-enum AutomationStatus {
-  ACTIVE
-  PAUSED
-  DISABLED
-
-  @@schema("public")
-}
-
-enum AutomationScheduleKind {
-  CRON
-  RRULE // reserved — 422-gated at the API until a recurrence util lands
-
-  @@schema("public")
-}
-
-enum AutomationRunStatus {
-  RUNNING
-  SUCCEEDED
-  FAILED
-  BLOCKED
-  PARTIAL
-
-  @@schema("public")
-}
-
-enum ReasoningEffort {
-  LOW
-  MEDIUM
-  HIGH
-  XHIGH
-
-  @@schema("public")
-}
-
-model Automation {
-  id              String                 @id @default(cuid())
-  tenantId        String                 @map("tenant_id")
-  name            String                 @db.VarChar(200)
-  prompt          String                 @db.Text
-  status          AutomationStatus       @default(ACTIVE)
-  scheduleKind    AutomationScheduleKind @default(CRON) @map("schedule_kind")
-  scheduleExpr    String                 @map("schedule_expr") @db.VarChar(256)
-  timezone        String                 @default("UTC") @db.VarChar(64)
-  model           String                 @default("flagship") @db.VarChar(128)
-  reasoningEffort ReasoningEffort        @default(MEDIUM) @map("reasoning_effort")
-  // Replaces the reference `cwds[]` — one logical cloud context (thread id /
-  // project slug / free-form label), not an FS-path array.
-  scopeRef        String?                @map("scope_ref") @db.VarChar(120)
-  // Standing config note — the only definition-level memory field; evolves
-  // independently of the append-only run log.
-  knownIssues     String[]               @default([]) @map("known_issues")
-  nextRunAt       DateTime?              @map("next_run_at")
-  lastRunAt       DateTime?              @map("last_run_at")
-  metadata        Json                   @default("{}")
-  createdAt       DateTime               @default(now()) @map("created_at")
-  updatedAt       DateTime               @updatedAt @map("updated_at")
-
-  tenant Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  runs   AutomationRun[]
-
-  @@unique([tenantId, name])
-  @@index([tenantId, status, nextRunAt])
-  @@index([tenantId, createdAt(sort: Desc)])
-  @@map("automations")
-  @@schema("public")
-}
-
-model AutomationRun {
-  id             String              @id @default(cuid())
-  tenantId       String              @map("tenant_id")
-  automationId   String              @map("automation_id")
-  status         AutomationRunStatus @default(RUNNING)
-  // "${automationId}::${scheduledAt.toISOString()}" — blocks double-fire on retry.
-  idempotencyKey String              @map("idempotency_key") @db.VarChar(191)
-  // Fresh per run (== runId) → links to AgentRolloutLine(tenant, thread, seq).
-  threadId       String              @map("thread_id")
-  triggeredBy    String              @default("scheduler") @map("triggered_by") @db.VarChar(20)
-  scheduledAt    DateTime?           @map("scheduled_at")
-  startedAt      DateTime?           @map("started_at")
-  finishedAt     DateTime?           @map("finished_at")
-  // memory.md per-run fields. git*/changedFiles stay null until a git connector
-  // is wired into the runtime ToolRegistry (deferred).
-  summary        String?             @db.Text
-  changedFiles   String[]            @default([]) @map("changed_files")
-  blockers       String[]            @default([])
-  verifications  Json                @default("[]") // [{ command, result }]
-  gitBranch      String?             @map("git_branch") @db.VarChar(200)
-  gitCommitHash  String?             @map("git_commit_hash") @db.VarChar(40)
-  gitPushStatus  String?             @map("git_push_status") @db.VarChar(20)
-  tokenUsage     Json                @default("{}") @map("token_usage")
-  // Precomputed read-back context ({knownIssues,lastOutcome,recentSummaries[]}).
-  memorySnapshot Json                @default("{}") @map("memory_snapshot")
-  taskId         String?             @map("task_id") // soft FK to tasks.id (no relation)
-  createdAt      DateTime            @default(now()) @map("created_at")
-  updatedAt      DateTime            @updatedAt @map("updated_at")
-
-  tenant     Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  automation Automation @relation(fields: [automationId], references: [id], onDelete: Cascade)
-
-  @@unique([tenantId, idempotencyKey])
-  @@index([tenantId, automationId, createdAt(sort: Desc)])
-  @@index([tenantId, status, createdAt(sort: Desc)])
-  @@map("automation_runs")
-  @@schema("public")
-}
-
 // ── Agent Workflows (multi-agent orchestration runtime) ─────────────────────────
 // A WorkflowDefinition holds a TENANT-AUTHORED orchestration script (untrusted JS,
 // executed only inside a QuickJS WASM sandbox — never eval'd in our process).
 // WorkflowRun is the append-only run record: status, captured observability
 // events, the script's return value, and token usage.
-
-enum WorkflowStatus {
-  ACTIVE
-  DISABLED
-
-  @@schema("public")
-}
-
-enum WorkflowRunStatus {
-  QUEUED
-  RUNNING
-  SUCCEEDED
-  FAILED
-
-  @@schema("public")
-}
-
-model WorkflowDefinition {
-  id              String         @id @default(cuid())
-  tenantId        String         @map("tenant_id")
-  name            String         @db.VarChar(200)
-  description     String?        @db.VarChar(500)
-  // Tenant-authored orchestration JS. Runs ONLY inside the QuickJS sandbox.
-  scriptSource    String         @map("script_source") @db.Text
-  status          WorkflowStatus @default(ACTIVE)
-  defaultModel    String         @default("flagship") @map("default_model") @db.VarChar(128)
-  // Runtime caps (also a cost guardrail).
-  maxConcurrency  Int            @default(16) @map("max_concurrency")
-  maxAgentsPerRun Int            @default(1000) @map("max_agents_per_run")
-  maxRetries      Int            @default(2) @map("max_retries")
-  timeoutMs       Int            @default(60000) @map("timeout_ms")
-  metadata        Json           @default("{}")
-  createdAt       DateTime       @default(now()) @map("created_at")
-  updatedAt       DateTime       @updatedAt @map("updated_at")
-
-  tenant Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  runs   WorkflowRun[]
-
-  @@unique([tenantId, name])
-  @@index([tenantId, status, createdAt(sort: Desc)])
-  @@map("workflow_definitions")
-  @@schema("public")
-}
-
-model WorkflowRun {
-  id             String            @id @default(cuid())
-  tenantId       String            @map("tenant_id")
-  workflowId     String            @map("workflow_id")
-  status         WorkflowRunStatus @default(QUEUED)
-  idempotencyKey String            @map("idempotency_key") @db.VarChar(191)
-  // Fresh per run → links AgentRolloutLine(tenant, thread, seq) for replay.
-  threadId       String            @map("thread_id")
-  triggeredBy    String            @default("api") @map("triggered_by") @db.VarChar(20)
-  args           Json              @default("{}")
-  // The script's return value (capped). null until SUCCEEDED.
-  result         Json?
-  // Captured observability events (phase/agent_*), size-capped.
-  events         Json              @default("[]")
-  error          String?           @db.Text
-  // { agentCalls, maxConcurrency, ... }
-  stats          Json              @default("{}")
-  tokenUsage     Json              @default("{}") @map("token_usage")
-  startedAt      DateTime?         @map("started_at")
-  finishedAt     DateTime?         @map("finished_at")
-  createdAt      DateTime          @default(now()) @map("created_at")
-  updatedAt      DateTime          @updatedAt @map("updated_at")
-
-  tenant   Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  workflow WorkflowDefinition @relation(fields: [workflowId], references: [id], onDelete: Cascade)
-
-  @@unique([tenantId, idempotencyKey])
-  @@index([tenantId, workflowId, createdAt(sort: Desc)])
-  @@index([tenantId, status, createdAt(sort: Desc)])
-  @@map("workflow_runs")
-  @@schema("public")
-}
 
 // ============================================
 // Web3
@@ -1793,8 +1419,8 @@ model SupplySourceModel {
 
   /// Backoff scheduling for a SUSPENDED model: 1h → 6h → 24h, capped — see
   /// router-supply/state.ts `nextBackoffSeconds`.
-  nextProbeAt     DateTime? @map("next_probe_at")
-  backoffSeconds  Int       @default(0) @map("backoff_seconds")
+  nextProbeAt    DateTime? @map("next_probe_at")
+  backoffSeconds Int       @default(0) @map("backoff_seconds")
 
   /// Manual override — the escape hatch, not the mechanism. `pinned` forces
   /// AVAILABLE regardless of probe outcome; `banned` forces SUSPENDED. Automatic
@@ -1811,7 +1437,7 @@ model SupplySourceModel {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  source SupplySource        @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  source SupplySource       @relation(fields: [sourceId], references: [id], onDelete: Cascade)
   events SupplyProbeEvent[]
 
   @@unique([sourceId, upstreamModel])
@@ -2182,41 +1808,6 @@ model WaitlistEntry {
 
 // Standard task envelope for origin-owned long-running work. The API surface is
 // stable across Celery, QStash/arq, and test memory dispatchers.
-model Task {
-  id                 String       @id
-  tenantId           String       @map("tenant_id")
-  userId             String?      @map("user_id")
-  type               String       @db.VarChar(80)
-  status             TaskStatus   @default(QUEUED)
-  priority           TaskPriority @default(NORMAL)
-  progress           Int          @default(0)
-  payload            Json         @default("{}")
-  result             Json?
-  error              Json?
-  metadata           Json         @default("{}")
-  idempotencyKey     String?      @map("idempotency_key") @db.VarChar(120)
-  queueName          String       @default("ai") @map("queue_name") @db.VarChar(64)
-  dispatcherProvider String?      @map("dispatcher_provider") @db.VarChar(32)
-  providerJobId      String?      @map("provider_job_id") @db.VarChar(160)
-  createdAt          DateTime     @default(now()) @map("created_at")
-  updatedAt          DateTime     @updatedAt @map("updated_at")
-  startedAt          DateTime?    @map("started_at")
-  completedAt        DateTime?    @map("completed_at")
-  expiresAt          DateTime?    @map("expires_at")
-
-  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-
-  /// The task store upserts on this pair to make submission idempotent. Postgres treats NULLs
-  /// as distinct in a unique index, so tasks without an idempotency key never collide — the
-  /// semantics the store wants, without a partial index Prisma cannot express.
-  @@unique([tenantId, idempotencyKey])
-  @@index([tenantId, status, createdAt(sort: Desc)])
-  @@index([tenantId, type, createdAt(sort: Desc)])
-  @@index([tenantId, updatedAt(sort: Desc)])
-  @@map("tasks")
-  @@schema("public")
-}
-
 // Direct-to-object-storage upload metadata. File bytes go to R2/S3/OSS via
 // presigned URLs; ECS only stores tenant-scoped metadata for downstream tasks.
 model UploadRecord {
@@ -2492,124 +2083,15 @@ model UserProfile {
 // Modular agent capabilities. `Skill` is the catalogue entry (official or
 // community); `UserSkill` is a user's installation + config + enabled state.
 // Skill activation is checked when building the chat agent's tool list.
-/// @rls global
-model Skill {
-  id          String   @id @default(cuid())
-  slug        String   @unique @db.VarChar(80)
-  name        String   @db.VarChar(120)
-  description String
-  category    String?  @db.VarChar(40)
-  isOfficial  Boolean  @default(false) @map("is_official")
-  version     String   @db.VarChar(20)
-  tags        String[] @default([])
-  iconUrl     String?  @map("icon_url")
-  config      Json     @default("{}")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
-
-  installations UserSkill[]
-
-  @@index([isOfficial, category])
-  @@map("skills")
-  @@schema("public")
-}
-
-model UserSkill {
-  id          String   @id @default(cuid())
-  userId      String   @map("user_id")
-  tenantId    String?  @map("tenant_id")
-  skillId     String   @map("skill_id")
-  enabled     Boolean  @default(true)
-  config      Json     @default("{}")
-  installedAt DateTime @default(now()) @map("installed_at")
-
-  skill  Skill   @relation(fields: [skillId], references: [id], onDelete: Cascade)
-  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: SetNull)
-
-  @@unique([userId, skillId])
-  @@index([userId, enabled])
-  @@index([tenantId])
-  @@map("user_skills")
-  @@schema("public")
-}
-
 // ── Connectors (TEMPLATE — schema ready) ─────────────────────────────────────
 // User-level external integrations: MCP servers, OAuth apps, custom APIs.
 // `config` MUST be encrypted via @nebutra/vault before persistence — the
 // model schema doesn't enforce this; the calling code does.
-model Connector {
-  id         String    @id @default(cuid())
-  userId     String    @map("user_id")
-  tenantId   String?   @map("tenant_id")
-  type       String    @db.VarChar(40)
-  name       String    @db.VarChar(120)
-  iconUrl    String?   @map("icon_url")
-  config     Json
-  isActive   Boolean   @default(true) @map("is_active")
-  lastUsedAt DateTime? @map("last_used_at")
-  createdAt  DateTime  @default(now()) @map("created_at")
-  updatedAt  DateTime  @updatedAt @map("updated_at")
-
-  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: SetNull)
-
-  @@index([userId, isActive, lastUsedAt(sort: Desc)])
-  @@index([tenantId])
-  @@map("connectors")
-  @@schema("public")
-}
-
 // ── Match Your Cofounder (opt-in cofounder matching) ─────────────────────────
 // CofounderProfile = a tenant's OPT-IN entry into the cofounder pool. No row ⇒
 // not in the pool (privacy: opt-OUT by default). One profile per tenant (OPC).
-/// @rls read(((is_active = true) OR (tenant_id = public.current_tenant_id()))) write((tenant_id = public.current_tenant_id()))
-model CofounderProfile {
-  id        String   @id @default(cuid())
-  tenantId  String   @unique @map("tenant_id")
-  userId    String   @map("user_id")
-  archetype String?  @db.VarChar(40)
-  arena     String   @db.VarChar(60)
-  headline  String   @db.VarChar(280)
-  isActive  Boolean  @default(true) @map("is_active")
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  tenant            Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  sentInterests     CofounderInterest[] @relation("CofounderInterestFrom")
-  receivedInterests CofounderInterest[] @relation("CofounderInterestTo")
-
-  @@index([isActive, arena])
-  @@map("cofounder_profiles")
-  @@schema("public")
-}
-
 // CofounderInterest = a directional signal between two pool profiles. Mutual
 // INTERESTED (both directions) is a match. PASS hides; PITCH carries a note.
-/// @rls read((EXISTS ( SELECT 1 FROM cofounder_profiles p WHERE (((p.id = cofounder_interests.from_profile_id) OR (p.id = cofounder_interests.to_profile_id)) AND (p.tenant_id = public.current_tenant_id()))))) write((EXISTS ( SELECT 1 FROM cofounder_profiles p WHERE ((p.id = cofounder_interests.from_profile_id) AND (p.tenant_id = public.current_tenant_id())))))
-model CofounderInterest {
-  id            String                @id @default(cuid())
-  fromProfileId String                @map("from_profile_id")
-  toProfileId   String                @map("to_profile_id")
-  kind          CofounderInterestKind
-  pitch         String?               @db.VarChar(1000)
-  createdAt     DateTime              @default(now()) @map("created_at")
-
-  fromProfile CofounderProfile @relation("CofounderInterestFrom", fields: [fromProfileId], references: [id], onDelete: Cascade)
-  toProfile   CofounderProfile @relation("CofounderInterestTo", fields: [toProfileId], references: [id], onDelete: Cascade)
-
-  @@unique([fromProfileId, toProfileId])
-  @@index([toProfileId, kind])
-  @@map("cofounder_interests")
-  @@schema("public")
-}
-
-enum CofounderInterestKind {
-  PASS
-  INTERESTED
-  PITCH
-
-  @@schema("public")
-}
-
 // ── Cold-start Access Gate (provider-agnostic) ───────────────────────────────
 // Manus-style invite gate for controlled signup access. Deliberately stores
 // only a hash/prefix of the secret code: plaintext is returned once by the
@@ -2696,44 +2178,6 @@ model Referral {
 // definition; each `CodeRedemption` is a user's claim of it. The unique
 // (codeId, userId) constraint enforces "one claim per user per code", even
 // when maxRedemptions > 1 (i.e. the code is shareable but personal).
-/// @rls global
-model RedemptionCode {
-  id              String    @id @default(cuid())
-  code            String    @unique @db.VarChar(40)
-  type            String    @db.VarChar(20)
-  rewardAmount    Int       @default(0) @map("reward_amount")
-  rewardPayload   Json      @default("{}") @map("reward_payload")
-  maxRedemptions  Int       @default(1) @map("max_redemptions")
-  redemptionCount Int       @default(0) @map("redemption_count")
-  expiresAt       DateTime? @map("expires_at")
-  campaignName    String?   @map("campaign_name") @db.VarChar(80)
-  createdAt       DateTime  @default(now()) @map("created_at")
-
-  redemptions CodeRedemption[]
-
-  @@index([campaignName, createdAt(sort: Desc)])
-  @@map("redemption_codes")
-  @@schema("public")
-}
-
-model CodeRedemption {
-  id         String   @id @default(cuid())
-  codeId     String   @map("code_id")
-  userId     String   @map("user_id")
-  tenantId   String?  @map("tenant_id")
-  redeemedAt DateTime @default(now()) @map("redeemed_at")
-  ipAddress  String?  @map("ip_address") @db.VarChar(45)
-
-  code   RedemptionCode @relation(fields: [codeId], references: [id], onDelete: Cascade)
-  tenant Tenant?        @relation(fields: [tenantId], references: [id], onDelete: SetNull)
-
-  @@unique([codeId, userId])
-  @@index([userId, redeemedAt(sort: Desc)])
-  @@index([tenantId])
-  @@map("code_redemptions")
-  @@schema("public")
-}
-
 // ── Feedback Reports ─────────────────────────────────────────────────────────
 // In-app issue / feedback submissions. Lightweight — no relations, soft-typed
 // `area` and `mode` so adding new surfaces doesn't require a migration.
@@ -3110,43 +2554,10 @@ model AuthDeviceCode {
 // single JSON column — the source product's one-blob-per-canvas shape, but
 // with a tenant_id + RLS instead of an implicit single user. The logical canvas
 // id is unique *within* a tenant, not globally.
-model AtelierCanvas {
-  pk        String   @id @default(cuid())
-  id        String
-  tenantId  String   @map("tenant_id")
-  name      String
-  scene     Json     @default("{\"elements\":[],\"files\":[]}")
-  thumbnail String?
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-
-  @@unique([tenantId, id])
-  @@index([tenantId, updatedAt])
-  @@map("atelier_canvas")
-  @@schema("public")
-}
-
 // Durable, tenant-scoped rollout log for @nebutra/agent-runtime.
 // Append-only event-sourced turn record; one row per RolloutLine. The
 // (tenant_id, thread_id, seq) unique key is the system-of-record ordering
 // guarantee (fail-loud — unlike the best-effort audit log).
-model AgentRolloutLine {
-  id        String   @id @default(cuid())
-  tenantId  String   @map("tenant_id")
-  threadId  String   @map("thread_id")
-  seq       Int
-  at        DateTime @map("at")
-  payload   String   @db.Text
-  createdAt DateTime @default(now()) @map("created_at")
-
-  @@unique([tenantId, threadId, seq])
-  @@index([tenantId, threadId, seq])
-  @@map("agent_rollout_lines")
-  @@schema("public")
-}
-
 // apps/sailor-docs page/block feedback widget
 // (backends/gateway/src/routes/docs/feedback.ts). Public, unauthenticated
 // intake — no tenant, no relation, written only by the gateway's system
@@ -3287,5 +2698,66 @@ model StudioPreset {
 
   @@index([userId, updatedAt])
   @@map("studio_presets")
+  @@schema("public")
+}
+
+// ============================================
+// Outbound Webhooks (Durable State Store)
+// ============================================
+
+model OutboundWebhookEndpoint {
+  id         String   @id
+  tenantId   String   @map("tenant_id")
+  url        String
+  secret     String
+  eventTypes String[] @default([]) @map("event_types")
+  active     Boolean  @default(true)
+  metadata   Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  tenant   Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  attempts OutboundWebhookAttempt[]
+
+  @@index([tenantId])
+  @@index([tenantId, active])
+  @@map("webhook_endpoints")
+  @@schema("public")
+}
+
+model OutboundWebhookMessage {
+  id        String   @id
+  tenantId  String   @map("tenant_id")
+  eventType String   @map("event_type")
+  payload   Json
+  timestamp DateTime @default(now())
+
+  tenant   Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  attempts OutboundWebhookAttempt[]
+
+  @@index([tenantId, timestamp])
+  @@map("webhook_messages")
+  @@schema("public")
+}
+
+model OutboundWebhookAttempt {
+  id            String    @id
+  tenantId      String    @map("tenant_id")
+  messageId     String    @map("message_id")
+  endpointId    String    @map("endpoint_id")
+  status        String
+  statusCode    Int?      @map("status_code")
+  response      String?   @db.Text
+  attemptNumber Int       @map("attempt_number")
+  nextRetryAt   DateTime? @map("next_retry_at")
+  attemptedAt   DateTime  @default(now()) @map("attempted_at")
+
+  tenant   Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  message  OutboundWebhookMessage  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  endpoint OutboundWebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, messageId])
+  @@index([endpointId, attemptedAt])
+  @@map("webhook_delivery_attempts")
   @@schema("public")
 }

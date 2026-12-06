@@ -224,8 +224,6 @@ export type ContentWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Content"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  embeddings?: Prisma.ContentEmbeddingListRelationFilter
-  translations?: Prisma.ContentTranslationListRelationFilter
 }
 
 export type ContentOrderByWithRelationInput = {
@@ -241,8 +239,6 @@ export type ContentOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   author?: Prisma.UserOrderByWithRelationInput
-  embeddings?: Prisma.ContentEmbeddingOrderByRelationAggregateInput
-  translations?: Prisma.ContentTranslationOrderByRelationAggregateInput
 }
 
 export type ContentWhereUniqueInput = Prisma.AtLeast<{
@@ -262,8 +258,6 @@ export type ContentWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Content"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  embeddings?: Prisma.ContentEmbeddingListRelationFilter
-  translations?: Prisma.ContentTranslationListRelationFilter
 }, "id" | "tenantId_slug">
 
 export type ContentOrderByWithAggregationInput = {
@@ -309,8 +303,6 @@ export type ContentCreateInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutContentsInput
   author: Prisma.UserCreateNestedOneWithoutContentsInput
-  embeddings?: Prisma.ContentEmbeddingCreateNestedManyWithoutContentInput
-  translations?: Prisma.ContentTranslationCreateNestedManyWithoutContentInput
 }
 
 export type ContentUncheckedCreateInput = {
@@ -324,8 +316,6 @@ export type ContentUncheckedCreateInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  embeddings?: Prisma.ContentEmbeddingUncheckedCreateNestedManyWithoutContentInput
-  translations?: Prisma.ContentTranslationUncheckedCreateNestedManyWithoutContentInput
 }
 
 export type ContentUpdateInput = {
@@ -339,8 +329,6 @@ export type ContentUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutContentsNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutContentsNestedInput
-  embeddings?: Prisma.ContentEmbeddingUpdateManyWithoutContentNestedInput
-  translations?: Prisma.ContentTranslationUpdateManyWithoutContentNestedInput
 }
 
 export type ContentUncheckedUpdateInput = {
@@ -354,8 +342,6 @@ export type ContentUncheckedUpdateInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  embeddings?: Prisma.ContentEmbeddingUncheckedUpdateManyWithoutContentNestedInput
-  translations?: Prisma.ContentTranslationUncheckedUpdateManyWithoutContentNestedInput
 }
 
 export type ContentCreateManyInput = {
@@ -449,11 +435,6 @@ export type ContentMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type ContentScalarRelationFilter = {
-  is?: Prisma.ContentWhereInput
-  isNot?: Prisma.ContentWhereInput
-}
-
 export type ContentCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.ContentCreateWithoutTenantInput, Prisma.ContentUncheckedCreateWithoutTenantInput> | Prisma.ContentCreateWithoutTenantInput[] | Prisma.ContentUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.ContentCreateOrConnectWithoutTenantInput | Prisma.ContentCreateOrConnectWithoutTenantInput[]
@@ -542,28 +523,6 @@ export type EnumContentStatusFieldUpdateOperationsInput = {
   set?: $Enums.ContentStatus
 }
 
-export type ContentCreateNestedOneWithoutTranslationsInput = {
-  create?: Prisma.XOR<Prisma.ContentCreateWithoutTranslationsInput, Prisma.ContentUncheckedCreateWithoutTranslationsInput>
-  connectOrCreate?: Prisma.ContentCreateOrConnectWithoutTranslationsInput
-  connect?: Prisma.ContentWhereUniqueInput
-}
-
-export type ContentUpdateOneRequiredWithoutTranslationsNestedInput = {
-  create?: Prisma.XOR<Prisma.ContentCreateWithoutTranslationsInput, Prisma.ContentUncheckedCreateWithoutTranslationsInput>
-  connectOrCreate?: Prisma.ContentCreateOrConnectWithoutTranslationsInput
-  upsert?: Prisma.ContentUpsertWithoutTranslationsInput
-  connect?: Prisma.ContentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ContentUpdateToOneWithWhereWithoutTranslationsInput, Prisma.ContentUpdateWithoutTranslationsInput>, Prisma.ContentUncheckedUpdateWithoutTranslationsInput>
-}
-
-export type ContentUpdateOneRequiredWithoutEmbeddingsNestedInput = {
-  create?: Prisma.XOR<Prisma.ContentCreateWithoutEmbeddingsInput, Prisma.ContentUncheckedCreateWithoutEmbeddingsInput>
-  connectOrCreate?: Prisma.ContentCreateOrConnectWithoutEmbeddingsInput
-  upsert?: Prisma.ContentUpsertWithoutEmbeddingsInput
-  connect?: Prisma.ContentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ContentUpdateToOneWithWhereWithoutEmbeddingsInput, Prisma.ContentUpdateWithoutEmbeddingsInput>, Prisma.ContentUncheckedUpdateWithoutEmbeddingsInput>
-}
-
 export type ContentCreateWithoutTenantInput = {
   id?: string
   title: string
@@ -574,8 +533,6 @@ export type ContentCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutContentsInput
-  embeddings?: Prisma.ContentEmbeddingCreateNestedManyWithoutContentInput
-  translations?: Prisma.ContentTranslationCreateNestedManyWithoutContentInput
 }
 
 export type ContentUncheckedCreateWithoutTenantInput = {
@@ -588,8 +545,6 @@ export type ContentUncheckedCreateWithoutTenantInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  embeddings?: Prisma.ContentEmbeddingUncheckedCreateNestedManyWithoutContentInput
-  translations?: Prisma.ContentTranslationUncheckedCreateNestedManyWithoutContentInput
 }
 
 export type ContentCreateOrConnectWithoutTenantInput = {
@@ -644,8 +599,6 @@ export type ContentCreateWithoutAuthorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutContentsInput
-  embeddings?: Prisma.ContentEmbeddingCreateNestedManyWithoutContentInput
-  translations?: Prisma.ContentTranslationCreateNestedManyWithoutContentInput
 }
 
 export type ContentUncheckedCreateWithoutAuthorInput = {
@@ -658,8 +611,6 @@ export type ContentUncheckedCreateWithoutAuthorInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  embeddings?: Prisma.ContentEmbeddingUncheckedCreateNestedManyWithoutContentInput
-  translations?: Prisma.ContentTranslationUncheckedCreateNestedManyWithoutContentInput
 }
 
 export type ContentCreateOrConnectWithoutAuthorInput = {
@@ -688,150 +639,6 @@ export type ContentUpdateManyWithWhereWithoutAuthorInput = {
   data: Prisma.XOR<Prisma.ContentUpdateManyMutationInput, Prisma.ContentUncheckedUpdateManyWithoutAuthorInput>
 }
 
-export type ContentCreateWithoutTranslationsInput = {
-  id?: string
-  title: string
-  slug?: string | null
-  body: string
-  status?: $Enums.ContentStatus
-  publishedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  tenant: Prisma.TenantCreateNestedOneWithoutContentsInput
-  author: Prisma.UserCreateNestedOneWithoutContentsInput
-  embeddings?: Prisma.ContentEmbeddingCreateNestedManyWithoutContentInput
-}
-
-export type ContentUncheckedCreateWithoutTranslationsInput = {
-  id?: string
-  tenantId: string
-  authorId: string
-  title: string
-  slug?: string | null
-  body: string
-  status?: $Enums.ContentStatus
-  publishedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  embeddings?: Prisma.ContentEmbeddingUncheckedCreateNestedManyWithoutContentInput
-}
-
-export type ContentCreateOrConnectWithoutTranslationsInput = {
-  where: Prisma.ContentWhereUniqueInput
-  create: Prisma.XOR<Prisma.ContentCreateWithoutTranslationsInput, Prisma.ContentUncheckedCreateWithoutTranslationsInput>
-}
-
-export type ContentUpsertWithoutTranslationsInput = {
-  update: Prisma.XOR<Prisma.ContentUpdateWithoutTranslationsInput, Prisma.ContentUncheckedUpdateWithoutTranslationsInput>
-  create: Prisma.XOR<Prisma.ContentCreateWithoutTranslationsInput, Prisma.ContentUncheckedCreateWithoutTranslationsInput>
-  where?: Prisma.ContentWhereInput
-}
-
-export type ContentUpdateToOneWithWhereWithoutTranslationsInput = {
-  where?: Prisma.ContentWhereInput
-  data: Prisma.XOR<Prisma.ContentUpdateWithoutTranslationsInput, Prisma.ContentUncheckedUpdateWithoutTranslationsInput>
-}
-
-export type ContentUpdateWithoutTranslationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  tenant?: Prisma.TenantUpdateOneRequiredWithoutContentsNestedInput
-  author?: Prisma.UserUpdateOneRequiredWithoutContentsNestedInput
-  embeddings?: Prisma.ContentEmbeddingUpdateManyWithoutContentNestedInput
-}
-
-export type ContentUncheckedUpdateWithoutTranslationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  embeddings?: Prisma.ContentEmbeddingUncheckedUpdateManyWithoutContentNestedInput
-}
-
-export type ContentCreateWithoutEmbeddingsInput = {
-  id?: string
-  title: string
-  slug?: string | null
-  body: string
-  status?: $Enums.ContentStatus
-  publishedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  tenant: Prisma.TenantCreateNestedOneWithoutContentsInput
-  author: Prisma.UserCreateNestedOneWithoutContentsInput
-  translations?: Prisma.ContentTranslationCreateNestedManyWithoutContentInput
-}
-
-export type ContentUncheckedCreateWithoutEmbeddingsInput = {
-  id?: string
-  tenantId: string
-  authorId: string
-  title: string
-  slug?: string | null
-  body: string
-  status?: $Enums.ContentStatus
-  publishedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  translations?: Prisma.ContentTranslationUncheckedCreateNestedManyWithoutContentInput
-}
-
-export type ContentCreateOrConnectWithoutEmbeddingsInput = {
-  where: Prisma.ContentWhereUniqueInput
-  create: Prisma.XOR<Prisma.ContentCreateWithoutEmbeddingsInput, Prisma.ContentUncheckedCreateWithoutEmbeddingsInput>
-}
-
-export type ContentUpsertWithoutEmbeddingsInput = {
-  update: Prisma.XOR<Prisma.ContentUpdateWithoutEmbeddingsInput, Prisma.ContentUncheckedUpdateWithoutEmbeddingsInput>
-  create: Prisma.XOR<Prisma.ContentCreateWithoutEmbeddingsInput, Prisma.ContentUncheckedCreateWithoutEmbeddingsInput>
-  where?: Prisma.ContentWhereInput
-}
-
-export type ContentUpdateToOneWithWhereWithoutEmbeddingsInput = {
-  where?: Prisma.ContentWhereInput
-  data: Prisma.XOR<Prisma.ContentUpdateWithoutEmbeddingsInput, Prisma.ContentUncheckedUpdateWithoutEmbeddingsInput>
-}
-
-export type ContentUpdateWithoutEmbeddingsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  tenant?: Prisma.TenantUpdateOneRequiredWithoutContentsNestedInput
-  author?: Prisma.UserUpdateOneRequiredWithoutContentsNestedInput
-  translations?: Prisma.ContentTranslationUpdateManyWithoutContentNestedInput
-}
-
-export type ContentUncheckedUpdateWithoutEmbeddingsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  translations?: Prisma.ContentTranslationUncheckedUpdateManyWithoutContentNestedInput
-}
-
 export type ContentCreateManyTenantInput = {
   id?: string
   authorId: string
@@ -854,8 +661,6 @@ export type ContentUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutContentsNestedInput
-  embeddings?: Prisma.ContentEmbeddingUpdateManyWithoutContentNestedInput
-  translations?: Prisma.ContentTranslationUpdateManyWithoutContentNestedInput
 }
 
 export type ContentUncheckedUpdateWithoutTenantInput = {
@@ -868,8 +673,6 @@ export type ContentUncheckedUpdateWithoutTenantInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  embeddings?: Prisma.ContentEmbeddingUncheckedUpdateManyWithoutContentNestedInput
-  translations?: Prisma.ContentTranslationUncheckedUpdateManyWithoutContentNestedInput
 }
 
 export type ContentUncheckedUpdateManyWithoutTenantInput = {
@@ -906,8 +709,6 @@ export type ContentUpdateWithoutAuthorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutContentsNestedInput
-  embeddings?: Prisma.ContentEmbeddingUpdateManyWithoutContentNestedInput
-  translations?: Prisma.ContentTranslationUpdateManyWithoutContentNestedInput
 }
 
 export type ContentUncheckedUpdateWithoutAuthorInput = {
@@ -920,8 +721,6 @@ export type ContentUncheckedUpdateWithoutAuthorInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  embeddings?: Prisma.ContentEmbeddingUncheckedUpdateManyWithoutContentNestedInput
-  translations?: Prisma.ContentTranslationUncheckedUpdateManyWithoutContentNestedInput
 }
 
 export type ContentUncheckedUpdateManyWithoutAuthorInput = {
@@ -937,44 +736,6 @@ export type ContentUncheckedUpdateManyWithoutAuthorInput = {
 }
 
 
-/**
- * Count Type ContentCountOutputType
- */
-
-export type ContentCountOutputType = {
-  embeddings: number
-  translations: number
-}
-
-export type ContentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  embeddings?: boolean | ContentCountOutputTypeCountEmbeddingsArgs
-  translations?: boolean | ContentCountOutputTypeCountTranslationsArgs
-}
-
-/**
- * ContentCountOutputType without action
- */
-export type ContentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ContentCountOutputType
-   */
-  select?: Prisma.ContentCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * ContentCountOutputType without action
- */
-export type ContentCountOutputTypeCountEmbeddingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ContentEmbeddingWhereInput
-}
-
-/**
- * ContentCountOutputType without action
- */
-export type ContentCountOutputTypeCountTranslationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ContentTranslationWhereInput
-}
-
 
 export type ContentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -989,9 +750,6 @@ export type ContentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  embeddings?: boolean | Prisma.Content$embeddingsArgs<ExtArgs>
-  translations?: boolean | Prisma.Content$translationsArgs<ExtArgs>
-  _count?: boolean | Prisma.ContentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["content"]>
 
 export type ContentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1041,9 +799,6 @@ export type ContentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type ContentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  embeddings?: boolean | Prisma.Content$embeddingsArgs<ExtArgs>
-  translations?: boolean | Prisma.Content$translationsArgs<ExtArgs>
-  _count?: boolean | Prisma.ContentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ContentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
@@ -1059,8 +814,6 @@ export type $ContentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
     author: Prisma.$UserPayload<ExtArgs>
-    embeddings: Prisma.$ContentEmbeddingPayload<ExtArgs>[]
-    translations: Prisma.$ContentTranslationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1469,8 +1222,6 @@ export interface Prisma__ContentClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   author<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  embeddings<T extends Prisma.Content$embeddingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Content$embeddingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContentEmbeddingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  translations<T extends Prisma.Content$translationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Content$translationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContentTranslationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1903,54 +1654,6 @@ export type ContentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Contents to delete.
    */
   limit?: number
-}
-
-/**
- * Content.embeddings
- */
-export type Content$embeddingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ContentEmbedding
-   */
-  select?: Prisma.ContentEmbeddingSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ContentEmbedding
-   */
-  omit?: Prisma.ContentEmbeddingOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ContentEmbeddingInclude<ExtArgs> | null
-  where?: Prisma.ContentEmbeddingWhereInput
-  orderBy?: Prisma.ContentEmbeddingOrderByWithRelationInput | Prisma.ContentEmbeddingOrderByWithRelationInput[]
-  cursor?: Prisma.ContentEmbeddingWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ContentEmbeddingScalarFieldEnum | Prisma.ContentEmbeddingScalarFieldEnum[]
-}
-
-/**
- * Content.translations
- */
-export type Content$translationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ContentTranslation
-   */
-  select?: Prisma.ContentTranslationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ContentTranslation
-   */
-  omit?: Prisma.ContentTranslationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ContentTranslationInclude<ExtArgs> | null
-  where?: Prisma.ContentTranslationWhereInput
-  orderBy?: Prisma.ContentTranslationOrderByWithRelationInput | Prisma.ContentTranslationOrderByWithRelationInput[]
-  cursor?: Prisma.ContentTranslationWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ContentTranslationScalarFieldEnum | Prisma.ContentTranslationScalarFieldEnum[]
 }
 
 /**

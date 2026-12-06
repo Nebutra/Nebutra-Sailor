@@ -57,17 +57,8 @@ describe("NebutraConfigSchema", () => {
 });
 
 describe("AppId", () => {
-  it("accepts all 8 app IDs", () => {
-    const ids = [
-      "web",
-      "landing",
-      "blog",
-      "admin",
-      "api-gateway",
-      "studio",
-      "storybook",
-      "sailor-docs",
-    ];
+  it("accepts all 6 app IDs", () => {
+    const ids = ["web", "landing", "blog", "api-gateway", "studio", "sailor-docs"];
     for (const id of ids) {
       expect(AppId.parse(id)).toBe(id);
     }

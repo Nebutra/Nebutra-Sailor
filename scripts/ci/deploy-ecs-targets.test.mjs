@@ -62,7 +62,7 @@ test("shared push changes deploy active VM apps without reviving retired apps", 
     JSON.parse(result.values.next_matrix)
       .map((item) => item.app)
       .sort(),
-    ["design", "forge", "router"],
+    ["design", "router"],
   );
   assert.equal(result.values.api, "true");
   assert.equal(result.values.any, "true");
@@ -77,10 +77,10 @@ test("manual autodetection ignores a stale retired-app filter", () => {
 });
 
 test("explicit requests for a retired app fail before emitting deployment outputs", () => {
-  for (const input of ["design-docs", "router,design-docs"]) {
+  for (const input of ["design-docs", "router,design-docs", "forge", "router,forge"]) {
     const result = resolveTargets({ INPUT_APPS: input });
     assert.notEqual(result.status, 0);
-    assert.match(result.stdout, /Unsupported apps:.*design-docs/);
+    assert.match(result.stdout, /Unsupported apps:.*(design-docs|forge)/);
     assert.deepEqual(result.values, {});
   }
 });
@@ -89,7 +89,7 @@ test("manual selection still builds and deploys the requested active apps", () =
   const result = resolveTargets({ INPUT_APPS: "router, design api" });
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.values.api, "true");
-  assert.equal(result.values.forge, "false");
+  assert.equal(result.values.forge, undefined);
   assert.equal(result.values.any, "true");
   assert.deepEqual(
     JSON.parse(result.values.next_matrix)
@@ -101,8 +101,10 @@ test("manual selection still builds and deploys the requested active apps", () =
 
 test("retired apps have no deploy outputs or smoke probes", () => {
   assert.equal(detector.outputs["design-docs"], undefined);
+  assert.equal(detector.outputs.forge, undefined);
   const steps = Object.values(workflow.jobs).flatMap((job) => job.steps ?? []);
   const smoke = steps.find((step) => step.id === "smoke");
   assert.ok(smoke);
   assert.doesNotMatch(smoke.run, /targets\[design-docs\]/);
+  assert.doesNotMatch(smoke.run, /targets\[forge\]/);
 });
