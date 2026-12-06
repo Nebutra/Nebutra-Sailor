@@ -1,7 +1,20 @@
 import type { ChartController } from "@363045841yyt/klinechart-core";
-import type { MarketDataProvider } from "@363045841yyt/klinechart-core/market-data";
+import type { KLinePeriod, MarketDataProvider } from "@363045841yyt/klinechart-core/market-data";
 import type { KcqActivationPayload } from "@nebutra/analytics/events";
 import { shallowRef } from "vue";
+import { drawHorizontalPriceLine, jumpChartToDate } from "./pro/chart-bridge";
+
+export interface SuperchartOpenOptions {
+  readonly symbol: string;
+  readonly source?: string;
+  readonly exchange?: string;
+  readonly period?: string;
+  readonly indicators?: readonly string[];
+  readonly hlines?: readonly number[];
+  readonly gotoDate?: string;
+  readonly eventLabel?: string;
+  readonly forceReplace?: boolean;
+}
 
 export const MARKET_SHORTCUTS = [
   {
@@ -132,15 +145,38 @@ export function createQuickStart({
       }
     }
   }
-  async function selectByTicker(rawTicker: string) {
-    const ticker = rawTicker.trim().toUpperCase();
-    if (!ticker) return;
-    const target = DEEP_LINK_TARGETS.find((item) => item.symbol === ticker);
-    if (!target) return;
+  async function openSuperchart(opts: SuperchartOpenOptions): Promise<boolean> {
+    const ticker = opts.symbol.trim().toUpperCase();
+    if (!ticker) return false;
     const chart = getController();
-    if (!chart || chart.data.peek().length || chart.dataLoading.peek()) return;
-    const initialSymbols = chart.symbols.peek();
-    if (initialSymbols.some((spec) => spec.instrument.symbol.trim())) return;
+    if (!chart) return false;
+    if (!opts.forceReplace) {
+      if (chart.data.peek().length || chart.dataLoading.peek()) return false;
+      const initialSymbols = chart.symbols.peek();
+      if (initialSymbols.some((spec) => spec.instrument.symbol.trim())) return false;
+    }
+
+    const known = DEEP_LINK_TARGETS.find((item) => item.symbol === ticker);
+    const inferredSource =
+      opts.source ||
+      known?.source ||
+      (/^\d{6}$/.test(ticker)
+        ? "gotdx"
+        : ticker.endsWith("USDT") || ticker.endsWith("USDC")
+          ? "binance"
+          : "tradingview");
+    const preferredExchange =
+      opts.exchange ||
+      known?.exchange ||
+      (inferredSource === "gotdx"
+        ? /^[569]/.test(ticker)
+          ? "SH"
+          : "SZ"
+        : inferredSource === "binance"
+          ? "BINANCE"
+          : "NASDAQ");
+    const desiredPeriod = (opts.period || "D") as KLinePeriod;
+
     cancel();
     const request = new AbortController();
     pending = request;
@@ -149,26 +185,63 @@ export function createQuickStart({
     error.value = "";
     const timer = setTimeout(() => request.abort(), 12_000);
     try {
-      const provider = getProvider(target.source);
-      if (!provider?.catalog) return;
+      const provider = getProvider(inferredSource);
+      if (!provider?.catalog) return false;
       const items = await provider.catalog.search({
-        keyword: target.symbol,
-        limit: 10,
+        keyword: ticker,
+        limit: 12,
         signal: request.signal,
       });
-      if (current !== generation || request.signal.aborted) return;
-      const instrument = items.find(
-        (item) =>
-          item.source === target.source &&
-          item.symbol === target.symbol &&
-          item.exchange === target.exchange &&
-          item.capabilities.bars?.periods.includes(target.period),
+      if (current !== generation || request.signal.aborted) return false;
+      const exactSymbolItems = items.filter(
+        (item) => item.source === inferredSource && item.symbol.toUpperCase() === ticker,
       );
-      if (!instrument) return;
+      const instrument =
+        exactSymbolItems.find(
+          (item) =>
+            item.exchange.toUpperCase() === preferredExchange.toUpperCase() &&
+            item.capabilities.bars?.periods.includes(desiredPeriod),
+        ) ??
+        exactSymbolItems.find((item) => item.capabilities.bars?.periods.includes(desiredPeriod)) ??
+        exactSymbolItems[0];
+      if (!instrument) return false;
+      const effectivePeriod = instrument.capabilities.bars?.periods.includes(desiredPeriod)
+        ? desiredPeriod
+        : (instrument.capabilities.bars?.periods[0] ?? ("D" as KLinePeriod));
       const adjust = instrument.capabilities.bars?.adjustments.includes("qfq") ? "qfq" : "none";
-      await chart.setPrimaryMarket({ instrument, period: target.period, adjust });
+      await chart.setPrimaryMarket({ instrument, period: effectivePeriod, adjust });
+
+      if (opts.indicators && opts.indicators.length > 0) {
+        const cleanIds = opts.indicators.map((id) => id.trim().toUpperCase()).filter(Boolean);
+        if (cleanIds.length > 0) {
+          try {
+            await chart.loadIndicators(cleanIds);
+            const activeIds = new Set(chart.indicators.peek().map((inst) => inst.definitionId));
+            for (const id of cleanIds) {
+              if (!activeIds.has(id)) {
+                chart.addIndicator(id);
+              }
+            }
+          } catch {
+            // Optional deep-link indicator mount
+          }
+        }
+      }
+
+      if (opts.hlines && opts.hlines.length > 0) {
+        for (const price of opts.hlines) {
+          if (Number.isFinite(price) && price > 0) {
+            drawHorizontalPriceLine(chart, price, `AI 关键位 ${price}`, "accent");
+          }
+        }
+      }
+
+      if (opts.gotoDate) {
+        await jumpChartToDate(chart, opts.gotoDate, opts.eventLabel);
+      }
+      return true;
     } catch {
-      // Fall back cleanly to the empty-state quick-start picker if a deep link fails.
+      return false;
     } finally {
       clearTimeout(timer);
       if (current === generation) {
@@ -177,5 +250,9 @@ export function createQuickStart({
       }
     }
   }
-  return { loading, error, select, selectByTicker, cancel };
+
+  async function selectByTicker(rawTicker: string) {
+    await openSuperchart({ symbol: rawTicker });
+  }
+  return { loading, error, select, selectByTicker, openSuperchart, cancel };
 }

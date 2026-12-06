@@ -12,6 +12,7 @@ import { onMounted, provide } from "vue";
 import EmptySurface from "./empty-surface.vue";
 import HeaderSurface from "./header-surface.vue";
 import HelpSurface from "./help-surface.vue";
+import ProTradingDock from "./pro/pro-trading-dock.vue";
 import { scheduleScreenshotFont } from "./screenshot-font";
 import SourceConnectionsSurface from "./source-connections-surface.vue";
 import { useWorkbench, type WorkbenchProps } from "./use-workbench";
@@ -59,6 +60,7 @@ const {
   signInUrl,
   switchWorkspace,
   signOut,
+  activeController,
   onControllerReady,
   onThemeChange,
 } = useWorkbench(props);
@@ -119,6 +121,13 @@ onMounted(() => scheduleScreenshotFont());
       </WorkspaceContent>
       <AlertNotificationStack v-if="alerts" :alerts="alerts" />
     </main>
+    <ProTradingDock
+      v-if="tabsReady"
+      :controller="activeController"
+      :user-id="context?.user?.id ?? null"
+      :signed-in="Boolean(context)"
+      :on-open-superchart="quickStart.openSuperchart"
+    />
     <HelpSurface :section="help" :return-focus="helpReturnFocus" :signed-in="Boolean(context)" :sign-in-url="signInUrl" :analytics-consent="analyticsConsent" :diagnostics="diagnostics" :on-close="() => (help = null)" :on-consent-change="setAnalyticsConsent" />
   </div>
 </template>

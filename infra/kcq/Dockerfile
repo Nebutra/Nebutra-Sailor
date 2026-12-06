@@ -4,7 +4,7 @@
 # docs/ops/nebutra/2026-10-09-kcq-consolidation.md.
 #
 # Build context (staged by build-kcq-xiaojiyun.yml):
-#   html/ gotdx/ binance/ python/ nginx.conf security-headers.conf kcq-supervisor.py kcq-python-entrypoint.py smoke-kcq-connector.sh
+#   html/ gotdx/ binance/ python/ nginx.conf security-headers.conf kcq-supervisor.py kcq-python-entrypoint.py kcq_hub.py smoke-kcq-connector.sh
 
 FROM golang:1.27-alpine AS gotdx
 WORKDIR /src
@@ -37,7 +37,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends nginx ca-certificates curl jq tzdata \
  && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled/default /etc/nginx/conf.d/default.conf \
  && useradd --create-home connector \
- && mkdir -p /var/lib/kcq/tdx /var/lib/kcq/binance /var/lib/kcq/python \
+ && mkdir -p /var/lib/kcq/tdx /var/lib/kcq/binance /var/lib/kcq/python /var/lib/kcq/hub \
  && chown -R connector:connector /var/lib/kcq \
  && ln -sf /dev/stdout /var/log/nginx/access.log && ln -sf /dev/stderr /var/log/nginx/error.log
 
@@ -48,6 +48,7 @@ COPY nginx.conf /etc/nginx/conf.d/kcq.conf
 COPY security-headers.conf /etc/nginx/snippets/kcq-security-headers.conf
 COPY html/ /usr/share/nginx/html/
 COPY kcq-supervisor.py /usr/local/bin/kcq-supervisor
+COPY kcq_hub.py /usr/local/bin/kcq-hub
 COPY kcq-python-entrypoint.py /opt/kcq-python/nebutra-entrypoint.py
 COPY smoke-kcq-connector.sh /usr/local/bin/nebutra-smoke.sh
 
