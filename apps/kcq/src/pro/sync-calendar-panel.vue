@@ -43,7 +43,9 @@ let unsub: Array<() => void> = [];
 watch(
   () => props.controller,
   (ctrl) => {
-    unsub.forEach((fn) => fn());
+    unsub.forEach((fn) => {
+      fn();
+    });
     unsub = [];
     if (!ctrl) return;
     const sync = () => {
@@ -60,7 +62,9 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
-  unsub.forEach((fn) => fn());
+  unsub.forEach((fn) => {
+    fn();
+  });
 });
 
 const filteredCalendar = computed(() => {

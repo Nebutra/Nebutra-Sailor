@@ -94,9 +94,9 @@ export function drawRiskRewardOverlay(
   if (bars.length < 2) return [];
   const paneId = resolveMainPaneId(controller);
   const startIdx = Math.max(0, bars.length - Math.min(22, bars.length));
-  const tStart = bars[startIdx]!.timestamp;
-  const lastTs = bars[bars.length - 1]!.timestamp;
-  const prevTs = bars[bars.length - 2]!.timestamp;
+  const tStart = bars[startIdx]?.timestamp ?? 0;
+  const lastTs = bars[bars.length - 1]?.timestamp ?? 0;
+  const prevTs = bars[bars.length - 2]?.timestamp ?? 0;
   const step = Math.max(60_000, lastTs - prevTs);
   const tEnd = lastTs + step * 6;
 
@@ -231,10 +231,9 @@ export function plotBacktestTradesOnChart(
 export function focusTradeOnChart(controller: ChartController, trade: BacktestTrade): void {
   const bars = controller.data.peek();
   if (bars.length < 2) return;
-  const step = Math.max(
-    60_000,
-    (bars[bars.length - 1]!.timestamp - bars[0]!.timestamp) / bars.length,
-  );
+  const firstTs = bars[0]?.timestamp ?? 0;
+  const lastTs = bars[bars.length - 1]?.timestamp ?? firstTs;
+  const step = Math.max(60_000, (lastTs - firstTs) / bars.length);
   const pad = step * 14;
   controller.frameTimeRange(trade.entryTime - pad, trade.exitTime + pad);
 }
@@ -268,7 +267,8 @@ export async function jumpChartToDate(
   let bestIdx = 0;
   let bestDist = Infinity;
   for (let i = 0; i < bars.length; i++) {
-    const dist = Math.abs(bars[i]!.timestamp - targetUtc);
+    const barTs = bars[i]?.timestamp ?? 0;
+    const dist = Math.abs(barTs - targetUtc);
     if (dist < bestDist) {
       bestDist = dist;
       bestIdx = i;
@@ -277,14 +277,14 @@ export async function jumpChartToDate(
 
   const fromIdx = Math.max(0, bestIdx - 22);
   const toIdx = Math.min(bars.length - 1, bestIdx + 22);
-  const anchorBar = bars[bestIdx]!;
-  const spanStep =
-    bars.length >= 2
-      ? Math.max(60_000, bars[bars.length - 1]!.timestamp - bars[bars.length - 2]!.timestamp)
-      : 86_400_000;
+  const anchorBar = bars[bestIdx];
+  if (!anchorBar) return { ok: false, message: "未找到对应日期 K 线" };
+  const lastBarTs = bars[bars.length - 1]?.timestamp ?? anchorBar.timestamp;
+  const prevBarTs = bars[bars.length - 2]?.timestamp ?? anchorBar.timestamp;
+  const spanStep = bars.length >= 2 ? Math.max(60_000, lastBarTs - prevBarTs) : 86_400_000;
   controller.frameTimeRange(
-    bars[fromIdx]!.timestamp - spanStep * 2,
-    bars[toIdx]!.timestamp + spanStep * 4,
+    (bars[fromIdx]?.timestamp ?? anchorBar.timestamp) - spanStep * 2,
+    (bars[toIdx]?.timestamp ?? anchorBar.timestamp) + spanStep * 4,
   );
 
   let drawingId: string | undefined;
@@ -342,15 +342,16 @@ export function readBarSnapshotAt(
   const validHover =
     hoverIndex !== null && hoverIndex >= 0 && hoverIndex < bars.length ? hoverIndex : null;
   const idx = validHover ?? bars.length - 1;
-  const bar = bars[idx]!;
-  const prevClose = idx > 0 ? bars[idx - 1]!.close : bar.open;
+  const bar = bars[idx];
+  if (!bar) return null;
+  const prevClose = idx > 0 ? (bars[idx - 1]?.close ?? bar.open) : bar.open;
   const changePct = prevClose > 0 ? ((bar.close - prevClose) / prevClose) * 100 : 0;
   const amplitudePct = prevClose > 0 ? ((bar.high - bar.low) / prevClose) * 100 : 0;
 
   let sum20 = 0;
   const start20 = Math.max(0, idx - 19);
   const count20 = idx - start20 + 1;
-  for (let i = start20; i <= idx; i++) sum20 += bars[i]!.close;
+  for (let i = start20; i <= idx; i++) sum20 += bars[i]?.close ?? 0;
   const ma20 = sum20 / count20;
   const distMa20Pct = ma20 > 0 ? ((bar.close - ma20) / ma20) * 100 : 0;
 

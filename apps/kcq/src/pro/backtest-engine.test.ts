@@ -41,14 +41,13 @@ describe("backtest-engine", () => {
         takeProfitPct: 18,
       });
       expect(report).not.toBeNull();
-      expect(report!.equityCurve).toHaveLength(bars.length);
-      expect(report!.trades.length).toBeGreaterThan(0);
-      expect(Number.isFinite(report!.totalReturnPct)).toBe(true);
-      expect(Number.isFinite(report!.maxDrawdownPct)).toBe(true);
-      expect(report!.monteCarlo.runs).toBe(300);
-      expect(report!.monteCarlo.p95ReturnPct).toBeGreaterThanOrEqual(
-        report!.monteCarlo.p5ReturnPct,
-      );
+      if (!report) throw new Error("expected backtest report");
+      expect(report.equityCurve).toHaveLength(bars.length);
+      expect(report.trades.length).toBeGreaterThan(0);
+      expect(Number.isFinite(report.totalReturnPct)).toBe(true);
+      expect(Number.isFinite(report.maxDrawdownPct)).toBe(true);
+      expect(report.monteCarlo.runs).toBe(300);
+      expect(report.monteCarlo.p95ReturnPct).toBeGreaterThanOrEqual(report.monteCarlo.p5ReturnPct);
     }
   });
 

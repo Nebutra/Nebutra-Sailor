@@ -19,7 +19,9 @@ let unsub: Array<() => void> = [];
 watch(
   () => props.controller,
   (ctrl) => {
-    unsub.forEach((fn) => fn());
+    unsub.forEach((fn) => {
+      fn();
+    });
     unsub = [];
     if (!ctrl) return;
     const sync = () => {
@@ -32,7 +34,9 @@ watch(
 );
 
 onBeforeUnmount(() => {
-  unsub.forEach((fn) => fn());
+  unsub.forEach((fn) => {
+    fn();
+  });
 });
 
 const mcpEndpoint = computed(() => `${window.location.origin}/mcp`);
@@ -131,7 +135,8 @@ async function runLiveMcpProbe() {
       }),
     });
     if (!resp.ok) {
-      mcpResultText.value = "当前处于本地静态构建预览环境；部署上线后将直接返回线上 MCP 实时行情与指标 JSON。";
+      mcpResultText.value =
+        "当前处于本地静态构建预览环境；部署上线后将直接返回线上 MCP 实时行情与指标 JSON。";
       return;
     }
     const json = (await resp.json()) as {
@@ -152,7 +157,8 @@ async function runLiveMcpProbe() {
       mcpResultText.value = json.result?.content?.[0]?.text ?? "MCP 响应成功";
     }
   } catch {
-    mcpResultText.value = "当前处于离线静态环境；线上 https://kcq.nebutra.com/mcp 提供完整实时服务。";
+    mcpResultText.value =
+      "当前处于离线静态环境；线上 https://kcq.nebutra.com/mcp 提供完整实时服务。";
   } finally {
     testingMcp.value = false;
   }

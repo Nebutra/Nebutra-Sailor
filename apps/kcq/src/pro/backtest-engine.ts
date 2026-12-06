@@ -417,7 +417,8 @@ export function runStrategyBacktest(
   };
 
   for (let i = 0; i < bars.length; i++) {
-    const bar = bars[i]!;
+    const bar = bars[i];
+    if (!bar) continue;
     // 1. Check intrabar Stop-Loss / Take-Profit for open position
     if (activeSide === "long") {
       const stopPrice = slRatio > 0 ? entryPrice * (1 - slRatio) : 0;
@@ -478,17 +479,19 @@ export function runStrategyBacktest(
   // Close any open position at final bar close
   if (activeSide) {
     const lastIdx = bars.length - 1;
-    closePosition(lastIdx, bars[lastIdx]!.close, "期末结算");
+    closePosition(lastIdx, bars[lastIdx]?.close ?? entryPrice, "期末结算");
     if (equityCurve.length > 0) {
-      const lastPt = equityCurve[equityCurve.length - 1]!;
-      if (equity > peakEquity) peakEquity = equity;
-      const ddPct = peakEquity > 0 ? ((peakEquity - equity) / peakEquity) * 100 : 0;
-      if (ddPct > maxDrawdownPct) maxDrawdownPct = ddPct;
-      equityCurve[equityCurve.length - 1] = {
-        ...lastPt,
-        equity: Number(equity.toFixed(2)),
-        drawdownPct: Number((-ddPct).toFixed(2)),
-      };
+      const lastPt = equityCurve[equityCurve.length - 1];
+      if (lastPt) {
+        if (equity > peakEquity) peakEquity = equity;
+        const ddPct = peakEquity > 0 ? ((peakEquity - equity) / peakEquity) * 100 : 0;
+        if (ddPct > maxDrawdownPct) maxDrawdownPct = ddPct;
+        equityCurve[equityCurve.length - 1] = {
+          ...lastPt,
+          equity: Number(equity.toFixed(2)),
+          drawdownPct: Number((-ddPct).toFixed(2)),
+        };
+      }
     }
   }
 
@@ -504,8 +507,8 @@ export function runStrategyBacktest(
   if (equityCurve.length > 5) {
     const barReturns: number[] = [];
     for (let i = 1; i < equityCurve.length; i++) {
-      const prev = equityCurve[i - 1]!.equity;
-      const curr = equityCurve[i]!.equity;
+      const prev = equityCurve[i - 1]?.equity ?? 0;
+      const curr = equityCurve[i]?.equity ?? 0;
       if (prev > 0) barReturns.push((curr - prev) / prev);
     }
     const mean = barReturns.reduce((a, b) => a + b, 0) / barReturns.length;
@@ -517,14 +520,14 @@ export function runStrategyBacktest(
     }
   }
 
-  const lastClose = bars[bars.length - 1]!.close;
+  const lastClose = bars[bars.length - 1]?.close ?? firstClose;
   const totalReturnPct = ((equity - initialCapital) / initialCapital) * 100;
   const benchmarkReturnPct = ((lastClose - firstClose) / firstClose) * 100;
 
   return {
     barCount: bars.length,
-    fromTimestamp: bars[0]!.timestamp,
-    toTimestamp: bars[bars.length - 1]!.timestamp,
+    fromTimestamp: bars[0]?.timestamp ?? 0,
+    toTimestamp: bars[bars.length - 1]?.timestamp ?? 0,
     initialCapital,
     finalEquity: Number(equity.toFixed(2)),
     totalReturnPct: Number(totalReturnPct.toFixed(2)),

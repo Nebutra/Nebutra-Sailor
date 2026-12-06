@@ -68,7 +68,9 @@ async function reloadAlerts() {
 watch(
   () => props.controller,
   (ctrl) => {
-    unsub.forEach((fn) => fn());
+    unsub.forEach((fn) => {
+      fn();
+    });
     unsub = [];
     if (!ctrl) return;
     const sync = () => {
@@ -77,7 +79,7 @@ watch(
       drawings.value = ctrl.drawings.peek();
       const bars = ctrl.data.peek();
       if (bars.length > 0) {
-        const c = bars[bars.length - 1]!.close;
+        const c = bars[bars.length - 1]?.close ?? 0;
         latestClose.value = c;
       }
       if (spec?.instrument.symbol) {
@@ -111,7 +113,9 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-  unsub.forEach((fn) => fn());
+  unsub.forEach((fn) => {
+    fn();
+  });
 });
 
 function importChartDrawing(cand: TrendlineCandidate) {

@@ -1,11 +1,7 @@
 <script setup lang="ts">
 import type { ChartController, KLineData } from "@363045841yyt/klinechart-core";
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from "vue";
-import {
-  drawRiskRewardOverlay,
-  jumpChartToDate,
-  readBarSnapshotAt,
-} from "./chart-bridge";
+import { drawRiskRewardOverlay, jumpChartToDate, readBarSnapshotAt } from "./chart-bridge";
 import { formatCompactNumber } from "./orderflow-feed";
 
 const props = defineProps<{
@@ -45,7 +41,9 @@ function fillPricesFromLatest(close: number) {
 watch(
   () => props.controller,
   (ctrl) => {
-    unsub.forEach((fn) => fn());
+    unsub.forEach((fn) => {
+      fn();
+    });
     unsub = [];
     rrDrawingIds.value = [];
     if (!ctrl) {
@@ -58,7 +56,7 @@ watch(
       const wasEmpty = bars.value.length === 0;
       bars.value = next;
       if (wasEmpty && next.length > 0) {
-        fillPricesFromLatest(next[next.length - 1]!.close);
+        fillPricesFromLatest(next[next.length - 1]?.close ?? 0);
       }
     };
     const syncInteract = () => {
@@ -81,7 +79,9 @@ watch(
 );
 
 onBeforeUnmount(() => {
-  unsub.forEach((fn) => fn());
+  unsub.forEach((fn) => {
+    fn();
+  });
 });
 
 const rrMetrics = computed(() => {
@@ -116,7 +116,7 @@ const rrMetrics = computed(() => {
 function switchSide(next: "long" | "short") {
   side.value = next;
   if (bars.value.length > 0) {
-    fillPricesFromLatest(bars.value[bars.value.length - 1]!.close);
+    fillPricesFromLatest(bars.value[bars.value.length - 1]?.close ?? 0);
   }
 }
 
@@ -155,7 +155,9 @@ async function handleJumpDate(presetDaysAgo?: number) {
   if (!props.controller) return;
   if (typeof presetDaysAgo === "number") {
     const base =
-      bars.value.length > 0 ? bars.value[bars.value.length - 1]!.timestamp : Date.now();
+      bars.value.length > 0
+        ? (bars.value[bars.value.length - 1]?.timestamp ?? Date.now())
+        : Date.now();
     const d = new Date(base - presetDaysAgo * 86_400_000);
     gotoDateInput.value = d.toISOString().slice(0, 10);
   }
@@ -254,7 +256,7 @@ const dataWindow = computed(() => readBarSnapshotAt(bars.value, hoverIdx.value))
           v-if="bars.length > 0"
           type="button"
           class="pro-btn"
-          @click="fillPricesFromLatest(bars[bars.length - 1]!.close)"
+          @click="fillPricesFromLatest((bars[bars.length - 1]?.close ?? 0))"
         >
           取最新现价
         </button>

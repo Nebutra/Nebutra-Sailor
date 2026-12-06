@@ -170,7 +170,9 @@ function connectCryptoStreams(symbol: string) {
 watch(
   () => props.controller,
   (ctrl) => {
-    unsubController.forEach((fn) => fn());
+    unsubController.forEach((fn) => {
+      fn();
+    });
     unsubController = [];
     if (!ctrl) {
       bars.value = [];
@@ -202,7 +204,9 @@ watch(
 );
 
 onBeforeUnmount(() => {
-  unsubController.forEach((fn) => fn());
+  unsubController.forEach((fn) => {
+    fn();
+  });
   stopLiveStreams();
 });
 

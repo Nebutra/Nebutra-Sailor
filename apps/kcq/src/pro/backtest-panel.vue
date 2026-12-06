@@ -30,7 +30,7 @@ const selectedTradeId = ref<number | null>(null);
 let unsubController: Array<() => void> = [];
 
 const activeMeta = computed(
-  () => STRATEGY_CATALOG.find((s) => s.id === strategyId.value) ?? STRATEGY_CATALOG[0]!,
+  () => STRATEGY_CATALOG.find((s) => s.id === strategyId.value) ?? STRATEGY_CATALOG[0],
 );
 
 function selectStrategy(id: StrategyId) {
@@ -45,7 +45,9 @@ function selectStrategy(id: StrategyId) {
 watch(
   () => props.controller,
   (ctrl) => {
-    unsubController.forEach((fn) => fn());
+    unsubController.forEach((fn) => {
+      fn();
+    });
     unsubController = [];
     plottedDrawingIds.value = [];
     if (!ctrl) {
@@ -64,7 +66,9 @@ watch(
 );
 
 onBeforeUnmount(() => {
-  unsubController.forEach((fn) => fn());
+  unsubController.forEach((fn) => {
+    fn();
+  });
 });
 
 const report = computed(() => {
@@ -104,14 +108,16 @@ const chartSvg = computed(() => {
   const eqCoords: string[] = [];
   const benchCoords: string[] = [];
   for (let i = 0; i < pts.length; i += step) {
-    const p = pts[i]!;
+    const p = pts[i];
+    if (!p) continue;
     const x = (i / (pts.length - 1)) * w;
     const yEq = h - 6 - ((p.equity - minVal) / span) * (h - 12);
     const yBm = h - 6 - ((p.benchmark - minVal) / span) * (h - 12);
     eqCoords.push(`${x.toFixed(1)},${yEq.toFixed(1)}`);
     benchCoords.push(`${x.toFixed(1)},${yBm.toFixed(1)}`);
   }
-  const last = pts[pts.length - 1]!;
+  const last = pts[pts.length - 1];
+  if (!last) return null;
   const lastYEq = h - 6 - ((last.equity - minVal) / span) * (h - 12);
   const lastYBm = h - 6 - ((last.benchmark - minVal) / span) * (h - 12);
   eqCoords.push(`${w},${lastYEq.toFixed(1)}`);

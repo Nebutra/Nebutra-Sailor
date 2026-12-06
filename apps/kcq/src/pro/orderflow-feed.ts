@@ -75,7 +75,7 @@ export function computeBarOrderflow(bars: ReadonlyArray<KLineData>): BarFlowSumm
   const buyRatioPct = total > 0 ? (buyVol / total) * 100 : 50;
 
   // Build 8-bucket Visible Volume Profile clusters for instant click-to-draw S/R levels
-  const lastClose = windowBars[windowBars.length - 1]!.close;
+  const lastClose = windowBars[windowBars.length - 1]?.close;
   const buckets = 8;
   const span = Math.max(1e-6, maxHigh - minLow);
   const step = span / buckets;

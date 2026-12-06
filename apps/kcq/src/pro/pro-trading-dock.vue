@@ -49,9 +49,7 @@ const DOCK_TABS: ReadonlyArray<{ id: ProTabId; label: string }> = [
   { id: "mcp", label: "接入外部 AI" },
 ];
 
-const activeTabTitle = computed(
-  () => DOCK_TABS.find((t) => t.id === activeTab.value)?.label ?? "",
-);
+const activeTabTitle = computed(() => DOCK_TABS.find((t) => t.id === activeTab.value)?.label ?? "");
 
 function toggleTab(id: ProTabId) {
   activeTab.value = activeTab.value === id ? null : id;
@@ -206,7 +204,9 @@ watch(
 watch(
   () => props.controller,
   (ctrl) => {
-    unsubController.forEach((fn) => fn());
+    unsubController.forEach((fn) => {
+      fn();
+    });
     unsubController = [];
     if (!ctrl) {
       activeSymbolLabel.value = "";
@@ -242,7 +242,9 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", onWindowKeydown);
-  unsubController.forEach((fn) => fn());
+  unsubController.forEach((fn) => {
+    fn();
+  });
   if (autoPushTimer) clearTimeout(autoPushTimer);
 });
 </script>

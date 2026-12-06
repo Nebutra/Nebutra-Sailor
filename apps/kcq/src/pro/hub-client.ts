@@ -210,7 +210,7 @@ function randomHex(bytes = 5): string {
 }
 
 export function resolveOrCreateSyncKey(userId?: string | null): string {
-  if (userId && userId.trim()) {
+  if (userId?.trim()) {
     const clean = userId
       .trim()
       .replace(/[^A-Za-z0-9_-]/g, "_")
