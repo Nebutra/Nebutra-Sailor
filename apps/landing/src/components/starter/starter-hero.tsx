@@ -4,17 +4,14 @@ import { Button } from "@nebutra/ui/primitives";
 import { getTranslations } from "next-intl/server";
 import { SITE } from "@/content/site";
 import { MaskedHeadline } from "@/shared/animation/masked-headline";
+import { StarterAppWorkspace } from "./starter-app-workspace";
 import { StarterLink } from "./starter-link";
 
 /**
- * The first screen: your brand's name, the one-line pitch from
- * messages/en.json → site.hero, and two calls to action.
- * Nothing sits above the name, and no fabricated preview frame sits below it.
- *
- * Motion (Landing Motion System): the name rises out of its mask on first
- * paint — CSS only, so the pitch and buttons are readable and clickable from
- * the first frame and the page is complete with JavaScript off. Reduced
- * motion: all at rest.
+ * First screen for the starter template: left-aligned `max-w-wide` editorial
+ * headline + actions paired with the real, zero-mock application shell frame
+ * directly below so visitors see the exact multi-tenant SaaS workbench they
+ * get out of the box across every Sailor Studio design language.
  */
 export async function StarterHero({ locale }: { locale: string }) {
   const { hero } = SITE;
@@ -22,31 +19,34 @@ export async function StarterHero({ locale }: { locale: string }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden border-b border-border px-4 pt-32 pb-20 md:px-6 md:pt-40 md:pb-28"
+      className="relative isolate overflow-hidden px-4 pt-14 pb-12 md:px-6 md:pt-20 md:pb-16"
     >
-      <div className="mx-auto flex max-w-text flex-col items-center text-center">
-        <h1
-          id="hero-title"
-          className="font-heading text-balance text-4xl tracking-tight text-foreground [font-weight:var(--font-weight-heading,500)] sm:text-5xl md:text-6xl"
-        >
-          <MaskedHeadline locale={locale}>{brand.name}</MaskedHeadline>
-        </h1>
-        <p className="mt-5 max-w-2xl text-balance text-lg text-foreground/85 md:text-xl">
-          {t("pitch")}
-        </p>
-        <p className="mx-auto mt-3 max-w-xl text-pretty text-sm text-muted-foreground md:text-base">
-          {t("body")}
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Button asChild size="lg" variant="ink">
-            <StarterLink href={hero.primary.href}>
-              {t("primaryLabel")}
-              <ArrowRight aria-hidden="true" />
-            </StarterLink>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <StarterLink href={hero.secondary.href}>{t("secondaryLabel")}</StarterLink>
-          </Button>
+      <div className="mx-auto max-w-wide">
+        <div className="max-w-6xl text-start">
+          <h1
+            id="hero-title"
+            className="font-heading text-balance text-4xl leading-tight tracking-tight text-foreground [font-weight:var(--font-weight-heading,500)] sm:text-5xl"
+          >
+            <MaskedHeadline locale={locale}>{t("pitch")}</MaskedHeadline>
+          </h1>
+          <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {t("body")}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg" variant="ink">
+              <StarterLink href={hero.primary.href}>
+                {t("primaryLabel")}
+                <ArrowRight aria-hidden="true" />
+              </StarterLink>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <StarterLink href={hero.secondary.href}>{t("secondaryLabel")}</StarterLink>
+            </Button>
+          </div>
+        </div>
+
+        <div className="mt-10 md:mt-12">
+          <StarterAppWorkspace brandName={brand.name} embedded />
         </div>
       </div>
     </section>

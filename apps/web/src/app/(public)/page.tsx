@@ -66,18 +66,13 @@ export default async function PublicConsoleEntryPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="w-full">
-        <div className="mx-auto flex h-16 w-full max-w-4xl items-center justify-between gap-4 px-6">
+      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-6 py-12 md:py-16">
+        <header className="mb-10 flex items-center">
           <Link href="/" aria-label={webBrandLabels.homeLink} className="inline-flex items-center">
             <BrandLogo />
           </Link>
-          <Button asChild size="sm" variant="ghost">
-            <Link href="/sign-in">{t("signIn")}</Link>
-          </Button>
-        </div>
-      </header>
+        </header>
 
-      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-6 pt-10 pb-14 md:pt-14 md:pb-16">
         <main id="main-content">
           <div className="max-w-2xl">
             <h1 className="font-heading text-balance text-3xl tracking-tight text-foreground sm:text-4xl">
