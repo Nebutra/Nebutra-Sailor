@@ -3,13 +3,14 @@
 import {
   AlertNotificationStack,
   createSymbolLogoDirectory,
+  IconCalendar,
   provideBrowserAppRuntime,
   type SidePanelDefinition,
   SYMBOL_LOGO_DIRECTORY_KEY,
   WorkspaceContent,
   WorkspaceTabBar,
 } from "@363045841yyt/klinechart";
-import { h, markRaw, onMounted, provide } from "vue";
+import { markRaw, onMounted, provide } from "vue";
 import EmptySurface from "./empty-surface.vue";
 import HeaderSurface from "./header-surface.vue";
 import HelpSurface from "./help-surface.vue";
@@ -21,26 +22,7 @@ import SourceConnectionsSurface from "./source-connections-surface.vue";
 import { useWorkbench, type WorkbenchProps } from "./use-workbench";
 import { resolveHostedSymbolLogoBase, wrapHostedMarketFetch } from "./v1-wire-bridge";
 
-const CalendarRailIcon = markRaw((() =>
-  h(
-    "svg",
-    {
-      viewBox: "0 0 24 24",
-      fill: "none",
-      stroke: "currentColor",
-      "stroke-width": "2",
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round",
-      "aria-hidden": "true",
-    },
-    [
-      h("rect", { x: "4", y: "5", width: "16", height: "16", rx: "2" }),
-      h("line", { x1: "16", y1: "3", x2: "16", y2: "7" }),
-      h("line", { x1: "8", y1: "3", x2: "8", y2: "7" }),
-      h("line", { x1: "4", y1: "11", x2: "20", y2: "11" }),
-      h("rect", { x: "8", y: "15", width: "2", height: "2" }),
-    ],
-  )) as unknown as SidePanelDefinition["icon"]);
+const CalendarRailIcon = markRaw(IconCalendar as SidePanelDefinition["icon"]);
 
 const EXTRA_SIDE_PANELS: ReadonlyArray<SidePanelDefinition> = [
   { id: "calendar", label: "财经日历", icon: CalendarRailIcon },
