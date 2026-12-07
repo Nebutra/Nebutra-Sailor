@@ -36,6 +36,13 @@ const nextConfig: NextConfig = {
     serverSourceMaps: false,
     optimizePackageImports: ["@nebutra/ui", "@nebutra/ui/primitives", "@nebutra/icons"],
   },
+  async redirects() {
+    return [
+      { source: "/t/2fa", destination: "/t/totp", permanent: true },
+      { source: "/t/2fa-totp", destination: "/t/totp", permanent: true },
+      { source: "/t/authenticator", destination: "/t/totp", permanent: true },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);

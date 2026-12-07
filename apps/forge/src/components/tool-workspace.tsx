@@ -116,6 +116,7 @@ import { TextDiffRunner } from "@/components/text-diff-runner";
 import { pickResult, TextTransformRunner } from "@/components/text-transform-runner";
 import { TimestampRunner } from "@/components/timestamp-runner";
 import { TokenCountRunner } from "@/components/token-count-runner";
+import { TotpRunner } from "@/components/totp-runner";
 import { UuidRunner } from "@/components/uuid-runner";
 import { W3BusinessDayShiftRunner } from "@/components/w3-business-day-shift-runner";
 import { W3CsvColumnsRunner } from "@/components/w3-csv-columns-runner";
@@ -249,6 +250,8 @@ export function ToolWorkspace({
       return <HashRunner toolId={toolId} algorithm="sha256" />;
     case "password-generate":
       return <PasswordRunner toolId={toolId} />;
+    case "totp":
+      return <TotpRunner toolId={toolId} />;
     case "number-base":
       return <NumberBaseRunner toolId={toolId} />;
     case "jwt-decode":

@@ -26,6 +26,7 @@ import { textCnTools } from "./text-cn";
 import { textDiffTool } from "./text-diff";
 import { timeExtraTools } from "./time-extra";
 import { tokenCountTool } from "./token-count";
+import { totpTool } from "./totp";
 import { unitConvertTools } from "./unit-convert";
 import { unixTimestampTool } from "./unix-timestamp";
 import { urlCodecTool } from "./url-codec";
@@ -90,6 +91,7 @@ export const F0_BATCH1_TOOLS: readonly AnyForgeToolDefinition[] = [
   md5Tool,
   sha256Tool,
   passwordGenerateTool,
+  totpTool,
   ...securityExtraTools,
   // dev / time / llm
   uuidTool,
@@ -183,6 +185,7 @@ export {
   textDiffTool,
   timeExtraTools,
   tokenCountTool,
+  totpTool,
   unitConvertTools,
   unixTimestampTool,
   urlCodecTool,

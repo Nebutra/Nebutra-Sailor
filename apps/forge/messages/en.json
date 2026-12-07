@@ -78,7 +78,7 @@
     },
     "hash": {
       "label": "Hash & security",
-      "hint": "MD5 · SHA · HMAC · password"
+      "hint": "MD5 · SHA · HMAC · 2FA / TOTP · password"
     },
     "image": {
       "label": "Images",
@@ -2207,6 +2207,49 @@
       "statusLocal": "Local",
       "statusServer": "Server · same path as API",
       "noteDefault": "Same path as API"
+    },
+    "totp": {
+      "secretLabel": "Base32 secret or otpauth:// URI",
+      "secretPlaceholder": "Paste Base32 secret (e.g. JBSW Y3DP...) or otpauth://totp/...",
+      "localBadge": "100% local Web Crypto · secret never uploaded",
+      "showSecret": "Show secret",
+      "hideSecret": "Hide secret",
+      "generateSecret": "Generate new secret",
+      "loadSample": "RFC 6238 test vector",
+      "uriParsed": "otpauth:// URI parsed",
+      "algorithm": "Algorithm",
+      "digits": "Digits",
+      "period": "Period",
+      "currentCode": "Live 2FA code",
+      "nextCode": "Next",
+      "copyCode": "Copy code",
+      "copyNext": "Copy next",
+      "remainingAria": "{seconds} seconds remaining",
+      "remainingLabel": "Refreshes in {seconds}s / {period}s",
+      "privacyFooter": "Computed locally in browser",
+      "emptyTitle": "Enter a 2FA secret to compute live TOTP codes",
+      "emptyDescription": "Paste any Base32 key or otpauth://totp/ link from Google Authenticator, 1Password, or GitHub — or generate a fresh 160-bit secret.",
+      "toolsTablistAria": "TOTP utilities",
+      "tabVerify": "Verify code",
+      "tabQr": "Setup QR & URI",
+      "verifyTitle": "Verify a 2FA code",
+      "verifyCodeLabel": "Code to check",
+      "verifyWindow": "Clock skew",
+      "verifyValidCurrent": "Valid · matches current time step",
+      "verifyValidSkew": "Valid · matches with {delta} step clock skew",
+      "verifyInvalid": "Invalid · does not match within the selected window",
+      "verifyHint": "Enter a code from an authenticator app to verify it against this secret.",
+      "qrTitle": "Authenticator setup QR & otpauth:// URI",
+      "issuerLabel": "Issuer (optional)",
+      "issuerPlaceholder": "e.g. Nebutra",
+      "accountLabel": "Account (optional)",
+      "accountPlaceholder": "e.g. alice@example.com",
+      "qrAlt": "TOTP setup QR code",
+      "secretGrouped": "Manual setup key (Base32)",
+      "otpauthLabel": "Provisioning URI",
+      "copyUri": "Copy otpauth:// URI",
+      "copySecret": "Copy secret",
+      "note": "RFC 6238 / RFC 4226 · Browser Web Crypto (zero-upload) + Node crypto API / MCP"
     }
   },
   "roots": {

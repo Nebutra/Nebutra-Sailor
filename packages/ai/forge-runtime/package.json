@@ -56,6 +56,11 @@
       "types": "./dist/tools/w3-list-set-compare.d.ts",
       "import": "./dist/tools/w3-list-set-compare.js",
       "default": "./dist/tools/w3-list-set-compare.js"
+    },
+    "./totp-core": {
+      "types": "./dist/tools/totp-core.d.ts",
+      "import": "./dist/tools/totp-core.js",
+      "default": "./dist/tools/totp-core.js"
     }
   },
   "scripts": {

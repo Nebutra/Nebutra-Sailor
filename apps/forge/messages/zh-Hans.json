@@ -78,7 +78,7 @@
     },
     "hash": {
       "label": "哈希与安全",
-      "hint": "MD5 · SHA · HMAC · 密码"
+      "hint": "MD5 · SHA · HMAC · 2FA / TOTP · 密码"
     },
     "image": {
       "label": "图像",
@@ -2200,6 +2200,49 @@
       "statusLocal": "本地",
       "statusServer": "服务端 · 与 API 同一路径",
       "noteDefault": "与 API 同一路径"
+    },
+    "totp": {
+      "secretLabel": "Base32 密钥或 otpauth:// 链接",
+      "secretPlaceholder": "粘贴 Base32 密钥（如 JBSW Y3DP...）或完整 otpauth://totp/...",
+      "localBadge": "全程浏览器 Web Crypto 本地计算 · 密钥不上传",
+      "showSecret": "显示密钥",
+      "hideSecret": "隐藏密钥",
+      "generateSecret": "生成新密钥",
+      "loadSample": "RFC 6238 测试向量",
+      "uriParsed": "已解析 otpauth:// 链接",
+      "algorithm": "哈希算法",
+      "digits": "位数",
+      "period": "刷新周期",
+      "currentCode": "当前 2FA 动态口令",
+      "nextCode": "下一组",
+      "copyCode": "复制验证码",
+      "copyNext": "复制下一组",
+      "remainingAria": "剩余 {seconds} 秒",
+      "remainingLabel": "{seconds}s / {period}s 后刷新",
+      "privacyFooter": "浏览器本地实时算码",
+      "emptyTitle": "输入 2FA 密钥即可实时生成 TOTP 动态验证码",
+      "emptyDescription": "支持粘贴任意 Base32 密钥或 Google Authenticator / 1Password / GitHub 的 otpauth://totp/ 链接，也可一键生成 160 位随机密钥。",
+      "toolsTablistAria": "TOTP 辅助工具",
+      "tabVerify": "校验验证码",
+      "tabQr": "绑定二维码与 URI",
+      "verifyTitle": "校验 2FA 验证码",
+      "verifyCodeLabel": "待校验口令",
+      "verifyWindow": "时间偏移容差",
+      "verifyValidCurrent": "有效 · 命中当前时间窗口",
+      "verifyValidSkew": "有效 · 允许偏移内命中（偏移 {delta} 个周期）",
+      "verifyInvalid": "无效 · 当前容差窗口内未匹配",
+      "verifyHint": "输入验证器 App 中显示的 6 或 8 位口令，本地校验是否与当前密钥匹配。",
+      "qrTitle": "验证器扫码绑定与 otpauth:// 链接",
+      "issuerLabel": "发行方（可选）",
+      "issuerPlaceholder": "例如 Nebutra",
+      "accountLabel": "账号标识（可选）",
+      "accountPlaceholder": "例如 alice@example.com",
+      "qrAlt": "TOTP 绑定二维码",
+      "secretGrouped": "手动输入密钥（Base32）",
+      "otpauthLabel": "标准绑定链接",
+      "copyUri": "复制 otpauth:// 链接",
+      "copySecret": "复制密钥",
+      "note": "RFC 6238 / RFC 4226 · 浏览器 Web Crypto 本地零上传计算 · 同契约 API / MCP"
     }
   },
   "roots": {

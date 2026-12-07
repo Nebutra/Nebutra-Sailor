@@ -9,6 +9,7 @@ export default defineConfig({
     "tools/w3-yaml-diff": "src/tools/w3-yaml-diff.ts",
     "tools/w3-env-diff": "src/tools/w3-env-diff.ts",
     "tools/w3-list-set-compare": "src/tools/w3-list-set-compare.ts",
+    "tools/totp-core": "src/tools/totp-core.ts",
   },
   format: ["esm"],
   dts: true,

@@ -29,6 +29,7 @@ export const COMPOSE_EDGES: Readonly<Record<string, ComposeEdge>> = {
   "doc/pdf-text": { next: ["llm/token-count"] },
   "hash/md5": { next: ["hash/sha256"] },
   "hash/sha256": { next: ["hash/hash-compare", "hash/hmac"] },
+  "hash/totp": { next: ["image/qr-generate", "codec/base32", "security/secret-generate"] },
   "image/exif-viewer": { next: ["image/exif-strip"] },
   "image/qr-generate": { next: ["image/qr-decode"] },
   "llm/token-count": { next: ["llm/cost-estimate"] },

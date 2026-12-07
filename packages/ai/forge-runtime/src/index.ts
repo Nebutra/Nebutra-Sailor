@@ -95,6 +95,7 @@ export {
   textDiffTool,
   timeExtraTools,
   tokenCountTool,
+  totpTool,
   unitConvertTools,
   unixTimestampTool,
   urlCodecTool,
