@@ -22,7 +22,7 @@ export async function StarterHero({ locale }: { locale: string }) {
       className="relative isolate overflow-hidden px-4 pt-14 pb-12 md:px-6 md:pt-20 md:pb-16"
     >
       <div className="mx-auto max-w-wide">
-        <div className="max-w-5xl text-start">
+        <div className="max-w-6xl text-start">
           <h1
             id="hero-title"
             className="font-heading text-balance text-4xl leading-tight tracking-tight text-foreground [font-weight:var(--font-weight-heading,500)] sm:text-5xl"
