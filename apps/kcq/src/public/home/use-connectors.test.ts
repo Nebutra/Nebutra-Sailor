@@ -15,6 +15,7 @@ describe("hosted connector examples", () => {
         symbol: market.instrument.symbol,
         exchange: market.instrument.exchange,
         period: "D",
+        tab: "new",
       });
       expect(market.instrument.id.split(":")[0]).toBe(source);
       expect(market.cachedBars.length).toBeGreaterThanOrEqual(24);

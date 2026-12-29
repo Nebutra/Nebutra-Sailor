@@ -7,6 +7,7 @@ import { useWorkbench, type WorkbenchProps } from "./use-workbench";
 const mocks = vi.hoisted(() => ({
   track: vi.fn(),
   restoreTabs: vi.fn(async () => undefined),
+  createTab: vi.fn(async () => undefined),
   disposeTabs: vi.fn(async () => undefined),
 }));
 vi.mock("@363045841yyt/klinechart", async () => {
@@ -17,7 +18,7 @@ vi.mock("@363045841yyt/klinechart", async () => {
       activeTabId: computed(() => "default"),
       ready: ref(true),
       restore: mocks.restoreTabs,
-      createTab: vi.fn(async () => undefined),
+      createTab: mocks.createTab,
       activate: vi.fn(async () => undefined),
       removeTab: vi.fn(async () => undefined),
       moveTab: vi.fn(async () => undefined),
@@ -53,11 +54,54 @@ function signal<T>(initial: T) {
     listeners,
   };
 }
+/** 沿用工作台生命周期测试的挂载环境。 */
+function mountWorkbench() {
+  let workbench!: ReturnType<typeof useWorkbench>;
+  const app = createApp({
+    setup: function WorkbenchHarness() {
+      workbench = useWorkbench({ context: null } as WorkbenchProps);
+      return () => h("div");
+    },
+  });
+  const host = document.createElement("div");
+  app.mount(host);
+  return { app, workbench };
+}
+
 afterEach(() => {
+  window.history.replaceState(null, "", "/");
   vi.clearAllMocks();
   vi.unstubAllGlobals();
 });
 describe("workbench activation lifecycle", () => {
+  it.each([
+    ["?symbol=NVDA&source=tradingview&tab=new", 1],
+    ["?symbol=NVDA", 0],
+    ["?section=guide", 0],
+  ])("isolates only explicit chart launches from saved tabs (%s)", async (query, count) => {
+    window.history.replaceState(null, "", `/app${query}`);
+    const { app, workbench } = mountWorkbench();
+    try {
+      await vi.waitFor(() => expect(workbench.tabsReady.value).toBe(true));
+      expect(mocks.createTab).toHaveBeenCalledTimes(count);
+      expect(window.location.search).toBe("");
+    } finally {
+      app.unmount();
+    }
+  });
+
+  it("keeps a failed tab creation from opening the example on a saved chart", async () => {
+    window.history.replaceState(null, "", "/app?symbol=600519&tab=new");
+    mocks.createTab.mockRejectedValueOnce(new Error("Tab creation failed"));
+    const { app, workbench } = mountWorkbench();
+    try {
+      await vi.waitFor(() => expect(workbench.error.value).toBe("Tab creation failed"));
+      expect(workbench.tabsReady.value).toBe(true);
+    } finally {
+      app.unmount();
+    }
+  });
+
   it("tracks loaded charts once, retries through the public API and releases subscriptions", () => {
     vi.stubGlobal("__KCQ_CHART_REVISION__", "source-revision");
     const data = signal<unknown[]>([]);
@@ -65,15 +109,7 @@ describe("workbench activation lifecycle", () => {
     const dataLoading = signal(false);
     const dataError = signal<string | null>(null);
     const setPrimaryMarket = vi.fn().mockResolvedValue(undefined);
-    let workbench!: ReturnType<typeof useWorkbench>;
-    const app = createApp({
-      setup: function WorkbenchHarness() {
-        workbench = useWorkbench({ context: null } as WorkbenchProps);
-        return () => h("div");
-      },
-    });
-    const host = document.createElement("div");
-    app.mount(host);
+    const { app, workbench } = mountWorkbench();
     workbench.onControllerReady({
       data,
       symbols,

@@ -2,7 +2,7 @@ import { brand } from "@nebutra/brand/metadata";
 /** Account/workspace actions are separate from chart presentation. */
 
 import { type PersistedMarketDataHost, useWorkspaceTabs } from "@363045841yyt/klinechart";
-import type { ChartController } from "@363045841yyt/klinechart-core";
+import { type ChartController, generateUUID } from "@363045841yyt/klinechart-core";
 import {
   type BrowserAuthContext,
   buildAuthCenterSignInUrl,
@@ -68,11 +68,13 @@ export function useWorkbench(props: WorkbenchProps) {
     track: analytics.track,
   });
   let chartLoaded = false;
+  const preparingTab = shallowRef(false);
   let initialDeepLink: SuperchartOpenOptions | null = null;
   try {
     const params = new URLSearchParams(window.location.search);
     const symbolParam = params.get("symbol");
     if (symbolParam) {
+      preparingTab.value = params.get("tab") === "new";
       const indRaw = params.get("indicators");
       const hlineRaw = params.get("hline");
       initialDeepLink = {
@@ -113,6 +115,7 @@ export function useWorkbench(props: WorkbenchProps) {
       ]) {
         params.delete(key);
       }
+      if (preparingTab.value) params.delete("tab");
       const query = params.toString();
       window.history.replaceState(
         null,
@@ -121,6 +124,7 @@ export function useWorkbench(props: WorkbenchProps) {
       );
     }
   } catch {
+    preparingTab.value = false;
     initialDeepLink = null;
   }
   const diagnostics = computed(() => ({
@@ -232,9 +236,26 @@ export function useWorkbench(props: WorkbenchProps) {
     document.documentElement.style.colorScheme = theme;
     document.documentElement.classList.toggle("dark", theme === "dark");
   }
+  /** 在挂载图表之前隔离示例。首次访问直接使用初始标签，已有工作区则保留原布局。 */
+  async function restoreWorkspace() {
+    const initialId = preparingTab.value ? generateUUID() : "default";
+    try {
+      await workspaceTabs.restore([{ id: initialId, spec: null }]);
+      if (preparingTab.value && workspaceTabs.activeTabId.value !== initialId) {
+        await workspaceTabs.createTab();
+      }
+    } catch (cause) {
+      // 建标签失败时仍可使用已有工作区，但不能把链接应用到原图。
+      initialDeepLink = null;
+      onWorkbenchError(cause);
+    } finally {
+      preparingTab.value = false;
+    }
+  }
+
   onMounted(() => {
     void analytics.track({ action: "workbench_opened" });
-    void workspaceTabs.restore([{ id: "default", spec: null }]).catch(onWorkbenchError);
+    void restoreWorkspace();
   });
   onBeforeUnmount(() => {
     quickStart.cancel();
@@ -248,7 +269,7 @@ export function useWorkbench(props: WorkbenchProps) {
     busy,
     tabs: computed(() => workspaceTabs.tabs.value),
     activeTabId: computed(() => workspaceTabs.activeTabId.value),
-    tabsReady: computed(() => workspaceTabs.ready.value),
+    tabsReady: computed(() => workspaceTabs.ready.value && !preparingTab.value),
     createTab: workspaceTabs.createTab,
     activateTab: workspaceTabs.activate,
     closeTab: workspaceTabs.removeTab,

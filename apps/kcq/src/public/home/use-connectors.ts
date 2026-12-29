@@ -10,7 +10,7 @@ function example(source: "gotdx" | "tradingview" | "binance", id: HeroMarketId) 
   const market = HERO_MARKETS.find((item) => item.id === id && item.sourceId === source);
   if (!market) throw new Error(`Missing connector example: ${source}/${id}`);
   const { symbol, exchange } = market.instrument;
-  const params = new URLSearchParams({ symbol, source, exchange, period: HERO_QUERY.period });
+  const params = new URLSearchParams({ symbol, source, exchange, period: HERO_QUERY.period, tab: "new" });
   return { source, market, href: `${APP_PATH}?${params}` };
 }
 
