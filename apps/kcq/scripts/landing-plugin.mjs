@@ -12,7 +12,11 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import SiTypescript from "@icons-pack/react-simple-icons/icons/SiTypescript.mjs";
+import SiVuedotjs from "@icons-pack/react-simple-icons/icons/SiVuedotjs.mjs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import {
   buildBootStyleCss,
   buildTokensCss,
@@ -28,7 +32,8 @@ const MODULES = {
 };
 
 /** Shiki language per snippet file extension. */
-const LANGS = { vue: "vue", tsx: "tsx", html: "html", ts: "ts" };
+// 与 Nebutra CodeBlockLanguageIcon 共用品牌图标，构建时转为本地 SVG，公开页不加载 React。
+const ICONS = { vue: SiVuedotjs, ts: SiTypescript };
 
 /**
  * Highlight each snippet once at build time. The CSS-variables theme emits colours as
@@ -42,15 +47,18 @@ export async function highlightSnippets(snippets) {
     variablePrefix: "--shiki-",
     fontStyle: true,
   });
-  const highlighter = await createHighlighter({ themes: [theme], langs: Object.values(LANGS) });
+  const highlighter = await createHighlighter({ themes: [theme], langs: Object.keys(ICONS) });
   try {
     return snippets.map((snippet) => {
-      const lang = LANGS[snippet.file.split(".").pop()];
-      if (!lang) throw new Error(`No highlighter language for ${snippet.file}`);
+      const lang = snippet.file.split(".").pop();
+      if (!ICONS[lang]) throw new Error(`No highlighter language for ${snippet.file}`);
       const html = highlighter.codeToHtml(snippet.code, { lang, theme: "kcq" });
       const inner = /<code>([\s\S]*)<\/code>/.exec(html)?.[1];
       if (!inner) throw new Error(`Shiki output for ${snippet.file} has no <code>`);
-      return { id: snippet.id, html: inner, lines: snippet.code.split("\n").length };
+      const svg = renderToStaticMarkup(createElement(ICONS[lang], { color: "default" }));
+      const icon = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+      const { id, code, file, docs } = snippet;
+      return { id, code, file, docs, icon, html: inner };
     });
   } finally {
     highlighter.dispose();
@@ -87,6 +95,7 @@ export function kcqLandingPlugin({ root, source }) {
         this.addWatchFile(file);
         // Node strips the file's TypeScript annotations natively (Node >= 22.18).
         const { SNIPPETS } = await import(`${pathToFileURL(file).href}?t=${Date.now()}`);
+        for (const snippet of SNIPPETS) this.addWatchFile(fileURLToPath(snippet.path));
         return `export default ${JSON.stringify(await highlightSnippets(SNIPPETS))};`;
       }
       if (id === MODULES["virtual:kcq-facts"]) {

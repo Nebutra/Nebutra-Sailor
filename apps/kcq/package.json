@@ -38,6 +38,7 @@
     "vue-router": "4.6.4"
   },
   "devDependencies": {
+    "@icons-pack/react-simple-icons": "^13.13.0",
     "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

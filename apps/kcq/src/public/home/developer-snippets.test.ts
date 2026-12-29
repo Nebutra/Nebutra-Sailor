@@ -14,7 +14,8 @@ const read = (path: string) => readFileSync(resolve(source, path), "utf8");
 
 describe("developer snippets", () => {
   it("import only what the packages export", () => {
-    const code = SNIPPETS.map((snippet) => snippet.code).join("\n");
+    const agent = readFileSync(new URL("./examples/agent.ts", import.meta.url), "utf8");
+    const code = [...SNIPPETS.map((snippet) => snippet.code), agent].join("\n");
     const manifest = JSON.parse(read("packages/vue/package.json"));
     const entry = read("packages/vue/src/index.ts");
     expect(entry).toMatch(/export \{ KlineWorkbench \}/);

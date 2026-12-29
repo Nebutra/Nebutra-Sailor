@@ -1,5 +1,9 @@
 /** Vite handles CSS imports as assets rather than TypeScript modules. */
 declare module "*.css";
+declare module "*.ts?raw" {
+  const source: string;
+  export default source;
+}
 
 /** Public-page build inputs from the pinned chart source (scripts/landing-plugin.mjs). */
 declare module "virtual:kcq-tokens.css";
@@ -33,6 +37,7 @@ declare module "virtual:kcq-facts" {
     version: string;
     license: string;
     license_href: string;
+    workbench: Fact & { name: string; license: string; vue: string; node: string };
     tools: Fact & {
       count: number;
       names: string[];
@@ -47,7 +52,14 @@ declare module "virtual:kcq-facts" {
 }
 declare module "virtual:kcq-code" {
   /** Build-time Shiki output per developer snippet: the lines inside `<code>`. */
-  const code: { id: string; html: string; lines: number }[];
+  const code: {
+    id: string;
+    file: string;
+    docs: string;
+    code: string;
+    icon: string;
+    html: string;
+  }[];
   export default code;
 }
 declare module "*.webp" {

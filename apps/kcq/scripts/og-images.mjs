@@ -220,7 +220,7 @@ function headingCard(html, page) {
     background: poster,
     svg: frame(
       `<path d="${headingPaths}" fill="${color.ink}"/>`,
-      "KCQ.NEBUTRA.COM  ·  APACHE-2.0  ·  POWERED BY NEBUTRA",
+      "KCQ.NEBUTRA.COM  ·  POWERED BY NEBUTRA",
     ),
     note: `${lines.length} lines`,
   };

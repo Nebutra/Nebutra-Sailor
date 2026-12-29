@@ -5,7 +5,7 @@
   3. HomeIdeas: Multi-market quote strip + Editorial Chart Ideas & Pine Indicator Script cards
   4. HomeAgent: 真实行情与 AI 工具分步回放
   5. HomePerformance: 按场景切换的渲染性能实测
-  6. HomeDevelopers: Twin GitHub/Docs portal cards, Shiki SDK tabs, BYOK trust & market-data connectors
+  6. HomeDevelopers: Vue 工作台接入示例、许可和行情连接器
   7. HomeCta: Cosmic horizon closing manifesto + 3-column vertical-accent portal links
 -->
 <script setup lang="ts">

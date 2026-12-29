@@ -1,6 +1,7 @@
 <!--
-  Copy, two shapes (landing-benchmark §6.1 secondary CTA; research G2/G3):
+  Copy, three shapes (landing-benchmark §6.1 secondary CTA; research G2/G3):
   - `command`: the install line you can read, select and copy in one press;
+  - `icon`：在代码文件栏中只显示复制图标；
   - `prompt`: a labelled button that copies a prompt for your coding agent (KCQ's own CTA form).
   Confirmation morphs in place (copy → check, 2px blur bridge, 130ms) instead of a toast, and is
   announced politely. Reduced motion keeps the swap and drops the blur and scale.
@@ -13,7 +14,7 @@ const props = defineProps<{
   text: string;
   label: string;
   done: string;
-  variant?: "command" | "prompt";
+  variant?: "command" | "prompt" | "icon";
 }>();
 const { copy, copied, isSupported } = useClipboard({ copiedDuring: 1500, legacy: true });
 </script>
@@ -24,6 +25,7 @@ const { copy, copied, isSupported } = useClipboard({ copiedDuring: 1500, legacy:
       type="button"
       class="copy-button"
       :aria-label="props.variant === 'prompt' ? undefined : copied ? props.done : props.label"
+      :title="copied ? props.done : props.label"
       :disabled="!isSupported"
       @click="copy(props.text)"
     >
@@ -56,9 +58,8 @@ const { copy, copied, isSupported } = useClipboard({ copiedDuring: 1500, legacy:
   background: var(--kcq-surface);
 }
 .copy-command code {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  padding-block: 6px;
   font-size: var(--klc-text-13-font-size);
   line-height: var(--klc-text-13-line-height);
   color: var(--kcq-ink);
@@ -83,6 +84,7 @@ const { copy, copied, isSupported } = useClipboard({ copiedDuring: 1500, legacy:
 .copy-button:active {
   transform: scale(var(--kcq-press));
 }
+.copy-icon .copy-button,
 .copy-command .copy-button {
   flex-shrink: 0;
   justify-content: center;
@@ -111,6 +113,7 @@ const { copy, copied, isSupported } = useClipboard({ copiedDuring: 1500, legacy:
   .copy-command {
     min-height: var(--klc-density-hit-target-touch);
   }
+  .copy-icon .copy-button,
   .copy-command .copy-button {
     width: var(--klc-density-touch);
     height: var(--klc-density-touch);

@@ -5,7 +5,7 @@
  * a verb or concrete noun in every H2, no eyebrow numerals, no invented numbers or speed claims.
  * Founder copy sweep (2026-10-10): lines with AI tells (staged journeys, "not X but Y", couplets,
  * subheads that echo the heading, the product personified) were replaced by plain statements.
- * Trust lines state only what the code does (see home.trust.detail and the PR's BYOK notes).
+ * Trust lines state only what the code does (see home.trust and the PR's BYOK notes).
  * vue-i18n treats `@` and `|` as syntax, so a literal `@` is written `{'@'}`.
  * The company name is never typed here: `{brand}` is filled from @nebutra/brand/metadata.
  */
@@ -303,21 +303,25 @@ const en = {
       alt: "The KLineChartQuant multi-tab workstation: Kweichow Moutai, BTC/USDT and Apple open in tabs, daily candles with Bollinger bands, a MACD pane, a trend line and the agent panel.",
     },
     developers: {
-      heading: "Free, open-source, and embeddable",
-      line1: "Free, open-source,",
-      line2: "and embeddable.",
-      body: "Mount the full multi-tab Vue Supercharts workspace or the headless chart core in minutes, wired to your own market feeds, theme tokens and LLM provider.",
-      portalGithub: "{license} core · Source, issues & PRs",
-      portalDocs: "Quickstart, Provider API & Agent tools",
-      install: "pnpm add {'@'}363045841yyt/klinechart",
+      heading: "Bring KCQ into your Vue app",
+      body: "Mount the workbench in your Vue app. Connect your own market data when you’re ready to chart.",
       installCopy: "Copy install command",
-      tabs: "Examples",
-      copy: "Get code",
+      tabs: "Integration examples",
+      copy: "Copy {file}",
       copied: "Copied",
-      readme: "Read the docs",
+      readme: "Quick start",
+      guide: "Docs",
+      requirements: "Setup & licenses",
+      runtime: "Requires",
+      engine: "Core",
+      bundle: "Vue package",
+      hints: {
+        vue: "Mount at the app root. Market data requires a connection.",
+        "market-data": "Call useMarketData(source) in setup instead of creating the default host.",
+      },
       connectors: {
         heading: "Market Data & Connectors",
-        body: "Start immediately with built-in multi-market feeds, or implement the typed MarketDataSource interface for your own brokerage or exchange.",
+        body: "Try a feed in the hosted workbench. For your own app, connect a provider through MarketDataSource.",
         items: {
           gotdx: {
             name: "GOTDX Connector",
@@ -345,7 +349,7 @@ const en = {
     },
     community: {
       heading: "Apache-2.0 chart engine",
-      body: "The engine and framework bindings use Apache-2.0; script packages use AGPL-3.0-or-later. Code, issues and pull requests are public on GitHub.",
+      body: "The core uses Apache-2.0. The Vue package and scripts use AGPL-3.0-or-later. Code, issues and pull requests are public on GitHub.",
       github: "GitHub",
       telegram: "Telegram",
       qq: "QQ group",
@@ -354,11 +358,9 @@ const en = {
       chart: "Commits per week over the past year, read from GitHub on {date}.",
     },
     trust: {
-      heading: "Bring your own keys & market feeds",
-      body: "Use the hosted terminal immediately as a guest, or connect your own LLM API keys and private market-data endpoints with strict isolation.",
-      facts: ["Apache-2.0", "Browser-native", "Guest ready", "BYOK isolated"],
-      detail:
-        "A model API key you add stays in this browser and is sent only to the provider you chose. A market-data key needs an account: it is encrypted on the {brand} server and used only to call that provider.",
+      heading: "Key storage in the hosted app",
+      model: "Custom model keys are saved in this browser. The hosted AI service uses a separate connection.",
+      market: "Adding a Twelve Data key requires sign-in and permission to manage connections. The server stores it encrypted for your workspace.",
       disclaimer: "Not investment advice.",
     },
     cta: {
@@ -631,7 +633,7 @@ const en = {
     caveat: "Other hardware gives other numbers. The harness is open source: run it yourself.",
     cta: {
       heading: "Put this speed in your product.",
-      body: "Open source under Apache-2.0. Opens in your browser, no account needed.",
+      body: "The chart core uses Apache-2.0. Opens in your browser, no account needed.",
     },
   },
   notFound: {
@@ -932,21 +934,25 @@ const zh: PublicMessages = {
       alt: "KLineChartQuant 多标签工作台：顶部标签栏同时打开贵州茅台、BTC/USDT 与 Apple，主图展示茅台日线叠加布林带、MACD 副图、趋势线与智能体面板。",
     },
     developers: {
-      heading: "免费、开源且功能丰富",
-      line1: "免费、开源",
-      line2: "全栈透明可嵌入",
-      body: "几行代码即可将完整 Vue 多标签超级图表工作台或无头核心引擎嵌入你的券商、量化或投研产品，自由对接私有行情源与大模型。",
-      portalGithub: "{license} 开源核心 · 源码、Issue 与 PR",
-      portalDocs: "5 分钟快速接入、数据源协议与 Agent 工具",
-      install: "pnpm add {'@'}363045841yyt/klinechart",
+      heading: "把图表嵌入你的 Vue 应用",
+      body: "安装工作台，接入你的行情源。画线、指标和多周期切换都在图上完成。",
       installCopy: "复制安装命令",
-      tabs: "示例",
-      copy: "获取代码",
+      tabs: "接入示例",
+      copy: "复制 {file}",
       copied: "已复制",
-      readme: "阅读文档",
+      readme: "快速开始",
+      guide: "文档",
+      requirements: "环境与开源许可",
+      runtime: "运行环境",
+      engine: "核心引擎",
+      bundle: "Vue 整包",
+      hints: {
+        vue: "在根组件挂载工作台。查看行情需配置数据源。",
+        "market-data": "在 setup 中用 useMarketData(source) 替换默认行情宿主。",
+      },
       connectors: {
         heading: "行情数据源与连接器",
-        body: "开箱内置跨市场公开行情流，亦可通过类型化 MarketDataSource 协议无缝接入券商柜台、交易所或私有数据库。",
+        body: "在托管工作台里试用下方行情源。自己部署时，通过 MarketDataSource 接入你的数据服务。",
         items: {
           gotdx: {
             name: "GOTDX 行情连接器",
@@ -974,7 +980,7 @@ const zh: PublicMessages = {
     },
     community: {
       heading: "Apache-2.0 图表引擎",
-      body: "引擎和框架绑定使用 Apache-2.0，脚本包使用 AGPL-3.0-or-later。代码、Issue 和 PR 均在 GitHub 上公开。",
+      body: "核心引擎采用 Apache-2.0，Vue 整包与脚本采用 AGPL-3.0-or-later。代码、Issue 和 PR 均在 GitHub 上公开。",
       github: "GitHub",
       telegram: "Telegram",
       qq: "QQ 群",
@@ -983,11 +989,9 @@ const zh: PublicMessages = {
       chart: "过去一年每周的提交数，于 {date} 读取自 GitHub。",
     },
     trust: {
-      heading: "自带密钥，自选数据源",
-      body: "游客身份打开即看盘；亦可接入你自己的模型 API Key 与私有行情服务，严格隔离权限边界。",
-      facts: ["Apache-2.0", "浏览器原生运行", "游客免登可用", "BYOK 密钥隔离"],
-      detail:
-        "你填入的模型 API Key 只保存在当前浏览器，只发给你选定的服务商。行情数据密钥需要登录后接入：它在 {brand} 服务器上加密保存，只用来调用对应的数据服务商。",
+      heading: "托管版密钥管理",
+      model: "自定义模型的密钥保存在当前浏览器。托管 AI 使用单独的连接。",
+      market: "添加 Twelve Data 行情密钥需登录并具备连接管理权限。服务端按工作区加密保存。",
       disclaimer: "不构成投资建议。",
     },
     cta: {
@@ -1239,7 +1243,7 @@ const zh: PublicMessages = {
     caveat: "换一台机器，数字会不同。测试代码开源，欢迎自己跑一遍。",
     cta: {
       heading: "把这份速度，放进你的产品。",
-      body: "开源，Apache-2.0。浏览器里直接打开，不用注册。",
+      body: "图表核心采用 Apache-2.0。浏览器里直接打开，不用注册。",
     },
   },
   notFound: {
