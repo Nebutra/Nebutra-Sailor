@@ -13,6 +13,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import SiBinance from "@icons-pack/react-simple-icons/icons/SiBinance.mjs";
+import SiTradingview from "@icons-pack/react-simple-icons/icons/SiTradingview.mjs";
 import SiTypescript from "@icons-pack/react-simple-icons/icons/SiTypescript.mjs";
 import SiVuedotjs from "@icons-pack/react-simple-icons/icons/SiVuedotjs.mjs";
 import { createElement } from "react";
@@ -28,12 +30,21 @@ const MODULES = {
   "virtual:kcq-tokens.css": "\0kcq-tokens.css",
   "virtual:kcq-presets": "\0kcq-presets",
   "virtual:kcq-facts": "\0kcq-facts",
+  "virtual:kcq-provider-icons": "\0kcq-provider-icons",
   "virtual:kcq-code": "\0kcq-code",
 };
 
-/** Shiki language per snippet file extension. */
 // 与 Nebutra CodeBlockLanguageIcon 共用品牌图标，构建时转为本地 SVG，公开页不加载 React。
+function brandIcon(component) {
+  const svg = renderToStaticMarkup(createElement(component, { color: "default" }));
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
 const ICONS = { vue: SiVuedotjs, ts: SiTypescript };
+export const PROVIDER_ICONS = {
+  tradingview: brandIcon(SiTradingview),
+  binance: brandIcon(SiBinance),
+};
 
 /**
  * Highlight each snippet once at build time. The CSS-variables theme emits colours as
@@ -55,8 +66,7 @@ export async function highlightSnippets(snippets) {
       const html = highlighter.codeToHtml(snippet.code, { lang, theme: "kcq" });
       const inner = /<code>([\s\S]*)<\/code>/.exec(html)?.[1];
       if (!inner) throw new Error(`Shiki output for ${snippet.file} has no <code>`);
-      const svg = renderToStaticMarkup(createElement(ICONS[lang], { color: "default" }));
-      const icon = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+      const icon = brandIcon(ICONS[lang]);
       const { id, code, file, docs } = snippet;
       return { id, code, file, docs, icon, html: inner };
     });
@@ -89,6 +99,9 @@ export function kcqLandingPlugin({ root, source }) {
       }
       if (id === MODULES["virtual:kcq-presets"]) {
         return `export default ${JSON.stringify(readPresetPalettes(source))};`;
+      }
+      if (id === MODULES["virtual:kcq-provider-icons"]) {
+        return `export default ${JSON.stringify(PROVIDER_ICONS)};`;
       }
       if (id === MODULES["virtual:kcq-code"]) {
         const file = resolve(root, "src/public/home/developer-snippets.ts");

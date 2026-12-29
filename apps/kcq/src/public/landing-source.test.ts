@@ -9,7 +9,7 @@ import { SNIPPETS } from "./home/developer-snippets";
 // @ts-expect-error: plain ESM build helpers without types.
 import { resolveChartSource } from "../../scripts/chart-source.mjs";
 // @ts-expect-error: plain ESM build helpers without types.
-import { highlightSnippets } from "../../scripts/landing-plugin.mjs";
+import { highlightSnippets, PROVIDER_ICONS } from "../../scripts/landing-plugin.mjs";
 // @ts-expect-error: plain ESM build helpers without types.
 import { buildBootStyleCss, buildTokensCss, readFacts, readPresetPalettes, readVars } from "../../scripts/landing-source.mjs";
 
@@ -127,6 +127,18 @@ describe("generated inputs", () => {
     expect(facts.tools.safety.drawings_list).toBe("read-only");
     expect(facts.tools.safety.drawings_write).toBe("destructive");
     expect(new Set(Object.values(facts.tools.safety))).toEqual(new Set(["read-only", "destructive"]));
+  });
+});
+
+describe("provider marks at build time", () => {
+  it.each([
+    ["tradingview", "TradingView"],
+    ["binance", "Binance"],
+  ])("ships a local %s brand SVG", (id, brand) => {
+    const icon = decodeURIComponent(PROVIDER_ICONS[id]);
+    expect(icon).toMatch(/^data:image\/svg\+xml,<svg/);
+    expect(icon).toContain(`<title>${brand}</title>`);
+    expect(icon).toContain("<path");
   });
 });
 

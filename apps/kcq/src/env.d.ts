@@ -50,6 +50,10 @@ declare module "virtual:kcq-facts" {
   };
   export default facts;
 }
+declare module "virtual:kcq-provider-icons" {
+  const icons: Readonly<Record<"tradingview" | "binance", string>>;
+  export default icons;
+}
 declare module "virtual:kcq-code" {
   /** Build-time Shiki output per developer snippet: the lines inside `<code>`. */
   const code: {
