@@ -9,23 +9,27 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export const HERO_INSTRUMENT = {
-  id: "gotdx:stock:0:600519",
+  id: "gotdx:stock:1:600519",
   symbol: "600519",
   exchange: "SH",
   providerRef: { kind: "stock", market: 1 },
 };
 export const HERO_QUERY = {
-  period: "daily",
+  period: "D",
   adjustment: "qfq",
-  barAggregation: "original",
+  aggregation: "original",
   limit: 120,
 };
 
 const origin = process.argv[2] ?? "https://kcq.nebutra.com";
-const response = await fetch(`${origin}/market/tdx/api/v1/market-data/bars`, {
+const response = await fetch(`${origin}/market/tdx/api/v2/market-data/bars`, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ sourceId: "gotdx", instrument: HERO_INSTRUMENT, ...HERO_QUERY }),
+  body: JSON.stringify({
+    sourceId: "gotdx",
+    instrument: { id: HERO_INSTRUMENT.id, providerRef: HERO_INSTRUMENT.providerRef },
+    ...HERO_QUERY,
+  }),
 });
 if (!response.ok) throw new Error(`bars request failed: ${response.status}`);
 const { data } = await response.json();
@@ -55,11 +59,11 @@ writeFileSync(
   target,
   `${JSON.stringify({
     source: "gotdx",
-    instrumentId: text(data.instrumentId, "instrumentId"),
+    instrumentId: text(HERO_INSTRUMENT.id, "instrumentId"),
     symbol: HERO_INSTRUMENT.symbol,
-    period: text(data.period, "period"),
-    adjustment: text(data.adjustment, "adjustment"),
-    timezone: data.timezone,
+    period: text(HERO_QUERY.period, "period"),
+    adjustment: text(HERO_QUERY.adjustment, "adjustment"),
+    timezone: "Asia/Shanghai",
     fetchedAt: new Date().toISOString(),
     columns: ["timestamp", "open", "high", "low", "close", "volume"],
     bars,

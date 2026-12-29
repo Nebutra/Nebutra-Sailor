@@ -20,15 +20,15 @@ const origin = process.argv[2] ?? "https://kcq.nebutra.com";
 const hero = JSON.parse(
   readFileSync(new URL("../src/public/home/hero/cached-bars.json", import.meta.url), "utf8"),
 );
-const response = await fetch(`${origin}/market/tdx/api/v1/market-data/bars`, {
+const response = await fetch(`${origin}/market/tdx/api/v2/market-data/bars`, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
     sourceId: "gotdx",
-    instrument: INDEX,
-    period: "daily",
+    instrument: { id: INDEX.id, providerRef: INDEX.providerRef },
+    period: "D",
     adjustment: "none",
-    barAggregation: "original",
+    aggregation: "original",
     limit: 160,
   }),
 });
@@ -55,7 +55,7 @@ writeFileSync(
     source: "gotdx",
     instrumentId: INDEX.id,
     symbol: INDEX.symbol,
-    period: "daily",
+    period: "D",
     adjustment: "none",
     fetchedAt: new Date().toISOString(),
     columns: ["timestamp", "close"],

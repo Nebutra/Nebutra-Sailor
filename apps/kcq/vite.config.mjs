@@ -17,7 +17,6 @@ await load("vite");
 const { default: vue } = await load("@vitejs/plugin-vue");
 const { default: babelModule } = await load("vite-plugin-babel");
 const babel = babelModule.default;
-const { default: Icons } = await load("unplugin-icons/vite");
 const { createCoreSourceAliases } = await import(
   pathToFileURL(resolve(source, "scripts/core-source-aliases.mjs")).href
 );
@@ -114,7 +113,6 @@ export default ({ isSsrBuild }) => ({
       },
     }),
     vue(),
-    Icons({ compiler: "vue3", autoInstall: false }),
   ],
   esbuild: { jsx: "automatic" },
   resolve: {

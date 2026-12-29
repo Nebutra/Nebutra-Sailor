@@ -17,14 +17,14 @@ describe("landing chart data source", () => {
     expect(olderData).toBe("available");
 
     const onFrame = vi.fn();
-    const stream = source.stream!(
+    const stream = source.streams.bars(
       {
         source: source.id,
         channel: "bars",
         instrumentIds: [instrument.id],
         period: HERO_QUERY.period,
         adjustment: HERO_QUERY.adjustment,
-        barAggregation: HERO_QUERY.barAggregation,
+        aggregation: HERO_QUERY.aggregation,
       },
       { onFrame, onOpen: vi.fn(), onClose: vi.fn() },
     );
@@ -50,30 +50,30 @@ describe("landing chart data source", () => {
     const signal = new AbortController().signal;
     const moutai = await source.instruments.resolve(HERO_MARKETS[0]!.instrument.id, signal);
     const btc = await source.instruments.resolve(HERO_MARKETS[1]!.instrument.id, signal);
-    expect(moutai.sessionId).toBe("CN");
-    expect(btc.sessionId).toBe("BINANCE_SPOT");
+    expect(moutai.marketModelId).toBe("CN");
+    expect(btc.marketModelId).toBe("BINANCE_SPOT");
 
     const moutaiFrames = vi.fn();
     const btcFrames = vi.fn();
-    const s1 = source.stream!(
+    const s1 = source.streams.bars(
       {
         source: source.id,
         channel: "bars",
         instrumentIds: [moutai.id],
         period: "D",
         adjustment: "qfq",
-        barAggregation: "original",
+        aggregation: "original",
       },
       { onFrame: moutaiFrames, onOpen: vi.fn(), onClose: vi.fn() },
     );
-    const s2 = source.stream!(
+    const s2 = source.streams.bars(
       {
         source: source.id,
         channel: "bars",
         instrumentIds: [btc.id],
         period: "D",
         adjustment: "none",
-        barAggregation: "original",
+        aggregation: "original",
       },
       { onFrame: btcFrames, onOpen: vi.fn(), onClose: vi.fn() },
     );
@@ -100,7 +100,7 @@ describe("landing chart data source", () => {
       instrument: btc,
       period: "D",
       adjustment: "none",
-      barAggregation: "original",
+      aggregation: "original",
       limit: 120,
       signal,
     });

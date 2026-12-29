@@ -47,9 +47,9 @@ export async function fetchMarketBars(
       sourceId: market.sourceId,
       period: "D",
       adjustment: market.adjustment,
-      barAggregation: "original",
+      aggregation: "original",
       limit: HERO_QUERY.limit,
-      instrument: market.instrument,
+      instrument: { id: market.instrument.id, providerRef: market.instrument.providerRef },
     },
     signal,
   );
@@ -378,7 +378,6 @@ export async function mountHeroChart(
       theme: options.mode,
       showGridLines: true,
       showLastPriceCountdown: false,
-      mainLeftAxisDisplaySetting: "none",
       // TradingView standard candlestick convention across global & crypto markets.
       isAsiaMarket: false,
     },
@@ -409,7 +408,9 @@ export async function mountHeroChart(
 
   let visibleBarsCap: number | null = isWorkstation ? 72 : null;
   const fit = () => {
-    const { plotWidth } = controller.viewport.peek();
+    const viewport = controller.viewport.peek();
+    if (!viewport) return;
+    const { plotWidth } = viewport;
     const total = Math.max(1, controller.data.peek().length);
     const count = visibleBarsCap ? Math.min(total, Math.max(16, visibleBarsCap)) : total;
     const levels = controller.getZoomLevelCount();
@@ -423,14 +424,13 @@ export async function mountHeroChart(
   refit.observe(container);
 
   const forward = (event: PointerEvent) => controller.handlePointerEvent(event);
-  const onScroll = () => controller.handleScrollEvent();
   for (const type of POINTER_EVENTS) scroller.addEventListener(type, forward);
-  scroller.addEventListener("scroll", onScroll, { passive: true });
 
   const geometry = (): ChartGeometry => {
     const viewport = controller.viewport.peek();
     const data = controller.data.peek();
     const candles: CandleGeometry[] = [];
+    if (!viewport) return { width: 0, height: 0, candles, lastPriceY: null };
     const from = Math.max(0, viewport.visibleFrom);
     const to = Math.min(data.length, viewport.visibleTo);
     for (let index = from; index < to; index++) {
@@ -493,7 +493,6 @@ export async function mountHeroChart(
     if (seq !== switchSeq) return;
     stageDrawingIds = [];
     appliedStep = 0;
-    controller.resetPanePriceAxis("main");
     fit();
     notify();
   }
@@ -647,7 +646,6 @@ export async function mountHeroChart(
       refit.disconnect();
       for (const stop of unsubscribe) stop();
       for (const type of POINTER_EVENTS) scroller.removeEventListener(type, forward);
-      scroller.removeEventListener("scroll", onScroll);
       try {
         await controller.dispose();
       } finally {

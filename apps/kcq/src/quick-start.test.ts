@@ -13,7 +13,7 @@ const instrument: InstrumentDescriptor = {
   name: "贵州茅台",
   instrumentType: InstrumentType.Stock,
   exchange: "SH",
-  sessionId: "CN",
+  marketModelId: "CN",
   providerRef: { market: 1 },
   capabilities: { bars: { periods: ["D"], adjustments: ["none"] } },
 };

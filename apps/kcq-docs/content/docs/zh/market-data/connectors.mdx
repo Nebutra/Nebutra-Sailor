@@ -3,7 +3,7 @@ title: 连接器
 description: KLineChartQuant 自带的行情数据源、如何在本机启动，以及 kcq.nebutra.com 如何托管它们。
 ---
 
-连接器（connector）是一个小型后端：一头对接上游行情，另一头用 `market-data-v1` 协议应答图表。图表为每个连接器都内置了 Provider，连接器一启动，它的品种就能直接在搜索里找到，不需要额外代码。
+连接器（connector）是一个小型后端：一头对接上游行情，另一头用 `market-data-v2` 协议应答图表。图表为每个连接器都内置了 Provider，连接器一启动，它的品种就能直接在搜索里找到，不需要额外代码。
 
 ## 一览
 
@@ -76,7 +76,7 @@ pnpm connector baostock       # 只启动一个
 
 ### Binance
 
-[Binance-Connector](https://github.com/363045841/Binance-Connector) 是独立的只读现货服务，通过 `pnpm connector binance` 启动（实际执行 `go run ./cmd/binance-connector`）。`binance` Provider 提供 V1 K 线、实时 K 线、真实逐笔成交、历史成交范围和 NDJSON 归档。图表的统一成交数据源为足迹显示模式供数。深度端点是 `/api/v1/market-data/sources/binance/depth` 和 `/depth/stream`，原 `/api/binance` 路径已经退役。
+[Binance-Connector](https://github.com/363045841/Binance-Connector) 是只读行情服务，托管站点只启用现货，通过 `pnpm connector binance` 启动（实际执行 `go run ./cmd/binance-connector`）。`binance` Provider 提供 V2 K 线、实时 K 线、真实逐笔成交、历史成交范围和 NDJSON 归档。图表的统一成交数据源为足迹显示模式供数。深度端点是 `/api/v2/market-data/sources/binance/depth` 和 `/depth/stream`，原 `/api/binance` 路径已经退役。
 
 ### 同花顺
 
@@ -98,11 +98,11 @@ GoTDX-Connector、BaoStock/TradingView 和 MT5 的详细部署说明见：[GoTDX
 
 | 公开路径 | 进程 | 回环端口 |
 |---|---|---|
-| `/market/tdx/api/v1/market-data/…` | GOTDX（`gotdx`） | 8081 |
-| `/market/python/api/v1/market-data/…` | TradingView（`tradingview`） | 8083 |
-| `/market/binance/api/v1/market-data/…` | Binance（`binance`） | 8082 |
+| `/market/tdx/api/v2/market-data/…` | GOTDX（`gotdx`） | 8081 |
+| `/market/python/api/v2/market-data/…` | TradingView（`tradingview`） | 8083 |
+| `/market/binance/api/v2/market-data/…` | Binance（`binance`） | 8082 |
 
-nginx 只转发白名单中的 V1 协议端点和实时 K 线流，以及 Binance 成交范围、成交流、成交归档和深度。连接器路径下的其他请求返回 404，并按客户端限速、限制并发。SSE 与归档关闭缓冲和缓存。GOTDX 运行在 Asia/Shanghai 时区，保证上游时间戳的含义不变。连接器拿不到任何账户或交易凭据。
+nginx 只转发白名单中的 V2 协议端点和实时 K 线流，以及 Binance 成交范围、成交流、成交归档和深度。连接器路径下的其他请求返回 404，并按客户端限速、限制并发。SSE 与归档关闭缓冲和缓存。GOTDX 运行在 Asia/Shanghai 时区，保证上游时间戳的含义不变。连接器拿不到任何账户或交易凭据。
 
 连接器版本固定在 Nebutra-Sailor 仓库的 `apps/kcq/connector-sources.json`：`363045841/GoTDX-Connector`、`TsekaLuk/Baostock-Tradingview-Connector` 和 `TsekaLuk/Binance-Connector`（`BINANCE_MARKETS=spot`），各自锁定到一个提交。部署时据此构建同一个镜像，并验证真实搜索、最近 K 线、Binance 深度和真实成交帧。
 
@@ -113,5 +113,5 @@ nginx 只转发白名单中的 V1 协议端点和实时 K 线流，以及 Binanc
 <Cards>
   <Card title="行情数据" href="/zh/docs/market-data" description="统一模型、注册表，以及路由层如何选源。" />
   <Card title="实时 K 线" href="/zh/docs/market-data/live-bars" description="连接器推送 K 线所用的 SSE 契约。" />
-  <Card title="HTTP API" href="/zh/docs/market-data/http-api" description="实现 market-data-v1，接入你自己的连接器。" />
+  <Card title="HTTP API" href="/zh/docs/market-data/http-api" description="实现 market-data-v2，接入你自己的连接器。" />
 </Cards>

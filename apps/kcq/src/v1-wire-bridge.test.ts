@@ -3,7 +3,6 @@ import {
   resolveHostedSymbolLogoBase,
   toCanonicalPeriod,
   toV1WirePeriod,
-  wrapHostedEventStream,
   wrapHostedMarketFetch,
 } from "./v1-wire-bridge";
 
@@ -26,7 +25,7 @@ describe("v1-wire-bridge", () => {
     const wrapped = wrapHostedMarketFetch(fetchSpy, "https://kcq.nebutra.com");
     const body = JSON.stringify({ symbols: { tickers: ["SSE:600519"] }, columns: ["logoid"] });
     const res = await wrapped(
-      "https://kcq.nebutra.com/market/python/api/v1/market-data/symbol-logos/china",
+      "https://kcq.nebutra.com/market/python/api/v2/market-data/symbol-logos/china",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -53,43 +52,21 @@ describe("v1-wire-bridge", () => {
       },
     };
     expect(resolveHostedSymbolLogoBase(context)).toBe(
-      "https://kcq.nebutra.com/market/python/api/v1/market-data/symbol-logos",
+      "https://kcq.nebutra.com/market/python/api/v2/market-data/symbol-logos",
     );
   });
 
-  it("rewrites stream period query to V1 wire period and normalizes hello frames", () => {
-    let openedUrl = "";
-    let capturedHandlers: Parameters<Parameters<typeof wrapHostedEventStream>[0]>[1] | null = null;
-    const wrappedStream = wrapHostedEventStream((url, handlers) => {
-      openedUrl = url;
-      capturedHandlers = handlers;
-      return { close: vi.fn() };
-    }, "https://kcq.nebutra.com");
-
-    const received: string[] = [];
-    wrappedStream(
-      "https://kcq.nebutra.com/market/tdx/api/v1/market-data/sources/gotdx/stream?instruments=gotdx%3ASH%3A600519&period=D",
-      {
-        onOpen: vi.fn(),
-        onError: vi.fn(),
-        onData: (raw) => received.push(raw),
-      },
-    );
-    expect(openedUrl).toContain("period=daily");
-    if (!capturedHandlers) throw new Error("Expected stream handlers");
-    const handlers: Parameters<Parameters<typeof wrapHostedEventStream>[0]>[1] = capturedHandlers;
-    handlers.onData(
-      JSON.stringify({
-        type: "hello",
-        seq: 1,
-        ts: 1700000000000,
-        instruments: ["gotdx:SH:600519"],
-        snapshotSize: 0,
-        period: "daily",
-        adjustment: "none",
-        barAggregation: "original",
-      }),
-    );
-    expect(JSON.parse(received[0] ?? "{}")).toMatchObject({ type: "hello", period: "D" });
+  it("leaves native V2 payloads intact and adapts only the BYOK gateway", async () => {
+    const origin = "https://kcq.nebutra.com";
+    const send = vi.fn<typeof fetch>(async () => Response.json({ data: { period: "daily" } }));
+    const request = wrapHostedMarketFetch(send, origin);
+    const body = JSON.stringify({ period: "D", aggregation: "original" });
+    await request(origin + "/market/tdx/api/v2/market-data/bars", { body });
+    expect(send.mock.calls[0]?.[1]?.body).toBe(body);
+    await request(origin + "/market/byok/connections/a/api/v2/market-data/bars", { body });
+    expect(JSON.parse(String(send.mock.calls[1]?.[1]?.body))).toEqual({
+      period: "daily",
+      barAggregation: "original",
+    });
   });
 });

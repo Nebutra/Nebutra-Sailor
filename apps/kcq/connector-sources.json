@@ -1,14 +1,14 @@
 {
   "gotdx": {
     "repository": "363045841/GoTDX-Connector",
-    "commit": "bf01ac223434ce274117cf4def827541dc6215b2"
+    "commit": "9f049e1692572bd36906730990575b4c9738152c"
   },
   "binance": {
     "repository": "TsekaLuk/Binance-Connector",
-    "commit": "a9ab746dfddc9606a8e626f51ee41404a0142598"
+    "commit": "756d21f1ca81133ec61ded7638dd59d6c4f42449"
   },
   "python": {
     "repository": "TsekaLuk/Baostock-Tradingview-Connector",
-    "commit": "ca3b557ed74051d4b550d29eddac386a1d2aa470"
+    "commit": "e19f46b36ffaac27742b788b0590a42b93f96059"
   }
 }

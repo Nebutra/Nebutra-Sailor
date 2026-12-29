@@ -35,7 +35,7 @@ export interface HeroMarket {
     readonly id: string;
     readonly symbol: string;
     readonly exchange: string;
-    readonly providerRef?: Readonly<Record<string, string | number | boolean>>;
+    readonly providerRef: Readonly<Record<string, string | number | boolean>>;
   };
   readonly cachedBars: readonly Bar[];
 }
@@ -114,7 +114,7 @@ export const HERO_QUERY = {
   sourceId: "gotdx",
   period: "D",
   adjustment: "qfq",
-  barAggregation: "original",
+  aggregation: "original",
   limit: 120,
 } as const;
 

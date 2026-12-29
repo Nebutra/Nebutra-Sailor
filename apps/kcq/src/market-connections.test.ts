@@ -37,18 +37,27 @@ describe("hosted market connections", () => {
     expect(new Headers(call[1]?.headers).get("X-KCQ-Workspace")).toBe("workspace-a");
     expect(call[1]?.credentials).toBe("same-origin");
   });
-  it("adapts the legacy gateway's instrument fields before the V1.1 provider reads them", async () => {
+  it("adapts the legacy gateway's instrument fields before the V2 provider reads them", async () => {
     const upstream = vi.fn<typeof fetch>(async (input, init) => {
       if (String(input).endsWith("/connections")) {
         return Response.json({ connections: [row], canManage: true });
       }
       if (String(input).endsWith("/probe")) {
         return Response.json({
-          data: { status: "online", checkedAt: 100, capabilities: { assetClasses: ["stock"] } },
+          requestId: "probe",
+          data: {
+            status: "online",
+            checkedAt: 100,
+            capabilities: {
+              assetClasses: ["stock"],
+              bars: { periods: ["daily"], adjustments: ["none"] },
+            },
+          },
         });
       }
       expect(JSON.parse(String(init?.body)).assetClasses).toEqual(["stock"]);
       return Response.json({
+        requestId: "catalog",
         data: {
           items: [
             {
@@ -58,7 +67,8 @@ describe("hosted market connections", () => {
               symbol: "AAPL",
               exchange: "NASDAQ",
               assetClass: "stock",
-              capabilities: {},
+              sessionId: "US",
+              capabilities: { bars: { periods: ["daily"], adjustments: ["none"] } },
             },
           ],
         },
@@ -72,7 +82,7 @@ describe("hosted market connections", () => {
       upstream,
     ).initialize();
     const provider = registry.getRequired("byok-connection-a");
-    expect((await provider.probe()).capabilities?.instrumentTypes).toEqual(["stock"]);
+    expect((await provider.probe()).observedCapabilities?.instrumentTypes).toEqual(["stock"]);
     expect(
       await provider.catalog?.search({ keyword: "AAPL", limit: 1, instrumentTypes: ["stock"] }),
     ).toMatchObject([{ instrumentType: "stock" }]);
