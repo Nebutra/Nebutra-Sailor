@@ -69,7 +69,6 @@ const { active, onKey } = useExampleTabs(files.length);
             v-for="(file, index) in files"
             :id="`tab-${file.id}`"
             :key="file.id"
-            ref="tabs"
             type="button"
             role="tab"
             :aria-selected="active === index"
