@@ -34,7 +34,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "vue": "3.5.32",
-    "vue-i18n": "11.4.16",
+    "vue-i18n": "11.4.29",
     "vue-router": "4.6.4"
   },
   "devDependencies": {
