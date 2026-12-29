@@ -17,10 +17,10 @@ describe("pinned chart contracts", () => {
     const component = readVueComponent(chartSource({ prepare: false }));
     expect(component.props.map((prop: { name: string }) => prop.name)).toContain("symbols");
     expect(component.slots.map((slot: { name: string }) => slot.name)).toContain("toolbar-start");
-  }, 180_000); // A clean CI checkout may fetch and build the pinned chart before this contract runs.
+  }, 180_000); // A clean CI checkout may fetch the pinned chart before this contract runs.
 
   it("publishes current SSE and HTTP contracts in both languages", async () => {
-    const contract = await readMarketContract(chartSource());
+    const contract = await readMarketContract(chartSource({ prepare: false }));
     const options = { links: githubLinks(readPin()) };
     for (const page of liveBarsPages(contract, options)) {
       expect(page.content).toContain("/api/v2/market-data/sources/{sourceId}/stream");
