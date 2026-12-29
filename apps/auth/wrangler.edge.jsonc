@@ -52,8 +52,8 @@
   // TWILIO_VERIFY_SERVICE_SID, and TURNSTILE_SECRET. Missing any one keeps the
   // phone plugin unmounted.
   //
-  // Custom domain is bound once in the Cloudflare dashboard:
-  //   auth.nebutra.com → Worker nebutra-auth
+  // 生产仅绑定 auth.nebutra.com/api/auth/* → nebutra-auth。
+  // /api/auth/health 检查 Worker，/health 和 /sign-in 由独立页面服务响应。
   // Do NOT re-declare `routes`/`custom_domain` here. CI tokens typically have
   // Account Workers:Edit but lack Zone → Workers Routes:Edit; wrangler then
   // fails with API 10000 on /zones/.../workers/routes after upload, so the
