@@ -1,15 +1,13 @@
-<!-- 历史行情和分步操作共用一份回放进度，工具明细按需展开。 -->
+<!-- 对比图随自然滚动展开，工具调用明细与可复制示例按需查看。 -->
 <script setup lang="ts">
 import { useClipboard } from "@vueuse/core";
 import facts from "virtual:kcq-facts";
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, shallowRef } from "vue";
 import { useI18n } from "vue-i18n";
 import KcqIcon, { type IconName } from "../components/kcq-icon.vue";
 import AgentChart from "./agent/agent-chart.vue";
-import { useProvideReplay } from "./agent/replay";
 import { series } from "./agent/series";
 import { tradingDate } from "./hero/bars";
-import { type AgentStory, createAgentStory } from "./motion/agent-story";
 
 const { t } = useI18n();
 
@@ -22,7 +20,7 @@ const DOCK_ITEMS = [
 ] as const;
 
 const METRIC_ICONS: readonly IconName[] = ["grid", "search", "spark", "bell"];
-/** 回放顺序由图表工具注册表测试校验。 */
+/** 图表工具注册表测试会校验这组调用及其顺序。 */
 const calls = [
   { tool: "drawings_list" },
   { tool: "drawings_write" },
@@ -30,41 +28,9 @@ const calls = [
   { tool: "comparisons_write" },
 ] as const;
 
-const replay = useProvideReplay(calls.length);
-const { step, playing, running, speed } = replay;
-const active = computed(() => playing.value ? running.value : step.value - 1);
-const action = computed(() => playing.value ? "pause" : step.value === calls.length ? "replay" : "play");
 const chips = computed(() => calls.map((_, index) => t(`home.agent.chips.${index}`)));
 const { copy, copied, text: copiedText } = useClipboard({ copiedDuring: 1600, legacy: true });
-const expanded = ref(false);
-const storyActive = ref(false);
-const pinned = ref<HTMLElement>();
-const track = ref<HTMLElement>();
-let story: AgentStory | undefined;
-let manual = false;
-
-// 主动选择步骤后，滚动页面不应重置用户正在看的结果。
-function seek(next: number) {
-  manual = true;
-  replay.seek(next);
-}
-function toggle() {
-  manual = true;
-  replay.toggle();
-}
-onMounted(() => {
-  story = createAgentStory(pinned.value!, {
-    track: () => track.value,
-    onEnable(active) {
-      storyActive.value = active;
-      if (!active && !manual) replay.seek(calls.length);
-    },
-    onProgress(progress) {
-      if (!manual) replay.scrub(Math.min(1, progress * 1.4));
-    },
-  });
-});
-onBeforeUnmount(() => story?.revert());
+const expanded = shallowRef(false);
 </script>
 <template>
   <section id="agent" class="band tv-features-band" aria-labelledby="agent-heading">
@@ -91,18 +57,7 @@ onBeforeUnmount(() => story?.revert());
         <p class="t-lede tv-section-lede">{{ t("home.agent.prompt") }}</p>
       </header>
 
-      <div ref="track" class="agent-story" :data-story="storyActive || undefined">
-        <div ref="pinned" class="studio">
-          <AgentChart>
-            <template #controls>
-              <button class="play" type="button" aria-controls="agent-plot" @click="toggle">
-                <KcqIcon :name="action" :size="17" />
-                {{ t(`home.agent.${action}`) }}
-              </button>
-            </template>
-          </AgentChart>
-        </div>
-      </div>
+      <AgentChart />
       <div class="trace">
         <div class="trace-line">
           <span>{{ t("home.agent.note", { date: tradingDate(series.bars.at(-1)!.timestamp) }) }}</span>
@@ -112,14 +67,13 @@ onBeforeUnmount(() => story?.revert());
         </div>
         <div v-show="expanded" id="tool-trace" class="trace-body">
           <div>
-            <h3>{{ t("home.agent.scrub") }}
-              <button type="button" :aria-label="`${t('home.agent.speed')} ${speed}×`" @click="replay.cycleSpeed">{{ speed }}×</button>
-            </h3>
-            <button v-for="(call, index) in calls" :key="call.tool" type="button"
-              :aria-current="index === active ? 'step' : undefined" @click="seek(index + 1)">
-              <code>{{ call.tool }}</code>
-              <span>{{ t(`home.agent.safety.${facts.tools.safety[call.tool]}`) }} · {{ t(`home.agent.results.${index}`) }}</span>
-            </button>
+            <h3>{{ t("home.agent.tools") }}</h3>
+            <ol>
+              <li v-for="(call, index) in calls" :key="call.tool">
+                <code>{{ call.tool }}</code>
+                <span>{{ t(`home.agent.safety.${facts.tools.safety[call.tool]}`) }} · {{ t(`home.agent.results.${index}`) }}</span>
+              </li>
+            </ol>
           </div>
           <div>
             <h3>{{ t("home.agent.chipsLabel") }}</h3>
@@ -257,24 +211,12 @@ onBeforeUnmount(() => story?.revert());
   color: var(--kcq-ink-soft);
 }
 
-.agent-story { display: flow-root; min-width: 0; }
-.studio {
-  border-radius: 24px;
-  background: var(--kcq-surface);
-  border: 1px solid var(--kcq-rule);
-  overflow: hidden;
-}
-[data-story] .studio {
-  position: sticky;
-  top: calc(var(--kcq-header-height) + 16px);
-  margin-bottom: 12vh;
-}
-.play, .trace button, .trace-line, .trace h3 {
+.trace button, .trace-line, .trace h3 {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.play, .trace button {
+.trace button {
   min-height: 44px;
   background: transparent;
   border: 0;
@@ -284,27 +226,16 @@ onBeforeUnmount(() => story?.revert());
   color: inherit;
   cursor: pointer;
 }
-.play {
-  justify-content: center;
-  gap: 6px;
-  padding: 0 10px;
-  margin-inline-end: -10px;
-  min-width: 5.75em;
-  border-radius: 10px;
-  color: var(--kcq-ink);
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-.play :deep(svg) { color: var(--kcq-accent-ink); }
 .trace { margin-top: calc(8px - var(--section-gap)); font-size: 13px; color: var(--kcq-ink-soft); }
 .trace-line, .trace h3 { flex-wrap: wrap; justify-content: space-between; }
 .trace-line button { color: var(--kcq-ink); gap: 6px; font-weight: 500; }
 .trace-line [aria-expanded="true"] svg { transform: rotate(90deg); }
 .trace-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 20px; }
 .trace h3 { color: var(--kcq-ink); font-size: 16px; min-height: 44px; margin-bottom: 8px; }
-.trace h3 button { width: 44px; justify-content: center; }
-.trace-body > div > button {
+.trace-body li, .trace-body > div > button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   width: 100%;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -312,15 +243,11 @@ onBeforeUnmount(() => story?.revert());
   padding: 8px 0;
   border-bottom: 1px solid var(--kcq-rule);
 }
-.trace code { font-family: var(--kcq-font-mono); }
-.trace [aria-current] { color: var(--kcq-accent-ink); }
+.trace code { color: var(--kcq-ink); font-family: var(--kcq-font-mono); }
 @media (hover: hover) {
-  .play:hover { background: var(--kcq-hover); }
   .trace button:hover { color: var(--kcq-accent-ink); }
 }
 @media (max-width: 720px) {
-  .studio { border-radius: 18px; }
-  .play { font-size: 13px; }
   .trace-body { grid-template-columns: minmax(0, 1fr); }
   .trace-line { gap: 0; }
   .tv-dock-item { min-height: 40px; padding: 0 12px; }

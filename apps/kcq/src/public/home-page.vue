@@ -3,7 +3,7 @@
   1. HomeHero: Monumental display H1 + 16:10 live multi-tab KCQ Superchart workstation cropped across Fold 1
   2. HomeMarketSummary: 68% : 32% interactive Superchart + Watchlist + 3-up cross-asset pulse mini-charts
   3. HomeIdeas: Multi-market quote strip + Editorial Chart Ideas & Pine Indicator Script cards
-  4. HomeAgent: 真实行情与 AI 工具分步回放
+  4. HomeAgent: 随滚动展示收盘价与基准走势
   5. HomePerformance: 按场景切换的渲染性能实测
   6. HomeDevelopers: Vue 工作台接入示例、许可和行情连接器
   7. HomeCta: 打开图表与开发者接入入口
