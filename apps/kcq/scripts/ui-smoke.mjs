@@ -198,6 +198,33 @@ async function help(page, id) {
   );
 }
 
+// 窄屏在目录与详情之间切换，宽屏则同时显示两栏。
+async function openSettings(page) {
+  await page.getByRole("button", { name: "设置", exact: true }).click();
+  const settings = page.getByRole("dialog", { name: "设置", exact: true });
+  await bounds(settings);
+  return settings;
+}
+
+// 每次都等待目标详情真正显示，避免只验证导航按钮。
+async function selectSettingsPage(settings, name) {
+  const navigation = settings.getByRole("navigation", { name: "设置", exact: true });
+  if (!(await navigation.isVisible())) {
+    await settings.getByRole("button", { name: "返回", exact: true }).click();
+  }
+  await navigation.getByRole("button", { name, exact: true }).click();
+  const detail = settings.getByRole("region", { name, exact: true }).first();
+  await bounds(detail);
+  assert.ok((await detail.innerText()).trim());
+}
+
+// 主题修改即时生效，关闭后验证工作台内的共享界面。
+async function selectPreset(settings, preset) {
+  await settings.getByRole("button", { name: preset, exact: true }).click();
+  await settings.getByRole("button", { name: "关闭", exact: true }).click();
+  await settings.waitFor({ state: "hidden" });
+}
+
 async function workbench(page, id, colorScheme) {
   await page.goto(`${origin}/app`, { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "如何开始研究", exact: true }).waitFor();
@@ -208,22 +235,13 @@ async function workbench(page, id, colorScheme) {
     30,
   );
   await help(page, id);
-  await page.getByRole("button", { name: "设置", exact: true }).click();
-  const settings = page.getByRole("dialog", { name: "图表设置", exact: true });
-  await bounds(settings);
-  for (const name of ["外观", "快捷键", "数据源", "实验性"]) {
-    await settings.getByRole("tab", { name, exact: true }).click();
-    await bounds(settings);
-    assert.ok(await settings.innerText());
+  const settings = await openSettings(page);
+  for (const name of ["快捷键", "数据源", "性能", "主题"]) {
+    await selectSettingsPage(settings, name);
   }
-  await settings.getByRole("tab", { name: "外观", exact: true }).click();
-  const mode = colorScheme === "light" ? "白天" : "黑夜";
-  // Explicit mode also exercises persistence, instead of depending on OS detection.
-  const modeRadio = settings.getByRole("radio", { name: mode, exact: true });
-  if (await modeRadio.count()) await modeRadio.check();
-  await settings.getByRole("button", { name: /Exchange · 交易/ }).click();
-  await settings.getByRole("button", { name: "确定", exact: true }).click();
-  await settings.waitFor({ state: "hidden" });
+  const mode = colorScheme === "light" ? "浅色" : "深色";
+  await settings.getByRole("radio", { name: mode, exact: true }).check();
+  await selectPreset(settings, "Exchange · 交易");
   await help(page, `${id}-exchange`);
   await page.getByRole("button", { name: /默认布局/ }).click();
   await page.getByText("创建新布局", { exact: true }).click();
@@ -280,12 +298,9 @@ async function workbench(page, id, colorScheme) {
   await page.getByRole("button", { name: "Agent", exact: true }).click();
   if ([1440, 390].includes(page.viewportSize().width)) {
     for (const preset of ["Pro · 专业", "Terminal · 终端", "Zen · 极简", "Quant · 研究"]) {
-      await page.getByRole("button", { name: "设置", exact: true }).click();
-      const dialog = page.getByRole("dialog", { name: "图表设置", exact: true });
-      await dialog.getByRole("tab", { name: "外观", exact: true }).click();
-      await dialog.getByRole("button", { name: new RegExp(preset) }).click();
-      await dialog.getByRole("button", { name: "确定", exact: true }).click();
-      await dialog.waitFor({ state: "hidden" });
+      const dialog = await openSettings(page);
+      await selectSettingsPage(dialog, "主题");
+      await selectPreset(dialog, preset);
       await help(page, `${id}-${preset.split(" ")[0]}`);
     }
   }
@@ -307,9 +322,9 @@ async function account(page) {
   await page.getByRole("button", { name: "账户与工作区菜单", exact: true }).click();
   await bounds(page.getByRole("menu"));
   await close(page, page.getByRole("menu"));
-  await page.getByRole("button", { name: "设置", exact: true }).click();
-  await page.getByRole("tab", { name: "数据源", exact: true }).click();
-  await page.getByRole("button", { name: "行情数据源", exact: true }).focus();
+  const settings = await openSettings(page);
+  await selectSettingsPage(settings, "数据源");
+  await settings.getByRole("button", { name: "行情数据源", exact: true }).focus();
   await page.keyboard.press("Enter");
   const sources = page.getByRole("dialog", { name: "行情数据源", exact: true });
   await bounds(sources);
@@ -320,6 +335,8 @@ async function account(page) {
   await page.waitForFunction(() => document.activeElement?.textContent === "连接行情源");
   assert.equal(await sources.getByLabel("API Key", { exact: true }).count(), 0);
   await sources.screenshot({ path: resolve(output, "mobile-source-connections.png") });
+  await close(page, sources);
+  await settings.getByRole("button", { name: "行情数据源", exact: true }).waitFor();
 }
 
 async function publicPages(page, id) {
