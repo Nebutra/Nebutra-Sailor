@@ -1,14 +1,4 @@
-<!--
-  The earned secret (research §4.4): the agent acts through typed tools with a declared safety
-  level, shown as the call log of the same 601360 session the hero pictures. Tool names and safety
-  come from the pinned chart source (virtual:kcq-facts), so they cannot drift from the library.
-
-  The page's one signature motion: when the log first scrolls into view, the rail fills and the
-  three calls land in order, the way the agent panel showed them. CSS transitions only, armed
-  after hydration, so the prerendered page (and no-JS, and reduced motion) shows the finished log.
-  The section sits on the page surface; the log is the one framed artifact, a product window in
-  the page's colour mode (restraint benchmark rules 4, 9).
--->
+<!-- 独立展示历史会话的工具记录，工具名和权限由绑定版本提供。 -->
 <script setup lang="ts">
 import { useIntersectionObserver, usePreferredReducedMotion } from "@vueuse/core";
 import facts from "virtual:kcq-facts";
@@ -16,7 +6,7 @@ import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import PageSection from "../components/page-section.vue";
 
-/** The session's calls, in order (the agent panel in the hero screenshot). */
+/** 按历史会话的调用顺序排列。 */
 const CALLS = ["instruments_query", "market_bars_query", "drawings_write"] as const;
 
 const { t } = useI18n();

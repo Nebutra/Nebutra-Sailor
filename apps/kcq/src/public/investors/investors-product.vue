@@ -1,15 +1,9 @@
-<!--
-  Proof by showing (research §4.3): the workstation as it ships today, the same capture /home uses
-  (workstation-shot.vue), in the visitor's colour mode as on /home, and three
-  plain facts read from the pinned chart source rather than typed here: how it ships, what it draws
-  with, its licence.
--->
+<!-- 工作台已在首屏呈现，本节只列出从发布版本读取的技术信息。 -->
 <script setup lang="ts">
 import facts from "virtual:kcq-facts";
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import KcqIcon from "../components/kcq-icon.vue";
-import WorkstationShot from "../components/workstation-shot.vue";
 import { LINKS } from "../links";
 import { APP_PATH } from "../routes";
 import PageSection from "../components/page-section.vue";
@@ -36,7 +30,6 @@ const rows = computed(() => [
         <KcqIcon class="button-arrow" name="arrow" />
       </a>
     </template>
-    <WorkstationShot :alt="t('home.workstation.alt')" />
     <dl class="facts">
       <div v-for="row in rows" :key="row.label" class="fact">
         <dt class="t-meta">{{ row.label }}</dt>

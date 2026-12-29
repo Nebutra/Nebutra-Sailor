@@ -1,14 +1,4 @@
-<!--
-  /investors: the story told to a VC or a design partner so that they write for the deck
-  (.trellis/tasks/10-09-frontend-design-system/research/investors-page.md §4, Sequoia's spine
-  compressed). Marketing, not disclosure: the round size, valuation, use of funds and projections
-  live in the deck only. On /home's restraint system (restraint benchmark §3): one page surface,
-  one H2 size, one section rhythm, no eyebrows, product frames in the page's colour mode.
-  hero with the real 601360 session · why now · the tool calls (the page's one motion) · the live
-  workstation · releases in public · business model · who it is for · roadmap · team · the ask
-  (the closing band, which the footer continues) · footer. The opening and every section are the
-  shared components/page-hero.vue and components/page-section.vue.
--->
+<!-- 投资人页按产品体验、技术原理和合作方式组织。 -->
 <script setup lang="ts">
 import { useHead } from "@unhead/vue";
 // The same file public.css loads for Geist on the public pages: one hashed asset.

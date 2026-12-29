@@ -1,219 +1,176 @@
-<!--
-  The chart the agent is working on (drawn after hydration), reacting to each completed call (research §3 Agent): the real
-  last 60 daily bars of 600519; after `instruments_query` the CSI 300 result appears as a
-  chip, after `comparisons_write` the real CSI 300 closes draw in, rebased to 600519's first close,
-  and after `drawings_write` a Cobalt horizontal line marks the last close with a price-label chip,
-  in the chart's own drawing language. Labels are HTML over the SVG so they stay crisp at any size.
--->
+<!-- 历史回放使用真实日线。坐标文字独立排版，窄屏下不随 SVG 压缩。 -->
 <script setup lang="ts">
 import { useMounted } from "@vueuse/core";
-import { computed } from "vue";
+import { computed, shallowRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { usePublicLocale } from "../../state/use-public-locale";
-import { CACHED_BARS } from "../hero/bars";
-import comparison from "./comparison-bars.json";
+import { HERO_MARKETS, tradingDate } from "../hero/bars";
 import { useReplay } from "./replay";
+import { series } from "./series";
 
 const { t } = useI18n();
 const { intl } = usePublicLocale();
-const replay = useReplay()!;
-/** The candles draw after hydration: the figure holds its ratio, and the 60 bars stay out of the
- *  prerendered HTML every visitor downloads before the first paint (the frame is below the fold). */
+const { step: done, total } = useReplay()!;
 const mounted = useMounted();
-
-const COUNT = 60;
-const W = 600;
-const H = 320;
-const PAD = { top: 24, right: 72, bottom: 20, left: 8 };
-const bars = CACHED_BARS.slice(-COUNT);
-const closes = new Map(comparison.bars as [number, number | null][]);
-const base = closes.get(bars[0]!.timestamp) ?? null;
-/** CSI 300 rebased to 600519's first close in the window, so both share the price axis. */
-const rebased = bars.map((bar) => {
-  const close = closes.get(bar.timestamp);
-  return base && close ? (close / base) * bars[0]!.close : null;
-});
-const values = [...bars.flatMap((bar) => [bar.high, bar.low]), ...rebased.filter((v): v is number => v !== null)];
-const high = Math.max(...values);
-const low = Math.min(...values);
-const step = (W - PAD.left - PAD.right) / COUNT;
-const x = (index: number) => PAD.left + step * (index + 0.5);
-const y = (price: number) => PAD.top + ((high - price) / (high - low)) * (H - PAD.top - PAD.bottom);
-const body = Math.max(2, Math.floor(step * 0.6));
-const candles = bars.map((bar, index) => ({
-  x: x(index),
-  high: y(bar.high),
-  low: y(bar.low),
-  top: y(Math.max(bar.open, bar.close)),
-  height: Math.max(1, Math.abs(y(bar.open) - y(bar.close))),
-  up: bar.close >= bar.open,
+const { bars, reference, dates } = series;
+const width = 720;
+const height = 300;
+const stride = width / bars.length;
+const values = [...bars.flatMap(bar => [bar.low, bar.high]), ...reference.filter(v => v !== null)];
+const max = Math.max(...values);
+const min = Math.min(...values);
+const padding = (max - min) * 0.14;
+const span = max - min + padding * 2;
+const x = (index: number) => (index + 0.5) * stride;
+const y = (value: number) => (max + padding - value) / span * height;
+const percent = (value: number) => `${value / height * 100}%`;
+const ticks = [0.1, 0.3, 0.5, 0.7, 0.9].map(ratio => ({
+  top: percent(ratio * height),
+  price: max + padding - ratio * span,
 }));
-const comparisonPath = rebased
-  .map((value, index) =>
-    value === null ? "" : `${index && rebased[index - 1] !== null ? "L" : "M"}${x(index).toFixed(1)} ${y(value).toFixed(1)}`,
-  )
-  .join("");
-const lastClose = bars.at(-1)!.close;
-const lastY = y(lastClose);
-const comparisonEnd = rebased.at(-1) ?? rebased.findLast((v) => v !== null) ?? lastClose;
-const grid = [0.2, 0.5, 0.8].map((f) => PAD.top + (H - PAD.top - PAD.bottom) * f);
-const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(2)}%`;
+const path = reference.map((value, i) =>
+  value === null ? "" : `${i && reference[i - 1] !== null ? "L" : "M"}${x(i)} ${y(value)}`,
+).join(" ");
+const last = bars.at(-1)!;
+const price = computed(() => new Intl.NumberFormat(intl.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const selected = shallowRef<number>();
+const current = computed(() => selected.value === undefined ? last : bars[selected.value]!);
+const benchmark = reference[reference.length - 1]!;
+const area = reference.includes(null) ? "" : `${path} L${x(bars.length - 1)} ${height} L${x(0)} ${height} Z`;
 
-const done = computed(() => replay.step.value);
-const price = computed(() =>
-  new Intl.NumberFormat(intl.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(lastClose),
-);
+// 两个端点都用首个交易日计算区间涨跌幅，悬停时保持端点不动。
+function change(close: number) {
+  const ratio = (close / bars[0]!.close - 1) * 100;
+  return `${ratio > 0 ? "+" : ""}${ratio.toFixed(2)}%`;
+}
+const plot = shallowRef<HTMLElement>();
+
+// 光标按可见图宽吸附到最近的交易日，手指纵向滚动仍由浏览器处理。
+function inspect(event: PointerEvent) {
+  if (!plot.value) return;
+  const bounds = plot.value.getBoundingClientRect();
+  const index = Math.floor((event.clientX - bounds.left) / bounds.width * bars.length);
+  selected.value = Math.min(bars.length - 1, Math.max(0, index));
+}
 </script>
 <template>
-  <figure
-    class="agent-chart"
-    :data-done="done"
-    role="img"
-    :aria-label="t('home.agent.chart.label', { done, total: replay.total })"
-  >
-    <svg v-if="mounted" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true">
-      <line v-for="gy in grid" :key="gy" class="agent-grid" :x1="0" :x2="W" :y1="gy" :y2="gy" />
-      <g v-for="(candle, index) in candles" :key="index" :class="candle.up ? 'is-up' : 'is-down'">
-        <line class="agent-wick" :x1="candle.x" :x2="candle.x" :y1="candle.high" :y2="candle.low" />
-        <rect class="agent-body" :x="candle.x - body / 2" :y="candle.top" :width="body" :height="candle.height" />
-      </g>
-      <path class="agent-comparison" :d="comparisonPath" pathLength="1" :data-on="done >= 4 || undefined" />
-      <line
-        class="agent-drawing"
-        :x1="PAD.left"
-        :x2="W - PAD.right + 6"
-        :y1="lastY"
-        :y2="lastY"
-        pathLength="1"
-        :data-on="done >= 2 || undefined"
-      />
-    </svg>
-    <span class="agent-chip agent-pane t-ui" :data-on="done >= 1 || undefined">main · 600519</span>
-    <span class="agent-chip agent-search t-ui" :data-on="done >= 3 || undefined">{{ t("home.agent.chart.search") }}</span>
-    <span
-      class="agent-chip agent-comparison-label t-ui"
-      :data-on="done >= 4 || undefined"
-      :style="{ top: pct(y(comparisonEnd), H) }"
-    >{{ t("home.agent.chart.comparison") }}</span>
-    <span
-      class="agent-price t-num"
-      :data-on="done >= 2 || undefined"
-      :style="{ top: pct(lastY, H) }"
-      :title="t('home.agent.chart.drawing')"
-    >{{ price }}</span>
+  <figure class="agent-chart" :data-done="done" :aria-label="t('home.agent.chart.label', { done, total })">
+    <figcaption>
+      <div class="symbol">
+        <img :src="HERO_MARKETS[0]!.logo" alt="" width="32" height="32" loading="lazy" />
+        <strong>{{ t("home.chart.name") }}</strong>
+        <span>{{ HERO_MARKETS[0]!.symbol }} · {{ t("home.chart.period") }}</span>
+      </div>
+      <div class="quote">
+        <strong>{{ price.format(current.close) }}</strong>
+        <span>{{ tradingDate(current.timestamp) }}</span>
+      </div>
+    </figcaption>
+    <div ref="plot" class="plot" @pointermove="inspect" @pointerleave="selected = undefined" @pointercancel="selected = undefined">
+      <div v-for="tick in ticks" :key="tick.top" class="tick" :style="{ top: tick.top }"></div>
+      <svg v-if="mounted" :viewBox="`0 0 ${width} ${height}`" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="index-haze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--kcq-accent)" stop-opacity=".24" />
+            <stop offset="1" stop-color="var(--kcq-accent)" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <g v-if="done >= total" class="comparison">
+          <path v-if="area" :d="area" fill="url(#index-haze)" />
+          <path :d="path" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+        </g>
+        <g v-for="(bar, i) in bars" :key="bar.timestamp" :class="bar.close >= bar.open ? 'rise' : 'fall'">
+          <line :x1="x(i)" :x2="x(i)" :y1="y(bar.high)" :y2="y(bar.low)" stroke="currentColor" />
+          <rect :x="x(i) - stride * 0.27" :y="y(Math.max(bar.open, bar.close))" :width="stride * 0.54"
+            :height="Math.max(1.5, Math.abs(y(bar.close) - y(bar.open)))" rx="0.7" fill="currentColor" />
+        </g>
+        <g v-if="selected !== undefined" class="cursor">
+          <line :x1="x(selected)" :x2="x(selected)" y1="0" :y2="height" stroke-dasharray="4 4" />
+          <circle :cx="x(selected)" :cy="y(current.close)" r="4" />
+        </g>
+      </svg>
+      <div v-if="done >= 2" class="guide" :style="{ top: percent(y(last.close)) }"></div>
+      <div class="endpoint stock" :style="{ top: percent(y(last.close)) }">
+        <span>{{ t("home.chart.name") }}</span>
+        <strong :class="last.close >= bars[0]!.close ? 'rise' : 'fall'">{{ change(last.close) }}</strong>
+      </div>
+      <div v-if="done >= total && benchmark !== null" class="endpoint benchmark" :style="{ top: percent(y(benchmark)) }">
+        <span>{{ t("home.agent.chart.comparison") }}</span>
+        <strong>{{ change(benchmark) }}</strong>
+      </div>
+    </div>
+    <div class="dates"><span v-for="date in dates" :key="date">{{ date }}</span></div>
   </figure>
 </template>
 <style scoped>
 .agent-chart {
-  position: relative;
+  --label-space: clamp(120px, 12vw, 174px);
   margin: 0;
-  aspect-ratio: 600 / 320;
-  background: var(--klc-color-chart-background);
+  padding: clamp(22px, 3vw, 44px);
+  font-variant-numeric: tabular-nums;
+  color: var(--kcq-ink-soft);
+  font-size: 14px;
 }
-.agent-chart svg {
+figcaption, .symbol, .quote, .dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+figcaption, .dates { justify-content: space-between; }
+.symbol img { border-radius: 50%; }
+.symbol strong { font-size: 20px; color: var(--kcq-ink); }
+.quote { flex-direction: row-reverse; }
+.quote strong { font: 600 24px/1.15 var(--kcq-font-display); color: var(--kcq-ink); }
+.plot, .dates { margin-right: var(--label-space); }
+.plot { position: relative; height: clamp(236px, 23vw, 350px); margin-top: 32px; cursor: crosshair; touch-action: pan-y; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plot svg * { vector-effect: non-scaling-stroke; }
+.tick, .guide { position: absolute; width: 100%; border-top: 1px solid var(--kcq-grid); }
+.dates { margin-top: 20px; font-size: 13px; }
+.rise { color: var(--kcq-up); }
+.fall { color: var(--kcq-down); }
+.cursor { stroke: var(--kcq-ink-soft); fill: var(--kcq-ink); }
+.guide { border-top: 1px dashed color-mix(in oklab, var(--kcq-ink) 32%, transparent); }
+.endpoint {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  left: 100%;
+  padding-left: clamp(12px, 2vw, 32px);
+  width: var(--label-space);
+  transform: translateY(-50%);
+  display: grid;
+  gap: 4px;
+  font-weight: 500;
 }
-.agent-grid {
-  stroke: var(--kcq-grid);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-.agent-wick {
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-.is-up .agent-wick {
-  stroke: var(--kcq-up);
-}
-.is-up .agent-body {
-  fill: var(--kcq-up);
-}
-.is-down .agent-wick {
-  stroke: var(--kcq-down);
-}
-.is-down .agent-body {
-  fill: var(--kcq-down);
-}
-/* Lines draw in along their own length (pathLength = 1), only when the call completes. */
-.agent-comparison,
-.agent-drawing {
-  fill: none;
-  /* Uniform scale (aspect-ratio above), so the dash runs along pathLength without non-scaling-stroke. */
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 700ms var(--klc-motion-ease-out);
-}
-.agent-comparison {
-  stroke: var(--kcq-ink-2);
-  stroke-width: 2;
-}
-.agent-drawing {
-  stroke: var(--kcq-accent);
-  stroke-width: 2;
-}
-.agent-comparison[data-on],
-.agent-drawing[data-on] {
-  stroke-dashoffset: 0;
-}
-.agent-chip,
-.agent-price {
+.endpoint strong { font: 600 clamp(24px, 2.35vw, 36px)/1.06 var(--kcq-font-display); letter-spacing: -0.03em; }
+.benchmark strong, .comparison { color: var(--kcq-accent-ink); }
+.benchmark::before {
+  content: "";
   position: absolute;
-  opacity: 0;
-  translate: 0 4px;
-  transition:
-    opacity var(--klc-motion-dur-base) var(--klc-motion-ease-out),
-    translate var(--klc-motion-dur-base) var(--klc-motion-ease-out);
+  top: 50%;
+  left: 0;
+  transform: translate(-100%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kcq-accent-ink);
+  box-shadow: 0 0 0 5px var(--kcq-accent-wash);
 }
-.agent-chip[data-on],
-.agent-price[data-on] {
-  opacity: 1;
-  translate: 0 0;
+@media (prefers-reduced-motion: no-preference) {
+  .comparison, .benchmark { animation: reveal 350ms ease-out; }
+  @keyframes reveal { from { opacity: 0; } }
 }
-.agent-chip {
-  padding: var(--klc-space-2) var(--klc-space-8);
-  border: 1px solid var(--kcq-rule);
-  border-radius: var(--klc-radius-sm);
-  background: color-mix(in oklab, var(--klc-color-chart-background) 86%, transparent);
-  color: var(--kcq-ink);
-  text-transform: none;
-  letter-spacing: 0;
-  white-space: nowrap;
-}
-.agent-pane {
-  top: var(--klc-space-8);
-  left: var(--klc-space-8);
-}
-.agent-search {
-  top: var(--klc-space-8);
-  left: calc(var(--klc-space-8) + 9.5rem);
-  border-color: var(--kcq-accent);
-}
-.agent-comparison-label {
-  right: 13%;
-  margin-top: calc(-1 * var(--klc-space-24));
-  color: var(--kcq-ink-2);
-}
-/* The price-label chip of a KCQ horizontal-line drawing, on the right axis. */
-.agent-price {
-  right: var(--klc-space-4);
-  translate: 0 -50%;
-  padding: var(--klc-space-2) var(--klc-space-4);
-  border-radius: var(--klc-radius-sm);
-  background: var(--kcq-accent-strong);
-  color: var(--klc-color-ui-on-accent);
-  font-size: var(--klc-text-12-font-size);
-  line-height: var(--klc-text-11-mono-line-height);
-}
-.agent-price[data-on] {
-  translate: 0 -50%;
-}
-@media (max-width: 479px) {
-  .agent-search {
-    top: calc(var(--klc-space-8) + var(--klc-space-24));
-    left: var(--klc-space-8);
-  }
+@media (max-width: 720px) {
+  .agent-chart { font-size: 12px; --label-space: 80px; padding: 20px 14px; }
+  .symbol strong { font-size: 16px; }
+  .symbol img { width: 24px; height: 24px; }
+  .symbol { gap: 8px; }
+  .quote { width: 100%; flex-direction: row; align-items: baseline; }
+  .plot { height: 196px; margin-top: 22px; }
+  .dates span:nth-child(even) { display: none; }
+  .dates { font-size: 11px; gap: 0; margin-top: 16px; }
+  .endpoint { padding-left: 8px; font-size: 11px; }
+  .endpoint strong { font-size: 17px; }
+  .benchmark::before { width: 5px; height: 5px; }
 }
 </style>

@@ -63,8 +63,8 @@ function devRoutes() {
 }
 
 /**
- * Two entries: index.html is the authenticated app (SPA), public.html the prerendered public
- * pages. The SSR build (`--ssr src/public/entry-server.ts`) only feeds scripts/prerender.mjs.
+ * index.html 是正式工作台，investor-preview.html 是隔离的访客工作台，public.html 用于公开页面。
+ * The SSR build (`--ssr src/public/entry-server.ts`) only feeds scripts/prerender.mjs.
  */
 export default ({ isSsrBuild }) => ({
   root,
@@ -74,7 +74,13 @@ export default ({ isSsrBuild }) => ({
     rollupOptions: {
       ...(isSsrBuild
         ? {}
-        : { input: { index: resolve(root, "index.html"), public: resolve(root, "public.html") } }),
+        : {
+            input: {
+              index: resolve(root, "index.html"),
+              public: resolve(root, "public.html"),
+              preview: resolve(root, "investor-preview.html"),
+            },
+          }),
       onwarn(warning, handler) {
         if (warning.code !== "MODULE_LEVEL_DIRECTIVE") handler(warning);
       },

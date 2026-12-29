@@ -32,6 +32,19 @@ class NginxRoutesTest(unittest.TestCase):
                 self.assertIn(SNIPPET, body, f"location {matcher} loses the security headers")
         self.assertIn(SNIPPET, self.conf.split("location", 1)[0], "server-level snippet")
 
+    def test_only_investor_preview_can_be_framed_on_the_same_origin(self):
+        snippet = (HERE / "kcq.security-headers.conf").read_text()
+        self.assertIn("frame-ancestors $kcq_ancestors;", snippet)
+        self.assertIn("add_header X-Frame-Options $kcq_frame_options always;", snippet)
+        for variable, default, allowed in [
+            ("kcq_frame_options", "DENY", "SAMEORIGIN"),
+            ("kcq_ancestors", "'none'", "'self'"),
+        ]:
+            body = re.search(r"map \$uri \$" + variable + r" \{(.*?)\n\}", self.conf, re.S)
+            self.assertIsNotNone(body)
+            rules = [line.strip() for line in body.group(1).splitlines() if line.strip()]
+            self.assertEqual(rules, [f'default "{default}";', f'/investor-preview.html "{allowed}";'])
+
     def test_spa_shell_only_serves_app_paths(self):
         shell = {matcher for matcher, body in locations(self.conf) if "/index.html" in body}
         self.assertEqual(shell, {"~ ^/app(/.*)?$", "~ ^/settings/profile/?$"})
