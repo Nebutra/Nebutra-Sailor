@@ -39,14 +39,18 @@ const finite = (value, field) => {
   if (!Number.isFinite(number)) throw new Error(`bar ${field} is not a finite number: ${value}`);
   return number;
 };
-const bars = data.items.map((bar) => [
-  finite(bar.timestamp, "timestamp"),
-  finite(bar.open, "open"),
-  finite(bar.high, "high"),
-  finite(bar.low, "low"),
-  finite(bar.close, "close"),
-  finite(bar.volume ?? 0, "volume"),
-]);
+// 日线时间戳对应收盘时刻，盘中的未完成记录不进入历史回放。
+const fetchedAt = new Date();
+const bars = data.items
+  .map((bar) => [
+    finite(bar.timestamp, "timestamp"),
+    finite(bar.open, "open"),
+    finite(bar.high, "high"),
+    finite(bar.low, "low"),
+    finite(bar.close, "close"),
+    finite(bar.volume ?? 0, "volume"),
+  ])
+  .filter(([timestamp]) => timestamp <= fetchedAt.getTime());
 const text = (value, field) => {
   if (typeof value !== "string" || !/^[\w:.-]{1,64}$/.test(value))
     throw new Error(`unexpected ${field}: ${value}`);
@@ -64,7 +68,7 @@ writeFileSync(
     period: text(HERO_QUERY.period, "period"),
     adjustment: text(HERO_QUERY.adjustment, "adjustment"),
     timezone: "Asia/Shanghai",
-    fetchedAt: new Date().toISOString(),
+    fetchedAt: fetchedAt.toISOString(),
     columns: ["timestamp", "open", "high", "low", "close", "volume"],
     bars,
   })}\n`,

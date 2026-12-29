@@ -1,6 +1,6 @@
 /**
  * The agent replay's state, scoped to the agent section's subtree (VueUse `createInjectionState`):
- * the transcript, the chart, the glyph and the scrubber read one step counter instead of each
+ * the steps, the chart and the scrubber read one step counter instead of each
  * keeping its own. `step` is the number of completed calls; while playing, call `step` is the one
  * running. Prerender and reduced motion show the final state; the replay is interruptible at any
  * step (research K3) and never animates on its own under reduced motion (K4).
@@ -31,10 +31,7 @@ export const [useProvideReplay, useReplay] = createInjectionState((total: number
   );
 
   function play() {
-    if (reduced.value) {
-      step.value = total;
-      return;
-    }
+    // 减少动态效果时禁用滚动联动，仍允许手动发起逐步播放。
     if (step.value >= total) step.value = 0;
     playing.value = true;
     timer.resume();
