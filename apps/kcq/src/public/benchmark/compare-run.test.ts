@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   axisTicks,
+  compareScene,
   COMPARE_RUN,
   COMPARE_RUN_FILES,
   roundRange,
@@ -36,6 +37,15 @@ describe("chart-library comparison run", () => {
       expect(values).toEqual([...values].sort((a, b) => a - b));
       expect(rows.every((row) => row.scenario.maLines === lines && row.scenario.visibleBars === bars)).toBe(true);
     }
+  });
+
+  it.each(scenes)("tracks KCQ's fastest renderer and frame share at $bars bars and $lines MAs", ({ bars, lines }) => {
+    const scene = compareScene(COMPARE_RUN, bars, lines);
+    const rows = tierRows(COMPARE_RUN, bars, lines);
+    expect(scene.rows).toEqual(rows);
+    expect(scene.best).toEqual(rows.find((row) => row.kcq));
+    const frame = scene.best.scenario.mainThreadMsPerFrame;
+    expect(scene.budgetPercent).toBeCloseTo((frame / COMPARE_RUN.configuration.refreshIntervalMs) * 100);
   });
 
   it("keeps every mean inside its round range, and every round on the shared axis", () => {

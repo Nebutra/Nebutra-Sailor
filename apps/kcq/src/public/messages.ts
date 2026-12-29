@@ -294,16 +294,10 @@ const en = {
       promptDone: "Prompt copied",
     },
     performance: {
-      line1: "Every millisecond counts.",
-      line2: "Top-tier engine speed.",
-      body: "With {bars} visible candles and {lines} moving averages on screen, KCQ draws each frame in {ms} ms of main-thread time — leaving the rest of the frame budget for your scripts and AI agent.",
-      cta: "Explore full benchmark",
-      kpis: {
-        frame: "Main-thread cost per frame at {bars} bars & {lines} MAs",
-        budget: "Share of a 60 Hz ({budget} ms) browser frame budget",
-        lighter: "Lighter main-thread cost than {library} on the same scene",
-        backends: "Hardware-accelerated renderers with device-pixel snapping",
-      },
+      heading: "Rendering performance",
+      cta: "Full benchmark",
+      best: "Fastest KCQ renderer",
+      budget: "Frame budget at {hz} Hz",
     },
     workstation: {
       alt: "The KLineChartQuant multi-tab workstation: Kweichow Moutai, BTC/USDT and Apple open in tabs, daily candles with Bollinger bands, a MACD pane, a trend line and the agent panel.",
@@ -571,7 +565,7 @@ const en = {
       tier: "{count} bars",
       lines: "Moving averages",
       line: "{count} MAs",
-      note: "Bars are the mean of {frames} frames × {rounds} rounds; the line spans the fastest and slowest round. A 60 Hz frame is {budget} ms.",
+      note: "Mean of {rounds} runs at {frames} frames each. Whiskers show the range across runs.",
     },
     proof: {
       heading: "The denser the chart, the clearer the difference.",
@@ -929,16 +923,10 @@ const zh: PublicMessages = {
       promptDone: "已复制",
     },
     performance: {
-      line1: "毫秒必争",
-      line2: "顶级渲染性能",
-      body: "{bars} 根可见 K\u00a0线与 {lines} 条均线同屏滚动时，KCQ 单帧主线程耗时仅 {ms} ms——把充裕的帧预算留给你的策略脚本与 AI 智能体。",
-      cta: "查看完整基准测试",
-      kpis: {
-        frame: "{bars} 根 K 线 + {lines} 条均线同屏每帧主线程耗时",
-        budget: "60 Hz（{budget} ms）单帧浏览器时间预算占比",
-        lighter: "绘制同一高密场景相比 {library} 更轻的主线程开销",
-        backends: "三大硬件加速渲染后端自动降级与物理像素对齐",
-      },
+      heading: "渲染性能实测",
+      cta: "完整测试报告",
+      best: "KCQ 最快渲染后端",
+      budget: "占 {hz} Hz 单帧预算",
     },
     workstation: {
       alt: "KLineChartQuant 多标签工作台：顶部标签栏同时打开贵州茅台、BTC/USDT 与 Apple，主图展示茅台日线叠加布林带、MACD 副图、趋势线与智能体面板。",
@@ -1182,10 +1170,10 @@ const zh: PublicMessages = {
       caption: "每帧主线程耗时",
       lower: "越低越好",
       tiers: "可见 K 线数",
-      tier: "{count} 根",
+      tier: "{count} 根 K 线",
       lines: "均线条数",
       line: "{count} 条均线",
-      note: "柱为 {frames} 帧 × {rounds} 轮的均值，细线标出最快与最慢的一轮。60 Hz 下一帧为 {budget} ms。",
+      note: "每轮 {frames} 帧，取 {rounds} 轮均值。细线表示各轮耗时范围。",
     },
     proof: {
       heading: "K\u00a0线越密，越见真章。",

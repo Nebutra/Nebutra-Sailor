@@ -168,6 +168,15 @@ export function axisTicks(run: CompareRun): number[] {
   return Array.from({ length: top + 1 }, (_, index) => index);
 }
 
+/** 每个场景只在 KCQ 后端中取最短均值，排名仍包含所有库。 */
+export function compareScene(run: CompareRun, bars: number, lines: number) {
+  const rows = tierRows(run, bars, lines);
+  const best = rows.find((row) => row.kcq);
+  if (!best) throw new Error(`The comparison run has no KCQ scenario at ${bars} bars, ${lines} lines`);
+  const budgetPercent = (best.scenario.mainThreadMsPerFrame / run.configuration.refreshIntervalMs) * 100;
+  return { rows, best, budgetPercent };
+}
+
 /**
  * The figures the page sells with, all from the run, in the heaviest scene (most bars, most moving
  * averages): KCQ's best backend there (the hero's number and its share of one frame), the heaviest
@@ -176,23 +185,18 @@ export function axisTicks(run: CompareRun): number[] {
  */
 export function highlights(run: CompareRun) {
   const { visibleBars, maLines } = run.configuration;
-  const bestAt = (bars: number, lines: number) => {
-    const row = tierRows(run, bars, lines).find((candidate) => candidate.kcq);
-    if (!row) throw new Error(`The comparison run has no KCQ scenario at ${bars} bars, ${lines} lines`);
-    return row;
-  };
   const bars = Math.max(...visibleBars);
   const lines = Math.max(...maLines);
   const fewestBars = Math.min(...visibleBars);
   const fewestLines = Math.min(...maLines);
-  const best = bestAt(bars, lines);
-  const heaviest = tierRows(run, bars, lines).at(-1);
+  const { best, rows, budgetPercent } = compareScene(run, bars, lines);
+  const heaviest = rows.at(-1);
   if (!heaviest || heaviest.kcq) throw new Error("The comparison run has no competitor heavier than KCQ");
   const heaviestFewer = tierRows(run, bars, fewestLines).find((row) => row.subject.id === heaviest.subject.id);
   if (!heaviestFewer) throw new Error(`The comparison run has no ${heaviest.subject.id} scenario at ${fewestLines} lines`);
   const ms = best.scenario.mainThreadMsPerFrame;
-  const sparse = bestAt(fewestBars, lines).scenario;
-  const lighter = bestAt(bars, fewestLines).scenario;
+  const sparse = compareScene(run, fewestBars, lines).best.scenario;
+  const lighter = compareScene(run, bars, fewestLines).best.scenario;
   return {
     bars,
     lines,
@@ -200,7 +204,7 @@ export function highlights(run: CompareRun) {
     heaviest,
     ratio: heaviest.scenario.mainThreadMsPerFrame / ms,
     // "Under N%": the next whole percent above the measured share, so the claim always holds.
-    share: Math.floor((ms / run.configuration.refreshIntervalMs) * 100) + 1,
+    share: Math.floor(budgetPercent) + 1,
     growth: { from: sparse.actualVisibleBars, to: best.scenario.actualVisibleBars, rate: ms / sparse.mainThreadMsPerFrame - 1 },
     indicators: {
       from: fewestLines,
