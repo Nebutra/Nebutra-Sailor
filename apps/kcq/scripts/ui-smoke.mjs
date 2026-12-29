@@ -245,9 +245,7 @@ async function workbench(page, id, colorScheme) {
   await help(page, `${id}-exchange`);
   await page.getByRole("button", { name: /默认布局/ }).click();
   await page.getByText("创建新布局", { exact: true }).click();
-  const naming = page
-    .getByRole("dialog")
-    .filter({ has: page.getByLabel("布局名称", { exact: true }) });
+  const naming = page.getByRole("dialog", { name: "创建新布局", exact: true });
   await bounds(naming);
   const name = naming.getByLabel("布局名称", { exact: true });
   await name.focus();
@@ -259,12 +257,12 @@ async function workbench(page, id, colorScheme) {
   );
   await close(page, naming);
   await page.getByRole("button", { name: "指标", exact: true }).click();
-  const indicators = page.getByRole("dialog");
+  const indicators = page.getByRole("dialog", { name: "指标", exact: true });
   await bounds(indicators);
   await close(page, indicators);
   await page.getByRole("button", { name: "选择商品", exact: true }).scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "选择商品", exact: true }).click();
-  const symbols = page.getByRole("dialog");
+  const symbols = page.getByRole("dialog", { name: "搜索", exact: true });
   await bounds(symbols);
   const search = symbols.locator(".search-field input").first();
   await search.focus();
@@ -290,7 +288,7 @@ async function workbench(page, id, colorScheme) {
   );
   assert.equal(await composer.evaluate((element) => getComputedStyle(element).resize), "none");
   await panel.getByRole("button", { name: "模型设置", exact: true }).click();
-  const agentSettings = page.getByRole("dialog");
+  const agentSettings = page.getByRole("dialog", { name: "设置", exact: true });
   await bounds(agentSettings);
   await agentSettings.getByText("Nebutra", { exact: true }).waitFor();
   await agentSettings.screenshot({ path: resolve(output, `${id}-agent-settings.png`) });
