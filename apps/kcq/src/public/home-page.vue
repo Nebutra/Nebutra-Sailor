@@ -6,7 +6,7 @@
   4. HomeAgent: 真实行情与 AI 工具分步回放
   5. HomePerformance: 按场景切换的渲染性能实测
   6. HomeDevelopers: Vue 工作台接入示例、许可和行情连接器
-  7. HomeCta: Cosmic horizon closing manifesto + 3-column vertical-accent portal links
+  7. HomeCta: 打开图表与开发者接入入口
 -->
 <script setup lang="ts">
 import HomeAgent from "./home/home-agent.vue";

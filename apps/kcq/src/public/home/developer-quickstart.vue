@@ -13,7 +13,7 @@ import { useExampleTabs } from "./use-example-tabs";
 const vueIcon = files.find((file) => file.id === "vue")!.icon;
 const { t } = useI18n();
 const { locale } = usePublicLocale();
-const { active, onKey } = useExampleTabs(files.length);
+const { active, onClick, onKey } = useExampleTabs(files.length);
 </script>
 <template>
   <div class="integration">
@@ -75,8 +75,9 @@ const { active, onKey } = useExampleTabs(files.length);
             :aria-controls="`panel-${file.id}`"
             :tabindex="active === index ? 0 : -1"
             translate="no"
-            @click="active = index"
+            @click="onClick($event, index)"
           >
+            <span class="tab-face" aria-hidden="true" />
             <img :src="file.icon" alt="" width="17" height="17" />
             {{ file.file }}
           </button>
@@ -91,20 +92,23 @@ const { active, onKey } = useExampleTabs(files.length);
           :done="t('home.developers.copied')"
         />
       </div>
-      <div
-        v-for="(file, index) in files"
-        v-show="active === index"
-        :id="`panel-${file.id}`"
-        :key="file.id"
-        role="tabpanel"
-        tabindex="0"
-        :aria-labelledby="`tab-${file.id}`"
-      >
-        <pre translate="no"><code v-html="file.html" /></pre>
-        <div class="hint">
-          <KcqIcon name="code" :size="16" />
-          <span>{{ t(`home.developers.hints.${file.id}`) }}</span>
-          <a :href="docsPath(locale, file.docs)">{{ t("home.developers.guide") }} <KcqIcon name="arrow" :size="14" /></a>
+      <div class="panels">
+        <div
+          v-for="(file, index) in files"
+          :inert="active !== index"
+          :aria-hidden="active !== index"
+          :id="`panel-${file.id}`"
+          :key="file.id"
+          role="tabpanel"
+          tabindex="0"
+          :aria-labelledby="`tab-${file.id}`"
+        >
+          <pre translate="no"><code v-html="file.html" /></pre>
+          <div class="hint">
+            <KcqIcon name="code" :size="16" />
+            <span>{{ t(`home.developers.hints.${file.id}`) }}</span>
+            <a :href="docsPath(locale, file.docs)">{{ t("home.developers.guide") }} <KcqIcon name="arrow" :size="14" /></a>
+          </div>
         </div>
       </div>
     </div>
@@ -219,8 +223,10 @@ h2 {
   padding: 9px 12px;
   border-bottom: 1px solid var(--kcq-rule);
 }
-[role="tablist"] { gap: 4px; }
+/* 让运动中的底板始终位于两个文件名下方。 */
+[role="tablist"] { isolation: isolate; gap: 4px; }
 [role="tab"] {
+  position: relative;
   gap: 8px;
   background: transparent;
   border: 0;
@@ -231,16 +237,55 @@ h2 {
   font-weight: 500;
   color: var(--kcq-ink-soft);
   cursor: pointer;
-  transition: background-color var(--klc-motion-dur-fast);
+  transition: color var(--klc-motion-dur-press) var(--klc-motion-ease-out);
 }
-[role="tab"]:hover { background: var(--kcq-hover); }
-[role="tab"][aria-selected="true"] {
-  color: var(--kcq-ink);
+.tab-face {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  visibility: hidden;
+  pointer-events: none;
+  border-radius: inherit;
   background: var(--kcq-raised);
   box-shadow: inset 0 0 0 1px var(--kcq-rule);
+  transform-origin: left center;
 }
-[role="tabpanel"] { outline-offset: -3px; border-radius: 0 0 18px 18px; }
+[role="tab"][aria-selected="true"] { color: var(--kcq-ink); }
+[role="tab"][aria-selected="true"] .tab-face { visibility: visible; }
+@media (hover: hover) and (pointer: fine) {
+  [role="tab"]:hover { color: var(--kcq-ink); }
+}
+/* 共用网格行，用较高文件撑开编辑器，切换不推动下方的行情目录。 */
+.panels {
+  display: grid;
+  overflow: clip;
+}
+[role="tabpanel"] {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  outline-offset: -3px;
+  border-radius: 0 0 18px 18px;
+}
+[role="tabpanel"][inert] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [role="tabpanel"] {
+    transition:
+      opacity 160ms ease-out 50ms,
+      transform 240ms var(--klc-motion-ease-out);
+  }
+  [role="tabpanel"][inert] {
+    transform: translateX(-8px);
+    transition: opacity 90ms ease-in, transform 140ms ease-out;
+  }
+  [role="tabpanel"]:not([inert]) ~ [inert] { transform: translateX(8px); }
+}
 pre {
+  flex: 1;
   counter-reset: line;
   padding: clamp(18px, 2vw, 28px) 16px;
   font: 400 clamp(12px, 1vw, 14px) / 1.7 var(--kcq-font-mono);

@@ -31,7 +31,7 @@ const items = computed(() =>
         :hreflang="item.lang"
         :lang="item.lang"
         :aria-current="item.id === props.locale ? 'true' : undefined"
-        :title="item.label"
+        :aria-label="item.label"
         @click="storeLocale(browserStorage(), item.id)"
       >
         {{ item.short }}
