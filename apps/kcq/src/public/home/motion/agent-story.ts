@@ -1,120 +1,79 @@
-/**
- * The one pinned, scrubbed product story (founder motion spec), desktop only: the agent console
- * sticks under the header while the chapter list beside it scrolls past, and the scroll position
- * drives the replay (the prompt is typed, then each call lands, chapter by chapter). Scrolling back
- * reverses it; the scrubber buttons still take over at any time. Mobile, touch, short screens and
- * reduced motion get no pin: the chapters are tap-through steps instead.
- *
- * The pin is CSS `position: sticky` inside the story track (home-agent.vue): the stage's bottom
- * margin (a fifth of a screen) is the pinned runway, and the story starts while the stage is still
- * rising into place, so the page carries no tall empty column. The compositor holds the console in place:
- * no main-thread pin switch, no pin-spacer reflow. Progress is read from the track's box at most
- * once per frame, from a passive scroll listener that exists only while the story is near the
- * viewport. This replaced the GSAP scroll plugin, which keeps a requestAnimationFrame loop running
- * for the whole visit once registered (perf audit 2026-10-10: 60–120 callbacks a second at rest).
- */
+/** 图表随视口内的可见高度连续推进，滚动方向、速度和停留时间都由用户决定。 */
+import { useIntersectionObserver, usePreferredReducedMotion } from "@vueuse/core";
+import { computed, shallowRef, watchPostEffect } from "vue";
 
-const STORY =
-  "(min-width: 1024px) and (min-height: 720px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
-
-export interface AgentStory {
-  revert(): void;
+/** 把某一段滚动距离映射到 0 到 1，超过两端时保持首尾画面。 */
+function segment(position: number, start: number, end: number) {
+  return Math.min(1, Math.max(0, (position - start) / (end - start)));
 }
 
-export interface AgentStoryOptions {
-  /** The track the console sticks inside; its extra height over the console is the scroll distance. */
-  track(): HTMLElement | null | undefined;
-  onEnable(active: boolean): void;
-  onProgress(progress: number): void;
+/** 以图表高度为单位。横屏时缩短有效行程，保证标题滚出视口前完成对比。 */
+export function storyProgress(top: number, height: number, viewport: number) {
+  const distance = Math.min(height, viewport * 0.82);
+  return distance > 0 ? segment(viewport - top, 0, distance) : 1;
 }
 
-/**
- * 0 when the track's top is `lead` px below the pin line, 1 when the pinned stage meets the track's
- * end (viewport px). The lead lets the story play while the stage rises into place, so the pinned
- * runway (the track's extra height) can stay short.
- */
-export function storyProgress(
-  pinTop: number,
-  pinnedHeight: number,
-  trackTop: number,
-  trackHeight: number,
-  lead = 0,
-) {
-  const distance = trackHeight - pinnedHeight + lead;
-  if (distance <= 0) return 1;
-  return Math.min(1, Math.max(0, (pinTop + lead - trackTop) / distance));
-}
-
-/** Where the story starts: the stage's top at 70% of the viewport, its window mostly in view. */
-export const STORY_START = 0.7;
-
-export function createAgentStory(pinned: HTMLElement, options: AgentStoryOptions): AgentStory {
-  const media = window.matchMedia(STORY);
-  let stop: (() => void) | undefined;
-
-  const start = () => {
-    options.onEnable(true);
-    let frame = 0;
-    let listening = false;
-    /** Report changes only (as the GSAP plugin's onUpdate did): a scroll before the pin starts
-     *  must not reset a replay the visitor started with the play button. */
-    let last = Number.NaN;
-    const update = () => {
-      frame = 0;
-      const track = options.track();
-      if (!track) return;
-      const pinTop = Number.parseFloat(getComputedStyle(pinned).top) || 0;
-      const box = track.getBoundingClientRect();
-      const viewport = window.innerHeight;
-      // Off screen the story rests finished, so a full-page capture, a jump link or a fast fling
-      // past it never leaves a half-told window; it rewinds the moment its edge enters the view.
-      const progress =
-        box.bottom <= 0 || box.top >= viewport
-          ? 1
-          : storyProgress(pinTop, pinned.offsetHeight, box.top, box.height, Math.max(0, viewport * STORY_START - pinTop));
-      if (progress === last) return;
-      last = progress;
-      options.onProgress(progress);
-    };
-    const schedule = () => {
-      frame ||= requestAnimationFrame(update);
-    };
-    const listen = (on: boolean) => {
-      if (on === listening) return;
-      listening = on;
-      if (on) window.addEventListener("scroll", schedule, { passive: true });
-      else window.removeEventListener("scroll", schedule);
-    };
-    // Scroll work only while the story is within a screen of the viewport; the read on the way out
-    // lands the step on the start or the end even after a fast fling.
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        listen(entry?.isIntersecting ?? false);
-        schedule();
-      },
-      { rootMargin: "100% 0px" },
-    );
-    near.observe(pinned.parentElement ?? pinned);
-    schedule();
-    return () => {
-      near.disconnect();
-      listen(false);
-      cancelAnimationFrame(frame);
-      options.onEnable(false);
-    };
-  };
-
-  const sync = () => {
-    stop?.();
-    stop = media.matches ? start() : undefined;
-  };
-  media.addEventListener("change", sync);
-  sync();
+/** 让标价线从最新交易日往左展开，等基准线的起点进入视口后再从左往右绘制。 */
+export function storyFrame(progress: number) {
   return {
-    revert() {
-      media.removeEventListener("change", sync);
-      stop?.();
-      stop = undefined;
-    },
+    lift: 1 - segment(progress, 0.15, 1),
+    guide: segment(progress, 0.25, 0.58),
+    stock: segment(progress, 0.29, 0.46),
+    comparison: segment(progress, 0.66, 0.98),
+    label: segment(progress, 0.94, 1),
   };
+}
+
+/** 沿已绘制的折线移动光点，不跨越缺失的交易日，也不产生新行情。 */
+export function lineTip(prices: readonly (number | null)[], fraction: number) {
+  const index = fraction * (prices.length - 1);
+  const left = prices[Math.floor(index)];
+  const right = prices[Math.ceil(index)];
+  if (left == null || right == null) return;
+  return { index, value: left + (right - left) * (index % 1) };
+}
+
+/** 仅在图表附近监听滚动。首屏预渲染、离屏和减少动态效果都保留完整图表。 */
+export function useAgentStory() {
+  const stage = shallowRef<HTMLElement>();
+  const nearby = shallowRef(false);
+  const motion = usePreferredReducedMotion();
+  const progress = shallowRef(1);
+  const frame = computed(() => storyFrame(progress.value));
+
+  useIntersectionObserver(stage, ([entry]) => {
+    if (entry) nearby.value = entry.isIntersecting;
+  }, { rootMargin: "100% 0px" });
+
+  watchPostEffect((cleanup) => {
+    const el = stage.value;
+    if (!el || !nearby.value || motion.value === "reduce") {
+      progress.value = 1;
+      return;
+    }
+    let pending = 0;
+    // 只量未做位移的外框，避免视差改变自身进度。
+    const measure = () => {
+      pending = 0;
+      const { top, height } = el.getBoundingClientRect();
+      progress.value = storyProgress(top, height, window.innerHeight);
+    };
+    // 同帧内滚轮、触摸和尺寸变更只触发一次布局读取，静止时不轮询。
+    function schedule() {
+      pending ||= requestAnimationFrame(measure);
+    }
+    const resize = new ResizeObserver(schedule);
+    resize.observe(el);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    measure();
+    cleanup(() => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      resize.disconnect();
+      cancelAnimationFrame(pending);
+    });
+  });
+
+  return { stage, frame };
 }

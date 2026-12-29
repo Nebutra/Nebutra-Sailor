@@ -1,13 +1,4 @@
-/**
- * GSAP for /home, loaded lazily so it never sits on the first-paint path. It owns the hero
- * timeline (founder motion spec 2026-10-09). The pinned agent story is CSS sticky plus a
- * scroll read (agent-story.ts): the GSAP scroll plugin kept a rAF loop alive for the whole
- * visit (perf audit 2026-10-10). Everything else is CSS/WAAPI. One owner per element and
- * property: GSAP never animates a property a CSS transition also animates on the same element.
- *
- * Eases approximate the motion tokens: `power4.out` ≈ --klc-motion-ease-out
- * cubic-bezier(0.23, 1, 0.32, 1).
- */
+/** 首屏按需加载 GSAP，行情对比图独立使用被动滚动监听，避免空闲页面持续刷新。 */
 export const EASE_OUT = "power4.out";
 
 /** Motion is allowed; every GSAP context is created under this query and reverts when it flips. */
