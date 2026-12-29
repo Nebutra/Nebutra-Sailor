@@ -5,12 +5,13 @@ import {
   createSymbolLogoDirectory,
   IconCalendar,
   provideBrowserAppRuntime,
+  provideWorkspaceAppearance,
   type SidePanelDefinition,
   SYMBOL_LOGO_DIRECTORY_KEY,
   WorkspaceContent,
   WorkspaceTabBar,
 } from "@363045841yyt/klinechart";
-import { markRaw, onMounted, provide } from "vue";
+import { computed, markRaw, onMounted, provide } from "vue";
 import EmptySurface from "./empty-surface.vue";
 import HeaderSurface from "./header-surface.vue";
 import HelpSurface from "./help-surface.vue";
@@ -48,7 +49,7 @@ const {
   activateTab,
   closeTab,
   reorderTab,
-  setTabSpec,
+  setTabPresentation,
   chartTheme,
   error,
   onWorkbenchError,
@@ -81,7 +82,9 @@ const cloudSync = useCloudSync({
   userId: () => props.context?.user?.id,
 });
 
-const alerts = provideBrowserAppRuntime(props.marketHost.context, true, onWorkbenchError);
+provideWorkspaceAppearance(initialChartSettings.theme);
+const runtimeAlerts = provideBrowserAppRuntime(props.marketHost.context, true, onWorkbenchError);
+const alerts = computed(() => runtimeAlerts.value);
 let logoStorage: Storage | null = null;
 try {
   logoStorage = window.sessionStorage;
@@ -129,7 +132,7 @@ onMounted(() => scheduleScreenshotFont());
         :tabs="tabs"
         :active-tab-id="activeTabId"
         :workbench="{ chart: { settings: initialChartSettings }, extraPanels: EXTRA_SIDE_PANELS }"
-        @spec-change="setTabSpec"
+        @presentation-change="setTabPresentation"
         @active-controller="onControllerReady"
         @theme-change="onThemeChange"
         @error="onWorkbenchError"

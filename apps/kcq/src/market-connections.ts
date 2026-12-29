@@ -21,6 +21,45 @@ function isConnection(value: unknown): value is MarketConnection {
     (key) => typeof Object.getOwnPropertyDescriptor(value, key)?.value === "string",
   );
 }
+interface GatewayBars {
+  periods: string[];
+  adjustments: string[];
+}
+
+interface GatewayInstrument {
+  assetClass: string;
+  sessionId: string;
+  symbol: string;
+  exchange: string;
+  capabilities: { bars: GatewayBars };
+}
+
+function gatewayBars({ periods, adjustments }: GatewayBars) {
+  return { periods, adjustments, maxBarsPerRequest: 500 };
+}
+
+const GATEWAY_MODELS = [
+  {
+    id: "US",
+    timeZone: "America/New_York",
+    sessions: [{ open: 570, close: 960 }],
+    tradingDays: [1, 2, 3, 4, 5],
+  },
+  {
+    id: "BYOK_CRYPTO",
+    timeZone: "UTC",
+    sessions: [{ open: 0, close: 1440 }],
+    tradingDays: [0, 1, 2, 3, 4, 5, 6],
+  },
+].map((model) => ({
+  ...model,
+  dayBoundary: { time: "00:00", zone: model.timeZone },
+  slotMinutes: 1,
+  defaultAggregation: "original",
+  supportedAggregations: ["original"],
+  pageLimit: 500,
+}));
+
 const API = "/market/byok/connections";
 export function createMarketConnections(
   context: BrowserAuthContext | null,
@@ -38,41 +77,64 @@ export function createMarketConnections(
     headers.set("X-KCQ-Workspace", workspace);
     return fetchImpl(input, { ...init, headers, credentials: "same-origin", cache: "no-store" });
   };
-  // The deployed Twelve Data gateway owns V1 credentials and still speaks
-  // the original instrument vocabulary. Convert only at its transport boundary.
-  const marketFetch: typeof fetch = async (input, init) => {
-    const url = new URL(input instanceof Request ? input.url : input, origin);
-    if (url.pathname.endsWith("/instruments/search")) {
-      const query = JSON.parse(String(init?.body));
-      const { instrumentTypes, ...params } = query;
-      const response = await authenticatedFetch(input, {
-        ...init,
-        body: JSON.stringify({ ...params, assetClasses: instrumentTypes }),
-      });
-      if (!response.ok) return response;
-      const body = await response.json();
+  // Only the authenticated gateway uses V1. External providers retain their own transport.
+  const marketFetch: typeof fetch = async (request, init) => {
+    const gateway = new URL(request instanceof Request ? request.url : request, origin);
+    gateway.pathname = gateway.pathname.replace("/api/v2/market-data/", "/api/v1/market-data/");
+    const input = gateway.href;
+    let options = init;
+    if (typeof init?.body === "string") {
+      const payload = JSON.parse(init.body);
+      if (gateway.pathname.endsWith("/instruments/search")) {
+        const { instrumentTypes, ...params } = payload;
+        options = { ...init, body: JSON.stringify({ ...params, assetClasses: instrumentTypes }) };
+      } else if (gateway.pathname.endsWith("/bars")) {
+        const { id, providerRef } = payload.instrument;
+        options = {
+          ...init,
+          body: JSON.stringify({ ...payload, instrument: { id, ...providerRef } }),
+        };
+      }
+    }
+    const response = await authenticatedFetch(input, options);
+    if (!response.ok) return response;
+    const { data, requestId } = await response.json();
+    if (gateway.pathname.endsWith("/bars")) {
+      return Response.json({ requestId, data: { items: data.items, olderData: data.olderData } });
+    }
+    if (gateway.pathname.endsWith("/instruments/search")) {
       return Response.json({
-        ...body,
+        requestId,
         data: {
-          ...body.data,
-          items: body.data.items.map(({ assetClass, ...item }: Record<string, unknown>) => ({
-            ...item,
-            instrumentType: item.instrumentType ?? assetClass,
-          })),
+          items: data.items.map(
+            ({ assetClass, sessionId, capabilities, ...item }: GatewayInstrument) => ({
+              ...item,
+              instrumentType: assetClass,
+              marketModelId: sessionId,
+              providerRef: { symbol: item.symbol, exchange: item.exchange },
+              capabilities: {
+                bars: gatewayBars(capabilities.bars),
+                tradingCalendar: false,
+                timeShare: false,
+              },
+            }),
+          ),
         },
       });
     }
-    const response = await authenticatedFetch(input, init);
-    if (!response.ok || !url.pathname.endsWith("/probe")) return response;
-    const body = await response.json();
-    const { assetClasses, ...capabilities } = body.data?.capabilities ?? {};
     return Response.json({
-      ...body,
+      requestId,
       data: {
-        ...body.data,
+        protocolVersion: "2",
+        status: data.status,
+        checkedAt: data.checkedAt,
+        marketModels: GATEWAY_MODELS,
         capabilities: {
-          ...capabilities,
-          instrumentTypes: capabilities.instrumentTypes ?? assetClasses,
+          instrumentTypes: data.capabilities.assetClasses,
+          bars: gatewayBars(data.capabilities.bars),
+          aggregations: ["original"],
+          liveBars: false,
+          timeShare: false,
         },
       },
     });

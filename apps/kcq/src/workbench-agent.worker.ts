@@ -31,7 +31,8 @@ const managed = managedAiFetch(send, workspace);
 const baseUrl = self.location.origin + MANAGED_AI_BASE_PATH;
 
 startBrowserAgentHost({
-  settingsDatabaseName: scopedPersistenceName("agent-settings-v3"),
+  settingsDatabaseName: scopedPersistenceName("agent-settings-v9"),
+  legacySettingsDatabaseName: scopedPersistenceName("agent-settings-v3"),
   sessionDatabaseName: scopedPersistenceName("agent-sessions-v3"),
   legacySessionDatabaseName: scopedPersistenceName("agent-sessions"),
   managedProvider: {

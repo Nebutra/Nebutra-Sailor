@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 import { readVueComponent } from "./components.mjs";
 import { detectLanguage, mdxCode, rewriteLinks, semverCompare, takeTitle } from "./markdown.mjs";
 import { decodeHtmlEntities } from "./og.mjs";
-import { packagePages, splitRelease } from "./pages.mjs";
+import {
+  httpApiPages,
+  liveBarsPages,
+  packagePages,
+  readMarketContract,
+  splitRelease,
+} from "./pages.mjs";
 import { chartSource, githubLinks, readPin } from "./source.mjs";
 import { groupTools, minimalInput, schemaRows } from "./tools.mjs";
 
@@ -12,6 +18,23 @@ describe("pinned chart contracts", () => {
     expect(component.props.map((prop: { name: string }) => prop.name)).toContain("symbols");
     expect(component.slots.map((slot: { name: string }) => slot.name)).toContain("toolbar-start");
   }, 180_000); // A clean CI checkout may fetch and build the pinned chart before this contract runs.
+
+  it("publishes current SSE and HTTP contracts in both languages", async () => {
+    const contract = await readMarketContract(chartSource());
+    const options = { links: githubLinks(readPin()) };
+    for (const page of liveBarsPages(contract, options)) {
+      expect(page.content).toContain("/api/v2/market-data/sources/{sourceId}/stream");
+      expect(page.content).toContain("aggregation=original");
+      expect(page.content).toContain("snapshot");
+      expect(page.content).not.toContain("barAggregation");
+    }
+    for (const page of httpApiPages(contract, options)) {
+      expect(page.content).toContain("/api/v2/market-data/bars");
+      expect(page.content).toContain("providerRef");
+      expect(page.content).toContain("beforeTimestamp");
+      expect(page.content).not.toContain("/api/v1/");
+    }
+  }, 180_000);
 
   it("documents script packages with their own source license", () => {
     const pages = packagePages(chartSource({ prepare: false }), { links: githubLinks(readPin()) });

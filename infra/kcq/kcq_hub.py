@@ -36,45 +36,33 @@ MAX_BODY_BYTES = 262_144  # 256 KiB
 MAX_ALERTS_PER_SCOPE = 50
 MCP_PROTOCOL_VERSION = "2025-03-26"
 
-PERIOD_TO_V1: dict[str, str] = {
-    "1": "1min",
-    "1m": "1min",
-    "1min": "1min",
-    "5": "5min",
-    "5m": "5min",
-    "5min": "5min",
-    "15": "15min",
-    "15m": "15min",
-    "15min": "15min",
-    "30": "30min",
-    "30m": "30min",
-    "30min": "30min",
-    "60": "60min",
-    "1h": "60min",
-    "60min": "60min",
-    "240": "4h",
-    "4h": "4h",
-    "D": "daily",
-    "1D": "daily",
-    "daily": "daily",
-    "W": "weekly",
-    "1W": "weekly",
-    "weekly": "weekly",
-    "M": "monthly",
-    "1M": "monthly",
-    "monthly": "monthly",
-}
-
 PERIOD_TO_CANONICAL: dict[str, str] = {
+    "1": "1",
+    "1m": "1",
     "1min": "1",
+    "5": "5",
+    "5m": "5",
     "5min": "5",
+    "15": "15",
+    "15m": "15",
     "15min": "15",
+    "30": "30",
+    "30m": "30",
     "30min": "30",
+    "60": "60",
+    "1h": "60",
     "60min": "60",
+    "240": "240",
     "4h": "240",
+    "D": "D",
+    "1D": "D",
     "daily": "D",
+    "W": "W",
+    "1W": "W",
     "weekly": "W",
-    "monthly": "M",
+    "M": "M",
+    "1M": "M",
+    "monthly": "M"
 }
 
 
@@ -401,7 +389,7 @@ class LocalConnectorClient:
             try:
                 resp = self._post_json(
                     src,
-                    "/api/v1/market-data/instruments/search",
+                    "/api/v2/market-data/instruments/search",
                     {"sourceId": src, "keyword": q, "limit": per_source},
                     timeout=6.0,
                 )
@@ -438,7 +426,7 @@ class LocalConnectorClient:
             ):
                 picked = item
                 break
-        if picked is None and items:
+        if picked is None and items and not exchange:
             picked = items[0]
         if picked is not None:
             inst: dict[str, Any] = {
@@ -450,7 +438,8 @@ class LocalConnectorClient:
                 inst["providerRef"] = picked["providerRef"]
         else:
             if source == "binance":
-                inst = {"id": f"binance:spot:{sym}", "symbol": sym, "exchange": exchange or "BINANCE"}
+                inst = {"id": f"binance:spot:{sym}", "symbol": sym, "exchange": exchange or "BINANCE",
+                        "providerRef": {"market": "spot", "symbol": sym}}
             elif source == "gotdx":
                 exch = exchange or ("SH" if sym.startswith(("6", "5", "9")) else "SZ")
                 market = 1 if exch == "SH" else 0
@@ -462,7 +451,8 @@ class LocalConnectorClient:
                 }
             else:
                 exch = exchange or "NASDAQ"
-                inst = {"id": f"tradingview:{exch}:{sym}", "symbol": sym, "exchange": exch}
+                inst = {"id": f"tradingview:{exch}:{sym}", "symbol": sym, "exchange": exch,
+                        "providerRef": {"exchange": exch, "symbol": sym}}
         with self._lock:
             self._instrument_cache[key] = inst
         return inst
@@ -476,15 +466,18 @@ class LocalConnectorClient:
         limit: int = 60,
         instrument: dict[str, Any] | None = None,
     ) -> list[dict[str, Any]]:
-        v1_period = PERIOD_TO_V1.get(period, "daily")
-        inst = instrument if (instrument and instrument.get("id")) else self.resolve_instrument(source, symbol, exchange)
+        canonical = PERIOD_TO_CANONICAL.get(period, period)
+        # Earlier alerts may contain only the display identity. Resolve the current routing reference.
+        inst = (instrument if instrument and instrument.get("id") and instrument.get("providerRef")
+                else self.resolve_instrument(source, symbol, exchange))
         resp = self._post_json(
             source,
-            "/api/v1/market-data/bars",
+            "/api/v2/market-data/bars",
             {
                 "sourceId": source,
-                "instrument": inst,
-                "period": v1_period,
+                "instrument": {"id": inst["id"], "providerRef": inst["providerRef"]},
+                "period": canonical,
+                "aggregation": "original",
                 "adjustment": "none",
                 "limit": max(2, min(int(limit), 300)),
             },
@@ -650,7 +643,7 @@ def build_superchart_url(
     params.append(("source", source or inferred_source))
     params.append(("exchange", exchange or inferred_exchange))
     if period:
-        canonical = PERIOD_TO_CANONICAL.get(PERIOD_TO_V1.get(period, period), period)
+        canonical = PERIOD_TO_CANONICAL.get(period, period)
         params.append(("period", canonical))
     if indicators:
         cleaned_inds = [i.strip().upper() for i in indicators if i and i.strip()]

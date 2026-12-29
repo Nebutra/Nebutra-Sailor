@@ -1,9 +1,8 @@
 /**
  * Transport-boundary adapter between KCQ's unified Pine/TV timeframe literals (`1`, `5`, `D`, …)
- * and deployed V1 market connectors (`1min`, `5min`, `daily`, …), plus CORS-simple TradingView
+ * and the Twelve Data V1 gateway (`1min`, `5min`, `daily`, …), plus CORS-simple TradingView
  * symbol-logo resolution for the hosted `/market/python` route.
  */
-import type { EventStream, EventStreamHandlers } from "@363045841yyt/klinechart-core/market-data";
 
 const CANONICAL_TO_V1_PERIOD: Readonly<Record<string, string>> = {
   "1": "1min",
@@ -92,7 +91,7 @@ function normalizeResponseBody(pathname: string, body: unknown): unknown {
 }
 
 function isHostedMarketUrl(url: URL, origin: string): boolean {
-  return url.origin === origin && url.pathname.startsWith("/market/");
+  return url.origin === origin && url.pathname.startsWith("/market/byok/");
 }
 
 export function resolveHostedSymbolLogoBase(context: {
@@ -107,7 +106,7 @@ export function resolveHostedSymbolLogoBase(context: {
   const base = configured ?? provider.source.defaultBaseUrl;
   return base === undefined
     ? undefined
-    : `${base.replace(/\/+$/, "")}/api/v1/market-data/symbol-logos`;
+    : `${base.replace(/\/+$/, "")}/api/v2/market-data/symbol-logos`;
 }
 
 export function wrapHostedMarketFetch(fetchImpl: typeof fetch, origin: string): typeof fetch {
@@ -116,7 +115,7 @@ export function wrapHostedMarketFetch(fetchImpl: typeof fetch, origin: string): 
       typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     const url = new URL(rawUrl, origin);
 
-    const logoMatch = /^\/market\/python\/api\/v1\/market-data\/symbol-logos\/([a-z]+)$/.exec(
+    const logoMatch = /^\/market\/python\/api\/v2\/market-data\/symbol-logos\/([a-z]+)$/.exec(
       url.pathname,
     );
     const scannerMarket = logoMatch?.[1];
@@ -137,11 +136,16 @@ export function wrapHostedMarketFetch(fetchImpl: typeof fetch, origin: string): 
       (url.pathname.endsWith("/bars") || url.pathname.endsWith("/trading-calendar"))
     ) {
       try {
-        const parsed = JSON.parse(init.body) as unknown;
+        const parsed: unknown = JSON.parse(init.body);
         if (isRecord(parsed) && typeof parsed.period === "string") {
           nextInit = {
             ...init,
-            body: JSON.stringify({ ...parsed, period: toV1WirePeriod(parsed.period) }),
+            body: JSON.stringify({
+              ...parsed,
+              barAggregation: parsed.aggregation,
+              aggregation: undefined,
+              period: toV1WirePeriod(parsed.period),
+            }),
           };
         }
       } catch {
@@ -169,50 +173,6 @@ export function wrapHostedMarketFetch(fetchImpl: typeof fetch, origin: string): 
       status: response.status,
       statusText: response.statusText,
       headers: response.headers,
-    });
-  };
-}
-
-export function wrapHostedEventStream(
-  openEventStream: (url: string, handlers: EventStreamHandlers) => EventStream,
-  origin: string,
-): (url: string, handlers: EventStreamHandlers) => EventStream {
-  return (rawUrl, handlers) => {
-    let targetUrl = rawUrl;
-    let hosted = false;
-    try {
-      const parsed = new URL(rawUrl, origin);
-      hosted = isHostedMarketUrl(parsed, origin);
-      if (hosted) {
-        const period = parsed.searchParams.get("period");
-        if (period) {
-          parsed.searchParams.set("period", toV1WirePeriod(period));
-          targetUrl = parsed.href;
-        }
-      }
-    } catch {
-      // Leave unparseable URLs untouched.
-    }
-
-    return openEventStream(targetUrl, {
-      onOpen: () => handlers.onOpen(),
-      onError: () => handlers.onError(),
-      onData: (raw) => {
-        if (!hosted || !raw.includes('"hello"')) {
-          handlers.onData(raw);
-          return;
-        }
-        try {
-          const frame = JSON.parse(raw) as unknown;
-          if (isRecord(frame) && frame.type === "hello" && typeof frame.period === "string") {
-            handlers.onData(JSON.stringify({ ...frame, period: toCanonicalPeriod(frame.period) }));
-            return;
-          }
-        } catch {
-          // Pass non-JSON frames straight through.
-        }
-        handlers.onData(raw);
-      },
     });
   };
 }

@@ -490,10 +490,10 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 class="wb-left-btn"
-                :class="{ 'is-selected': activeTool === 'h-line' }"
+                :class="{ 'is-selected': activeTool === 'horizontal-line' }"
                 :aria-label="t('home.hero.stage.tools.hline')"
-                :aria-pressed="activeTool === 'h-line'"
-                @click="selectTool('h-line')"
+                :aria-pressed="activeTool === 'horizontal-line'"
+                @click="selectTool('horizontal-line')"
               >
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
                   <path d="M2 8h12" />

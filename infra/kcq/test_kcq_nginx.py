@@ -72,16 +72,16 @@ class NginxRoutesTest(unittest.TestCase):
     def test_binance_v1_routes_preserve_real_trade_and_stream_contracts(self):
         blocks = locations(self.conf)
         for path in (
-            "/market/binance/api/v1/market-data/instruments/search",
-            "/market/binance/api/v1/market-data/bars",
-            "/market/binance/api/v1/market-data/trades",
-            "/market/binance/api/v1/market-data/trades/range",
-            "/market/binance/api/v1/market-data/sources/binance/probe",
-            "/market/binance/api/v1/market-data/sources/binance/depth",
-            "/market/binance/api/v1/market-data/sources/binance/stream",
-            "/market/binance/api/v1/market-data/sources/binance/trades/stream",
-            "/market/binance/api/v1/market-data/sources/binance/depth/stream",
-            "/market/binance/api/v1/market-data/sources/binance/trades/archive",
+            "/market/binance/api/v2/market-data/instruments/search",
+            "/market/binance/api/v2/market-data/bars",
+            "/market/binance/api/v2/market-data/trades",
+            "/market/binance/api/v2/market-data/trades/range",
+            "/market/binance/api/v2/market-data/sources/binance/probe",
+            "/market/binance/api/v2/market-data/sources/binance/depth",
+            "/market/binance/api/v2/market-data/sources/binance/stream",
+            "/market/binance/api/v2/market-data/sources/binance/trades/stream",
+            "/market/binance/api/v2/market-data/sources/binance/depth/stream",
+            "/market/binance/api/v2/market-data/sources/binance/trades/archive",
         ):
             matching = [(matcher, body) for matcher, body in blocks
                         if matcher.startswith("~ ") and re.search(matcher[2:], path)]
@@ -132,7 +132,7 @@ class NginxRoutesTest(unittest.TestCase):
                     "/llms.txt", "/robots.txt", "/sitemap.xml", "/docs/guides/themes.html", "/zh/docs.html"):
             self.assertRegex(edge(uri), r"^max-age=\d+, stale-while-revalidate=\d+, stale-if-error=\d+$", uri)
         for uri in ("/index.html", "/404.html", "/zh/404.html", "/docs/404.html", "/app", "/settings/profile",
-                    "/market/byok/connections", "/market/tdx/api/v1/market-data/sources/gotdx/stream",
+                    "/market/byok/connections", "/market/tdx/api/v2/market-data/sources/gotdx/stream",
                     "/assets/index-abc123.js", "/docs/_next/static/chunk.js", "/og/home.png", "/health"):
             self.assertEqual(edge(uri), "", uri)
 

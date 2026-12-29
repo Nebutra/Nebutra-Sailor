@@ -4,7 +4,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import ts from "typescript";
+import { pathToFileURL } from "node:url";
 import { kebab, REACT_COMPONENT, VUE_COMPONENT, WEB_COMPONENT } from "./components.mjs";
 import { docsUrl, slug } from "./import-docs.mjs";
 import { frontmatter, hasHan, mdxCode, mdxText, semverCompare } from "./markdown.mjs";
@@ -497,44 +497,45 @@ export function packagePages(source, { links }) {
 
 /* ── Live bars SSE contract ──────────────────────────────────────────────── */
 
-const LIVE_TYPES = "packages/core/src/data/stream/types.ts";
+const SCHEMA = "protocol/v2/protocol.schema.json";
 const PROTOCOL = "packages/core/src/data/provider/protocol/types.ts";
 
-export function readLiveContract(source) {
-  const code = readFileSync(resolve(source, LIVE_TYPES), "utf8");
-  const sf = ts.createSourceFile("types.ts", code, ts.ScriptTarget.Latest, true);
-  const text = (n) => n.getText(sf).replace(/\s+/g, " ").trim();
-  const find = (name) =>
-    sf.statements.find(
-      (s) => (ts.isTypeAliasDeclaration(s) || ts.isInterfaceDeclaration(s)) && s.name.text === name,
-    );
-  const fieldsOf = (members) =>
-    members.filter(ts.isPropertySignature).map((m) => ({
-      name: text(m.name),
-      type: m.type ? text(m.type) : "unknown",
-      optional: Boolean(m.questionToken),
+/** 从连接器的 JSON Schema 读取字段类型，保留数组、枚举和引用。 */
+function fieldType(schema) {
+  if (schema.$ref) return schema.$ref.split("/").at(-1);
+  if (schema.enum) return schema.enum.join(" | ");
+  if (schema.type === "array") return `${fieldType(schema.items)}[]`;
+  if (schema.type) return schema.type;
+  throw new Error(`Unknown market schema: ${JSON.stringify(schema)}`);
+}
+
+/** 同一份协议定义生成中英文文档，路径与图表实际调用的端点保持一致。 */
+export async function readMarketContract(source) {
+  const defs = JSON.parse(readFileSync(resolve(source, SCHEMA), "utf8")).$defs;
+  const entry = resolve(source, "packages/core/dist/data/provider/protocol/types.js");
+  const { V2_ENDPOINTS: endpoints } = await import(pathToFileURL(entry).href);
+  const fields = (name) => {
+    const schema = defs[name];
+    return Object.entries(schema.properties).map(([key, property]) => ({
+      name: key,
+      type: fieldType(property),
+      optional: !schema.required.includes(key),
     }));
-  const frameAlias = find("StreamFrame");
-  if (!frameAlias || !ts.isUnionTypeNode(frameAlias.type))
-    throw new Error("StreamFrame union missing");
-  const envelope = fieldsOf(find("FrameEnvelope").members);
-  const frames = frameAlias.type.types.map((member) => {
-    const node = ts.isParenthesizedTypeNode(member) ? member.type : member;
-    if (!ts.isIntersectionTypeNode(node)) throw new Error("Stream frame envelope missing");
-    const shape = node.types.find(ts.isTypeLiteralNode);
-    if (!shape) throw new Error("Stream frame fields missing");
-    const fields = fieldsOf(shape.members);
-    const type = fields.find((f) => f.name === "type")?.type.replace(/'/g, "");
-    return { type, fields: [...envelope, ...fields.filter((f) => f.name !== "type")] };
+  };
+  const frames = defs.StreamFrame.oneOf.map((ref) => {
+    const name = fieldType(ref);
+    return {
+      type: defs[name].properties.type.enum[0],
+      fields: fields(name).filter((field) => field.name !== "type"),
+    };
   });
-  const bar = fieldsOf(find("StreamBar").members);
-  const statusSet = code.match(/const STREAM_STATUS = \{([\s\S]*?)\} as const/);
-  if (!statusSet) throw new Error("Stream statuses missing");
-  const status = [...statusSet[1].matchAll(/'([^']+)'/g)].map((match) => match[1]);
-  const protocol = readFileSync(resolve(source, PROTOCOL), "utf8");
-  const base = protocol.match(/const V1_API_BASE = '([^']+)'/)?.[1];
-  if (!base) throw new Error("V1_API_BASE missing");
-  return { frames, bar, status, base };
+  return {
+    endpoints,
+    fields,
+    frames,
+    bar: fields("StreamBar"),
+    status: defs.StreamStatus.enum,
+  };
 }
 
 export function liveBarsPages(contract, { links }) {
@@ -543,22 +544,22 @@ export function liveBarsPages(contract, { links }) {
     const body = [
       `<Callout>` +
         (en ? "Generated from" : "生成自") +
-        ` [\`${LIVE_TYPES}\`](${links.blob(LIVE_TYPES)}).</Callout>`,
+        ` [\`${SCHEMA}\`](${links.blob(SCHEMA)}).</Callout>`,
       "",
       en
-        ? "A V1.1 Server-Sent Events connection multiplexes resolved instruments from one source with the same period, adjustment and aggregation."
-        : "V1.1 Server-Sent Events 在一条连接中订阅同一来源的多个已解析品种。周期、复权与聚合方式由这条连接共用。",
+        ? "A V2 Server-Sent Events connection multiplexes resolved instruments from one source with the same period, adjustment and aggregation."
+        : "V2 Server-Sent Events 在一条连接中订阅同一来源的多个已解析品种。周期、复权与聚合方式由这条连接共用。",
       "",
       "## Endpoint",
       "",
       "```http",
-      `GET ${contract.base}/sources/{sourceId}/stream?instruments=tradingview%3ANASDAQ%3AAAPL&period=D&adjustment=none&barAggregation=original`,
+      `GET ${contract.endpoints.sources}/{sourceId}/stream?instruments=tradingview%3ANASDAQ%3AAAPL&period=D&adjustment=none&aggregation=original`,
       "Accept: text/event-stream",
       "```",
       "",
       en
-        ? "Pass comma-separated stable IDs in `instruments`. The `barAggregation` parameter is optional. The separate `/sources/{sourceId}/quotes` endpoint uses the same IDs for sources that advertise quotes."
-        : "查询参数 `instruments` 接收逗号分隔的稳定品种 ID，`barAggregation` 为选填。支持报价的数据源通过独立的 `/sources/{sourceId}/quotes` 端点接受同一组 ID。",
+        ? "Pass comma-separated stable IDs in `instruments`. The `aggregation` parameter selects how bars are grouped. The separate `/sources/{sourceId}/quotes` endpoint uses the same IDs for sources that advertise quotes."
+        : "查询参数 `instruments` 接收逗号分隔的稳定品种 ID，`aggregation` 指定聚合方式。支持报价的数据源通过独立的 `/sources/{sourceId}/quotes` 端点接受同一组 ID。",
       "",
       en
         ? "The first data frame is `hello`. A fresh connection uses a fresh snapshot. The chart connection manager owns reconnection."
@@ -593,95 +594,69 @@ export function liveBarsPages(contract, { links }) {
       "market-data/live-bars",
       {
         title: en ? "Live bars (SSE)" : "实时 K 线（SSE）",
-        description: en ? "The V1.1 streaming contract." : "V1.1 行情流协议。",
+        description: en ? "The V2 streaming contract." : "V2 行情流协议。",
       },
       body.join("\n"),
     );
   });
 }
 
-/* ── HTTP API (OpenAPI) ──────────────────────────────────────────────────── */
-
-const OPENAPI = "docs/market-data/market-data-v1.openapi.yaml";
-
-export async function httpApiPages(source, { links }) {
-  const { parse } = await import("yaml");
-  const spec = parse(readFileSync(resolve(source, OPENAPI), "utf8"));
-  const ref = (node) => {
-    let value = node;
-    while (value?.$ref) {
-      value = value.$ref
-        .replace(/^#\//, "")
-        .split("/")
-        .reduce((acc, key) => acc?.[key], spec);
-    }
-    return value;
-  };
-  const schemaName = (node) => node?.$ref?.split("/").at(-1) ?? node?.type ?? "";
-  const operations = [];
-  for (const [path, methods] of Object.entries(spec.paths ?? {})) {
-    for (const [method, op] of Object.entries(methods)) {
-      operations.push({ path, method: method.toUpperCase(), op });
-    }
-  }
-  const out = [];
-  for (const lang of ["en", "zh"]) {
+/** 每个端点指向协议内对应的请求体和响应数据结构。 */
+export function httpApiPages({ endpoints, fields }, { links }) {
+  const operations = [
+    [`${endpoints.sources}/{sourceId}/probe`, null, "ProbeData"],
+    [endpoints.instrumentsSearch, "InstrumentSearchRequest", "InstrumentSearchData"],
+    [endpoints.bars, "BarsRequest", "BarsData"],
+    [endpoints.tradingCalendar, "TradingCalendarRequest", "TradingCalendarData"],
+    [endpoints.timeShare, "TimeShareRequest", "TimeShareData"],
+    [endpoints.timeShareRange, "TimeShareRangeRequest", "TimeShareRangeData"],
+    [endpoints.footprintRange, "FootprintRequest", "FootprintData"],
+  ];
+  return ["en", "zh"].map((lang) => {
     const en = lang === "en";
     const body = [
-      `<Callout>${en ? "Generated from" : "生成自"} [\`${OPENAPI}\`](${links.blob(OPENAPI)}) (OpenAPI ${spec.openapi}).${en ? " Summaries and descriptions are quoted from the specification, which is written in Chinese." : ""}</Callout>`,
+      `<Callout>${en ? "Generated from" : "生成自"} [JSON Schema](${links.blob(SCHEMA)}) ${en ? "and the" : "和"} [${en ? "endpoint table" : "端点表"}](${links.blob(PROTOCOL)}).</Callout>`,
       "",
       en
-        ? "Connectors implement this REST protocol; the chart's provider router calls it. Responses are wrapped in `{ data, requestId }`, errors in `{ error }`."
-        : "连接器实现这套 REST 协议，图表的 Provider 路由调用它。成功响应包在 `{ data, requestId }` 中，错误为 `{ error }`。",
+        ? "Check the source capabilities before calling an endpoint. Successful responses contain `data` and `requestId`. Errors contain `error` and `requestId`. Pass the original `id` and `providerRef` from instrument search together."
+        : "调用前先探测来源能力。成功响应包含 `data` 和 `requestId`，失败响应包含 `error` 和 `requestId`。请求品种时，请一并传回品种搜索结果中的 `id` 和 `providerRef`。",
       "",
     ];
-    for (const { path, method, op } of operations) {
-      body.push(`## ${mdxText(op.summary ?? op.operationId)}`, "");
-      body.push(`<Endpoint method="${method}" path="${path}" />`, "");
-      if (op.description) body.push(mdxText(op.description.trim()), "");
-      const params = (op.parameters ?? []).map(ref);
-      if (params.length) {
+    for (const [path, request, response] of operations) {
+      if (!path) throw new Error(`Missing endpoint for ${response}`);
+      body.push(
+        `## ${response}`,
+        "",
+        `<Endpoint method="${request ? "POST" : "GET"}" path="${path}" />`,
+        "",
+      );
+      for (const name of [request, response]) {
+        if (!name) continue;
         body.push(
-          `| ${en ? "Parameter" : "参数"} | ${en ? "In" : "位置"} | ${en ? "Type" : "类型"} | ${en ? "Required" : "必填"} |`,
-          "| --- | --- | --- | --- |",
-          ...params.map(
-            (p) =>
-              `| ${mdxCode(p.name)} | ${p.in} | ${mdxCode(schemaName(p.schema))} | ${p.required ? (en ? "Yes" : "是") : "—"} |`,
+          `### ${name === request ? (en ? "Request body" : "请求体") : en ? "Response data" : "响应数据"} ${mdxCode(name)}`,
+          "",
+          en ? "| Field | Type | Required |" : "| 字段 | 类型 | 必填 |",
+          "| --- | --- | --- |",
+          ...fields(name).map(
+            (field) =>
+              `| ${mdxCode(field.name)} | ${mdxCode(field.type)} | ${field.optional ? "—" : en ? "Yes" : "是"} |`,
           ),
           "",
         );
       }
-      const requestSchema = op.requestBody?.content?.["application/json"]?.schema;
-      if (requestSchema)
-        body.push(`${en ? "Request body" : "请求体"}: ${mdxCode(schemaName(requestSchema))}`, "");
-      const responses = Object.entries(op.responses ?? {}).map(([code, response]) => {
-        const resolved = ref(response);
-        const content = resolved?.content ?? {};
-        const [type, media] = Object.entries(content)[0] ?? [];
-        return `| ${mdxCode(code)} | ${type ? mdxCode(type) : "—"} | ${media?.schema ? mdxCode(schemaName(media.schema)) : "—"} | ${mdxText(resolved?.description ?? "")} |`;
-      });
-      body.push(
-        `| ${en ? "Status" : "状态码"} | ${en ? "Media type" : "媒体类型"} | Schema | ${en ? "Description" : "说明"} |`,
-        "| --- | --- | --- | --- |",
-        ...responses,
-        "",
-      );
     }
-    out.push(
-      page(
-        lang,
-        "market-data/http-api",
-        {
-          title: en ? "HTTP API" : "HTTP 接口",
-          description: en
-            ? "The market-data REST protocol connectors implement, generated from its OpenAPI specification."
-            : "连接器实现的行情 REST 协议，由 OpenAPI 规范生成。",
-        },
-        body.join("\n"),
-      ),
+    return page(
+      lang,
+      "market-data/http-api",
+      {
+        title: en ? "HTTP API" : "HTTP 接口",
+        description: en
+          ? "The market-data-v2 REST contract."
+          : "行情连接器的 market-data-v2 REST 契约。",
+      },
+      body.join("\n"),
     );
-  }
-  return out;
+  });
 }
 
 /* ── Changelog ───────────────────────────────────────────────────────────── */

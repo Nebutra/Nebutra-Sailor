@@ -18,7 +18,7 @@ import {
   httpApiPages,
   liveBarsPages,
   packagePages,
-  readLiveContract,
+  readMarketContract,
   toolPages,
 } from "./lib/pages.mjs";
 import { APP_ROOT, chartSource, githubLinks, KCQ_APP_ROOT, readPin } from "./lib/source.mjs";
@@ -75,13 +75,14 @@ const descriptions = JSON.parse(
   readFileSync(resolve(APP_ROOT, "scripts/data/component-descriptions.json"), "utf8"),
 );
 const components = componentPages(vue, react, wc, { links, descriptions });
+const market = await readMarketContract(source);
 const pages = [
   ...importDocs(source, links, pin),
   ...toolPages(tools, { source, links, pin }),
   ...components.pages,
   ...packagePages(source, { links }),
-  ...liveBarsPages(readLiveContract(source), { links }),
-  ...(await httpApiPages(source, { links })),
+  ...liveBarsPages(market, { links }),
+  ...httpApiPages(market, { links }),
   ...changelogPages(source, { links }),
 ];
 
@@ -153,7 +154,7 @@ write(
 const activity = JSON.parse(
   readFileSync(resolve(KCQ_APP_ROOT, "src/public/home/community/activity.json"), "utf8"),
 );
-const corePackage = JSON.parse(readFileSync(resolve(source, "packages/core/package.json"), "utf8"));
+const vuePackage = JSON.parse(readFileSync(resolve(source, "packages/vue/package.json"), "utf8"));
 write(
   "src/generated/facts.json",
   `${JSON.stringify(
@@ -161,7 +162,7 @@ write(
       commit: pin.commit,
       repository: links.repository,
       upstream: links.upstream,
-      version: corePackage.version,
+      version: vuePackage.version,
       stars: activity.stars,
       starsFetchedAt: activity.fetchedAt.slice(0, 10),
       tools: {

@@ -1,16 +1,17 @@
-/** Connect the chart's document client to an account/workspace-specific SharedWorker. */
+/** Keep shared and dedicated workers isolated by account and workspace. */
 import {
   __setAgentTransportFactory,
-  connectSharedWorkerTransport,
+  connectAgentWorkerTransport,
 } from "@363045841yyt/klinechart/agent";
 import workerUrl from "./workbench-agent.worker.ts?sharedworker&url";
 
 export function configureWorkbenchAgent(scope: string, workspace: string) {
-  __setAgentTransportFactory(
-    () =>
-      connectSharedWorkerTransport(
-        new SharedWorker(workerUrl, { type: "module", name: JSON.stringify([scope, workspace]) }),
-      ),
-    { retainLegacySettings: true },
+  const name = JSON.stringify([scope, workspace]);
+  __setAgentTransportFactory(() =>
+    connectAgentWorkerTransport(
+      typeof SharedWorker === "function"
+        ? new SharedWorker(workerUrl, { type: "module", name })
+        : new Worker(workerUrl, { type: "module", name }),
+    ),
   );
 }

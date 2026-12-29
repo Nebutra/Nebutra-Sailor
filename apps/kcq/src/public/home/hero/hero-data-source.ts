@@ -27,7 +27,7 @@ function toInstrument(market: HeroMarket): DataSourceInstrument {
     ...market.instrument,
     name: DISPLAY_NAMES[market.id],
     instrumentType: isCrypto ? InstrumentType.Crypto : InstrumentType.Stock,
-    sessionId: isChinaStock ? "CN" : isCrypto ? "BINANCE_SPOT" : "US",
+    marketModelId: isChinaStock ? "CN" : isCrypto ? "BINANCE_SPOT" : "US",
     timezone: market.timezone,
     volumeUnit: isCrypto ? "baseAsset" : "share",
     capabilities: {
@@ -35,7 +35,6 @@ function toInstrument(market: HeroMarket): DataSourceInstrument {
         periods: [HERO_QUERY.period],
         adjustments: [KLineAdjustment.Qfq, KLineAdjustment.None],
       },
-      liveBars: true,
     },
   };
 }
@@ -63,7 +62,7 @@ export function createHeroDataSource(
     );
   }
 
-  const source: MarketDataSource = {
+  const source = {
     id: HERO_QUERY.sourceId,
     name: "Hero Market Feed",
     capabilities: {
@@ -72,7 +71,6 @@ export function createHeroDataSource(
         periods: [HERO_QUERY.period],
         adjustments: [KLineAdjustment.Qfq, KLineAdjustment.None],
       },
-      liveBars: true,
     },
     instruments: {
       async search({ keyword, signal }) {
@@ -89,7 +87,7 @@ export function createHeroDataSource(
         return found;
       },
     },
-    stream(request, handlers) {
+    streams: { bars(request, handlers) {
       let sequence = 0;
       const targetId = request.instrumentIds[0] ?? HERO_INSTRUMENT.id;
       const publish = () => {
@@ -99,7 +97,7 @@ export function createHeroDataSource(
           seq: ++sequence,
           ts: Date.now(),
           instrumentId: targetId,
-          bars: snapshot,
+          bars: [...snapshot],
         });
       };
       return {
@@ -110,11 +108,11 @@ export function createHeroDataSource(
             type: "hello",
             seq: ++sequence,
             ts: Date.now(),
-            instruments: request.instrumentIds,
+            instruments: [...request.instrumentIds],
             snapshotSize: snapshot.length,
             period: request.period,
             adjustment: request.adjustment,
-            barAggregation: request.barAggregation,
+            aggregation: request.aggregation,
           });
           let bucket = subscribersByInstrument.get(targetId);
           if (!bucket) {
@@ -128,7 +126,7 @@ export function createHeroDataSource(
           subscribersByInstrument.get(targetId)?.delete(publish);
         },
       };
-    },
+    } },
     bars: {
       async fetch({ instrument, beforeTimestamp, limit, signal }) {
         signal.throwIfAborted();
@@ -143,7 +141,7 @@ export function createHeroDataSource(
         };
       },
     },
-  };
+  } satisfies MarketDataSource;
 
   function setInstrumentBars(instrumentId: string, bars: readonly Bar[]) {
     barsByInstrumentId.set(instrumentId, bars);

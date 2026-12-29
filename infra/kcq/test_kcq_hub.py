@@ -33,11 +33,17 @@ class FakeConnectorHandler(BaseHTTPRequestHandler):
                             "name": f"{kw} Spot",
                             "exchange": "BINANCE",
                             "currency": "USDT",
+                            "providerRef": {"market": "spot", "symbol": kw},
                         }
                     ]
                 }
             }
         elif self.path.endswith("/bars"):
+            if (self.path != "/api/v2/market-data/bars" or body.get("aggregation") != "original"
+                    or set(body["instrument"]) != {"id", "providerRef"}
+                    or body["instrument"]["providerRef"].get("market") != "spot"):
+                self.send_error(400)
+                return
             items = [
                 {
                     "timestamp": 1764000000000 + idx * 86400000,

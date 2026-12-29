@@ -266,6 +266,8 @@ export async function readFacts(source, pin) {
     /^theme\.[a-z]+\.dark\.css$/.test(f),
   );
   const corePackage = JSON.parse(readFileSync(resolve(core, "package.json"), "utf8"));
+  const workbench = JSON.parse(readFileSync(resolve(source, "packages/vue/package.json"), "utf8"));
+  if (!workbench.version) throw new Error("Missing KCQ workbench version");
   const rootPackage = JSON.parse(readFileSync(resolve(source, "package.json"), "utf8"));
   const blob = (file) => `${pin.repository.replace(/\.git$/, "")}/blob/${pin.commit}/${file}`;
 
@@ -273,7 +275,7 @@ export async function readFacts(source, pin) {
     commit: pin.commit,
     repository: pin.repository.replace(/\.git$/, ""),
     upstream: pin.upstreamRepository.replace(/\.git$/, ""),
-    version: corePackage.version,
+    version: workbench.version,
     license: rootPackage.license ?? corePackage.license,
     tools: {
       count: tools.length,

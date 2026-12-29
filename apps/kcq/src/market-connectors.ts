@@ -6,54 +6,28 @@ import {
   createPersistedMarketDataHost,
   createTradingviewMarketDataProvider,
 } from "@363045841yyt/klinechart";
-import { wrapHostedEventStream, wrapHostedMarketFetch } from "./v1-wire-bridge";
 
 export function createWorkbenchMarketHost(origin: string) {
   const hostedBinanceUrl = origin + "/market/binance";
-  const hostedBinanceSearchUrl = hostedBinanceUrl + "/api/v1/market-data/instruments/search";
   return createPersistedMarketDataHost({
     createContext: (options) => {
       const context = createMarketDataHost();
       const { registry } = context;
-      const bridgedOptions = {
-        ...options,
-        fetchImpl: wrapHostedMarketFetch(options.fetchImpl, origin),
-        openEventStream: wrapHostedEventStream(options.openEventStream, origin),
-      };
-      const binanceFetch: typeof fetch = (input, init) => {
-        const url =
-          typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-        if (url === hostedBinanceSearchUrl && typeof init?.body === "string") {
-          try {
-            const parsed = JSON.parse(init.body) as Record<string, unknown>;
-            if (parsed && typeof parsed === "object" && !("market" in parsed)) {
-              return bridgedOptions.fetchImpl(input, {
-                ...init,
-                body: JSON.stringify({ ...parsed, market: "spot" }),
-              });
-            }
-          } catch {
-            // Preserve unmodified payload when body is not valid JSON.
-          }
-        }
-        return bridgedOptions.fetchImpl(input, init);
-      };
       registry.register(
         createGotdxMarketDataProvider(registry, {
-          ...bridgedOptions,
+          ...options,
           defaultBaseUrl: origin + "/market/tdx",
         }),
       );
       registry.register(
         createTradingviewMarketDataProvider(registry, {
-          ...bridgedOptions,
+          ...options,
           defaultBaseUrl: origin + "/market/python",
         }),
       );
       const binanceProvider = createBinanceMarketDataProvider(registry, {
-        ...bridgedOptions,
+        ...options,
         defaultBaseUrl: hostedBinanceUrl,
-        fetchImpl: binanceFetch,
       });
       registry.register({
         ...binanceProvider,

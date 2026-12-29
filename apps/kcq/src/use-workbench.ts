@@ -253,7 +253,7 @@ export function useWorkbench(props: WorkbenchProps) {
     activateTab: workspaceTabs.activate,
     closeTab: workspaceTabs.removeTab,
     reorderTab: workspaceTabs.moveTab,
-    setTabSpec: workspaceTabs.setSpec,
+    setTabPresentation: workspaceTabs.present,
     chartTheme,
     hasData,
     everHadData,

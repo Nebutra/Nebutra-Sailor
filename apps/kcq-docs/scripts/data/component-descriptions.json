@@ -1,6 +1,9 @@
 {
   "$comment": "English descriptions for the generated component reference, keyed by the source name. The Chinese descriptions are the source's own JSDoc. A source name missing here renders the source text and is reported by the generator.",
   "props": {
+    "secondaryRendererBackend": {
+      "en": "Renderer for secondary panes in a multi-chart layout. Defaults to canvas to avoid exhausting WebGL contexts when several charts mount together."
+    },
     "symbols": {
       "en": "Controlled instrument list. When set, the component syncs it into the chart's data sources."
     },
