@@ -25,7 +25,7 @@ describe("auth-edge worker contract", () => {
   });
 
   it("bumps edgeBuild when the request-path contract changes", () => {
-    expect(source).toContain('edgeBuild: "2026-09-01-global-phone-auth"');
+    expect(source).toContain('edgeBuild: "2026-12-29-auth-api-health"');
   });
 
   it("mounts global phone OTP only when Twilio Verify is fully configured", () => {
@@ -62,6 +62,25 @@ describe("auth-edge worker contract", () => {
     expect(edgeConfig).toContain('"ORIGIN_URL": "https://auth-origin.nebutra.com"');
     expect(edgeConfig).not.toMatch(/"ORIGIN_URL"\s*:\s*"https:\/\/origin\.nebutra\.com"/u);
     expect(source).not.toContain("brand.domains.origin");
+  });
+
+  it("probes the deployed API worker without changing DNS or bypassing the UI check", () => {
+    expect(source).toContain('url.pathname === "/api/auth/health"');
+    expect(source.indexOf('url.pathname === "/api/auth/health"')).toBeLessThan(
+      source.indexOf('url.pathname.startsWith("/api/auth/")'),
+    );
+    expect(deployWorkflow).toContain("https://auth.nebutra.com/api/auth/health");
+    expect(deployWorkflow).toContain('data.get("layer") != "edge"');
+    expect(deployWorkflow).toContain("features.phoneLogin.enabled");
+    expect(deployWorkflow).not.toContain("point-auth-dns");
+    expect(deployWorkflow).not.toContain("https://auth.nebutra.com/health");
+  });
+
+  it("keeps provider and database probes behind a dedicated release credential", () => {
+    expect(deployWorkflow).toContain("put AUTH_PROBE_TOKEN");
+    expect(source).toContain("env.AUTH_PROBE_TOKEN");
+    expect(source).toContain("timingSafeEqual");
+    expect(source).not.toContain("googleErrorDescription");
   });
 
   it("smokes the sign-in HTML instead of relying on the edge-only health route", () => {

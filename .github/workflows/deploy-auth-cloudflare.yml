@@ -4,7 +4,7 @@ name: Deploy Auth Center (Cloudflare Workers)
 #
 # Hard-correct size strategy (Free plan 3 MiB):
 #   · /api/auth/*  → Better Auth + Hyperdrive (Google-reachable)
-#   · UI           → dedicated Next origin on Fly
+#   · UI           → dedicated Next UI origin
 # Full Next OpenNext (~8.5 MiB gzip) is intentionally NOT deployed here.
 
 on:
@@ -64,8 +64,8 @@ jobs:
           test -n "${CLOUDFLARE_API_TOKEN:-}" || { echo "::error::CLOUDFLARE_WORKERS_API_TOKEN missing"; exit 1; }
           set +e
           # Script-only deploy: wrangler.edge.jsonc omits routes so tokens without
-          # Zone Workers Routes:Edit still update the Worker body. Custom domain
-          # stays attached from the initial bind.
+          # Zone Workers Routes:Edit still update the Worker body. Keep the API-only
+          # route and the existing UI origin independent of a release.
           out=$(pnpm exec wrangler deploy --config wrangler.edge.jsonc 2>&1)
           code=$?
           set -e
@@ -150,30 +150,31 @@ jobs:
             echo "::warning::BETTER_AUTH_SECRET still unset — OAuth/session crypto will fail until set"
           fi
 
+          # 独立生成一次发布用的探测凭据，20 分钟后自动失效。
+          probe_token="$(( $(date +%s) + 1200 ))000.$(openssl rand -hex 32)"
+          echo "::add-mask::$probe_token"
+          put AUTH_PROBE_TOKEN "$probe_token"
+          printf 'AUTH_PROBE_TOKEN=%s\n' "$probe_token" >> "$GITHUB_ENV"
+
       - name: Smoke product host only (auth.nebutra.com)
         run: |
           set -euo pipefail
-          # No workers.dev — product host is the only public surface.
-          health_code="000"
+          # 只有 API 前缀由认证 Worker 处理，独立检查登录页是否仍由页面服务响应。
+          health_url="https://auth.nebutra.com/api/auth/health"
           for i in 1 2 3 4 5 6 7 8; do
-            health_code=$(curl -sS -o /tmp/ah.json -w '%{http_code}' --max-time 30 \
-              https://auth.nebutra.com/health || echo 000)
-            echo "try $i https://auth.nebutra.com/health -> $health_code"
-            if [ "$health_code" = "200" ]; then
-              head -c 500 /tmp/ah.json || true
-              echo
+            if curl -fsS -o /tmp/ah.json --max-time 20 "$health_url" &&
+              python3 -c 'import json; d=json.load(open("/tmp/ah.json")); exit(d.get("layer") != "edge" or d.get("status") != "ok")'; then
               break
             fi
+            if [ "$i" = 8 ]; then echo "::error::Auth Worker unavailable"; exit 1; fi
             sleep 5
           done
-          if [ "$health_code" != "200" ]; then
-            echo "::error::Auth edge health failed ($health_code)"
-            exit 1
-          fi
           python3 <<'PY'
           import json
           with open("/tmp/ah.json", encoding="utf-8") as fh:
               data = json.load(fh)
+          if data.get("layer") != "edge" or data.get("service") != "nebutra-auth-center":
+              raise SystemExit("health is not from the auth Worker")
           phone = ((data.get("features") or {}).get("phoneLogin") or {})
           enabled = phone.get("enabled")
           if not isinstance(enabled, bool):
@@ -186,7 +187,6 @@ jobs:
           for i in 1 2 3 4 5 6 7 8; do
             ui_code=$(curl -sS -D /tmp/as.headers -o /tmp/as.html -w '%{http_code}' --max-time 30 \
               'https://auth.nebutra.com/sign-in?returnTo=https%3A%2F%2Fapp.nebutra.com%2Fworkspace' || echo 000)
-            echo "try $i https://auth.nebutra.com/sign-in -> $ui_code"
             if [ "$ui_code" = "200" ] && grep -qi '^content-type: text/html' /tmp/as.headers; then
               break
             fi
@@ -194,29 +194,21 @@ jobs:
           done
           if [ "$ui_code" != "200" ] || ! grep -qi '^content-type: text/html' /tmp/as.headers; then
             echo "::error::Auth sign-in UI is not healthy HTML"
-            head -c 500 /tmp/as.html || true
             exit 1
           fi
-          code=$(curl -sS -o /tmp/ag.json -w '%{http_code}' --max-time 45 \
-            'https://auth.nebutra.com/health?probe=google' || echo 000)
-          echo "GET https://auth.nebutra.com/health?probe=google -> $code"
-          if [ "$code" = "200" ]; then
-            python3 -c 'import json; d=json.load(open("/tmp/ag.json")); print(json.dumps((d.get("oauth") or {}).get("googlePairing") or d.get("oauth"), indent=2))' || true
-          else
-            echo "::warning::Product host not on auth edge yet (DNS still ECS / old origin?). Deploy ok; attach domain auth.nebutra.com to Worker nebutra-auth."
-          fi
-          db_code=$(curl -sS -o /tmp/adb.json -w '%{http_code}' --max-time 20 \
-            'https://auth.nebutra.com/health?probe=db' || echo 000)
-          echo "GET https://auth.nebutra.com/health?probe=db -> $db_code"
-          if [ "$db_code" = "200" ]; then
-            python3 -c 'import json; d=json.load(open("/tmp/adb.json")); db=d.get("database") or {}; print(json.dumps(db, indent=2)); status=db.get("status"); print("::warning::Auth edge Hyperdrive probe is %s - %s" % (status, db.get("error") or "no error")) if status and status!="ok" else None' || true
-          fi
-
-      - name: Point DNS auth → Worker (soft-fail if token lacks DNS Edit)
-        continue-on-error: true
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_WORKERS_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          set -euo pipefail
-          bash infra/ops/scripts/point-auth-dns-cloudflare-worker.sh
+          # 密钥绑定有传播时间。只输出状态，禁止把探测令牌放进 URL 或日志。
+          for probe in db google; do
+            printf 'Authorization: Bearer %s\n' "$AUTH_PROBE_TOKEN" |
+              curl -fsS --retry 4 --retry-all-errors --retry-delay 5 --max-time 20 \
+              -H @- -o "/tmp/auth-$probe.json" "$health_url?probe=$probe"
+          done
+          python3 <<'PY'
+          import json
+          db = json.load(open("/tmp/auth-db.json"))["database"]["status"]
+          google = json.load(open("/tmp/auth-google.json"))["oauth"]["googlePairing"]["status"]
+          print(f"database={db}, google={google}")
+          if db != "ok":
+              raise SystemExit("auth database probe failed")
+          if google != "pair_ok":
+              print("::warning::Google OAuth configuration needs verification")
+          PY

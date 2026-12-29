@@ -9,13 +9,15 @@
  *
  * Split (mirrors backends/gateway worker-edge):
  *   · /api/auth/*  → Better Auth + Hyperdrive→PlanetScale (overseas egress)
- *   · /health?probe=google → edge probe (proves Google reachability)
- *   · everything else → the dedicated Fly auth UI origin
+ *   · /api/auth/health → Worker 健康状态及发布时的受限探测
+ *   · 登录页和站点 /health 由独立的 Next 服务处理
  *
  * Same BETTER_AUTH_SECRET + auth_* tables as the Node/Next auth-center so
  * sessions minted here are accepted by app RPs.
  */
 
+import { Buffer } from "node:buffer";
+import { timingSafeEqual } from "node:crypto";
 import {
   buildDeviceAuthorizationOptions,
   DEVICE_AUTH_RATE_LIMIT_RULES,
@@ -58,6 +60,7 @@ interface HyperdriveBinding {
 
 export interface AuthEdgeEnv {
   HYPERDRIVE?: HyperdriveBinding;
+  AUTH_PROBE_TOKEN?: string;
   /** Full origin base for the dedicated auth UI. */
   ORIGIN_URL?: string;
   BETTER_AUTH_SECRET?: string;
@@ -387,22 +390,22 @@ function authForwardHeaders(request: Request): Headers {
   return headers;
 }
 
-async function probeGoogle(env: AuthEdgeEnv, origin: string): Promise<Record<string, unknown>> {
-  const clientId = env.GOOGLE_CLIENT_ID?.trim() || process.env.GOOGLE_CLIENT_ID?.trim() || "";
-  const clientSecret =
-    env.GOOGLE_CLIENT_SECRET?.trim() || process.env.GOOGLE_CLIENT_SECRET?.trim() || "";
-  const redirectUri = `${origin.replace(/\/$/, "")}/api/auth/callback/google`;
-  const clientIdSuffix = clientId.length > 28 ? `…${clientId.slice(-28)}` : clientId || null;
+// 发布探测和用户登录使用不同凭据。只允许发布后的短时间内访问外部提供方。
+function mayProbe(request: Request, env: AuthEdgeEnv): boolean {
+  const expected = env.AUTH_PROBE_TOKEN;
+  if (!expected) return false;
+  const expires = Number(expected.split(".", 1)[0]);
+  if (!Number.isSafeInteger(expires) || expires <= Date.now()) return false;
+  const supplied = Buffer.from(request.headers.get("authorization") || "");
+  const target = Buffer.from(`Bearer ${expected}`);
+  return supplied.length === target.length && timingSafeEqual(supplied, target);
+}
 
-  if (!clientId || !clientSecret) {
-    return {
-      status: "incomplete_env",
-      clientIdSuffix,
-      redirectUri,
-      googleError: null,
-      googleErrorDescription: null,
-    };
-  }
+// 探测只返回状态，避免将客户端标识或上游错误正文带入公开响应。
+async function probeGoogle(env: AuthEdgeEnv, origin: string) {
+  const clientId = env.GOOGLE_CLIENT_ID?.trim() || process.env.GOOGLE_CLIENT_ID?.trim();
+  const clientSecret = env.GOOGLE_CLIENT_SECRET?.trim() || process.env.GOOGLE_CLIENT_SECRET?.trim();
+  if (!clientId || !clientSecret) return { status: "incomplete_env" };
 
   try {
     const res = await fetch("https://oauth2.googleapis.com/token", {
@@ -412,55 +415,47 @@ async function probeGoogle(env: AuthEdgeEnv, origin: string): Promise<Record<str
         code: "nebutra-health-probe-not-a-real-code",
         client_id: clientId,
         client_secret: clientSecret,
-        redirect_uri: redirectUri,
+        redirect_uri: `${origin.replace(/\/$/, "")}/api/auth/callback/google`,
         grant_type: "authorization_code",
       }),
       signal: AbortSignal.timeout(8000),
     });
-    const data = (await res.json().catch(() => null)) as {
-      error?: string;
-      error_description?: string;
-    } | null;
-    const googleError = data?.error ?? (res.ok ? null : `http_${res.status}`);
-    let status = "redirect_or_other";
-    if (googleError === "invalid_grant") status = "pair_ok";
-    else if (googleError === "invalid_client") status = "invalid_client";
-    else if (googleError === "invalid_request") status = "incomplete_env";
-    return {
-      status,
-      clientIdSuffix,
-      redirectUri,
-      googleError,
-      googleErrorDescription: data?.error_description ?? null,
-    };
-  } catch (error) {
-    return {
-      status: "network_error",
-      clientIdSuffix,
-      redirectUri,
-      googleError: null,
-      googleErrorDescription: error instanceof Error ? error.message : String(error),
-    };
+    const data: unknown = await res.json();
+    if (data && typeof data === "object" && "error" in data) {
+      if (data.error === "invalid_grant") return { status: "pair_ok" };
+      if (data.error === "invalid_client") return { status: "invalid_client" };
+      if (data.error === "invalid_request") return { status: "incomplete_env" };
+    }
+    return { status: "redirect_or_other" };
+  } catch {
+    return { status: "network_error" };
   }
 }
 
 async function handleHealth(request: Request, env: AuthEdgeEnv): Promise<Response> {
+  const noStore = { "cache-control": "no-store" };
+  if (request.method !== "GET") {
+    return json({ status: "method_not_allowed" }, 405, { ...noStore, allow: "GET" });
+  }
   const url = new URL(request.url);
+  if (url.searchParams.has("probe") && !mayProbe(request, env)) {
+    return json({ status: "forbidden" }, 403, noStore);
+  }
   const origin =
     env.BETTER_AUTH_URL?.trim() ||
     env.NEXT_PUBLIC_AUTH_URL?.trim() ||
     `${url.protocol}//${url.host}`;
 
   const phoneAuth = resolvePhoneAuthConfig(env);
-  const body: Record<string, unknown> = {
+  const body = {
     service: "nebutra-auth-center",
     status: "ok",
     layer: "edge",
     origin,
     role: "login-center-edge",
     deploy: "cloudflare-workers-edge",
-    // Bump when shipping edge fixes so /health proves the new script is live.
-    edgeBuild: "2026-09-01-global-phone-auth",
+    // 发布时从 API 路由确认 Worker 版本。
+    edgeBuild: "2026-12-29-auth-api-health",
     features: {
       authApi: true,
       workspaceSelection: true,
@@ -486,17 +481,13 @@ async function handleHealth(request: Request, env: AuthEdgeEnv): Promise<Respons
   };
 
   if (url.searchParams.get("probe") === "google") {
-    body.oauth = {
-      ...(body.oauth as object),
-      googlePairing: await probeGoogle(env, origin),
-    };
+    const googlePairing = await probeGoogle(env, origin);
+    return json({ ...body, oauth: { ...body.oauth, googlePairing } }, 200, noStore);
   }
-
   if (url.searchParams.get("probe") === "db") {
-    body.database = await probeDatabase(env);
+    return json({ ...body, database: await probeDatabase(env) }, 200, noStore);
   }
-
-  return json(body, 200, { "cache-control": "no-store" });
+  return json(body, 200, noStore);
 }
 
 /** One-off SELECT 1 — does not touch the request-path singleton. */
@@ -524,7 +515,6 @@ async function probeDatabase(env: AuthEdgeEnv): Promise<Record<string, unknown>>
     return {
       status: isPgConnectFailure(error) ? "timeout" : "error",
       ms: Date.now() - started,
-      error: error instanceof Error ? error.message : String(error),
     };
   } finally {
     await client.end().catch(() => undefined);
@@ -760,10 +750,9 @@ export default {
         return json({ status: "ok", layer: "auth-edge" }, 200, { "cache-control": "no-store" });
       }
 
-      // Health (incl. Google probe) answers on the edge so operators see overseas
-      // egress, not a false-green from a China origin that cannot reach Google.
-      if (url.pathname === "/health") {
-        return await handleHealth(request, env);
+      // 专用检查必须早于 Better Auth 通配路由，普通请求不打开数据库连接。
+      if (url.pathname === "/api/auth/health") {
+        return applyEdgeAuthCors(request, await handleHealth(request, env));
       }
 
       if (url.pathname === "/api/auth" || url.pathname.startsWith("/api/auth/")) {

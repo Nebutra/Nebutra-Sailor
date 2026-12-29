@@ -264,8 +264,9 @@ agentRoutes.openapi(conversationsRoute, async (c) => {
         return {
           id: conversationId,
           agentId: "assistant", // Default; could be stored in metadata
-          title: firstUserMsg?.content.slice(0, 100),
-          lastMessage: lastMsg?.content.slice(0, 200),
+          // 只输出存在的字段，保留空字符串，和 JSON 响应契约一致。
+          ...(firstUserMsg && { title: firstUserMsg.content.slice(0, 100) }),
+          ...(lastMsg && { lastMessage: lastMsg.content.slice(0, 200) }),
           updatedAt: lastMsg?.timestamp.toISOString() ?? new Date().toISOString(),
         };
       }),
