@@ -1,219 +1,151 @@
-<!--
-  Fold 6 — TradingView Cosmic Horizon Closing CTA + 3-Column Vertical Accent-Bar Portal:
-  - Monumental centered `.t-tv-section` H2 (`先看清，再出手` / `Look first. Then leap.`) + high-contrast
-    pill CTA over a deep Electric Blue → Ultraviolet horizon glow.
-  - Exact `tv-lwc-06-cta.png` 3-column vertical accent-bar links (`border-left: 2px solid #5B8CFF`).
--->
+<!-- 收尾仅保留两个行动入口。右侧线稿从全站共用的蜡烛 K 字形生成。 -->
 <script setup lang="ts">
-import { computed, useId } from "vue";
+import { useId } from "vue";
 import { useI18n } from "vue-i18n";
-import { RouterLink } from "vue-router";
 import { glyphPath256 } from "../brand/glyph";
 import KcqIcon from "../components/kcq-icon.vue";
-import { docsPath, LINKS } from "../links";
-import { APP_PATH, publicPath } from "../routes";
+import { docsPath } from "../links";
+import { APP_PATH } from "../routes";
 import { usePublicLocale } from "../state/use-public-locale";
 
 const { t } = useI18n();
 const { locale } = usePublicLocale();
-const frostId = `kcq-cta-frost-${useId()}`;
-const path256 = glyphPath256();
-
-const portals = computed(() => [
-  {
-    title: t("home.cta.portals.benchmark.title"),
-    body: t("home.cta.portals.benchmark.body"),
-    link: t("home.cta.portals.benchmark.link"),
-    to: publicPath("benchmark", locale.value),
-    external: false,
-  },
-  {
-    title: t("home.cta.portals.docs.title"),
-    body: t("home.cta.portals.docs.body"),
-    link: t("home.cta.portals.docs.link"),
-    href: docsPath(locale.value),
-    external: false,
-  },
-  {
-    title: t("home.cta.portals.investors.title"),
-    body: t("home.cta.portals.investors.body"),
-    link: t("home.cta.portals.investors.link"),
-    to: publicPath("investors", locale.value),
-    external: false,
-  },
-]);
+const id = useId();
+const glyph = glyphPath256();
 </script>
 <template>
-  <section id="start" class="band band-closing tv-closing" aria-labelledby="start-heading">
-    <div class="tv-closing-horizon" aria-hidden="true" />
-    <div class="container tv-closing-stack">
-      <div class="tv-closing-hero">
-        <div class="cta-emblem" aria-hidden="true">
-          <svg viewBox="0 0 256 256" width="60" height="60">
-            <defs>
-              <linearGradient :id="frostId" x1="0" y1="0" x2="0" y2="1">
-                <stop stop-color="#FFFFFF" stop-opacity="0.98" />
-                <stop offset="0.65" stop-color="#F7F9FB" stop-opacity="0.93" />
-                <stop offset="1" stop-color="#EDF1F5" stop-opacity="0.88" />
-              </linearGradient>
-            </defs>
-            <circle cx="128" cy="128" r="124" fill="#2962FF" />
-            <g transform="translate(54 54) scale(0.58)">
-              <path
-                :fill="`url(#${frostId})`"
-                stroke="#FFFFFF"
-                stroke-opacity="0.18"
-                stroke-width="0.9"
-                :d="path256"
-              />
-            </g>
-          </svg>
-        </div>
-
-        <h2 id="start-heading" class="t-tv-section tv-closing-h2">
-          {{ t("home.cta.heading") }}
-        </h2>
-        <p class="t-lede tv-closing-lede">{{ t("home.cta.body") }}</p>
-
-        <div class="cta-actions">
-          <a class="button button-contrast cta-pill" :href="APP_PATH">
-            <span>{{ t("home.cta.primary") }}</span>
-            <KcqIcon class="button-arrow" name="arrow" />
+  <section id="start" class="band band-closing closing" aria-labelledby="start-heading">
+    <div class="container close-layout">
+      <div class="invitation">
+        <h2 id="start-heading">{{ t("home.cta.heading") }}</h2>
+        <p>{{ t("home.cta.body") }}</p>
+        <div class="actions">
+          <a class="button button-contrast" :href="APP_PATH">
+            {{ t("nav.app") }} <KcqIcon name="arrow" class="button-arrow" />
           </a>
-          <a class="button button-quiet cta-pill" :href="LINKS.github" rel="noopener">
-            <span>{{ t("home.cta.github") }}</span>
-            <KcqIcon name="external" :size="14" />
+          <a class="button button-quiet" :href="docsPath(locale, 'quickstart')">
+            <KcqIcon name="code" :size="18" /> {{ t("home.cta.docs") }}
           </a>
         </div>
       </div>
-
-      <!-- TradingView 3-Column Vertical Accent-Bar Portal (tv-lwc-06-cta.png) -->
-      <div class="tv-accent-cols">
-        <div v-for="item in portals" :key="item.title" class="tv-accent-col">
-          <h3 class="tv-accent-title">{{ item.title }}</h3>
-          <p class="tv-accent-body">{{ item.body }}</p>
-          <RouterLink v-if="item.to" :to="item.to" class="tv-accent-link">
-            <span>{{ item.link }}</span>
-            <KcqIcon name="arrow" :size="13" class="button-arrow" />
-          </RouterLink>
-          <a v-else :href="item.href" class="tv-accent-link">
-            <span>{{ item.link }}</span>
-            <KcqIcon name="arrow" :size="13" class="button-arrow" />
-          </a>
-        </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 600 400" focusable="false">
+          <defs>
+            <path :id="`mark-${id}`" :d="glyph" />
+            <linearGradient :id="`face-${id}`" x1="0" y1="0" x2="0.85" y2="1">
+              <stop stop-color="var(--kcq-ink)" />
+              <stop offset="0.48" stop-color="var(--kcq-accent-ink)" />
+              <stop offset="1" stop-color="var(--kcq-accent)" stop-opacity=".32" />
+            </linearGradient>
+            <linearGradient :id="`edge-${id}`" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="var(--kcq-accent)" />
+              <stop offset=".48" stop-color="var(--kcq-accent-ink)" />
+              <stop offset="1" stop-color="var(--kcq-accent)" />
+            </linearGradient>
+          </defs>
+          <g class="guides" fill="none">
+            <path d="M0 64H600M0 288H600M144 0V400M376 0V400" stroke-dasharray="2 5" />
+            <path d="M139 64h10m-5-5v10M139 288h10m-5-5v10M371 64h10m-5-5v10M371 288h10m-5-5v10" />
+          </g>
+          <g transform="translate(132 48)">
+            <use
+              v-for="layer in 24"
+              :key="layer"
+              :href="`#mark-${id}`"
+              :x="(25 - layer) * 4"
+              :y="(25 - layer) * 2"
+              :stroke="`url(#edge-${id})`"
+              :stroke-opacity="layer / 26"
+              fill="var(--kcq-page)"
+              fill-opacity=".45"
+            />
+            <use :href="`#mark-${id}`" :fill="`url(#face-${id})`" stroke="var(--kcq-ink)" stroke-opacity=".5" />
+          </g>
+        </svg>
       </div>
     </div>
   </section>
 </template>
 <style scoped>
-.tv-closing {
-  position: relative;
+.closing {
+  padding-block: 0;
   overflow: clip;
 }
-.tv-closing-horizon {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    52rem 22rem at 50% 34%,
-    rgba(41, 98, 255, 0.28),
-    rgba(124, 77, 255, 0.18) 46%,
-    transparent 82%
-  );
-}
-:root[data-theme="light"] .tv-closing-horizon {
-  background: radial-gradient(
-    52rem 22rem at 50% 34%,
-    rgba(41, 98, 255, 0.1),
-    rgba(101, 31, 255, 0.06) 46%,
-    transparent 82%
-  );
-}
-.tv-closing-stack {
-  position: relative;
+.close-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(48px, 7vw, 88px);
-}
-.tv-closing-hero {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 18px;
-  max-width: 52rem;
-  margin-inline: auto;
-}
-.cta-emblem {
-  display: inline-grid;
-  place-items: center;
-  width: 84px;
-  height: 84px;
-  margin-bottom: 6px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in oklab, var(--kcq-accent) 42%, var(--kcq-rule));
-  background: radial-gradient(circle, rgba(41, 98, 255, 0.25), transparent 72%);
-}
-.tv-closing-lede {
-  max-width: 36rem;
-}
-.cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 8px;
-}
-.cta-pill {
-  border-radius: 999px;
-  padding-inline: 28px;
-  min-height: 48px;
-  font-size: 15px;
-}
-
-/* 3-Column Vertical Accent-Bar Links (exact match to TradingView /lightweight-charts/ bottom) */
-.tv-accent-cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
-}
-@media (min-width: 768px) {
-  .tv-accent-cols {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-  }
-}
-.tv-accent-col {
-  display: grid;
-  align-content: space-between;
-  gap: 12px;
-  padding-left: 20px;
-  border-left: 2px solid #7c4dff;
-}
-.tv-accent-title {
-  font-family: var(--kcq-font-display);
-  font-size: clamp(20px, 2.2vw, 26px);
-  line-height: 1.25;
-  font-weight: 700;
-  color: var(--kcq-ink);
-}
-.tv-accent-body {
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--kcq-ink-2);
-}
-.tv-accent-link {
-  display: inline-flex;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--kcq-accent-text);
-  text-decoration: none;
 }
-@media (hover: hover) and (pointer: fine) {
-  .tv-accent-link:hover {
-    text-decoration: underline;
+.invitation {
+  z-index: 1;
+  padding-block: clamp(64px, 7vw, 104px);
+}
+h2 {
+  font: 600 clamp(36px, 5vw, 72px) / 1.12 var(--kcq-font-display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+p {
+  max-width: 31em;
+  margin-top: var(--klc-space-16);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.65;
+  color: var(--kcq-ink-soft);
+  text-wrap: balance;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.actions .button {
+  min-height: 46px;
+  padding-inline: clamp(14px, 1.5vw, 22px);
+  border-radius: var(--klc-radius-full);
+}
+.art {
+  position: relative;
+  pointer-events: none;
+}
+.art::before, .art::after {
+  content: "";
+  position: absolute;
+  inset: -25% -40%;
+}
+.art::before {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--kcq-accent) 28%, transparent), transparent);
+}
+.art::after {
+  background: radial-gradient(var(--kcq-accent-ink) .8px, transparent 1px) center / 14px 14px;
+  mask-image: radial-gradient(closest-side, transparent 26%, currentColor 50%, transparent);
+  opacity: .27;
+}
+.art svg {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+.guides {
+  stroke: var(--kcq-accent-ink);
+  stroke-opacity: .33;
+}
+.guides path + path { stroke-opacity: .9; }
+@media (max-width: 759px) {
+  .close-layout {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
   }
+  .art {
+    grid-row: 1;
+    width: min(80%, 312px);
+    margin-top: 20px;
+  }
+  .invitation { padding-block: 12px 56px; }
+  h2 { font-size: clamp(34px, 8vw, 48px); }
+  p { max-width: 23em; margin-inline: auto; }
+  .actions { justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 }
 </style>

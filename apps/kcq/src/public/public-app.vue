@@ -40,7 +40,7 @@ useIntersectionObserver(sentinel, ([entry]) => {
   <a class="skip-link" href="#main">{{ t("nav.skip") }}</a>
   <SiteHeader :locale="locale" :on-home="page === 'home'" :scrolled="scrolled" />
   <RouterView />
-  <SiteFooter :locale="locale" />
+  <SiteFooter :locale="locale" :on-home="page === 'home'" />
 </template>
 <style>
 .scroll-sentinel {
