@@ -4,7 +4,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { tsImport } from "tsx/esm/api";
 import { kebab, REACT_COMPONENT, VUE_COMPONENT, WEB_COMPONENT } from "./components.mjs";
 import { docsUrl, slug } from "./import-docs.mjs";
 import { frontmatter, hasHan, mdxCode, mdxText, semverCompare } from "./markdown.mjs";
@@ -512,8 +512,8 @@ function fieldType(schema) {
 /** 同一份协议定义生成中英文文档，路径与图表实际调用的端点保持一致。 */
 export async function readMarketContract(source) {
   const defs = JSON.parse(readFileSync(resolve(source, SCHEMA), "utf8")).$defs;
-  const entry = resolve(source, "packages/core/dist/data/provider/protocol/types.js");
-  const { V2_ENDPOINTS: endpoints } = await import(pathToFileURL(entry).href);
+  // 端点表只依赖类型，直接读取固定提交中的源码，独立文档测试无需先构建图表。
+  const { V2_ENDPOINTS: endpoints } = await tsImport(resolve(source, PROTOCOL), import.meta.url);
   const fields = (name) => {
     const schema = defs[name];
     return Object.entries(schema.properties).map(([key, property]) => ({
