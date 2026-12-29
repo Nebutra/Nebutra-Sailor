@@ -108,6 +108,14 @@ describe("generated inputs", () => {
     expect(facts.backends.names).toEqual(["webgpu", "webgl", "canvas"]);
     expect(facts.presets.count).toBe(5);
     expect(facts.license).toBe("Apache-2.0");
+    const vue = JSON.parse(readFileSync(resolve(source, "packages/vue/package.json"), "utf8"));
+    expect(facts.workbench).toEqual({
+      name: vue.name,
+      license: vue.license,
+      node: vue.engines.node,
+      vue: vue.peerDependencies.vue,
+      href: expect.stringContaining(`/blob/${pin.commit}/packages/vue/LICENSE`),
+    });
     for (const href of [facts.tools.href, facts.backends.href, facts.license_href]) {
       expect(href).toContain(`/blob/${pin.commit}/`);
     }
@@ -127,6 +135,10 @@ describe("developer snippets at build time", () => {
     const code = await highlightSnippets(SNIPPETS);
     expect(code.map((entry: { id: string }) => entry.id)).toEqual(SNIPPETS.map((snippet) => snippet.id));
     for (const [index, entry] of code.entries()) {
+      const example = SNIPPETS[index]!;
+      expect(entry.code).toBe(readFileSync(example.path, "utf8").trimEnd());
+      expect(entry.file).toBe(example.file);
+      expect(decodeURIComponent(entry.icon)).toContain(example.id === "vue" ? "Vue.js" : "TypeScript");
       expect(entry.html).toContain("var(--shiki-token-keyword)");
       expect(entry.html).not.toMatch(/#[0-9a-f]{6}/i);
       expect(entry.html.match(/class="line"/g)?.length).toBe(SNIPPETS[index]!.code.split("\n").length);

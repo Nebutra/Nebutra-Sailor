@@ -5,7 +5,7 @@
  * "Agent" mode links here.
  */
 import facts from "virtual:kcq-facts";
-import { SNIPPETS } from "./home/developer-snippets";
+import agentExample from "./home/examples/agent.ts?raw";
 import { INVESTOR_EMAIL } from "./investors/contact";
 import { docsPath, INSTALL_COMMAND, LINKS } from "./links";
 import { APP_PATH, KCQ_ORIGIN, PUBLIC_ROUTES, publicPath } from "./routes";
@@ -19,7 +19,7 @@ export function renderLlmsTxt(): string {
     "",
     "> An open-source K-line (candlestick) chart and quant workstation that an agent can drive. The",
     "> agent and the interface call the same chart methods, so what an agent does appears on the chart",
-    `> the user is looking at. Apache-2.0 engine; AGPL-3.0-or-later scripts. Version ${facts.version}, commit ${facts.commit.slice(0, 8)}.`,
+    `> the user is looking at. ${facts.license} engine. Vue workbench and scripts use ${facts.workbench.license}. Version ${facts.version}, commit ${facts.commit.slice(0, 8)}.`,
     "",
     "## Use it",
     "",
@@ -41,7 +41,7 @@ export function renderLlmsTxt(): string {
     "Attaching the published browser Agent bridge to a workbench:",
     "",
     "```ts",
-    SNIPPETS.find((snippet) => snippet.id === "agent")!.code,
+    agentExample.trimEnd(),
     "```",
     "",
     "## Pages",

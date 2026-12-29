@@ -268,7 +268,8 @@ export async function readFacts(source, pin) {
   const corePackage = JSON.parse(readFileSync(resolve(core, "package.json"), "utf8"));
   const workbench = JSON.parse(readFileSync(resolve(source, "packages/vue/package.json"), "utf8"));
   if (!workbench.version) throw new Error("Missing KCQ workbench version");
-  const rootPackage = JSON.parse(readFileSync(resolve(source, "package.json"), "utf8"));
+  // 根目录许可不能代表含脚本运行时的 Vue 发布包。
+  if (!corePackage.license || !workbench.license) throw new Error("Missing KCQ package license");
   const blob = (file) => `${pin.repository.replace(/\.git$/, "")}/blob/${pin.commit}/${file}`;
 
   return {
@@ -276,7 +277,14 @@ export async function readFacts(source, pin) {
     repository: pin.repository.replace(/\.git$/, ""),
     upstream: pin.upstreamRepository.replace(/\.git$/, ""),
     version: workbench.version,
-    license: rootPackage.license ?? corePackage.license,
+    license: corePackage.license,
+    workbench: {
+      name: workbench.name,
+      license: workbench.license,
+      vue: workbench.peerDependencies.vue,
+      node: workbench.engines.node,
+      href: blob("packages/vue/LICENSE"),
+    },
     tools: {
       count: tools.length,
       names: tools.map((t) => t.name),

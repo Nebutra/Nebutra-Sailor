@@ -12,7 +12,7 @@ export const LINKS = {
   releases: `${facts.upstream}/releases`,
   license: `${facts.upstream}/blob/main/LICENSE`,
   commit: `${facts.repository}/commit/${facts.commit}`,
-  npm: "https://www.npmjs.com/package/@363045841yyt/klinechart",
+  npm: `https://www.npmjs.com/package/${facts.workbench.name}/v/${facts.version}`,
   telegram: "https://t.me/+1o-6B-wVRTU2MjQ9",
   qq: "https://qm.qq.com/q/672011965",
   connector: "https://github.com/TsekaLuk/GoTDX-Connector",
@@ -26,7 +26,7 @@ export const LINKS = {
  */
 export const benchHarnessAt = (commit: string) => `${facts.repository}/tree/${commit}/bench`;
 
-export const INSTALL_COMMAND = "pnpm add @363045841yyt/klinechart";
+export const INSTALL_COMMAND = `pnpm add ${facts.workbench.name}@${facts.version}`;
 
 /**
  * The documentation (apps/kcq-docs, served by the same nginx): English at /docs, Chinese at /zh/docs.
