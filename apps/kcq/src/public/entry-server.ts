@@ -5,6 +5,7 @@ import { createMemoryHistory } from "vue-router";
 import { createPublicApp } from "./create-app";
 
 export { KCQ_ORIGIN, NOT_FOUND_ROUTES, PUBLIC_ROUTES } from "./routes";
+export { INSTALL_COMMAND } from "./links";
 export { renderLlmsTxt } from "./llms";
 export { renderRobotsTxt, renderSitemapXml } from "./seo-files";
 
