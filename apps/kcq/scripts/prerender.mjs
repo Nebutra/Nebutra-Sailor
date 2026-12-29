@@ -33,12 +33,16 @@ function inlineStyles(html) {
   );
 }
 
-for (const { path } of server.PUBLIC_ROUTES) {
+for (const { path, page } of server.PUBLIC_ROUTES) {
   const target = resolve(distDir, `.${path}.html`);
   mkdirSync(dirname(target), { recursive: true });
-  const html = inlineStyles(await server.render(path, template, manifest));
+  const rendered = inlineStyles(await server.render(path, template, manifest));
+  // Cloudflare 会把包名和版本号识别为邮箱。仅保护安装命令，边缘节点在交付前移除注释。
+  const install = `<!--email_off-->${server.INSTALL_COMMAND}<!--/email_off-->`;
+  const html = page === "home" ? rendered.replace(server.INSTALL_COMMAND, install) : rendered;
   const canonical = `<link rel="canonical" href="${server.KCQ_ORIGIN}${path}">`;
   const checks = {
+    "unmodified install command": page !== "home" || html.includes(`>${install}</code>`),
     "html lang": /<html lang="[^"]+">/.test(html),
     canonical: html.includes(canonical),
     "hreflang en, zh-Hans, x-default": html.match(/<link rel="alternate" hreflang=/g)?.length === 3,
