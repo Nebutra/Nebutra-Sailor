@@ -4,7 +4,7 @@
  * live bars from `/market/{tdx,binance,python}`.
  */
 import { createSharedComposable, tryOnScopeDispose } from "@vueuse/core";
-import { computed, reactive, ref, shallowRef } from "vue";
+import { computed, reactive, readonly, ref, shallowRef } from "vue";
 import {
   type Bar,
   HERO_MARKETS,
@@ -86,11 +86,17 @@ function useMarketFeedState() {
     return run;
   }
 
+  /** 只为尚未请求的品种读一次行情，已有请求由 refreshSymbol 统一管理。 */
+  function ensureSeries(id: HeroMarketId) {
+    if (statusBySymbol[id] === "idle") void refreshSymbol(id);
+  }
+
   function selectMarket(id: HeroMarketId) {
     if (activeId.value === id) return;
     activeId.value = id;
     bars.value = seriesBySymbol[id];
-    if (started && statusBySymbol[id] === "idle") {
+    // 目录预取失败后，用户主动选择该品种时再请求一次。
+    if (started && (statusBySymbol[id] === "idle" || statusBySymbol[id] === "delayed")) {
       void refreshSymbol(id);
     }
   }
@@ -113,9 +119,11 @@ function useMarketFeedState() {
     status,
     quote,
     quotes,
+    statusBySymbol: readonly(statusBySymbol),
     seriesBySymbol,
     requests,
     selectMarket,
+    ensureSeries,
     start,
   };
 }
