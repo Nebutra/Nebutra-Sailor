@@ -62,11 +62,12 @@ function inspect(event: PointerEvent) {
         <span>{{ HERO_MARKETS[0]!.symbol }} · {{ t("home.chart.period") }}</span>
       </div>
       <div class="quote">
-        <strong>{{ price.format(current.close) }}</strong>
         <span>{{ tradingDate(current.timestamp) }}</span>
+        <strong>{{ price.format(current.close) }}</strong>
       </div>
+      <div class="controls"><slot name="controls" /></div>
     </figcaption>
-    <div ref="plot" class="plot" @pointermove="inspect" @pointerleave="selected = undefined" @pointercancel="selected = undefined">
+    <div id="agent-plot" ref="plot" class="plot" @pointermove="inspect" @pointerleave="selected = undefined" @pointercancel="selected = undefined">
       <div v-for="tick in ticks" :key="tick.top" class="tick" :style="{ top: tick.top }"></div>
       <svg v-if="mounted" :viewBox="`0 0 ${width} ${height}`" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -106,24 +107,41 @@ function inspect(event: PointerEvent) {
 .agent-chart {
   --label-space: clamp(120px, 12vw, 174px);
   margin: 0;
-  padding: clamp(22px, 3vw, 44px);
+  padding: clamp(20px, 2.3vw, 32px) clamp(22px, 3vw, 44px);
   font-variant-numeric: tabular-nums;
   color: var(--kcq-ink-soft);
   font-size: 14px;
 }
-figcaption, .symbol, .quote, .dates {
+figcaption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: clamp(16px, 1.8vw, 28px);
+}
+.symbol, .quote, .dates {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 12px;
 }
-figcaption, .dates { justify-content: space-between; }
+.dates { justify-content: space-between; }
+.controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.8vw, 28px);
+}
+.controls::before {
+  content: "";
+  width: 1px;
+  height: 20px;
+  background: var(--kcq-rule-strong);
+}
 .symbol img { border-radius: 50%; }
 .symbol strong { font-size: 20px; color: var(--kcq-ink); }
-.quote { flex-direction: row-reverse; }
+.quote { align-items: baseline; }
 .quote strong { font: 600 24px/1.15 var(--kcq-font-display); color: var(--kcq-ink); }
 .plot, .dates { margin-right: var(--label-space); }
-.plot { position: relative; height: clamp(236px, 23vw, 350px); margin-top: 32px; cursor: crosshair; touch-action: pan-y; }
+.plot { position: relative; height: clamp(236px, 23vw, 350px); margin-top: 20px; cursor: crosshair; touch-action: pan-y; }
 .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .plot svg * { vector-effect: non-scaling-stroke; }
 .tick, .guide { position: absolute; width: 100%; border-top: 1px solid var(--kcq-grid); }
@@ -162,11 +180,15 @@ figcaption, .dates { justify-content: space-between; }
 }
 @media (max-width: 720px) {
   .agent-chart { font-size: 12px; --label-space: 80px; padding: 20px 14px; }
+  figcaption { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 4px; }
+  .controls { grid-column: 2; grid-row: 1 / 3; }
+  .controls::before { display: none; }
   .symbol strong { font-size: 16px; }
   .symbol img { width: 24px; height: 24px; }
   .symbol { gap: 8px; }
-  .quote { width: 100%; flex-direction: row; align-items: baseline; }
-  .plot { height: 196px; margin-top: 22px; }
+  .quote { flex-direction: row-reverse; justify-content: flex-end; gap: 4px 8px; }
+  .quote strong { font-size: 20px; }
+  .plot { height: 196px; margin-top: 16px; }
   .dates span:nth-child(even) { display: none; }
   .dates { font-size: 11px; gap: 0; margin-top: 16px; }
   .endpoint { padding-left: 8px; font-size: 11px; }
