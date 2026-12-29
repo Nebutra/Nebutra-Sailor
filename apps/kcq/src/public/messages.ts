@@ -250,7 +250,6 @@ const en = {
       heading: "See the comparison take shape",
       line1: "One question.",
       line2: "Two markets in view.",
-      body: "Follow the replay step by step, then explore the daily bars yourself.",
       metrics: [
         { title: "Multi-market tabs", body: "Keep timeframes, indicators and drawings separate for each symbol." },
         { title: "Command search", body: "Use ⌘K to find a symbol, indicator or drawing tool." },
@@ -266,7 +265,7 @@ const en = {
       chipsLabel: "Example prompts",
       chipCopied: "Copied. Paste it into the workstation’s agent.",
       console: "AI replay",
-      prompt: "Mark Moutai’s latest close and compare it with the CSI 300.",
+      prompt: "“Mark Moutai’s closing price and compare it with the CSI 300.”",
       you: "You",
       returns: "returns {result}",
       results: ["Read chart drawings", "Mark the closing price", "Find the CSI 300", "Overlay the benchmark"],
@@ -891,7 +890,6 @@ const zh: PublicMessages = {
       heading: "一句话，看懂两条走势",
       line1: "一句话，",
       line2: "看懂两条走势",
-      body: "同一段时间，茅台和大盘谁走得更强？",
       metrics: [
         { title: "跨市场工作区", body: "每个标签独立保留周期、指标和画线，切换市场时接着看。" },
         { title: "全局搜索", body: "按 ⌘K 搜索标的、技术指标和绘图工具。" },
@@ -902,7 +900,7 @@ const zh: PublicMessages = {
       chipsLabel: "示例指令",
       chipCopied: "已复制，粘贴到工作台的智能体里即可。",
       console: "AI 分析回放",
-      prompt: "标出茅台的收盘价，和沪深 300 对比一下。",
+      prompt: "“标出茅台的收盘价，再和沪深 300 比一比。”",
       you: "你",
       returns: "得到{result}",
       results: ["读取图上已有的画线", "标记收盘价", "查找沪深 300", "叠加基准走势"],

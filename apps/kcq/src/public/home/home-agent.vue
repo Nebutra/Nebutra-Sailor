@@ -88,19 +88,19 @@ onBeforeUnmount(() => story?.revert());
           <span>{{ t("home.agent.line1") }}</span>
           <span class="t-tv-gradient">{{ t("home.agent.line2") }}</span>
         </h2>
-        <p class="t-lede tv-section-lede">{{ t("home.agent.body") }}</p>
+        <p class="t-lede tv-section-lede">{{ t("home.agent.prompt") }}</p>
       </header>
 
       <div ref="track" class="agent-story" :data-story="storyActive || undefined">
         <div ref="pinned" class="studio">
-          <AgentChart />
-          <div class="query">
-            <span class="spark"><KcqIcon name="spark" :size="23" /></span>
-            <span class="prompt">{{ t("home.agent.prompt") }}</span>
-            <button class="play" type="button" @click="toggle">
-              <KcqIcon :name="action" :size="16" />{{ t(`home.agent.${action}`) }}
-            </button>
-          </div>
+          <AgentChart>
+            <template #controls>
+              <button class="play" type="button" aria-controls="agent-plot" @click="toggle">
+                <KcqIcon :name="action" :size="17" />
+                {{ t(`home.agent.${action}`) }}
+              </button>
+            </template>
+          </AgentChart>
         </div>
       </div>
       <div class="trace">
@@ -216,6 +216,7 @@ onBeforeUnmount(() => story?.revert());
 }
 .tv-section-lede {
   max-width: 40rem;
+  text-wrap: balance;
 }
 
 /* 4 Borderless Minimal Columns (exact match to TradingView /features/ fold 4) */
@@ -259,11 +260,8 @@ onBeforeUnmount(() => story?.revert());
 .agent-story { display: flow-root; min-width: 0; }
 .studio {
   border-radius: 24px;
-  background:
-    radial-gradient(ellipse at 65% 105%, var(--kcq-accent-wash), transparent 58%),
-    linear-gradient(150deg, var(--kcq-surface), var(--kcq-page));
+  background: var(--kcq-surface);
   border: 1px solid var(--kcq-rule);
-  box-shadow: 0 18px 84px -32px var(--kcq-accent-wash);
   overflow: hidden;
 }
 [data-story] .studio {
@@ -271,25 +269,11 @@ onBeforeUnmount(() => story?.revert());
   top: calc(var(--kcq-header-height) + 16px);
   margin-bottom: 12vh;
 }
-.query, .play, .trace button, .trace-line, .trace h3 {
+.play, .trace button, .trace-line, .trace h3 {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.query {
-  gap: 16px;
-  margin: 0 clamp(22px, 3vw, 44px);
-  border-top: 1px solid var(--kcq-rule);
-  padding: 22px 0;
-  font-size: clamp(16px, 1.5vw, 21px);
-  color: var(--kcq-ink);
-}
-.spark {
-  display: grid;
-  place-items: center;
-  color: var(--kcq-accent-ink);
-}
-.prompt { flex: 1; text-wrap: pretty; }
 .play, .trace button {
   min-height: 44px;
   background: transparent;
@@ -301,15 +285,18 @@ onBeforeUnmount(() => story?.revert());
   cursor: pointer;
 }
 .play {
-  border-radius: 24px;
-  background: var(--kcq-ink);
-  color: var(--kcq-page);
-  font-size: 14px;
-  font-weight: 600;
-  padding: 0 20px;
   justify-content: center;
-  min-width: 112px;
+  gap: 6px;
+  padding: 0 10px;
+  margin-inline-end: -10px;
+  min-width: 5.75em;
+  border-radius: 10px;
+  color: var(--kcq-ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
 }
+.play :deep(svg) { color: var(--kcq-accent-ink); }
 .trace { margin-top: calc(8px - var(--section-gap)); font-size: 13px; color: var(--kcq-ink-soft); }
 .trace-line, .trace h3 { flex-wrap: wrap; justify-content: space-between; }
 .trace-line button { color: var(--kcq-ink); gap: 6px; font-weight: 500; }
@@ -328,14 +315,12 @@ onBeforeUnmount(() => story?.revert());
 .trace code { font-family: var(--kcq-font-mono); }
 .trace [aria-current] { color: var(--kcq-accent-ink); }
 @media (hover: hover) {
-  .play:hover { background: var(--kcq-accent-strong); color: var(--klc-color-ui-on-accent); }
+  .play:hover { background: var(--kcq-hover); }
   .trace button:hover { color: var(--kcq-accent-ink); }
 }
 @media (max-width: 720px) {
   .studio { border-radius: 18px; }
-  .query { margin: 0 14px; gap: 10px; padding: 16px 0; font-size: 14px; }
-  .play { font-size: 13px; padding: 0 12px; min-width: 0; gap: 5px; }
-  .spark { display: none; }
+  .play { font-size: 13px; }
   .trace-body { grid-template-columns: minmax(0, 1fr); }
   .trace-line { gap: 0; }
   .tv-dock-item { min-height: 40px; padding: 0 12px; }
